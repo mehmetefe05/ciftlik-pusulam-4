@@ -1,1 +1,0 @@
-# ciftlik-pusulam-4
