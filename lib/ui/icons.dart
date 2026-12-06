@@ -49,6 +49,9 @@ class Ic {
   static const compass = '<circle cx="12" cy="12" r="10"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/>';
   static const camera = '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
   static const trash = '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>';
+  static const milk =
+      '<path d="M9 2h6v3l2 3v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l2-3z"/><path d="M9 5h6"/><path d="M7 12c2 1 4-1 5 0s3 1 5 0"/>';
+  static const bell = '<path d="M12 2a5 5 0 0 1 5 5v3a7 7 0 0 0 1.6 4.5L20 17H4l1.4-2.5A7 7 0 0 0 7 10V7a5 5 0 0 1 5-5z"/><path d="M9 21a3 3 0 0 0 6 0"/>';
   static const search = '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>';
 
   static String forSpecies(String species) => switch (species) {

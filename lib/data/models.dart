@@ -56,6 +56,7 @@ class Animal {
   double? slaughterFee;
   double? salePrice;
   String exitReason;
+  String purpose; // besi | sut | damizlik | ''
 
   Animal({
     this.id,
@@ -77,6 +78,7 @@ class Animal {
     this.slaughterFee,
     this.salePrice,
     this.exitReason = '',
+    this.purpose = '',
   });
 
   bool get isActive => status == AnimalStatus.aktif;
@@ -101,6 +103,7 @@ class Animal {
         'slaughter_fee': slaughterFee,
         'sale_price': salePrice,
         'exit_reason': exitReason,
+        'purpose': purpose,
       };
 
   factory Animal.fromMap(Map<String, Object?> m) => Animal(
@@ -123,6 +126,7 @@ class Animal {
         slaughterFee: _dn(m['slaughter_fee']),
         salePrice: _dn(m['sale_price']),
         exitReason: (m['exit_reason'] ?? '') as String,
+        purpose: (m['purpose'] ?? '') as String,
       );
 }
 
@@ -325,22 +329,101 @@ class Expense {
 class TaskItem {
   int? id;
   String title;
-  String whenLabel; // Sabah / Öğle / Akşam / Bugün
-  String date; // ISO
-  bool done;
+  String whenLabel; // Sabah / Öğle / Akşam / Saat / Bugün
+  String time; // "HH:mm" veya '' (bildirim yok)
+  String date; // ISO; tekrar eden işte başlangıç günü
+  bool done; // tek seferlik iş için
+  bool repeat; // her gün tekrarlanır
+  String? doneDate; // tekrar eden işin en son tamamlandığı gün
 
-  TaskItem({this.id, required this.title, this.whenLabel = 'Bugün', required this.date, this.done = false});
+  TaskItem({
+    this.id,
+    required this.title,
+    this.whenLabel = 'Bugün',
+    this.time = '',
+    required this.date,
+    this.done = false,
+    this.repeat = false,
+    this.doneDate,
+  });
 
-  Map<String, Object?> toMap() =>
-      {'id': id, 'title': title, 'when_label': whenLabel, 'date': date, 'done': done ? 1 : 0};
+  bool isDoneOn(String isoDay) => repeat ? doneDate == isoDay : done;
+
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'title': title,
+        'when_label': whenLabel,
+        'time': time,
+        'date': date,
+        'done': done ? 1 : 0,
+        'repeat': repeat ? 1 : 0,
+        'done_date': doneDate,
+      };
 
   factory TaskItem.fromMap(Map<String, Object?> m) => TaskItem(
         id: m['id'] as int?,
         title: m['title'] as String,
         whenLabel: (m['when_label'] ?? 'Bugün') as String,
+        time: (m['time'] ?? '') as String,
         date: m['date'] as String,
         done: (m['done'] ?? 0) == 1,
+        repeat: (m['repeat'] ?? 0) == 1,
+        doneDate: m['done_date'] as String?,
       );
+}
+
+/// Süt kaydı: tek hayvan için (animalId dolu) ya da bir grubun/ahırın toplamı (animalId boş).
+class MilkRecord {
+  int? id;
+  String date; // ISO
+  int? animalId;
+  String groupName;
+  String species;
+  String session; // Sabah | Akşam | Günlük
+  double liters;
+
+  MilkRecord({
+    this.id,
+    required this.date,
+    this.animalId,
+    this.groupName = '',
+    required this.species,
+    this.session = 'Günlük',
+    required this.liters,
+  });
+
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'date': date,
+        'animal_id': animalId,
+        'group_name': groupName,
+        'species': species,
+        'session': session,
+        'liters': liters,
+      };
+
+  factory MilkRecord.fromMap(Map<String, Object?> m) => MilkRecord(
+        id: m['id'] as int?,
+        date: m['date'] as String,
+        animalId: m['animal_id'] as int?,
+        groupName: (m['group_name'] ?? '') as String,
+        species: (m['species'] ?? Species.sigir) as String,
+        session: (m['session'] ?? 'Günlük') as String,
+        liters: _d(m['liters']),
+      );
+}
+
+class Purpose {
+  static const besi = 'besi';
+  static const sut = 'sut';
+  static const damizlik = 'damizlik';
+
+  static String label(String p) => switch (p) {
+        besi => 'Besi',
+        sut => 'Süt',
+        damizlik => 'Damızlık',
+        _ => 'Belirtilmedi',
+      };
 }
 
 class FarmType {

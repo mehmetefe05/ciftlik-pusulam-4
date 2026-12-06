@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 1;
+  static const _version = 2;
 
   Database? _db;
 
@@ -42,7 +42,8 @@ class AppDatabase {
             carcass_price REAL,
             slaughter_fee REAL,
             sale_price REAL,
-            exit_reason TEXT NOT NULL DEFAULT ''
+            exit_reason TEXT NOT NULL DEFAULT '',
+            purpose TEXT NOT NULL DEFAULT ''
           )''');
         batch.execute('''
           CREATE TABLE weighings (
@@ -107,8 +108,12 @@ class AppDatabase {
             title TEXT NOT NULL,
             when_label TEXT NOT NULL DEFAULT 'Bugün',
             date TEXT NOT NULL,
-            done INTEGER NOT NULL DEFAULT 0
+            done INTEGER NOT NULL DEFAULT 0,
+            time TEXT NOT NULL DEFAULT '',
+            repeat INTEGER NOT NULL DEFAULT 0,
+            done_date TEXT
           )''');
+        batch.execute(_milkTable);
         batch.execute('''
           CREATE TABLE settings (
             key TEXT PRIMARY KEY,
@@ -116,8 +121,28 @@ class AppDatabase {
           )''');
         await batch.commit(noResult: true);
       },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute("ALTER TABLE animals ADD COLUMN purpose TEXT NOT NULL DEFAULT ''");
+          await db.execute("ALTER TABLE tasks ADD COLUMN time TEXT NOT NULL DEFAULT ''");
+          await db.execute('ALTER TABLE tasks ADD COLUMN repeat INTEGER NOT NULL DEFAULT 0');
+          await db.execute('ALTER TABLE tasks ADD COLUMN done_date TEXT');
+          await db.execute(_milkTable);
+        }
+      },
     );
   }
+
+  static const _milkTable = '''
+    CREATE TABLE IF NOT EXISTS milk_records (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      date TEXT NOT NULL,
+      animal_id INTEGER REFERENCES animals(id) ON DELETE CASCADE,
+      group_name TEXT NOT NULL DEFAULT '',
+      species TEXT NOT NULL DEFAULT 'sigir',
+      session TEXT NOT NULL DEFAULT 'Günlük',
+      liters REAL NOT NULL
+    )''';
 
   Future<List<Map<String, Object?>>> all(String table, {String? orderBy}) =>
       db.query(table, orderBy: orderBy);
@@ -141,6 +166,7 @@ class AppDatabase {
   Future<void> wipe() async {
     final batch = db.batch();
     for (final t in [
+      'milk_records',
       'feed_logs',
       'ration_items',
       'weighings',

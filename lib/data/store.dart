@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/notifications.dart';
 import 'database.dart';
 import 'models.dart';
 
@@ -21,6 +22,7 @@ class AppStore extends ChangeNotifier {
   List<HealthRecord> health = [];
   List<Expense> expenses = [];
   List<TaskItem> tasks = [];
+  List<MilkRecord> milk = [];
   Map<String, String> settings = {};
 
   Future<void> init() async {
@@ -28,6 +30,12 @@ class AppStore extends ChangeNotifier {
     await _reload();
     ready = true;
     notifyListeners();
+    try {
+      await Notifier.init();
+      await rescheduleNotifications();
+    } catch (_) {
+      // Bildirim kurulamazsa uygulama yine çalışsın.
+    }
   }
 
   Future<void> _reload() async {
@@ -39,6 +47,7 @@ class AppStore extends ChangeNotifier {
     health = (await _db.all('health_records', orderBy: 'date, id')).map(HealthRecord.fromMap).toList();
     expenses = (await _db.all('expenses', orderBy: 'date, id')).map(Expense.fromMap).toList();
     tasks = (await _db.all('tasks', orderBy: 'id DESC')).map(TaskItem.fromMap).toList();
+    milk = (await _db.all('milk_records', orderBy: 'date, id')).map(MilkRecord.fromMap).toList();
     settings = {
       for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
     };
@@ -51,6 +60,15 @@ class AppStore extends ChangeNotifier {
   String get farmType => settings['farmType'] ?? FarmType.besi;
   bool get advancedMode => settings['advanced'] == '1';
   double get defaultCarcassPrice => parseNum(settings['carcassPrice']) ?? 500;
+  bool get notificationsOn => settings['notifications'] != '0';
+
+  static const defaultTimes = {'Sabah': '07:00', 'Öğle': '12:30', 'Akşam': '18:00'};
+  String slotTime(String slot) => settings['time_$slot'] ?? defaultTimes[slot] ?? '';
+
+  /// Süt alım fiyatı (₺/litre). İnek için Ulusal Süt Konseyi tavsiye fiyatı (1 Mayıs 2026: 24,30 TL,
+  /// %3,6 yağ / %3,2 protein) varsayılan alınır; diğer türlerde kullanıcı kendi fiyatını girer.
+  double milkPrice(String species) =>
+      parseNum(settings['milkPrice_$species']) ?? (species == Species.sigir ? 24.30 : 0);
 
   Future<void> setSetting(String key, String value) async {
     await _db.setSetting(key, value);
@@ -67,11 +85,13 @@ class AppStore extends ChangeNotifier {
     if (demo) await _seedDemo();
     await _db.setSetting('onboarded', '1');
     await _reload();
+    await rescheduleNotifications();
   }
 
   Future<void> eraseEverything() async {
     await _db.wipe();
     await _reload();
+    await rescheduleNotifications();
   }
 
   // ---------------------------------------------------------------- Hayvanlar
@@ -410,25 +430,144 @@ class AppStore extends ChangeNotifier {
   double totalCostOf(Animal a) => (a.buyPrice ?? 0.0) + estimatedFeedCost(a) + otherCostsOf(a);
 
   // ---------------------------------------------------------------- Günlük işler
+  /// Bugün görünen işler: bugünün tek seferlik işleri + her gün tekrarlananlar.
   List<TaskItem> get todayTasks {
     final t = toIso(today());
-    return tasks.where((x) => x.date == t).toList();
+    final list = tasks.where((x) => x.repeat || x.date == t).toList();
+    list.sort((a, b) {
+      final ta = a.time.isEmpty ? '99:99' : a.time;
+      final tb = b.time.isEmpty ? '99:99' : b.time;
+      return ta.compareTo(tb);
+    });
+    return list;
   }
 
-  Future<void> addTask(String title, String whenLabel) async {
-    await _db.insert('tasks', TaskItem(title: title, whenLabel: whenLabel, date: toIso(today())).toMap());
+  bool taskDoneToday(TaskItem t) => t.isDoneOn(toIso(today()));
+
+  Future<void> addTask(String title, String whenLabel, {String time = '', bool repeat = false}) async {
+    await _db.insert(
+      'tasks',
+      TaskItem(title: title, whenLabel: whenLabel, time: time, repeat: repeat, date: toIso(today())).toMap(),
+    );
     await _reload();
+    await rescheduleNotifications();
   }
 
   Future<void> toggleTask(TaskItem t) async {
-    t.done = !t.done;
+    final d = toIso(today());
+    if (t.repeat) {
+      t.doneDate = t.doneDate == d ? null : d;
+    } else {
+      t.done = !t.done;
+    }
     await _db.update('tasks', t.toMap());
     await _reload();
+    await rescheduleNotifications();
   }
 
   Future<void> deleteTask(TaskItem t) async {
     await _db.delete('tasks', t.id!);
     await _reload();
+    await rescheduleNotifications();
+  }
+
+  /// Sabah/Öğle/Akşam saati değişince bu dilimdeki işlerin saatini de güncelle.
+  Future<void> setSlotTime(String slot, String time) async {
+    await _db.setSetting('time_$slot', time);
+    settings['time_$slot'] = time;
+    for (final t in tasks.where((x) => x.whenLabel == slot)) {
+      t.time = time;
+      await _db.update('tasks', t.toMap());
+    }
+    await _reload();
+    await rescheduleNotifications();
+  }
+
+  Future<void> rescheduleNotifications() =>
+      Notifier.rescheduleAll(tasks, enabled: notificationsOn, todayIso: toIso(today()));
+
+  // ---------------------------------------------------------------- Süt
+  static const milkSpecies = [Species.sigir, Species.manda, Species.koyun, Species.keci];
+
+  /// Sağılabilecek hayvanlar: aktif, dişi, sağılan türden. Amacı "süt" olanlar önce.
+  List<Animal> dairyAnimals(String species) {
+    final list = activeAnimals.where((a) => a.species == species && a.sex == 'Dişi').toList();
+    list.sort((a, b) {
+      final pa = a.purpose == Purpose.sut ? 0 : 1;
+      final pb = b.purpose == Purpose.sut ? 0 : 1;
+      return pa != pb ? pa.compareTo(pb) : a.tag.compareTo(b.tag);
+    });
+    return list;
+  }
+
+  /// Süt ekranında gösterilecek türler.
+  List<String> get milkSpeciesPresent => milkSpecies
+      .where((sp) => milk.any((m) => m.species == sp) || activeAnimals.any((a) => a.species == sp && a.purpose == Purpose.sut))
+      .toList();
+
+  bool get showMilkModule =>
+      farmType == FarmType.sut ||
+      farmType == FarmType.karma ||
+      farmType == FarmType.keci ||
+      milk.isNotEmpty ||
+      activeAnimals.any((a) => a.purpose == Purpose.sut);
+
+  /// Sağılan hayvanların grupları (toplu giriş için).
+  List<String> milkGroups(String species) {
+    final set = <String>{
+      ...activeAnimals.where((a) => a.species == species && a.sex == 'Dişi').map((a) => a.groupName),
+      ...milk.where((m) => m.species == species && m.animalId == null).map((m) => m.groupName),
+    };
+    return set.where((g) => g.isNotEmpty).toList()..sort();
+  }
+
+  double litersOn(String species, String isoDay) =>
+      milk.where((m) => m.species == species && m.date == isoDay).fold(0.0, (t, m) => t + m.liters);
+
+  double litersBetween(String species, DateTime from, DateTime to) {
+    final a = toIso(from);
+    final b = toIso(to);
+    return milk
+        .where((m) => m.species == species && m.date.compareTo(a) >= 0 && m.date.compareTo(b) <= 0)
+        .fold(0.0, (t, m) => t + m.liters);
+  }
+
+  List<MilkRecord> milkOf(int animalId) => milk.where((m) => m.animalId == animalId).toList();
+
+  /// Son [days] günde kaydı olan günlerin ortalaması (hayvan bazında kayıtlardan).
+  double? animalDailyMilk(Animal a, {int days = 30}) {
+    final from = toIso(today().subtract(Duration(days: days - 1)));
+    final recs = milk.where((m) => m.animalId == a.id && m.date.compareTo(from) >= 0).toList();
+    if (recs.isEmpty) return null;
+    final dayCount = recs.map((m) => m.date).toSet().length;
+    return recs.fold(0.0, (t, m) => t + m.liters) / dayCount;
+  }
+
+  bool hasMilk(Animal a) => milk.any((m) => m.animalId == a.id);
+
+  Future<void> addMilk(List<MilkRecord> records) async {
+    for (final r in records) {
+      if (r.liters > 0) await _db.insert('milk_records', r.toMap());
+    }
+    await _reload();
+  }
+
+  Future<void> deleteMilk(MilkRecord r) async {
+    await _db.delete('milk_records', r.id!);
+    await _reload();
+  }
+
+  /// Süt veren hayvanların [days] günlük yem gideri (kendi gruplarının rasyonuna göre).
+  /// "Tüm ahır" toplu kaydı varsa o türün bütün dişileri sayılır.
+  double milkFeedCost(String species, int days) {
+    final groupsWithMilk = <String>{
+      ...milk.where((m) => m.species == species && m.animalId == null).map((m) => m.groupName),
+      ...milk.where((m) => m.species == species && m.animalId != null).map((m) => animalById(m.animalId)?.groupName ?? ''),
+    }..remove('');
+    final females = activeAnimals.where((a) => a.species == species && a.sex == 'Dişi');
+    final included = groupsWithMilk.contains('Tüm ahır') ? females : females.where((a) => groupsWithMilk.contains(a.groupName));
+    final perDay = included.fold(0.0, (t, a) => t + rationCostPerHead(a.groupName));
+    return perDay * days;
   }
 
   // ---------------------------------------------------------------- Uyarılar
@@ -472,10 +611,10 @@ class AppStore extends ChangeNotifier {
     const steps = [116, 86, 56, 26, 0];
     const besi = 'Besi Grubu A';
     final a452 = await animal(
-      Animal(tag: 'TR-34-0452', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), entryWeight: 320, buyPrice: 90000, groupName: besi, notes: 'Pazardan alındı. İlk hafta iştahsızdı, sonra düzeldi.'),
+      Animal(tag: 'TR-34-0452', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(425), purpose: Purpose.besi, entryWeight: 320, buyPrice: 90000, groupName: besi, notes: 'Pazardan alındı. İlk hafta iştahsızdı, sonra düzeldi.'),
       [320, 361, 405, 448, 485], steps);
     final a453 = await animal(
-      Animal(tag: 'TR-34-0453', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), entryWeight: 310, buyPrice: 86000, groupName: besi),
+      Animal(tag: 'TR-34-0453', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(410), purpose: Purpose.besi, entryWeight: 310, buyPrice: 86000, groupName: besi),
       [310, 348, 386, 425, 462], steps);
     await animal(
       Animal(tag: 'TR-34-0455', species: Species.sigir, breed: 'Montofon', sex: 'Erkek', entryDate: ago(116), entryWeight: 295, buyPrice: 80000, groupName: besi),
@@ -484,19 +623,19 @@ class AppStore extends ChangeNotifier {
       Animal(tag: 'TR-34-0458', species: Species.sigir, breed: 'Yerli kara', sex: 'Erkek', entryDate: ago(116), entryWeight: 240, buyPrice: 62000, groupName: besi),
       [240, 262, 281, 303, 320], steps);
     final a461 = await animal(
-      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), entryWeight: 590, buyPrice: 110000, groupName: 'Sağmal'),
+      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), birthDate: ago(1650), purpose: Purpose.sut, entryWeight: 590, buyPrice: 110000, groupName: 'Sağmal'),
       [590, 600, 610], [116, 56, 0]);
     final a1120 = await animal(
-      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), entryWeight: 52, buyPrice: 7000, groupName: 'Koyunlar'),
+      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), birthDate: ago(1100), purpose: Purpose.sut, entryWeight: 52, buyPrice: 7000, groupName: 'Koyunlar'),
       [52, 54, 55, 57, 58], steps);
     final a1121 = await animal(
-      Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 18, buyPrice: 4000, groupName: 'Koyunlar'),
+      Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), birthDate: ago(150), purpose: Purpose.besi, entryWeight: 18, buyPrice: 4000, groupName: 'Koyunlar'),
       [18, 21.5, 24.6, 28, 31], steps);
     await animal(
       Animal(tag: 'TR-05-1124', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 17, buyPrice: 3800, groupName: 'Koyunlar'),
       [17, 19.8, 22.9, 25.5, 28], steps);
     await animal(
-      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), entryWeight: 48, buyPrice: 6500, groupName: 'Keçiler'),
+      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), birthDate: ago(900), purpose: Purpose.sut, entryWeight: 48, buyPrice: 6500, groupName: 'Keçiler'),
       [48, 50, 52], [116, 56, 0]);
     await animal(
       Animal(tag: 'TR-34-0440', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(240), entryWeight: 330, buyPrice: 88000, groupName: besi,
@@ -534,12 +673,28 @@ class AppStore extends ChangeNotifier {
       await _db.insert('expenses', e.toMap());
     }
 
+    // Örnek süt kayıtları: inek hayvan bazında (sabah/akşam), keçiler toplu.
+    final rnd = math.Random(7);
+    for (var i = 29; i >= 0; i--) {
+      final day = ago(i);
+      final base = 27 - i * 0.05;
+      await _db.insert('milk_records',
+          MilkRecord(date: day, animalId: a461, groupName: 'Sağmal', species: Species.sigir, session: 'Sabah', liters: (base * 0.55 + rnd.nextDouble()).roundToDouble()).toMap());
+      await _db.insert('milk_records',
+          MilkRecord(date: day, animalId: a461, groupName: 'Sağmal', species: Species.sigir, session: 'Akşam', liters: (base * 0.45 + rnd.nextDouble()).roundToDouble()).toMap());
+      if (i < 20) {
+        await _db.insert('milk_records',
+            MilkRecord(date: day, groupName: 'Keçiler', species: Species.keci, session: 'Günlük', liters: ((2.4 + rnd.nextDouble() * 0.8) * 10).round() / 10).toMap());
+      }
+    }
+
     final d = toIso(t);
     for (final task in [
-      TaskItem(title: 'Sabah yemlemesi', whenLabel: 'Sabah', date: d, done: true),
-      TaskItem(title: 'Tartım günü: TR-34-0452', whenLabel: 'Öğle', date: d),
+      TaskItem(title: 'Sabah yemlemesi', whenLabel: 'Sabah', time: '07:00', date: d, repeat: true, doneDate: d),
+      TaskItem(title: 'Sağım', whenLabel: 'Sabah', time: '07:00', date: d, repeat: true),
+      TaskItem(title: 'Tartım günü: TR-34-0452', whenLabel: 'Öğle', time: '12:30', date: d),
       TaskItem(title: 'Yonca siparişi ver', whenLabel: 'Bugün', date: d),
-      TaskItem(title: 'Akşam yemlemesi', whenLabel: 'Akşam', date: d),
+      TaskItem(title: 'Akşam yemlemesi', whenLabel: 'Akşam', time: '18:00', date: d, repeat: true),
     ]) {
       await _db.insert('tasks', task.toMap());
     }

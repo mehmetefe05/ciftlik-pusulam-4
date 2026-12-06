@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
+import '../logic/notifications.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -11,9 +12,9 @@ import 'animals_screen.dart';
 import 'feed_plan_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
+import 'milk_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
-import 'voice_sheet.dart';
 import 'weight_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -64,6 +65,9 @@ class HomeScreen extends StatelessWidget {
                       _Tile('Yem & Yemleme', 'Stok, rasyon', Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen())),
                       _Tile('Sağlık & Aşı', '${s.pendingVaccines.length} aşı bekliyor', Ic.syringe, C.red, C.redBg,
                           () => _go(context, const HealthScreen())),
+                      if (s.showMilkModule)
+                        _Tile('Süt Takibi', '${fmtNum(_todayMilk(s), decimals: 1)} lt bugün', Ic.milk, C.blue, C.blueBg,
+                            () => _go(context, const MilkScreen())),
                       if (adv) ...[
                         _Tile('Kesim Hesabı', 'Karkas & kâr', Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
                         _Tile('Yıllık Yem Planı', '12 ay, bütçe', Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
@@ -79,19 +83,14 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: FilledButton.icon(
-            onPressed: () => showVoiceSheet(context),
-            icon: const AppIcon(Ic.mic, size: 22, color: C.cream, stroke: 2),
-            label: const Text('Sesle Hızlı Kayıt'),
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-          ),
-        ),
-      ),
+      bottomNavigationBar: const AdSlot(),
     );
   }
+}
+
+double _todayMilk(AppStore s) {
+  final d = toIso(today());
+  return s.milk.where((m) => m.date == d).fold(0.0, (t, m) => t + m.liters);
 }
 
 class _Header extends StatelessWidget {
@@ -359,7 +358,9 @@ class _TodayTasks extends StatefulWidget {
 
 class _TodayTasksState extends State<_TodayTasks> {
   bool _adding = false;
-  String _when = 'Bugün';
+  String _when = 'Sabah';
+  String _customTime = '';
+  bool _repeat = false;
   final _title = TextEditingController();
 
   @override
@@ -368,19 +369,56 @@ class _TodayTasksState extends State<_TodayTasks> {
     super.dispose();
   }
 
+  String _timeFor(AppStore s) => switch (_when) {
+        'Saat' => _customTime,
+        'Bugün' => '',
+        _ => s.slotTime(_when),
+      };
+
+  Future<void> _pickTime() async {
+    final now = TimeOfDay.now();
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _customTime.isEmpty
+          ? now
+          : TimeOfDay(hour: int.parse(_customTime.split(':')[0]), minute: int.parse(_customTime.split(':')[1])),
+      helpText: 'Hatırlatma saati',
+      builder: (ctx, child) => MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
+    );
+    if (picked != null) {
+      setState(() {
+        _when = 'Saat';
+        _customTime = '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+      });
+    }
+  }
+
   Future<void> _add() async {
+    final s = StoreScope.read(context);
     final t = _title.text.trim();
     if (t.isEmpty) return;
-    await StoreScope.read(context).addTask(t, _when);
+    if (_when == 'Saat' && _customTime.isEmpty) {
+      await _pickTime();
+      if (_customTime.isEmpty) return;
+    }
+    final time = _timeFor(s);
+    if (time.isNotEmpty && s.notificationsOn) await Notifier.requestPermission();
+    await s.addTask(t, _when, time: time, repeat: _repeat);
     _title.clear();
-    setState(() => _adding = false);
+    if (mounted) {
+      setState(() {
+        _adding = false;
+        _repeat = false;
+      });
+      if (time.isNotEmpty && s.notificationsOn) showSnack(context, 'Saat $time\'da hatırlatılacak');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final list = s.todayTasks;
-    final done = list.where((t) => t.done).length;
+    final done = list.where(s.taskDoneToday).length;
     return AppCard(
       padding: const EdgeInsets.fromLTRB(14, 10, 8, 8),
       child: Column(
@@ -404,28 +442,64 @@ class _TodayTasksState extends State<_TodayTasks> {
           ),
           if (_adding) ...[
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _title,
-                    autofocus: true,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _add(),
-                    decoration: const InputDecoration(hintText: 'Örn. Ahırı temizle'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                FilledButton(onPressed: _add, style: FilledButton.styleFrom(minimumSize: const Size(72, 52)), child: const Text('Ekle')),
-              ],
+            TextField(
+              controller: _title,
+              autofocus: true,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _add(),
+              decoration: const InputDecoration(hintText: 'Örn. Ahırı temizle'),
             ),
             const SizedBox(height: 8),
-            ChoiceRow<String>(
-              options: const [('Sabah', 'Sabah'), ('Öğle', 'Öğle'), ('Akşam', 'Akşam'), ('Bugün', 'Bugün')],
-              selected: _when,
-              height: 40,
-              onSelect: (v) => setState(() => _when = v),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final slot in ['Sabah', 'Öğle', 'Akşam'])
+                  ChoiceChip(
+                    label: Text('$slot ${s.slotTime(slot)}'),
+                    selected: _when == slot,
+                    showCheckmark: false,
+                    selectedColor: C.green,
+                    backgroundColor: Colors.white,
+                    side: const BorderSide(color: C.border),
+                    labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _when == slot ? C.cream : C.ink2),
+                    onSelected: (_) => setState(() => _when = slot),
+                  ),
+                ChoiceChip(
+                  avatar: Icon(Icons.schedule, size: 18, color: _when == 'Saat' ? C.cream : C.ink2),
+                  label: Text(_customTime.isEmpty ? 'Saat seç' : _customTime),
+                  selected: _when == 'Saat',
+                  showCheckmark: false,
+                  selectedColor: C.green,
+                  backgroundColor: Colors.white,
+                  side: const BorderSide(color: C.border),
+                  labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _when == 'Saat' ? C.cream : C.ink2),
+                  onSelected: (_) => _pickTime(),
+                ),
+                ChoiceChip(
+                  label: const Text('Saatsiz'),
+                  selected: _when == 'Bugün',
+                  showCheckmark: false,
+                  selectedColor: C.green,
+                  backgroundColor: Colors.white,
+                  side: const BorderSide(color: C.border),
+                  labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _when == 'Bugün' ? C.cream : C.ink2),
+                  onSelected: (_) => setState(() => _when = 'Bugün'),
+                ),
+              ],
             ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _repeat,
+              onChanged: (v) => setState(() => _repeat = v),
+              title: const Text('Her gün tekrarla', style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            FilledButton(onPressed: _add, child: const Text('İşi Ekle')),
+            if (!s.notificationsOn)
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Text('Bildirimler kapalı. Ayarlar\'dan açabilirsiniz.', style: TextStyle(fontSize: 12, color: C.muted)),
+              ),
             const SizedBox(height: 4),
           ],
           const SizedBox(height: 4),
@@ -434,56 +508,77 @@ class _TodayTasksState extends State<_TodayTasks> {
               padding: EdgeInsets.symmetric(vertical: 14),
               child: Text('Bugün için iş yok. + ile ekleyin.', textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
             ),
-          for (final t in list)
-            Row(
-              children: [
-                Expanded(
-                  child: InkWell(
-                    onTap: () => s.toggleTask(t),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: t.done ? C.green : Colors.white,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: t.done ? C.green : const Color(0xFFB9B09C), width: 2),
-                            ),
-                            child: t.done ? const Icon(Icons.check, size: 18, color: Colors.white) : null,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(t.title,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                      color: t.done ? const Color(0xFF8A8473) : C.ink,
-                                      decoration: t.done ? TextDecoration.lineThrough : null,
-                                    )),
-                                Text(t.whenLabel, style: const TextStyle(fontSize: 12, color: C.muted)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'İşi sil',
-                  onPressed: () => s.deleteTask(t),
-                  icon: const AppIcon(Ic.trash, size: 20, color: Color(0xFF8A8473)),
-                ),
-              ],
-            ),
+          for (final t in list) _taskRow(s, t),
         ],
       ),
+    );
+  }
+
+  Widget _taskRow(AppStore s, TaskItem t) {
+    final isDone = s.taskDoneToday(t);
+    final sub = [
+      if (t.time.isNotEmpty) t.time,
+      if (t.whenLabel != 'Saat' && t.whenLabel != 'Bugün') t.whenLabel,
+      if (t.repeat) 'Her gün',
+    ].join(' · ');
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: () => s.toggleTask(t),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: isDone ? C.green : Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: isDone ? C.green : const Color(0xFFB9B09C), width: 2),
+                    ),
+                    child: isDone ? const Icon(Icons.check, size: 18, color: Colors.white) : null,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(t.title,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: isDone ? const Color(0xFF8A8473) : C.ink,
+                              decoration: isDone ? TextDecoration.lineThrough : null,
+                            )),
+                        if (sub.isNotEmpty)
+                          Row(
+                            children: [
+                              if (t.time.isNotEmpty && s.notificationsOn) ...[
+                                const AppIcon(Ic.bell, size: 13, color: C.muted, stroke: 2),
+                                const SizedBox(width: 4),
+                              ],
+                              Text(sub, style: const TextStyle(fontSize: 12, color: C.muted)),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: 'İşi sil',
+          onPressed: () async {
+            final ok = !t.repeat || await confirm(context, title: 'İşi sil', message: '"${t.title}" her gün tekrarlanıyor. Tamamen silinsin mi?', ok: 'Sil', danger: true);
+            if (ok) await s.deleteTask(t);
+          },
+          icon: const AppIcon(Ic.trash, size: 20, color: Color(0xFF8A8473)),
+        ),
+      ],
     );
   }
 }

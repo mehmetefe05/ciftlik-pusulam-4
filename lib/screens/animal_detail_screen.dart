@@ -10,6 +10,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_form_screen.dart';
 import 'health_screen.dart';
+import 'milk_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
 
@@ -69,11 +70,10 @@ class _IdentityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = animal;
-    String age = '';
-    if (a.birthDate != null) {
-      final months = (daysBetween(fromIso(a.birthDate!), today()) / 30.4).floor();
-      age = months >= 24 ? ' · ${months ~/ 12} yaş' : ' · $months aylık';
-    }
+    final s = StoreScope.of(context);
+    final at = ageText(a.birthDate);
+    final age = at == null ? '' : ' · $at';
+    final cls = ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a));
     final statusText = a.isActive ? a.groupName : 'Arşiv · ${AnimalStatus.label(a.status)}';
     return AppCard(
       padding: EdgeInsets.zero,
@@ -93,7 +93,12 @@ class _IdentityCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(a.tag, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Row(
+                    children: [
+                      Flexible(child: Text(a.tag, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
+                      if (cls != null) ...[const SizedBox(width: 6), Pill(cls, bg: C.rustBg, fg: C.rust)],
+                    ],
+                  ),
                   const SizedBox(height: 2),
                   Text('${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${a.sex}$age',
                       style: const TextStyle(fontSize: 13, color: C.muted)),
@@ -187,6 +192,18 @@ class _GeneralTab extends StatelessWidget {
           StatTile(label: 'Çiftlikte', value: '${s.daysOnFarm(a)} gün', valueSize: 16, icon: Ic.flag, iconColor: C.amber),
           StatTile(label: 'Giriş ağırlığı', value: a.entryWeight == null ? '—' : fmtKg(a.entryWeight!), valueSize: 16),
           StatTile(label: 'Anne küpe no', value: a.motherTag.isEmpty ? '—' : a.motherTag, valueSize: 16),
+          StatTile(
+            label: 'Yaş',
+            value: ageText(a.birthDate) ?? 'Doğum tarihi yok',
+            valueSize: 16,
+            icon: Ic.calendar,
+            iconColor: C.olive,
+          ),
+          StatTile(
+            label: 'Yaş sınıfı · amaç',
+            value: '${ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ?? '—'} · ${Purpose.label(a.purpose)}',
+            valueSize: 15,
+          ),
         ]),
         if (a.notes.isNotEmpty) ...[
           const SizedBox(height: 12),
@@ -197,6 +214,34 @@ class _GeneralTab extends StatelessWidget {
                 const Text('Notlar', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
                 Text(a.notes, style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4)),
+              ],
+            ),
+          ),
+        ],
+        if (a.isActive && a.sex == 'Dişi') ...[
+          const SizedBox(height: 12),
+          AppCard(
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => MilkScreen(initialSpecies: a.species))),
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                const IconTile(Ic.milk, fg: C.blue, bg: C.blueBg, box: 44, size: 24),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Süt', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+                      Text(
+                        s.animalDailyMilk(a) == null
+                            ? 'Hayvan bazında süt kaydı yok · girmek için dokunun'
+                            : 'Son 30 gün ortalaması ${fmtNum(s.animalDailyMilk(a)!, decimals: 1)} lt/gün',
+                        style: const TextStyle(fontSize: 12.5, color: C.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right, color: C.muted),
               ],
             ),
           ),

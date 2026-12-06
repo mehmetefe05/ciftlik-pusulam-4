@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -19,6 +20,7 @@ class AnimalsScreen extends StatefulWidget {
 class _AnimalsScreenState extends State<AnimalsScreen> {
   final _query = TextEditingController();
   String _filter = 'all';
+  String? _groupFilter;
   int? _justAdded;
 
   @override
@@ -44,7 +46,8 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
     final q = _query.text.trim().toLowerCase();
     final list = s.animals.where((a) {
       final inFilter = _filter == 'arsiv' ? !a.isActive : a.isActive && (_filter == 'all' || a.species == _filter);
-      return inFilter && (q.isEmpty || a.tag.toLowerCase().contains(q));
+      final inGroup = _filter == 'arsiv' || _groupFilter == null || a.groupName == _groupFilter;
+      return inFilter && inGroup && (q.isEmpty || a.tag.toLowerCase().contains(q));
     }).toList()
       ..sort((a, b) {
         if (a.id == _justAdded) return -1;
@@ -119,6 +122,36 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
               ],
             ),
           ),
+          if (_filter != 'arsiv' && s.groups.length > 1)
+            SizedBox(
+              height: 52,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
+                children: [
+                  for (final g in <String?>[null, ...s.groups])
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        avatar: g == null ? null : Icon(Icons.groups_2_outlined, size: 18, color: _groupFilter == g ? C.green : C.muted),
+                        label: Text(g ?? 'Tüm gruplar'),
+                        selected: _groupFilter == g,
+                        onSelected: (_) => setState(() => _groupFilter = g),
+                        labelStyle: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: _groupFilter == g ? C.green : C.ink2),
+                        selectedColor: C.leafBg,
+                        backgroundColor: Colors.white,
+                        showCheckmark: false,
+                        side: BorderSide(color: _groupFilter == g ? C.green : C.border),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          if (_groupFilter != null && _filter != 'arsiv')
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+              child: Text('${_groupFilter!}: ${list.length} hayvan', style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
+            ),
           Expanded(
             child: list.isEmpty
                 ? Center(
@@ -193,7 +226,12 @@ class _AnimalRow extends StatelessWidget {
                 Text(a.tag, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                 Text(
                   a.isActive
-                      ? '${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${a.sex} · ${a.groupName}'
+                      ? [
+                          ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ??
+                              (a.breed.isEmpty ? Species.label(a.species) : a.breed),
+                          ageText(a.birthDate) ?? a.sex,
+                          a.groupName,
+                        ].join(' · ')
                       : '${AnimalStatus.label(a.status)} · ${fmtIsoDate(a.exitDate)}',
                   style: const TextStyle(fontSize: 13, color: C.muted),
                   maxLines: 1,

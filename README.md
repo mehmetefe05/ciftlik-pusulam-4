@@ -6,15 +6,16 @@ Bütün kayıtlar telefonda tutulur, internet gerekmez.
 ## İçindekiler
 
 - **İlk kurulum:** ad, işletme türü, örnek verilerle deneme ya da boş başlama
-- **Ana ekran:** sürü özeti, uyarılar (aşı, yem bitişi, ilaç arınma), Basit/Gelişmiş mod, bugünün işleri, sesli kayıt
-- **Hayvanlarım:** küpe no ile ekleme/arama, tür filtresi, arşiv
+- **Ana ekran:** sürü özeti, uyarılar (aşı, yem bitişi, ilaç arınma), Basit/Gelişmiş mod, bugünün işleri (saatli, her gün tekrar, telefon bildirimi), reklam alanı
+- **Hayvanlarım:** küpe no ile ekleme/arama, tür ve besleme grubu filtresi, yaş ve yaş sınıfı (buzağı, dana, düve, kuzu, toklu, oğlak…), üretim amacı, arşiv
+- **Süt takibi:** inek, manda, koyun, keçi; hayvan bazında ya da toplu (grup/ahır) giriş, 14 günlük grafik, süt kâr/zarar (yem sonrası süt geliri, litre maliyeti, başabaş fiyatı)
 - **Hayvan detayı:** genel bilgiler, kilo, sağlık, kârlılık (gider ekleme), çıkış kaydı (kesim / satış / ölüm) ve gerçek kesim sonucu
 - **Kilo takibi:** sürü özeti, aylık artış sıralaması, hayvan bazında grafik ve tartım girişi
 - **Sağlık & aşı:** bekleyen aşılar, süren tedaviler, ilaç arınma süreleri, geçmiş
 - **Yem & yemleme:** besleme grupları, rasyon (hayvan başı kg/gün), günlük yemleme (miktar değiştirilebilir, stoktan düşer), stok ekleme
 - **12 aylık yem planı:** yıllık ihtiyaç, eksik ton, satın alma takvimi, bütçe ve fiyat artışı senaryosu
 - **Kesim hesabı:** karkas tahmini, çiftliğe girişten beri yediği yemin tutarı, net kâr aralığı, başabaş fiyatı
-- **Ayarlar:** büyük yazı, gelişmiş mod, varsayılan karkas fiyatı, tüm verileri silme
+- **Ayarlar:** büyük yazı, gelişmiş mod, bildirimler ve Sabah/Öğle/Akşam saatleri, varsayılan karkas fiyatı, tüm verileri silme
 
 > Randıman, soğutma firesi ve kemiksiz et oranları (lib/logic/calc.dart) **örnek değerlerdir**.
 > Yayından önce bilimsel kaynaklarla ve hayvan besleme uzmanlarıyla doğrulanmalıdır.
@@ -32,6 +33,9 @@ Bütün kayıtlar telefonda tutulur, internet gerekmez.
 6. Yeşil tik çıkınca işe tıklayın → en altta **Artifacts** → **ciftlik-pusulam-apk** dosyasını indirin.
 7. Zip'i açın, içindeki `app-release.apk` dosyasını telefona atın ve açın
    (telefon "bilinmeyen kaynak" izni isteyebilir).
+
+**Daha kolayı:** Deponun sağındaki **Releases** bölümünde en üstteki sürümü açın ve `ciftlik-pusulam.apk` dosyasını
+telefonun tarayıcısından doğrudan indirin (zip yok).
 
 Kırmızı çarpı çıkarsa: işe tıklayın, kırmızı adımı açın, hata yazısını kopyalayıp Claude'a yapıştırın.
 

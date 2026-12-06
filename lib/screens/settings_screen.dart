@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
+import '../logic/notifications.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -88,6 +89,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 20),
+          const SectionTitle('Günlük iş hatırlatmaları'),
+          const SizedBox(height: 6),
+          AppCard(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            child: Column(
+              children: [
+                SwitchListTile(
+                  value: s.notificationsOn,
+                  onChanged: (v) async {
+                    if (v) await Notifier.requestPermission();
+                    await s.setSetting('notifications', v ? '1' : '0');
+                    await s.rescheduleNotifications();
+                  },
+                  title: const Text('Bildirim gönder', style: TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: const Text('Saatli işler için telefona hatırlatma gelir'),
+                ),
+                for (final slot in ['Sabah', 'Öğle', 'Akşam']) ...[
+                  const Divider(),
+                  ListTile(
+                    title: Text(slot, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text('"$slot" seçilen işler bu saatte hatırlatılır'),
+                    trailing: OutlinedButton.icon(
+                      onPressed: () async {
+                        final cur = s.slotTime(slot).split(':');
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay(hour: int.tryParse(cur[0]) ?? 7, minute: cur.length > 1 ? int.tryParse(cur[1]) ?? 0 : 0),
+                          builder: (ctx, child) => MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
+                        );
+                        if (picked != null) {
+                          await s.setSlotTime(slot, '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}');
+                        }
+                      },
+                      icon: const Icon(Icons.schedule, size: 18),
+                      label: Text(s.slotTime(slot)),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(100, 44)),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text('Telefonun pil tasarrufu bazı bildirimleri birkaç dakika geciktirebilir.', style: TextStyle(fontSize: 12, color: C.muted)),
           const SizedBox(height: 20),
           const InfoBanner(
             'Bütün kayıtlarınız bu telefonda tutulur, internet gerekmez. '

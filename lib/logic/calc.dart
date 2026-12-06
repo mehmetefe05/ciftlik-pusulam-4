@@ -96,3 +96,64 @@ List<GainBar> monthlyBars(List<Weighing> sorted) {
   }
   return out;
 }
+
+// ------------------------------------------------------------------ Yaş ve yaş sınıfı
+/// Doğum tarihinden yaş metni: "3 aylık", "1 yaş 4 aylık", "5 yaş".
+String? ageText(String? birthIso) {
+  if (birthIso == null || birthIso.isEmpty) return null;
+  final b = fromIso(birthIso);
+  final t = today();
+  var months = (t.year - b.year) * 12 + (t.month - b.month);
+  if (t.day < b.day) months--;
+  if (months < 0) return null;
+  if (months == 0) {
+    final days = daysBetween(b, t);
+    return '$days günlük';
+  }
+  if (months < 12) return '$months aylık';
+  final y = months ~/ 12;
+  final m = months % 12;
+  if (y >= 3 || m == 0) return '$y yaş';
+  return '$y yaş $m aylık';
+}
+
+int? ageMonths(String? birthIso) {
+  if (birthIso == null || birthIso.isEmpty) return null;
+  final b = fromIso(birthIso);
+  final t = today();
+  var months = (t.year - b.year) * 12 + (t.month - b.month);
+  if (t.day < b.day) months--;
+  return months < 0 ? null : months;
+}
+
+/// Yaş ve cinsiyete göre sınıf adı.
+/// Sığır: Uğur F., Sığır Yetiştirme (ÇOMÜ Ziraat Fak.) tanımları — buzağı 0–6 ay, dana 6–12 ay,
+/// düve 12 ay+ doğum yapmamış dişi, inek doğum yapmış dişi, tosun 12 ay+ erkek, boğa damızlık erkek.
+/// Manda, koyun ve keçi için yaygın kullanılan adlandırma (yaklaşık sınırlar).
+/// [calved]: dişi doğum yaptı mı (bilinmiyorsa yaşa göre tahmin edilir).
+String? ageClass(String species, String sex, String? birthIso, {String purpose = '', bool? calved}) {
+  final m = ageMonths(birthIso);
+  if (m == null) return null;
+  final female = sex == 'Dişi';
+  switch (species) {
+    case 'sigir':
+      if (m < 6) return 'Buzağı';
+      if (m < 12) return 'Dana';
+      if (female) return (calved ?? m >= 30) ? 'İnek' : 'Düve';
+      return purpose == 'damizlik' ? 'Boğa' : 'Tosun';
+    case 'manda':
+      if (m < 12) return 'Malak';
+      if (female) return (calved ?? m >= 40) ? 'Manda (inek)' : 'Düve';
+      return purpose == 'damizlik' ? 'Boğa' : 'Tosun';
+    case 'koyun':
+      if (m < 6) return 'Kuzu';
+      if (m < 12) return 'Toklu';
+      if (m < 24) return 'Şişek';
+      return female ? 'Koyun' : 'Koç';
+    case 'keci':
+      if (m < 6) return 'Oğlak';
+      if (m < 12) return 'Çebiç';
+      return female ? 'Keçi' : 'Teke';
+  }
+  return null;
+}
