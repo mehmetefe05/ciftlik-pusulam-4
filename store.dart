@@ -1,0 +1,564 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import '../logic/calc.dart';
+import '../logic/format.dart';
+import 'database.dart';
+import 'models.dart';
+
+/// Uygulamanın tüm verisini tutan ve ekranlara haber veren merkez.
+/// Kayıtlar önce telefondaki veritabanına yazılır, sonra ekranlar yenilenir.
+class AppStore extends ChangeNotifier {
+  final AppDatabase _db = AppDatabase();
+
+  bool ready = false;
+  List<Animal> animals = [];
+  List<Weighing> weighings = [];
+  List<Feed> feeds = [];
+  List<RationItem> rations = [];
+  List<FeedLog> feedLogs = [];
+  List<HealthRecord> health = [];
+  List<Expense> expenses = [];
+  List<TaskItem> tasks = [];
+  Map<String, String> settings = {};
+
+  Future<void> init() async {
+    await _db.open();
+    await _reload();
+    ready = true;
+    notifyListeners();
+  }
+
+  Future<void> _reload() async {
+    animals = (await _db.all('animals', orderBy: 'tag')).map(Animal.fromMap).toList();
+    weighings = (await _db.all('weighings', orderBy: 'date, id')).map(Weighing.fromMap).toList();
+    feeds = (await _db.all('feeds', orderBy: 'id')).map(Feed.fromMap).toList();
+    rations = (await _db.all('ration_items', orderBy: 'id')).map(RationItem.fromMap).toList();
+    feedLogs = (await _db.all('feed_logs', orderBy: 'date, id')).map(FeedLog.fromMap).toList();
+    health = (await _db.all('health_records', orderBy: 'date, id')).map(HealthRecord.fromMap).toList();
+    expenses = (await _db.all('expenses', orderBy: 'date, id')).map(Expense.fromMap).toList();
+    tasks = (await _db.all('tasks', orderBy: 'id DESC')).map(TaskItem.fromMap).toList();
+    settings = {
+      for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
+    };
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- Ayarlar
+  bool get onboarded => settings['onboarded'] == '1';
+  String get farmerName => settings['farmerName'] ?? '';
+  String get farmType => settings['farmType'] ?? FarmType.besi;
+  bool get advancedMode => settings['advanced'] == '1';
+  double get defaultCarcassPrice => parseNum(settings['carcassPrice']) ?? 500;
+
+  Future<void> setSetting(String key, String value) async {
+    await _db.setSetting(key, value);
+    settings[key] = value;
+    notifyListeners();
+  }
+
+  Future<void> completeOnboarding({required String name, required String type, required bool demo}) async {
+    await _db.wipe();
+    await _db.setSetting('farmerName', name);
+    await _db.setSetting('farmType', type);
+    await _db.setSetting('advanced', '0');
+    await _db.setSetting('carcassPrice', '500');
+    if (demo) await _seedDemo();
+    await _db.setSetting('onboarded', '1');
+    await _reload();
+  }
+
+  Future<void> eraseEverything() async {
+    await _db.wipe();
+    await _reload();
+  }
+
+  // ---------------------------------------------------------------- Hayvanlar
+  List<Animal> get activeAnimals => animals.where((a) => a.isActive).toList();
+  List<Animal> get archivedAnimals => animals.where((a) => !a.isActive).toList();
+
+  Animal? animalById(int? id) {
+    for (final a in animals) {
+      if (a.id == id) return a;
+    }
+    return null;
+  }
+
+  Animal? animalByTag(String tag) {
+    final t = tag.trim().toUpperCase();
+    for (final a in animals) {
+      if (a.tag.toUpperCase() == t) return a;
+    }
+    return null;
+  }
+
+  /// Sesli girişte "12 numaralı" gibi kısa numaralar için: küpe sonu eşleşmesi.
+  /// "TR-34-0012" küpesi için "12" söylenmesi yeterli olsun: son sayı grubu karşılaştırılır.
+  Animal? animalByShortNumber(String number) {
+    final wanted = int.tryParse(number);
+    if (wanted == null) return null;
+    final matches = activeAnimals.where((a) {
+      final groups = a.tag.split(RegExp(r'[^0-9]+')).where((s) => s.isNotEmpty).toList();
+      if (groups.isEmpty) return false;
+      return int.tryParse(groups.last) == wanted;
+    }).toList();
+    return matches.length == 1 ? matches.first : null;
+  }
+
+  bool tagExists(String tag, {int? exceptId}) =>
+      animals.any((a) => a.tag.toUpperCase() == tag.trim().toUpperCase() && a.id != exceptId);
+
+  Future<int> addAnimal(Animal a) async {
+    a.tag = a.tag.trim().toUpperCase();
+    final id = await _db.insert('animals', a.toMap());
+    if (a.entryWeight != null && a.entryWeight! > 0) {
+      await _db.insert('weighings', Weighing(animalId: id, date: a.entryDate, kg: a.entryWeight!, note: 'Giriş tartımı').toMap());
+    }
+    await _reload();
+    return id;
+  }
+
+  Future<void> updateAnimal(Animal a) async {
+    await _db.update('animals', a.toMap());
+    await _reload();
+  }
+
+  Future<void> exitAnimal(
+    Animal a, {
+    required String status,
+    required String date,
+    double? carcassKg,
+    double? carcassPrice,
+    double? slaughterFee,
+    double? salePrice,
+    String reason = '',
+  }) async {
+    a
+      ..status = status
+      ..exitDate = date
+      ..carcassKg = carcassKg
+      ..carcassPrice = carcassPrice
+      ..slaughterFee = slaughterFee
+      ..salePrice = salePrice
+      ..exitReason = reason;
+    await updateAnimal(a);
+  }
+
+  Future<void> undoExit(Animal a) async {
+    a
+      ..status = AnimalStatus.aktif
+      ..exitDate = null
+      ..carcassKg = null
+      ..carcassPrice = null
+      ..slaughterFee = null
+      ..salePrice = null
+      ..exitReason = '';
+    await updateAnimal(a);
+  }
+
+  int countBySpecies(String species) => activeAnimals.where((a) => a.species == species).length;
+
+  // ---------------------------------------------------------------- Tartım
+  List<Weighing> weighingsOf(int animalId) {
+    final list = weighings.where((w) => w.animalId == animalId).toList();
+    list.sort((a, b) {
+      final c = a.date.compareTo(b.date);
+      return c != 0 ? c : (a.id ?? 0).compareTo(b.id ?? 0);
+    });
+    return list;
+  }
+
+  double? lastWeight(Animal a) {
+    final w = weighingsOf(a.id!);
+    if (w.isNotEmpty) return w.last.kg;
+    return a.entryWeight;
+  }
+
+  GrowthStats? growth(Animal a) => growthOf(weighingsOf(a.id!));
+
+  Future<void> addWeighing(int animalId, String date, double kg, {String note = ''}) async {
+    await _db.insert('weighings', Weighing(animalId: animalId, date: date, kg: kg, note: note).toMap());
+    await _reload();
+  }
+
+  Future<void> deleteWeighing(Weighing w) async {
+    await _db.delete('weighings', w.id!);
+    await _reload();
+  }
+
+  // ---------------------------------------------------------------- Gruplar ve rasyon
+  List<String> get groups {
+    final set = <String>{...activeAnimals.map((a) => a.groupName), ...rations.map((r) => r.groupName)};
+    final list = set.where((g) => g.trim().isNotEmpty).toList()..sort();
+    return list;
+  }
+
+  List<Animal> animalsInGroup(String g) => activeAnimals.where((a) => a.groupName == g).toList();
+
+  Feed? feedById(int id) {
+    for (final f in feeds) {
+      if (f.id == id) return f;
+    }
+    return null;
+  }
+
+  List<RationItem> rationOf(String g) =>
+      rations.where((r) => r.groupName == g && feedById(r.feedId) != null).toList();
+
+  double rationKgPerHead(String g) => rationOf(g).fold(0.0, (s, r) => s + r.kgPerHead);
+
+  double rationCostPerHead(String g) =>
+      rationOf(g).fold(0.0, (s, r) => s + r.kgPerHead * (feedById(r.feedId)?.pricePerKg ?? 0.0));
+
+  Future<void> setRation(String g, int feedId, double kgPerHead) async {
+    RationItem? existing;
+    for (final r in rations) {
+      if (r.groupName == g && r.feedId == feedId) existing = r;
+    }
+    if (kgPerHead <= 0) {
+      if (existing != null) await _db.delete('ration_items', existing.id!);
+    } else if (existing != null) {
+      existing.kgPerHead = kgPerHead;
+      await _db.update('ration_items', existing.toMap());
+    } else {
+      await _db.insert('ration_items', RationItem(groupName: g, feedId: feedId, kgPerHead: kgPerHead).toMap());
+    }
+    await _reload();
+  }
+
+  /// Bir yemin tüm gruplardaki günlük toplam kullanımı (kg).
+  double dailyUseKg(int feedId) {
+    var total = 0.0;
+    for (final r in rations.where((r) => r.feedId == feedId)) {
+      total += r.kgPerHead * animalsInGroup(r.groupName).length;
+    }
+    return total;
+  }
+
+  /// Stok kaç gün yeter? Kullanım yoksa null.
+  int? daysLeft(Feed f) {
+    final use = dailyUseKg(f.id!);
+    if (use <= 0) return null;
+    return (f.stockKg / use).floor();
+  }
+
+  double get dailyFeedCost {
+    var total = 0.0;
+    for (final g in groups) {
+      total += rationCostPerHead(g) * animalsInGroup(g).length;
+    }
+    return total;
+  }
+
+  /// Rasyona göre bu hayvanın çiftlikteki süresince yediği yemin tahmini tutarı.
+  double estimatedFeedCost(Animal a) {
+    final end = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
+    final days = math.max(0, daysBetween(fromIso(a.entryDate), end));
+    return rationCostPerHead(a.groupName) * days;
+  }
+
+  int daysOnFarm(Animal a) {
+    final end = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
+    return math.max(0, daysBetween(fromIso(a.entryDate), end));
+  }
+
+  // ---------------------------------------------------------------- Yem stoğu ve yemleme
+  Future<void> addStock({required String name, required double kg, required double price, required String icon}) async {
+    Feed? existing;
+    for (final f in feeds) {
+      if (f.name.toLowerCase() == name.toLowerCase()) existing = f;
+    }
+    if (existing != null) {
+      existing
+        ..stockKg += kg
+        ..pricePerKg = price > 0 ? price : existing.pricePerKg;
+      await _db.update('feeds', existing.toMap());
+    } else {
+      await _db.insert('feeds', Feed(name: name, stockKg: kg, pricePerKg: price, icon: icon).toMap());
+    }
+    await _reload();
+  }
+
+  Future<void> updateFeed(Feed f) async {
+    await _db.update('feeds', f.toMap());
+    await _reload();
+  }
+
+  List<FeedLog> groupLogsOn(String g, String date) =>
+      feedLogs.where((l) => l.groupName == g && l.date == date && l.animalId == null).toList();
+
+  bool fedToday(String g) => groupLogsOn(g, toIso(today())).isNotEmpty;
+
+  /// Gruba bugün verilen yemi kaydeder ve stoktan düşer. kgByFeed: feedId -> verilen toplam kg.
+  Future<void> feedGroup(String g, Map<int, double> kgByFeed, {required Map<int, double> planned}) async {
+    final date = toIso(today());
+    for (final entry in kgByFeed.entries) {
+      final f = feedById(entry.key);
+      if (f == null || entry.value <= 0) continue;
+      final give = math.min(entry.value, f.stockKg);
+      if (give <= 0) continue;
+      final plan = planned[entry.key] ?? 0.0;
+      await _db.insert(
+        'feed_logs',
+        FeedLog(
+          date: date,
+          groupName: g,
+          feedId: f.id!,
+          kg: give,
+          cost: give * f.pricePerKg,
+          planned: (entry.value - plan).abs() < 0.05,
+        ).toMap(),
+      );
+      f.stockKg -= give;
+      await _db.update('feeds', f.toMap());
+    }
+    await _reload();
+  }
+
+  Future<void> undoGroupFeeding(String g) async {
+    for (final l in groupLogsOn(g, toIso(today()))) {
+      final f = feedById(l.feedId);
+      if (f != null) {
+        f.stockKg += l.kg;
+        await _db.update('feeds', f.toMap());
+      }
+      await _db.delete('feed_logs', l.id!);
+    }
+    await _reload();
+  }
+
+  /// Tek hayvana verilen yem (ör. sesli kayıt).
+  Future<void> feedSingle(Animal a, Feed f, double kg) async {
+    final give = math.min(kg, f.stockKg);
+    await _db.insert(
+      'feed_logs',
+      FeedLog(
+        date: toIso(today()),
+        groupName: a.groupName,
+        animalId: a.id,
+        feedId: f.id!,
+        kg: give,
+        cost: give * f.pricePerKg,
+        planned: false,
+      ).toMap(),
+    );
+    f.stockKg -= give;
+    await _db.update('feeds', f.toMap());
+    await _reload();
+  }
+
+  // ---------------------------------------------------------------- Sağlık
+  List<HealthRecord> healthOf(int animalId) => health.where((h) => h.animalId == animalId).toList();
+
+  List<HealthRecord> get pendingVaccines => health
+      .where((h) => h.type == HealthType.asi && !h.done && (animalById(h.animalId)?.isActive ?? false))
+      .toList()
+    ..sort((a, b) => a.date.compareTo(b.date));
+
+  List<HealthRecord> get ongoingTreatments =>
+      health.where((h) => h.type == HealthType.tedavi && h.ongoing && (animalById(h.animalId)?.isActive ?? false)).toList();
+
+  List<HealthRecord> get activeWithdrawals {
+    final t = toIso(today());
+    return health
+        .where((h) =>
+            h.withdrawalEnd != null &&
+            h.withdrawalEnd!.compareTo(t) >= 0 &&
+            (animalById(h.animalId)?.isActive ?? false))
+        .toList()
+      ..sort((a, b) => a.withdrawalEnd!.compareTo(b.withdrawalEnd!));
+  }
+
+  HealthRecord? withdrawalFor(int animalId) {
+    for (final h in activeWithdrawals) {
+      if (h.animalId == animalId) return h;
+    }
+    return null;
+  }
+
+  Future<void> addHealth(HealthRecord h) async {
+    await _db.insert('health_records', h.toMap());
+    await _reload();
+  }
+
+  Future<void> updateHealth(HealthRecord h) async {
+    await _db.update('health_records', h.toMap());
+    await _reload();
+  }
+
+  // ---------------------------------------------------------------- Giderler ve kârlılık
+  List<Expense> expensesOf(int animalId) => expenses.where((e) => e.animalId == animalId).toList();
+
+  Future<void> addExpense(Expense e) async {
+    await _db.insert('expenses', e.toMap());
+    await _reload();
+  }
+
+  Future<void> deleteExpense(Expense e) async {
+    await _db.delete('expenses', e.id!);
+    await _reload();
+  }
+
+  /// Sağlık kayıtlarındaki masraflar + elle girilen giderler (yem hariç).
+  double otherCostsOf(Animal a) {
+    final manual = expensesOf(a.id!).fold(0.0, (s, e) => s + e.amount);
+    final vet = healthOf(a.id!).fold(0.0, (s, h) => s + h.cost);
+    return manual + vet;
+  }
+
+  double totalCostOf(Animal a) => (a.buyPrice ?? 0.0) + estimatedFeedCost(a) + otherCostsOf(a);
+
+  // ---------------------------------------------------------------- Günlük işler
+  List<TaskItem> get todayTasks {
+    final t = toIso(today());
+    return tasks.where((x) => x.date == t).toList();
+  }
+
+  Future<void> addTask(String title, String whenLabel) async {
+    await _db.insert('tasks', TaskItem(title: title, whenLabel: whenLabel, date: toIso(today())).toMap());
+    await _reload();
+  }
+
+  Future<void> toggleTask(TaskItem t) async {
+    t.done = !t.done;
+    await _db.update('tasks', t.toMap());
+    await _reload();
+  }
+
+  Future<void> deleteTask(TaskItem t) async {
+    await _db.delete('tasks', t.id!);
+    await _reload();
+  }
+
+  // ---------------------------------------------------------------- Uyarılar
+  List<String> get alerts {
+    final out = <String>[];
+    final soon = toIso(today().add(const Duration(days: 3)));
+    final dueVaccines = pendingVaccines.where((h) => h.date.compareTo(soon) <= 0).length;
+    if (dueVaccines > 0) out.add('$dueVaccines hayvanın aşı zamanı yaklaşıyor');
+    for (final f in feeds) {
+      final d = daysLeft(f);
+      if (d != null && d < 15) out.add('${f.name} stoğu $d gün sonra bitiyor');
+    }
+    if (activeWithdrawals.isNotEmpty) out.add('${activeWithdrawals.length} hayvan ilaç arınma süresinde');
+    return out;
+  }
+
+  // ---------------------------------------------------------------- Örnek veri
+  Future<void> _seedDemo() async {
+    final t = today();
+    String ago(int d) => toIso(t.subtract(Duration(days: d)));
+    String ahead(int d) => toIso(t.add(Duration(days: d)));
+
+    final feedIds = <String, int>{};
+    for (final f in [
+      Feed(name: 'Arpa', stockKg: 2000, pricePerKg: 11, icon: 'arpa'),
+      Feed(name: 'Mısır silajı', stockKg: 8000, pricePerKg: 3, icon: 'silaj'),
+      Feed(name: 'Yonca', stockKg: 3000, pricePerKg: 9, icon: 'yonca'),
+      Feed(name: 'Saman', stockKg: 4000, pricePerKg: 4, icon: 'saman'),
+    ]) {
+      feedIds[f.name] = await _db.insert('feeds', f.toMap());
+    }
+
+    Future<int> animal(Animal a, List<double> kgs, List<int> daysAgo) async {
+      final id = await _db.insert('animals', a.toMap());
+      for (var i = 0; i < kgs.length; i++) {
+        await _db.insert('weighings', Weighing(animalId: id, date: ago(daysAgo[i]), kg: kgs[i]).toMap());
+      }
+      return id;
+    }
+
+    const steps = [116, 86, 56, 26, 0];
+    const besi = 'Besi Grubu A';
+    final a452 = await animal(
+      Animal(tag: 'TR-34-0452', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), entryWeight: 320, buyPrice: 90000, groupName: besi, notes: 'Pazardan alındı. İlk hafta iştahsızdı, sonra düzeldi.'),
+      [320, 361, 405, 448, 485], steps);
+    final a453 = await animal(
+      Animal(tag: 'TR-34-0453', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), entryWeight: 310, buyPrice: 86000, groupName: besi),
+      [310, 348, 386, 425, 462], steps);
+    await animal(
+      Animal(tag: 'TR-34-0455', species: Species.sigir, breed: 'Montofon', sex: 'Erkek', entryDate: ago(116), entryWeight: 295, buyPrice: 80000, groupName: besi),
+      [295, 325, 352, 384, 409], steps);
+    await animal(
+      Animal(tag: 'TR-34-0458', species: Species.sigir, breed: 'Yerli kara', sex: 'Erkek', entryDate: ago(116), entryWeight: 240, buyPrice: 62000, groupName: besi),
+      [240, 262, 281, 303, 320], steps);
+    final a461 = await animal(
+      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), entryWeight: 590, buyPrice: 110000, groupName: 'Sağmal'),
+      [590, 600, 610], [116, 56, 0]);
+    final a1120 = await animal(
+      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), entryWeight: 52, buyPrice: 7000, groupName: 'Koyunlar'),
+      [52, 54, 55, 57, 58], steps);
+    final a1121 = await animal(
+      Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 18, buyPrice: 4000, groupName: 'Koyunlar'),
+      [18, 21.5, 24.6, 28, 31], steps);
+    await animal(
+      Animal(tag: 'TR-05-1124', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 17, buyPrice: 3800, groupName: 'Koyunlar'),
+      [17, 19.8, 22.9, 25.5, 28], steps);
+    await animal(
+      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), entryWeight: 48, buyPrice: 6500, groupName: 'Keçiler'),
+      [48, 50, 52], [116, 56, 0]);
+    await animal(
+      Animal(tag: 'TR-34-0440', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(240), entryWeight: 330, buyPrice: 88000, groupName: besi,
+          status: AnimalStatus.kesildi, exitDate: ago(33), carcassKg: 286, carcassPrice: 500, slaughterFee: 2500),
+      [330, 420, 512], [240, 120, 34]);
+
+    final rationPlan = <String, Map<String, double>>{
+      besi: {'Arpa': 3.5, 'Mısır silajı': 12, 'Yonca': 2.5, 'Saman': 2},
+      'Sağmal': {'Arpa': 5, 'Mısır silajı': 18, 'Yonca': 4, 'Saman': 2},
+      'Koyunlar': {'Arpa': 0.5, 'Yonca': 0.8, 'Saman': 0.6},
+      'Keçiler': {'Arpa': 0.4, 'Yonca': 0.9, 'Saman': 0.5},
+    };
+    for (final g in rationPlan.entries) {
+      for (final item in g.value.entries) {
+        await _db.insert('ration_items', RationItem(groupName: g.key, feedId: feedIds[item.key]!, kgPerHead: item.value).toMap());
+      }
+    }
+
+    for (final h in [
+      HealthRecord(animalId: a452, type: HealthType.asi, name: 'Şap aşısı', date: ahead(1)),
+      HealthRecord(animalId: a453, type: HealthType.asi, name: 'Şap aşısı', date: ahead(1)),
+      HealthRecord(animalId: a1120, type: HealthType.asi, name: 'Çiçek aşısı', date: ahead(3)),
+      HealthRecord(animalId: a452, type: HealthType.asi, name: 'İç-dış parazit', date: ago(108), done: true, cost: 400),
+      HealthRecord(animalId: a461, type: HealthType.tedavi, name: 'Mastitis (sol ön çeyrek)', treatment: 'Veterinerin uyguladığı tedavi', date: ago(3), ongoing: true, withdrawalEnd: ahead(4), withdrawalType: 'Süt', cost: 850),
+      HealthRecord(animalId: a1121, type: HealthType.tedavi, name: 'Topallık', treatment: 'Tırnak bakımı ve ağrı kesici', date: ago(5), withdrawalEnd: ahead(2), withdrawalType: 'Et', cost: 300),
+    ]) {
+      await _db.insert('health_records', h.toMap());
+    }
+
+    for (final e in [
+      Expense(animalId: a452, category: 'Veteriner', amount: 850, date: ago(100)),
+      Expense(animalId: a452, category: 'Nakliye', amount: 1500, date: ago(116)),
+      Expense(animalId: a452, category: 'İşçilik', amount: 3000, date: ago(30)),
+    ]) {
+      await _db.insert('expenses', e.toMap());
+    }
+
+    final d = toIso(t);
+    for (final task in [
+      TaskItem(title: 'Sabah yemlemesi', whenLabel: 'Sabah', date: d, done: true),
+      TaskItem(title: 'Tartım günü: TR-34-0452', whenLabel: 'Öğle', date: d),
+      TaskItem(title: 'Yonca siparişi ver', whenLabel: 'Bugün', date: d),
+      TaskItem(title: 'Akşam yemlemesi', whenLabel: 'Akşam', date: d),
+    ]) {
+      await _db.insert('tasks', task.toMap());
+    }
+  }
+}
+
+/// Mağazayı widget ağacına verir; değişiklikte ekranlar yeniden çizilir.
+class StoreScope extends InheritedNotifier<AppStore> {
+  const StoreScope({super.key, required AppStore store, required super.child}) : super(notifier: store);
+
+  static AppStore of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<StoreScope>();
+    assert(scope != null, 'StoreScope bulunamadı');
+    return scope!.notifier!;
+  }
+
+  /// Yeniden çizime abone olmadan erişim (buton olaylarında).
+  static AppStore read(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<StoreScope>();
+    return scope!.notifier!;
+  }
+}

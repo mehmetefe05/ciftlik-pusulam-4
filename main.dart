@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import 'data/store.dart';
+import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'ui/theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final store = AppStore();
+  Object? startupError;
+  try {
+    await store.init();
+  } catch (e) {
+    startupError = e;
+  }
+  runApp(CiftlikPusulamApp(store: store, startupError: startupError));
+}
+
+class CiftlikPusulamApp extends StatelessWidget {
+  final AppStore store;
+  final Object? startupError;
+  const CiftlikPusulamApp({super.key, required this.store, this.startupError});
+
+  @override
+  Widget build(BuildContext context) {
+    return StoreScope(
+      store: store,
+      child: Builder(
+        builder: (context) {
+          final s = StoreScope.of(context);
+          final big = s.settings['bigText'] == '1';
+          return MaterialApp(
+            title: 'Çiftlik Pusulam',
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(),
+            locale: const Locale('tr'),
+            supportedLocales: const [Locale('tr'), Locale('en')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            builder: (context, child) {
+              final mq = MediaQuery.of(context);
+              return MediaQuery(
+                data: mq.copyWith(textScaler: big ? const TextScaler.linear(1.15) : mq.textScaler),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+            home: startupError != null
+                ? _StartupError(error: startupError!)
+                : (s.onboarded ? const HomeScreen() : const OnboardingScreen()),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _StartupError extends StatelessWidget {
+  final Object error;
+  const _StartupError({required this.error});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Uygulama açılırken bir sorun oldu.', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 12),
+              Text('$error', style: const TextStyle(color: C.muted)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

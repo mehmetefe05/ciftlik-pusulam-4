@@ -1,0 +1,525 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import 'icons.dart';
+import 'theme.dart';
+
+class AppCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final Color color;
+  final Color borderColor;
+  final double borderWidth;
+  final VoidCallback? onTap;
+
+  const AppCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(14),
+    this.color = C.card,
+    this.borderColor = C.border,
+    this.borderWidth = 1,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16);
+    return Material(
+      color: color,
+      shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: borderColor, width: borderWidth)),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(padding: padding, child: child),
+      ),
+    );
+  }
+}
+
+class SectionTitle extends StatelessWidget {
+  final String text;
+  final Widget? trailing;
+  const SectionTitle(this.text, {super.key, this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 6, bottom: 2),
+      child: Row(
+        children: [
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+          if (trailing != null) trailing!,
+        ],
+      ),
+    );
+  }
+}
+
+class StatTile extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color valueColor;
+  final String? icon;
+  final Color iconColor;
+  final double valueSize;
+
+  const StatTile({
+    super.key,
+    required this.label,
+    required this.value,
+    this.valueColor = C.ink,
+    this.icon,
+    this.iconColor = C.green,
+    this.valueSize = 19,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (icon != null) ...[AppIcon(icon!, size: 22, color: iconColor), const SizedBox(height: 6)],
+          Text(label, style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 2),
+          Text(value, style: TextStyle(fontSize: valueSize, fontWeight: FontWeight.w800, color: valueColor)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Büyük, dokunması kolay seçim düğmeleri (tek seçim).
+class ChoiceRow<T> extends StatelessWidget {
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelect;
+  final double height;
+  final bool wrap;
+
+  const ChoiceRow({super.key, required this.options, required this.selected, required this.onSelect, this.height = 48, this.wrap = false});
+
+  Widget _chip(T value, String label, {bool expand = true}) {
+    final on = value == selected;
+    final child = Material(
+      color: on ? C.leafBg : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: on ? C.green : C.border, width: 2),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => onSelect(value),
+        child: Container(
+          height: height,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          alignment: Alignment.center,
+          child: Text(label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: on ? C.green : C.ink)),
+        ),
+      ),
+    );
+    return Semantics(selected: on, button: true, child: child);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (wrap) {
+      return Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [for (final o in options) _chip(o.$1, o.$2, expand: false)],
+      );
+    }
+    return Row(
+      children: [
+        for (var i = 0; i < options.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(child: _chip(options[i].$1, options[i].$2)),
+        ],
+      ],
+    );
+  }
+}
+
+class RoundIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onTap;
+  final String tooltip;
+  final bool primary;
+  final double size;
+
+  const RoundIconButton({super.key, required this.icon, required this.onTap, required this.tooltip, this.primary = false, this.size = 48});
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: primary ? C.green : C.sand,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Icon(icon, color: primary ? C.cream : C.ink, size: 24, semanticLabel: tooltip),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum BannerKind { warn, ok, error, info }
+
+class InfoBanner extends StatelessWidget {
+  final String text;
+  final BannerKind kind;
+  final String? icon;
+  final Widget? trailing;
+
+  const InfoBanner(this.text, {super.key, this.kind = BannerKind.warn, this.icon, this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, border, fg) = switch (kind) {
+      BannerKind.warn => (C.warnBg, C.warnBorder, C.warnInk),
+      BannerKind.ok => (C.leafBg, C.leafBorder, C.green),
+      BannerKind.error => (C.redBg, const Color(0xFFE5BDBD), C.red),
+      BannerKind.info => (C.blueBg, const Color(0xFFC4DCE6), C.blue),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14), border: Border.all(color: border)),
+      child: Row(
+        children: [
+          AppIcon(icon ?? Ic.info, size: 22, color: fg),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text, style: TextStyle(fontSize: 13.5, color: fg, fontWeight: FontWeight.w600, height: 1.35))),
+          if (trailing != null) trailing!,
+        ],
+      ),
+    );
+  }
+}
+
+class Bar extends StatelessWidget {
+  final double fraction;
+  final Color color;
+  final double height;
+  final Color background;
+  const Bar({super.key, required this.fraction, required this.color, this.height = 10, this.background = C.line});
+
+  @override
+  Widget build(BuildContext context) {
+    final f = fraction.isNaN ? 0.0 : fraction.clamp(0.0, 1.0);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(99),
+      child: Container(
+        height: height,
+        color: background,
+        alignment: Alignment.centerLeft,
+        child: FractionallySizedBox(widthFactor: f, child: Container(color: color)),
+      ),
+    );
+  }
+}
+
+/// Yan yana renkli parçalardan oluşan çubuk (oranların toplamı 1'i geçmemeli).
+class SegmentBar extends StatelessWidget {
+  final List<(double, Color)> segments;
+  final double height;
+  final Color background;
+  const SegmentBar({super.key, required this.segments, this.height = 14, this.background = C.line});
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = <Widget>[];
+    var used = 0;
+    for (final seg in segments) {
+      final flex = (seg.$1.isNaN ? 0.0 : seg.$1.clamp(0.0, 1.0) * 1000).round();
+      if (flex <= 0) continue;
+      used += flex;
+      parts.add(Expanded(flex: flex, child: ColoredBox(color: seg.$2)));
+    }
+    if (used < 1000) parts.add(Expanded(flex: 1000 - used, child: ColoredBox(color: background)));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(99),
+      child: SizedBox(height: height, child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: parts)),
+    );
+  }
+}
+
+/// Etiketli büyük metin kutusu.
+class Field extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final String? hint;
+  final bool number;
+  final bool upper;
+  final String? error;
+  final ValueChanged<String>? onChanged;
+  final Widget? suffix;
+  final TextInputAction action;
+
+  const Field({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.hint,
+    this.number = false,
+    this.upper = false,
+    this.error,
+    this.onChanged,
+    this.suffix,
+    this.action = TextInputAction.next,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        TextField(
+          controller: controller,
+          onChanged: onChanged,
+          textInputAction: action,
+          keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+          textCapitalization: upper ? TextCapitalization.characters : TextCapitalization.sentences,
+          inputFormatters: number ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))] : null,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          decoration: InputDecoration(hintText: hint, errorText: error, suffixIcon: suffix),
+        ),
+      ],
+    );
+  }
+}
+
+/// Alttan açılan pencere (klavye açılınca yukarı kayar).
+Future<T?> showAppSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
+                  IconButton(
+                    tooltip: 'Kapat',
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon: const Icon(Icons.close),
+                    style: IconButton.styleFrom(backgroundColor: C.sand, minimumSize: const Size(44, 44)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              builder(ctx),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+void showSnack(BuildContext context, String message) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(message, style: const TextStyle(fontSize: 15))));
+}
+
+Future<bool> confirm(BuildContext context, {required String title, required String message, String ok = 'Evet', bool danger = false}) async {
+  final r = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(title),
+      content: Text(message, style: const TextStyle(fontSize: 15)),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: danger ? C.red : C.green, minimumSize: const Size(80, 46)),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(ok),
+        ),
+      ],
+    ),
+  );
+  return r ?? false;
+}
+
+class Pill extends StatelessWidget {
+  final String text;
+  final Color bg;
+  final Color fg;
+  const Pill(this.text, {super.key, this.bg = C.leafBg, this.fg = C.green});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
+      child: Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg)),
+    );
+  }
+}
+
+class KeyValueRow extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color valueColor;
+  final bool bold;
+  const KeyValueRow(this.label, this.value, {super.key, this.valueColor = C.ink, this.bold = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(label,
+                style: TextStyle(fontSize: bold ? 15 : 14, color: bold ? C.ink : C.muted, fontWeight: bold ? FontWeight.w700 : FontWeight.w500)),
+          ),
+          Text(value, style: TextStyle(fontSize: bold ? 17 : 14.5, fontWeight: FontWeight.w800, color: valueColor)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Basit sütun grafik (aylık artış gibi).
+class SimpleBars extends StatelessWidget {
+  final List<(String, double)> bars;
+  final String Function(double) valueText;
+  final double height;
+  const SimpleBars({super.key, required this.bars, required this.valueText, this.height = 130});
+
+  @override
+  Widget build(BuildContext context) {
+    if (bars.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 16),
+        child: Text('Grafik için en az iki tartım gerekli.', style: TextStyle(color: C.muted)),
+      );
+    }
+    final maxV = bars.map((b) => b.$2).fold<double>(0, (a, b) => b > a ? b : a);
+    return SizedBox(
+      height: height,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          for (var i = 0; i < bars.length; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(valueText(bars[i].$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    Container(
+                      height: maxV <= 0 ? 6 : (bars[i].$2.clamp(0, maxV) / maxV * (height - 50)).clamp(6, height - 50).toDouble(),
+                      constraints: const BoxConstraints(maxWidth: 44),
+                      decoration: BoxDecoration(
+                        color: i == bars.length - 1 ? C.green : C.leaf,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(8), bottom: Radius.circular(3)),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(bars[i].$1, style: const TextStyle(fontSize: 12, color: C.muted, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Kilo gelişim çizgi grafiği.
+class LineChart extends StatelessWidget {
+  final List<double> values;
+  final double? target;
+  final double height;
+  const LineChart({super.key, required this.values, this.target, this.height = 150});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(painter: _LinePainter(values, target)),
+    );
+  }
+}
+
+class _LinePainter extends CustomPainter {
+  final List<double> values;
+  final double? target;
+  _LinePainter(this.values, this.target);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (values.isEmpty) return;
+    var lo = values.reduce((a, b) => a < b ? a : b);
+    var hi = values.reduce((a, b) => a > b ? a : b);
+    if (target != null) hi = hi > target! ? hi : target!;
+    final pad = (hi - lo) * 0.1 + 1;
+    lo -= pad;
+    hi += pad;
+    double x(int i) => values.length == 1 ? size.width / 2 : 10 + i * (size.width - 20) / (values.length - 1);
+    double y(double v) => size.height - 10 - (v - lo) / (hi - lo) * (size.height - 20);
+
+    if (target != null) {
+      final tp = Paint()
+        ..color = C.gold
+        ..strokeWidth = 1.5;
+      final ty = y(target!);
+      for (double dx = 0; dx < size.width; dx += 9) {
+        canvas.drawLine(Offset(dx, ty), Offset(dx + 5, ty), tp);
+      }
+    }
+    final line = Paint()
+      ..color = C.green
+      ..strokeWidth = 3
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    final path = Path()..moveTo(x(0), y(values[0]));
+    for (var i = 1; i < values.length; i++) {
+      path.lineTo(x(i), y(values[i]));
+    }
+    canvas.drawPath(path, line);
+    final fill = Paint()..color = Colors.white;
+    final ring = Paint()
+      ..color = C.green
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5;
+    for (var i = 0; i < values.length; i++) {
+      canvas.drawCircle(Offset(x(i), y(values[i])), 4.5, fill);
+      canvas.drawCircle(Offset(x(i), y(values[i])), 4.5, ring);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LinePainter old) => old.values != values || old.target != target;
+}

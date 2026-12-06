@@ -1,0 +1,158 @@
+import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
+
+/// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
+class AppDatabase {
+  static const _name = 'ciftlik_pusulam.db';
+  static const _version = 1;
+
+  Database? _db;
+
+  Database get db {
+    final d = _db;
+    if (d == null) throw StateError('Veritabanı açılmadı');
+    return d;
+  }
+
+  Future<void> open() async {
+    final dir = await getDatabasesPath();
+    _db = await openDatabase(
+      p.join(dir, _name),
+      version: _version,
+      onConfigure: (db) async => db.execute('PRAGMA foreign_keys = ON'),
+      onCreate: (db, version) async {
+        final batch = db.batch();
+        batch.execute('''
+          CREATE TABLE animals (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            tag TEXT NOT NULL UNIQUE,
+            species TEXT NOT NULL,
+            breed TEXT NOT NULL DEFAULT '',
+            sex TEXT NOT NULL DEFAULT 'Erkek',
+            birth_date TEXT,
+            entry_date TEXT NOT NULL,
+            entry_weight REAL,
+            buy_price REAL,
+            group_name TEXT NOT NULL DEFAULT 'Grupsuz',
+            mother_tag TEXT NOT NULL DEFAULT '',
+            notes TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'aktif',
+            exit_date TEXT,
+            carcass_kg REAL,
+            carcass_price REAL,
+            slaughter_fee REAL,
+            sale_price REAL,
+            exit_reason TEXT NOT NULL DEFAULT ''
+          )''');
+        batch.execute('''
+          CREATE TABLE weighings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
+            date TEXT NOT NULL,
+            kg REAL NOT NULL,
+            note TEXT NOT NULL DEFAULT ''
+          )''');
+        batch.execute('''
+          CREATE TABLE feeds (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE,
+            stock_kg REAL NOT NULL DEFAULT 0,
+            price_per_kg REAL NOT NULL DEFAULT 0,
+            icon TEXT NOT NULL DEFAULT 'cuval'
+          )''');
+        batch.execute('''
+          CREATE TABLE ration_items (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            group_name TEXT NOT NULL,
+            feed_id INTEGER NOT NULL REFERENCES feeds(id) ON DELETE CASCADE,
+            kg_per_head REAL NOT NULL,
+            UNIQUE(group_name, feed_id)
+          )''');
+        batch.execute('''
+          CREATE TABLE feed_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            date TEXT NOT NULL,
+            group_name TEXT NOT NULL DEFAULT '',
+            animal_id INTEGER,
+            feed_id INTEGER NOT NULL REFERENCES feeds(id) ON DELETE CASCADE,
+            kg REAL NOT NULL,
+            cost REAL NOT NULL DEFAULT 0,
+            planned INTEGER NOT NULL DEFAULT 1
+          )''');
+        batch.execute('''
+          CREATE TABLE health_records (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
+            type TEXT NOT NULL,
+            name TEXT NOT NULL DEFAULT '',
+            date TEXT NOT NULL,
+            done INTEGER NOT NULL DEFAULT 0,
+            ongoing INTEGER NOT NULL DEFAULT 0,
+            treatment TEXT NOT NULL DEFAULT '',
+            withdrawal_end TEXT,
+            withdrawal_type TEXT NOT NULL DEFAULT '',
+            cost REAL NOT NULL DEFAULT 0
+          )''');
+        batch.execute('''
+          CREATE TABLE expenses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
+            category TEXT NOT NULL,
+            amount REAL NOT NULL,
+            date TEXT NOT NULL
+          )''');
+        batch.execute('''
+          CREATE TABLE tasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            when_label TEXT NOT NULL DEFAULT 'Bugün',
+            date TEXT NOT NULL,
+            done INTEGER NOT NULL DEFAULT 0
+          )''');
+        batch.execute('''
+          CREATE TABLE settings (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+          )''');
+        await batch.commit(noResult: true);
+      },
+    );
+  }
+
+  Future<List<Map<String, Object?>>> all(String table, {String? orderBy}) =>
+      db.query(table, orderBy: orderBy);
+
+  Future<int> insert(String table, Map<String, Object?> values) {
+    final v = Map<String, Object?>.from(values)..remove('id');
+    return db.insert(table, v);
+  }
+
+  Future<int> update(String table, Map<String, Object?> values) {
+    final id = values['id'];
+    final v = Map<String, Object?>.from(values)..remove('id');
+    return db.update(table, v, where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<int> delete(String table, int id) => db.delete(table, where: 'id = ?', whereArgs: [id]);
+
+  Future<void> setSetting(String key, String value) =>
+      db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+
+  Future<void> wipe() async {
+    final batch = db.batch();
+    for (final t in [
+      'feed_logs',
+      'ration_items',
+      'weighings',
+      'health_records',
+      'expenses',
+      'tasks',
+      'animals',
+      'feeds',
+      'settings',
+    ]) {
+      batch.delete(t);
+    }
+    await batch.commit(noResult: true);
+  }
+}

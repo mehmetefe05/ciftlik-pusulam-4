@@ -1,0 +1,49 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
+
+      - name: Java kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Flutter kur
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Android dosyalarını oluştur
+        run: |
+          flutter --version
+          flutter create --platforms=android --org com.ciftlikpusulam --project-name ciftlik_pusulam .
+          rm -rf test
+          python3 tool/patch_android.py
+
+      - name: Paketleri indir
+        run: flutter pub get
+
+      - name: Kod kontrolü (uyarılar derlemeyi durdurmaz)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        continue-on-error: true
+
+      - name: APK derle
+        run: flutter build apk --release
+
+      - name: APK'yı indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: ciftlik-pusulam-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
