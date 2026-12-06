@@ -14,3 +14,7 @@ linux/
 macos/
 windows/
 web/
+
+# İmza anahtarı depoya girmez
+*.jks
+*.keystore

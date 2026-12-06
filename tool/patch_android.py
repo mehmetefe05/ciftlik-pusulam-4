@@ -5,6 +5,8 @@
 - flutter_local_notifications'ın istediği Java kütüphane uyumluluğunu (desugaring) açar.
 Birden fazla çalıştırılsa da aynı satırları iki kez eklemez.
 """
+import base64
+import os
 import pathlib
 import re
 import sys
@@ -48,6 +50,31 @@ if gradle.exists():
             sys.exit("build.gradle.kts icinde compileOptions bulunamadi.")
     if "desugar_jdk_libs" not in g:
         g += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+    # Sabit imza: her derleme aynı anahtarla imzalanırsa yeni sürüm eskisinin üzerine kurulabilir.
+    # GitHub sunucusu her seferinde yeni bir "debug" anahtarı üretir; onunla imzalanan APK güncellenemez.
+    # Anahtar ve parolası depoda değil, GitHub Secrets'ta durur (KEYSTORE_BASE64, KEYSTORE_PASSWORD).
+    ks_b64 = os.environ.get("KEYSTORE_BASE64", "").strip()
+    ks_pw = os.environ.get("KEYSTORE_PASSWORD", "").strip()
+    if ks_b64 and ks_pw and 'create("release")' not in g:
+        pathlib.Path("android/app/upload.jks").write_bytes(base64.b64decode(ks_b64))
+        signing = (
+            "    signingConfigs {\n"
+            "        create(\"release\") {\n"
+            "            storeFile = file(\"upload.jks\")\n"
+            "            storePassword = System.getenv(\"KEYSTORE_PASSWORD\")\n"
+            "            keyAlias = \"ciftlik\"\n"
+            "            keyPassword = System.getenv(\"KEYSTORE_PASSWORD\")\n"
+            "        }\n"
+            "    }\n\n"
+            "    buildTypes {"
+        )
+        g, n = re.subn(r"\n    buildTypes \{", lambda m: "\n" + signing, g, count=1)
+        if n == 0:
+            sys.exit("build.gradle.kts icinde buildTypes bulunamadi.")
+        g = g.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
+        print("Sabit imza anahtari kullaniliyor.")
+    elif not ks_b64:
+        print("UYARI: KEYSTORE_BASE64 yok; APK gecici anahtarla imzalanacak ve eski surumun uzerine kurulamayacak.")
     gradle.write_text(g, encoding="utf-8")
     print("build.gradle.kts guncellendi.")
 else:

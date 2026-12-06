@@ -28,6 +28,10 @@ jobs:
           cache: true
 
       - name: Android dosyalarını oluştur
+        env:
+          # Sabit imza anahtarı GitHub > Settings > Secrets and variables > Actions altında saklanır.
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           flutter --version
           flutter create --platforms=android --org com.ciftlikpusulam --project-name ciftlik_pusulam .
@@ -45,6 +49,8 @@ jobs:
 
       - name: APK derle
         shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: flutter build apk --release 2>&1 | tee -a derleme.log
 
       - name: APK'yı indirilebilir yap
