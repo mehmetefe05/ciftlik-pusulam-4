@@ -323,7 +323,7 @@ class _HealthFormState extends State<_HealthForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoiceRow<String>(
-          options: const [(HealthType.asi, HealthType.label(HealthType.asi)), (HealthType.tedavi, HealthType.label(HealthType.tedavi)), (HealthType.muayene, HealthType.label(HealthType.muayene))],
+          options: [(HealthType.asi, HealthType.label(HealthType.asi)), (HealthType.tedavi, HealthType.label(HealthType.tedavi)), (HealthType.muayene, HealthType.label(HealthType.muayene))],
           selected: _type,
           onSelect: (v) => setState(() => _type = v),
         ),

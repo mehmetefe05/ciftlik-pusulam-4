@@ -164,7 +164,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           Text(t('Üretim amacı'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           ChoiceRow<String>(
-            options: const [(Purpose.besi, Purpose.label(Purpose.besi)), (Purpose.sut, Purpose.label(Purpose.sut)), (Purpose.damizlik, Purpose.label(Purpose.damizlik))],
+            options: [(Purpose.besi, Purpose.label(Purpose.besi)), (Purpose.sut, Purpose.label(Purpose.sut)), (Purpose.damizlik, Purpose.label(Purpose.damizlik))],
             selected: _purpose,
             onSelect: (v) => setState(() => _purpose = v),
           ),
