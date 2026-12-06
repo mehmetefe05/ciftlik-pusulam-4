@@ -5,6 +5,7 @@ import '../data/store.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/notifications.dart';
+import '../logic/online.dart';
 import '../logic/region.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -51,6 +52,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  /// true: çevir, false: olduğu gibi bırak, null: vazgeç
+  Future<bool?> _askConvert(String from, String to) {
+    final r = Online.rate(from, to);
+    final rateText = r >= 1 ? '1 $from = ${fmtNum(r, decimals: 2)} $to' : '1 $to = ${fmtNum(1 / r, decimals: 2)} $from';
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('Tutarlar çevrilsin mi?')),
+        content: Text(tf(
+          'Kayıtlı tutarlarınız (alış ve satış fiyatları, yem fiyatları, giderler) {from} cinsinden. Yeni para birimine ({to}) çevrilsin mi?\n\nKur: {rate} ({src})',
+          {
+            'from': from,
+            'to': to,
+            'rate': rateText,
+            'src': '${Online.fxLive ? t('Avrupa Merkez Bankası') : t('uygulamadaki kur')}, ${fmtIsoDate(Online.fxDate)}',
+          },
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(t('Vazgeç'))),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(t('Olduğu gibi bırak'))),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(t('Çevir'))),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
@@ -65,6 +92,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           RegionPicker(
             selected: s.regionCode,
             onSelect: (code) async {
+              if (code == s.regionCode) return;
+              final from = Region.current.currencyCode;
+              final to = Region.byCode(code).currencyCode;
+              if (from != to && s.hasMoneyData) {
+                final convert = await _askConvert(from, to);
+                if (convert == null) return; // vazgeçti
+                if (convert) await s.convertAllMoney(from, to);
+              }
               await s.setSetting('region', code);
               // Para birimi değişince varsayılan fiyat alanını tazele
               final p = s.defaultCarcassPrice;
@@ -73,6 +108,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 6),
           Text(t('Bölge seçilince dil, para birimi, sayı ve tarih biçimi değişir.'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
+          const SizedBox(height: 12),
+          _OnlineCard(store: s),
           const SizedBox(height: 20),
 
           Field(
@@ -102,11 +139,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (n != null && n > 0) s.setSetting('carcassPrice', n.toString());
             },
           ),
-          if (Region.current.carcassPrice != null) ...[
+          if (Region.carcass != null) ...[
             const SizedBox(height: 6),
             Text(
               tf('{region} için başlangıç değeri: {p}/kg (yakın tarihli piyasa ortalaması). Kendi aldığınız fiyatı yazın.',
-                  {'region': Region.current.name, 'p': fmtMoneyExact(Region.current.carcassPrice!)}),
+                  {'region': Region.current.name, 'p': fmtMoneyExact(Region.carcass!)}),
               style: const TextStyle(fontSize: 12, color: C.muted),
             ),
           ],
@@ -189,6 +226,64 @@ class _SettingsScreenState extends State<SettingsScreen> {
             'Çiftlik Pusulam 0.4\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// İnternetten gelen kur ve bölge fiyatlarının durumu, elle güncelleme düğmesi.
+class _OnlineCard extends StatelessWidget {
+  final AppStore store;
+  const _OnlineCard({required this.store});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = store;
+    final at = s.onlineUpdatedAt == null ? null : DateTime.tryParse(s.onlineUpdatedAt!);
+    final src = Online.priceSources[s.regionCode];
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(at == null ? Icons.cloud_off_outlined : Icons.cloud_done_outlined, color: at == null ? C.muted : C.green),
+              const SizedBox(width: 8),
+              Expanded(child: Text(t('Güncel fiyat ve kur'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            at == null
+                ? t('Henüz internetten güncellenmedi; uygulamadaki değerler kullanılıyor. İnternet açıkken uygulama kendisi günceller.')
+                : tf('Son güncelleme: {date}. İnternet açıkken günde iki kez kendiliğinden yenilenir.', {'date': '${fmtDate(at)} ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}'}),
+            style: const TextStyle(fontSize: 12.5, color: C.ink2, height: 1.35),
+          ),
+          const SizedBox(height: 6),
+          if (Region.carcass != null)
+            Text('• ${tf('Karkas: {p}/kg', {'p': fmtMoneyExact(Region.carcass!)})}${src?['carcass'] == null ? '' : ' — ${src!['carcass']}'}',
+                style: const TextStyle(fontSize: 12.5, color: C.muted)),
+          if (Region.milk != null)
+            Text('• ${tf('İnek sütü: {p}/litre', {'p': fmtMoneyExact(Region.milk!)})}${src?['milk'] == null ? '' : ' — ${src!['milk']}'}',
+                style: const TextStyle(fontSize: 12.5, color: C.muted)),
+          Text('• ${tf('Döviz kuru: {src}, {date}', {'src': t('Avrupa Merkez Bankası'), 'date': fmtIsoDate(Online.fxDate)})}',
+              style: const TextStyle(fontSize: 12.5, color: C.muted)),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: s.refreshing
+                ? null
+                : () async {
+                    final ok = await s.refreshOnline(force: true);
+                    if (context.mounted) {
+                      showSnack(context, ok ? t('Fiyatlar ve kur güncellendi.') : t('İnternete bağlanılamadı. Kayıtlı değerler kullanılmaya devam ediyor.'));
+                    }
+                  },
+            icon: s.refreshing
+                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.refresh),
+            label: Text(t('Şimdi güncelle')),
           ),
         ],
       ),

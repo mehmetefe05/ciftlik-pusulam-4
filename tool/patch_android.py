@@ -18,7 +18,7 @@ if not manifest.exists():
 text = manifest.read_text(encoding="utf-8")
 text = re.sub(r'android:label="[^"]*"', 'android:label="Çiftlik Pusulam"', text, count=1)
 
-for perm in ("android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"):
+for perm in ("android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"):
     line = f'<uses-permission android:name="{perm}"/>'
     if perm not in text:
         text = re.sub(r"(<manifest[^>]*>)", r"\1\n    " + line, text, count=1)

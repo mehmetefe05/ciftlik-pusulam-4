@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'online.dart';
+
 /// Bölge: dil, para birimi, sayı ve tarih biçimi, küpe numarası örneği.
 /// Bölge seçilince uygulama otomatik olarak o bölgenin diline ve biçimlerine geçer.
 class RegionInfo {
@@ -8,6 +10,7 @@ class RegionInfo {
   final String lang; // tr | en | de | es | pt
   final Locale locale;
   final String currency; // simge
+  final String currencyCode; // ISO: TRY, EUR…
   final bool currencyBefore; // "R$ 100" mi "100 ₺" mi
   final String groupSep;
   final String decSep;
@@ -23,6 +26,7 @@ class RegionInfo {
     required this.lang,
     required this.locale,
     required this.currency,
+    required this.currencyCode,
     this.currencyBefore = false,
     this.groupSep = '.',
     this.decSep = ',',
@@ -42,6 +46,7 @@ class Region {
       lang: 'tr',
       locale: Locale('tr', 'TR'),
       currency: '₺',
+      currencyCode: 'TRY',
       tagHint: 'TR-34-0000',
       tagNote: 'Resmî küpe numarasını yazın. Uygulama resmî kayıt sisteminin yerine geçmez.',
       milkPrice: 24.30, // Ulusal Süt Konseyi tavsiye fiyatı, 1 Mayıs 2026
@@ -53,6 +58,7 @@ class Region {
       lang: 'de',
       locale: Locale('de', 'DE'),
       currency: '€',
+      currencyCode: 'EUR',
       tagHint: 'DE 0912345678',
       tagNote: 'Offizielle Ohrmarkennummer eingeben. Die App ersetzt nicht das HI-Tier-Register.',
       milkPrice: 0.43, // Erzeugerpreis ~41-43 ct/kg (AMI, Herbst 2026)
@@ -64,6 +70,7 @@ class Region {
       lang: 'es',
       locale: Locale('es', 'ES'),
       currency: '€',
+      currencyCode: 'EUR',
       dateSep: '/',
       tagHint: 'ES012345678901',
       tagNote: 'Escriba el número oficial del crotal. La app no sustituye al registro oficial.',
@@ -76,6 +83,7 @@ class Region {
       lang: 'pt',
       locale: Locale('pt', 'BR'),
       currency: r'R$',
+      currencyCode: 'BRL',
       currencyBefore: true,
       dateSep: '/',
       tagHint: 'BR 123456789012',
@@ -89,6 +97,7 @@ class Region {
       lang: 'en',
       locale: Locale('en', 'GB'),
       currency: '£',
+      currencyCode: 'GBP',
       currencyBefore: true,
       groupSep: ',',
       decSep: '.',
@@ -104,6 +113,7 @@ class Region {
       lang: 'en',
       locale: Locale('en', 'AU'),
       currency: r'A$',
+      currencyCode: 'AUD',
       currencyBefore: true,
       groupSep: ',',
       decSep: '.',
@@ -125,6 +135,12 @@ class Region {
   }
 
   static void set(String? code) => current = byCode(code);
+
+  /// Güncel süt fiyatı: internetten indirilen varsa o, yoksa uygulamadaki değer.
+  static double? get milk => Online.prices[current.code]?['milk'] ?? current.milkPrice;
+
+  /// Güncel karkas fiyatı: internetten indirilen varsa o, yoksa uygulamadaki değer.
+  static double? get carcass => Online.prices[current.code]?['carcass'] ?? current.carcassPrice;
 }
 
 /// Seçili bölgenin para birimi simgesi.
@@ -132,4 +148,4 @@ String get cur => Region.current.currency;
 
 /// Örnek fiyatlar Türkiye için yazıldı (dana karkas 580 ₺/kg). Diğer bölgelerde
 /// o bölgenin karkas fiyatı oranında ölçeklenir; kaba bir başlangıç değeridir.
-double get regionPriceFactor => (Region.current.carcassPrice ?? 580) / 580;
+double get regionPriceFactor => (Region.carcass ?? 580) / 580;

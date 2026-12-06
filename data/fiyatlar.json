@@ -1,0 +1,12 @@
+{
+  "guncelleme": "2026-12-07",
+  "not": "Uygulama internete bağlanınca bu dosyayı okur. Fiyatlar yerel para birimindedir: milk = çiğ inek sütü / litre, carcass = sığır karkas / kg.",
+  "bolgeler": {
+    "TR": {"milk": 24.30, "carcass": 580.09, "milkSource": "Ulusal Süt Konseyi, 1 Mayıs 2026", "carcassSource": "UKON dana karkas, 8 Ekim 2026"},
+    "DE": {"milk": 0.43, "carcass": 6.90, "milkSource": "AMI Erzeugerpreis, Herbst 2026", "carcassSource": "Jungbullen R3, topagrar, Okt 2026"},
+    "ES": {"milk": 0.47, "carcass": 6.45, "milkSource": "MAPA, septiembre 2026", "carcassSource": "Lonja de Salamanca, nov 2026"},
+    "BR": {"milk": 2.62, "carcass": 26.40, "milkSource": "Cepea, outubro 2026", "carcassSource": "Cepea boi gordo, nov 2026"},
+    "GB": {"milk": 0.41, "carcass": 6.44, "milkSource": "Defra farmgate, Oct 2026", "carcassSource": "R4L steer deadweight, Nov 2026"},
+    "AU": {"milk": 0.70, "carcass": 8.73, "milkSource": "Opening prices 2026-27 (estimate)", "carcassSource": "EYCI, Mar 2026"}
+  }
+}

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -6,6 +7,7 @@ import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/notifications.dart';
+import '../logic/online.dart';
 import '../logic/region.dart';
 import 'database.dart';
 import 'models.dart';
@@ -32,6 +34,7 @@ class AppStore extends ChangeNotifier {
     await _reload();
     ready = true;
     notifyListeners();
+    unawaited(refreshOnline());
     try {
       await Notifier.init();
       await rescheduleNotifications();
@@ -54,7 +57,85 @@ class AppStore extends ChangeNotifier {
       for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
     };
     Region.set(settings['region']);
+    Online.loadCached(settings);
     notifyListeners();
+  }
+
+  // ---------------------------------------------------------------- İnternet: kur ve fiyat
+  bool refreshing = false;
+
+  /// En son ne zaman internetten güncellendi (ISO tarih-saat), hiç güncellenmediyse null.
+  String? get onlineUpdatedAt => settings['online_at'];
+
+  /// İnternet varsa güncel kurları ve bölge fiyatlarını indirir. [force] değilse 12 saatte bir dener.
+  Future<bool> refreshOnline({bool force = false}) async {
+    if (refreshing) return false;
+    final last = DateTime.tryParse(settings['online_try'] ?? '');
+    if (!force && last != null && DateTime.now().difference(last).inHours < 12) return false;
+    refreshing = true;
+    notifyListeners();
+    try {
+      final r = await Online.fetch();
+      await _db.setSetting('online_try', DateTime.now().toIso8601String());
+      settings['online_try'] = DateTime.now().toIso8601String();
+      if (r.fx != null) {
+        await _db.setSetting('fx_json', r.fx!);
+        settings['fx_json'] = r.fx!;
+      }
+      if (r.prices != null) {
+        await _db.setSetting('prices_json', r.prices!);
+        settings['prices_json'] = r.prices!;
+      }
+      final ok = r.fx != null || r.prices != null;
+      if (ok) {
+        final now = DateTime.now().toIso8601String();
+        await _db.setSetting('online_at', now);
+        settings['online_at'] = now;
+      }
+      return ok;
+    } finally {
+      refreshing = false;
+      notifyListeners();
+    }
+  }
+
+  /// Kayıtlarda para tutarı var mı? (bölge değişince çevirme sorusu için)
+  bool get hasMoneyData =>
+      animals.any((a) => (a.buyPrice ?? 0) > 0 || (a.salePrice ?? 0) > 0 || (a.carcassPrice ?? 0) > 0) ||
+      feeds.any((f) => f.pricePerKg > 0) ||
+      expenses.isNotEmpty ||
+      health.any((h) => h.cost > 0);
+
+  /// Bütün kayıtlı tutarları [from] para biriminden [to] para birimine çevirir (alış, satış, yem fiyatı, gider…).
+  Future<void> convertAllMoney(String from, String to) async {
+    if (from == to) return;
+    double c(double v) => Online.convert(v, from, to);
+    double? cn(double? v) => v == null ? null : c(v);
+    for (final a in animals) {
+      a
+        ..buyPrice = cn(a.buyPrice)
+        ..salePrice = cn(a.salePrice)
+        ..carcassPrice = cn(a.carcassPrice)
+        ..slaughterFee = cn(a.slaughterFee);
+      await _db.update('animals', a.toMap());
+    }
+    for (final f in feeds) {
+      f.pricePerKg = c(f.pricePerKg);
+      await _db.update('feeds', f.toMap());
+    }
+    for (final l in feedLogs) {
+      l.cost = c(l.cost);
+      await _db.update('feed_logs', l.toMap());
+    }
+    for (final h in health) {
+      h.cost = c(h.cost);
+      await _db.update('health_records', h.toMap());
+    }
+    for (final e in expenses) {
+      e.amount = c(e.amount);
+      await _db.update('expenses', e.toMap());
+    }
+    await _reload();
   }
 
   // ---------------------------------------------------------------- Ayarlar
@@ -66,7 +147,7 @@ class AppStore extends ChangeNotifier {
 
   String get regionCode => Region.current.code;
 
-  double get defaultCarcassPrice => settingNum('carcassPrice') ?? Region.current.carcassPrice ?? 0;
+  double get defaultCarcassPrice => settingNum('carcassPrice') ?? Region.carcass ?? 0;
   bool get notificationsOn => settings['notifications'] != '0';
 
   static const defaultTimes = {'Sabah': '07:00', 'Öğle': '12:30', 'Akşam': '18:00'};
@@ -75,7 +156,7 @@ class AppStore extends ChangeNotifier {
   /// Süt alım fiyatı (₺/litre). İnek için Ulusal Süt Konseyi tavsiye fiyatı (1 Mayıs 2026: 24,30 TL,
   /// %3,6 yağ / %3,2 protein) varsayılan alınır; diğer türlerde kullanıcı kendi fiyatını girer.
   double milkPrice(String species) =>
-      settingNum('milkPrice_$species') ?? (species == Species.sigir ? (Region.current.milkPrice ?? 0) : 0);
+      settingNum('milkPrice_$species') ?? (species == Species.sigir ? (Region.milk ?? 0) : 0);
 
   Future<void> setSetting(String key, String value) async {
     if (key == 'region' && value != settings['region']) {

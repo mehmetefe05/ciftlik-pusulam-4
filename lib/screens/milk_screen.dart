@@ -507,7 +507,7 @@ class _MilkProfitState extends State<_MilkProfit> {
               const SizedBox(height: 8),
               Text(
                 sp == Species.sigir
-                    ? (Region.current.code == 'TR' ? t('İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.') : tf('İnek sütü için varsayılan: bölgenizin yakın tarihli ortalama üretici fiyatı ({p}/litre). Kendi aldığınız fiyatı yazın.', {'p': fmtMoneyExact(Region.current.milkPrice ?? 0)}))
+                    ? (Region.current.code == 'TR' && Region.milk == 24.30 ? t('İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.') : tf('İnek sütü için varsayılan: bölgenizin yakın tarihli ortalama üretici fiyatı ({p}/litre). Kendi aldığınız fiyatı yazın.', {'p': fmtMoneyExact(Region.milk ?? 0)}))
                     : tf('{sp} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.', {'sp': Species.label(sp)}),
                 style: const TextStyle(fontSize: 12, color: C.muted),
               ),
