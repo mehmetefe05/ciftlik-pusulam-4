@@ -173,8 +173,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
     final now = today();
     final todayL = s.litersOn(sp, toIso(now));
     final week = s.litersBetween(sp, now.subtract(const Duration(days: 6)), now);
-    final monthStart = DateTime(now.year, now.month, 1);
-    final month = s.litersBetween(sp, monthStart, now);
+    final year = s.litersBetween(sp, now.subtract(const Duration(days: 364)), now);
     final bars = <(String, double)>[
       for (var i = 13; i >= 0; i--)
         ('${now.subtract(Duration(days: i)).day}', s.litersOn(sp, toIso(now.subtract(Duration(days: i))))),
@@ -194,7 +193,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
             const SizedBox(width: 8),
             Expanded(child: StatTile(label: t('7 gün ort./gün'), value: '${fmtNum(week / 7, decimals: 1)} lt', valueSize: 17)),
             const SizedBox(width: 8),
-            Expanded(child: StatTile(label: t('Bu ay'), value: '${fmtNum(month)} lt', valueSize: 17)),
+            Expanded(child: StatTile(label: t('Son 1 yıl'), value: '${fmtNum(year)} lt', valueSize: 17)),
           ],
         ),
         const SizedBox(height: 12),
@@ -429,7 +428,7 @@ class _MilkProfit extends StatefulWidget {
 }
 
 class _MilkProfitState extends State<_MilkProfit> {
-  int _period = 30; // 7, 30 ya da 0 (bu ay)
+  int _period = 30; // 7, 30 ya da 365 gün
   final _price = TextEditingController();
   final _other = TextEditingController(text: '0');
   String? _priceFor;
@@ -451,7 +450,7 @@ class _MilkProfitState extends State<_MilkProfit> {
       _price.text = p > 0 ? fmtInput(p, decimals: 2) : '';
     }
     final now = today();
-    final days = _period == 0 ? now.day : _period;
+    final days = _period;
     final from = now.subtract(Duration(days: days - 1));
     final liters = s.litersBetween(sp, from, now);
     final price = parseNum(_price.text) ?? 0.0;
@@ -468,7 +467,7 @@ class _MilkProfitState extends State<_MilkProfit> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoiceRow<int>(
-          options: [(7, t('Son 7 gün')), (30, t('Son 30 gün')), (0, t('Bu ay'))],
+          options: [(7, t('Son 7 gün')), (30, t('Son 30 gün')), (365, t('Son 1 yıl'))],
           selected: _period,
           height: 44,
           onSelect: (v) => setState(() => _period = v),
