@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/format.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
@@ -27,10 +28,10 @@ class _HealthScreenState extends State<HealthScreen> {
     final history = s.health.where((h) => (h.type == HealthType.asi && h.done) || (h.type != HealthType.asi && !h.ongoing)).toList()
       ..sort((a, b) => b.date.compareTo(a.date));
     final tabs = [
-      (vaccines.length, 'Aşı bekleyen', C.amber),
-      (treatments.length, 'Tedavide', C.red),
-      (withdrawals.length, 'İlaç arınma', C.blue),
-      (history.length, 'Geçmiş', C.ink2),
+      (vaccines.length, t('Aşı bekleyen'), C.amber),
+      (treatments.length, t('Tedavide'), C.red),
+      (withdrawals.length, t('İlaç arınma'), C.blue),
+      (history.length, t('Geçmiş'), C.ink2),
     ];
     final List<HealthRecord> current = switch (_tab) {
       0 => vaccines,
@@ -41,11 +42,11 @@ class _HealthScreenState extends State<HealthScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Sağlık & Aşı'),
-            Text('Veteriner kayıtları', style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Sağlık & Aşı')),
+            Text(t('Veteriner kayıtları'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -90,17 +91,17 @@ class _HealthScreenState extends State<HealthScreen> {
           ),
           const SizedBox(height: 14),
           if (_tab == 2)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 10),
               child: InfoBanner(
-                'İlaç arınma süresi bitmeden bu hayvanların eti kesime, sütü satışa gönderilmemeli. '
-                'Süreyi veterinerinizin ve ilaç prospektüsünün belirttiği şekilde girin.',
+                t('İlaç arınma süresi bitmeden bu hayvanların eti kesime, sütü satışa gönderilmemeli. Süreyi veterinerinizin ve ilaç prospektüsünün belirttiği şekilde girin.'),
+                
               ),
             ),
           if (current.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 30),
-              child: Text('Bu listede kayıt yok.', textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 15)),
+              child: Text(t('Bu listede kayıt yok.'), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 15)),
             ),
           for (final h in current)
             Padding(
@@ -108,7 +109,7 @@ class _HealthScreenState extends State<HealthScreen> {
               child: HealthRow(record: h, showTag: true, withdrawalView: _tab == 2),
             ),
           const SizedBox(height: 6),
-          const Text('Uygulama teşhis koymaz, ilaç veya doz önermez. Kayıtlar veterinerinizin verdiği bilgilere göre tutulur.',
+          Text(t('Uygulama teşhis koymaz, ilaç veya doz önermez. Kayıtlar veterinerinizin verdiği bilgilere göre tutulur.'),
               style: TextStyle(fontSize: 12, color: C.muted)),
         ],
       ),
@@ -120,7 +121,7 @@ class _HealthScreenState extends State<HealthScreen> {
           child: FilledButton.icon(
             onPressed: s.activeAnimals.isEmpty ? null : () => showHealthForm(context),
             icon: const Icon(Icons.add),
-            label: const Text('Sağlık Kaydı Ekle'),
+            label: Text(t('Sağlık Kaydı Ekle')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), elevation: 3),
           ),
         ),
@@ -155,7 +156,7 @@ class HealthRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text('$left', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: C.red, height: 1)),
-                  const Text('gün', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.red)),
+                  Text(t('gün'), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.red)),
                 ],
               ),
             ),
@@ -165,8 +166,8 @@ class HealthRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                  Text('${h.name} · ${h.withdrawalType} yasağı', style: const TextStyle(fontSize: 13, color: C.muted)),
-                  Text('Bitiş: ${fmtIsoDate(h.withdrawalEnd)}', style: const TextStyle(fontSize: 13, color: C.muted)),
+                  Text(tf('{name} · {type} yasağı', {'name': h.name, 'type': t(h.withdrawalType)}), style: const TextStyle(fontSize: 13, color: C.muted)),
+                  Text(tf('Bitiş: {date}', {'date': fmtIsoDate(h.withdrawalEnd)}), style: const TextStyle(fontSize: 13, color: C.muted)),
                 ],
               ),
             ),
@@ -182,7 +183,7 @@ class HealthRow extends StatelessWidget {
     final fg = pending ? C.amber : (ongoing ? C.red : C.green);
     final subtitle = <String>[
       if (showTag) tag,
-      isVaccine ? (h.done ? '${fmtIsoDate(h.date)} yapıldı' : relativeDay(h.date)) : fmtIsoDate(h.date),
+      isVaccine ? (h.done ? tf('{date} yapıldı', {'date': fmtIsoDate(h.date)}) : relativeDay(h.date)) : fmtIsoDate(h.date),
       if (h.cost > 0) fmtMoney(h.cost),
     ].join(' · ');
 
@@ -216,19 +217,19 @@ class HealthRow extends StatelessWidget {
                     await s.updateHealth(h);
                   },
                   style: FilledButton.styleFrom(minimumSize: const Size(90, 46)),
-                  child: const Text('Yapıldı'),
+                  child: Text(t('Yapıldı')),
                 ),
-              if (isVaccine && h.done) const Icon(Icons.check_circle, color: C.green, semanticLabel: 'Yapıldı'),
-              if (h.type == HealthType.tedavi) Pill(ongoing ? 'Sürüyor' : 'İyileşti', bg: ongoing ? C.redBg : C.leafBg, fg: ongoing ? C.red : C.green),
+              if (isVaccine && h.done) Icon(Icons.check_circle, color: C.green, semanticLabel: t('Yapıldı')),
+              if (h.type == HealthType.tedavi) Pill(ongoing ? t('Sürüyor') : t('İyileşti'), bg: ongoing ? C.redBg : C.leafBg, fg: ongoing ? C.red : C.green),
             ],
           ),
           if (h.treatment.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('Uygulanan: ${h.treatment}', style: const TextStyle(fontSize: 13, color: C.ink2)),
+            Text(tf('Uygulanan: {x}', {'x': h.treatment}), style: const TextStyle(fontSize: 13, color: C.ink2)),
           ],
           if (h.withdrawalEnd != null) ...[
             const SizedBox(height: 4),
-            Text('Arınma (${h.withdrawalType}): ${fmtIsoDate(h.withdrawalEnd)}\'e kadar',
+            Text(tf('Arınma ({type}): {date} tarihine kadar', {'type': t(h.withdrawalType), 'date': fmtIsoDate(h.withdrawalEnd)}),
                 style: const TextStyle(fontSize: 12.5, color: C.blue, fontWeight: FontWeight.w600)),
           ],
           if (ongoing) ...[
@@ -240,7 +241,7 @@ class HealthRow extends StatelessWidget {
                   h.ongoing = false;
                   await s.updateHealth(h);
                 },
-                child: const Text('İyileşti olarak işaretle'),
+                child: Text(t('İyileşti olarak işaretle')),
               ),
             ),
           ],
@@ -251,7 +252,7 @@ class HealthRow extends StatelessWidget {
 }
 
 Future<void> showHealthForm(BuildContext context, {Animal? presetAnimal}) {
-  return showAppSheet<void>(context, title: 'Yeni Sağlık Kaydı', builder: (_) => _HealthForm(presetAnimal: presetAnimal));
+  return showAppSheet<void>(context, title: t('Yeni Sağlık Kaydı'), builder: (_) => _HealthForm(presetAnimal: presetAnimal));
 }
 
 class _HealthForm extends StatefulWidget {
@@ -290,11 +291,11 @@ class _HealthFormState extends State<_HealthForm> {
   Future<void> _save() async {
     final s = StoreScope.read(context);
     if (_animalId == null) {
-      setState(() => _error = 'Hayvanı seçin.');
+      setState(() => _error = t('Hayvanı seçin.'));
       return;
     }
     if (_name.text.trim().isEmpty) {
-      setState(() => _error = _type == HealthType.asi ? 'Aşı adını yazın.' : 'Veterinerin teşhisini/notunu yazın.');
+      setState(() => _error = _type == HealthType.asi ? t('Aşı adını yazın.') : t('Veterinerin teşhisini/notunu yazın.'));
       return;
     }
     final days = parseNum(_days.text)?.round() ?? 0;
@@ -322,18 +323,18 @@ class _HealthFormState extends State<_HealthForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoiceRow<String>(
-          options: const [(HealthType.asi, 'Aşı'), (HealthType.tedavi, 'Tedavi'), (HealthType.muayene, 'Muayene')],
+          options: const [(HealthType.asi, HealthType.label(HealthType.asi)), (HealthType.tedavi, HealthType.label(HealthType.tedavi)), (HealthType.muayene, HealthType.label(HealthType.muayene))],
           selected: _type,
           onSelect: (v) => setState(() => _type = v),
         ),
         const SizedBox(height: 12),
         if (widget.presetAnimal == null) ...[
-          const Text('Hayvan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(t('Hayvan'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           DropdownButtonFormField<int>(
             value: _animalId,
             isExpanded: true,
-            hint: const Text('Küpe no seçin'),
+            hint: Text(t('Küpe no seçin')),
             items: [
               for (final a in animals)
                 DropdownMenuItem(value: a.id, child: Text('${a.tag} · ${a.breed.isEmpty ? Species.label(a.species) : a.breed}')),
@@ -343,13 +344,13 @@ class _HealthFormState extends State<_HealthForm> {
           const SizedBox(height: 12),
         ],
         Field(
-          label: _type == HealthType.asi ? 'Aşı adı' : (_type == HealthType.tedavi ? 'Veterinerin teşhisi' : 'Muayene notu'),
+          label: _type == HealthType.asi ? t('Aşı adı') : (_type == HealthType.tedavi ? t('Veterinerin teşhisi') : t('Muayene notu')),
           controller: _name,
-          hint: _type == HealthType.asi ? 'Şap aşısı' : '',
+          hint: _type == HealthType.asi ? t('Şap aşısı') : '',
         ),
         const SizedBox(height: 12),
         DateField(
-          label: _type == HealthType.asi ? 'Aşı tarihi' : 'Tarih',
+          label: _type == HealthType.asi ? t('Aşı tarihi') : t('Tarih'),
           value: _date,
           firstDate: DateTime(2000),
           lastDate: DateTime(2100),
@@ -359,29 +360,29 @@ class _HealthFormState extends State<_HealthForm> {
         ),
         if (_type != HealthType.asi) ...[
           const SizedBox(height: 12),
-          Field(label: 'Uygulanan tedavi (veterinerden)', controller: _treatment),
+          Field(label: t('Uygulanan tedavi (veterinerden)'), controller: _treatment),
           const SizedBox(height: 12),
-          const Text('İlaç arınma süresi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(t('İlaç arınma süresi'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           ChoiceRow<String>(
-            options: const [('', 'Yok'), ('Et', 'Et'), ('Süt', 'Süt'), ('Et ve süt', 'Et + süt')],
+            options: [('', t('Yok')), ('Et', t('Et')), ('Süt', t('Süt')), ('Et ve süt', t('Et + süt'))],
             selected: _withdrawalType,
             height: 44,
             onSelect: (v) => setState(() => _withdrawalType = v),
           ),
           if (_withdrawalType.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Field(label: 'Kaç gün? (veterinerin söylediği)', controller: _days, number: true, hint: 'Örn. 7'),
+            Field(label: t('Kaç gün? (veterinerin söylediği)'), controller: _days, number: true, hint: t('Örn. 7')),
           ],
         ],
         const SizedBox(height: 12),
-        Field(label: 'Masraf ($cur, isteğe bağlı)', controller: _cost, number: true),
+        Field(label: tf('Masraf ({cur}, isteğe bağlı)', {'cur': cur}), controller: _cost, number: true),
         if (_error != null) ...[
           const SizedBox(height: 8),
           Text(_error!, style: const TextStyle(color: C.red, fontWeight: FontWeight.w600)),
         ],
         const SizedBox(height: 14),
-        FilledButton(onPressed: _save, child: const Text('Kaydet')),
+        FilledButton(onPressed: _save, child: Text(t('Kaydet'))),
       ],
     );
   }

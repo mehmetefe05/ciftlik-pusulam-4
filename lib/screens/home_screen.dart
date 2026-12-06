@@ -27,7 +27,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
-    final adv = s.advancedMode;
     final alerts = s.alerts;
     final species = Species.all.where((sp) => s.countBySpecies(sp) > 0).toList();
 
@@ -69,13 +68,12 @@ class HomeScreen extends StatelessWidget {
                       if (s.showMilkModule)
                         _Tile(t('Süt Takibi'), tf('{n} lt bugün', {'n': fmtNum(_todayMilk(s), decimals: 1)}), Ic.milk, C.blue, C.blueBg,
                             () => _go(context, const MilkScreen())),
-                      if (adv) ...[
-                        _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
-                        _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
-                      ],
+                      _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
+                      _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
                     ],
                   ),
-                  if (adv) ...[const SizedBox(height: 12), const _ProfitCard()],
+                  const SizedBox(height: 12),
+                  const _ProfitCard(),
                   const SizedBox(height: 12),
                   const _TodayTasks(),
                 ],
@@ -101,7 +99,6 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
-    final adv = s.advancedMode;
     final name = s.farmerName;
     return Container(
       color: C.green,
@@ -136,54 +133,10 @@ class _Header extends StatelessWidget {
             child: Stack(
               children: [
                 Positioned.fill(child: SvgPicture.string(farmLandscapeSvg, fit: BoxFit.cover, alignment: Alignment.bottomCenter)),
-                Positioned(
-                  left: 20,
-                  top: 4,
-                  child: Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(color: C.greenDark, borderRadius: BorderRadius.circular(12)),
-                    child: Row(
-                      children: [
-                        _ModeButton(t('Basit'), !adv, () => s.setSetting('advanced', '0')),
-                        const SizedBox(width: 3),
-                        _ModeButton(t('Gelişmiş'), adv, () => s.setSetting('advanced', '1')),
-                      ],
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ModeButton extends StatelessWidget {
-  final String label;
-  final bool on;
-  final VoidCallback onTap;
-  const _ModeButton(this.label, this.on, this.onTap);
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: on,
-      button: true,
-      child: Material(
-        color: on ? C.cream : Colors.transparent,
-        borderRadius: BorderRadius.circular(9),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(9),
-          onTap: onTap,
-          child: Container(
-            height: 40,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            alignment: Alignment.center,
-            child: Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: on ? C.green : C.mint)),
-          ),
-        ),
       ),
     );
   }

@@ -42,6 +42,9 @@ String fmtNum(num value, {int decimals = 0}) {
 
 String fmtKg(num value) => '${fmtNum(value, decimals: 1)} kg';
 
+/// "+12,5 kg" / "−3 kg"
+String fmtSignedKg(num value, {int decimals = 1}) => '${value >= 0 ? '+' : ''}${fmtNum(value, decimals: decimals)} kg';
+
 String fmtTon(num kg) => '${fmtNum(kg / 1000, decimals: 1)} ${t('ton')}';
 
 String fmtMoney(num value) {
@@ -50,6 +53,14 @@ String fmtMoney(num value) {
   final n = fmtNum(value.abs().round());
   final s = r.currencyBefore ? '${r.currency}$n' : '$n ${r.currency}';
   return negative ? '−$s' : s;
+}
+
+/// Kuruşlu para: "24,30 ₺", "£0.41"
+String fmtMoneyExact(num value, {int decimals = 2}) {
+  final r = Region.current;
+  final n = fmtNum(value.abs(), decimals: decimals);
+  final s = r.currencyBefore ? '${r.currency}$n' : '$n ${r.currency}';
+  return value < 0 ? '−$s' : s;
 }
 
 String fmtSignedMoney(num value) => value >= 0 ? '+${fmtMoney(value)}' : fmtMoney(value);

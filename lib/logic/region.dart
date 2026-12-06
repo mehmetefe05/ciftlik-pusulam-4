@@ -45,7 +45,7 @@ class Region {
       tagHint: 'TR-34-0000',
       tagNote: 'Resmî küpe numarasını yazın. Uygulama resmî kayıt sisteminin yerine geçmez.',
       milkPrice: 24.30, // Ulusal Süt Konseyi tavsiye fiyatı, 1 Mayıs 2026
-      carcassPrice: 500, // örnek değer
+      carcassPrice: 580, // UKON dana karkas, 8 Ekim 2026
     ),
     RegionInfo(
       code: 'DE',
@@ -55,6 +55,8 @@ class Region {
       currency: '€',
       tagHint: 'DE 0912345678',
       tagNote: 'Offizielle Ohrmarkennummer eingeben. Die App ersetzt nicht das HI-Tier-Register.',
+      milkPrice: 0.43, // Erzeugerpreis ~41-43 ct/kg (AMI, Herbst 2026)
+      carcassPrice: 6.90, // Jungbullen R3 knapp unter 7 €/kg SG (topagrar, Okt 2026)
     ),
     RegionInfo(
       code: 'ES',
@@ -65,6 +67,8 @@ class Region {
       dateSep: '/',
       tagHint: 'ES012345678901',
       tagNote: 'Escriba el número oficial del crotal. La app no sustituye al registro oficial.',
+      milkPrice: 0.47, // MAPA, septiembre 2026
+      carcassPrice: 6.45, // añojo canal, Lonja de Salamanca, nov 2026
     ),
     RegionInfo(
       code: 'BR',
@@ -76,6 +80,8 @@ class Region {
       dateSep: '/',
       tagHint: 'BR 123456789012',
       tagNote: 'Digite o número oficial do brinco. O app não substitui o registro oficial.',
+      milkPrice: 2.62, // Cepea, média Brasil outubro 2026
+      carcassPrice: 26.40, // boi gordo Cepea R\$ 395/@ ÷ 15 kg, nov 2026
     ),
     RegionInfo(
       code: 'GB',
@@ -89,6 +95,8 @@ class Region {
       dateSep: '/',
       tagHint: 'UK 123456 700001',
       tagNote: 'Enter the official ear tag number. The app does not replace official records.',
+      milkPrice: 0.41, // Defra farmgate 40.88 ppl, Oct 2026
+      carcassPrice: 6.44, // R4L steer deadweight, Nov 2026
     ),
     RegionInfo(
       code: 'AU',
@@ -102,6 +110,8 @@ class Region {
       dateSep: '/',
       tagHint: '982 000123456789',
       tagNote: 'Enter the NLIS tag number. The app does not replace the NLIS database.',
+      milkPrice: 0.70, // ~A\$9/kg milk solids opening price 2026-27 ≈ 0.70/L (estimate)
+      carcassPrice: 8.73, // EYCI ~873 c/kg cwt, Mar 2026
     ),
   ];
 
@@ -119,3 +129,7 @@ class Region {
 
 /// Seçili bölgenin para birimi simgesi.
 String get cur => Region.current.currency;
+
+/// Örnek fiyatlar Türkiye için yazıldı (dana karkas 580 ₺/kg). Diğer bölgelerde
+/// o bölgenin karkas fiyatı oranında ölçeklenir; kaba bir başlangıç değeridir.
+double get regionPriceFactor => (Region.current.carcassPrice ?? 580) / 580;

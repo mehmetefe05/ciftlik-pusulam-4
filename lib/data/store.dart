@@ -61,7 +61,6 @@ class AppStore extends ChangeNotifier {
   bool get onboarded => settings['onboarded'] == '1';
   String get farmerName => settings['farmerName'] ?? '';
   String get farmType => settings['farmType'] ?? FarmType.besi;
-  bool get advancedMode => settings['advanced'] == '1';
   /// Ayarlarda saklanan sayı (her zaman noktalı ondalıkla saklanır).
   double? settingNum(String key) => double.tryParse(settings[key] ?? '');
 
@@ -79,7 +78,14 @@ class AppStore extends ChangeNotifier {
       settingNum('milkPrice_$species') ?? (species == Species.sigir ? (Region.current.milkPrice ?? 0) : 0);
 
   Future<void> setSetting(String key, String value) async {
-    if (key == 'region') Region.set(value);
+    if (key == 'region' && value != settings['region']) {
+      Region.set(value);
+      // Bölge değişince elle girilmiş fiyatlar eski para birimindedir: o bölgenin güncel varsayılanına dön.
+      for (final k in settings.keys.where((k) => k == 'carcassPrice' || k.startsWith('milkPrice_')).toList()) {
+        await _db.setSetting(k, '');
+        settings.remove(k);
+      }
+    }
     await _db.setSetting(key, value);
     settings[key] = value;
     notifyListeners();
@@ -87,9 +93,9 @@ class AppStore extends ChangeNotifier {
 
   Future<void> completeOnboarding({required String name, required String type, required bool demo, String region = 'TR'}) async {
     await _db.wipe();
+    Region.set(region);
     await _db.setSetting('farmerName', name);
     await _db.setSetting('farmType', type);
-    await _db.setSetting('advanced', '0');
     await _db.setSetting('region', region);
     if (demo) await _seedDemo();
     await _db.setSetting('onboarded', '1');
@@ -596,16 +602,22 @@ class AppStore extends ChangeNotifier {
 
   // ---------------------------------------------------------------- Örnek veri
   Future<void> _seedDemo() async {
-    final t = today();
-    String ago(int d) => toIso(t.subtract(Duration(days: d)));
-    String ahead(int d) => toIso(t.add(Duration(days: d)));
+    final now = today();
+    // Örnek tutarlar Türkiye fiyatlarıyla yazıldı; başka bölgede karkas fiyatı oranında ölçeklenir.
+    final k = regionPriceFactor;
+    double m(num v) {
+      final x = v * k;
+      return x >= 100 ? (x / 10).round() * 10.0 : (x * 100).round() / 100;
+    }
+    String ago(int d) => toIso(now.subtract(Duration(days: d)));
+    String ahead(int d) => toIso(now.add(Duration(days: d)));
 
     final feedIds = <String, int>{};
     for (final f in [
-      Feed(name: 'Arpa', stockKg: 2000, pricePerKg: 11, icon: 'arpa'),
-      Feed(name: 'Mısır silajı', stockKg: 8000, pricePerKg: 3, icon: 'silaj'),
-      Feed(name: 'Yonca', stockKg: 3000, pricePerKg: 9, icon: 'yonca'),
-      Feed(name: 'Saman', stockKg: 4000, pricePerKg: 4, icon: 'saman'),
+      Feed(name: t('Arpa'), stockKg: 2000, pricePerKg: m(11), icon: 'arpa'),
+      Feed(name: t('Mısır silajı'), stockKg: 8000, pricePerKg: m(3), icon: 'silaj'),
+      Feed(name: t('Yonca'), stockKg: 3000, pricePerKg: m(9), icon: 'yonca'),
+      Feed(name: t('Saman'), stockKg: 4000, pricePerKg: m(4), icon: 'saman'),
     ]) {
       feedIds[f.name] = await _db.insert('feeds', f.toMap());
     }
@@ -619,66 +631,66 @@ class AppStore extends ChangeNotifier {
     }
 
     const steps = [116, 86, 56, 26, 0];
-    const besi = 'Besi Grubu A';
+    final besi = t('Besi Grubu A');
     final a452 = await animal(
-      Animal(tag: 'TR-34-0452', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(425), purpose: Purpose.besi, entryWeight: 320, buyPrice: 90000, groupName: besi, notes: 'Pazardan alındı. İlk hafta iştahsızdı, sonra düzeldi.'),
+      Animal(tag: 'TR-34-0452', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(425), purpose: Purpose.besi, entryWeight: 320, buyPrice: m(90000), groupName: besi, notes: t('Pazardan alındı. İlk hafta iştahsızdı, sonra düzeldi.')),
       [320, 361, 405, 448, 485], steps);
     final a453 = await animal(
-      Animal(tag: 'TR-34-0453', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(410), purpose: Purpose.besi, entryWeight: 310, buyPrice: 86000, groupName: besi),
+      Animal(tag: 'TR-34-0453', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(116), birthDate: ago(410), purpose: Purpose.besi, entryWeight: 310, buyPrice: m(86000), groupName: besi),
       [310, 348, 386, 425, 462], steps);
     await animal(
-      Animal(tag: 'TR-34-0455', species: Species.sigir, breed: 'Montofon', sex: 'Erkek', entryDate: ago(116), entryWeight: 295, buyPrice: 80000, groupName: besi),
+      Animal(tag: 'TR-34-0455', species: Species.sigir, breed: 'Montofon', sex: 'Erkek', entryDate: ago(116), entryWeight: 295, buyPrice: m(80000), groupName: besi),
       [295, 325, 352, 384, 409], steps);
     await animal(
-      Animal(tag: 'TR-34-0458', species: Species.sigir, breed: 'Yerli kara', sex: 'Erkek', entryDate: ago(116), entryWeight: 240, buyPrice: 62000, groupName: besi),
+      Animal(tag: 'TR-34-0458', species: Species.sigir, breed: 'Yerli kara', sex: 'Erkek', entryDate: ago(116), entryWeight: 240, buyPrice: m(62000), groupName: besi),
       [240, 262, 281, 303, 320], steps);
     final a461 = await animal(
-      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), birthDate: ago(1650), purpose: Purpose.sut, entryWeight: 590, buyPrice: 110000, groupName: 'Sağmal'),
+      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), birthDate: ago(1650), purpose: Purpose.sut, entryWeight: 590, buyPrice: m(110000), groupName: t('Sağmal')),
       [590, 600, 610], [116, 56, 0]);
     final a1120 = await animal(
-      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), birthDate: ago(1100), purpose: Purpose.sut, entryWeight: 52, buyPrice: 7000, groupName: 'Koyunlar'),
+      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), birthDate: ago(1100), purpose: Purpose.sut, entryWeight: 52, buyPrice: m(7000), groupName: t('Koyunlar')),
       [52, 54, 55, 57, 58], steps);
     final a1121 = await animal(
-      Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), birthDate: ago(150), purpose: Purpose.besi, entryWeight: 18, buyPrice: 4000, groupName: 'Koyunlar'),
+      Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), birthDate: ago(150), purpose: Purpose.besi, entryWeight: 18, buyPrice: m(4000), groupName: t('Koyunlar')),
       [18, 21.5, 24.6, 28, 31], steps);
     await animal(
-      Animal(tag: 'TR-05-1124', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 17, buyPrice: 3800, groupName: 'Koyunlar'),
+      Animal(tag: 'TR-05-1124', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 17, buyPrice: m(3800), groupName: t('Koyunlar')),
       [17, 19.8, 22.9, 25.5, 28], steps);
     await animal(
-      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), birthDate: ago(900), purpose: Purpose.sut, entryWeight: 48, buyPrice: 6500, groupName: 'Keçiler'),
+      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), birthDate: ago(900), purpose: Purpose.sut, entryWeight: 48, buyPrice: m(6500), groupName: t('Keçiler')),
       [48, 50, 52], [116, 56, 0]);
     await animal(
-      Animal(tag: 'TR-34-0440', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(240), entryWeight: 330, buyPrice: 88000, groupName: besi,
-          status: AnimalStatus.kesildi, exitDate: ago(33), carcassKg: 286, carcassPrice: 500, slaughterFee: 2500),
+      Animal(tag: 'TR-34-0440', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(240), entryWeight: 330, buyPrice: m(88000), groupName: besi,
+          status: AnimalStatus.kesildi, exitDate: ago(33), carcassKg: 286, carcassPrice: m(580), slaughterFee: m(2500)),
       [330, 420, 512], [240, 120, 34]);
 
     final rationPlan = <String, Map<String, double>>{
       besi: {'Arpa': 3.5, 'Mısır silajı': 12, 'Yonca': 2.5, 'Saman': 2},
-      'Sağmal': {'Arpa': 5, 'Mısır silajı': 18, 'Yonca': 4, 'Saman': 2},
-      'Koyunlar': {'Arpa': 0.5, 'Yonca': 0.8, 'Saman': 0.6},
-      'Keçiler': {'Arpa': 0.4, 'Yonca': 0.9, 'Saman': 0.5},
+      t('Sağmal'): {'Arpa': 5, 'Mısır silajı': 18, 'Yonca': 4, 'Saman': 2},
+      t('Koyunlar'): {'Arpa': 0.5, 'Yonca': 0.8, 'Saman': 0.6},
+      t('Keçiler'): {'Arpa': 0.4, 'Yonca': 0.9, 'Saman': 0.5},
     };
     for (final g in rationPlan.entries) {
       for (final item in g.value.entries) {
-        await _db.insert('ration_items', RationItem(groupName: g.key, feedId: feedIds[item.key]!, kgPerHead: item.value).toMap());
+        await _db.insert('ration_items', RationItem(groupName: g.key, feedId: feedIds[t(item.key)]!, kgPerHead: item.value).toMap());
       }
     }
 
     for (final h in [
-      HealthRecord(animalId: a452, type: HealthType.asi, name: 'Şap aşısı', date: ahead(1)),
-      HealthRecord(animalId: a453, type: HealthType.asi, name: 'Şap aşısı', date: ahead(1)),
-      HealthRecord(animalId: a1120, type: HealthType.asi, name: 'Çiçek aşısı', date: ahead(3)),
-      HealthRecord(animalId: a452, type: HealthType.asi, name: 'İç-dış parazit', date: ago(108), done: true, cost: 400),
-      HealthRecord(animalId: a461, type: HealthType.tedavi, name: 'Mastitis (sol ön çeyrek)', treatment: 'Veterinerin uyguladığı tedavi', date: ago(3), ongoing: true, withdrawalEnd: ahead(4), withdrawalType: 'Süt', cost: 850),
-      HealthRecord(animalId: a1121, type: HealthType.tedavi, name: 'Topallık', treatment: 'Tırnak bakımı ve ağrı kesici', date: ago(5), withdrawalEnd: ahead(2), withdrawalType: 'Et', cost: 300),
+      HealthRecord(animalId: a452, type: HealthType.asi, name: t('Şap aşısı'), date: ahead(1)),
+      HealthRecord(animalId: a453, type: HealthType.asi, name: t('Şap aşısı'), date: ahead(1)),
+      HealthRecord(animalId: a1120, type: HealthType.asi, name: t('Çiçek aşısı'), date: ahead(3)),
+      HealthRecord(animalId: a452, type: HealthType.asi, name: t('İç-dış parazit'), date: ago(108), done: true, cost: m(400)),
+      HealthRecord(animalId: a461, type: HealthType.tedavi, name: t('Mastitis (sol ön çeyrek)'), treatment: t('Veterinerin uyguladığı tedavi'), date: ago(3), ongoing: true, withdrawalEnd: ahead(4), withdrawalType: 'Süt', cost: m(850)),
+      HealthRecord(animalId: a1121, type: HealthType.tedavi, name: t('Topallık'), treatment: t('Tırnak bakımı ve ağrı kesici'), date: ago(5), withdrawalEnd: ahead(2), withdrawalType: 'Et', cost: m(300)),
     ]) {
       await _db.insert('health_records', h.toMap());
     }
 
     for (final e in [
-      Expense(animalId: a452, category: 'Veteriner', amount: 850, date: ago(100)),
-      Expense(animalId: a452, category: 'Nakliye', amount: 1500, date: ago(116)),
-      Expense(animalId: a452, category: 'İşçilik', amount: 3000, date: ago(30)),
+      Expense(animalId: a452, category: 'Veteriner', amount: m(850), date: ago(100)),
+      Expense(animalId: a452, category: 'Nakliye', amount: m(1500), date: ago(116)),
+      Expense(animalId: a452, category: 'İşçilik', amount: m(3000), date: ago(30)),
     ]) {
       await _db.insert('expenses', e.toMap());
     }
@@ -689,22 +701,22 @@ class AppStore extends ChangeNotifier {
       final day = ago(i);
       final base = 27 - i * 0.05;
       await _db.insert('milk_records',
-          MilkRecord(date: day, animalId: a461, groupName: 'Sağmal', species: Species.sigir, session: 'Sabah', liters: (base * 0.55 + rnd.nextDouble()).roundToDouble()).toMap());
+          MilkRecord(date: day, animalId: a461, groupName: t('Sağmal'), species: Species.sigir, session: 'Sabah', liters: (base * 0.55 + rnd.nextDouble()).roundToDouble()).toMap());
       await _db.insert('milk_records',
-          MilkRecord(date: day, animalId: a461, groupName: 'Sağmal', species: Species.sigir, session: 'Akşam', liters: (base * 0.45 + rnd.nextDouble()).roundToDouble()).toMap());
+          MilkRecord(date: day, animalId: a461, groupName: t('Sağmal'), species: Species.sigir, session: 'Akşam', liters: (base * 0.45 + rnd.nextDouble()).roundToDouble()).toMap());
       if (i < 20) {
         await _db.insert('milk_records',
-            MilkRecord(date: day, groupName: 'Keçiler', species: Species.keci, session: 'Günlük', liters: ((2.4 + rnd.nextDouble() * 0.8) * 10).round() / 10).toMap());
+            MilkRecord(date: day, groupName: t('Keçiler'), species: Species.keci, session: 'Günlük', liters: ((2.4 + rnd.nextDouble() * 0.8) * 10).round() / 10).toMap());
       }
     }
 
-    final d = toIso(t);
+    final d = toIso(now);
     for (final task in [
-      TaskItem(title: 'Sabah yemlemesi', whenLabel: 'Sabah', time: '07:00', date: d, repeat: true, doneDate: d),
-      TaskItem(title: 'Sağım', whenLabel: 'Sabah', time: '07:00', date: d, repeat: true),
-      TaskItem(title: 'Tartım günü: TR-34-0452', whenLabel: 'Öğle', time: '12:30', date: d),
-      TaskItem(title: 'Yonca siparişi ver', whenLabel: 'Bugün', date: d),
-      TaskItem(title: 'Akşam yemlemesi', whenLabel: 'Akşam', time: '18:00', date: d, repeat: true),
+      TaskItem(title: t('Sabah yemlemesi'), whenLabel: 'Sabah', time: '07:00', date: d, repeat: true, doneDate: d),
+      TaskItem(title: t('Sağım'), whenLabel: 'Sabah', time: '07:00', date: d, repeat: true),
+      TaskItem(title: tf('Tartım günü: {tag}', {'tag': 'TR-34-0452'}), whenLabel: 'Öğle', time: '12:30', date: d),
+      TaskItem(title: t('Yonca siparişi ver'), whenLabel: 'Bugün', date: d),
+      TaskItem(title: t('Akşam yemlemesi'), whenLabel: 'Akşam', time: '18:00', date: d, repeat: true),
     ]) {
       await _db.insert('tasks', task.toMap());
     }

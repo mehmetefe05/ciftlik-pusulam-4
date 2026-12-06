@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/region.dart';
@@ -73,11 +74,11 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     final s = StoreScope.read(context);
     final tag = _tag.text.trim().toUpperCase();
     if (tag.isEmpty) {
-      setState(() => _tagError = 'Küpe numarası girin.');
+      setState(() => _tagError = t('Küpe numarası girin.'));
       return;
     }
     if (s.tagExists(tag, exceptId: widget.existing?.id)) {
-      setState(() => _tagError = 'Bu küpe numarası zaten kayıtlı.');
+      setState(() => _tagError = t('Bu küpe numarası zaten kayıtlı.'));
       return;
     }
     setState(() => _saving = true);
@@ -113,7 +114,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
         purpose: _purpose,
       ));
       if (mounted) {
-        showSnack(context, '$tag kaydedildi');
+        showSnack(context, tf('{tag} kaydedildi', {'tag': tag}));
         Navigator.of(context).pop(id);
       }
     }
@@ -124,12 +125,12 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     final s = StoreScope.of(context);
     final groups = s.groups;
     return Scaffold(
-      appBar: AppBar(title: Text(_editing ? 'Hayvanı Düzenle' : 'Yeni Hayvan Ekle')),
+      appBar: AppBar(title: Text(_editing ? t('Hayvanı Düzenle') : t('Yeni Hayvan Ekle'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
         children: [
           Field(
-            label: 'Küpe numarası *',
+            label: t('Küpe numarası *'),
             controller: _tag,
             hint: Region.current.tagHint,
             upper: true,
@@ -141,7 +142,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           const SizedBox(height: 6),
           Text(Region.current.tagNote, style: const TextStyle(fontSize: 12, color: C.muted)),
           const SizedBox(height: 16),
-          const Text('Tür', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(t('Tür'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           Row(
             children: [
@@ -152,35 +153,35 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          const Text('Cinsiyet', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(t('Cinsiyet'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           ChoiceRow<String>(
-            options: const [('Erkek', 'Erkek'), ('Dişi', 'Dişi')],
+            options: [('Erkek', t('Erkek')), ('Dişi', t('Dişi'))],
             selected: _sex,
             onSelect: (v) => setState(() => _sex = v),
           ),
           const SizedBox(height: 16),
-          const Text('Üretim amacı', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Text(t('Üretim amacı'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           ChoiceRow<String>(
-            options: const [(Purpose.besi, 'Besi'), (Purpose.sut, 'Süt'), (Purpose.damizlik, 'Damızlık')],
+            options: const [(Purpose.besi, Purpose.label(Purpose.besi)), (Purpose.sut, Purpose.label(Purpose.sut)), (Purpose.damizlik, Purpose.label(Purpose.damizlik))],
             selected: _purpose,
             onSelect: (v) => setState(() => _purpose = v),
           ),
           if (_purpose == Purpose.sut && _sex == 'Dişi') ...[
             const SizedBox(height: 6),
-            const Text('Bu hayvan için Süt Takibi ekranından günlük süt girebilirsiniz.', style: TextStyle(fontSize: 12, color: C.muted)),
+            Text(t('Bu hayvan için Süt Takibi ekranından günlük süt girebilirsiniz.'), style: TextStyle(fontSize: 12, color: C.muted)),
           ],
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(child: Field(label: 'Irk', controller: _breed, hint: 'Simental')),
+              Expanded(child: Field(label: t('Irk'), controller: _breed, hint: 'Simental')),
               const SizedBox(width: 10),
               Expanded(
                 child: Field(
-                  label: 'Alış fiyatı ($cur)',
+                  label: tf('Alış fiyatı ({cur})', {'cur': cur}),
                   controller: _price,
-                  hint: 'İsteğe bağlı',
+                  hint: t('İsteğe bağlı'),
                   number: true,
                 ),
               ),
@@ -188,14 +189,14 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           ),
           const SizedBox(height: 14),
           if (!_editing) ...[
-            Field(label: 'Giriş ağırlığı (kg)', controller: _weight, hint: 'Tartıldıysa', number: true),
+            Field(label: t('Giriş ağırlığı (kg)'), controller: _weight, hint: t('Tartıldıysa'), number: true),
             const SizedBox(height: 14),
           ],
           Row(
             children: [
               Expanded(
                 child: DateField(
-                  label: 'İşletmeye giriş',
+                  label: t('İşletmeye giriş'),
                   value: _entry,
                   firstDate: DateTime(1990),
                   lastDate: today(),
@@ -207,7 +208,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: DateField(
-                  label: 'Doğum tarihi',
+                  label: t('Doğum tarihi'),
                   value: _birth,
                   allowEmpty: true,
                   firstDate: DateTime(1990),
@@ -220,14 +221,14 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           if (_birth != null) ...[
             const SizedBox(height: 8),
             InfoBanner(
-              'Yaş: ${ageText(toIso(_birth!)) ?? '—'}'
-              '${ageClass(_species, _sex, toIso(_birth!), purpose: _purpose) == null ? '' : ' · Sınıf: ${ageClass(_species, _sex, toIso(_birth!), purpose: _purpose)}'}',
+              '${t('Yaş')}: ${ageText(toIso(_birth!)) ?? '—'}'
+              '${ageClass(_species, _sex, toIso(_birth!), purpose: _purpose) == null ? '' : ' · ${t('Sınıf')}: ${ageClass(_species, _sex, toIso(_birth!), purpose: _purpose)}'}',
               kind: BannerKind.info,
               icon: Ic.calendar,
             ),
           ],
           const SizedBox(height: 14),
-          Field(label: 'Besleme grubu / ahır', controller: _group, hint: 'Örn. Besi Grubu A'),
+          Field(label: t('Besleme grubu / ahır'), controller: _group, hint: t('Örn. Besi Grubu A')),
           if (groups.isNotEmpty) ...[
             const SizedBox(height: 8),
             Wrap(
@@ -245,9 +246,9 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
             ),
           ],
           const SizedBox(height: 14),
-          Field(label: 'Anne küpe no (isteğe bağlı)', controller: _mother, upper: true),
+          Field(label: t('Anne küpe no (isteğe bağlı)'), controller: _mother, upper: true),
           const SizedBox(height: 14),
-          Field(label: 'Notlar', controller: _notes, hint: 'Nereden alındı, özel durumlar…', action: TextInputAction.done),
+          Field(label: t('Notlar'), controller: _notes, hint: t('Nereden alındı, özel durumlar…'), action: TextInputAction.done),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -256,7 +257,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           child: FilledButton.icon(
             onPressed: _saving ? null : _save,
             icon: const Icon(Icons.check),
-            label: Text(_editing ? 'Değişiklikleri Kaydet' : 'Hayvanı Kaydet'),
+            label: Text(_editing ? t('Değişiklikleri Kaydet') : t('Hayvanı Kaydet')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),

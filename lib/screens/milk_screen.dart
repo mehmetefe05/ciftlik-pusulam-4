@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/region.dart';
@@ -40,11 +41,11 @@ class _MilkScreenState extends State<MilkScreen> {
         : (widget.initialSpecies != null && options.contains(widget.initialSpecies) ? widget.initialSpecies! : options.first);
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Süt Takibi'),
-            Text('Sağım kaydı ve süt geliri', style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Süt Takibi')),
+            Text(t('Sağım kaydı ve süt geliri'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -61,7 +62,7 @@ class _MilkScreenState extends State<MilkScreen> {
             const SizedBox(height: 10),
           ],
           ChoiceRow<bool>(
-            options: const [(false, 'Süt Kaydı'), (true, 'Süt Kâr / Zarar')],
+            options: [(false, t('Süt Kaydı')), (true, t('Süt Kâr / Zarar'))],
             selected: _profit,
             onSelect: (v) => setState(() => _profit = v),
           ),
@@ -119,7 +120,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
     if (_bulk) {
       final l = parseNum(_bulkLiters.text);
       if (l == null || l <= 0) {
-        showSnack(context, 'Sağılan toplam litreyi girin.');
+        showSnack(context, t('Sağılan toplam litreyi girin.'));
         return;
       }
       records.add(MilkRecord(date: date, groupName: group, species: widget.species, session: _session, liters: l));
@@ -131,7 +132,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
         }
       }
       if (records.isEmpty) {
-        showSnack(context, 'En az bir hayvan için litre girin.');
+        showSnack(context, t('En az bir hayvan için litre girin.'));
         return;
       }
     }
@@ -147,9 +148,9 @@ class _MilkRecordsState extends State<_MilkRecords> {
     if (withdrawalTags.isNotEmpty && mounted) {
       final ok = await confirm(
         context,
-        title: 'Süt arınma süresi',
-        message: '${withdrawalTags.toSet().join(', ')} ilaç arınma süresinde. Bu hayvanların sütü satışa verilmemeli. Kaydı yine de girmek istiyor musunuz?',
-        ok: 'Kaydet',
+        title: t('Süt arınma süresi'),
+        message: tf('{tags} ilaç arınma süresinde. Bu hayvanların sütü satışa verilmemeli. Kaydı yine de girmek istiyor musunuz?', {'tags': withdrawalTags.toSet().join(', ')}),
+        ok: t('Kaydet'),
         danger: true,
       );
       if (!ok) return;
@@ -162,21 +163,21 @@ class _MilkRecordsState extends State<_MilkRecords> {
     if (!mounted) return;
     FocusScope.of(context).unfocus();
     final total = records.fold(0.0, (t, r) => t + r.liters);
-    showSnack(context, '${fmtNum(total, decimals: 1)} litre süt kaydedildi');
+    showSnack(context, tf('{n} litre süt kaydedildi', {'n': fmtNum(total, decimals: 1)}));
   }
 
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final sp = widget.species;
-    final t = today();
-    final todayL = s.litersOn(sp, toIso(t));
-    final week = s.litersBetween(sp, t.subtract(const Duration(days: 6)), t);
-    final monthStart = DateTime(t.year, t.month, 1);
-    final month = s.litersBetween(sp, monthStart, t);
+    final now = today();
+    final todayL = s.litersOn(sp, toIso(now));
+    final week = s.litersBetween(sp, now.subtract(const Duration(days: 6)), now);
+    final monthStart = DateTime(now.year, now.month, 1);
+    final month = s.litersBetween(sp, monthStart, now);
     final bars = <(String, double)>[
       for (var i = 13; i >= 0; i--)
-        ('${t.subtract(Duration(days: i)).day}', s.litersOn(sp, toIso(t.subtract(Duration(days: i))))),
+        ('${now.subtract(Duration(days: i)).day}', s.litersOn(sp, toIso(now.subtract(Duration(days: i))))),
     ];
     final dairy = s.dairyAnimals(sp);
     final groups = s.milkGroups(sp);
@@ -189,11 +190,11 @@ class _MilkRecordsState extends State<_MilkRecords> {
       children: [
         Row(
           children: [
-            Expanded(child: StatTile(label: 'Bugün', value: '${fmtNum(todayL, decimals: 1)} lt', valueColor: C.blue, valueSize: 17)),
+            Expanded(child: StatTile(label: t('Bugün'), value: '${fmtNum(todayL, decimals: 1)} lt', valueColor: C.blue, valueSize: 17)),
             const SizedBox(width: 8),
-            Expanded(child: StatTile(label: '7 gün ort./gün', value: '${fmtNum(week / 7, decimals: 1)} lt', valueSize: 17)),
+            Expanded(child: StatTile(label: t('7 gün ort./gün'), value: '${fmtNum(week / 7, decimals: 1)} lt', valueSize: 17)),
             const SizedBox(width: 8),
-            Expanded(child: StatTile(label: 'Bu ay', value: '${fmtNum(month)} lt', valueSize: 17)),
+            Expanded(child: StatTile(label: t('Bu ay'), value: '${fmtNum(month)} lt', valueSize: 17)),
           ],
         ),
         const SizedBox(height: 12),
@@ -201,12 +202,12 @@ class _MilkRecordsState extends State<_MilkRecords> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Son 14 gün (${Species.label(sp).toLowerCase()} sütü, litre)', style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+              Text(tf('Son 14 gün ({sp} sütü, litre)', {'sp': Species.label(sp).toLowerCase()}), style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
               bars.every((b) => b.$2 == 0)
-                  ? const Padding(
+                  ? Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),
-                      child: Text('Henüz süt kaydı yok. Aşağıdan ilk kaydı girin.', style: TextStyle(color: C.muted)),
+                      child: Text(t('Henüz süt kaydı yok. Aşağıdan ilk kaydı girin.'), style: TextStyle(color: C.muted)),
                     )
                   : SimpleBars(bars: bars, valueText: (v) => v == 0 ? '' : fmtNum(v), height: 140),
             ],
@@ -225,7 +226,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                 children: [
                   const IconTile(Ic.milk, fg: C.blue, bg: C.blueBg, box: 40, size: 24),
                   const SizedBox(width: 10),
-                  const Expanded(child: Text('Süt kaydı gir', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+                  Expanded(child: Text(t('Süt kaydı gir'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
                 ],
               ),
               const SizedBox(height: 10),
@@ -239,21 +240,21 @@ class _MilkRecordsState extends State<_MilkRecords> {
               ),
               const SizedBox(height: 10),
               ChoiceRow<bool>(
-                options: const [(true, 'Toplu (grup / ahır)'), (false, 'Hayvan bazında')],
+                options: [(true, t('Toplu (grup / ahır)')), (false, t('Hayvan bazında'))],
                 selected: _bulk,
                 height: 46,
                 onSelect: (v) => setState(() => _bulk = v),
               ),
               const SizedBox(height: 8),
               ChoiceRow<String>(
-                options: const [('Sabah', 'Sabah'), ('Akşam', 'Akşam'), ('Günlük', 'Günün toplamı')],
+                options: [('Sabah', t('Sabah')), ('Akşam', t('Akşam')), ('Günlük', t('Günün toplamı'))],
                 selected: _session,
                 height: 42,
                 onSelect: (v) => setState(() => _session = v),
               ),
               const SizedBox(height: 12),
               if (_bulk) ...[
-                const Text('Hangi grup / ahır?', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+                Text(t('Hangi grup / ahır?'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 8,
@@ -261,7 +262,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                   children: [
                     for (final g in [...groups, 'Tüm ahır'])
                       ChoiceChip(
-                        label: Text(g),
+                        label: Text(t(g)),
                         selected: g == group,
                         showCheckmark: false,
                         selectedColor: C.green,
@@ -281,23 +282,23 @@ class _MilkRecordsState extends State<_MilkRecords> {
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         inputFormatters: numberFormatters,
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                        decoration: const InputDecoration(hintText: 'Toplam litre', suffixText: 'lt'),
+                        decoration: InputDecoration(hintText: t('Toplam litre'), suffixText: 'lt'),
                       ),
                     ),
                     const SizedBox(width: 8),
                     FilledButton(
                       onPressed: () => _save(s, dairy, group),
                       style: FilledButton.styleFrom(minimumSize: const Size(96, 56)),
-                      child: const Text('Kaydet'),
+                      child: Text(t('Kaydet')),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                const Text('Ahırdaki toplam sütü tek seferde girmek için. Hayvan başına takip için "Hayvan bazında"yı seçin.',
+                Text(t('Ahırdaki toplam sütü tek seferde girmek için. Hayvan başına takip için "Hayvan bazında"yı seçin.'),
                     style: TextStyle(fontSize: 12, color: C.muted)),
               ] else ...[
                 if (dairy.isEmpty)
-                  Text('Kayıtlı dişi ${Species.label(sp).toLowerCase()} yok. Hayvanlarım\'dan ekleyin ya da toplu girişi kullanın.',
+                  Text(tf('Kayıtlı dişi {sp} yok. Hayvanlarım\'dan ekleyin ya da toplu girişi kullanın.', {'sp': Species.label(sp).toLowerCase()}),
                       style: const TextStyle(color: C.muted)),
                 for (final a in dairy)
                   Padding(
@@ -312,7 +313,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                               Text(
                                 [
                                   ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ?? a.breed,
-                                  if (s.animalDailyMilk(a) != null) 'ort. ${fmtNum(s.animalDailyMilk(a)!, decimals: 1)} lt/gün',
+                                  if (s.animalDailyMilk(a) != null) tf('ort. {n} lt/gün', {'n': fmtNum(s.animalDailyMilk(a)!, decimals: 1)}),
                                 ].where((x) => x.isNotEmpty).join(' · '),
                                 style: const TextStyle(fontSize: 12, color: C.muted),
                               ),
@@ -334,10 +335,10 @@ class _MilkRecordsState extends State<_MilkRecords> {
                     ),
                   ),
                 if (dairy.isNotEmpty)
-                  FilledButton(onPressed: () => _save(s, dairy, group), child: const Text('Hepsini Kaydet')),
+                  FilledButton(onPressed: () => _save(s, dairy, group), child: Text(t('Hepsini Kaydet'))),
               ],
               const SizedBox(height: 6),
-              const Text('Aynı gün için hem toplu hem hayvan bazında girerseniz ikisi de toplama eklenir.',
+              Text(t('Aynı gün için hem toplu hem hayvan bazında girerseniz ikisi de toplama eklenir.'),
                   style: TextStyle(fontSize: 11.5, color: C.muted)),
             ],
           ),
@@ -346,7 +347,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
         // ---------------------------------------------------- Hayvan bazında özet
         if (perAnimal.isNotEmpty) ...[
           const SizedBox(height: 14),
-          const SectionTitle('Hayvan başına süt (son 30 gün)'),
+          SectionTitle(t('Hayvan başına süt (son 30 gün)')),
           const SizedBox(height: 6),
           AppCard(
             padding: EdgeInsets.zero,
@@ -361,7 +362,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                         AppIcon(Ic.forSpecies(perAnimal[i].species), size: 24, color: C.rust),
                         const SizedBox(width: 10),
                         Expanded(child: Text(perAnimal[i].tag, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700))),
-                        Text('${fmtNum(s.animalDailyMilk(perAnimal[i])!, decimals: 1)} lt/gün',
+                        Text(tf('{n} lt/gün', {'n': fmtNum(s.animalDailyMilk(perAnimal[i])!, decimals: 1)}),
                             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.blue)),
                       ],
                     ),
@@ -374,7 +375,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
         // ---------------------------------------------------- Son kayıtlar
         if (recent.isNotEmpty) ...[
           const SizedBox(height: 14),
-          const SectionTitle('Son kayıtlar'),
+          SectionTitle(t('Son kayıtlar')),
           const SizedBox(height: 6),
           AppCard(
             padding: EdgeInsets.zero,
@@ -384,7 +385,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                   InkWell(
                     onLongPress: () async {
                       final ok = await confirm(context,
-                          title: 'Kaydı sil', message: '${fmtIsoDate(recent[i].date)} · ${fmtNum(recent[i].liters, decimals: 1)} lt silinsin mi?', ok: 'Sil', danger: true);
+                          title: t('Kaydı sil'), message: tf('{item} silinsin mi?', {'item': '${fmtIsoDate(recent[i].date)} · ${fmtNum(recent[i].liters, decimals: 1)} lt'}), ok: t('Sil'), danger: true);
                       if (ok) await s.deleteMilk(recent[i]);
                     },
                     child: Container(
@@ -395,7 +396,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                           SizedBox(width: 96, child: Text(fmtIsoDate(recent[i].date), style: const TextStyle(color: C.muted, fontSize: 13))),
                           Expanded(
                             child: Text(
-                              '${recent[i].animalId == null ? recent[i].groupName : (s.animalById(recent[i].animalId)?.tag ?? '—')} · ${recent[i].session}',
+                              '${recent[i].animalId == null ? t(recent[i].groupName) : (s.animalById(recent[i].animalId)?.tag ?? '—')} · ${t(recent[i].session)}',
                               style: const TextStyle(fontSize: 13.5),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -408,9 +409,9 @@ class _MilkRecordsState extends State<_MilkRecords> {
               ],
             ),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 6),
-            child: Text('Yanlış kaydı silmek için üzerine basılı tutun.', style: TextStyle(fontSize: 12, color: C.muted)),
+            child: Text(t('Yanlış kaydı silmek için üzerine basılı tutun.'), style: TextStyle(fontSize: 12, color: C.muted)),
           ),
         ],
       ],
@@ -449,10 +450,10 @@ class _MilkProfitState extends State<_MilkProfit> {
       final p = s.milkPrice(sp);
       _price.text = p > 0 ? fmtInput(p, decimals: 2) : '';
     }
-    final t = today();
-    final days = _period == 0 ? t.day : _period;
-    final from = t.subtract(Duration(days: days - 1));
-    final liters = s.litersBetween(sp, from, t);
+    final now = today();
+    final days = _period == 0 ? now.day : _period;
+    final from = now.subtract(Duration(days: days - 1));
+    final liters = s.litersBetween(sp, from, now);
     final price = parseNum(_price.text) ?? 0.0;
     final revenue = liters * price;
     final feed = s.milkFeedCost(sp, days);
@@ -467,7 +468,7 @@ class _MilkProfitState extends State<_MilkProfit> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoiceRow<int>(
-          options: const [(7, 'Son 7 gün'), (30, 'Son 30 gün'), (0, 'Bu ay')],
+          options: [(7, t('Son 7 gün')), (30, t('Son 30 gün')), (0, t('Bu ay'))],
           selected: _period,
           height: 44,
           onSelect: (v) => setState(() => _period = v),
@@ -481,10 +482,10 @@ class _MilkProfitState extends State<_MilkProfit> {
                 children: [
                   Expanded(
                     child: Field(
-                      label: 'Süt satış fiyatı ($cur/litre)',
+                      label: tf('Süt satış fiyatı ({cur}/litre)', {'cur': cur}),
                       controller: _price,
                       number: true,
-                      hint: 'Bölgenizdeki fiyat',
+                      hint: t('Bölgenizdeki fiyat'),
                       onChanged: (v) {
                         setState(() {});
                         final n = parseNum(v);
@@ -495,10 +496,10 @@ class _MilkProfitState extends State<_MilkProfit> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Field(
-                      label: 'Diğer giderler ($cur)',
+                      label: tf('Diğer giderler ({cur})', {'cur': cur}),
                       controller: _other,
                       number: true,
-                      hint: 'İşçilik, elektrik…',
+                      hint: t('İşçilik, elektrik…'),
                       onChanged: (_) => setState(() {}),
                     ),
                   ),
@@ -507,8 +508,8 @@ class _MilkProfitState extends State<_MilkProfit> {
               const SizedBox(height: 8),
               Text(
                 sp == Species.sigir
-                    ? 'İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.'
-                    : '${Species.label(sp)} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.',
+                    ? (Region.current.code == 'TR' ? t('İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.') : tf('İnek sütü için varsayılan: bölgenizin yakın tarihli ortalama üretici fiyatı ({p}/litre). Kendi aldığınız fiyatı yazın.', {'p': fmtMoneyExact(Region.current.milkPrice ?? 0)}))
+                    : tf('{sp} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.', {'sp': Species.label(sp)}),
                 style: const TextStyle(fontSize: 12, color: C.muted),
               ),
             ],
@@ -517,9 +518,9 @@ class _MilkProfitState extends State<_MilkProfit> {
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: StatTile(label: 'Süt ($days gün)', value: '${fmtNum(liters)} lt', valueColor: C.blue, valueSize: 17)),
+            Expanded(child: StatTile(label: tf('Süt ({n} gün)', {'n': days}), value: '${fmtNum(liters)} lt', valueColor: C.blue, valueSize: 17)),
             const SizedBox(width: 8),
-            Expanded(child: StatTile(label: 'Litre başı yem', value: liters > 0 ? '${fmtNum(perLiterFeed, decimals: 2)} $cur' : '—', valueSize: 17)),
+            Expanded(child: StatTile(label: t('Litre başı yem'), value: liters > 0 ? '${fmtNum(perLiterFeed, decimals: 2)} $cur' : '—', valueSize: 17)),
           ],
         ),
         const SizedBox(height: 12),
@@ -527,10 +528,10 @@ class _MilkProfitState extends State<_MilkProfit> {
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
           child: Column(
             children: [
-              KeyValueRow('Süt geliri', fmtMoney(revenue), valueColor: C.green),
-              KeyValueRow('Yem gideri (sağılan grupların rasyonu)', fmtMoney(feed)),
-              KeyValueRow('Yem sonrası süt geliri', fmtSignedMoney(iofc), valueColor: iofc >= 0 ? C.green : C.red),
-              KeyValueRow('Diğer giderler', fmtMoney(other)),
+              KeyValueRow(t('Süt geliri'), fmtMoney(revenue), valueColor: C.green),
+              KeyValueRow(t('Yem gideri (sağılan grupların rasyonu)'), fmtMoney(feed)),
+              KeyValueRow(t('Yem sonrası süt geliri'), fmtSignedMoney(iofc), valueColor: iofc >= 0 ? C.green : C.red),
+              KeyValueRow(t('Diğer giderler'), fmtMoney(other)),
             ],
           ),
         ),
@@ -541,20 +542,20 @@ class _MilkProfitState extends State<_MilkProfit> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Net kâr / zarar ($days gün)',
+              Text(tf('Net kâr / zarar ({n} gün)', {'n': days}),
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: liters == 0 ? C.ink2 : (positive ? C.mint : C.red))),
-              Text(liters == 0 ? 'Bu dönemde süt kaydı yok' : fmtSignedMoney(net),
+              Text(liters == 0 ? t('Bu dönemde süt kaydı yok') : fmtSignedMoney(net),
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: liters == 0 ? C.ink2 : (positive ? C.cream : C.red))),
               if (liters > 0)
-                Text('Başabaş süt fiyatı: ${fmtNum(breakeven, decimals: 2)} $cur/lt',
+                Text(tf('Başabaş süt fiyatı: {x}', {'x': '${fmtNum(breakeven, decimals: 2)} $cur/lt'}),
                     style: TextStyle(fontSize: 13, color: positive ? C.mint : C.red)),
             ],
           ),
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Yem gideri, süt kaydı olan grupların rasyonu × gruptaki dişi hayvan sayısı × gün ile hesaplanır. '
-          'Kuru dönemdeki hayvanlar aynı gruptaysa gider olduğundan yüksek çıkabilir; onları ayrı gruba alın.',
+        Text(
+          t('Yem gideri, süt kaydı olan grupların rasyonu × gruptaki dişi hayvan sayısı × gün ile hesaplanır. Kuru dönemdeki hayvanlar aynı gruptaysa gider olduğundan yüksek çıkabilir; onları ayrı gruba alın.'),
+          
           style: TextStyle(fontSize: 12, color: C.muted),
         ),
       ],

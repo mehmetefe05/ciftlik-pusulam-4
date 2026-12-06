@@ -22,9 +22,9 @@ class CarcassAssumptions {
 
   static const conditions = ['zayif', 'orta', 'iyi'];
   static String conditionLabel(String c) => switch (c) {
-        'zayif' => 'Zayıf',
-        'orta' => 'Orta',
-        'iyi' => 'İyi besili',
+        'zayif' => t('Zayıf'),
+        'orta' => t('Orta'),
+        'iyi' => t('İyi besili'),
         _ => c,
       };
 }

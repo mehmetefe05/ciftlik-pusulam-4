@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../ui/icons.dart';
@@ -44,26 +45,26 @@ class _WeightScreenState extends State<WeightScreen> {
     final species = _species != null && speciesPresent.contains(_species) ? _species! : (speciesPresent.isEmpty ? Species.sigir : speciesPresent.first);
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Kilo Takibi'),
-            Text('Kim ne kadar kilo aldı?', style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Kilo Takibi')),
+            Text(t('Kim ne kadar kilo aldı?'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
       body: active.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(30),
-                child: Text('Önce "Hayvanlarım"dan hayvan ekleyin.', textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
+                child: Text(t('Önce "Hayvanlarım"dan hayvan ekleyin.'), textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
               ),
             )
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
               children: [
                 ChoiceRow<bool>(
-                  options: const [(true, 'Sürü Özeti'), (false, 'Hayvan Seç')],
+                  options: [(true, t('Sürü Özeti')), (false, t('Hayvan Seç'))],
                   selected: _herd,
                   onSelect: (v) => setState(() => _herd = v),
                 ),
@@ -119,10 +120,10 @@ class _WeightScreenState extends State<WeightScreen> {
         child: Row(
           children: [
             Expanded(
-              child: _darkStat('Aylık ortalama artış', '+${fmtKg(avgDaily * 30)}', 'hayvan başına / 30 gün'),
+              child: _darkStat(t('Aylık ortalama artış'), '+${fmtKg(avgDaily * 30)}', t('hayvan başına / 30 gün')),
             ),
             Expanded(
-              child: _darkStat('Günlük ortalama', '${fmtNum(avgDaily, decimals: 2)} kg', '${stats.length} hayvan'),
+              child: _darkStat(t('Günlük ortalama'), '${fmtNum(avgDaily, decimals: 2)} kg', tf('{n} hayvan', {'n': stats.length})),
             ),
           ],
         ),
@@ -132,7 +133,7 @@ class _WeightScreenState extends State<WeightScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Aylara göre ortalama artış (hayvan başı)', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+            Text(t('Aylara göre ortalama artış (hayvan başı)'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
             const SizedBox(height: 10),
             SimpleBars(bars: bars, valueText: (v) => '+${fmtNum(v)}'),
           ],
@@ -143,26 +144,26 @@ class _WeightScreenState extends State<WeightScreen> {
         padding: EdgeInsets.zero,
         child: Column(
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(14, 12, 14, 6),
               child: Row(
                 children: [
-                  Expanded(child: Text('Hayvan (en çok alan üstte)', style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w700))),
-                  Text('Aylık artış', style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w700)),
+                  Expanded(child: Text(t('Hayvan (en çok alan üstte)'), style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w700))),
+                  Text(t('Aylık artış'), style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w700)),
                 ],
               ),
             ),
             if (stats.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(14),
-                child: Text('Sıralama için hayvanların en az iki tartımı olmalı.', style: TextStyle(color: C.muted)),
+                child: Text(t('Sıralama için hayvanların en az iki tartımı olmalı.'), style: TextStyle(color: C.muted)),
               ),
             for (var i = 0; i < stats.length; i++) _rankRow(i, stats[i].$1, stats[i].$2, avgDaily * 30, top),
           ],
         ),
       ),
       const SizedBox(height: 8),
-      const Text('Aylık artış = (son tartım − ilk tartım) ÷ gün × 30. Sadece gerçek tartımlar kullanılır.',
+      Text(t('Aylık artış = (son tartım − ilk tartım) ÷ gün × 30. Sadece gerçek tartımlar kullanılır.'),
           style: TextStyle(fontSize: 12, color: C.muted)),
     ];
   }
@@ -281,7 +282,7 @@ class _WeightScreenState extends State<WeightScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(sel.tag, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-                  Text('${sel.breed.isEmpty ? Species.label(sel.species) : sel.breed}${g == null ? '' : ' · ${g.days} günlük takip'}',
+                  Text('${sel.breed.isEmpty ? Species.label(sel.species) : sel.breed}${g == null ? '' : ' · ${tf('{n} günlük takip', {'n': g.days})}'}',
                       style: const TextStyle(fontSize: 13, color: C.muted)),
                 ],
               ),
@@ -289,7 +290,7 @@ class _WeightScreenState extends State<WeightScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Text('Toplam artış', style: TextStyle(fontSize: 12, color: C.muted, fontWeight: FontWeight.w600)),
+                Text(t('Toplam artış'), style: TextStyle(fontSize: 12, color: C.muted, fontWeight: FontWeight.w600)),
                 Text(g == null ? '—' : '+${fmtKg(g.totalGain)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: C.green)),
               ],
             ),
@@ -299,19 +300,19 @@ class _WeightScreenState extends State<WeightScreen> {
       const SizedBox(height: 10),
       Row(
         children: [
-          Expanded(child: StatTile(label: 'Son tartım', value: list.isEmpty ? '—' : fmtKg(list.last.kg), valueSize: 17)),
+          Expanded(child: StatTile(label: t('Son tartım'), value: list.isEmpty ? '—' : fmtKg(list.last.kg), valueSize: 17)),
           const SizedBox(width: 8),
-          Expanded(child: StatTile(label: 'Aylık ort.', value: g == null ? '—' : '+${fmtKg(g.monthly)}', valueColor: C.green, valueSize: 17)),
+          Expanded(child: StatTile(label: t('Aylık ort.'), value: g == null ? '—' : '+${fmtKg(g.monthly)}', valueColor: C.green, valueSize: 17)),
           const SizedBox(width: 8),
-          Expanded(child: StatTile(label: 'Günlük', value: g == null ? '—' : '${fmtNum(g.daily, decimals: 2)} kg', valueSize: 17)),
+          Expanded(child: StatTile(label: t('Günlük'), value: g == null ? '—' : '${fmtNum(g.daily, decimals: 2)} kg', valueSize: 17)),
         ],
       ),
       if (diffPct != null) ...[
         const SizedBox(height: 10),
         InfoBanner(
           diffPct >= 0
-              ? '${Species.label(sel.species)} ortalamasından %$diffPct daha hızlı kilo alıyor'
-              : '${Species.label(sel.species)} ortalamasından %${-diffPct} yavaş — yemini ve sağlığını kontrol edin',
+              ? tf('{sp} ortalamasından %{n} daha hızlı kilo alıyor', {'sp': Species.label(sel.species), 'n': diffPct})
+              : tf('{sp} ortalamasından %{n} yavaş — yemini ve sağlığını kontrol edin', {'sp': Species.label(sel.species), 'n': -diffPct}),
           kind: diffPct >= 0 ? BannerKind.ok : BannerKind.error,
           icon: diffPct >= 0 ? Ic.trendUp : Ic.trendDown,
         ),
@@ -321,11 +322,11 @@ class _WeightScreenState extends State<WeightScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Gelişim', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+            Text(t('Gelişim'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            if (list.length >= 2) LineChart(values: list.map((w) => w.kg).toList(), height: 140),
+            if (list.length >= 2) LineChart(values: list.map((w) => w.kg).toList(), labels: list.map((w) => shortDate(w.date)).toList(), height: 180),
             const SizedBox(height: 14),
-            const Text('Her ay ne kadar aldı?', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+            Text(t('Her ay ne kadar aldı?'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
             const SizedBox(height: 10),
             SimpleBars(bars: [for (final b in lastBars) (b.label, b.per30)], valueText: (v) => '+${fmtNum(v)}'),
           ],
@@ -340,7 +341,7 @@ class _WeightScreenState extends State<WeightScreen> {
               children: [
                 const AppIcon(Ic.scale, size: 24, color: C.blue),
                 const SizedBox(width: 8),
-                Expanded(child: Text('${_short(sel.tag)} için yeni tartım', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+                Expanded(child: Text(tf('{tag} için yeni tartım', {'tag': _short(sel.tag)}), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
               ],
             ),
             const SizedBox(height: 8),
@@ -361,19 +362,19 @@ class _WeightScreenState extends State<WeightScreen> {
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: numberFormatters,
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                    decoration: const InputDecoration(hintText: 'Kilo (kg)'),
+                    decoration: InputDecoration(hintText: t('Kilo (kg)')),
                   ),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
                   onPressed: () => _save(s, sel, list),
                   style: FilledButton.styleFrom(minimumSize: const Size(96, 56)),
-                  child: const Text('Kaydet'),
+                  child: Text(t('Kaydet')),
                 ),
               ],
             ),
             const SizedBox(height: 6),
-            const Text('Gerçek tartım olarak kaydedilir.', style: TextStyle(fontSize: 12, color: C.muted)),
+            Text(t('Gerçek tartım olarak kaydedilir.'), style: TextStyle(fontSize: 12, color: C.muted)),
           ],
         ),
       ),
@@ -386,7 +387,7 @@ class _WeightScreenState extends State<WeightScreen> {
               InkWell(
                 onLongPress: () async {
                   final ok = await confirm(context,
-                      title: 'Tartımı sil', message: '${fmtIsoDate(list[i].date)} · ${fmtKg(list[i].kg)} silinsin mi?', ok: 'Sil', danger: true);
+                      title: t('Tartımı sil'), message: tf('{item} silinsin mi?', {'item': '${fmtIsoDate(list[i].date)} · ${fmtKg(list[i].kg)}'}), ok: t('Sil'), danger: true);
                   if (ok) await s.deleteWeighing(list[i]);
                 },
                 child: Container(
@@ -397,7 +398,7 @@ class _WeightScreenState extends State<WeightScreen> {
                       SizedBox(width: 100, child: Text(fmtIsoDate(list[i].date), style: const TextStyle(color: C.muted))),
                       Expanded(child: Text(fmtKg(list[i].kg), style: const TextStyle(fontWeight: FontWeight.w700))),
                       Text(
-                        i == 0 ? 'İlk' : '${list[i].kg - list[i - 1].kg >= 0 ? '+' : ''}${fmtNum(list[i].kg - list[i - 1].kg, decimals: 1)}',
+                        i == 0 ? t('İlk') : '${list[i].kg - list[i - 1].kg >= 0 ? '+' : ''}${fmtNum(list[i].kg - list[i - 1].kg, decimals: 1)}',
                         style: const TextStyle(fontWeight: FontWeight.w700, color: C.green),
                       ),
                     ],
@@ -408,9 +409,9 @@ class _WeightScreenState extends State<WeightScreen> {
         ),
       ),
       if (list.isNotEmpty)
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 6),
-          child: Text('Yanlış girilen tartımı silmek için üzerine basılı tutun.', style: TextStyle(fontSize: 12, color: C.muted)),
+          child: Text(t('Yanlış girilen tartımı silmek için üzerine basılı tutun.'), style: TextStyle(fontSize: 12, color: C.muted)),
         ),
     ];
   }
@@ -423,7 +424,7 @@ class _WeightScreenState extends State<WeightScreen> {
   Future<void> _save(AppStore s, Animal a, List<Weighing> list) async {
     final v = parseNum(_kg.text);
     if (v == null || v <= 0) {
-      showSnack(context, 'Kiloyu girin.');
+      showSnack(context, t('Kiloyu girin.'));
       return;
     }
     if (list.isNotEmpty) {
@@ -431,9 +432,9 @@ class _WeightScreenState extends State<WeightScreen> {
       if (v < last * 0.8 || v > last * 1.3) {
         final ok = await confirm(
           context,
-          title: 'Kilo çok farklı görünüyor',
-          message: 'Son tartım ${fmtKg(last)} idi. ${fmtKg(v)} doğru mu?',
-          ok: 'Evet, doğru',
+          title: t('Kilo çok farklı görünüyor'),
+          message: tf('Son tartım {last} idi. {kg} doğru mu?', {'last': fmtKg(last), 'kg': fmtKg(v)}),
+          ok: t('Evet, doğru'),
         );
         if (!ok) return;
       }
@@ -442,7 +443,7 @@ class _WeightScreenState extends State<WeightScreen> {
     _kg.clear();
     if (mounted) {
       FocusScope.of(context).unfocus();
-      showSnack(context, '${a.tag}: ${fmtKg(v)} kaydedildi');
+      showSnack(context, tf('{tag} kaydedildi', {'tag': '${a.tag}: ${fmtKg(v)}'}));
     }
   }
 }

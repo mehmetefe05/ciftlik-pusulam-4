@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/format.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -62,17 +63,17 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('12 Aylık Yem Planı'),
-            Text('${monthsShort[start.month - 1]} ${start.year} – ${monthsShort[end.month - 1]} ${end.year} · $heads hayvan',
+            Text(t('12 Aylık Yem Planı')),
+            Text('${monthsShort[start.month - 1]} ${start.year} – ${monthsShort[end.month - 1]} ${end.year} · ${tf('{n} hayvan', {'n': heads})}',
                 style: const TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
       body: rows.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(30),
-                child: Text('Plan için önce yem stoğu ve grupların rasyonunu girin (Yem & Yemleme ekranı).',
+                child: Text(t('Plan için önce yem stoğu ve grupların rasyonunu girin (Yem & Yemleme ekranı).'),
                     textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 15)),
               ),
             )
@@ -83,7 +84,7 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Depolama ve bozulma kaybı', style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+                      Text(t('Depolama ve bozulma kaybı'), style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 6),
                       ChoiceRow<int>(
                         options: const [(0, '%0'), (5, '%5'), (10, '%10'), (15, '%15')],
@@ -92,10 +93,10 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                         onSelect: (v) => setState(() => _loss = v),
                       ),
                       const SizedBox(height: 12),
-                      const Text('Yem fiyatları artarsa?', style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+                      Text(t('Yem fiyatları artarsa?'), style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 6),
                       ChoiceRow<int>(
-                        options: const [(0, 'Aynı'), (10, '+%10'), (20, '+%20'), (30, '+%30')],
+                        options: [(0, t('Aynı')), (10, '+%10'), (20, '+%20'), (30, '+%30')],
                         selected: _rise,
                         height: 42,
                         onSelect: (v) => setState(() => _rise = v),
@@ -112,30 +113,30 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                     children: [
                       Row(
                         children: [
-                          Expanded(child: _dark('Yıllık ihtiyaç', fmtTon(needT))),
-                          Expanded(child: _dark('Satın alınacak', fmtTon(buyT))),
+                          Expanded(child: _dark(t('Yıllık ihtiyaç'), fmtTon(needT))),
+                          Expanded(child: _dark(t('Satın alınacak'), fmtTon(buyT))),
                         ],
                       ),
                       const Divider(color: Color(0xFF4C7A52), height: 22),
                       Row(
                         children: [
                           Expanded(
-                            child: Text('Satın alma bütçesi${_rise > 0 ? ' (+%$_rise)' : ''}',
+                            child: Text('${t('Satın alma bütçesi')}${_rise > 0 ? ' (+%$_rise)' : ''}',
                                 style: const TextStyle(fontSize: 13.5, color: C.mint)),
                           ),
                           Text(fmtMoney(budget), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: C.cream)),
                         ],
                       ),
                       if (_rise > 0)
-                        Text('Bugünkü fiyatlara göre ${fmtMoney(budget - budgetBase)} fazla',
+                        Text(tf('Bugünkü fiyatlara göre {x} fazla', {'x': fmtMoney(budget - budgetBase)}),
                             style: const TextStyle(fontSize: 12.5, color: Color(0xFFF2C9A0), fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
-                      Text('Kendi ürettiğiniz yemle tasarruf: ${fmtMoney(saving)}', style: const TextStyle(fontSize: 12.5, color: C.mint)),
+                      Text(tf('Kendi ürettiğiniz yemle tasarruf: {x}', {'x': fmtMoney(saving)}), style: const TextStyle(fontSize: 12.5, color: C.mint)),
                     ],
                   ),
                 ),
                 const SizedBox(height: 14),
-                const SectionTitle('Yem bazında ihtiyaç'),
+                SectionTitle(t('Yem bazında ihtiyaç')),
                 const SizedBox(height: 8),
                 for (final r in rows) Padding(padding: const EdgeInsets.only(bottom: 10), child: _feedCard(s, r)),
                 const SizedBox(height: 4),
@@ -143,25 +144,25 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           AppIcon(Ic.cart, size: 22, color: C.amber, stroke: 2),
                           SizedBox(width: 8),
-                          Text('Satın alma takvimi', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                          Text(t('Satın alma takvimi'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       if (calendar.isEmpty)
-                        const Text('Elinizdeki stok ve kendi üretiminiz bir yıla yetiyor.',
+                        Text(t('Elinizdeki stok ve kendi üretiminiz bir yıla yetiyor.'),
                             style: TextStyle(color: C.green, fontWeight: FontWeight.w700)),
                       for (final r in calendar) _calendarRow(r, riseF),
                     ],
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Hesap: grupların günlük rasyonu × hayvan sayısı × 365 gün + depolama kaybı. '
-                  'Mevsimsel değişim (yazın mera, kışın daha çok kaba yem) bu sürümde hesaba katılmaz.',
+                Text(
+                  t('Hesap: grupların günlük rasyonu × hayvan sayısı × 365 gün + depolama kaybı. Mevsimsel değişim (yazın mera, kışın daha çok kaba yem) bu sürümde hesaba katılmaz.'),
+                  
                   style: TextStyle(fontSize: 12, color: C.muted),
                 ),
               ],
@@ -192,7 +193,7 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
               AppIcon(Ic.forFeed(f.icon), size: 24, color: C.brown),
               const SizedBox(width: 8),
               Expanded(child: Text(f.name, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800))),
-              Text(r.miss > 50 ? '${fmtTon(r.miss)} eksik' : 'Yetiyor',
+              Text(r.miss > 50 ? tf('{x} eksik', {'x': fmtTon(r.miss)}) : t('Yetiyor'),
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: r.miss > 50 ? C.red : C.green)),
             ],
           ),
@@ -207,22 +208,22 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
             spacing: 12,
             runSpacing: 4,
             children: [
-              Text('İhtiyaç ${fmtTon(r.need)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-              _legend(C.green, 'Stok ${fmtTon(f.stockKg)}'),
-              _legend(C.leaf, 'Kendi ${fmtTon(r.own)}'),
-              _legend(C.redBg, 'Eksik'),
+              Text(tf('İhtiyaç {x}', {'x': fmtTon(r.need)}), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+              _legend(C.green, tf('Stok: {x}', {'x': fmtTon(f.stockKg)})),
+              _legend(C.leaf, tf('Kendi {x}', {'x': fmtTon(r.own)})),
+              _legend(C.redBg, t('Eksik')),
             ],
           ),
           const Divider(height: 18),
           Row(
             children: [
-              const Expanded(child: Text('Bu yıl kendi üretimim', style: TextStyle(fontSize: 13, color: C.muted))),
-              _round(Icons.remove, 'Kendi üretimi azalt', () => s.setSetting('own_${f.id}', math.max(0.0, r.own - step).toString())),
+              Expanded(child: Text(t('Bu yıl kendi üretimim'), style: TextStyle(fontSize: 13, color: C.muted))),
+              _round(Icons.remove, t('Kendi üretimi azalt'), () => s.setSetting('own_${f.id}', math.max(0.0, r.own - step).toString())),
               SizedBox(
                 width: 78,
                 child: Text(fmtTon(r.own), textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
               ),
-              _round(Icons.add, 'Kendi üretimi artır', () => s.setSetting('own_${f.id}', (r.own + step).toString())),
+              _round(Icons.add, t('Kendi üretimi artır'), () => s.setSetting('own_${f.id}', (r.own + step).toString())),
             ],
           ),
         ],
@@ -272,8 +273,8 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${r.feed.name}: ${fmtTon(r.miss)} al', style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
-                Text('Stok $days günde bitiyor · ~${fmtMoney(r.miss * r.feed.pricePerKg * riseF)}',
+                Text(tf('{name}: {x} al', {'name': r.feed.name, 'x': fmtTon(r.miss)}), style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                Text(tf('Stok {n} günde bitiyor · ~{x}', {'n': days, 'x': fmtMoney(r.miss * r.feed.pricePerKg * riseF)}),
                     style: const TextStyle(fontSize: 12.5, color: C.muted)),
               ],
             ),

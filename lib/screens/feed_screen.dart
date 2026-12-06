@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/format.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
@@ -50,11 +51,11 @@ class _FeedScreenState extends State<FeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Yem & Yemleme'),
-            Text('Stok, rasyon, günlük yemleme', style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Yem & Yemleme')),
+            Text(t('Stok, rasyon, günlük yemleme'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -62,7 +63,7 @@ class _FeedScreenState extends State<FeedScreen> {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
         children: [
           if (groups.isEmpty)
-            const InfoBanner('Besleme grubu yok. Hayvan eklerken "Besleme grubu" yazın (örn. Besi Grubu A).', kind: BannerKind.info)
+            InfoBanner(t('Besleme grubu yok. Hayvan eklerken "Besleme grubu" yazın (örn. Besi Grubu A).'), kind: BannerKind.info)
           else ...[
             SizedBox(
               height: 48,
@@ -98,7 +99,7 @@ class _FeedScreenState extends State<FeedScreen> {
           AppCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedPlanScreen())),
             padding: const EdgeInsets.all(12),
-            child: const Row(
+            child: Row(
               children: [
                 IconTile(Ic.calendar, fg: C.blue, bg: C.blueBg, box: 44, size: 24),
                 SizedBox(width: 12),
@@ -106,8 +107,8 @@ class _FeedScreenState extends State<FeedScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('12 aylık yem planı', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                      Text('Ne kadar, ne zaman almalıyım? Yıllık bütçe', style: TextStyle(fontSize: 12.5, color: C.muted)),
+                      Text(t('12 aylık yem planı'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                      Text(t('Ne kadar, ne zaman almalıyım? Yıllık bütçe'), style: TextStyle(fontSize: 12.5, color: C.muted)),
                     ],
                   ),
                 ),
@@ -116,16 +117,16 @@ class _FeedScreenState extends State<FeedScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          SectionTitle('Stoğum ne kadar yeter?', trailing: Text(fmtMoney(s.dailyFeedCost) + ' / gün', style: const TextStyle(color: C.muted, fontSize: 13))),
+          SectionTitle(t('Stoğum ne kadar yeter?'), trailing: Text(tf('{x} / gün', {'x': fmtMoney(s.dailyFeedCost)}), style: const TextStyle(color: C.muted, fontSize: 13))),
           const SizedBox(height: 8),
           if (s.feeds.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
-              child: Text('Henüz yem eklenmedi. Aşağıdaki butonla stok ekleyin.', style: TextStyle(color: C.muted)),
+              child: Text(t('Henüz yem eklenmedi. Aşağıdaki butonla stok ekleyin.'), style: TextStyle(color: C.muted)),
             ),
           for (final f in s.feeds) Padding(padding: const EdgeInsets.only(bottom: 10), child: _stockRow(s, f)),
-          const Text(
-            'Günlük miktarlar sizin girdiğiniz rasyondur. Bilimsel rasyon hesabı için hayvan besleme uzmanına danışın.',
+          Text(
+            t('Günlük miktarlar sizin girdiğiniz rasyondur. Bilimsel rasyon hesabı için hayvan besleme uzmanına danışın.'),
             style: TextStyle(fontSize: 12, color: C.muted),
           ),
         ],
@@ -138,7 +139,7 @@ class _FeedScreenState extends State<FeedScreen> {
           child: FilledButton.icon(
             onPressed: () => showAddStock(context),
             icon: const Icon(Icons.add),
-            label: const Text('Yem Stoğu Ekle'),
+            label: Text(t('Yem Stoğu Ekle')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), elevation: 3),
           ),
         ),
@@ -159,8 +160,8 @@ class _FeedScreenState extends State<FeedScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$count baş', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                Text('${fmtKg(s.rationKgPerHead(group))} · ${fmtMoney(perHead)} hayvan başı/gün',
+                Text(tf('{n} baş', {'n': count}), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                Text(tf('{kg} · {money} hayvan başı/gün', {'kg': fmtKg(s.rationKgPerHead(group)), 'money': fmtMoney(perHead)}),
                     style: const TextStyle(fontSize: 12.5, color: C.muted)),
               ],
             ),
@@ -168,7 +169,7 @@ class _FeedScreenState extends State<FeedScreen> {
           OutlinedButton(
             onPressed: () => _editRation(context, group),
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 46), padding: const EdgeInsets.symmetric(horizontal: 12)),
-            child: const Text('Rasyon'),
+            child: Text(t('Rasyon')),
           ),
         ],
       ),
@@ -198,8 +199,8 @@ class _FeedScreenState extends State<FeedScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Bugün yemlendi', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: C.green)),
-                  Text('${fmtKg(total)} yem verildi${edited ? ' (rasyondan farklı)' : ''}, stoktan düşüldü',
+                  Text(t('Bugün yemlendi'), style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: C.green)),
+                  Text(edited ? tf('{kg} yem verildi (rasyondan farklı), stoktan düşüldü', {'kg': fmtKg(total)}) : tf('{kg} yem verildi, stoktan düşüldü', {'kg': fmtKg(total)}),
                       style: const TextStyle(fontSize: 13, color: C.ink2)),
                 ],
               ),
@@ -209,7 +210,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 await s.undoGroupFeeding(group);
                 if (mounted) setState(_resetEdits);
               },
-              child: const Text('Geri al'),
+              child: Text(t('Geri al')),
             ),
           ],
         ),
@@ -217,7 +218,7 @@ class _FeedScreenState extends State<FeedScreen> {
     }
     if (ration.isEmpty || count == 0) {
       return InfoBanner(
-        count == 0 ? 'Bu grupta aktif hayvan yok.' : 'Bu grubun rasyonu girilmemiş. "Rasyon" butonuyla hayvan başı günlük yemleri girin.',
+        count == 0 ? t('Bu grupta aktif hayvan yok.') : t('Bu grubun rasyonu girilmemiş. "Rasyon" butonuyla hayvan başı günlük yemleri girin.'),
         kind: BannerKind.info,
       );
     }
@@ -237,10 +238,10 @@ class _FeedScreenState extends State<FeedScreen> {
       if (changed) anyEdited = true;
       final step = plan >= 100 ? 10.0 : 5.0;
       final note = short
-          ? 'Stokta sadece ${fmtKg(f.stockKg)} var'
+          ? tf('Stokta sadece {kg} var', {'kg': fmtKg(f.stockKg)})
           : changed
-              ? 'Rasyon ${fmtKg(plan)} · ${diff > 0 ? '+' : '−'}${fmtKg(diff.abs())}'
-              : 'Rasyon miktarı';
+              ? '${t('Rasyon')} ${fmtKg(plan)} · ${diff > 0 ? '+' : '−'}${fmtKg(diff.abs())}'
+              : t('Rasyon miktarı');
       rows.add(Container(
         margin: const EdgeInsets.only(bottom: 6),
         padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
@@ -258,7 +259,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 ],
               ),
             ),
-            _stepBtn(Icons.remove, '${f.name} $step kg azalt', () {
+            _stepBtn(Icons.remove, tf('{name} {n} kg azalt', {'name': f.name, 'n': step}), () {
               final v = ((parseNum(c.text) ?? 0.0) - step).clamp(0, 100000).toDouble();
               setState(() => c.text = fmtInput(v, decimals: 1));
             }),
@@ -274,7 +275,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 12), isDense: true),
               ),
             ),
-            _stepBtn(Icons.add, '${f.name} $step kg artır', () {
+            _stepBtn(Icons.add, tf('{name} {n} kg artır', {'name': f.name, 'n': step}), () {
               final v = (parseNum(c.text) ?? 0.0) + step;
               setState(() => c.text = fmtInput(v, decimals: 1));
             }),
@@ -293,18 +294,18 @@ class _FeedScreenState extends State<FeedScreen> {
         children: [
           Row(
             children: [
-              const Expanded(child: Text('Bugünkü yemleme', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
-              Text('$count baş · ${fmtKg(total)}', style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+              Expanded(child: Text(t('Bugünkü yemleme'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+              Text('${tf('{n} baş', {'n': count})} · ${fmtKg(total)}', style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
             ],
           ),
           const SizedBox(height: 4),
-          const Text('Rasyona göre dolduruldu. Farklı verdiyseniz miktarı değiştirin.', style: TextStyle(fontSize: 12.5, color: C.muted)),
+          Text(t('Rasyona göre dolduruldu. Farklı verdiyseniz miktarı değiştirin.'), style: TextStyle(fontSize: 12.5, color: C.muted)),
           const SizedBox(height: 10),
           ...rows,
           if (anyEdited)
             Align(
               alignment: Alignment.centerLeft,
-              child: TextButton(onPressed: () => setState(_resetEdits), child: const Text('Rasyon miktarlarına dön')),
+              child: TextButton(onPressed: () => setState(_resetEdits), child: Text(t('Rasyon miktarlarına dön'))),
             ),
           const SizedBox(height: 6),
           FilledButton.icon(
@@ -313,10 +314,10 @@ class _FeedScreenState extends State<FeedScreen> {
               await s.feedGroup(group, kg, planned: planned);
               if (!mounted) return;
               setState(_resetEdits);
-              showSnack(context, '$group yemlemesi kaydedildi');
+              showSnack(context, tf('{g} yemlemesi kaydedildi', {'g': group}));
             },
             icon: const Icon(Icons.check),
-            label: const Text('Yemleme yapıldı, stoktan düş'),
+            label: Text(t('Yemleme yapıldı, stoktan düş')),
           ),
         ],
       ),
@@ -357,14 +358,14 @@ class _FeedScreenState extends State<FeedScreen> {
                 Row(
                   children: [
                     Expanded(child: Text(f.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700))),
-                    Text(days == null ? 'Kullanılmıyor' : '$days gün', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: color)),
+                    Text(days == null ? t('Kullanılmıyor') : tf('{n} gün', {'n': days}), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: color)),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Row(
                   children: [
-                    Expanded(child: Text('Stok: ${fmtTon(f.stockKg)}', style: const TextStyle(fontSize: 12.5, color: C.muted))),
-                    Text('${fmtKg(use)}/gün · ${fmtNum(f.pricePerKg, decimals: 2)} $cur/kg', style: const TextStyle(fontSize: 12.5, color: C.muted)),
+                    Expanded(child: Text(tf('Stok: {x}', {'x': fmtTon(f.stockKg)}), style: const TextStyle(fontSize: 12.5, color: C.muted))),
+                    Text('${tf('{x} / gün', {'x': fmtKg(use)})} · ${fmtNum(f.pricePerKg, decimals: 2)} $cur/kg', style: const TextStyle(fontSize: 12.5, color: C.muted)),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -378,7 +379,7 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   Future<void> _editRation(BuildContext context, String group) {
-    return showAppSheet<void>(context, title: '$group rasyonu', builder: (_) => _RationForm(group: group));
+    return showAppSheet<void>(context, title: tf('{g} rasyonu', {'g': group}), builder: (_) => _RationForm(group: group));
   }
 
   Future<void> _editFeed(BuildContext context, Feed f) {
@@ -421,10 +422,10 @@ class _RationFormState extends State<_RationForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Hayvan başına günlük kaç kg veriyorsunuz? Vermediğiniz yemi boş bırakın.',
+        Text(t('Hayvan başına günlük kaç kg veriyorsunuz? Vermediğiniz yemi boş bırakın.'),
             style: TextStyle(fontSize: 13.5, color: C.muted)),
         const SizedBox(height: 12),
-        if (s.feeds.isEmpty) const Text('Önce yem stoğu ekleyin.', style: TextStyle(color: C.muted)),
+        if (s.feeds.isEmpty) Text(t('Önce yem stoğu ekleyin.'), style: TextStyle(color: C.muted)),
         for (final f in s.feeds)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -448,8 +449,8 @@ class _RationFormState extends State<_RationForm> {
             ),
           ),
         const SizedBox(height: 4),
-        const InfoBanner(
-          'Bu miktarlar sizin rasyonunuzdur; uygulama bilimsel öneri vermez. Ani rasyon değişikliklerinde veteriner veya besleme uzmanına danışın.',
+        InfoBanner(
+          t('Bu miktarlar sizin rasyonunuzdur; uygulama bilimsel öneri vermez. Ani rasyon değişikliklerinde veteriner veya besleme uzmanına danışın.'),
           kind: BannerKind.info,
         ),
         const SizedBox(height: 12),
@@ -460,7 +461,7 @@ class _RationFormState extends State<_RationForm> {
             }
             if (context.mounted) Navigator.of(context).pop();
           },
-          child: const Text('Rasyonu Kaydet'),
+          child: Text(t('Rasyonu Kaydet')),
         ),
       ],
     );
@@ -498,13 +499,13 @@ class _FeedEditFormState extends State<_FeedEditForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Sayım yaptıysanız eldeki gerçek stoğu yazın.', style: TextStyle(fontSize: 13.5, color: C.muted)),
+        Text(t('Sayım yaptıysanız eldeki gerçek stoğu yazın.'), style: TextStyle(fontSize: 13.5, color: C.muted)),
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: Field(label: 'Eldeki stok (ton)', controller: _stock, number: true)),
+            Expanded(child: Field(label: t('Eldeki stok (ton)'), controller: _stock, number: true)),
             const SizedBox(width: 10),
-            Expanded(child: Field(label: 'Fiyat ($cur/kg)', controller: _price, number: true)),
+            Expanded(child: Field(label: tf('Fiyat ({cur}/kg)', {'cur': cur}), controller: _price, number: true)),
           ],
         ),
         const SizedBox(height: 14),
@@ -516,7 +517,7 @@ class _FeedEditFormState extends State<_FeedEditForm> {
             await StoreScope.read(context).updateFeed(f);
             if (context.mounted) Navigator.of(context).pop();
           },
-          child: const Text('Kaydet'),
+          child: Text(t('Kaydet')),
         ),
       ],
     );
@@ -525,7 +526,7 @@ class _FeedEditFormState extends State<_FeedEditForm> {
 
 /// Yem stoğu ekleme penceresi.
 Future<void> showAddStock(BuildContext context) =>
-    showAppSheet<void>(context, title: 'Yem Stoğu Ekle', builder: (_) => const _AddStockForm());
+    showAppSheet<void>(context, title: t('Yem Stoğu Ekle'), builder: (_) => const _AddStockForm());
 
 class _AddStockForm extends StatefulWidget {
   const _AddStockForm();
@@ -543,7 +544,7 @@ class _AddStockFormState extends State<_AddStockForm> {
     ('Soya küspesi', 'cuval', 22.0),
     ('Besi yemi', 'cuval', 14.0),
   ];
-  String _name = 'Arpa';
+  String _name = t('Arpa');
   String _icon = 'arpa';
   final _custom = TextEditingController();
   final _ton = TextEditingController();
@@ -563,16 +564,16 @@ class _AddStockFormState extends State<_AddStockForm> {
   Widget build(BuildContext context) {
     final s = StoreScope.read(context);
     final names = <(String, String, double)>[
-      ...catalog,
+      for (final c in catalog) (t(c.$1), c.$2, c.$3 * regionPriceFactor),
       for (final f in s.feeds)
-        if (!catalog.any((c) => c.$1 == f.name)) (f.name, f.icon, f.pricePerKg),
-      ('Diğer', 'cuval', 0.0),
+        if (!catalog.any((c) => t(c.$1) == f.name)) (f.name, f.icon, f.pricePerKg),
+      (t('Diğer'), 'cuval', 0.0),
     ];
     final selected = names.firstWhere((n) => n.$1 == _name, orElse: () => names.first);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Yem türü', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        Text(t('Yem türü'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
         Wrap(
           spacing: 8,
@@ -596,18 +597,18 @@ class _AddStockFormState extends State<_AddStockForm> {
               ),
           ],
         ),
-        if (_name == 'Diğer') ...[
+        if (_name == t('Diğer')) ...[
           const SizedBox(height: 10),
-          Field(label: 'Yemin adı', controller: _custom, hint: 'Örn. Şeker pancarı posası'),
+          Field(label: t('Yemin adı'), controller: _custom, hint: t('Örn. Şeker pancarı posası')),
         ],
         const SizedBox(height: 12),
         Row(
           children: [
-            Expanded(child: Field(label: 'Miktar (ton)', controller: _ton, number: true, hint: '2')),
+            Expanded(child: Field(label: t('Miktar (ton)'), controller: _ton, number: true, hint: '2')),
             const SizedBox(width: 10),
             Expanded(
               child: Field(
-                label: 'Fiyat ($cur/kg)',
+                label: tf('Fiyat ({cur}/kg)', {'cur': cur}),
                 controller: _price,
                 number: true,
                 hint: selected.$3 > 0 ? fmtNum(selected.$3, decimals: 2) : '',
@@ -617,7 +618,7 @@ class _AddStockFormState extends State<_AddStockForm> {
         ),
         const SizedBox(height: 12),
         ChoiceRow<bool>(
-          options: const [(false, 'Satın alındı'), (true, 'Kendi üretimim')],
+          options: [(false, t('Satın alındı')), (true, t('Kendi üretimim'))],
           selected: _own,
           onSelect: (v) => setState(() => _own = v),
         ),
@@ -629,26 +630,26 @@ class _AddStockFormState extends State<_AddStockForm> {
         FilledButton(
           onPressed: () async {
             final ton = parseNum(_ton.text);
-            final name = _name == 'Diğer' ? _custom.text.trim() : _name;
+            final name = _name == t('Diğer') ? _custom.text.trim() : _name;
             if (name.isEmpty) {
-              setState(() => _error = 'Yemin adını yazın.');
+              setState(() => _error = t('Yemin adını yazın.'));
               return;
             }
             if (ton == null || ton <= 0) {
-              setState(() => _error = 'Miktarı ton olarak girin (örn. 2 veya 0,5).');
+              setState(() => _error = t('Miktarı ton olarak girin (örn. 2 veya 0,5).'));
               return;
             }
             final price = parseNum(_price.text) ?? selected.$3;
             await s.addStock(name: name, kg: ton * 1000, price: price, icon: _icon);
             if (context.mounted) {
               Navigator.of(context).pop();
-              showSnack(context, '${fmtNum(ton, decimals: 2)} ton ${name.toLowerCase()} stoğa eklendi${_own ? ' (kendi üretim)' : ''}');
+              showSnack(context, tf('{x} stoğa eklendi', {'x': '${fmtTon(ton * 1000)} ${name.toLowerCase()}${_own ? ' (${t('kendi üretim')})' : ''}'}));
             }
           },
-          child: const Text('Stoğa Ekle'),
+          child: Text(t('Stoğa Ekle')),
         ),
         const SizedBox(height: 6),
-        const Text('İleride fatura fotoğrafından da okunabilir; kayıt yine sizin onayınızla yapılır.',
+        Text(t('İleride fatura fotoğrafından da okunabilir; kayıt yine sizin onayınızla yapılır.'),
             textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: C.muted)),
       ],
     );

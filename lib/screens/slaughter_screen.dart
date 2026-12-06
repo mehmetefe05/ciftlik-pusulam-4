@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/region.dart';
@@ -95,11 +96,11 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Kesim Hesabı'),
-            Text('Kesime gönderirsem ne kazanırım?', style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Kesim Hesabı')),
+            Text(t('Kesime gönderirsem ne kazanırım?'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -107,7 +108,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 30),
         children: [
           if (animals.isNotEmpty) ...[
-            const Text('Hayvan seç', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+            Text(t('Hayvan seç'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             SizedBox(
               height: 46,
@@ -147,12 +148,12 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   }),
                 ),
                 const SizedBox(height: 12),
-                const Text('Canlı ağırlık', style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+                Text(t('Canlı ağırlık'), style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
                 Row(
                   children: [
                     RoundIconButton(
                       icon: Icons.remove,
-                      tooltip: 'Azalt',
+                      tooltip: t('Azalt'),
                       onTap: () => setState(() {
                         _kg = (_kg - (Species.isLarge(_species) ? 10 : 2)).clamp(5, 1500).toDouble();
                         _animalId = null;
@@ -163,7 +164,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                     ),
                     RoundIconButton(
                       icon: Icons.add,
-                      tooltip: 'Artır',
+                      tooltip: t('Artır'),
                       primary: true,
                       onTap: () => setState(() {
                         _kg = (_kg + (Species.isLarge(_species) ? 10 : 2)).clamp(5, 1500).toDouble();
@@ -173,7 +174,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text('Besi durumu', style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+                Text(t('Besi durumu'), style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
                 ChoiceRow<String>(
                   options: [for (final c in CarcassAssumptions.conditions) (c, CarcassAssumptions.conditionLabel(c))],
@@ -184,9 +185,9 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: Field(label: 'Karkas fiyatı ($cur/kg)', controller: _price, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: tf('Karkas fiyatı ({cur}/kg)', {'cur': cur}), controller: _price, number: true, onChanged: (_) => setState(() {}))),
                     const SizedBox(width: 10),
-                    Expanded(child: Field(label: 'Kesim + nakliye ($cur)', controller: _fee, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: tf('Kesim + nakliye ({cur})', {'cur': cur}), controller: _fee, number: true, onChanged: (_) => setState(() {}))),
                   ],
                 ),
               ],
@@ -207,8 +208,8 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Hayvana harcanan para', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                          Text('Çiftliğe giriş: ${fmtDate(entry)} · $days gün', style: const TextStyle(fontSize: 12.5, color: C.muted)),
+                          Text(t('Hayvana harcanan para'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                          Text(tf('Çiftliğe giriş: {date} · {n} gün', {'date': fmtDate(entry), 'n': days}), style: const TextStyle(fontSize: 12.5, color: C.muted)),
                         ],
                       ),
                     ),
@@ -223,9 +224,9 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                     children: [
                       Row(
                         children: [
-                          Expanded(child: Field(label: 'Gün', controller: _days, number: true, onChanged: (_) => setState(() {}))),
+                          Expanded(child: Field(label: t('Gün'), controller: _days, number: true, onChanged: (_) => setState(() {}))),
                           const SizedBox(width: 8),
-                          Expanded(child: Field(label: 'Yem kg/gün', controller: _feedKg, number: true, onChanged: (_) => setState(() {}))),
+                          Expanded(child: Field(label: t('Yem kg/gün'), controller: _feedKg, number: true, onChanged: (_) => setState(() {}))),
                           const SizedBox(width: 8),
                           Expanded(child: Field(label: '$cur/kg', controller: _feedPrice, number: true, onChanged: (_) => setState(() {}))),
                         ],
@@ -234,7 +235,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: Text('$days gün × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} $cur',
+                            child: Text('${tf('{n} gün', {'n': days})} × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} $cur',
                                 style: const TextStyle(fontSize: 12.5, color: C.muted)),
                           ),
                           Text(fmtMoney(feedCost), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: C.brown)),
@@ -244,7 +245,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                         TextButton.icon(
                           onPressed: () => setState(() => _showRation = !_showRation),
                           icon: Icon(_showRation ? Icons.expand_less : Icons.expand_more),
-                          label: const Text('Ortalama yem nereden geliyor?'),
+                          label: Text(t('Ortalama yem nereden geliyor?')),
                           style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
                         ),
                         if (_showRation) ...[
@@ -257,12 +258,12 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                                   Text('${fmtNum(r.kgPerHead, decimals: 1)} kg × ${fmtNum(s.feedById(r.feedId)!.pricePerKg, decimals: 2)} $cur',
                                       style: const TextStyle(fontSize: 12.5, color: C.muted)),
                                   const SizedBox(width: 10),
-                                  Text('${fmtNum(r.kgPerHead * s.feedById(r.feedId)!.pricePerKg, decimals: 1)} $cur/gün',
+                                  Text('${fmtNum(r.kgPerHead * s.feedById(r.feedId)!.pricePerKg, decimals: 1)} ${tf('{x} / gün', {'x': cur})}',
                                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                                 ],
                               ),
                             ),
-                          Text('${animal!.groupName} rasyonundan (Yem & Yemleme ekranı)', style: const TextStyle(fontSize: 12, color: C.muted)),
+                          Text(tf('{g} rasyonundan (Yem & Yemleme ekranı)', {'g': animal!.groupName}), style: const TextStyle(fontSize: 12, color: C.muted)),
                         ],
                       ],
                     ],
@@ -271,9 +272,9 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: Field(label: 'Alış bedeli ($cur)', controller: _buy, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: tf('Alış bedeli ({cur})', {'cur': cur}), controller: _buy, number: true, onChanged: (_) => setState(() {}))),
                     const SizedBox(width: 10),
-                    Expanded(child: Field(label: 'Vet., aşı, işçilik ($cur)', controller: _other, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: tf('Vet., aşı, işçilik ({cur})', {'cur': cur}), controller: _other, number: true, onChanged: (_) => setState(() {}))),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -289,14 +290,14 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                 Wrap(
                   spacing: 12,
                   children: [
-                    _legend(const Color(0xFFB9B09C), 'Alış %${(share(buy) * 100).round()}'),
-                    _legend(const Color(0xFFC98A3A), 'Yem %${(share(feedCost) * 100).round()}'),
-                    _legend(C.red, 'Diğer %${(share(other) * 100).round()}'),
+                    _legend(const Color(0xFFB9B09C), '${t('Alış')} %${(share(buy) * 100).round()}'),
+                    _legend(const Color(0xFFC98A3A), '${t('Yem')} %${(share(feedCost) * 100).round()}'),
+                    _legend(C.red, '${t('Diğer')} %${(share(other) * 100).round()}'),
                   ],
                 ),
                 const Divider(height: 22),
-                KeyValueRow('Toplam harcanan', fmtMoney(spent), bold: true),
-                KeyValueRow('Günlük masraf (alış hariç)', days > 0 ? fmtMoney((feedCost + other) / days) : '—'),
+                KeyValueRow(t('Toplam harcanan'), fmtMoney(spent), bold: true),
+                KeyValueRow(t('Günlük masraf (alış hariç)'), days > 0 ? fmtMoney((feedCost + other) / days) : '—'),
               ],
             ),
           ),
@@ -307,14 +308,14 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text('Tahmini verim', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text(t('Tahmini verim'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 10),
-                _step('Canlı ağırlık', fmtKg(_kg), 1, const Color(0xFFB9B09C), 'Tartıyla ölçülen'),
-                _step('Sıcak karkas', '${fmtNum(est.hot.min)}–${fmtNum(est.hot.max)} kg', est.hot.mid / _kg, const Color(0xFFA44A3A),
-                    'Randıman %${(est.dressing.min * 100).round()}–${(est.dressing.max * 100).round()}'),
-                _step('Soğuk karkas', '${fmtNum(est.cold.min)}–${fmtNum(est.cold.max)} kg', est.cold.mid / _kg, C.rust, 'Soğutma firesi ~%2,5'),
-                _step('Kemiksiz et', '${fmtNum(est.boneless.min)}–${fmtNum(est.boneless.max)} kg', est.boneless.mid / _kg, C.green,
-                    'Soğuk karkasın %${(est.bonelessRatio.min * 100).round()}–${(est.bonelessRatio.max * 100).round()}\'i'),
+                _step(t('Canlı ağırlık'), fmtKg(_kg), 1, const Color(0xFFB9B09C), t('Tartıyla ölçülen')),
+                _step(t('Sıcak karkas'), '${fmtNum(est.hot.min)}–${fmtNum(est.hot.max)} kg', est.hot.mid / _kg, const Color(0xFFA44A3A),
+                    '${t('Randıman')} %${(est.dressing.min * 100).round()}–${(est.dressing.max * 100).round()}'),
+                _step(t('Soğuk karkas'), '${fmtNum(est.cold.min)}–${fmtNum(est.cold.max)} kg', est.cold.mid / _kg, C.rust, t('Soğutma firesi ~%2,5')),
+                _step(t('Kemiksiz et'), '${fmtNum(est.boneless.min)}–${fmtNum(est.boneless.max)} kg', est.boneless.mid / _kg, C.green,
+                    tf('Soğuk karkasın %{a}–{b}\'i', {'a': (est.bonelessRatio.min * 100).round(), 'b': (est.bonelessRatio.max * 100).round()})),
               ],
             ),
           ),
@@ -333,22 +334,22 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _resultRow('Tahmini satış geliri', '${fmtMoney(rev.min)} – ${fmtMoney(rev.max)}', sub, fg),
-                  _resultRow('Toplam masraf + kesim', fmtMoney(total), sub, fg),
+                  _resultRow(t('Tahmini satış geliri'), '${fmtMoney(rev.min)} – ${fmtMoney(rev.max)}', sub, fg),
+                  _resultRow(t('Toplam masraf + kesim'), fmtMoney(total), sub, fg),
                   const SizedBox(height: 8),
-                  Text('Tahmini net kâr', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fg)),
+                  Text(t('Tahmini net kâr'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fg)),
                   Text('${fmtSignedMoney(profitMin)} … ${fmtSignedMoney(profitMax)}',
                       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: fg)),
                   const SizedBox(height: 4),
-                  Text('Başabaş karkas fiyatı: ${fmtNum(breakeven)} $cur/kg', style: TextStyle(fontSize: 13, color: sub)),
+                  Text(tf('Başabaş karkas fiyatı: {x}', {'x': '${fmtNum(breakeven)} $cur/kg'}), style: TextStyle(fontSize: 13, color: sub)),
                 ],
               );
             }),
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Randıman, soğutma firesi ve kemiksiz et oranları örnek aralıklardır; bilimsel kaynaklarla doğrulanıp ırka göre ayarlanmalıdır. '
-            'Gerçek kesim sonuçlarınızı (Hayvan Detayı › Hayvanı çıkar) girdikçe karşılaştırma yapabilirsiniz.',
+          Text(
+            t('Randıman, soğutma firesi ve kemiksiz et oranları örnek aralıklardır; bilimsel kaynaklarla doğrulanıp ırka göre ayarlanmalıdır. Gerçek kesim sonuçlarınızı (Hayvan Detayı › Hayvanı çıkar) girdikçe karşılaştırma yapabilirsiniz.'),
+            
             style: TextStyle(fontSize: 12, color: C.muted),
           ),
         ],

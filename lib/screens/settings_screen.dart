@@ -73,13 +73,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 6),
           Text(t('Bölge seçilince dil, para birimi, sayı ve tarih biçimi değişir.'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
-          if (partialTranslation) ...[
-            const SizedBox(height: 8),
-            InfoBanner(
-              t('Çeviri devam ediyor: şimdilik ana ekran, Hayvanlarım ve Ayarlar çevrildi; diğer ekranlar Türkçe görünebilir.'),
-              kind: BannerKind.info,
-            ),
-          ],
           const SizedBox(height: 20),
 
           Field(
@@ -109,6 +102,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               if (n != null && n > 0) s.setSetting('carcassPrice', n.toString());
             },
           ),
+          if (Region.current.carcassPrice != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              tf('{region} için başlangıç değeri: {p}/kg (yakın tarihli piyasa ortalaması). Kendi aldığınız fiyatı yazın.',
+                  {'region': Region.current.name, 'p': fmtMoneyExact(Region.current.carcassPrice!)}),
+              style: const TextStyle(fontSize: 12, color: C.muted),
+            ),
+          ],
           const SizedBox(height: 12),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -119,13 +120,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onChanged: (v) => s.setSetting('bigText', v ? '1' : '0'),
                   title: Text(t('Büyük yazı'), style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(t('Tüm yazıları biraz büyütür')),
-                ),
-                const Divider(),
-                SwitchListTile(
-                  value: s.advancedMode,
-                  onChanged: (v) => s.setSetting('advanced', v ? '1' : '0'),
-                  title: Text(t('Gelişmiş mod'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: Text(t('Kesim hesabı, yıllık yem planı ve kârlılık ana ekranda görünür')),
                 ),
               ],
             ),
@@ -192,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'Çiftlik Pusulam 0.3\n'
+            'Çiftlik Pusulam 0.4\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
           ),

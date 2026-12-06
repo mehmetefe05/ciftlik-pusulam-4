@@ -5,6 +5,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/i18n.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -31,14 +32,14 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
     final s = StoreScope.of(context);
     final a = s.animalById(widget.animalId);
     if (a == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Hayvan bulunamadı.')));
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(t('Hayvan bulunamadı.'))));
     }
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Hayvan Detayı'),
+        title: Text(t('Hayvan Detayı')),
         actions: [
           IconButton(
-            tooltip: 'Düzenle',
+            tooltip: t('Düzenle'),
             icon: const Icon(Icons.edit_outlined),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnimalFormScreen(existing: a))),
           ),
@@ -75,7 +76,7 @@ class _IdentityCard extends StatelessWidget {
     final at = ageText(a.birthDate);
     final age = at == null ? '' : ' · $at';
     final cls = ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a));
-    final statusText = a.isActive ? a.groupName : 'Arşiv · ${AnimalStatus.label(a.status)}';
+    final statusText = a.isActive ? t(a.groupName) : '${t('Arşiv')} · ${AnimalStatus.label(a.status)}';
     return AppCard(
       padding: EdgeInsets.zero,
       child: Row(
@@ -85,7 +86,7 @@ class _IdentityCard extends StatelessWidget {
             height: 100,
             color: C.leafBg,
             child: Species.isLarge(a.species)
-                ? SvgPicture.string(calfSvg, fit: BoxFit.cover, semanticsLabel: 'Büyükbaş hayvan çizimi')
+                ? SvgPicture.string(calfSvg, fit: BoxFit.cover, semanticsLabel: t('Büyükbaş hayvan çizimi'))
                 : Center(child: AppIcon(Ic.forSpecies(a.species), size: 56, color: C.green, stroke: 1.5)),
           ),
           Expanded(
@@ -101,7 +102,7 @@ class _IdentityCard extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text('${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${a.sex}$age',
+                  Text('${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${t(a.sex)}$age',
                       style: const TextStyle(fontSize: 13, color: C.muted)),
                   const SizedBox(height: 6),
                   Pill(statusText, bg: a.isActive ? C.leafBg : C.sand, fg: a.isActive ? C.green : C.ink2),
@@ -122,11 +123,11 @@ class _Tabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [
-      ('Genel', Ic.doc, C.ink2),
-      ('Kilo', Ic.scale, C.blue),
-      ('Sağlık', Ic.syringe, C.red),
-      ('Kârlılık', Ic.coins, C.olive),
+    final tabs = [
+      (t('Genel'), Ic.doc, C.ink2),
+      (t('Kilo'), Ic.scale, C.blue),
+      (t('Sağlık'), Ic.syringe, C.red),
+      (t('Kârlılık'), Ic.coins, C.olive),
     ];
     return Row(
       children: [
@@ -182,26 +183,26 @@ class _GeneralTab extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _grid([
-          StatTile(label: 'Canlı ağırlık', value: w == null ? '—' : fmtKg(w), icon: Ic.scale, iconColor: C.blue),
+          StatTile(label: t('Canlı ağırlık'), value: w == null ? '—' : fmtKg(w), icon: Ic.scale, iconColor: C.blue),
           StatTile(
-            label: 'Günlük artış',
+            label: t('Günlük artış'),
             value: g == null ? '—' : '${fmtNum(g.daily, decimals: 2)} kg',
             valueColor: C.green,
             icon: Ic.trendUp,
           ),
-          StatTile(label: 'İşletmeye giriş', value: fmtIsoDate(a.entryDate), valueSize: 16, icon: Ic.calendar, iconColor: C.red),
-          StatTile(label: 'Çiftlikte', value: '${s.daysOnFarm(a)} gün', valueSize: 16, icon: Ic.flag, iconColor: C.amber),
-          StatTile(label: 'Giriş ağırlığı', value: a.entryWeight == null ? '—' : fmtKg(a.entryWeight!), valueSize: 16),
-          StatTile(label: 'Anne küpe no', value: a.motherTag.isEmpty ? '—' : a.motherTag, valueSize: 16),
+          StatTile(label: t('İşletmeye giriş'), value: fmtIsoDate(a.entryDate), valueSize: 16, icon: Ic.calendar, iconColor: C.red),
+          StatTile(label: t('Çiftlikte'), value: tf('{n} gün', {'n': s.daysOnFarm(a)}), valueSize: 16, icon: Ic.flag, iconColor: C.amber),
+          StatTile(label: t('Giriş ağırlığı'), value: a.entryWeight == null ? '—' : fmtKg(a.entryWeight!), valueSize: 16),
+          StatTile(label: t('Anne küpe no'), value: a.motherTag.isEmpty ? '—' : a.motherTag, valueSize: 16),
           StatTile(
-            label: 'Yaş',
-            value: ageText(a.birthDate) ?? 'Doğum tarihi yok',
+            label: t('Yaş'),
+            value: ageText(a.birthDate) ?? t('Doğum tarihi yok'),
             valueSize: 16,
             icon: Ic.calendar,
             iconColor: C.olive,
           ),
           StatTile(
-            label: 'Yaş sınıfı · amaç',
+            label: t('Yaş sınıfı · amaç'),
             value: '${ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ?? '—'} · ${Purpose.label(a.purpose)}',
             valueSize: 15,
           ),
@@ -212,7 +213,7 @@ class _GeneralTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Notlar', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+                Text(t('Notlar'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
                 Text(a.notes, style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4)),
               ],
@@ -232,11 +233,11 @@ class _GeneralTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Süt', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+                      Text(t('Süt'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
                       Text(
                         s.animalDailyMilk(a) == null
-                            ? 'Hayvan bazında süt kaydı yok · girmek için dokunun'
-                            : 'Son 30 gün ortalaması ${fmtNum(s.animalDailyMilk(a)!, decimals: 1)} lt/gün',
+                            ? t('Hayvan bazında süt kaydı yok · girmek için dokunun')
+                            : tf('Son 30 gün ortalaması {n} lt/gün', {'n': fmtNum(s.animalDailyMilk(a)!, decimals: 1)}),
                         style: const TextStyle(fontSize: 12.5, color: C.muted),
                       ),
                     ],
@@ -252,7 +253,7 @@ class _GeneralTab extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => showExitSheet(context, a),
             icon: const AppIcon(Ic.exit, size: 22, color: C.rust, stroke: 2),
-            label: const Text('Hayvanı çıkar: kesim, satış veya ölüm'),
+            label: Text(t('Hayvanı çıkar: kesim, satış veya ölüm')),
             style: OutlinedButton.styleFrom(
               foregroundColor: C.rust,
               side: const BorderSide(color: C.rust, width: 1.5),
@@ -293,38 +294,178 @@ class _WeightTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
-    final list = s.weighingsOf(animal.id!);
+    final list = [...s.weighingsOf(animal.id!)]..sort((a, b) => a.date.compareTo(b.date));
     final g = s.growth(animal);
+    final last = list.isEmpty ? null : list.last;
+    final sinceLast = last == null ? 0 : daysBetween(fromIso(last.date), today());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppCard(
-          child: Column(
-            children: [
-              if (list.length >= 2) LineChart(values: list.map((w) => w.kg).toList(), height: 130),
-              if (list.length < 2)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('Gelişimi görmek için en az iki tartım girin.', style: TextStyle(color: C.muted)),
+        if (list.isEmpty)
+          AppCard(
+            child: Column(
+              children: [
+                const AppIcon(Ic.scale, size: 40, color: C.muted),
+                const SizedBox(height: 8),
+                Text(t('Henüz tartım yok'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(
+                  t('Hayvanı tartıp kilosunu girin. İki tartımdan sonra ne kadar kilo aldığı, günlük ve aylık ortalaması burada görünür.'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: C.muted, height: 1.4),
                 ),
-              if (g != null) ...[
-                const Divider(height: 20),
-                KeyValueRow('İlk tartım · ${fmtIsoDate(g.firstDate)}', fmtKg(g.firstKg)),
-                KeyValueRow('Son tartım · ${fmtIsoDate(g.lastDate)}', fmtKg(g.lastKg)),
-                KeyValueRow('Toplam artış · ${g.days} gün', '+${fmtKg(g.totalGain)}', valueColor: C.green),
-                KeyValueRow('Aylık ortalama', '+${fmtKg(g.monthly)}', valueColor: C.green),
               ],
+            ),
+          )
+        else ...[
+          // ---- Özet kutuları
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  label: t('Son tartım'),
+                  value: fmtKg(list.last.kg),
+                  icon: Ic.scale,
+                  iconColor: C.blue,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: StatTile(
+                  label: t('Toplam artış'),
+                  value: g == null ? '—' : fmtSignedKg(g.totalGain),
+                  valueColor: g == null ? C.muted : (g.totalGain >= 0 ? C.green : C.red),
+                  icon: Ic.trendUp,
+                ),
+              ),
             ],
           ),
-        ),
-        const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  label: t('Günlük ortalama'),
+                  value: g == null ? '—' : fmtSignedKg(g.daily, decimals: 2),
+                  valueColor: g == null ? C.muted : C.ink,
+                  valueSize: 17,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: StatTile(
+                  label: t('Aylık ortalama'),
+                  value: g == null ? '—' : fmtSignedKg(g.monthly),
+                  valueColor: g == null ? C.muted : C.ink,
+                  valueSize: 17,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // ---- Açıklama ve grafik
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t('Kilo gelişimi'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(
+                  g == null
+                      ? tf('{date} tarihinde {kg} tartıldı. Gelişimi görmek için bir tartım daha girin.',
+                          {'date': fmtIsoDate(list.last.date), 'kg': fmtKg(list.last.kg)})
+                      : tf('{days} günde {from} kilodan {to} kiloya çıktı. Günde ortalama {daily}, ayda {monthly} alıyor.', {
+                          'days': g.days,
+                          'from': fmtNum(g.firstKg, decimals: 1),
+                          'to': fmtNum(g.lastKg, decimals: 1),
+                          'daily': fmtKg(double.parse(g.daily.toStringAsFixed(2))),
+                          'monthly': fmtKg(g.monthly),
+                        }),
+                  style: const TextStyle(fontSize: 13.5, color: C.ink2, height: 1.4),
+                ),
+                if (list.length >= 2) ...[
+                  const SizedBox(height: 14),
+                  LineChart(
+                    values: list.map((w) => w.kg).toList(),
+                    labels: list.map((w) => shortDate(w.date)).toList(),
+                    height: 190,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(t('Noktaların üstündeki sayılar kilo, alttaki yazılar tartım tarihidir.'),
+                      style: const TextStyle(fontSize: 11.5, color: C.muted)),
+                ],
+              ],
+            ),
+          ),
+          if (animal.isActive && sinceLast >= 30) ...[
+            const SizedBox(height: 10),
+            InfoBanner(tf('Son tartımın üzerinden {n} gün geçti. Ayda bir tartmak gelişimi takip etmeyi kolaylaştırır.', {'n': sinceLast}),
+                kind: BannerKind.warn),
+          ],
+          const SizedBox(height: 16),
+
+          // ---- Tartım geçmişi
+          SectionTitle(tf('Tartım geçmişi ({n})', {'n': list.length})),
+          const SizedBox(height: 6),
+          AppCard(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+            child: Column(
+              children: [
+                for (var i = list.length - 1; i >= 0; i--) ...[
+                  _WeighRow(w: list[i], prev: i > 0 ? list[i - 1] : null),
+                  if (i > 0) const Divider(height: 1),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 14),
         if (animal.isActive)
           FilledButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => WeightScreen(initialAnimalId: animal.id))),
             icon: const AppIcon(Ic.scale, size: 22, color: C.cream, stroke: 2),
-            label: const Text('Grafik ve yeni tartım'),
+            label: Text(t('Yeni tartım gir')),
           ),
       ],
+    );
+  }
+}
+
+class _WeighRow extends StatelessWidget {
+  final Weighing w;
+  final Weighing? prev;
+  const _WeighRow({required this.w, this.prev});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = prev;
+    String? diff;
+    Color diffColor = C.muted;
+    if (p != null) {
+      final gain = w.kg - p.kg;
+      final days = daysBetween(fromIso(p.date), fromIso(w.date));
+      diff = days > 0
+          ? tf('{gain} · {days} günde', {'gain': fmtSignedKg(gain), 'days': days})
+          : fmtSignedKg(gain);
+      diffColor = gain >= 0 ? C.green : C.red;
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(fmtIsoDate(w.date), style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(diff ?? t('İlk tartım'), style: TextStyle(fontSize: 12.5, color: diffColor, fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+          Text(fmtKg(w.kg), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        ],
+      ),
     );
   }
 }
@@ -355,8 +496,8 @@ class _HealthTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Sıradaki aşı', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.warnInk)),
-                      Text(pending.isEmpty ? 'Bekleyen yok' : '${pending.first.name} · ${relativeDay(pending.first.date)}',
+                      Text(t('Sıradaki aşı'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.warnInk)),
+                      Text(pending.isEmpty ? t('Bekleyen yok') : '${pending.first.name} · ${relativeDay(pending.first.date)}',
                           style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
                     ],
                   ),
@@ -371,12 +512,12 @@ class _HealthTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('İlaç arınma',
+                      Text(t('İlaç arınma'),
                           style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: withdrawal == null ? C.green : C.red)),
                       Text(
                         withdrawal == null
-                            ? 'Yok · satışa uygun'
-                            : '${withdrawal.withdrawalType} · ${fmtIsoDate(withdrawal.withdrawalEnd)}\'e kadar',
+                            ? t('Yok · satışa uygun')
+                            : tf('{type} · {date} tarihine kadar', {'type': t(withdrawal.withdrawalType), 'date': fmtIsoDate(withdrawal.withdrawalEnd)}),
                         style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
                       ),
                     ],
@@ -388,9 +529,9 @@ class _HealthTab extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         if (records.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Text('Bu hayvan için sağlık kaydı yok.', style: TextStyle(color: C.muted)),
+            child: Text(t('Bu hayvan için sağlık kaydı yok.'), style: TextStyle(color: C.muted)),
           ),
         for (final h in records)
           Padding(
@@ -402,7 +543,7 @@ class _HealthTab extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => showHealthForm(context, presetAnimal: animal),
             icon: const Icon(Icons.add),
-            label: const Text('Sağlık kaydı ekle'),
+            label: Text(t('Sağlık kaydı ekle')),
           ),
       ],
     );
@@ -440,7 +581,7 @@ class _ProfitTabState extends State<_ProfitTab> {
   Future<void> _addExpense() async {
     final v = parseNum(_amount.text);
     if (v == null || v <= 0) {
-      showSnack(context, 'Tutarı girin.');
+      showSnack(context, t('Tutarı girin.'));
       return;
     }
     await StoreScope.read(context).addExpense(Expense(animalId: widget.animal.id!, category: _cat, amount: v, date: toIso(today())));
@@ -479,9 +620,9 @@ class _ProfitTabState extends State<_ProfitTab> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Bugün kesilse tahmini net kâr',
+                      Text(t('Bugün kesilse tahmini net kâr'),
                           style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: positive ? C.mint : C.red)),
-                      Text(est == null ? 'Tartım gerekli' : fmtSignedMoney(profit),
+                      Text(est == null ? t('Tartım gerekli') : fmtSignedMoney(profit),
                           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: positive ? C.cream : C.red)),
                     ],
                   ),
@@ -493,11 +634,11 @@ class _ProfitTabState extends State<_ProfitTab> {
         const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(child: StatTile(label: 'Toplam maliyet', value: fmtMoney(total), valueSize: 15)),
+            Expanded(child: StatTile(label: t('Toplam maliyet'), value: fmtMoney(total), valueSize: 15)),
             const SizedBox(width: 8),
             Expanded(
               child: StatTile(
-                label: 'Günlük masraf',
+                label: t('Günlük masraf'),
                 value: days > 0 ? fmtMoney((total - (a.buyPrice ?? 0.0)) / days) : '—',
                 valueSize: 15,
               ),
@@ -505,7 +646,7 @@ class _ProfitTabState extends State<_ProfitTab> {
             const SizedBox(width: 8),
             Expanded(
               child: StatTile(
-                label: '1 kg artış',
+                label: t('1 kg artış'),
                 value: g != null && g.totalGain > 0 ? fmtMoney((total - (a.buyPrice ?? 0.0)) / g.totalGain) : '—',
                 valueSize: 15,
               ),
@@ -517,28 +658,28 @@ class _ProfitTabState extends State<_ProfitTab> {
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
           child: Column(
             children: [
-              KeyValueRow('Alış bedeli', fmtMoney(a.buyPrice ?? 0.0)),
-              KeyValueRow('Yem ($days gün × ${fmtMoney(perDayFeed)})', fmtMoney(feedCost)),
-              KeyValueRow('Sağlık kayıtlarındaki giderler', fmtMoney(vetCost)),
+              KeyValueRow(t('Alış bedeli'), fmtMoney(a.buyPrice ?? 0.0)),
+              KeyValueRow(tf('Yem ({n} gün × {price})', {'n': days, 'price': fmtMoney(perDayFeed)}), fmtMoney(feedCost)),
+              KeyValueRow(t('Sağlık kayıtlarındaki giderler'), fmtMoney(vetCost)),
               for (final e in manual)
                 InkWell(
                   onLongPress: () async {
-                    final ok = await confirm(context, title: 'Gideri sil', message: '${e.category} · ${fmtMoney(e.amount)} silinsin mi?', danger: true, ok: 'Sil');
+                    final ok = await confirm(context, title: t('Gideri sil'), message: tf('{item} silinsin mi?', {'item': '${t(e.category)} · ${fmtMoney(e.amount)}'}), danger: true, ok: t('Sil'));
                     if (ok) await s.deleteExpense(e);
                   },
-                  child: KeyValueRow('${e.category} · ${fmtIsoDate(e.date)}', fmtMoney(e.amount)),
+                  child: KeyValueRow('${t(e.category)} · ${fmtIsoDate(e.date)}', fmtMoney(e.amount)),
                 ),
               const Divider(height: 14),
-              KeyValueRow('Toplam', fmtMoney(total), bold: true),
+              KeyValueRow(t('Toplam'), fmtMoney(total), bold: true),
               if (a.isActive && est != null)
-                KeyValueRow('Tahmini satış (${fmtNum(est.cold.mid)} kg karkas)', fmtMoney(revenue), valueColor: C.green),
+                KeyValueRow(tf('Tahmini satış ({n} kg karkas)', {'n': fmtNum(est.cold.mid)}), fmtMoney(revenue), valueColor: C.green),
             ],
           ),
         ),
         if (manual.isNotEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 4),
-            child: Text('Bir gideri silmek için üzerine basılı tutun.', style: TextStyle(fontSize: 12, color: C.muted)),
+            child: Text(t('Bir gideri silmek için üzerine basılı tutun.'), style: TextStyle(fontSize: 12, color: C.muted)),
           ),
         if (a.isActive) ...[
           const SizedBox(height: 12),
@@ -546,18 +687,18 @@ class _ProfitTabState extends State<_ProfitTab> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text('Gider ekle', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text(t('Gider ekle'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 ChoiceRow<String>(
                   wrap: true,
                   height: 42,
-                  options: const [
-                    ('Veteriner', 'Veteriner'),
-                    ('Aşı & ilaç', 'Aşı & ilaç'),
-                    ('Nakliye', 'Nakliye'),
-                    ('İşçilik', 'İşçilik'),
-                    ('Ek yem', 'Ek yem'),
-                    ('Diğer', 'Diğer'),
+                  options: [
+                    ('Veteriner', t('Veteriner')),
+                    ('Aşı & ilaç', t('Aşı & ilaç')),
+                    ('Nakliye', t('Nakliye')),
+                    ('İşçilik', t('İşçilik')),
+                    ('Ek yem', t('Ek yem')),
+                    ('Diğer', t('Diğer')),
                   ],
                   selected: _cat,
                   onSelect: (v) => setState(() => _cat = v),
@@ -571,18 +712,18 @@ class _ProfitTabState extends State<_ProfitTab> {
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         inputFormatters: numberFormatters,
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                        decoration: InputDecoration(hintText: 'Tutar ($cur)'),
+                        decoration: InputDecoration(hintText: tf('Tutar ({cur})', {'cur': cur})),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    FilledButton(onPressed: _addExpense, style: FilledButton.styleFrom(minimumSize: const Size(80, 54)), child: const Text('Ekle')),
+                    FilledButton(onPressed: _addExpense, style: FilledButton.styleFrom(minimumSize: const Size(80, 54)), child: Text(t('Ekle'))),
                   ],
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
-                      child: Text('Karkas satış fiyatı ($cur/kg)', style: const TextStyle(fontSize: 13.5, color: C.muted, fontWeight: FontWeight.w600)),
+                      child: Text(tf('Karkas satış fiyatı ({cur}/kg)', {'cur': cur}), style: const TextStyle(fontSize: 13.5, color: C.muted, fontWeight: FontWeight.w600)),
                     ),
                     SizedBox(
                       width: 120,
@@ -604,12 +745,12 @@ class _ProfitTabState extends State<_ProfitTab> {
           FilledButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SlaughterScreen(initialAnimalId: a.id))),
             icon: const AppIcon(Ic.slaughter, size: 22, color: C.cream, stroke: 2),
-            label: const Text('Ayrıntılı kesim hesabı'),
+            label: Text(t('Ayrıntılı kesim hesabı')),
           ),
         ],
         const SizedBox(height: 8),
-        const Text(
-          'Yem gideri, hayvanın grubunun rasyonuna göre tahmindir. Satış tahmini orta besi randımanıyla hesaplanır.',
+        Text(
+          t('Yem gideri, hayvanın grubunun rasyonuna göre tahmindir. Satış tahmini orta besi randımanıyla hesaplanır.'),
           style: TextStyle(fontSize: 12, color: C.muted),
         ),
       ],
@@ -636,8 +777,8 @@ class _ExitResult extends StatelessWidget {
     if (kesim && est != null && a.carcassKg != null && live != null) {
       final pct = a.carcassKg! / live * 100;
       final inRange = a.carcassKg! >= est.cold.min && a.carcassKg! <= est.cold.max;
-      note = 'Gerçek randıman %${fmtNum(pct, decimals: 1)} (soğuk karkas / son tartım). '
-          '${inRange ? 'Tahmin aralığının içinde.' : (a.carcassKg! > est.cold.max ? 'Tahminden iyi çıktı.' : 'Tahminden düşük çıktı.')}';
+      note = '${tf('Gerçek randıman %{n} (soğuk karkas / son tartım).', {'n': fmtNum(pct, decimals: 1)})} '
+          '${inRange ? t('Tahmin aralığının içinde.') : (a.carcassKg! > est.cold.max ? t('Tahminden iyi çıktı.') : t('Tahminden düşük çıktı.'))}';
     }
     return AppCard(
       borderColor: a.status == AnimalStatus.oldu ? C.red : C.green,
@@ -655,10 +796,10 @@ class _ExitResult extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () async {
-                  final ok = await confirm(context, title: 'Çıkışı geri al', message: 'Hayvan tekrar aktif listeye dönsün mü?');
+                  final ok = await confirm(context, title: t('Çıkışı geri al'), message: t('Hayvan tekrar aktif listeye dönsün mü?'));
                   if (ok) await s.undoExit(a);
                 },
-                child: const Text('Geri al'),
+                child: Text(t('Geri al')),
               ),
             ],
           ),
@@ -667,18 +808,18 @@ class _ExitResult extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _miniBox('Tahmin (soğuk karkas)', '${fmtNum(est.cold.min)}–${fmtNum(est.cold.max)} kg', C.paper, C.ink),
+                  child: _miniBox(t('Tahmin (soğuk karkas)'), '${fmtNum(est.cold.min)}–${fmtNum(est.cold.max)} kg', C.paper, C.ink),
                 ),
                 const SizedBox(width: 8),
-                Expanded(child: _miniBox('Gerçek', fmtKg(a.carcassKg ?? 0.0), C.leafBg, C.green)),
+                Expanded(child: _miniBox(t('Gerçek'), fmtKg(a.carcassKg ?? 0.0), C.leafBg, C.green)),
               ],
             ),
             if (note != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(note, style: const TextStyle(fontSize: 13, color: C.ink2))),
           ],
           const Divider(height: 20),
-          KeyValueRow('Gelir', fmtMoney(revenue)),
-          KeyValueRow('Toplam masraf', fmtMoney(cost)),
-          KeyValueRow('Gerçek net sonuç', fmtSignedMoney(result), bold: true, valueColor: result >= 0 ? C.green : C.red),
+          KeyValueRow(t('Gelir'), fmtMoney(revenue)),
+          KeyValueRow(t('Toplam masraf'), fmtMoney(cost)),
+          KeyValueRow(t('Gerçek net sonuç'), fmtSignedMoney(result), bold: true, valueColor: result >= 0 ? C.green : C.red),
         ],
       ),
     );
@@ -701,7 +842,7 @@ class _ExitResult extends StatelessWidget {
 
 // ------------------------------------------------------------------ Çıkış penceresi
 Future<void> showExitSheet(BuildContext context, Animal a) {
-  return showAppSheet<void>(context, title: '${a.tag} çıkış kaydı', builder: (ctx) => _ExitForm(animal: a));
+  return showAppSheet<void>(context, title: tf('{tag} çıkış kaydı', {'tag': a.tag}), builder: (ctx) => _ExitForm(animal: a));
 }
 
 class _ExitForm extends StatefulWidget {
@@ -744,26 +885,26 @@ class _ExitFormState extends State<_ExitForm> {
     if (_type == AnimalStatus.kesildi) {
       final kg = parseNum(_carcass.text);
       if (kg == null || kg <= 0) {
-        setState(() => _error = 'Mezbahadan gelen soğuk karkas kilosunu girin.');
+        setState(() => _error = t('Mezbahadan gelen soğuk karkas kilosunu girin.'));
         return;
       }
       if (live != null && kg > live) {
-        setState(() => _error = 'Karkas, canlı ağırlıktan (${fmtKg(live)}) büyük olamaz.');
+        setState(() => _error = tf('Karkas, canlı ağırlıktan ({kg}) büyük olamaz.', {'kg': fmtKg(live)}));
         return;
       }
     }
     if (_type == AnimalStatus.satildi && (parseNum(_sale.text) ?? 0.0) <= 0) {
-      setState(() => _error = 'Satış bedelini girin.');
+      setState(() => _error = t('Satış bedelini girin.'));
       return;
     }
     final w = s.withdrawalFor(a.id!);
     if (w != null && _type != AnimalStatus.oldu) {
       final ok = await confirm(
         context,
-        title: 'İlaç arınma süresi bitmedi',
-        message: 'Bu hayvan ${fmtIsoDate(w.withdrawalEnd)} tarihine kadar arınma süresinde (${w.withdrawalType}). '
-            'Bu süre bitmeden eti veya sütü satılmamalı. Yine de kaydetmek istiyor musunuz?',
-        ok: 'Yine de kaydet',
+        title: t('İlaç arınma süresi bitmedi'),
+        message: tf('Bu hayvan {date} tarihine kadar arınma süresinde ({type}). Bu süre bitmeden eti veya sütü satılmamalı. Yine de kaydetmek istiyor musunuz?', {'date': fmtIsoDate(w.withdrawalEnd), 'type': t(w.withdrawalType)}),
+            
+        ok: t('Yine de kaydet'),
         danger: true,
       );
       if (!ok) return;
@@ -787,7 +928,7 @@ class _ExitFormState extends State<_ExitForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ChoiceRow<String>(
-          options: const [(AnimalStatus.kesildi, 'Kesim'), (AnimalStatus.satildi, 'Canlı satış'), (AnimalStatus.oldu, 'Ölüm')],
+          options: [(AnimalStatus.kesildi, t('Kesim')), (AnimalStatus.satildi, t('Canlı satış')), (AnimalStatus.oldu, t('Ölüm'))],
           selected: _type,
           onSelect: (v) => setState(() {
             _type = v;
@@ -796,7 +937,7 @@ class _ExitFormState extends State<_ExitForm> {
         ),
         const SizedBox(height: 12),
         DateField(
-          label: 'Tarih',
+          label: t('Tarih'),
           value: _date,
           firstDate: DateTime(2000),
           lastDate: today(),
@@ -808,23 +949,23 @@ class _ExitFormState extends State<_ExitForm> {
         if (_type == AnimalStatus.kesildi)
           Row(
             children: [
-              Expanded(child: Field(label: 'Soğuk karkas (kg)', controller: _carcass, number: true, hint: '268')),
+              Expanded(child: Field(label: t('Soğuk karkas (kg)'), controller: _carcass, number: true, hint: '268')),
               const SizedBox(width: 8),
-              Expanded(child: Field(label: 'Fiyat ($cur/kg)', controller: _price, number: true)),
+              Expanded(child: Field(label: tf('Fiyat ({cur}/kg)', {'cur': cur}), controller: _price, number: true)),
               const SizedBox(width: 8),
-              Expanded(child: Field(label: 'Kesim gid. ($cur)', controller: _fee, number: true)),
+              Expanded(child: Field(label: tf('Kesim gid. ({cur})', {'cur': cur}), controller: _fee, number: true)),
             ],
           ),
-        if (_type == AnimalStatus.satildi) Field(label: 'Satış bedeli ($cur)', controller: _sale, number: true, hint: '125000'),
-        if (_type == AnimalStatus.oldu) Field(label: 'Veterinerin belirttiği neden', controller: _reason, hint: 'Örn. şişkinlik'),
+        if (_type == AnimalStatus.satildi) Field(label: tf('Satış bedeli ({cur})', {'cur': cur}), controller: _sale, number: true, hint: '125000'),
+        if (_type == AnimalStatus.oldu) Field(label: t('Veterinerin belirttiği neden'), controller: _reason, hint: t('Örn. şişkinlik')),
         if (_error != null) ...[
           const SizedBox(height: 8),
           Text(_error!, style: const TextStyle(color: C.red, fontWeight: FontWeight.w600)),
         ],
         const SizedBox(height: 14),
-        FilledButton(onPressed: _save, child: const Text('Kaydet ve arşive taşı')),
+        FilledButton(onPressed: _save, child: Text(t('Kaydet ve arşive taşı'))),
         const SizedBox(height: 6),
-        const Text('Kayıtlar silinmez; hayvan arşive taşınır. Gerekirse geri alınabilir.',
+        Text(t('Kayıtlar silinmez; hayvan arşive taşınır. Gerekirse geri alınabilir.'),
             textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: C.muted)),
       ],
     );

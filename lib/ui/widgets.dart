@@ -463,14 +463,23 @@ class LineChart extends StatelessWidget {
   final List<double> values;
   final double? target;
   final double height;
-  const LineChart({super.key, required this.values, this.target, this.height = 150});
+
+  /// Alt eksende gösterilecek etiketler (ör. tarihler). values ile aynı uzunlukta olmalı.
+  final List<String>? labels;
+
+  /// Noktaların üstüne değer yazılsın mı (ör. "485").
+  final bool showValues;
+  const LineChart({super.key, required this.values, this.target, this.height = 150, this.labels, this.showValues = true});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: CustomPaint(painter: _LinePainter(values, target)),
+    return Semantics(
+      label: values.isEmpty ? '' : '${fmtNum(values.first, decimals: 1)} → ${fmtNum(values.last, decimals: 1)}',
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: CustomPaint(painter: _LinePainter(values, target, labels, showValues)),
+      ),
     );
   }
 }
@@ -478,7 +487,15 @@ class LineChart extends StatelessWidget {
 class _LinePainter extends CustomPainter {
   final List<double> values;
   final double? target;
-  _LinePainter(this.values, this.target);
+  final List<String>? labels;
+  final bool showValues;
+  _LinePainter(this.values, this.target, this.labels, this.showValues);
+
+  TextPainter _text(String s, {double size = 10.5, Color color = C.muted, FontWeight weight = FontWeight.w600}) =>
+      TextPainter(
+        text: TextSpan(text: s, style: TextStyle(fontSize: size, color: color, fontWeight: weight)),
+        textDirection: TextDirection.ltr,
+      )..layout();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -486,21 +503,52 @@ class _LinePainter extends CustomPainter {
     var lo = values.reduce((a, b) => a < b ? a : b);
     var hi = values.reduce((a, b) => a > b ? a : b);
     if (target != null) hi = hi > target! ? hi : target!;
-    final pad = (hi - lo) * 0.1 + 1;
+    final pad = (hi - lo) * 0.12 + 1;
     lo -= pad;
     hi += pad;
-    double x(int i) => values.length == 1 ? size.width / 2 : 10 + i * (size.width - 20) / (values.length - 1);
-    double y(double v) => size.height - 10 - (v - lo) / (hi - lo) * (size.height - 20);
+
+    final hasLabels = labels != null && labels!.length == values.length;
+    const left = 40.0; // y ekseni yazıları
+    const right = 12.0;
+    final top = showValues ? 20.0 : 10.0;
+    final bottom = hasLabels ? 22.0 : 10.0;
+    final w = size.width - left - right;
+    final h = size.height - top - bottom;
+    double x(int i) => values.length == 1 ? left + w / 2 : left + i * w / (values.length - 1);
+    double y(double v) => top + h - (v - lo) / (hi - lo) * h;
+
+    // Yatay kılavuz çizgileri ve y ekseni değerleri
+    final grid = Paint()
+      ..color = C.border
+      ..strokeWidth = 1;
+    for (var k = 0; k <= 3; k++) {
+      final v = lo + (hi - lo) * k / 3;
+      final gy = y(v);
+      canvas.drawLine(Offset(left, gy), Offset(size.width - right, gy), grid);
+      final tp = _text(fmtNum(v));
+      tp.paint(canvas, Offset(left - 6 - tp.width, gy - tp.height / 2));
+    }
 
     if (target != null) {
       final tp = Paint()
         ..color = C.gold
         ..strokeWidth = 1.5;
       final ty = y(target!);
-      for (double dx = 0; dx < size.width; dx += 9) {
+      for (double dx = left; dx < size.width - right; dx += 9) {
         canvas.drawLine(Offset(dx, ty), Offset(dx + 5, ty), tp);
       }
     }
+
+    // Çizginin altı hafif dolgulu
+    final area = Path()..moveTo(x(0), top + h);
+    for (var i = 0; i < values.length; i++) {
+      area.lineTo(x(i), y(values[i]));
+    }
+    area
+      ..lineTo(x(values.length - 1), top + h)
+      ..close();
+    canvas.drawPath(area, Paint()..color = C.green.withValues(alpha: 0.08));
+
     final line = Paint()
       ..color = C.green
       ..strokeWidth = 3
@@ -512,19 +560,44 @@ class _LinePainter extends CustomPainter {
       path.lineTo(x(i), y(values[i]));
     }
     canvas.drawPath(path, line);
+
     final fill = Paint()..color = Colors.white;
     final ring = Paint()
       ..color = C.green
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5;
+    // Çok nokta varsa yazılar üst üste binmesin: aradakileri atla, ilk ve son her zaman yazılır.
+    final step = values.length <= 6 ? 1 : (values.length / 6).ceil();
+    bool shown(int i) => i == 0 || i == values.length - 1 || (i % step == 0 && values.length - 1 - i >= step);
     for (var i = 0; i < values.length; i++) {
-      canvas.drawCircle(Offset(x(i), y(values[i])), 4.5, fill);
-      canvas.drawCircle(Offset(x(i), y(values[i])), 4.5, ring);
+      final o = Offset(x(i), y(values[i]));
+      canvas.drawCircle(o, 4.5, fill);
+      canvas.drawCircle(o, 4.5, ring);
+      if (!shown(i)) continue;
+      if (showValues) {
+        final tp = _text(fmtNum(values[i], decimals: 1), size: 11, color: C.ink, weight: FontWeight.w800);
+        final dx = _clamp(o.dx - tp.width / 2, 0, size.width - tp.width);
+        tp.paint(canvas, Offset(dx, o.dy - 8 - tp.height));
+      }
+      if (hasLabels) {
+        final tp = _text(labels![i]);
+        final dx = _clamp(o.dx - tp.width / 2, 0, size.width - tp.width);
+        tp.paint(canvas, Offset(dx, size.height - tp.height));
+      }
     }
   }
 
   @override
-  bool shouldRepaint(covariant _LinePainter old) => old.values != values || old.target != target;
+  bool shouldRepaint(covariant _LinePainter old) =>
+      old.values != values || old.target != target || old.labels != labels || old.showValues != showValues;
+}
+
+double _clamp(double v, double lo, double hi) => v < lo ? lo : (v > hi ? hi : v);
+
+/// Kısa tarih: "12 Kas"
+String shortDate(String iso) {
+  final d = fromIso(iso);
+  return '${d.day} ${monthsShort[d.month - 1]}';
 }
 
 /// Reklam alanı. AdMob eklenene kadar yer tutucudur; [kShowAdPlaceholder] false yapılırsa gizlenir.

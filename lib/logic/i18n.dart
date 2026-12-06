@@ -1,3 +1,4 @@
+import 'i18n_screens.dart';
 import 'region.dart';
 
 /// Basit çeviri: anahtar Türkçe metnin kendisidir. Çevirisi olmayan metin Türkçe kalır.
@@ -5,7 +6,7 @@ import 'region.dart';
 String t(String tr) {
   final lang = Region.current.lang;
   if (lang == 'tr') return tr;
-  return _dict[tr]?[lang] ?? tr;
+  return _dict[tr]?[lang] ?? screenDict[tr]?[lang] ?? tr;
 }
 
 /// Yer tutuculu çeviri: tf('{n} gün sonra', {'n': 3})
@@ -15,8 +16,6 @@ String tf(String tr, Map<String, Object> args) {
   return s;
 }
 
-/// Bu dillerde henüz her ekran çevrilmedi.
-bool get partialTranslation => Region.current.lang != 'tr';
 
 // Sıra: en, de, es, pt
 Map<String, String> _e(String en, String de, String es, String pt) => {'en': en, 'de': de, 'es': es, 'pt': pt};
