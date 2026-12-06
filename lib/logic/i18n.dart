@@ -1,0 +1,250 @@
+import 'region.dart';
+
+/// Basit çeviri: anahtar Türkçe metnin kendisidir. Çevirisi olmayan metin Türkçe kalır.
+/// {n}, {name} gibi yer tutucular [tf] ile doldurulur.
+String t(String tr) {
+  final lang = Region.current.lang;
+  if (lang == 'tr') return tr;
+  return _dict[tr]?[lang] ?? tr;
+}
+
+/// Yer tutuculu çeviri: tf('{n} gün sonra', {'n': 3})
+String tf(String tr, Map<String, Object> args) {
+  var s = t(tr);
+  args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+  return s;
+}
+
+/// Bu dillerde henüz her ekran çevrilmedi.
+bool get partialTranslation => Region.current.lang != 'tr';
+
+// Sıra: en, de, es, pt
+Map<String, String> _e(String en, String de, String es, String pt) => {'en': en, 'de': de, 'es': es, 'pt': pt};
+
+final Map<String, Map<String, String>> _dict = {
+  // ------------------------------------------------------------ Genel
+  'Kapat': _e('Close', 'Schließen', 'Cerrar', 'Fechar'),
+  'Vazgeç': _e('Cancel', 'Abbrechen', 'Cancelar', 'Cancelar'),
+  'Evet': _e('Yes', 'Ja', 'Sí', 'Sim'),
+  'Sil': _e('Delete', 'Löschen', 'Eliminar', 'Excluir'),
+  'Kaydet': _e('Save', 'Speichern', 'Guardar', 'Salvar'),
+  'Ekle': _e('Add', 'Hinzufügen', 'Añadir', 'Adicionar'),
+  'Reklam alanı': _e('Ad space', 'Werbefläche', 'Espacio publicitario', 'Espaço de anúncio'),
+  'Grafik için en az iki tartım gerekli.': _e('At least two weighings are needed for the chart.',
+      'Für das Diagramm sind mindestens zwei Wiegungen nötig.', 'Se necesitan al menos dos pesajes para el gráfico.',
+      'São necessárias pelo menos duas pesagens para o gráfico.'),
+  'ton': _e('t', 't', 't', 't'),
+  'Bugün': _e('Today', 'Heute', 'Hoy', 'Hoje'),
+  'Yarın': _e('Tomorrow', 'Morgen', 'Mañana', 'Amanhã'),
+  'Dün': _e('Yesterday', 'Gestern', 'Ayer', 'Ontem'),
+  '{n} gün sonra': _e('in {n} days', 'in {n} Tagen', 'en {n} días', 'em {n} dias'),
+  '{n} gün önce': _e('{n} days ago', 'vor {n} Tagen', 'hace {n} días', 'há {n} dias'),
+  'Tarih': _e('Date', 'Datum', 'Fecha', 'Data'),
+  'Takvimden seç': _e('Pick from calendar', 'Aus Kalender wählen', 'Elegir en el calendario', 'Escolher no calendário'),
+  'Geçersiz tarih': _e('Invalid date', 'Ungültiges Datum', 'Fecha no válida', 'Data inválida'),
+  'Tarih aralık dışında': _e('Date out of range', 'Datum außerhalb des Bereichs', 'Fecha fuera de rango', 'Data fora do intervalo'),
+  'GG.AA.YYYY': _e('DD/MM/YYYY', 'TT.MM.JJJJ', 'DD/MM/AAAA', 'DD/MM/AAAA'),
+
+  // ------------------------------------------------------------ Türler, durumlar, amaçlar
+  'Sığır': _e('Cattle', 'Rind', 'Bovino', 'Bovino'),
+  'Manda': _e('Buffalo', 'Büffel', 'Búfalo', 'Búfalo'),
+  'Koyun': _e('Sheep', 'Schaf', 'Oveja', 'Ovelha'),
+  'Keçi': _e('Goat', 'Ziege', 'Cabra', 'Cabra'),
+  'Erkek': _e('Male', 'Männlich', 'Macho', 'Macho'),
+  'Dişi': _e('Female', 'Weiblich', 'Hembra', 'Fêmea'),
+  'Aktif': _e('Active', 'Aktiv', 'Activo', 'Ativo'),
+  'Kesildi': _e('Slaughtered', 'Geschlachtet', 'Sacrificado', 'Abatido'),
+  'Satıldı': _e('Sold', 'Verkauft', 'Vendido', 'Vendido'),
+  'Öldü': _e('Died', 'Verendet', 'Muerto', 'Morto'),
+  'Büyükbaş besicilik': _e('Beef fattening', 'Rindermast', 'Cebo de vacuno', 'Engorda de bovinos'),
+  'Süt sığırcılığı': _e('Dairy cattle', 'Milchvieh', 'Vacuno de leche', 'Gado leiteiro'),
+  'Koyun yetiştiriciliği': _e('Sheep farming', 'Schafhaltung', 'Ovino', 'Ovinocultura'),
+  'Keçi yetiştiriciliği': _e('Goat farming', 'Ziegenhaltung', 'Caprino', 'Caprinocultura'),
+  'Damızlık işletmesi': _e('Breeding farm', 'Zuchtbetrieb', 'Explotación de cría', 'Criação de reprodutores'),
+  'Karma hayvancılık': _e('Mixed livestock', 'Gemischter Betrieb', 'Ganadería mixta', 'Pecuária mista'),
+  'Besi': _e('Fattening', 'Mast', 'Cebo', 'Engorda'),
+  'Süt': _e('Dairy', 'Milch', 'Leche', 'Leite'),
+  'Damızlık': _e('Breeding', 'Zucht', 'Cría', 'Reprodução'),
+  'Belirtilmedi': _e('Not set', 'Nicht angegeben', 'Sin indicar', 'Não informado'),
+  'Aşı': _e('Vaccine', 'Impfung', 'Vacuna', 'Vacina'),
+  'Tedavi': _e('Treatment', 'Behandlung', 'Tratamiento', 'Tratamento'),
+  'Muayene': _e('Check-up', 'Untersuchung', 'Revisión', 'Exame'),
+
+  // ------------------------------------------------------------ Yaş sınıfları
+  'Buzağı': _e('Calf', 'Kalb', 'Ternero', 'Bezerro'),
+  'Dana': _e('Weaner', 'Jungrind', 'Añojo', 'Garrote'),
+  'Düve': _e('Heifer', 'Färse', 'Novilla', 'Novilha'),
+  'İnek': _e('Cow', 'Kuh', 'Vaca', 'Vaca'),
+  'Tosun': _e('Steer/young bull', 'Jungbulle', 'Novillo', 'Novilho'),
+  'Boğa': _e('Bull', 'Bulle', 'Toro', 'Touro'),
+  'Malak': _e('Buffalo calf', 'Büffelkalb', 'Bucerro', 'Bezerro bubalino'),
+  'Manda (inek)': _e('Buffalo cow', 'Büffelkuh', 'Búfala', 'Búfala'),
+  'Kuzu': _e('Lamb', 'Lamm', 'Cordero', 'Cordeiro'),
+  'Toklu': _e('Hogget', 'Jährling', 'Borrego', 'Borrego'),
+  'Şişek': _e('Shearling', 'Zweijährling', 'Primal', 'Borrego adulto'),
+  'Koç': _e('Ram', 'Bock', 'Carnero', 'Carneiro'),
+  'Oğlak': _e('Kid', 'Zicklein', 'Cabrito', 'Cabrito'),
+  'Çebiç': _e('Yearling goat', 'Jährlingsziege', 'Chivo joven', 'Cabrito jovem'),
+  'Teke': _e('Buck', 'Ziegenbock', 'Macho cabrío', 'Bode'),
+  '{n} günlük': _e('{n} days old', '{n} Tage alt', '{n} días', '{n} dias'),
+  '{n} aylık': _e('{n} months', '{n} Monate', '{n} meses', '{n} meses'),
+  '{n} yaş': _e('{n} years', '{n} Jahre', '{n} años', '{n} anos'),
+  '{y} yaş {m} aylık': _e('{y} y {m} m', '{y} J. {m} M.', '{y} a {m} m', '{y} a {m} m'),
+
+  // ------------------------------------------------------------ Ana ekran
+  'Hoş geldiniz': _e('Welcome', 'Willkommen', 'Bienvenido', 'Bem-vindo'),
+  'Merhaba, {name}': _e('Hello, {name}', 'Hallo, {name}', 'Hola, {name}', 'Olá, {name}'),
+  'Basit': _e('Simple', 'Einfach', 'Simple', 'Simples'),
+  'Gelişmiş': _e('Advanced', 'Erweitert', 'Avanzado', 'Avançado'),
+  'Ayarlar': _e('Settings', 'Einstellungen', 'Ajustes', 'Configurações'),
+  'Henüz hayvan yok. "Hayvanlarım"dan ilk hayvanınızı ekleyin.': _e('No animals yet. Add your first one under "My Animals".',
+      'Noch keine Tiere. Fügen Sie Ihr erstes unter „Meine Tiere" hinzu.', 'Aún no hay animales. Añada el primero en "Mis animales".',
+      'Ainda não há animais. Adicione o primeiro em "Meus animais".'),
+  'Hayvanlarım': _e('My Animals', 'Meine Tiere', 'Mis animales', 'Meus animais'),
+  'Liste & ekle': _e('List & add', 'Liste & neu', 'Lista y alta', 'Lista e cadastro'),
+  'Kilo Takibi': _e('Weight', 'Gewicht', 'Peso', 'Peso'),
+  'Tartım gir': _e('Record weighing', 'Wiegung erfassen', 'Registrar pesaje', 'Registrar pesagem'),
+  'Yem & Yemleme': _e('Feed & Feeding', 'Futter & Fütterung', 'Pienso y alimentación', 'Ração e trato'),
+  'Stok, rasyon': _e('Stock, ration', 'Vorrat, Ration', 'Stock, ración', 'Estoque, dieta'),
+  'Sağlık & Aşı': _e('Health & Vaccines', 'Gesundheit & Impfung', 'Salud y vacunas', 'Saúde e vacinas'),
+  '{n} aşı bekliyor': _e('{n} vaccines due', '{n} Impfungen fällig', '{n} vacunas pendientes', '{n} vacinas pendentes'),
+  'Süt Takibi': _e('Milk', 'Milch', 'Leche', 'Leite'),
+  '{n} lt bugün': _e('{n} L today', '{n} L heute', '{n} L hoy', '{n} L hoje'),
+  'Kesim Hesabı': _e('Slaughter calculator', 'Schlachtrechner', 'Cálculo de sacrificio', 'Cálculo de abate'),
+  'Karkas & kâr': _e('Carcass & profit', 'Schlachtkörper & Gewinn', 'Canal y beneficio', 'Carcaça e lucro'),
+  'Yıllık Yem Planı': _e('Annual feed plan', 'Jahresfutterplan', 'Plan anual de pienso', 'Plano anual de ração'),
+  '12 ay, bütçe': _e('12 months, budget', '12 Monate, Budget', '12 meses, presupuesto', '12 meses, orçamento'),
+  'Çıkan {n} hayvanın net sonucu': _e('Net result of {n} animals sold', 'Ergebnis von {n} abgegangenen Tieren',
+      'Resultado neto de {n} animales salidos', 'Resultado líquido de {n} animais saídos'),
+  'Günlük yem': _e('Daily feed', 'Futter/Tag', 'Pienso diario', 'Ração diária'),
+  '{n} hayvanın aşı zamanı yaklaşıyor': _e('{n} animals are due for vaccination', '{n} Tiere sind bald zu impfen',
+      '{n} animales deben vacunarse pronto', '{n} animais com vacina próxima'),
+  '{name} stoğu {n} gün sonra bitiyor': _e('{name} runs out in {n} days', '{name} reicht noch {n} Tage',
+      '{name} se acaba en {n} días', '{name} acaba em {n} dias'),
+  '{n} hayvan ilaç arınma süresinde': _e('{n} animals in drug withdrawal period', '{n} Tiere in Wartezeit',
+      '{n} animales en periodo de supresión', '{n} animais em período de carência'),
+
+  // ------------------------------------------------------------ Bugünün işleri
+  'Bugünün İşleri': _e("Today's tasks", 'Aufgaben heute', 'Tareas de hoy', 'Tarefas de hoje'),
+  '{d} / {n} tamam': _e('{d} / {n} done', '{d} / {n} erledigt', '{d} / {n} hechas', '{d} / {n} feitas'),
+  'Yeni iş ekle': _e('Add task', 'Aufgabe hinzufügen', 'Añadir tarea', 'Adicionar tarefa'),
+  'Örn. Ahırı temizle': _e('e.g. Clean the barn', 'z. B. Stall ausmisten', 'p. ej. Limpiar el establo', 'ex. Limpar o curral'),
+  'Sabah': _e('Morning', 'Morgens', 'Mañana', 'Manhã'),
+  'Öğle': _e('Noon', 'Mittags', 'Mediodía', 'Meio-dia'),
+  'Akşam': _e('Evening', 'Abends', 'Tarde', 'Tarde'),
+  'Saat seç': _e('Pick time', 'Uhrzeit wählen', 'Elegir hora', 'Escolher hora'),
+  'Saatsiz': _e('No time', 'Ohne Uhrzeit', 'Sin hora', 'Sem hora'),
+  'Her gün tekrarla': _e('Repeat every day', 'Täglich wiederholen', 'Repetir cada día', 'Repetir todo dia'),
+  'İşi Ekle': _e('Add task', 'Aufgabe hinzufügen', 'Añadir tarea', 'Adicionar tarefa'),
+  "Bildirimler kapalı. Ayarlar'dan açabilirsiniz.": _e('Notifications are off. You can turn them on in Settings.',
+      'Benachrichtigungen sind aus. In den Einstellungen einschalten.', 'Las notificaciones están desactivadas. Actívelas en Ajustes.',
+      'As notificações estão desligadas. Ative em Configurações.'),
+  'Bugün için iş yok. + ile ekleyin.': _e('No tasks today. Add one with +.', 'Heute keine Aufgaben. Mit + hinzufügen.',
+      'No hay tareas hoy. Añada con +.', 'Nenhuma tarefa hoje. Adicione com +.'),
+  'Her gün': _e('Daily', 'Täglich', 'Diario', 'Diário'),
+  'İşi sil': _e('Delete task', 'Aufgabe löschen', 'Eliminar tarea', 'Excluir tarefa'),
+  '"{title}" her gün tekrarlanıyor. Tamamen silinsin mi?': _e('"{title}" repeats daily. Delete it completely?',
+      '„{title}" wiederholt sich täglich. Ganz löschen?', '"{title}" se repite a diario. ¿Eliminarla del todo?',
+      '"{title}" se repete diariamente. Excluir de vez?'),
+  'Hatırlatma saati': _e('Reminder time', 'Erinnerungszeit', 'Hora del aviso', 'Hora do lembrete'),
+  "{time}'da hatırlatılacak": _e('You will be reminded at {time}', 'Erinnerung um {time}', 'Se le avisará a las {time}',
+      'Você será lembrado às {time}'),
+
+  // ------------------------------------------------------------ İlk kurulum
+  'Hayvanlarınız, yeminiz ve kazancınız tek yerde.': _e('Your animals, feed and earnings in one place.',
+      'Tiere, Futter und Ertrag an einem Ort.', 'Sus animales, pienso y ganancias en un solo lugar.',
+      'Seus animais, ração e ganhos em um só lugar.'),
+  'Bölge ve dil': _e('Region & language', 'Region & Sprache', 'Región e idioma', 'Região e idioma'),
+  'Bölge seçilince dil, para birimi, sayı ve tarih biçimi değişir.': _e(
+      'Choosing a region sets the language, currency, number and date format.',
+      'Die Region bestimmt Sprache, Währung, Zahlen- und Datumsformat.',
+      'La región define el idioma, la moneda y el formato de números y fechas.',
+      'A região define idioma, moeda e formato de números e datas.'),
+  'Adınız (isteğe bağlı)': _e('Your name (optional)', 'Ihr Name (optional)', 'Su nombre (opcional)', 'Seu nome (opcional)'),
+  'Örn. Mehmet': _e('e.g. John', 'z. B. Hans', 'p. ej. Juan', 'ex. João'),
+  'Ne yapıyorsunuz?': _e('What do you do?', 'Was betreiben Sie?', '¿A qué se dedica?', 'Qual é a sua atividade?'),
+  'Menüleri işinize göre düzenleriz. Sonra değiştirebilirsiniz.': _e("We'll arrange the menus for you. You can change this later.",
+      'Wir passen die Menüs an. Später änderbar.', 'Adaptamos los menús. Puede cambiarlo después.',
+      'Ajustamos os menus. Você pode mudar depois.'),
+  'Boş başla (kendi hayvanlarım)': _e('Start empty (my own animals)', 'Leer beginnen (eigene Tiere)',
+      'Empezar vacío (mis animales)', 'Começar vazio (meus animais)'),
+  'Örnek verilerle dene': _e('Try with sample data', 'Mit Beispieldaten testen', 'Probar con datos de ejemplo',
+      'Testar com dados de exemplo'),
+  "Bütün kayıtlar telefonunuzda tutulur; internet gerekmez. Örnek veriler Ayarlar'dan silinebilir.": _e(
+      'All records stay on your phone; no internet needed. Sample data can be deleted in Settings.',
+      'Alle Daten bleiben auf dem Handy; kein Internet nötig. Beispieldaten in den Einstellungen löschbar.',
+      'Todos los datos quedan en su teléfono; no necesita internet. Los datos de ejemplo se borran en Ajustes.',
+      'Todos os dados ficam no seu celular; sem internet. Os dados de exemplo podem ser apagados em Configurações.'),
+
+  // ------------------------------------------------------------ Ayarlar
+  'Adınız': _e('Your name', 'Ihr Name', 'Su nombre', 'Seu nome'),
+  'İşletme türü': _e('Farm type', 'Betriebsart', 'Tipo de explotación', 'Tipo de propriedade'),
+  'Varsayılan karkas satış fiyatı ({cur}/kg)': _e('Default carcass price ({cur}/kg)', 'Standard-Schlachtpreis ({cur}/kg)',
+      'Precio de canal por defecto ({cur}/kg)', 'Preço padrão da carcaça ({cur}/kg)'),
+  'Büyük yazı': _e('Large text', 'Große Schrift', 'Texto grande', 'Texto grande'),
+  'Tüm yazıları biraz büyütür': _e('Makes all text a bit larger', 'Vergrößert alle Texte etwas', 'Aumenta un poco todo el texto',
+      'Aumenta um pouco todos os textos'),
+  'Gelişmiş mod': _e('Advanced mode', 'Erweiterter Modus', 'Modo avanzado', 'Modo avançado'),
+  'Kesim hesabı, yıllık yem planı ve kârlılık ana ekranda görünür': _e(
+      'Shows slaughter calculator, annual feed plan and profit on the home screen',
+      'Zeigt Schlachtrechner, Jahresfutterplan und Gewinn auf dem Startbildschirm',
+      'Muestra cálculo de sacrificio, plan de pienso y beneficio en el inicio',
+      'Mostra cálculo de abate, plano de ração e lucro na tela inicial'),
+  'Günlük iş hatırlatmaları': _e('Daily task reminders', 'Tägliche Erinnerungen', 'Recordatorios diarios', 'Lembretes diários'),
+  'Bildirim gönder': _e('Send notifications', 'Benachrichtigungen senden', 'Enviar notificaciones', 'Enviar notificações'),
+  'Saatli işler için telefona hatırlatma gelir': _e('Tasks with a time send a reminder to your phone',
+      'Aufgaben mit Uhrzeit erinnern auf dem Handy', 'Las tareas con hora envían un aviso al teléfono',
+      'Tarefas com horário enviam lembrete ao celular'),
+  '"{slot}" seçilen işler bu saatte hatırlatılır': _e('"{slot}" tasks are reminded at this time',
+      '„{slot}"-Aufgaben werden zu dieser Zeit erinnert', 'Las tareas de "{slot}" se avisan a esta hora',
+      'Tarefas de "{slot}" são lembradas neste horário'),
+  'Telefonun pil tasarrufu bazı bildirimleri birkaç dakika geciktirebilir.': _e(
+      'Battery saving may delay some notifications by a few minutes.',
+      'Energiesparen kann Benachrichtigungen etwas verzögern.',
+      'El ahorro de batería puede retrasar algunos avisos unos minutos.',
+      'A economia de bateria pode atrasar alguns avisos por alguns minutos.'),
+  'Bütün kayıtlarınız bu telefonda tutulur, internet gerekmez. Telefon değiştirirseniz veya uygulamayı silerseniz kayıtlar da silinir; bulut yedekleme sonraki sürümde gelecek.': _e(
+      'All records are stored on this phone, no internet needed. If you change phones or uninstall, the records are lost; cloud backup is coming in a later version.',
+      'Alle Daten liegen auf diesem Handy, ohne Internet. Bei Handywechsel oder Deinstallation gehen sie verloren; Cloud-Backup folgt.',
+      'Todos los datos se guardan en este teléfono, sin internet. Si cambia de teléfono o desinstala, se pierden; la copia en la nube llegará más adelante.',
+      'Todos os dados ficam neste celular, sem internet. Se trocar de celular ou desinstalar, eles se perdem; backup na nuvem virá depois.'),
+  'Her şeyi sil': _e('Delete everything', 'Alles löschen', 'Borrar todo', 'Apagar tudo'),
+  'Bütün hayvanlar, tartımlar, yem, sağlık kayıtları ve ayarlar silinecek. Bu işlem geri alınamaz.': _e(
+      'All animals, weighings, feed, health records and settings will be deleted. This cannot be undone.',
+      'Alle Tiere, Wiegungen, Futter-, Gesundheitsdaten und Einstellungen werden gelöscht. Nicht umkehrbar.',
+      'Se borrarán todos los animales, pesajes, piensos, registros de salud y ajustes. No se puede deshacer.',
+      'Todos os animais, pesagens, ração, registros de saúde e configurações serão apagados. Não pode ser desfeito.'),
+  'Hepsini sil': _e('Delete all', 'Alles löschen', 'Borrar todo', 'Apagar tudo'),
+  'Tüm verileri sil ve baştan başla': _e('Delete all data and start over', 'Alle Daten löschen und neu beginnen',
+      'Borrar todos los datos y empezar de nuevo', 'Apagar todos os dados e recomeçar'),
+  'Çeviri devam ediyor: şimdilik ana ekran, Hayvanlarım ve Ayarlar çevrildi; diğer ekranlar Türkçe görünebilir.': _e(
+      'Translation in progress: home, My Animals and Settings are translated; other screens may still appear in Turkish.',
+      'Übersetzung läuft: Start, Meine Tiere und Einstellungen sind übersetzt; andere Bildschirme können noch Türkisch sein.',
+      'Traducción en curso: inicio, Mis animales y Ajustes están traducidos; otras pantallas pueden verse en turco.',
+      'Tradução em andamento: início, Meus animais e Configurações estão traduzidos; outras telas podem aparecer em turco.'),
+  'Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.': _e(
+      'The app does not diagnose or prescribe drugs or doses. Ration, yield and profit figures are estimates; consult a vet and a nutritionist for decisions.',
+      'Die App stellt keine Diagnosen und empfiehlt keine Medikamente. Rations-, Ausbeute- und Gewinnzahlen sind Schätzungen; fragen Sie Tierarzt und Fütterungsberater.',
+      'La app no diagnostica ni receta medicamentos ni dosis. Las cifras de ración, rendimiento y beneficio son estimaciones; consulte al veterinario y al nutricionista.',
+      'O app não faz diagnóstico nem receita remédios ou doses. Dieta, rendimento e lucro são estimativas; consulte veterinário e nutricionista.'),
+
+  // ------------------------------------------------------------ Hayvanlarım
+  '{a} aktif · {b} arşivde': _e('{a} active · {b} archived', '{a} aktiv · {b} archiviert', '{a} activos · {b} archivados',
+      '{a} ativos · {b} arquivados'),
+  'Küpe no ile ara': _e('Search by ear tag', 'Nach Ohrmarke suchen', 'Buscar por crotal', 'Buscar por brinco'),
+  'Aramayı temizle': _e('Clear search', 'Suche löschen', 'Borrar búsqueda', 'Limpar busca'),
+  'Tümü': _e('All', 'Alle', 'Todos', 'Todos'),
+  'Arşiv': _e('Archive', 'Archiv', 'Archivo', 'Arquivo'),
+  'Tüm gruplar': _e('All groups', 'Alle Gruppen', 'Todos los grupos', 'Todos os grupos'),
+  '{g}: {n} hayvan': _e('{g}: {n} animals', '{g}: {n} Tiere', '{g}: {n} animales', '{g}: {n} animais'),
+  'Henüz hayvan eklenmedi.\nAşağıdaki butonla ilk hayvanınızı ekleyin.': _e(
+      'No animals added yet.\nAdd your first one with the button below.',
+      'Noch keine Tiere.\nFügen Sie mit der Taste unten das erste hinzu.',
+      'Aún no hay animales.\nAñada el primero con el botón de abajo.',
+      'Nenhum animal ainda.\nAdicione o primeiro com o botão abaixo.'),
+  'Bu aramaya uyan hayvan yok.': _e('No animals match this search.', 'Keine passenden Tiere.',
+      'Ningún animal coincide con la búsqueda.', 'Nenhum animal corresponde à busca.'),
+  'Yeni Hayvan Ekle': _e('Add new animal', 'Neues Tier', 'Añadir animal', 'Adicionar animal'),
+  'Arınmada': _e('Withdrawal', 'Wartezeit', 'Supresión', 'Carência'),
+  'Aşı yakın': _e('Vaccine due', 'Impfung fällig', 'Vacuna próxima', 'Vacina próxima'),
+};

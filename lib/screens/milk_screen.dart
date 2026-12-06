@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -225,14 +226,16 @@ class _MilkRecordsState extends State<_MilkRecords> {
                   const IconTile(Ic.milk, fg: C.blue, bg: C.blueBg, box: 40, size: 24),
                   const SizedBox(width: 10),
                   const Expanded(child: Text('Süt kaydı gir', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
-                  TextButton(
-                    onPressed: () async {
-                      final d = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: today());
-                      if (d != null) setState(() => _date = d);
-                    },
-                    child: Text(_date == today() ? 'Bugün' : fmtDate(_date)),
-                  ),
                 ],
+              ),
+              const SizedBox(height: 10),
+              DateField(
+                value: _date,
+                firstDate: DateTime(2000),
+                lastDate: today(),
+                onChanged: (d) {
+                  if (d != null) setState(() => _date = d);
+                },
               ),
               const SizedBox(height: 10),
               ChoiceRow<bool>(
@@ -276,6 +279,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                       child: TextField(
                         controller: _bulkLiters,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: numberFormatters,
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                         decoration: const InputDecoration(hintText: 'Toplam litre', suffixText: 'lt'),
                       ),
@@ -320,6 +324,7 @@ class _MilkRecordsState extends State<_MilkRecords> {
                           child: TextField(
                             controller: _ctrl(a.id!),
                             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            inputFormatters: numberFormatters,
                             textAlign: TextAlign.center,
                             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                             decoration: const InputDecoration(hintText: '0', suffixText: 'lt', isDense: true),
@@ -476,7 +481,7 @@ class _MilkProfitState extends State<_MilkProfit> {
                 children: [
                   Expanded(
                     child: Field(
-                      label: 'Süt satış fiyatı (₺/litre)',
+                      label: 'Süt satış fiyatı ($cur/litre)',
                       controller: _price,
                       number: true,
                       hint: 'Bölgenizdeki fiyat',
@@ -490,7 +495,7 @@ class _MilkProfitState extends State<_MilkProfit> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Field(
-                      label: 'Diğer giderler (₺)',
+                      label: 'Diğer giderler ($cur)',
                       controller: _other,
                       number: true,
                       hint: 'İşçilik, elektrik…',
@@ -514,7 +519,7 @@ class _MilkProfitState extends State<_MilkProfit> {
           children: [
             Expanded(child: StatTile(label: 'Süt ($days gün)', value: '${fmtNum(liters)} lt', valueColor: C.blue, valueSize: 17)),
             const SizedBox(width: 8),
-            Expanded(child: StatTile(label: 'Litre başı yem', value: liters > 0 ? '${fmtNum(perLiterFeed, decimals: 2)} ₺' : '—', valueSize: 17)),
+            Expanded(child: StatTile(label: 'Litre başı yem', value: liters > 0 ? '${fmtNum(perLiterFeed, decimals: 2)} $cur' : '—', valueSize: 17)),
           ],
         ),
         const SizedBox(height: 12),
@@ -541,7 +546,7 @@ class _MilkProfitState extends State<_MilkProfit> {
               Text(liters == 0 ? 'Bu dönemde süt kaydı yok' : fmtSignedMoney(net),
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: liters == 0 ? C.ink2 : (positive ? C.cream : C.red))),
               if (liters > 0)
-                Text('Başabaş süt fiyatı: ${fmtNum(breakeven, decimals: 2)} ₺/lt',
+                Text('Başabaş süt fiyatı: ${fmtNum(breakeven, decimals: 2)} $cur/lt',
                     style: TextStyle(fontSize: 13, color: positive ? C.mint : C.red)),
             ],
           ),

@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -68,14 +69,6 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     super.dispose();
   }
 
-  Future<DateTime?> _pick(DateTime initial) => showDatePicker(
-        context: context,
-        initialDate: initial,
-        firstDate: DateTime(2000),
-        lastDate: today(),
-        helpText: 'Tarih seçin',
-      );
-
   Future<void> _save() async {
     final s = StoreScope.read(context);
     final tag = _tag.text.trim().toUpperCase();
@@ -138,7 +131,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           Field(
             label: 'Küpe numarası *',
             controller: _tag,
-            hint: 'TR-34-0000',
+            hint: Region.current.tagHint,
             upper: true,
             error: _tagError,
             onChanged: (_) {
@@ -146,8 +139,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
             },
           ),
           const SizedBox(height: 6),
-          const Text('Resmî küpe numarasını yazın. Uygulama resmî kayıt sisteminin yerine geçmez.',
-              style: TextStyle(fontSize: 12, color: C.muted)),
+          Text(Region.current.tagNote, style: const TextStyle(fontSize: 12, color: C.muted)),
           const SizedBox(height: 16),
           const Text('Tür', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -186,7 +178,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Field(
-                  label: 'Alış fiyatı (₺)',
+                  label: 'Alış fiyatı ($cur)',
                   controller: _price,
                   hint: 'İsteğe bağlı',
                   number: true,
@@ -202,24 +194,25 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           Row(
             children: [
               Expanded(
-                child: _DateBox(
+                child: DateField(
                   label: 'İşletmeye giriş',
-                  value: fmtDate(_entry),
-                  onTap: () async {
-                    final d = await _pick(_entry);
+                  value: _entry,
+                  firstDate: DateTime(1990),
+                  lastDate: today(),
+                  onChanged: (d) {
                     if (d != null) setState(() => _entry = d);
                   },
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _DateBox(
+                child: DateField(
                   label: 'Doğum tarihi',
-                  value: _birth == null ? 'Seçin' : fmtDate(_birth!),
-                  onTap: () async {
-                    final d = await _pick(_birth ?? _entry);
-                    if (d != null) setState(() => _birth = d);
-                  },
+                  value: _birth,
+                  allowEmpty: true,
+                  firstDate: DateTime(1990),
+                  lastDate: today(),
+                  onChanged: (d) => setState(() => _birth = d),
                 ),
               ),
             ],
@@ -294,46 +287,6 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _DateBox extends StatelessWidget {
-  final String label;
-  final String value;
-  final VoidCallback onTap;
-  const _DateBox({required this.label, required this.value, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        Material(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: C.inputBorder, width: 1.5),
-          ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: onTap,
-            child: Container(
-              height: 54,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Row(
-                children: [
-                  const AppIcon(Ic.calendar, size: 20, color: C.muted),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(value, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700))),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

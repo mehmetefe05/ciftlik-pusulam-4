@@ -1,5 +1,6 @@
 import '../data/models.dart';
 import 'format.dart';
+import 'i18n.dart';
 
 /// ÖNEMLİ: Aşağıdaki randıman, soğutma firesi ve kemiksiz et oranları
 /// prototip için seçilmiş ÖRNEK aralıklardır. Yayından önce bilimsel kaynaklarla
@@ -108,13 +109,13 @@ String? ageText(String? birthIso) {
   if (months < 0) return null;
   if (months == 0) {
     final days = daysBetween(b, t);
-    return '$days günlük';
+    return tf('{n} günlük', {'n': days});
   }
-  if (months < 12) return '$months aylık';
+  if (months < 12) return tf('{n} aylık', {'n': months});
   final y = months ~/ 12;
   final m = months % 12;
-  if (y >= 3 || m == 0) return '$y yaş';
-  return '$y yaş $m aylık';
+  if (y >= 3 || m == 0) return tf('{n} yaş', {'n': y});
+  return tf('{y} yaş {m} aylık', {'y': y, 'm': m});
 }
 
 int? ageMonths(String? birthIso) {
@@ -137,23 +138,23 @@ String? ageClass(String species, String sex, String? birthIso, {String purpose =
   final female = sex == 'Dişi';
   switch (species) {
     case 'sigir':
-      if (m < 6) return 'Buzağı';
-      if (m < 12) return 'Dana';
-      if (female) return (calved ?? m >= 30) ? 'İnek' : 'Düve';
-      return purpose == 'damizlik' ? 'Boğa' : 'Tosun';
+      if (m < 6) return t('Buzağı');
+      if (m < 12) return t('Dana');
+      if (female) return (calved ?? m >= 30) ? t('İnek') : t('Düve');
+      return purpose == 'damizlik' ? t('Boğa') : t('Tosun');
     case 'manda':
-      if (m < 12) return 'Malak';
-      if (female) return (calved ?? m >= 40) ? 'Manda (inek)' : 'Düve';
-      return purpose == 'damizlik' ? 'Boğa' : 'Tosun';
+      if (m < 12) return t('Malak');
+      if (female) return (calved ?? m >= 40) ? t('Manda (inek)') : t('Düve');
+      return purpose == 'damizlik' ? t('Boğa') : t('Tosun');
     case 'koyun':
-      if (m < 6) return 'Kuzu';
-      if (m < 12) return 'Toklu';
-      if (m < 24) return 'Şişek';
-      return female ? 'Koyun' : 'Koç';
+      if (m < 6) return t('Kuzu');
+      if (m < 12) return t('Toklu');
+      if (m < 24) return t('Şişek');
+      return female ? t('Koyun') : t('Koç');
     case 'keci':
-      if (m < 6) return 'Oğlak';
-      if (m < 12) return 'Çebiç';
-      return female ? 'Keçi' : 'Teke';
+      if (m < 6) return t('Oğlak');
+      if (m < 12) return t('Çebiç');
+      return female ? t('Keçi') : t('Teke');
   }
   return null;
 }

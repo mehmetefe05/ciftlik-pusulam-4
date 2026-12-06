@@ -4,7 +4,9 @@ import 'package:flutter/widgets.dart';
 
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/i18n.dart';
 import '../logic/notifications.dart';
+import '../logic/region.dart';
 import 'database.dart';
 import 'models.dart';
 
@@ -51,6 +53,7 @@ class AppStore extends ChangeNotifier {
     settings = {
       for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
     };
+    Region.set(settings['region']);
     notifyListeners();
   }
 
@@ -59,7 +62,12 @@ class AppStore extends ChangeNotifier {
   String get farmerName => settings['farmerName'] ?? '';
   String get farmType => settings['farmType'] ?? FarmType.besi;
   bool get advancedMode => settings['advanced'] == '1';
-  double get defaultCarcassPrice => parseNum(settings['carcassPrice']) ?? 500;
+  /// Ayarlarda saklanan sayı (her zaman noktalı ondalıkla saklanır).
+  double? settingNum(String key) => double.tryParse(settings[key] ?? '');
+
+  String get regionCode => Region.current.code;
+
+  double get defaultCarcassPrice => settingNum('carcassPrice') ?? Region.current.carcassPrice ?? 0;
   bool get notificationsOn => settings['notifications'] != '0';
 
   static const defaultTimes = {'Sabah': '07:00', 'Öğle': '12:30', 'Akşam': '18:00'};
@@ -68,20 +76,21 @@ class AppStore extends ChangeNotifier {
   /// Süt alım fiyatı (₺/litre). İnek için Ulusal Süt Konseyi tavsiye fiyatı (1 Mayıs 2026: 24,30 TL,
   /// %3,6 yağ / %3,2 protein) varsayılan alınır; diğer türlerde kullanıcı kendi fiyatını girer.
   double milkPrice(String species) =>
-      parseNum(settings['milkPrice_$species']) ?? (species == Species.sigir ? 24.30 : 0);
+      settingNum('milkPrice_$species') ?? (species == Species.sigir ? (Region.current.milkPrice ?? 0) : 0);
 
   Future<void> setSetting(String key, String value) async {
+    if (key == 'region') Region.set(value);
     await _db.setSetting(key, value);
     settings[key] = value;
     notifyListeners();
   }
 
-  Future<void> completeOnboarding({required String name, required String type, required bool demo}) async {
+  Future<void> completeOnboarding({required String name, required String type, required bool demo, String region = 'TR'}) async {
     await _db.wipe();
     await _db.setSetting('farmerName', name);
     await _db.setSetting('farmType', type);
     await _db.setSetting('advanced', '0');
-    await _db.setSetting('carcassPrice', '500');
+    await _db.setSetting('region', region);
     if (demo) await _seedDemo();
     await _db.setSetting('onboarded', '1');
     await _reload();
@@ -571,16 +580,17 @@ class AppStore extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------- Uyarılar
-  List<String> get alerts {
-    final out = <String>[];
+  /// Uyarılar: (metin, yemle mi ilgili)
+  List<(String, bool)> get alerts {
+    final out = <(String, bool)>[];
     final soon = toIso(today().add(const Duration(days: 3)));
     final dueVaccines = pendingVaccines.where((h) => h.date.compareTo(soon) <= 0).length;
-    if (dueVaccines > 0) out.add('$dueVaccines hayvanın aşı zamanı yaklaşıyor');
+    if (dueVaccines > 0) out.add((tf('{n} hayvanın aşı zamanı yaklaşıyor', {'n': dueVaccines}), false));
     for (final f in feeds) {
       final d = daysLeft(f);
-      if (d != null && d < 15) out.add('${f.name} stoğu $d gün sonra bitiyor');
+      if (d != null && d < 15) out.add((tf('{name} stoğu {n} gün sonra bitiyor', {'name': f.name, 'n': d}), true));
     }
-    if (activeWithdrawals.isNotEmpty) out.add('${activeWithdrawals.length} hayvan ilaç arınma süresinde');
+    if (activeWithdrawals.isNotEmpty) out.add((tf('{n} hayvan ilaç arınma süresinde', {'n': activeWithdrawals.length}), false));
     return out;
   }
 

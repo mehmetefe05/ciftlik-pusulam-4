@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -268,6 +269,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 onChanged: (_) => setState(() {}),
                 textAlign: TextAlign.center,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: numberFormatters,
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                 decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 12), isDense: true),
               ),
@@ -362,7 +364,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 Row(
                   children: [
                     Expanded(child: Text('Stok: ${fmtTon(f.stockKg)}', style: const TextStyle(fontSize: 12.5, color: C.muted))),
-                    Text('${fmtKg(use)}/gün · ${fmtNum(f.pricePerKg, decimals: 2)} ₺/kg', style: const TextStyle(fontSize: 12.5, color: C.muted)),
+                    Text('${fmtKg(use)}/gün · ${fmtNum(f.pricePerKg, decimals: 2)} $cur/kg', style: const TextStyle(fontSize: 12.5, color: C.muted)),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -437,6 +439,7 @@ class _RationFormState extends State<_RationForm> {
                     controller: _c[f.id],
                     textAlign: TextAlign.center,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: numberFormatters,
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                     decoration: const InputDecoration(suffixText: 'kg', hintText: '0'),
                   ),
@@ -501,7 +504,7 @@ class _FeedEditFormState extends State<_FeedEditForm> {
           children: [
             Expanded(child: Field(label: 'Eldeki stok (ton)', controller: _stock, number: true)),
             const SizedBox(width: 10),
-            Expanded(child: Field(label: 'Fiyat (₺/kg)', controller: _price, number: true)),
+            Expanded(child: Field(label: 'Fiyat ($cur/kg)', controller: _price, number: true)),
           ],
         ),
         const SizedBox(height: 14),
@@ -604,7 +607,7 @@ class _AddStockFormState extends State<_AddStockForm> {
             const SizedBox(width: 10),
             Expanded(
               child: Field(
-                label: 'Fiyat (₺/kg)',
+                label: 'Fiyat ($cur/kg)',
                 controller: _price,
                 number: true,
                 hint: selected.$3 > 0 ? fmtNum(selected.$3, decimals: 2) : '',

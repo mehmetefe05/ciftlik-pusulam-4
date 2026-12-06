@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -183,9 +184,9 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: Field(label: 'Karkas fiyatı (₺/kg)', controller: _price, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: 'Karkas fiyatı ($cur/kg)', controller: _price, number: true, onChanged: (_) => setState(() {}))),
                     const SizedBox(width: 10),
-                    Expanded(child: Field(label: 'Kesim + nakliye (₺)', controller: _fee, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: 'Kesim + nakliye ($cur)', controller: _fee, number: true, onChanged: (_) => setState(() {}))),
                   ],
                 ),
               ],
@@ -226,14 +227,14 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                           const SizedBox(width: 8),
                           Expanded(child: Field(label: 'Yem kg/gün', controller: _feedKg, number: true, onChanged: (_) => setState(() {}))),
                           const SizedBox(width: 8),
-                          Expanded(child: Field(label: '₺/kg', controller: _feedPrice, number: true, onChanged: (_) => setState(() {}))),
+                          Expanded(child: Field(label: '$cur/kg', controller: _feedPrice, number: true, onChanged: (_) => setState(() {}))),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
-                            child: Text('$days gün × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} ₺',
+                            child: Text('$days gün × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} $cur',
                                 style: const TextStyle(fontSize: 12.5, color: C.muted)),
                           ),
                           Text(fmtMoney(feedCost), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: C.brown)),
@@ -253,10 +254,10 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                               child: Row(
                                 children: [
                                   Expanded(child: Text(s.feedById(r.feedId)!.name, style: const TextStyle(fontSize: 13))),
-                                  Text('${fmtNum(r.kgPerHead, decimals: 1)} kg × ${fmtNum(s.feedById(r.feedId)!.pricePerKg, decimals: 2)} ₺',
+                                  Text('${fmtNum(r.kgPerHead, decimals: 1)} kg × ${fmtNum(s.feedById(r.feedId)!.pricePerKg, decimals: 2)} $cur',
                                       style: const TextStyle(fontSize: 12.5, color: C.muted)),
                                   const SizedBox(width: 10),
-                                  Text('${fmtNum(r.kgPerHead * s.feedById(r.feedId)!.pricePerKg, decimals: 1)} ₺/gün',
+                                  Text('${fmtNum(r.kgPerHead * s.feedById(r.feedId)!.pricePerKg, decimals: 1)} $cur/gün',
                                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                                 ],
                               ),
@@ -270,9 +271,9 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    Expanded(child: Field(label: 'Alış bedeli (₺)', controller: _buy, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: 'Alış bedeli ($cur)', controller: _buy, number: true, onChanged: (_) => setState(() {}))),
                     const SizedBox(width: 10),
-                    Expanded(child: Field(label: 'Vet., aşı, işçilik (₺)', controller: _other, number: true, onChanged: (_) => setState(() {}))),
+                    Expanded(child: Field(label: 'Vet., aşı, işçilik ($cur)', controller: _other, number: true, onChanged: (_) => setState(() {}))),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -339,7 +340,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   Text('${fmtSignedMoney(profitMin)} … ${fmtSignedMoney(profitMax)}',
                       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: fg)),
                   const SizedBox(height: 4),
-                  Text('Başabaş karkas fiyatı: ${fmtNum(breakeven)} ₺/kg', style: TextStyle(fontSize: 13, color: sub)),
+                  Text('Başabaş karkas fiyatı: ${fmtNum(breakeven)} $cur/kg', style: TextStyle(fontSize: 13, color: sub)),
                 ],
               );
             }),

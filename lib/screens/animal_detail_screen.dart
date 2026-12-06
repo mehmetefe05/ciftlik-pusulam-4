@@ -5,6 +5,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -568,8 +569,9 @@ class _ProfitTabState extends State<_ProfitTab> {
                       child: TextField(
                         controller: _amount,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: numberFormatters,
                         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                        decoration: const InputDecoration(hintText: 'Tutar (₺)'),
+                        decoration: InputDecoration(hintText: 'Tutar ($cur)'),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -579,8 +581,8 @@ class _ProfitTabState extends State<_ProfitTab> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    const Expanded(
-                      child: Text('Karkas satış fiyatı (₺/kg)', style: TextStyle(fontSize: 13.5, color: C.muted, fontWeight: FontWeight.w600)),
+                    Expanded(
+                      child: Text('Karkas satış fiyatı ($cur/kg)', style: const TextStyle(fontSize: 13.5, color: C.muted, fontWeight: FontWeight.w600)),
                     ),
                     SizedBox(
                       width: 120,
@@ -588,6 +590,7 @@ class _ProfitTabState extends State<_ProfitTab> {
                         controller: _price,
                         onChanged: (_) => setState(() {}),
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: numberFormatters,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                       ),
@@ -792,13 +795,14 @@ class _ExitFormState extends State<_ExitForm> {
           }),
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () async {
-            final d = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: today());
+        DateField(
+          label: 'Tarih',
+          value: _date,
+          firstDate: DateTime(2000),
+          lastDate: today(),
+          onChanged: (d) {
             if (d != null) setState(() => _date = d);
           },
-          icon: const AppIcon(Ic.calendar, size: 20, color: C.green),
-          label: Text('Tarih: ${fmtDate(_date)}'),
         ),
         const SizedBox(height: 12),
         if (_type == AnimalStatus.kesildi)
@@ -806,12 +810,12 @@ class _ExitFormState extends State<_ExitForm> {
             children: [
               Expanded(child: Field(label: 'Soğuk karkas (kg)', controller: _carcass, number: true, hint: '268')),
               const SizedBox(width: 8),
-              Expanded(child: Field(label: 'Fiyat (₺/kg)', controller: _price, number: true)),
+              Expanded(child: Field(label: 'Fiyat ($cur/kg)', controller: _price, number: true)),
               const SizedBox(width: 8),
-              Expanded(child: Field(label: 'Kesim gid. (₺)', controller: _fee, number: true)),
+              Expanded(child: Field(label: 'Kesim gid. ($cur)', controller: _fee, number: true)),
             ],
           ),
-        if (_type == AnimalStatus.satildi) Field(label: 'Satış bedeli (₺)', controller: _sale, number: true, hint: '125000'),
+        if (_type == AnimalStatus.satildi) Field(label: 'Satış bedeli ($cur)', controller: _sale, number: true, hint: '125000'),
         if (_type == AnimalStatus.oldu) Field(label: 'Veterinerin belirttiği neden', controller: _reason, hint: 'Örn. şişkinlik'),
         if (_error != null) ...[
           const SizedBox(height: 8),

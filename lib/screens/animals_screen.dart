@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/i18n.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -63,8 +64,8 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Hayvanlarım'),
-            Text('$active aktif · $archived arşivde', style: const TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
+            Text(t('Hayvanlarım')),
+            Text(tf('{a} aktif · {b} arşivde', {'a': active, 'b': archived}), style: const TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
@@ -78,12 +79,12 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
               textCapitalization: TextCapitalization.characters,
               style: const TextStyle(fontSize: 16),
               decoration: InputDecoration(
-                hintText: 'Küpe no ile ara (örn. 0452)',
+                hintText: t('Küpe no ile ara'),
                 prefixIcon: const Padding(padding: EdgeInsets.all(12), child: AppIcon(Ic.search, size: 20, color: C.muted)),
                 suffixIcon: _query.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Aramayı temizle',
+                        tooltip: t('Aramayı temizle'),
                         icon: const Icon(Icons.close),
                         onPressed: () => setState(() => _query.clear()),
                       ),
@@ -97,9 +98,9 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
               children: [
                 for (final f in [
-                  ('all', 'Tümü'),
+                  ('all', t('Tümü')),
                   ...speciesPresent.map((sp) => (sp, Species.label(sp))),
-                  ('arsiv', 'Arşiv'),
+                  ('arsiv', t('Arşiv')),
                 ])
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -134,7 +135,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         avatar: g == null ? null : Icon(Icons.groups_2_outlined, size: 18, color: _groupFilter == g ? C.green : C.muted),
-                        label: Text(g ?? 'Tüm gruplar'),
+                        label: Text(g ?? t('Tüm gruplar')),
                         selected: _groupFilter == g,
                         onSelected: (_) => setState(() => _groupFilter = g),
                         labelStyle: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: _groupFilter == g ? C.green : C.ink2),
@@ -150,7 +151,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
           if (_groupFilter != null && _filter != 'arsiv')
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-              child: Text('${_groupFilter!}: ${list.length} hayvan', style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
+              child: Text(tf('{g}: {n} hayvan', {'g': _groupFilter!, 'n': list.length}), style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
             ),
           Expanded(
             child: list.isEmpty
@@ -159,8 +160,8 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                       padding: const EdgeInsets.all(30),
                       child: Text(
                         s.animals.isEmpty
-                            ? 'Henüz hayvan eklenmedi.\nAşağıdaki butonla ilk hayvanınızı ekleyin.'
-                            : 'Bu aramaya uyan hayvan yok.',
+                            ? t('Henüz hayvan eklenmedi.\nAşağıdaki butonla ilk hayvanınızı ekleyin.')
+                            : t('Bu aramaya uyan hayvan yok.'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(color: C.muted, fontSize: 15),
                       ),
@@ -183,7 +184,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
           child: FilledButton.icon(
             onPressed: _add,
             icon: const Icon(Icons.add, size: 24),
-            label: const Text('Yeni Hayvan Ekle'),
+            label: Text(t('Yeni Hayvan Ekle')),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), elevation: 3),
           ),
         ),
@@ -229,7 +230,7 @@ class _AnimalRow extends StatelessWidget {
                       ? [
                           ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ??
                               (a.breed.isEmpty ? Species.label(a.species) : a.breed),
-                          ageText(a.birthDate) ?? a.sex,
+                          ageText(a.birthDate) ?? t(a.sex),
                           a.groupName,
                         ].join(' · ')
                       : '${AnimalStatus.label(a.status)} · ${fmtIsoDate(a.exitDate)}',
@@ -246,8 +247,8 @@ class _AnimalRow extends StatelessWidget {
               Text(w == null ? '—' : fmtKg(w), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
               if (!a.isActive) const SizedBox(height: 3),
               if (!a.isActive) Pill(AnimalStatus.label(a.status), bg: C.sand, fg: C.ink2),
-              if (a.isActive && withdrawal != null) ...[const SizedBox(height: 3), const Pill('Arınmada', bg: C.blueBg, fg: C.blue)],
-              if (a.isActive && vaccineDue) ...[const SizedBox(height: 3), const Pill('Aşı yakın', bg: C.redBg, fg: C.red)],
+              if (a.isActive && withdrawal != null) ...[const SizedBox(height: 3), Pill(t('Arınmada'), bg: C.blueBg, fg: C.blue)],
+              if (a.isActive && vaccineDue) ...[const SizedBox(height: 3), Pill(t('Aşı yakın'), bg: C.redBg, fg: C.red)],
             ],
           ),
         ],

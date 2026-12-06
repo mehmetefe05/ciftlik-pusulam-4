@@ -31,7 +31,7 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
   int _loss = 5;
   int _rise = 0;
 
-  double _own(AppStore s, Feed f) => parseNum(s.settings['own_${f.id}']) ?? 0.0;
+  double _own(AppStore s, Feed f) => s.settingNum('own_${f.id}') ?? 0.0;
 
   @override
   Widget build(BuildContext context) {

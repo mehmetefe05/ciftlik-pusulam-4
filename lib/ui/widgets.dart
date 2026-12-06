@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../logic/format.dart';
+import '../logic/i18n.dart';
+import '../logic/region.dart';
 import 'icons.dart';
 import 'theme.dart';
 
@@ -294,7 +297,7 @@ class Field extends StatelessWidget {
           textInputAction: action,
           keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
           textCapitalization: upper ? TextCapitalization.characters : TextCapitalization.sentences,
-          inputFormatters: number ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))] : null,
+          inputFormatters: number ? numberFormatters : null,
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           decoration: InputDecoration(hintText: hint, errorText: error, suffixIcon: suffix),
         ),
@@ -323,7 +326,7 @@ Future<T?> showAppSheet<T>(BuildContext context, {required String title, require
                 children: [
                   Expanded(child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
                   IconButton(
-                    tooltip: 'Kapat',
+                    tooltip: t('Kapat'),
                     onPressed: () => Navigator.of(ctx).pop(),
                     icon: const Icon(Icons.close),
                     style: IconButton.styleFrom(backgroundColor: C.sand, minimumSize: const Size(44, 44)),
@@ -346,18 +349,18 @@ void showSnack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message, style: const TextStyle(fontSize: 15))));
 }
 
-Future<bool> confirm(BuildContext context, {required String title, required String message, String ok = 'Evet', bool danger = false}) async {
+Future<bool> confirm(BuildContext context, {required String title, required String message, String? ok, bool danger = false}) async {
   final r = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(title),
       content: Text(message, style: const TextStyle(fontSize: 15)),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Vazgeç')),
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Vazgeç'))),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: danger ? C.red : C.green, minimumSize: const Size(80, 46)),
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(ok),
+          child: Text(ok ?? t('Evet')),
         ),
       ],
     ),
@@ -415,9 +418,9 @@ class SimpleBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (bars.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: Text('Grafik için en az iki tartım gerekli.', style: TextStyle(color: C.muted)),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Text(t('Grafik için en az iki tartım gerekli.'), style: const TextStyle(color: C.muted)),
       );
     }
     final maxV = bars.map((b) => b.$2).fold<double>(0, (a, b) => b > a ? b : a);
@@ -544,8 +547,202 @@ class AdSlot extends StatelessWidget {
           border: Border.all(color: C.border),
         ),
         alignment: Alignment.center,
-        child: const Text('Reklam alanı', style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
+        child: Text(t('Reklam alanı'), style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
       ),
+    );
+  }
+}
+
+
+// ======================================================================= Sayı ve tarih girişi
+/// Yazarken binlik ayraç koyar: 100000 -> 100.000 (Türkiye) / 100,000 (İngiltere).
+/// Ondalık için bölgenin ayracı kullanılır; klavyedeki diğer ayraç da ondalık sayılır.
+class GroupedNumberFormatter extends TextInputFormatter {
+  final int maxDecimals;
+  const GroupedNumberFormatter({this.maxDecimals = 2});
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final r = Region.current;
+    var text = newValue.text;
+    if (text.isEmpty) return newValue;
+    final other = r.decSep == ',' ? '.' : ',';
+    // Kullanıcı tam şimdi diğer ayracı yazdıysa ve henüz ondalık yoksa: ondalık say.
+    final cursor = newValue.selection.baseOffset.clamp(0, text.length);
+    if (text.length == oldValue.text.length + 1 && cursor > 0 && text[cursor - 1] == other && !oldValue.text.contains(r.decSep) && maxDecimals > 0) {
+      text = text.substring(0, cursor - 1) + r.decSep + text.substring(cursor);
+    }
+    // Rakamları ve tek ondalık ayracını tut.
+    final intBuf = StringBuffer();
+    final decBuf = StringBuffer();
+    var seenDec = false;
+    var digitsBeforeCursor = 0;
+    for (var i = 0; i < text.length; i++) {
+      final ch = text[i];
+      final isDigit = ch.codeUnitAt(0) >= 48 && ch.codeUnitAt(0) <= 57;
+      if (isDigit) {
+        if (seenDec) {
+          if (decBuf.length < maxDecimals) decBuf.write(ch);
+        } else {
+          intBuf.write(ch);
+        }
+        if (i < cursor) digitsBeforeCursor++;
+      } else if (ch == r.decSep && !seenDec && maxDecimals > 0) {
+        seenDec = true;
+        if (i < cursor) digitsBeforeCursor++; // ayracı da say
+      }
+    }
+    var intPart = intBuf.toString().replaceFirst(RegExp(r'^0+(?=\d)'), '');
+    if (intPart.isEmpty && seenDec) intPart = '0';
+    final grouped = groupDigits(intPart, r.groupSep);
+    final result = seenDec ? '$grouped${r.decSep}${decBuf.toString()}' : grouped;
+
+    // İmleci aynı sayıda rakamın arkasına koy.
+    var pos = 0;
+    var count = 0;
+    while (pos < result.length && count < digitsBeforeCursor) {
+      final ch = result[pos];
+      if ((ch.codeUnitAt(0) >= 48 && ch.codeUnitAt(0) <= 57) || ch == r.decSep) count++;
+      pos++;
+    }
+    return TextEditingValue(text: result, selection: TextSelection.collapsed(offset: pos));
+  }
+}
+
+const List<TextInputFormatter> numberFormatters = [GroupedNumberFormatter()];
+const List<TextInputFormatter> integerFormatters = [GroupedNumberFormatter(maxDecimals: 0)];
+
+/// Gün.ay.yıl yazarken ayracı kendisi ekler: 07122026 -> 07.12.2026
+class DateMaskFormatter extends TextInputFormatter {
+  const DateMaskFormatter();
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final sep = Region.current.dateSep;
+    final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+    final d = digits.length > 8 ? digits.substring(0, 8) : digits;
+    final buf = StringBuffer();
+    for (var i = 0; i < d.length; i++) {
+      if (i == 2 || i == 4) buf.write(sep);
+      buf.write(d[i]);
+    }
+    // Silerken ayraçta takılmasın: kullanıcı ayracı sildiyse rakamı da sil
+    final text = buf.toString();
+    return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+  }
+}
+
+/// Tarih alanı: hem klavyeyle yazılır (07.12.2026) hem takvim simgesinden seçilir.
+class DateField extends StatefulWidget {
+  final String? label;
+  final DateTime? value;
+  final ValueChanged<DateTime?> onChanged;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
+  final bool allowEmpty;
+
+  const DateField({
+    super.key,
+    this.label,
+    required this.value,
+    required this.onChanged,
+    this.firstDate,
+    this.lastDate,
+    this.allowEmpty = false,
+  });
+
+  @override
+  State<DateField> createState() => _DateFieldState();
+}
+
+class _DateFieldState extends State<DateField> {
+  late final TextEditingController _c;
+  String? _error;
+
+  DateTime get _first => widget.firstDate ?? DateTime(1990);
+  DateTime get _last => widget.lastDate ?? DateTime(2100);
+
+  @override
+  void initState() {
+    super.initState();
+    _c = TextEditingController(text: widget.value == null ? '' : fmtDate(widget.value!));
+  }
+
+  @override
+  void didUpdateWidget(covariant DateField old) {
+    super.didUpdateWidget(old);
+    final current = parseDate(_c.text);
+    if (widget.value != null && (current == null || current != widget.value)) {
+      final want = fmtDate(widget.value!);
+      if (_c.text != want && _error == null) _c.text = want;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _onText(String text) {
+    if (text.isEmpty) {
+      setState(() => _error = widget.allowEmpty ? null : t('Geçersiz tarih'));
+      if (widget.allowEmpty) widget.onChanged(null);
+      return;
+    }
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.length < 8) {
+      setState(() => _error = null); // yazmaya devam ediyor
+      return;
+    }
+    final d = parseDate(text);
+    if (d == null) {
+      setState(() => _error = t('Geçersiz tarih'));
+    } else if (d.isBefore(_first) || d.isAfter(_last)) {
+      setState(() => _error = t('Tarih aralık dışında'));
+    } else {
+      setState(() => _error = null);
+      widget.onChanged(d);
+    }
+  }
+
+  Future<void> _pick() async {
+    final init = parseDate(_c.text) ?? widget.value ?? today();
+    final safeInit = init.isBefore(_first) ? _first : (init.isAfter(_last) ? _last : init);
+    final d = await showDatePicker(context: context, initialDate: safeInit, firstDate: _first, lastDate: _last);
+    if (d != null) {
+      _c.text = fmtDate(d);
+      setState(() => _error = null);
+      widget.onChanged(d);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final field = TextField(
+      controller: _c,
+      onChanged: _onText,
+      keyboardType: TextInputType.datetime,
+      inputFormatters: const [DateMaskFormatter()],
+      style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700),
+      decoration: InputDecoration(
+        hintText: t('GG.AA.YYYY'),
+        errorText: _error,
+        suffixIcon: IconButton(
+          tooltip: t('Takvimden seç'),
+          onPressed: _pick,
+          icon: const AppIcon(Ic.calendar, size: 22, color: C.green),
+        ),
+      ),
+    );
+    if (widget.label == null) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label!, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        field,
+      ],
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
+import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -347,13 +348,14 @@ class _HealthFormState extends State<_HealthForm> {
           hint: _type == HealthType.asi ? 'Şap aşısı' : '',
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () async {
-            final d = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
+        DateField(
+          label: _type == HealthType.asi ? 'Aşı tarihi' : 'Tarih',
+          value: _date,
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2100),
+          onChanged: (d) {
             if (d != null) setState(() => _date = d);
           },
-          icon: const AppIcon(Ic.calendar, size: 20, color: C.green),
-          label: Text('${_type == HealthType.asi ? 'Aşı tarihi' : 'Tarih'}: ${fmtDate(_date)}'),
         ),
         if (_type != HealthType.asi) ...[
           const SizedBox(height: 12),
@@ -373,7 +375,7 @@ class _HealthFormState extends State<_HealthForm> {
           ],
         ],
         const SizedBox(height: 12),
-        Field(label: 'Masraf (₺, isteğe bağlı)', controller: _cost, number: true),
+        Field(label: 'Masraf ($cur, isteğe bağlı)', controller: _cost, number: true),
         if (_error != null) ...[
           const SizedBox(height: 8),
           Text(_error!, style: const TextStyle(color: C.red, fontWeight: FontWeight.w600)),

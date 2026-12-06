@@ -15,6 +15,8 @@ Bütün kayıtlar telefonda tutulur, internet gerekmez.
 - **Yem & yemleme:** besleme grupları, rasyon (hayvan başı kg/gün), günlük yemleme (miktar değiştirilebilir, stoktan düşer), stok ekleme
 - **12 aylık yem planı:** yıllık ihtiyaç, eksik ton, satın alma takvimi, bütçe ve fiyat artışı senaryosu
 - **Kesim hesabı:** karkas tahmini, çiftliğe girişten beri yediği yemin tutarı, net kâr aralığı, başabaş fiyatı
+- **Bölge ve dil:** Türkiye, Deutschland, España, Brasil, United Kingdom, Australia; bölge seçilince dil, para birimi, binlik/ondalık ayraç, tarih biçimi ve küpe no örneği değişir (çeviri şimdilik ana ekran, Hayvanlarım ve Ayarlar'da)
+- **Giriş kolaylığı:** sayılar yazarken 100.000 biçiminde gruplanır; tarihler hem klavyeyle yazılır hem takvimden seçilir
 - **Ayarlar:** büyük yazı, gelişmiş mod, bildirimler ve Sabah/Öğle/Akşam saatleri, varsayılan karkas fiyatı, tüm verileri silme
 
 > Randıman, soğutma firesi ve kemiksiz et oranları (lib/logic/calc.dart) **örnek değerlerdir**.

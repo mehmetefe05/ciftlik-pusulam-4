@@ -1,3 +1,5 @@
+import '../logic/i18n.dart';
+
 // Veri modelleri. Hepsi SQLite tablolarına birebir karşılık gelir.
 
 double _d(Object? v) => v == null ? 0 : (v as num).toDouble();
@@ -10,7 +12,9 @@ class Species {
   static const keci = 'keci';
   static const all = [sigir, manda, koyun, keci];
 
-  static String label(String s) => switch (s) {
+  static String label(String s) => t(_raw(s));
+
+  static String _raw(String s) => switch (s) {
         sigir => 'Sığır',
         manda => 'Manda',
         koyun => 'Koyun',
@@ -27,7 +31,9 @@ class AnimalStatus {
   static const satildi = 'satildi';
   static const oldu = 'oldu';
 
-  static String label(String s) => switch (s) {
+  static String label(String s) => t(_raw(s));
+
+  static String _raw(String s) => switch (s) {
         aktif => 'Aktif',
         kesildi => 'Kesildi',
         satildi => 'Satıldı',
@@ -241,7 +247,9 @@ class HealthType {
   static const tedavi = 'tedavi';
   static const muayene = 'muayene';
 
-  static String label(String s) => switch (s) {
+  static String label(String s) => t(_raw(s));
+
+  static String _raw(String s) => switch (s) {
         asi => 'Aşı',
         tedavi => 'Tedavi',
         muayene => 'Muayene',
@@ -418,7 +426,9 @@ class Purpose {
   static const sut = 'sut';
   static const damizlik = 'damizlik';
 
-  static String label(String p) => switch (p) {
+  static String label(String p) => t(_raw(p));
+
+  static String _raw(String p) => switch (p) {
         besi => 'Besi',
         sut => 'Süt',
         damizlik => 'Damızlık',
@@ -436,7 +446,9 @@ class FarmType {
 
   static const all = [besi, sut, koyun, keci, damizlik, karma];
 
-  static String label(String s) => switch (s) {
+  static String label(String s) => t(_raw(s));
+
+  static String _raw(String s) => switch (s) {
         besi => 'Büyükbaş besicilik',
         sut => 'Süt sığırcılığı',
         koyun => 'Koyun yetiştiriciliği',

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
+import '../logic/i18n.dart';
 import '../logic/notifications.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -53,24 +54,24 @@ class HomeScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: GestureDetector(
-                        onTap: () => _go(context, a.contains('stoğu') ? const FeedScreen() : const HealthScreen()),
-                        child: InfoBanner(a, icon: a.contains('stoğu') ? Ic.sack : Ic.syringe),
+                        onTap: () => _go(context, a.$2 ? const FeedScreen() : const HealthScreen()),
+                        child: InfoBanner(a.$1, icon: a.$2 ? Ic.sack : Ic.syringe),
                       ),
                     ),
                   const SizedBox(height: 4),
                   _MenuGrid(
                     tiles: [
-                      _Tile('Hayvanlarım', 'Liste & ekle', Ic.cow, C.green, C.leafBg, () => _go(context, const AnimalsScreen())),
-                      _Tile('Kilo Takibi', 'Tartım gir', Ic.scale, C.blue, C.blueBg, () => _go(context, const WeightScreen())),
-                      _Tile('Yem & Yemleme', 'Stok, rasyon', Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen())),
-                      _Tile('Sağlık & Aşı', '${s.pendingVaccines.length} aşı bekliyor', Ic.syringe, C.red, C.redBg,
+                      _Tile(t('Hayvanlarım'), t('Liste & ekle'), Ic.cow, C.green, C.leafBg, () => _go(context, const AnimalsScreen())),
+                      _Tile(t('Kilo Takibi'), t('Tartım gir'), Ic.scale, C.blue, C.blueBg, () => _go(context, const WeightScreen())),
+                      _Tile(t('Yem & Yemleme'), t('Stok, rasyon'), Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen())),
+                      _Tile(t('Sağlık & Aşı'), tf('{n} aşı bekliyor', {'n': s.pendingVaccines.length}), Ic.syringe, C.red, C.redBg,
                           () => _go(context, const HealthScreen())),
                       if (s.showMilkModule)
-                        _Tile('Süt Takibi', '${fmtNum(_todayMilk(s), decimals: 1)} lt bugün', Ic.milk, C.blue, C.blueBg,
+                        _Tile(t('Süt Takibi'), tf('{n} lt bugün', {'n': fmtNum(_todayMilk(s), decimals: 1)}), Ic.milk, C.blue, C.blueBg,
                             () => _go(context, const MilkScreen())),
                       if (adv) ...[
-                        _Tile('Kesim Hesabı', 'Karkas & kâr', Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
-                        _Tile('Yıllık Yem Planı', '12 ay, bütçe', Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
+                        _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
+                        _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
                       ],
                     ],
                   ),
@@ -116,13 +117,13 @@ class _Header extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Çiftlik Pusulam', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: C.cream)),
-                      Text(name.isEmpty ? 'Hoş geldiniz' : 'Merhaba, $name', style: const TextStyle(fontSize: 13.5, color: C.mint)),
+                      Text(t('Çiftlik Pusulam'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: C.cream)),
+                      Text(name.isEmpty ? t('Hoş geldiniz') : tf('Merhaba, {name}', {'name': name}), style: const TextStyle(fontSize: 13.5, color: C.mint)),
                     ],
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Ayarlar',
+                  tooltip: t('Ayarlar'),
                   onPressed: onSettings,
                   style: IconButton.styleFrom(backgroundColor: C.green2, minimumSize: const Size(48, 48)),
                   icon: const AppIcon(Ic.settings, size: 22, color: C.cream),
@@ -143,9 +144,9 @@ class _Header extends StatelessWidget {
                     decoration: BoxDecoration(color: C.greenDark, borderRadius: BorderRadius.circular(12)),
                     child: Row(
                       children: [
-                        _ModeButton('Basit', !adv, () => s.setSetting('advanced', '0')),
+                        _ModeButton(t('Basit'), !adv, () => s.setSetting('advanced', '0')),
                         const SizedBox(width: 3),
-                        _ModeButton('Gelişmiş', adv, () => s.setSetting('advanced', '1')),
+                        _ModeButton(t('Gelişmiş'), adv, () => s.setSetting('advanced', '1')),
                       ],
                     ),
                   ),
@@ -204,10 +205,10 @@ class _HerdSummary extends StatelessWidget {
         boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 2))],
       ),
       child: species.isEmpty
-          ? const Padding(
-              padding: EdgeInsets.all(6),
-              child: Text('Henüz hayvan yok. "Hayvanlarım"dan ilk hayvanınızı ekleyin.',
-                  textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontWeight: FontWeight.w600)),
+          ? Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(t('Henüz hayvan yok. "Hayvanlarım"dan ilk hayvanınızı ekleyin.'),
+                  textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontWeight: FontWeight.w600)),
             )
           : Row(
               children: [
@@ -330,7 +331,7 @@ class _ProfitCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Çıkan $exits hayvanın net sonucu', style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
+                Text(tf('Çıkan {n} hayvanın net sonucu', {'n': exits}), style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
                 Text(fmtSignedMoney(realized),
                     style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: C.cream)),
               ],
@@ -339,7 +340,7 @@ class _ProfitCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Text('Günlük yem', style: TextStyle(fontSize: 12, color: C.mint)),
+              Text(t('Günlük yem'), style: const TextStyle(fontSize: 12, color: C.mint)),
               Text(fmtMoney(s.dailyFeedCost), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.cream)),
             ],
           ),
@@ -382,7 +383,7 @@ class _TodayTasksState extends State<_TodayTasks> {
       initialTime: _customTime.isEmpty
           ? now
           : TimeOfDay(hour: int.parse(_customTime.split(':')[0]), minute: int.parse(_customTime.split(':')[1])),
-      helpText: 'Hatırlatma saati',
+      helpText: t('Hatırlatma saati'),
       builder: (ctx, child) => MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
     );
     if (picked != null) {
@@ -395,22 +396,22 @@ class _TodayTasksState extends State<_TodayTasks> {
 
   Future<void> _add() async {
     final s = StoreScope.read(context);
-    final t = _title.text.trim();
-    if (t.isEmpty) return;
+    final title = _title.text.trim();
+    if (title.isEmpty) return;
     if (_when == 'Saat' && _customTime.isEmpty) {
       await _pickTime();
       if (_customTime.isEmpty) return;
     }
     final time = _timeFor(s);
     if (time.isNotEmpty && s.notificationsOn) await Notifier.requestPermission();
-    await s.addTask(t, _when, time: time, repeat: _repeat);
+    await s.addTask(title, _when, time: time, repeat: _repeat);
     _title.clear();
     if (mounted) {
       setState(() {
         _adding = false;
         _repeat = false;
       });
-      if (time.isNotEmpty && s.notificationsOn) showSnack(context, 'Saat $time\'da hatırlatılacak');
+      if (time.isNotEmpty && s.notificationsOn) showSnack(context, tf("{time}'da hatırlatılacak", {'time': time}));
     }
   }
 
@@ -428,12 +429,12 @@ class _TodayTasksState extends State<_TodayTasks> {
             children: [
               const AppIcon(Ic.tasks, size: 22, color: C.green, stroke: 2),
               const SizedBox(width: 8),
-              const Expanded(child: Text('Bugünün İşleri', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
-              Text('$done / ${list.length} tamam', style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+              Expanded(child: Text(t('Bugünün İşleri'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+              Text(tf('{d} / {n} tamam', {'d': done, 'n': list.length}), style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
               const SizedBox(width: 6),
               RoundIconButton(
                 icon: _adding ? Icons.close : Icons.add,
-                tooltip: _adding ? 'Vazgeç' : 'Yeni iş ekle',
+                tooltip: _adding ? t('Vazgeç') : t('Yeni iş ekle'),
                 primary: !_adding,
                 size: 44,
                 onTap: () => setState(() => _adding = !_adding),
@@ -447,7 +448,7 @@ class _TodayTasksState extends State<_TodayTasks> {
               autofocus: true,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _add(),
-              decoration: const InputDecoration(hintText: 'Örn. Ahırı temizle'),
+              decoration: InputDecoration(hintText: t('Örn. Ahırı temizle')),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -456,7 +457,7 @@ class _TodayTasksState extends State<_TodayTasks> {
               children: [
                 for (final slot in ['Sabah', 'Öğle', 'Akşam'])
                   ChoiceChip(
-                    label: Text('$slot ${s.slotTime(slot)}'),
+                    label: Text('${t(slot)} ${s.slotTime(slot)}'),
                     selected: _when == slot,
                     showCheckmark: false,
                     selectedColor: C.green,
@@ -467,7 +468,7 @@ class _TodayTasksState extends State<_TodayTasks> {
                   ),
                 ChoiceChip(
                   avatar: Icon(Icons.schedule, size: 18, color: _when == 'Saat' ? C.cream : C.ink2),
-                  label: Text(_customTime.isEmpty ? 'Saat seç' : _customTime),
+                  label: Text(_customTime.isEmpty ? t('Saat seç') : _customTime),
                   selected: _when == 'Saat',
                   showCheckmark: false,
                   selectedColor: C.green,
@@ -477,7 +478,7 @@ class _TodayTasksState extends State<_TodayTasks> {
                   onSelected: (_) => _pickTime(),
                 ),
                 ChoiceChip(
-                  label: const Text('Saatsiz'),
+                  label: Text(t('Saatsiz')),
                   selected: _when == 'Bugün',
                   showCheckmark: false,
                   selectedColor: C.green,
@@ -492,40 +493,40 @@ class _TodayTasksState extends State<_TodayTasks> {
               contentPadding: EdgeInsets.zero,
               value: _repeat,
               onChanged: (v) => setState(() => _repeat = v),
-              title: const Text('Her gün tekrarla', style: TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(t('Her gün tekrarla'), style: const TextStyle(fontWeight: FontWeight.w700)),
             ),
-            FilledButton(onPressed: _add, child: const Text('İşi Ekle')),
+            FilledButton(onPressed: _add, child: Text(t('İşi Ekle'))),
             if (!s.notificationsOn)
-              const Padding(
-                padding: EdgeInsets.only(top: 6),
-                child: Text('Bildirimler kapalı. Ayarlar\'dan açabilirsiniz.', style: TextStyle(fontSize: 12, color: C.muted)),
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(t("Bildirimler kapalı. Ayarlar'dan açabilirsiniz."), style: const TextStyle(fontSize: 12, color: C.muted)),
               ),
             const SizedBox(height: 4),
           ],
           const SizedBox(height: 4),
           if (list.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 14),
-              child: Text('Bugün için iş yok. + ile ekleyin.', textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              child: Text(t('Bugün için iş yok. + ile ekleyin.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
             ),
-          for (final t in list) _taskRow(s, t),
+          for (final task in list) _taskRow(s, task),
         ],
       ),
     );
   }
 
-  Widget _taskRow(AppStore s, TaskItem t) {
-    final isDone = s.taskDoneToday(t);
+  Widget _taskRow(AppStore s, TaskItem task) {
+    final isDone = s.taskDoneToday(task);
     final sub = [
-      if (t.time.isNotEmpty) t.time,
-      if (t.whenLabel != 'Saat' && t.whenLabel != 'Bugün') t.whenLabel,
-      if (t.repeat) 'Her gün',
+      if (task.time.isNotEmpty) task.time,
+      if (task.whenLabel != 'Saat' && task.whenLabel != 'Bugün') t(task.whenLabel),
+      if (task.repeat) t('Her gün'),
     ].join(' · ');
     return Row(
       children: [
         Expanded(
           child: InkWell(
-            onTap: () => s.toggleTask(t),
+            onTap: () => s.toggleTask(task),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
@@ -545,7 +546,7 @@ class _TodayTasksState extends State<_TodayTasks> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.title,
+                        Text(task.title,
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -555,7 +556,7 @@ class _TodayTasksState extends State<_TodayTasks> {
                         if (sub.isNotEmpty)
                           Row(
                             children: [
-                              if (t.time.isNotEmpty && s.notificationsOn) ...[
+                              if (task.time.isNotEmpty && s.notificationsOn) ...[
                                 const AppIcon(Ic.bell, size: 13, color: C.muted, stroke: 2),
                                 const SizedBox(width: 4),
                               ],
@@ -571,10 +572,10 @@ class _TodayTasksState extends State<_TodayTasks> {
           ),
         ),
         IconButton(
-          tooltip: 'İşi sil',
+          tooltip: t('İşi sil'),
           onPressed: () async {
-            final ok = !t.repeat || await confirm(context, title: 'İşi sil', message: '"${t.title}" her gün tekrarlanıyor. Tamamen silinsin mi?', ok: 'Sil', danger: true);
-            if (ok) await s.deleteTask(t);
+            final ok = !task.repeat || await confirm(context, title: t('İşi sil'), message: tf('"{title}" her gün tekrarlanıyor. Tamamen silinsin mi?', {'title': task.title}), ok: t('Sil'), danger: true);
+            if (ok) await s.deleteTask(task);
           },
           icon: const AppIcon(Ic.trash, size: 20, color: Color(0xFF8A8473)),
         ),

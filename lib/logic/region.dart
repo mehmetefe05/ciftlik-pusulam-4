@@ -1,0 +1,121 @@
+import 'package:flutter/widgets.dart';
+
+/// Bölge: dil, para birimi, sayı ve tarih biçimi, küpe numarası örneği.
+/// Bölge seçilince uygulama otomatik olarak o bölgenin diline ve biçimlerine geçer.
+class RegionInfo {
+  final String code;
+  final String name; // kendi dilinde
+  final String lang; // tr | en | de | es | pt
+  final Locale locale;
+  final String currency; // simge
+  final bool currencyBefore; // "R$ 100" mi "100 ₺" mi
+  final String groupSep;
+  final String decSep;
+  final String dateSep;
+  final String tagHint;
+  final String tagNote;
+  final double? milkPrice; // varsayılan çiğ süt fiyatı (yerel para / litre), bilinmiyorsa null
+  final double? carcassPrice; // örnek karkas fiyatı, bilinmiyorsa null
+
+  const RegionInfo({
+    required this.code,
+    required this.name,
+    required this.lang,
+    required this.locale,
+    required this.currency,
+    this.currencyBefore = false,
+    this.groupSep = '.',
+    this.decSep = ',',
+    this.dateSep = '.',
+    required this.tagHint,
+    required this.tagNote,
+    this.milkPrice,
+    this.carcassPrice,
+  });
+}
+
+class Region {
+  static const all = <RegionInfo>[
+    RegionInfo(
+      code: 'TR',
+      name: 'Türkiye',
+      lang: 'tr',
+      locale: Locale('tr', 'TR'),
+      currency: '₺',
+      tagHint: 'TR-34-0000',
+      tagNote: 'Resmî küpe numarasını yazın. Uygulama resmî kayıt sisteminin yerine geçmez.',
+      milkPrice: 24.30, // Ulusal Süt Konseyi tavsiye fiyatı, 1 Mayıs 2026
+      carcassPrice: 500, // örnek değer
+    ),
+    RegionInfo(
+      code: 'DE',
+      name: 'Deutschland',
+      lang: 'de',
+      locale: Locale('de', 'DE'),
+      currency: '€',
+      tagHint: 'DE 0912345678',
+      tagNote: 'Offizielle Ohrmarkennummer eingeben. Die App ersetzt nicht das HI-Tier-Register.',
+    ),
+    RegionInfo(
+      code: 'ES',
+      name: 'España',
+      lang: 'es',
+      locale: Locale('es', 'ES'),
+      currency: '€',
+      dateSep: '/',
+      tagHint: 'ES012345678901',
+      tagNote: 'Escriba el número oficial del crotal. La app no sustituye al registro oficial.',
+    ),
+    RegionInfo(
+      code: 'BR',
+      name: 'Brasil',
+      lang: 'pt',
+      locale: Locale('pt', 'BR'),
+      currency: r'R$',
+      currencyBefore: true,
+      dateSep: '/',
+      tagHint: 'BR 123456789012',
+      tagNote: 'Digite o número oficial do brinco. O app não substitui o registro oficial.',
+    ),
+    RegionInfo(
+      code: 'GB',
+      name: 'United Kingdom',
+      lang: 'en',
+      locale: Locale('en', 'GB'),
+      currency: '£',
+      currencyBefore: true,
+      groupSep: ',',
+      decSep: '.',
+      dateSep: '/',
+      tagHint: 'UK 123456 700001',
+      tagNote: 'Enter the official ear tag number. The app does not replace official records.',
+    ),
+    RegionInfo(
+      code: 'AU',
+      name: 'Australia',
+      lang: 'en',
+      locale: Locale('en', 'AU'),
+      currency: r'A$',
+      currencyBefore: true,
+      groupSep: ',',
+      decSep: '.',
+      dateSep: '/',
+      tagHint: '982 000123456789',
+      tagNote: 'Enter the NLIS tag number. The app does not replace the NLIS database.',
+    ),
+  ];
+
+  static RegionInfo current = all.first;
+
+  static RegionInfo byCode(String? code) {
+    for (final r in all) {
+      if (r.code == code) return r;
+    }
+    return all.first;
+  }
+
+  static void set(String? code) => current = byCode(code);
+}
+
+/// Seçili bölgenin para birimi simgesi.
+String get cur => Region.current.currency;

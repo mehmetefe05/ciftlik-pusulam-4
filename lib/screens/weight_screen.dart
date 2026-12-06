@@ -341,14 +341,16 @@ class _WeightScreenState extends State<WeightScreen> {
                 const AppIcon(Ic.scale, size: 24, color: C.blue),
                 const SizedBox(width: 8),
                 Expanded(child: Text('${_short(sel.tag)} için yeni tartım', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
-                TextButton(
-                  onPressed: () async {
-                    final d = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: today());
-                    if (d != null) setState(() => _date = d);
-                  },
-                  child: Text(_date == today() ? 'Bugün' : fmtDate(_date)),
-                ),
               ],
+            ),
+            const SizedBox(height: 8),
+            DateField(
+              value: _date,
+              firstDate: DateTime(2000),
+              lastDate: today(),
+              onChanged: (d) {
+                if (d != null) setState(() => _date = d);
+              },
             ),
             const SizedBox(height: 8),
             Row(
@@ -357,6 +359,7 @@ class _WeightScreenState extends State<WeightScreen> {
                   child: TextField(
                     controller: _kg,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: numberFormatters,
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                     decoration: const InputDecoration(hintText: 'Kilo (kg)'),
                   ),

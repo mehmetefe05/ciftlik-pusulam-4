@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/store.dart';
+import 'logic/region.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'ui/theme.dart';
@@ -35,8 +36,8 @@ class CiftlikPusulamApp extends StatelessWidget {
             title: 'Çiftlik Pusulam',
             debugShowCheckedModeBanner: false,
             theme: buildTheme(),
-            locale: const Locale('tr'),
-            supportedLocales: const [Locale('tr'), Locale('en')],
+            locale: Region.current.locale,
+            supportedLocales: [for (final r in Region.all) r.locale],
             localizationsDelegates: const [
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
