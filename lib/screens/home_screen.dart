@@ -14,6 +14,7 @@ import 'feed_plan_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
+import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
@@ -273,9 +274,15 @@ class _ProfitCard extends StatelessWidget {
       realized += revenue - cost;
       exits++;
     }
-    return Container(
+    final month = s.profitFor(today().subtract(const Duration(days: 29)), today());
+    return Material(
+      color: C.green,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProfitScreen())),
+        child: Padding(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: C.green, borderRadius: BorderRadius.circular(18)),
       child: Row(
         children: [
           const IconTile(Ic.coins, fg: C.gold, bg: C.green2, box: 46, size: 26),
@@ -284,9 +291,11 @@ class _ProfitCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tf('Çıkan {n} hayvanın net sonucu', {'n': exits}), style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
-                Text(fmtSignedMoney(realized),
+                Text(t('Son 30 gün kâr / zarar'), style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
+                Text(fmtSignedMoney(month.net),
                     style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: C.cream)),
+                Text(tf('Çıkan {n} hayvanın net sonucu: {x}', {'n': exits, 'x': fmtSignedMoney(realized)}),
+                    style: const TextStyle(fontSize: 11.5, color: C.mint)),
               ],
             ),
           ),
@@ -295,9 +304,13 @@ class _ProfitCard extends StatelessWidget {
             children: [
               Text(t('Günlük yem'), style: const TextStyle(fontSize: 12, color: C.mint)),
               Text(fmtMoney(s.dailyFeedCost), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.cream)),
+              const SizedBox(height: 4),
+              const Icon(Icons.chevron_right, color: C.mint),
             ],
           ),
         ],
+      ),
+        ),
       ),
     );
   }

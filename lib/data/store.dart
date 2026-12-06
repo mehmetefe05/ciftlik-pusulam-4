@@ -525,6 +525,100 @@ class AppStore extends ChangeNotifier {
 
   double totalCostOf(Animal a) => (a.buyPrice ?? 0.0) + estimatedFeedCost(a) + otherCostsOf(a);
 
+  // ---------------------------------------------------------------- Dönemsel kâr / zarar
+  /// Tartımlardan bir tarihteki kiloyu tahmin eder (iki tartım arası doğrusal). Tartım yoksa null.
+  double? weightAt(Animal a, DateTime d) {
+    final list = weighingsOf(a.id!);
+    if (list.isEmpty) return null;
+    final iso = toIso(d);
+    if (iso.compareTo(list.first.date) <= 0) return list.first.kg;
+    if (iso.compareTo(list.last.date) >= 0) return list.last.kg;
+    for (var i = 1; i < list.length; i++) {
+      if (iso.compareTo(list[i].date) <= 0) {
+        final p = list[i - 1], n = list[i];
+        final span = daysBetween(fromIso(p.date), fromIso(n.date));
+        if (span <= 0) return n.kg;
+        return p.kg + (n.kg - p.kg) * daysBetween(fromIso(p.date), d) / span;
+      }
+    }
+    return list.last.kg;
+  }
+
+  /// Bütün gruplar (arşivdeki hayvanlarınkiler dahil).
+  List<String> get allGroups {
+    final set = <String>{...groups, ...animals.map((a) => a.groupName)};
+    return set.where((g) => g.trim().isNotEmpty).toList()..sort();
+  }
+
+  /// [from]–[to] arası (iki gün dahil) gelir ve giderler. [group] verilirse sadece o grup.
+  ProfitSummary profitFor(DateTime from, DateTime to, {String? group}) {
+    final a0 = toIso(from), b0 = toIso(to);
+    bool inRange(String? iso) => iso != null && iso.compareTo(a0) >= 0 && iso.compareTo(b0) <= 0;
+    final list = animals.where((a) => group == null || a.groupName == group).toList();
+    final ids = {for (final a in list) a.id};
+    var sales = 0.0, purchases = 0.0, feed = 0.0, slaughterFees = 0.0, vet = 0.0, other = 0.0, milkIncome = 0.0;
+    var sold = 0, bought = 0, gainKg = 0.0, gainValue = 0.0;
+    final price = defaultCarcassPrice;
+    for (final a in list) {
+      // Satış / kesim geliri
+      if (!a.isActive && inRange(a.exitDate)) {
+        if (a.status == AnimalStatus.kesildi) {
+          sales += (a.carcassKg ?? 0.0) * (a.carcassPrice ?? 0.0);
+          slaughterFees += a.slaughterFee ?? 0.0;
+          sold++;
+        } else if (a.status == AnimalStatus.satildi) {
+          sales += a.salePrice ?? 0.0;
+          sold++;
+        }
+      }
+      // Alış
+      if (inRange(a.entryDate)) {
+        purchases += a.buyPrice ?? 0.0;
+        bought++;
+      }
+      // Yem: dönem içinde çiftlikte kaldığı gün × grup rasyonu
+      final start = fromIso(a.entryDate).isAfter(from) ? fromIso(a.entryDate) : from;
+      final endAnimal = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
+      final end = endAnimal.isBefore(to) ? endAnimal : to;
+      final days = daysBetween(start, end);
+      if (days > 0) feed += rationCostPerHead(a.groupName) * days;
+      // Elde kalanların kilo artışı (satılmadı, kâğıt üstünde)
+      if (a.isActive && days > 0) {
+        final w0 = weightAt(a, start), w1 = weightAt(a, end);
+        if (w0 != null && w1 != null && w1 > w0) {
+          final g = w1 - w0;
+          gainKg += g;
+          gainValue += estimateCarcass(a.species, 'orta', g).cold.mid * price;
+        }
+      }
+    }
+    for (final h in health) {
+      if (ids.contains(h.animalId) && inRange(h.date)) vet += h.cost;
+    }
+    for (final e in expenses) {
+      if (ids.contains(e.animalId) && inRange(e.date)) other += e.amount;
+    }
+    for (final m in milk) {
+      if (!inRange(m.date)) continue;
+      final g = m.animalId == null ? m.groupName : (animalById(m.animalId)?.groupName ?? '');
+      if (group != null && g != group) continue;
+      milkIncome += m.liters * milkPrice(m.species);
+    }
+    return ProfitSummary(
+      sales: sales,
+      milk: milkIncome,
+      purchases: purchases,
+      feed: feed,
+      slaughterFees: slaughterFees,
+      vet: vet,
+      other: other,
+      sold: sold,
+      bought: bought,
+      gainKg: gainKg,
+      gainValue: gainValue,
+    );
+  }
+
   // ---------------------------------------------------------------- Günlük işler
   /// Bugün görünen işler: bugünün tek seferlik işleri + her gün tekrarlananlar.
   List<TaskItem> get todayTasks {
@@ -819,4 +913,25 @@ class StoreScope extends InheritedNotifier<AppStore> {
     final scope = context.getInheritedWidgetOfExactType<StoreScope>();
     return scope!.notifier!;
   }
+}
+
+class ProfitSummary {
+  final double sales, milk, purchases, feed, slaughterFees, vet, other, gainKg, gainValue;
+  final int sold, bought;
+  const ProfitSummary({
+    required this.sales,
+    required this.milk,
+    required this.purchases,
+    required this.feed,
+    required this.slaughterFees,
+    required this.vet,
+    required this.other,
+    required this.sold,
+    required this.bought,
+    required this.gainKg,
+    required this.gainValue,
+  });
+  double get income => sales + milk;
+  double get expense => purchases + feed + slaughterFees + vet + other;
+  double get net => income - expense;
 }
