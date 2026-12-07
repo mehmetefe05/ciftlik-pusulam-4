@@ -67,27 +67,38 @@ pkg_dir = pathlib.Path("android/app/src/main/kotlin/com/ciftlikpusulam/ciftlik_p
 pkg_dir.mkdir(parents=True, exist_ok=True)
 (pkg_dir / "CrashApp.kt").write_text("""package com.ciftlikpusulam.ciftlik_pusulam
 
+import android.app.ActivityManager
 import android.app.Application
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
 
-/** Yakalanmayan hatayı dosyaya yazar ve hata ekranını (ayrı süreçte) açar. */
+/**
+ * Çökme teşhisi:
+ * 1) Java/Kotlin hatası olursa metni dosyaya yazar.
+ * 2) Bir sonraki açılışta, önceki çıkış bir çökmeyse (Android 11+ çıkış kaydı, yerel çökmeler dahil)
+ *    hata ekranını ayrı süreçte açar.
+ */
 class CrashApp : Application() {
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         if (isCrashProcess()) return
+        try {
+            reportPreviousCrash(base)
+        } catch (_: Throwable) {
+        }
         Thread.setDefaultUncaughtExceptionHandler { _, e ->
             try {
                 val sw = StringWriter()
                 e.printStackTrace(PrintWriter(sw))
-                val text = sw.toString()
-                File(base.filesDir, "son_cokme.txt").writeText(text)
+                File(base.filesDir, "son_cokme.txt").writeText(sw.toString())
                 val i = Intent(base, CrashActivity::class.java)
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                i.putExtra("trace", text.take(60000))
+                i.putExtra("trace", "JAVA HATASI\\n" + sw.toString().take(60000))
                 base.startActivity(i)
             } catch (_: Throwable) {
             }
@@ -96,8 +107,67 @@ class CrashApp : Application() {
         }
     }
 
+    private fun reportPreviousCrash(base: Context) {
+        val prefs = base.getSharedPreferences("cokme_teshis", Context.MODE_PRIVATE)
+        val sb = StringBuilder()
+        val javaFile = File(base.filesDir, "son_cokme.txt")
+        if (javaFile.exists()) {
+            sb.append("JAVA HATASI\\n").append(javaFile.readText().take(40000)).append("\\n\\n")
+            javaFile.delete()
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            val am = base.getSystemService(ActivityManager::class.java)
+            val last = am.getHistoricalProcessExitReasons(null, 0, 1).firstOrNull()
+            val seen = prefs.getLong("seen", 0L)
+            if (last != null && last.timestamp > seen) {
+                prefs.edit().putLong("seen", last.timestamp).commit()
+                val r = last.reason
+                val bad = r == ApplicationExitInfo.REASON_CRASH || r == ApplicationExitInfo.REASON_CRASH_NATIVE ||
+                    r == ApplicationExitInfo.REASON_ANR || r == ApplicationExitInfo.REASON_INITIALIZATION_FAILURE
+                if (bad) {
+                    sb.append("ÇIKIŞ NEDENİ: ").append(r).append(" (4=java, 5=yerel, 6=anr, 7=baslatma)\\n")
+                    sb.append("Açıklama: ").append(last.description ?: "-").append("\\n")
+                    sb.append("Cihaz: ").append(Build.MANUFACTURER).append(" ").append(Build.MODEL)
+                        .append(" Android ").append(Build.VERSION.RELEASE).append("\\n\\n")
+                    try {
+                        val bytes = last.traceInputStream?.use { it.readBytes() }
+                        if (bytes != null) sb.append(printable(bytes))
+                    } catch (_: Throwable) {
+                    }
+                }
+            }
+        }
+        if (sb.isNotEmpty()) {
+            val i = Intent(base, CrashActivity::class.java)
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            i.putExtra("trace", sb.toString().take(90000))
+            base.startActivity(i)
+        }
+    }
+
+    /** İkili çökme kaydından okunabilir satırları çıkarır (kütüphane adları, sinyal, mesajlar). */
+    private fun printable(bytes: ByteArray): String {
+        val out = StringBuilder()
+        val cur = StringBuilder()
+        var lines = 0
+        for (b in bytes) {
+            val c = b.toInt() and 0xff
+            if (c in 32..126) {
+                cur.append(c.toChar())
+            } else {
+                if (cur.length >= 6 && lines < 400) {
+                    out.append(cur).append('\\n')
+                    lines++
+                }
+                cur.setLength(0)
+            }
+        }
+        if (cur.length >= 6) out.append(cur)
+        return out.toString()
+    }
+
     private fun isCrashProcess(): Boolean = try {
-        File("/proc/self/cmdline").readText().trim { it <= ' ' || it == '\\u0000' }.endsWith(":crash")
+        File("/proc/self/cmdline").readText().trim { it <= ' ' }.endsWith(":crash")
     } catch (_: Throwable) {
         false
     }
