@@ -50,8 +50,26 @@ if icon_src.exists():
                 shutil.copy(f, res / d.name / f.name)
     print("Uygulama simgesi kopyalandi.")
 
+# Reklam paketi varsa (sadece deneme-reklam dalı) AdMob uygulama kimliği şart; yoksa reklam SDK'sı açılışta çöker.
+pubspec = pathlib.Path("pubspec.yaml").read_text(encoding="utf-8")
+ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"  # Google'ın deneme kimliği; yayından önce kendi kimliğinizle değiştirin
+if "google_mobile_ads" in pubspec and "com.google.android.gms.ads.APPLICATION_ID" not in text:
+    meta = f'<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{ADMOB_APP_ID}"/>'
+    text = re.sub(r"(<application[^>]*>)", lambda m: m.group(1) + "\n        " + meta, text, count=1)
+    print("AdMob kimligi eklendi.")
+
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
+
+# Satın alma paketi varsa (sadece deneme-odeme dalı): sürüm derlemesindeki "lintVital" kontrolü
+# in_app_purchase_android ile Java 17'de çöküyor; uygulamayı etkilemez, kapatılır.
+root_gradle = pathlib.Path("android/build.gradle.kts")
+if "in_app_purchase" in pubspec and root_gradle.exists():
+    rg = root_gradle.read_text(encoding="utf-8")
+    if "lintVital" not in rg:
+        rg += '\nsubprojects {\n    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }\n}\n'
+        root_gradle.write_text(rg, encoding="utf-8")
+        print("lintVital kapatildi.")
 
 # ---------------------------------------------------------------- Gradle (desugaring)
 if gradle.exists():
