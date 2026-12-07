@@ -102,7 +102,7 @@ class _GrowthSection extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
-                      tf('Referans: {breed} · {sex}. Hedef aralığı beklenenin ±%10\'u.', {'breed': g.breed!.name, 'sex': t(animal.sex)}),
+                      '${tf('Referans: {breed} · {sex}. Hedef aralığı beklenenin ±%10\'u.', {'breed': g.breed!.name, 'sex': t(animal.sex)})} ${breedSourceText(g.breed!)}',
                       style: const TextStyle(fontSize: 11.5, color: C.muted),
                     ),
                   ),
@@ -232,6 +232,7 @@ class _MilkSection extends StatelessWidget {
                 KeyValueRow(t('Tahmini aylık süt (önümüzdeki 30 gün)'), '${fmtNum(m.next30 ?? 0)} lt', bold: true),
                 KeyValueRow(tf('Tahmini laktasyon toplamı ({n} gün)', {'n': m.curve!.days}), '${fmtNum(m.lactationTotal ?? 0)} lt'),
                 KeyValueRow(t('Zirve günü (beklenen)'), tf('{n}. gün', {'n': m.curve!.peakDay})),
+                if (m.breed != null) Text(breedSourceText(m.breed!), style: const TextStyle(fontSize: 11.5, color: C.muted)),
                 if (m.individualFactor != null)
                   Text(
                     tf('Sonraki dönem tahmini, bu hayvanın beklenenin %{n}\'i oranında süt verdiği varsayılarak yapıldı.',
@@ -337,6 +338,8 @@ class AgeGrowthCard extends StatelessWidget {
               }),
               style: const TextStyle(fontSize: 13.5, height: 1.4),
             ),
+            const SizedBox(height: 2),
+            Text(breedSourceText(g.breed!), style: const TextStyle(fontSize: 11.5, color: C.muted)),
             const SizedBox(height: 10),
             GrowthRefChart(animal: animal, breed: g.breed!),
             const SizedBox(height: 4),
@@ -373,6 +376,10 @@ String _ageLabel(Animal a, String? weighDate) {
   final y = m ~/ 12, mm = (m % 12).floor();
   return mm == 0 ? tf('{n} yaş', {'n': y}) : tf('{y} yaş {m} aylık', {'y': y, 'm': mm});
 }
+
+/// Irk referansının kaynağı (yoksa doğrulanmadı uyarısı).
+String breedSourceText(BreedRef b) =>
+    b.verified ? tf('Kaynak: {src}.', {'src': b.src}) : t('Bu ırkın değerleri kaynakla doğrulanmadı (tipik değer).');
 
 String _limitingText(String l) => switch (l) {
       'protein' => t('Sınırlayan besin: protein (rasyonun proteini enerjisine göre yetersiz).'),

@@ -158,8 +158,11 @@ class BreedRef {
   final int lactDays;
   final double fat, protein; // süt yağı ve proteini, %
   final double nemMult; // NRC bakım enerjisi ırk çarpanı (süt ırkları 1,2)
+  /// Ağırlık ve süt değerlerinin kaynağı. Boşsa değerler kaynakla doğrulanmamış tipik değerlerdir.
+  final String src;
   const BreedRef(this.key, this.name, this.species, this.aliases,
-      {required this.birth,
+      {this.src = '',
+      required this.birth,
       required this.matureF,
       required this.matureM,
       required this.slaughter,
@@ -168,34 +171,41 @@ class BreedRef {
       this.fat = 3.8,
       this.protein = 3.3,
       this.nemMult = 1.0});
+
+  bool get verified => src.isNotEmpty;
 }
+
+// Kaynaklar (değerler aralık verildiyse orta noktası alındı):
+const _tagem = 'TAGEM (2009) Türkiye Evcil Hayvan Genetik Kaynakları, GTHB Ankara';
+const _omu = 'OMÜ Genel Zootekni ders notu, Sığır Yetiştiriciliği';
+const _dak = 'Yüksel (2019) Lalahan Hay. Araş. Enst. Derg. 59(2):64-71; OMÜ Genel Zootekni ders notu';
 
 const breedTable = <BreedRef>[
   // ---- Sığır
   BreedRef('holstein', 'Holstein (Siyah Alaca)', 'sigir', ['holstein', 'siyah alaca', 'siyahalaca', 'friesian', 'hf', 'schwarzbunt', 'holandes', 'holandesa'],
-      birth: 40, matureF: 650, matureM: 1000, slaughter: 575, milk: 7500, fat: 3.7, protein: 3.2, nemMult: 1.2),
+      src: _omu, birth: 38, matureF: 650, matureM: 1000, slaughter: 575, milk: 7500, fat: 3.5, protein: 3.2, nemMult: 1.2),
   BreedRef('simmental', 'Simmental', 'sigir', ['simental', 'simmental', 'fleckvieh', 'simmentaler'],
-      birth: 42, matureF: 700, matureM: 1100, slaughter: 650, milk: 5500, fat: 4.0, protein: 3.5, nemMult: 1.2),
+      src: _omu, birth: 45, matureF: 700, matureM: 1100, slaughter: 650, milk: 5500, fat: 4.0, protein: 3.5, nemMult: 1.2),
   BreedRef('montbeliarde', 'Montbéliarde', 'sigir', ['montbeliard', 'montbelyar', 'montbeliarde'],
       birth: 42, matureF: 680, matureM: 1050, slaughter: 620, milk: 6500, fat: 3.9, protein: 3.4, nemMult: 1.2),
   BreedRef('brownswiss', 'Esmer (Brown Swiss)', 'sigir', ['esmer', 'montofon', 'montafon', 'brown swiss', 'brownswiss', 'braunvieh', 'pardo suizo', 'parda'],
-      birth: 40, matureF: 620, matureM: 950, slaughter: 600, milk: 6000, fat: 4.0, protein: 3.5, nemMult: 1.2),
+      src: _omu, birth: 42, matureF: 600, matureM: 950, slaughter: 600, milk: 6000, fat: 3.9, protein: 3.5, nemMult: 1.2),
   BreedRef('jersey', 'Jersey', 'sigir', ['jersey'],
-      birth: 27, matureF: 420, matureM: 650, slaughter: 380, milk: 5000, fat: 4.9, protein: 3.8, nemMult: 1.2),
-  BreedRef('angus', 'Angus', 'sigir', ['angus', 'aberdeen'], birth: 33, matureF: 600, matureM: 900, slaughter: 560),
-  BreedRef('hereford', 'Hereford', 'sigir', ['hereford'], birth: 36, matureF: 600, matureM: 950, slaughter: 560),
-  BreedRef('limousin', 'Limousin', 'sigir', ['limousin', 'limuzin'], birth: 40, matureF: 650, matureM: 1050, slaughter: 640),
-  BreedRef('charolais', 'Charolais', 'sigir', ['charolais', 'sarole', 'charole'], birth: 45, matureF: 750, matureM: 1200, slaughter: 700),
+      src: _omu, birth: 21, matureF: 375, matureM: 650, slaughter: 380, milk: 4500, fat: 5.0, protein: 3.8, nemMult: 1.2),
+  BreedRef('angus', 'Angus', 'sigir', ['angus', 'aberdeen'], src: _omu, birth: 28, matureF: 600, matureM: 900, slaughter: 560),
+  BreedRef('hereford', 'Hereford', 'sigir', ['hereford'], src: _omu, birth: 36, matureF: 700, matureM: 950, slaughter: 560),
+  BreedRef('limousin', 'Limousin', 'sigir', ['limousin', 'limuzin'], src: _omu, birth: 40, matureF: 650, matureM: 1050, slaughter: 640),
+  BreedRef('charolais', 'Charolais', 'sigir', ['charolais', 'sarole', 'charole'], src: _omu, birth: 45, matureF: 800, matureM: 1200, slaughter: 700),
   BreedRef('zavot', 'Zavot', 'sigir', ['zavot'],
-      birth: 32, matureF: 450, matureM: 650, slaughter: 450, milk: 2500, lactDays: 270, fat: 4.0, protein: 3.4, nemMult: 1.1),
-  BreedRef('gak', 'Güney Anadolu Kırmızısı', 'sigir', ['guney anadolu kirmizisi', 'gak', 'kilis', 'halep'],
-      birth: 22, matureF: 320, matureM: 450, slaughter: 330, milk: 1500, lactDays: 240, fat: 4.5, protein: 3.6),
+      src: _omu, birth: 25, matureF: 350, matureM: 550, slaughter: 400, milk: 1800, lactDays: 270, fat: 4.0, protein: 3.4, nemMult: 1.1),
+  BreedRef('gak', 'Güney Anadolu Kırmızısı', 'sigir', ['guney anadolu kirmizisi', 'gak', 'guney sari kirmizisi', 'gsk', 'kilis', 'halep'],
+      src: _omu, birth: 25, matureF: 420, matureM: 550, slaughter: 380, milk: 2000, lactDays: 270, fat: 4.0, protein: 3.6),
   BreedRef('dak', 'Doğu Anadolu Kırmızısı', 'sigir', ['dogu anadolu kirmizisi', 'dak'],
-      birth: 20, matureF: 280, matureM: 400, slaughter: 300, milk: 1100, lactDays: 210, fat: 4.5, protein: 3.6),
+      src: _dak, birth: 19, matureF: 280, matureM: 310, slaughter: 280, milk: 1100, lactDays: 210, fat: 4.5, protein: 3.6),
   BreedRef('boz', 'Boz Irk', 'sigir', ['boz irk', 'bozirk', 'boz'],
-      birth: 24, matureF: 350, matureM: 550, slaughter: 350, milk: 1000, lactDays: 210, fat: 4.6, protein: 3.6),
+      src: _omu, birth: 22, matureF: 300, matureM: 425, slaughter: 330, milk: 1100, lactDays: 240, fat: 4.2, protein: 3.6),
   BreedRef('yerlikara', 'Yerli Kara', 'sigir', ['yerli kara', 'yerlikara'],
-      birth: 18, matureF: 240, matureM: 350, slaughter: 250, milk: 900, lactDays: 200, fat: 4.5, protein: 3.6),
+      src: _omu, birth: 15, matureF: 200, matureM: 300, slaughter: 230, milk: 900, lactDays: 200, fat: 4.5, protein: 3.6),
   // ---- Manda
   BreedRef('murrah', 'Murrah', 'manda', ['murrah'],
       birth: 33, matureF: 550, matureM: 750, slaughter: 450, milk: 2000, lactDays: 300, fat: 7.0, protein: 4.2),
@@ -205,23 +215,23 @@ const breedTable = <BreedRef>[
       birth: 28, matureF: 420, matureM: 600, slaughter: 400, milk: 1000, lactDays: 250, fat: 7.5, protein: 4.4),
   // ---- Koyun
   BreedRef('akkaraman', 'Akkaraman', 'koyun', ['akkaraman'],
-      birth: 4.2, matureF: 55, matureM: 75, slaughter: 40, milk: 60, lactDays: 150, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 4.5, matureF: 50, matureM: 62, slaughter: 40, milk: 55, lactDays: 140, fat: 6.5, protein: 5.5),
   BreedRef('morkaraman', 'Morkaraman', 'koyun', ['morkaraman', 'kizil karaman'],
-      birth: 4.3, matureF: 55, matureM: 75, slaughter: 42, milk: 80, lactDays: 160, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 3.7, matureF: 50, matureM: 70, slaughter: 40, milk: 60, lactDays: 126, fat: 6.5, protein: 5.5),
   BreedRef('ivesi', 'İvesi (Awassi)', 'koyun', ['ivesi', 'awassi'],
-      birth: 4.5, matureF: 55, matureM: 80, slaughter: 42, milk: 180, lactDays: 180, fat: 6.8, protein: 5.6),
+      src: _tagem, birth: 4.5, matureF: 50, matureM: 74, slaughter: 42, milk: 172, lactDays: 185, fat: 6.8, protein: 5.6),
   BreedRef('kivircik', 'Kıvırcık', 'koyun', ['kivircik'],
-      birth: 3.8, matureF: 45, matureM: 60, slaughter: 35, milk: 90, lactDays: 180, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 3.9, matureF: 50, matureM: 65, slaughter: 35, milk: 83, lactDays: 180, fat: 6.5, protein: 5.5),
   BreedRef('merinos', 'Merinos (Karacabey / Konya)', 'koyun', ['merinos', 'merino', 'karacabey'],
-      birth: 4.2, matureF: 55, matureM: 85, slaughter: 45, milk: 70, lactDays: 150, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 4.4, matureF: 62, matureM: 90, slaughter: 45, milk: 78, lactDays: 140, fat: 6.5, protein: 5.5),
   BreedRef('sakiz', 'Sakız', 'koyun', ['sakiz', 'chios'],
-      birth: 3.8, matureF: 50, matureM: 70, slaughter: 38, milk: 250, lactDays: 210, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 3.1, matureF: 50, matureM: 70, slaughter: 38, milk: 190, lactDays: 190, fat: 6.5, protein: 5.5),
   BreedRef('lacaune', 'Lacaune', 'koyun', ['lacaune'],
       birth: 4.0, matureF: 70, matureM: 95, slaughter: 42, milk: 280, lactDays: 165, fat: 7.0, protein: 5.5),
   BreedRef('assaf', 'Assaf', 'koyun', ['assaf'],
       birth: 4.5, matureF: 70, matureM: 95, slaughter: 45, milk: 350, lactDays: 200, fat: 6.5, protein: 5.5),
   BreedRef('karayaka', 'Karayaka', 'koyun', ['karayaka'],
-      birth: 3.5, matureF: 45, matureM: 60, slaughter: 35, milk: 70, lactDays: 150, fat: 6.5, protein: 5.5),
+      src: _tagem, birth: 3.4, matureF: 40, matureM: 55, slaughter: 35, milk: 45, lactDays: 130, fat: 6.5, protein: 5.5),
   BreedRef('romanov', 'Romanov', 'koyun', ['romanov'], birth: 3.0, matureF: 45, matureM: 60, slaughter: 38),
   BreedRef('suffolk', 'Suffolk', 'koyun', ['suffolk'], birth: 5.5, matureF: 85, matureM: 120, slaughter: 50),
   BreedRef('texel', 'Texel', 'koyun', ['texel'], birth: 5.0, matureF: 75, matureM: 110, slaughter: 48),
@@ -233,12 +243,12 @@ const breedTable = <BreedRef>[
   BreedRef('sam', 'Şam (Damascus)', 'keci', ['sam', 'damascus', 'shami', 'damaskus'],
       birth: 3.6, matureF: 60, matureM: 85, slaughter: 30, milk: 450, lactDays: 240, fat: 4.0, protein: 3.4),
   BreedRef('kilis', 'Kilis Keçisi', 'keci', ['kilis'],
-      birth: 3.4, matureF: 45, matureM: 60, slaughter: 28, milk: 300, lactDays: 240, fat: 4.2, protein: 3.4),
+      src: _tagem, birth: 2.9, matureF: 40, matureM: 60, slaughter: 28, milk: 217, lactDays: 227, fat: 4.2, protein: 3.4),
   BreedRef('honamli', 'Honamlı', 'keci', ['honamli'],
-      birth: 3.5, matureF: 50, matureM: 75, slaughter: 30, milk: 150, lactDays: 180, fat: 4.5, protein: 3.5),
+      src: _tagem, birth: 3.3, matureF: 72, matureM: 97, slaughter: 30, milk: 175, lactDays: 270, fat: 4.5, protein: 3.5),
   BreedRef('kil', 'Kıl Keçisi', 'keci', ['kil', 'kil kecisi', 'kara keci', 'yerli keci'],
-      birth: 3.0, matureF: 40, matureM: 55, slaughter: 25, milk: 120, lactDays: 180, fat: 4.5, protein: 3.5),
-  BreedRef('ankara', 'Ankara Keçisi (Tiftik)', 'keci', ['ankara', 'tiftik', 'angora'], birth: 2.5, matureF: 32, matureM: 50, slaughter: 20),
+      src: _tagem, birth: 3.0, matureF: 52, matureM: 67, slaughter: 25, milk: 98, lactDays: 183, fat: 4.5, protein: 3.5),
+  BreedRef('ankara', 'Ankara Keçisi (Tiftik)', 'keci', ['ankara', 'tiftik', 'angora'], src: _tagem, birth: 2.6, matureF: 35, matureM: 45, slaughter: 20),
   BreedRef('boer', 'Boer', 'keci', ['boer'], birth: 4.0, matureF: 85, matureM: 115, slaughter: 35),
 ];
 

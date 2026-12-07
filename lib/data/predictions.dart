@@ -154,6 +154,9 @@ extension Predictions on AppStore {
     final breed = matchBreed(a.species, a.breed);
     if (breed == null) {
       rel.add(25, 'Irk referansı yok (ırk boş, tanınmadı veya melez). Yaşa göre değerlendirme yapılmadı; sadece gerçek kilo artışı gösteriliyor.');
+    } else if (!breed.verified) {
+      rel.add(15, '{breed} için ağırlık değerleri kaynakla doğrulanmadı (tipik değer); yaşa göre değerlendirme yaklaşık kabul edilmeli.',
+          {'breed': breed.name});
     }
     final birth = a.birthDate == null || a.birthDate!.isEmpty ? null : fromIso(a.birthDate!);
     if (birth == null) rel.add(20, 'Doğum tarihi yok: yaşa göre beklenen kilo hesaplanamadı.');
@@ -177,7 +180,7 @@ extension Predictions on AppStore {
     final ageNow = ageAt(today());
     double? expAtW, expNow, exp30;
     if (breed != null && birth != null) {
-      if (wDate != null) expAtW = refWeightAt(breed, a.sex, ageAt(fromIso(wDate))!);
+      if (wDate != null) expAtW = refWeightAt(breed, a.sex, ageAt(fromIso(wDate)) ?? 0);
       expNow = refWeightAt(breed, a.sex, ageNow!);
       exp30 = refWeightAt(breed, a.sex, ageNow! + 30 / 30.4375);
     }
@@ -204,16 +207,14 @@ extension Predictions on AppStore {
     if (a.targetWeight != null && a.targetWeight! > 0) {
       target = a.targetWeight;
       src = 'user';
-    } else if (breed != null) {
-      if (a.purpose == Purpose.besi) {
-        target = a.sex == 'Dişi' ? breed.slaughter * 0.85 : breed.slaughter;
-        src = 'slaughter';
-      } else {
-        target = matureOf(breed, a.sex);
-        src = 'mature';
-      }
+    } else if (breed != null && breed.verified && a.purpose != Purpose.besi) {
+      // Kaynaklı ergin ağırlık; besi sonu kilosu işletme kararıdır, kaynaksız tahmin edilmez.
+      target = matureOf(breed, a.sex);
+      src = 'mature';
     } else {
-      rel.add(5, 'Hedef kilo bilinmiyor: hayvan formuna hedef kilo yazarsanız kalan süre hesaplanır.');
+      rel.add(5, a.purpose == Purpose.besi
+          ? 'Besi hedef kilosu girilmemiş: kesim kilosu işletmenin kararıdır; hayvan formuna hedef kilo yazarsanız kalan süre hesaplanır.'
+          : 'Hedef kilo bilinmiyor: hayvan formuna hedef kilo yazarsanız kalan süre hesaplanır.');
     }
 
     // Rasyon
@@ -277,6 +278,8 @@ extension Predictions on AppStore {
     final warnings = <String>[];
     if (breed == null || breed.milk == null) {
       rel.add(30, 'Irkın süt verimi referansı yok (ırk boş, tanınmadı, melez veya et ırkı): beklenen laktasyon eğrisi hesaplanamadı.');
+    } else if (!breed.verified) {
+      rel.add(20, '{breed} için süt verimi kaynakla doğrulanmadı (tipik değer); beklenen süt yaklaşık kabul edilmeli.', {'breed': breed.name});
     }
     int? dim;
     if (a.calvingDate != null && a.calvingDate!.isNotEmpty) {

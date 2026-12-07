@@ -321,9 +321,9 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
 
   String _defaultTargetHint() {
     final b = matchBreed(_species, _breed.text);
-    if (b == null) return t('Örn. 600');
-    final kg = _purpose == Purpose.besi ? (_female ? b.slaughter * 0.85 : b.slaughter) : (_female ? b.matureF : b.matureM);
-    return tf('Boş bırakılırsa: {kg}', {'kg': fmtKg(kg)});
+    if (b == null || !b.verified) return t('Örn. 600');
+    if (_purpose == Purpose.besi) return t('Besi sonu hedef kilonuz');
+    return tf('Boş bırakılırsa ergin ağırlık: {kg}', {'kg': fmtKg(_female ? b.matureF : b.matureM)});
   }
 
   /// Bilinen ırkları önerir ve yazılan ırkın referansla eşleşip eşleşmediğini gösterir.
