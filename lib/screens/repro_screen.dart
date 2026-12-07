@@ -52,7 +52,7 @@ List<Widget> reproDetailRows(ReproInfo r, Animal a) => [
         KeyValueRow(t('Tohumlamadan beri'), tf('{n} gün', {'n': r.daysPregnant!})),
       if (r.state == ReproState.inseminated && r.checkDue != null)
         KeyValueRow(t('Gebelik kontrolü'), r.checkDue!.isAfter(today()) ? tf('{date} tarihinden sonra', {'date': fmtDate(r.checkDue!)}) : t('Zamanı geldi'),
-            valueColor: r.checkDue!.isAfter(today()) ? null : C.red),
+            valueColor: r.checkDue!.isAfter(today()) ? C.ink : C.red),
       if (r.state == ReproState.inseminated && r.nextHeat != null)
         KeyValueRow(t('Tutmazsa kızgınlık'), _when(r.nextHeat!)),
       if (r.expectedBirth != null)

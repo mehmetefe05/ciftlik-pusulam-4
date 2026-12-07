@@ -18,6 +18,15 @@ import 'reproduction.dart';
 class AppStore extends ChangeNotifier {
   final AppDatabase _db = AppDatabase();
 
+  /// Yedekleme için veritabanına erişim.
+  AppDatabase get database => _db;
+
+  /// Yedek geri yüklendikten sonra her şeyi yeniden okur.
+  Future<void> reloadAll() async {
+    await _reload();
+    await rescheduleNotifications();
+  }
+
   bool ready = false;
   List<Animal> animals = [];
   List<Weighing> weighings = [];

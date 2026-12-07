@@ -684,4 +684,8 @@ final Map<String, Map<String, String>> screenDict = {
   '{n} hayvanın doğumu 7 gün içinde': _e('{n} animals due to give birth within 7 days', '{n} Tiere gebären innerhalb von 7 Tagen', '{n} animales paren en 7 días', '{n} animais parem em 7 dias'),
   '{n} hayvanın gebelik kontrolü zamanı geldi': _e('{n} animals are due a pregnancy check', '{n} Tiere sind zur Trächtigkeitsuntersuchung fällig', '{n} animales necesitan diagnóstico de gestación', '{n} animais precisam de diagnóstico de prenhez'),
   '{n} hayvan kuruya çıkarılmalı': _e('{n} animals should be dried off', '{n} Tiere sollten trockengestellt werden', '{n} animales deben secarse', '{n} animais devem ser secados'),
+  'Günlük ort. (tüm dönem)': _e('Daily avg. (whole period)', 'Ø Tag (gesamter Zeitraum)', 'Media diaria (todo el periodo)', 'Média diária (período todo)'),
+  'Aylık ort. (tüm dönem)': _e('Monthly avg. (whole period)', 'Ø Monat (gesamter Zeitraum)', 'Media mensual (todo el periodo)', 'Média mensal (período todo)'),
+  'Tartımlarda gerçekleşen (son iki tartım)': _e('Actual from weighings (last two)', 'Ist laut Wiegungen (letzte zwei)', 'Real según pesajes (últimos dos)', 'Real pelas pesagens (últimas duas)'),
+  'Gerçekleşen (son iki tartım)': _e('Actual (last two weighings)', 'Ist (letzte zwei Wiegungen)', 'Real (últimos dos pesajes)', 'Real (últimas duas pesagens)'),
 };

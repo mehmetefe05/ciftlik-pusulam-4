@@ -125,7 +125,7 @@ class _GrowthSection extends StatelessWidget {
                 KeyValueRow(t('Rasyonun destekleyebileceği'), '${fmtSignedKg(r.adg)} / ${t('gün')}', bold: true),
                 Text(_limitingText(r.limiting), style: const TextStyle(fontSize: 12, color: C.muted)),
                 const SizedBox(height: 4),
-                KeyValueRow(t('Tartımlarda gerçekleşen'), g.actualAdg == null ? t('En az iki tartım gerekli') : '${fmtSignedKg(g.actualAdg!, decimals: 2)} / ${t('gün')}'),
+                KeyValueRow(t('Tartımlarda gerçekleşen (son iki tartım)'), g.actualAdg == null ? t('En az iki tartım gerekli') : '${fmtSignedKg(g.actualAdg!, decimals: 2)} / ${t('gün')}'),
                 if (g.actualAdg != null && r.adg > 0.02) ...[
                   const Divider(height: 18),
                   CompareBlock(
@@ -134,7 +134,7 @@ class _GrowthSection extends StatelessWidget {
                     expected: r.adg,
                     actual: g.actualAdg!,
                     expectedLabel: t('Beklenen (rasyon)'),
-                    actualLabel: t('Gerçekleşen (tartım)'),
+                    actualLabel: t('Gerçekleşen (son iki tartım)'),
                     compact: true,
                   ),
                 ],

@@ -526,14 +526,14 @@ class ReproType {
   static const abortion = 'dusuk';
   static const dryOff = 'kuruya_cikma';
   static const all = [heat, insemination, check, birth, abortion, dryOff];
-  static String label(String t) => switch (t) {
+  static String label(String type) => switch (type) {
         heat => t('Kızgınlık'),
         insemination => t('Tohumlama / aşım'),
         check => t('Gebelik kontrolü'),
         birth => t('Doğum'),
         abortion => t('Düşük (yavru atma)'),
         dryOff => t('Kuruya çıkarma'),
-        _ => t,
+        _ => type,
       };
 }
 

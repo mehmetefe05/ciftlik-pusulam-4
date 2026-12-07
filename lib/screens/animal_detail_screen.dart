@@ -354,7 +354,7 @@ class _WeightTab extends StatelessWidget {
             children: [
               Expanded(
                 child: StatTile(
-                  label: t('Günlük ortalama'),
+                  label: t('Günlük ort. (tüm dönem)'),
                   value: g == null ? '—' : fmtSignedKg(g.daily, decimals: 2),
                   valueColor: g == null ? C.muted : C.ink,
                   valueSize: 17,
@@ -363,7 +363,7 @@ class _WeightTab extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: StatTile(
-                  label: t('Aylık ortalama'),
+                  label: t('Aylık ort. (tüm dönem)'),
                   value: g == null ? '—' : fmtSignedKg(g.monthly),
                   valueColor: g == null ? C.muted : C.ink,
                   valueSize: 17,
