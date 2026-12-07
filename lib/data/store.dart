@@ -820,10 +820,10 @@ class AppStore extends ChangeNotifier {
       Animal(tag: 'TR-34-0458', species: Species.sigir, breed: 'Yerli kara', sex: 'Erkek', entryDate: ago(116), entryWeight: 240, buyPrice: m(62000), groupName: besi),
       [240, 262, 281, 303, 320], steps);
     final a461 = await animal(
-      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), birthDate: ago(1650), purpose: Purpose.sut, entryWeight: 590, buyPrice: m(110000), groupName: t('Sağmal')),
+      Animal(tag: 'TR-34-0461', species: Species.sigir, breed: 'Holstein', sex: 'Dişi', entryDate: ago(400), birthDate: ago(1650), purpose: Purpose.sut, entryWeight: 590, buyPrice: m(110000), groupName: t('Sağmal'), parity: 3, calvingDate: ago(95), pregnant: true, inseminationDate: ago(30), milkFat: 3.7, milkProtein: 3.2),
       [590, 600, 610], [116, 56, 0]);
     final a1120 = await animal(
-      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), birthDate: ago(1100), purpose: Purpose.sut, entryWeight: 52, buyPrice: m(7000), groupName: t('Koyunlar')),
+      Animal(tag: 'TR-05-1120', species: Species.koyun, breed: 'Karayaka', sex: 'Dişi', entryDate: ago(300), birthDate: ago(1100), purpose: Purpose.sut, entryWeight: 52, buyPrice: m(7000), groupName: t('Koyunlar'), parity: 3, calvingDate: ago(70)),
       [52, 54, 55, 57, 58], steps);
     final a1121 = await animal(
       Animal(tag: 'TR-05-1121', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), birthDate: ago(150), purpose: Purpose.besi, entryWeight: 18, buyPrice: m(4000), groupName: t('Koyunlar')),
@@ -832,7 +832,7 @@ class AppStore extends ChangeNotifier {
       Animal(tag: 'TR-05-1124', species: Species.koyun, breed: 'Karayaka', sex: 'Erkek', entryDate: ago(116), entryWeight: 17, buyPrice: m(3800), groupName: t('Koyunlar')),
       [17, 19.8, 22.9, 25.5, 28], steps);
     await animal(
-      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), birthDate: ago(900), purpose: Purpose.sut, entryWeight: 48, buyPrice: m(6500), groupName: t('Keçiler')),
+      Animal(tag: 'TR-05-2004', species: Species.keci, breed: 'Saanen', sex: 'Dişi', entryDate: ago(200), birthDate: ago(900), purpose: Purpose.sut, entryWeight: 48, buyPrice: m(6500), groupName: t('Keçiler'), parity: 2, calvingDate: ago(120), pregnant: false),
       [48, 50, 52], [116, 56, 0]);
     await animal(
       Animal(tag: 'TR-34-0440', species: Species.sigir, breed: 'Simental', sex: 'Erkek', entryDate: ago(240), entryWeight: 330, buyPrice: m(88000), groupName: besi,

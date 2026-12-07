@@ -63,6 +63,14 @@ class Animal {
   double? salePrice;
   String exitReason;
   String purpose; // besi | sut | damizlik | ''
+  // Tahmin modülleri için (hepsi isteğe bağlı)
+  double? targetWeight; // kullanıcı hedef kilosu; boşsa ırk referansından
+  int? parity; // doğum sayısı
+  String? calvingDate; // son doğum tarihi (ISO)
+  bool? pregnant; // null: bilinmiyor
+  String? inseminationDate; // gebelik için tohumlama/aşım tarihi (ISO)
+  double? milkFat; // süt yağı %
+  double? milkProtein; // süt proteini %
 
   Animal({
     this.id,
@@ -85,6 +93,13 @@ class Animal {
     this.salePrice,
     this.exitReason = '',
     this.purpose = '',
+    this.targetWeight,
+    this.parity,
+    this.calvingDate,
+    this.pregnant,
+    this.inseminationDate,
+    this.milkFat,
+    this.milkProtein,
   });
 
   bool get isActive => status == AnimalStatus.aktif;
@@ -110,6 +125,13 @@ class Animal {
         'sale_price': salePrice,
         'exit_reason': exitReason,
         'purpose': purpose,
+        'target_weight': targetWeight,
+        'parity': parity,
+        'calving_date': calvingDate,
+        'pregnant': pregnant == null ? null : (pregnant! ? 1 : 0),
+        'insemination_date': inseminationDate,
+        'milk_fat': milkFat,
+        'milk_protein': milkProtein,
       };
 
   factory Animal.fromMap(Map<String, Object?> m) => Animal(
@@ -133,6 +155,13 @@ class Animal {
         salePrice: _dn(m['sale_price']),
         exitReason: (m['exit_reason'] ?? '') as String,
         purpose: (m['purpose'] ?? '') as String,
+        targetWeight: _dn(m['target_weight']),
+        parity: (m['parity'] as num?)?.toInt(),
+        calvingDate: m['calving_date'] as String?,
+        pregnant: m['pregnant'] == null ? null : (m['pregnant'] as num) == 1,
+        inseminationDate: m['insemination_date'] as String?,
+        milkFat: _dn(m['milk_fat']),
+        milkProtein: _dn(m['milk_protein']),
       );
 }
 
@@ -162,11 +191,35 @@ class Feed {
   double stockKg;
   double pricePerKg;
   String icon; // arpa | silaj | yonca | saman | cuval
+  // Besin değerleri (boşsa yem tablosundaki ortalama kullanılır)
+  double? dm; // kuru madde, yemin %'si
+  double? cp; // ham protein, KM'nin %'si
+  double? me; // metabolik enerji, MJ/kg KM
+  double? ndf; // NDF, KM'nin %'si
 
-  Feed({this.id, required this.name, this.stockKg = 0, this.pricePerKg = 0, this.icon = 'cuval'});
+  Feed({
+    this.id,
+    required this.name,
+    this.stockKg = 0,
+    this.pricePerKg = 0,
+    this.icon = 'cuval',
+    this.dm,
+    this.cp,
+    this.me,
+    this.ndf,
+  });
 
-  Map<String, Object?> toMap() =>
-      {'id': id, 'name': name, 'stock_kg': stockKg, 'price_per_kg': pricePerKg, 'icon': icon};
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'name': name,
+        'stock_kg': stockKg,
+        'price_per_kg': pricePerKg,
+        'icon': icon,
+        'dm': dm,
+        'cp': cp,
+        'me': me,
+        'ndf': ndf,
+      };
 
   factory Feed.fromMap(Map<String, Object?> m) => Feed(
         id: m['id'] as int?,
@@ -174,6 +227,10 @@ class Feed {
         stockKg: _d(m['stock_kg']),
         pricePerKg: _d(m['price_per_kg']),
         icon: (m['icon'] ?? 'cuval') as String,
+        dm: _dn(m['dm']),
+        cp: _dn(m['cp']),
+        me: _dn(m['me']),
+        ndf: _dn(m['ndf']),
       );
 }
 

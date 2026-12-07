@@ -223,7 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'Çiftlik Pusulam 0.4\n'
+            'Çiftlik Pusulam 0.5\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
           ),

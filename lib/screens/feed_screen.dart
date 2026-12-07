@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/i18n.dart';
 import '../logic/format.dart';
+import '../logic/nutrition.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -479,19 +480,38 @@ class _FeedEditForm extends StatefulWidget {
 class _FeedEditFormState extends State<_FeedEditForm> {
   late final TextEditingController _stock;
   late final TextEditingController _price;
+  late final TextEditingController _dm, _cp, _me, _ndf;
+
+  String _v(double? x) => x == null ? '' : fmtInput(x, decimals: 1);
 
   @override
   void initState() {
     super.initState();
-    _stock = TextEditingController(text: fmtInput(widget.feed.stockKg / 1000, decimals: 2));
-    _price = TextEditingController(text: fmtInput(widget.feed.pricePerKg, decimals: 2));
+    final f = widget.feed;
+    _stock = TextEditingController(text: fmtInput(f.stockKg / 1000, decimals: 2));
+    _price = TextEditingController(text: fmtInput(f.pricePerKg, decimals: 2));
+    _dm = TextEditingController(text: _v(f.dm));
+    _cp = TextEditingController(text: _v(f.cp));
+    _me = TextEditingController(text: _v(f.me));
+    _ndf = TextEditingController(text: _v(f.ndf));
   }
 
   @override
   void dispose() {
-    _stock.dispose();
-    _price.dispose();
+    for (final c in [_stock, _price, _dm, _cp, _me, _ndf]) {
+      c.dispose();
+    }
     super.dispose();
+  }
+
+  double? _n(TextEditingController c) {
+    final v = parseNum(c.text);
+    return v == null || v <= 0 ? null : v;
+  }
+
+  String? _hint(double Function(FeedNutrients) pick) {
+    final n = tableNutrients(widget.feed.name);
+    return n == null ? null : tf('Tablo: {x}', {'x': fmtNum(pick(n), decimals: 1)});
   }
 
   @override
@@ -508,12 +528,44 @@ class _FeedEditFormState extends State<_FeedEditForm> {
             Expanded(child: Field(label: tf('Fiyat ({cur}/kg)', {'cur': cur}), controller: _price, number: true)),
           ],
         ),
+        const SizedBox(height: 18),
+        Text(t('Besin değerleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 2),
+        Text(
+          tableNutrients(widget.feed.name) == null
+              ? t('Bu yem tabloda yok. Etiket veya yem analizindeki değerleri girin; girilmezse tahminlerde hesaba katılmaz.')
+              : t('Boş bırakılırsa tablo ortalaması kullanılır. Ticari yemlerde etiketteki, kendi yeminizde analiz değerlerini girin.'),
+          style: const TextStyle(fontSize: 12, color: C.muted),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(child: Field(label: t('Kuru madde (%)'), controller: _dm, number: true, hint: _hint((n) => n.dm))),
+            const SizedBox(width: 10),
+            Expanded(child: Field(label: t('Ham protein (KM %)'), controller: _cp, number: true, hint: _hint((n) => n.cp))),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(child: Field(label: t('ME (MJ/kg KM)'), controller: _me, number: true, hint: _hint((n) => n.me))),
+            const SizedBox(width: 10),
+            Expanded(child: Field(label: t('NDF (KM %)'), controller: _ndf, number: true, hint: _hint((n) => n.ndf))),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(t('KM: kuru madde. ME: metabolik enerji; etiketteki kcal/kg değerini 4,184 ile çarpıp 1000\'e bölün, sonra KM oranına bölün.'),
+            style: const TextStyle(fontSize: 11.5, color: C.muted)),
         const SizedBox(height: 14),
         FilledButton(
           onPressed: () async {
             final f = widget.feed
               ..stockKg = (parseNum(_stock.text) ?? 0.0) * 1000
-              ..pricePerKg = parseNum(_price.text) ?? widget.feed.pricePerKg;
+              ..pricePerKg = parseNum(_price.text) ?? widget.feed.pricePerKg
+              ..dm = _n(_dm)
+              ..cp = _n(_cp)
+              ..me = _n(_me)
+              ..ndf = _n(_ndf);
             await StoreScope.read(context).updateFeed(f);
             if (context.mounted) Navigator.of(context).pop();
           },

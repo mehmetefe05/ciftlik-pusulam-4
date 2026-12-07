@@ -51,7 +51,14 @@ jobs:
         shell: bash
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: flutter build apk --release 2>&1 | tee -a derleme.log
+        # Sürüm kodu her derlemede artar (Play Store her yüklemede daha büyük sürüm kodu ister).
+        run: flutter build apk --release --build-number=${{ github.run_number }} 2>&1 | tee -a derleme.log
+
+      - name: Play Store paketi (AAB) derle
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: flutter build appbundle --release --build-number=${{ github.run_number }} 2>&1 | tee -a derleme.log
 
       - name: APK'yı indirilebilir yap
         uses: actions/upload-artifact@v4
@@ -60,13 +67,14 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
-      - name: APK'yı zipsiz indirilebilir yap (Releases)
+      - name: APK ve AAB'yi indirilebilir yap (Releases)
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk ciftlik-pusulam.apk
+          cp build/app/outputs/bundle/release/app-release.aab ciftlik-pusulam.aab
           TAG="surum-${{ github.run_number }}"
-          gh release create "$TAG" ciftlik-pusulam.apk \
+          gh release create "$TAG" ciftlik-pusulam.apk ciftlik-pusulam.aab \
             --title "Çiftlik Pusulam (derleme ${{ github.run_number }})" \
-            --notes "Telefona kurmak için aşağıdaki ciftlik-pusulam.apk dosyasını indirin." \
+            --notes "Telefona kurmak için ciftlik-pusulam.apk dosyasını indirin. ciftlik-pusulam.aab dosyası Google Play Console'a yüklemek içindir (telefona kurulmaz)." \
             --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -11,6 +11,7 @@ import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_form_screen.dart';
+import 'forecast_tab.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
 import 'slaughter_screen.dart';
@@ -55,8 +56,9 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
           const SizedBox(height: 12),
           switch (_tab) {
             1 => _WeightTab(animal: a),
-            2 => _HealthTab(animal: a),
-            3 => _ProfitTab(animal: a),
+            2 => ForecastTab(animal: a),
+            3 => _HealthTab(animal: a),
+            4 => _ProfitTab(animal: a),
             _ => _GeneralTab(animal: a),
           },
         ],
@@ -126,6 +128,7 @@ class _Tabs extends StatelessWidget {
     final tabs = [
       (t('Genel'), Ic.doc, C.ink2),
       (t('Kilo'), Ic.scale, C.blue),
+      (t('Tahmin'), Ic.compass, C.rust),
       (t('Sağlık'), Ic.syringe, C.red),
       (t('Kârlılık'), Ic.coins, C.olive),
     ];
@@ -154,7 +157,10 @@ class _Tabs extends StatelessWidget {
                         AppIcon(tabs[i].$2, size: 20, color: selected == i ? C.cream : tabs[i].$3, stroke: 1.9),
                         const SizedBox(height: 3),
                         Text(tabs[i].$1,
-                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: selected == i ? C.cream : C.ink2)),
+                            maxLines: 1,
+                            overflow: TextOverflow.fade,
+                            softWrap: false,
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: selected == i ? C.cream : C.ink2)),
                       ],
                     ),
                   ),
@@ -398,6 +404,8 @@ class _WeightTab extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 10),
+          AgeGrowthCard(animal: animal),
           if (animal.isActive && sinceLast >= 30) ...[
             const SizedBox(height: 10),
             InfoBanner(tf('Son tartımın üzerinden {n} gün geçti. Ayda bir tartmak gelişimi takip etmeyi kolaylaştırır.', {'n': sinceLast}),

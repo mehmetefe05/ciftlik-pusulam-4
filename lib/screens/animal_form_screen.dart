@@ -5,6 +5,7 @@ import '../data/store.dart';
 import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
+import '../logic/nutrition.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
@@ -27,6 +28,13 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
   late final TextEditingController _group;
   late final TextEditingController _mother;
   late final TextEditingController _notes;
+  late final TextEditingController _target;
+  late final TextEditingController _parity;
+  late final TextEditingController _fat;
+  late final TextEditingController _protein;
+  DateTime? _calving;
+  DateTime? _insemination;
+  bool? _pregnant;
   late String _species;
   late String _sex;
   late String _purpose;
@@ -60,14 +68,33 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
         };
     _entry = a == null ? today() : fromIso(a.entryDate);
     _birth = a?.birthDate == null ? null : fromIso(a!.birthDate!);
+    _target = TextEditingController(text: a?.targetWeight == null ? '' : fmtInput(a!.targetWeight!, decimals: 1));
+    _parity = TextEditingController(text: a?.parity == null ? '' : '${a!.parity}');
+    _fat = TextEditingController(text: a?.milkFat == null ? '' : fmtInput(a!.milkFat!, decimals: 2));
+    _protein = TextEditingController(text: a?.milkProtein == null ? '' : fmtInput(a!.milkProtein!, decimals: 2));
+    _calving = a?.calvingDate == null ? null : fromIso(a!.calvingDate!);
+    _insemination = a?.inseminationDate == null ? null : fromIso(a!.inseminationDate!);
+    _pregnant = a?.pregnant;
   }
 
   @override
   void dispose() {
-    for (final c in [_tag, _breed, _weight, _price, _group, _mother, _notes]) {
+    for (final c in [_tag, _breed, _weight, _price, _group, _mother, _notes, _target, _parity, _fat, _protein]) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  bool get _female => _sex == 'Dişi';
+
+  double? _num(TextEditingController c) {
+    final v = parseNum(c.text);
+    return v == null || v <= 0 ? null : v;
+  }
+
+  int? _int(TextEditingController c) {
+    final v = parseNum(c.text);
+    return v == null || v < 0 ? null : v.round();
   }
 
   Future<void> _save() async {
@@ -95,7 +122,14 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
         ..groupName = group
         ..motherTag = _mother.text.trim().toUpperCase()
         ..notes = _notes.text.trim()
-        ..purpose = _purpose;
+        ..purpose = _purpose
+        ..targetWeight = _num(_target)
+        ..parity = _female ? _int(_parity) : null
+        ..calvingDate = _female && _calving != null ? toIso(_calving!) : null
+        ..pregnant = _female ? _pregnant : null
+        ..inseminationDate = _female && _pregnant == true && _insemination != null ? toIso(_insemination!) : null
+        ..milkFat = _female ? _num(_fat) : null
+        ..milkProtein = _female ? _num(_protein) : null;
       await s.updateAnimal(a);
       if (mounted) Navigator.of(context).pop(a.id);
     } else {
@@ -112,6 +146,13 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
         motherTag: _mother.text.trim().toUpperCase(),
         notes: _notes.text.trim(),
         purpose: _purpose,
+        targetWeight: _num(_target),
+        parity: _female ? _int(_parity) : null,
+        calvingDate: _female && _calving != null ? toIso(_calving!) : null,
+        pregnant: _female ? _pregnant : null,
+        inseminationDate: _female && _pregnant == true && _insemination != null ? toIso(_insemination!) : null,
+        milkFat: _female ? _num(_fat) : null,
+        milkProtein: _female ? _num(_protein) : null,
       ));
       if (mounted) {
         showSnack(context, tf('{tag} kaydedildi', {'tag': tag}));
@@ -175,7 +216,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(child: Field(label: t('Irk'), controller: _breed, hint: 'Simental')),
+              Expanded(child: Field(label: t('Irk'), controller: _breed, hint: 'Simental', onChanged: (_) => setState(() {}))),
               const SizedBox(width: 10),
               Expanded(
                 child: Field(
@@ -187,6 +228,8 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          _breedHelper(),
           const SizedBox(height: 14),
           if (!_editing) ...[
             Field(label: t('Giriş ağırlığı (kg)'), controller: _weight, hint: t('Tartıldıysa'), number: true),
@@ -228,6 +271,17 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
             ),
           ],
           const SizedBox(height: 14),
+          Field(
+            label: t('Hedef kilo (isteğe bağlı)'),
+            controller: _target,
+            number: true,
+            hint: _defaultTargetHint(),
+          ),
+          if (_female) ...[
+            const SizedBox(height: 18),
+            _milkSection(),
+          ],
+          const SizedBox(height: 14),
           Field(label: t('Besleme grubu / ahır'), controller: _group, hint: t('Örn. Besi Grubu A')),
           if (groups.isNotEmpty) ...[
             const SizedBox(height: 8),
@@ -261,6 +315,109 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           ),
         ),
+      ),
+    );
+  }
+
+  String _defaultTargetHint() {
+    final b = matchBreed(_species, _breed.text);
+    if (b == null) return t('Örn. 600');
+    final kg = _purpose == Purpose.besi ? (_female ? b.slaughter * 0.85 : b.slaughter) : (_female ? b.matureF : b.matureM);
+    return tf('Boş bırakılırsa: {kg}', {'kg': fmtKg(kg)});
+  }
+
+  /// Bilinen ırkları önerir ve yazılan ırkın referansla eşleşip eşleşmediğini gösterir.
+  Widget _breedHelper() {
+    final known = breedsOf(_species);
+    final match = matchBreed(_species, _breed.text);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 40,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              for (final b in known)
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: ActionChip(
+                    label: Text(b.name, style: const TextStyle(fontSize: 12.5)),
+                    onPressed: () => setState(() => _breed.text = b.name),
+                    backgroundColor: match?.key == b.key ? C.leafBg : Colors.white,
+                    side: BorderSide(color: match?.key == b.key ? C.green : C.border),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          _breed.text.trim().isEmpty
+              ? t('Irkı listeden seçerseniz yaşa göre gelişim ve süt tahmini yapılabilir.')
+              : match == null
+                  ? t('Bu ırk için referans veri yok (veya melez): yaşa göre değerlendirme yapılmaz, sadece gerçek kilo artışı gösterilir.')
+                  : tf('Referans: {breed}', {'breed': match.name}),
+          style: TextStyle(fontSize: 12, color: match == null ? C.muted : C.green, fontWeight: FontWeight.w600),
+        ),
+      ],
+    );
+  }
+
+  Widget _milkSection() {
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t('Süt ve gebelik bilgileri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(t('Süt tahmini için kullanılır. Bilmediklerinizi boş bırakın.'), style: const TextStyle(fontSize: 12, color: C.muted)),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(child: Field(label: t('Doğum sayısı'), controller: _parity, number: true, hint: t('Örn. 2'))),
+              const SizedBox(width: 10),
+              Expanded(
+                child: DateField(
+                  label: t('Son doğum tarihi'),
+                  value: _calving,
+                  allowEmpty: true,
+                  firstDate: DateTime(2000),
+                  lastDate: today(),
+                  onChanged: (d) => setState(() => _calving = d),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(t('Gebelik durumu'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          ChoiceRow<int>(
+            height: 44,
+            options: [(0, t('Bilinmiyor')), (1, t('Gebe değil')), (2, t('Gebe'))],
+            selected: _pregnant == null ? 0 : (_pregnant! ? 2 : 1),
+            onSelect: (v) => setState(() => _pregnant = v == 0 ? null : v == 2),
+          ),
+          if (_pregnant == true) ...[
+            const SizedBox(height: 10),
+            DateField(
+              label: t('Tohumlama / aşım tarihi'),
+              value: _insemination,
+              allowEmpty: true,
+              firstDate: DateTime(2000),
+              lastDate: today(),
+              onChanged: (d) => setState(() => _insemination = d),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(child: Field(label: t('Süt yağı (%)'), controller: _fat, number: true, hint: t('Boşsa ırk ort.'))),
+              const SizedBox(width: 10),
+              Expanded(child: Field(label: t('Süt proteini (%)'), controller: _protein, number: true, hint: t('Boşsa ırk ort.'))),
+            ],
+          ),
+        ],
       ),
     );
   }

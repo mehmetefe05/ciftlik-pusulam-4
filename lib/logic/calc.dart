@@ -114,7 +114,7 @@ String? ageText(String? birthIso) {
   if (months < 12) return tf('{n} aylık', {'n': months});
   final y = months ~/ 12;
   final m = months % 12;
-  if (y >= 3 || m == 0) return tf('{n} yaş', {'n': y});
+  if (m == 0) return tf('{n} yaş', {'n': y});
   return tf('{y} yaş {m} aylık', {'y': y, 'm': m});
 }
 

@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 2;
+  static const _version = 3;
 
   Database? _db;
 
@@ -43,7 +43,14 @@ class AppDatabase {
             slaughter_fee REAL,
             sale_price REAL,
             exit_reason TEXT NOT NULL DEFAULT '',
-            purpose TEXT NOT NULL DEFAULT ''
+            purpose TEXT NOT NULL DEFAULT '',
+            target_weight REAL,
+            parity INTEGER,
+            calving_date TEXT,
+            pregnant INTEGER,
+            insemination_date TEXT,
+            milk_fat REAL,
+            milk_protein REAL
           )''');
         batch.execute('''
           CREATE TABLE weighings (
@@ -59,7 +66,11 @@ class AppDatabase {
             name TEXT NOT NULL UNIQUE,
             stock_kg REAL NOT NULL DEFAULT 0,
             price_per_kg REAL NOT NULL DEFAULT 0,
-            icon TEXT NOT NULL DEFAULT 'cuval'
+            icon TEXT NOT NULL DEFAULT 'cuval',
+            dm REAL,
+            cp REAL,
+            me REAL,
+            ndf REAL
           )''');
         batch.execute('''
           CREATE TABLE ration_items (
@@ -128,6 +139,22 @@ class AppDatabase {
           await db.execute('ALTER TABLE tasks ADD COLUMN repeat INTEGER NOT NULL DEFAULT 0');
           await db.execute('ALTER TABLE tasks ADD COLUMN done_date TEXT');
           await db.execute(_milkTable);
+        }
+        if (oldVersion < 3) {
+          for (final c in [
+            'target_weight REAL',
+            'parity INTEGER',
+            'calving_date TEXT',
+            'pregnant INTEGER',
+            'insemination_date TEXT',
+            'milk_fat REAL',
+            'milk_protein REAL',
+          ]) {
+            await db.execute('ALTER TABLE animals ADD COLUMN $c');
+          }
+          for (final c in ['dm REAL', 'cp REAL', 'me REAL', 'ndf REAL']) {
+            await db.execute('ALTER TABLE feeds ADD COLUMN $c');
+          }
         }
       },
     );
