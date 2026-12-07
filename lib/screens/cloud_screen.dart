@@ -310,6 +310,28 @@ class _CloudScreenState extends State<CloudScreen> {
         const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator()))
       else
         for (final m in _members!) _memberRow(m),
+      const SizedBox(height: 14),
+      AppCard(
+        padding: EdgeInsets.zero,
+        child: ExpansionTile(
+          leading: const Icon(Icons.group_add_outlined, color: C.green),
+          title: Text(t('Davet koduyla başka çiftliğe katıl'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
+          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+          children: [
+            Text(t('Katılırsanız bu telefon şimdiki çiftlikten ayrılır; kayıtların yerine yeni çiftliğin kayıtları iner.'),
+                style: const TextStyle(fontSize: 12.5, color: C.muted)),
+            const SizedBox(height: 8),
+            Field(label: t('Davet kodu'), controller: _code, upper: true),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _join,
+              icon: const Icon(Icons.login),
+              label: Text(t('Çiftliğe katıl')),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            ),
+          ],
+        ),
+      ),
       const SizedBox(height: 20),
       OutlinedButton.icon(
         onPressed: _busy

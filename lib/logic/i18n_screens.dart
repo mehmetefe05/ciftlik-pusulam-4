@@ -968,4 +968,6 @@ final Map<String, Map<String, String>> screenDict = {
   'Toplu işlem': _e('Bulk actions', 'Sammelaktionen', 'Acciones en bloque', 'Ações em lote'),
   'Küpe no veya ad ile ara': _e('Search by tag or name', 'Nach Ohrmarke oder Name suchen', 'Buscar por crotal o nombre', 'Buscar por brinco ou nome'),
   'Adı': _e('Name', 'Name', 'Nombre', 'Nome'),
+  'Davet koduyla başka çiftliğe katıl': _e('Join another farm with an invite code', 'Mit Einladungscode einem anderen Betrieb beitreten', 'Unirse a otra granja con un código', 'Entrar em outra fazenda com código'),
+  'Katılırsanız bu telefon şimdiki çiftlikten ayrılır; kayıtların yerine yeni çiftliğin kayıtları iner.': _e('If you join, this phone leaves the current farm and downloads the new farm\'s records instead.', 'Beim Beitritt verlässt dieses Handy den aktuellen Betrieb und lädt die Daten des neuen.', 'Si se une, este teléfono deja la granja actual y descarga los registros de la nueva.', 'Ao entrar, este celular sai da fazenda atual e baixa os registros da nova.'),
 };
