@@ -14,6 +14,7 @@ import 'feed_plan_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
+import '../ui/ads.dart';
 import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
@@ -83,7 +84,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const AdSlot(),
+      bottomNavigationBar: const BannerAdSlot(),
     );
   }
 }
@@ -109,7 +110,7 @@ class _Header extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 14, 12, 4),
             child: Row(
               children: [
-                const AppIcon(Ic.compass, size: 34, color: C.cream),
+                const AppLogo(size: 46, mark: true),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

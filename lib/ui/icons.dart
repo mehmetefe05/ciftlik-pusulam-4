@@ -164,3 +164,70 @@ const String calfSvg = '''
 </g>
 </svg>
 ''';
+
+/// Uygulama logosu (yuvarlak köşeli yeşil zemin, pusula ve inek başı). tool/icon/logo.svg ile aynı.
+const String logoSvg = r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3E6B47"/>
+      <stop offset="1" stop-color="#24402A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <path d="M0 800 C 220 715 410 715 570 772 C 730 830 870 812 1024 745 L1024 1024 L0 1024 Z" fill="#2F5233"/>
+  <path d="M0 872 C 260 805 470 812 640 860 C 800 905 920 890 1024 852 L1024 1024 L0 1024 Z" fill="#1F3824"/>
+  <g transform="translate(512 482)">
+    <circle r="318" fill="none" stroke="#F6F1E7" stroke-width="22" opacity="0.95"/>
+    <circle r="282" fill="none" stroke="#F6F1E7" stroke-width="6" opacity="0.45"/>
+    <path d="M0 0 L-0.0 -48.1 L123.7 -123.7 Z" fill="#C9D9BF"/><path d="M0 0 L48.1 -0.0 L123.7 -123.7 Z" fill="#8FB38A"/><path d="M0 0 L48.1 -0.0 L123.7 123.7 Z" fill="#C9D9BF"/><path d="M0 0 L0.0 48.1 L123.7 123.7 Z" fill="#8FB38A"/><path d="M0 0 L0.0 48.1 L-123.7 123.7 Z" fill="#C9D9BF"/><path d="M0 0 L-48.1 0.0 L-123.7 123.7 Z" fill="#8FB38A"/><path d="M0 0 L-48.1 0.0 L-123.7 -123.7 Z" fill="#C9D9BF"/><path d="M0 0 L-0.0 -48.1 L-123.7 -123.7 Z" fill="#8FB38A"/><path d="M0 0 L52.0 -52.0 L285.0 -0.0 Z" fill="#F6F1E7"/><path d="M0 0 L52.0 52.0 L285.0 -0.0 Z" fill="#D9D2C2"/><path d="M0 0 L52.0 52.0 L0.0 285.0 Z" fill="#F6F1E7"/><path d="M0 0 L-52.0 52.0 L0.0 285.0 Z" fill="#D9D2C2"/><path d="M0 0 L-52.0 52.0 L-285.0 0.0 Z" fill="#F6F1E7"/><path d="M0 0 L-52.0 -52.0 L-285.0 0.0 Z" fill="#D9D2C2"/><path d="M0 0 L-52.0 -52.0 L0.0 -285.0 Z" fill="#F2D79B"/><path d="M0 0 L52.0 -52.0 L0.0 -285.0 Z" fill="#C99A45"/>
+    <circle r="138" fill="#F6F1E7"/>
+    <circle r="138" fill="none" stroke="#C99A45" stroke-width="10"/>
+    <g transform="scale(1.32)" fill="#2F5233">
+      <path d="M-40 -50 C -70 -54 -84 -76 -78 -96 C -66 -76 -52 -68 -30 -66 Z"/>
+      <path d="M40 -50 C 70 -54 84 -76 78 -96 C 66 -76 52 -68 30 -66 Z"/>
+      <path d="M-42 -36 C -74 -40 -88 -22 -80 -8 C -66 -8 -52 -14 -40 -18 Z"/>
+      <path d="M42 -36 C 74 -40 88 -22 80 -8 C 66 -8 52 -14 40 -18 Z"/>
+      <path d="M-42 -58 C -18 -70 18 -70 42 -58 C 48 -26 40 14 31 38 C 24 56 13 64 0 64 C -13 64 -24 56 -31 38 C -40 14 -48 -26 -42 -58 Z"/>
+      <ellipse cx="0" cy="40" rx="27" ry="18" fill="#E8C98B"/>
+      <circle cx="-10" cy="40" r="4.5"/>
+      <circle cx="10" cy="40" r="4.5"/>
+      <circle cx="-20" cy="-16" r="6.5" fill="#F6F1E7"/>
+      <circle cx="20" cy="-16" r="6.5" fill="#F6F1E7"/>
+      <path d="M-14 -50 C -6 -56 6 -56 14 -50 C 8 -44 -8 -44 -14 -50 Z" fill="#F6F1E7" opacity="0.9"/>
+    </g>
+  </g>
+</svg>''';
+
+/// Zeminsiz pusula işareti (koyu zemin üzerinde kullanmak için). tool/icon/mark.svg ile aynı.
+const String logoMarkSvg = r'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 130 704 704"><g transform="translate(512 482)">
+    <circle r="318" fill="none" stroke="#F6F1E7" stroke-width="22" opacity="0.95"/>
+    <circle r="282" fill="none" stroke="#F6F1E7" stroke-width="6" opacity="0.45"/>
+    <path d="M0 0 L-0.0 -48.1 L123.7 -123.7 Z" fill="#C9D9BF"/><path d="M0 0 L48.1 -0.0 L123.7 -123.7 Z" fill="#8FB38A"/><path d="M0 0 L48.1 -0.0 L123.7 123.7 Z" fill="#C9D9BF"/><path d="M0 0 L0.0 48.1 L123.7 123.7 Z" fill="#8FB38A"/><path d="M0 0 L0.0 48.1 L-123.7 123.7 Z" fill="#C9D9BF"/><path d="M0 0 L-48.1 0.0 L-123.7 123.7 Z" fill="#8FB38A"/><path d="M0 0 L-48.1 0.0 L-123.7 -123.7 Z" fill="#C9D9BF"/><path d="M0 0 L-0.0 -48.1 L-123.7 -123.7 Z" fill="#8FB38A"/><path d="M0 0 L52.0 -52.0 L285.0 -0.0 Z" fill="#F6F1E7"/><path d="M0 0 L52.0 52.0 L285.0 -0.0 Z" fill="#D9D2C2"/><path d="M0 0 L52.0 52.0 L0.0 285.0 Z" fill="#F6F1E7"/><path d="M0 0 L-52.0 52.0 L0.0 285.0 Z" fill="#D9D2C2"/><path d="M0 0 L-52.0 52.0 L-285.0 0.0 Z" fill="#F6F1E7"/><path d="M0 0 L-52.0 -52.0 L-285.0 0.0 Z" fill="#D9D2C2"/><path d="M0 0 L-52.0 -52.0 L0.0 -285.0 Z" fill="#F2D79B"/><path d="M0 0 L52.0 -52.0 L0.0 -285.0 Z" fill="#C99A45"/>
+    <circle r="138" fill="#F6F1E7"/>
+    <circle r="138" fill="none" stroke="#C99A45" stroke-width="10"/>
+    <g transform="scale(1.32)" fill="#2F5233">
+      <path d="M-40 -50 C -70 -54 -84 -76 -78 -96 C -66 -76 -52 -68 -30 -66 Z"/>
+      <path d="M40 -50 C 70 -54 84 -76 78 -96 C 66 -76 52 -68 30 -66 Z"/>
+      <path d="M-42 -36 C -74 -40 -88 -22 -80 -8 C -66 -8 -52 -14 -40 -18 Z"/>
+      <path d="M42 -36 C 74 -40 88 -22 80 -8 C 66 -8 52 -14 40 -18 Z"/>
+      <path d="M-42 -58 C -18 -70 18 -70 42 -58 C 48 -26 40 14 31 38 C 24 56 13 64 0 64 C -13 64 -24 56 -31 38 C -40 14 -48 -26 -42 -58 Z"/>
+      <ellipse cx="0" cy="40" rx="27" ry="18" fill="#E8C98B"/>
+      <circle cx="-10" cy="40" r="4.5"/>
+      <circle cx="10" cy="40" r="4.5"/>
+      <circle cx="-20" cy="-16" r="6.5" fill="#F6F1E7"/>
+      <circle cx="20" cy="-16" r="6.5" fill="#F6F1E7"/>
+      <path d="M-14 -50 C -6 -56 6 -56 14 -50 C 8 -44 -8 -44 -14 -50 Z" fill="#F6F1E7" opacity="0.9"/>
+    </g>
+  </g>
+</svg>''';
+
+/// Logo: uygulama içinde başlıklarda kullanılır.
+class AppLogo extends StatelessWidget {
+  final double size;
+  final bool mark;
+  const AppLogo({super.key, this.size = 40, this.mark = false});
+
+  @override
+  Widget build(BuildContext context) =>
+      SvgPicture.string(mark ? logoMarkSvg : logoSvg, width: size, height: size, semanticsLabel: 'Çiftlik Pusulam');
+}

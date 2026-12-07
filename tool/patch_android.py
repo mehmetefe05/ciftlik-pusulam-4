@@ -6,6 +6,7 @@
 Birden fazla çalıştırılsa da aynı satırları iki kez eklemez.
 """
 import base64
+import shutil
 import os
 import pathlib
 import re
@@ -37,6 +38,23 @@ receivers = """
         </receiver>"""
 if "ScheduledNotificationReceiver" not in text:
     text = text.replace("</application>", receivers + "\n    </application>", 1)
+
+# Uygulama simgesi: tool/icon/res altındaki hazır simgeleri Android'e kopyala (uyarlanabilir simge dahil)
+icon_src = pathlib.Path("tool/icon/res")
+if icon_src.exists():
+    res = pathlib.Path("android/app/src/main/res")
+    for d in icon_src.iterdir():
+        if d.is_dir():
+            (res / d.name).mkdir(parents=True, exist_ok=True)
+            for f in d.iterdir():
+                shutil.copy(f, res / d.name / f.name)
+    print("Uygulama simgesi kopyalandi.")
+
+# AdMob uygulama kimliği (yoksa reklam SDK'sı açılışta çöker). YAYINDAN ÖNCE kendi kimliğinizle değiştirin.
+ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"  # Google'ın deneme kimliği
+if "com.google.android.gms.ads.APPLICATION_ID" not in text:
+    meta = f'<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{ADMOB_APP_ID}"/>'
+    text = re.sub(r"(<application[^>]*>)", lambda m: m.group(1) + "\n        " + meta, text, count=1)
 
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")

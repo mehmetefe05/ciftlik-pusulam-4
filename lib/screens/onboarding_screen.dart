@@ -62,8 +62,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
                     child: Row(
                       children: [
-                        AppIcon(Ic.compass, size: 36, color: C.cream),
-                        SizedBox(width: 10),
+                        AppLogo(size: 56),
+                        SizedBox(width: 12),
                         Text('Çiftlik Pusulam', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: C.cream)),
                       ],
                     ),

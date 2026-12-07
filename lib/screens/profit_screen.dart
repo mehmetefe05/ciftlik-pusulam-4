@@ -6,6 +6,8 @@ import '../logic/i18n.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 /// Dönemsel kâr / zarar: haftalık, aylık, yıllık; ahır (besleme grubu) bazında.
 class ProfitScreen extends StatefulWidget {
@@ -94,7 +96,12 @@ class _ProfitScreenState extends State<ProfitScreen> {
           ],
         ),
       ),
-      body: ListView(
+      body: PremiumGate(
+        feature: PremiumFeature.profit,
+        fullScreen: true,
+        title: t('Dönemsel kâr / zarar'),
+        description: t('Haftalık, aylık ve yıllık kâr/zarar, ahır ahır karşılaştırma ve gelir-gider grafiği Premium\'da.'),
+        child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
         children: [
           ChoiceRow<_Period>(
@@ -242,6 +249,7 @@ class _ProfitScreenState extends State<ProfitScreen> {
             style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4),
           ),
         ],
+      ),
       ),
     );
   }

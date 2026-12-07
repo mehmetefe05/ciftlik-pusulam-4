@@ -12,6 +12,8 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_form_screen.dart';
 import 'forecast_tab.dart';
+import 'premium_screen.dart';
+import '../logic/monetization_config.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
 import 'slaughter_screen.dart';
@@ -56,7 +58,12 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
           const SizedBox(height: 12),
           switch (_tab) {
             1 => _WeightTab(animal: a),
-            2 => ForecastTab(animal: a),
+            2 => PremiumGate(
+                feature: PremiumFeature.forecast,
+                title: t('Gelişim ve süt tahmini'),
+                description: t('Bu hayvanın yaşına, ırkına ve rasyonuna göre beklenen kilo ve süt ile gerçekleşenin karşılaştırması Premium\'da.'),
+                child: ForecastTab(animal: a),
+              ),
             3 => _HealthTab(animal: a),
             4 => _ProfitTab(animal: a),
             _ => _GeneralTab(animal: a),

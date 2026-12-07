@@ -6,6 +6,7 @@ import '../logic/i18n.dart';
 import '../logic/format.dart';
 import '../logic/nutrition.dart';
 import '../logic/region.dart';
+import '../ui/ads.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -51,6 +52,7 @@ class _FeedScreenState extends State<FeedScreen> {
     final group = _group != null && groups.contains(_group) ? _group! : (groups.isEmpty ? null : groups.first);
 
     return Scaffold(
+      bottomNavigationBar: const BannerAdSlot(),
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
