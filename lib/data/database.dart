@@ -1,10 +1,25 @@
+import 'dart:math' as math;
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
+
+/// Ortak çiftlikte "sadece görüntüleme" yetkisi olan kişi kayıt değiştirmeye çalıştı.
+class ReadOnlyException implements Exception {
+  const ReadOnlyException();
+  @override
+  String toString() => 'Sadece görüntüleme yetkiniz var.';
+}
+
+/// Rastgele benzersiz kimlik (eşitlemede satırları cihazlar arasında eşleştirmek için).
+String newUid() {
+  final r = math.Random.secure();
+  return List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+}
 
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 5;
+  static const _version = 6;
 
   Database? _db;
 
@@ -135,6 +150,7 @@ class AppDatabase {
             value TEXT NOT NULL
           )''');
         await batch.commit(noResult: true);
+        await _addSyncColumns(db);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
@@ -175,8 +191,131 @@ class AppDatabase {
           await db.execute(
               "INSERT INTO price_history (kind, ref, date, value) SELECT 'milk', substr(key, 11), '0000-01-01', CAST(value AS REAL) FROM settings WHERE key LIKE 'milkPrice\\_%' ESCAPE '\\' AND value <> ''");
         }
+        if (oldVersion < 6) {
+          await _addSyncColumns(db);
+        }
       },
     );
+    await _fillUids();
+  }
+
+  // ---------------------------------------------------------------- Ortak çiftlik eşitlemesi
+  /// Cihazlar arasında eşitlenen tablolar (önce bağımsızlar).
+  static const syncTables = [
+    'animals',
+    'feeds',
+    'weighings',
+    'ration_items',
+    'feed_logs',
+    'health_records',
+    'expenses',
+    'tasks',
+    'milk_records',
+    'repro_events',
+    'price_history',
+    'ration_history',
+    'group_moves',
+  ];
+
+  /// Eşitlenmeyen (bu telefona ait) ayarlar.
+  static bool isLocalSetting(String key) =>
+      const {
+        'onboarded', 'notifications', 'online_at', 'online_try', 'fx_json', 'prices_json', 'premium', 'premiumProduct',
+        'testPremium', 'testFree', 'lastBackup', 'bigText', 'feedReminder', 'deviceId', 'region',
+      }.contains(key) ||
+      key.startsWith('time_') ||
+      key.startsWith('unlock_') ||
+      key.startsWith('sync_') ||
+      key.startsWith('farm_');
+
+  static Future<void> _addSyncColumns(Database db) async {
+    for (final t in syncTables) {
+      final cols = (await db.rawQuery('PRAGMA table_info($t)')).map((c) => c['name']).toSet();
+      if (!cols.contains('uid')) await db.execute('ALTER TABLE $t ADD COLUMN uid TEXT');
+      await db.execute('CREATE UNIQUE INDEX IF NOT EXISTS ix_${t}_uid ON $t(uid)');
+    }
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS sync_queue (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tbl TEXT NOT NULL,
+        uid TEXT NOT NULL,
+        op TEXT NOT NULL
+      )''');
+  }
+
+  /// Kimliği olmayan satırlara kimlik verir (eski kayıtlar, yedekten gelenler).
+  Future<void> _fillUids() async {
+    for (final t in syncTables) {
+      final rows = await db.rawQuery('SELECT id FROM $t WHERE uid IS NULL');
+      if (rows.isEmpty) continue;
+      final b = db.batch();
+      for (final r in rows) {
+        b.update(t, {'uid': newUid()}, where: 'id = ?', whereArgs: [r['id']]);
+      }
+      await b.commit(noResult: true);
+    }
+  }
+
+  /// Ortak çiftliğe bağlıyken değişiklikler kuyruğa yazılır.
+  bool syncEnabled = false;
+
+  /// Sunucudan gelen değişiklik uygulanırken kuyruğa yazılmaz.
+  bool applyingRemote = false;
+
+  /// Sadece görüntüleme yetkisi: kayıt değiştirilemez.
+  bool readOnly = false;
+
+  /// Yerel değişiklik olduğunda (eşitlemeyi tetiklemek için).
+  void Function()? onLocalChange;
+
+  bool _synced(String table) => syncTables.contains(table);
+
+  void _guard(String table) {
+    if (readOnly && !applyingRemote && _synced(table)) throw const ReadOnlyException();
+  }
+
+  Future<void> _enqueue(String table, String uid, String op) async {
+    if (!syncEnabled || applyingRemote) return;
+    await db.insert('sync_queue', {'tbl': table, 'uid': uid, 'op': op});
+    onLocalChange?.call();
+  }
+
+  /// Kuyruktaki bekleyen değişiklikler.
+  Future<List<Map<String, Object?>>> pendingQueue({int limit = 400}) => db.query('sync_queue', orderBy: 'id', limit: limit);
+
+  Future<int> pendingCount() async => Sqflite.firstIntValue(await db.rawQuery('SELECT COUNT(*) FROM sync_queue')) ?? 0;
+
+  Future<void> clearQueueUpTo(int id) => db.delete('sync_queue', where: 'id <= ?', whereArgs: [id]);
+
+  /// Bütün kayıtları kuyruğa ekler (çiftlik ilk paylaşıldığında hepsi yüklensin).
+  Future<void> enqueueAll() async {
+    final b = db.batch();
+    for (final t in syncTables) {
+      for (final r in await db.query(t, columns: ['uid'])) {
+        b.insert('sync_queue', {'tbl': t, 'uid': r['uid'], 'op': 'up'});
+      }
+    }
+    for (final r in await db.query('settings')) {
+      final k = r['key'] as String;
+      if (!isLocalSetting(k)) b.insert('sync_queue', {'tbl': 'settings', 'uid': k, 'op': 'up'});
+    }
+    await b.commit(noResult: true);
+  }
+
+  Future<void> clearQueue() => db.delete('sync_queue');
+
+  /// Ortak çiftliğe katılırken: bu telefondaki çiftlik kayıtlarını siler (telefona ait ayarlar kalır).
+  Future<void> wipeShared() async {
+    final b = db.batch();
+    for (final t in syncTables.reversed) {
+      b.delete(t);
+    }
+    b.delete('sync_queue');
+    await b.commit(noResult: true);
+    for (final r in await db.query('settings')) {
+      final k = r['key'] as String;
+      if (!isLocalSetting(k)) await db.delete('settings', where: 'key = ?', whereArgs: [k]);
+    }
   }
 
   static const _milkTable = '''
@@ -284,21 +423,46 @@ class AppDatabase {
   Future<List<Map<String, Object?>>> all(String table, {String? orderBy}) =>
       db.query(table, orderBy: orderBy);
 
-  Future<int> insert(String table, Map<String, Object?> values) {
+  Future<int> insert(String table, Map<String, Object?> values) async {
+    _guard(table);
     final v = Map<String, Object?>.from(values)..remove('id');
-    return db.insert(table, v);
+    if (_synced(table)) v['uid'] ??= newUid();
+    final id = await db.insert(table, v);
+    if (_synced(table)) await _enqueue(table, v['uid'] as String, 'up');
+    return id;
   }
 
-  Future<int> update(String table, Map<String, Object?> values) {
+  Future<String?> _uidOf(String table, Object? id) async {
+    final r = await db.query(table, columns: ['uid'], where: 'id = ?', whereArgs: [id]);
+    return r.isEmpty ? null : r.first['uid'] as String?;
+  }
+
+  Future<int> update(String table, Map<String, Object?> values) async {
+    _guard(table);
     final id = values['id'];
     final v = Map<String, Object?>.from(values)..remove('id');
-    return db.update(table, v, where: 'id = ?', whereArgs: [id]);
+    final n = await db.update(table, v, where: 'id = ?', whereArgs: [id]);
+    if (_synced(table)) {
+      final uid = await _uidOf(table, id);
+      if (uid != null) await _enqueue(table, uid, 'up');
+    }
+    return n;
   }
 
-  Future<int> delete(String table, int id) => db.delete(table, where: 'id = ?', whereArgs: [id]);
+  Future<int> delete(String table, int id) async {
+    _guard(table);
+    final uid = _synced(table) ? await _uidOf(table, id) : null;
+    final n = await db.delete(table, where: 'id = ?', whereArgs: [id]);
+    if (uid != null) await _enqueue(table, uid, 'del');
+    return n;
+  }
 
-  Future<void> setSetting(String key, String value) =>
-      db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<void> setSetting(String key, String value) async {
+    final shared = !isLocalSetting(key);
+    if (shared && readOnly && !applyingRemote) throw const ReadOnlyException();
+    await db.insert('settings', {'key': key, 'value': value}, conflictAlgorithm: ConflictAlgorithm.replace);
+    if (shared) await _enqueue('settings', key, 'up');
+  }
 
   Future<void> wipe() async {
     final batch = db.batch();

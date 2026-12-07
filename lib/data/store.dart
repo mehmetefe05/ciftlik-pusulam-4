@@ -46,6 +46,9 @@ class AppStore extends ChangeNotifier {
   Future<void> init() async {
     await _db.open();
     await _reload();
+    // Ortak çiftliğe bağlıysa değişiklikler eşitleme kuyruğuna yazılır; izleyici kayıt değiştiremez.
+    _db.syncEnabled = (settings['farm_id'] ?? '').isNotEmpty;
+    _db.readOnly = _db.syncEnabled && settings['farm_role'] == 'izleyici';
     ready = true;
     notifyListeners();
     unawaited(refreshOnline());
@@ -249,7 +252,9 @@ class AppStore extends ChangeNotifier {
         await _db.setSetting(k, '');
         settings.remove(k);
       }
-      await _db.db.delete('price_history', where: 'kind = ?', whereArgs: ['milk']);
+      for (final p in priceHistory.where((p) => p.kind == 'milk').toList()) {
+        await _db.delete('price_history', p.id!);
+      }
       priceHistory.removeWhere((p) => p.kind == 'milk');
       _clearCostCache();
     }

@@ -30,4 +30,5 @@ class PremiumFeature {
   static const feedPlan = 'yem_plani';
   static const groupBoard = 'grup_panosu';
   static const reports = 'rapor';
+  static const share = 'ortak_hesap';
 }
