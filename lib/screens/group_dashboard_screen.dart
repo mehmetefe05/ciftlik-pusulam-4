@@ -12,6 +12,8 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_detail_screen.dart';
 import 'forecast_tab.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 class GroupDashboardScreen extends StatelessWidget {
   final String group;
@@ -71,7 +73,12 @@ class GroupDashboardScreen extends StatelessWidget {
     final species = <String>{for (final a in animals) a.species};
     final unknown = nut.unknownFeeds;
 
-    return Scaffold(
+    return PremiumGate(
+      feature: PremiumFeature.groupBoard,
+      fullScreen: true,
+      title: t('Grup panosu'),
+      description: t('Rasyonun beklenen ve gerçek kilo artışı, yaşa göre gelişim dağılımı ve kg başı yem maliyeti Premium\'da.'),
+      child: Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,6 +254,7 @@ class GroupDashboardScreen extends StatelessWidget {
             ),
         ],
       ),
+    ),
     );
   }
 }

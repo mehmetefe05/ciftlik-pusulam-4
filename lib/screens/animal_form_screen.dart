@@ -10,6 +10,7 @@ import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'premium_screen.dart';
 
 /// Yeni hayvan ekleme veya mevcut hayvanı düzenleme.
 class AnimalFormScreen extends StatefulWidget {
@@ -108,6 +109,8 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
       setState(() => _tagError = t('Bu küpe numarası zaten kayıtlı.'));
       return;
     }
+    if (widget.existing == null && !await ensureCanAddAnimal(context)) return;
+    if (!mounted) return;
     setState(() => _saving = true);
     final group = _group.text.trim().isEmpty ? 'Grupsuz' : _group.text.trim();
     if (_editing) {

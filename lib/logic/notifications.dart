@@ -37,7 +37,9 @@ class Notifier {
     return granted ?? true;
   }
 
-  static Future<void> rescheduleAll(List<TaskItem> tasks, {required bool enabled, required String todayIso}) async {
+  /// [feedReminder]: (saat "HH:mm", metin, bugün zaten girildi mi). Yemleme kaydı kullananlara akşam hatırlatması.
+  static Future<void> rescheduleAll(List<TaskItem> tasks,
+      {required bool enabled, required String todayIso, (String, String, bool)? feedReminder}) async {
     if (!_ready) return;
     try {
       await _plugin.cancelAll();
@@ -63,13 +65,27 @@ class Notifier {
           if (!when.isAfter(now)) continue;
         }
         await _plugin.zonedSchedule(
-          t.id!,
+          t.id! % 900000,
           'Çiftlik Pusulam',
           '${t.time} · ${t.title}',
           tz.TZDateTime.from(when.toUtc(), tz.UTC),
           _details,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           matchDateTimeComponents: t.repeat ? DateTimeComponents.time : null,
+        );
+      }
+      if (feedReminder != null) {
+        final parts = feedReminder.$1.split(':');
+        final h = int.tryParse(parts.first) ?? 20, m = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
+        var when = DateTime(now.year, now.month, now.day, h, m);
+        if (!when.isAfter(now) || feedReminder.$3) when = when.add(const Duration(days: 1));
+        await _plugin.zonedSchedule(
+          900001,
+          'Çiftlik Pusulam',
+          feedReminder.$2,
+          tz.TZDateTime.from(when.toUtc(), tz.UTC),
+          _details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         );
       }
     } catch (_) {

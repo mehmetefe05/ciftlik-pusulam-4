@@ -18,6 +18,8 @@ import 'milk_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
 import '../logic/reports.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 class AnimalDetailScreen extends StatefulWidget {
   final int animalId;
@@ -45,6 +47,7 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
             tooltip: t('Hayvan karnesi (PDF)'),
             icon: const Icon(Icons.picture_as_pdf_outlined),
             onPressed: () async {
+              if (!await ensureFeature(context, PremiumFeature.reports) || !context.mounted) return;
               try {
                 await Reports.animalCard(StoreScope.read(context), a);
               } catch (_) {
@@ -69,7 +72,12 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
           const SizedBox(height: 12),
           switch (_tab) {
             1 => _WeightTab(animal: a),
-            2 => ForecastTab(animal: a),
+            2 => PremiumGate(
+                feature: PremiumFeature.forecast,
+                title: t('Gelişim ve süt tahmini'),
+                description: t('Bu hayvanın yaşına, ırkına ve rasyonuna göre beklenen kilo ve süt ile gerçekleşenin karşılaştırması Premium\'da.'),
+                child: ForecastTab(animal: a),
+              ),
             3 => _HealthTab(animal: a),
             4 => _ProfitTab(animal: a),
             _ => _GeneralTab(animal: a),

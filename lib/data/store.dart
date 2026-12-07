@@ -804,6 +804,7 @@ class AppStore extends ChangeNotifier {
       await _db.update('feeds', f.toMap());
     }
     await _reload();
+    await rescheduleNotifications();
   }
 
   Future<void> undoGroupFeeding(String g, {String? date}) async {
@@ -1052,8 +1053,16 @@ class AppStore extends ChangeNotifier {
     await rescheduleNotifications();
   }
 
-  Future<void> rescheduleNotifications() =>
-      Notifier.rescheduleAll(tasks, enabled: notificationsOn, todayIso: toIso(today()));
+  Future<void> rescheduleNotifications() {
+    (String, String, bool)? feed;
+    if (usesFeedLogs && settings['feedReminder'] != '0') {
+      final parts = slotTime('Akşam').split(':');
+      final h = ((int.tryParse(parts.first) ?? 18) + 2).clamp(0, 22);
+      final m = parts.length > 1 ? parts[1] : '00';
+      feed = ('${h.toString().padLeft(2, '0')}:$m', t('Bugünkü yemleme kaydını girdiniz mi? Girilmeyen günler rasyondan tahmin edilir.'), unfedGroupsToday.isEmpty);
+    }
+    return Notifier.rescheduleAll(tasks, enabled: notificationsOn, todayIso: toIso(today()), feedReminder: feed);
+  }
 
   // ---------------------------------------------------------------- Süt
   static const milkSpecies = [Species.sigir, Species.manda, Species.koyun, Species.keci];

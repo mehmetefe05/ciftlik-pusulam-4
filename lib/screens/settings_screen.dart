@@ -7,7 +7,9 @@ import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/notifications.dart';
 import '../logic/online.dart';
+import '../logic/premium.dart';
 import '../logic/region.dart';
+import 'premium_screen.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -88,6 +90,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
         children: [
           // ------------------------------------------------ Bölge ve dil
+          ListenableBuilder(
+            listenable: Premium.instance,
+            builder: (context, _) {
+              final on = Premium.instance.isPremium;
+              return Material(
+                color: on ? C.leafBg : C.green,
+                borderRadius: BorderRadius.circular(16),
+                child: ListTile(
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  leading: Icon(Icons.workspace_premium, color: on ? C.green : C.gold, size: 32),
+                  title: Text(on ? t('Premium etkin') : t('Premium'),
+                      style: TextStyle(fontWeight: FontWeight.w800, color: on ? C.green : C.cream)),
+                  subtitle: Text(on ? t('Bütün özellikler açık, reklam yok') : t('Sınırsız hayvan, tahminler, kâr/zarar, raporlar, reklamsız'),
+                      style: TextStyle(color: on ? C.ink2 : C.mint)),
+                  trailing: Icon(Icons.chevron_right, color: on ? C.green : C.cream),
+                  onTap: () => PremiumScreen.open(context),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
           SectionTitle(t('Bölge ve dil')),
           const SizedBox(height: 6),
           RegionPicker(

@@ -6,6 +6,8 @@ import '../logic/i18n.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 /// Dönemsel kâr / zarar: haftalık, aylık, yıllık; ahır (besleme grubu) bazında.
 class ProfitScreen extends StatefulWidget {
@@ -84,7 +86,12 @@ class _ProfitScreenState extends State<ProfitScreen> {
     final bucketData = [for (final b in buckets) (b.$1, s.profitFor(b.$2, b.$3, group: _group))];
     final positive = p.net >= 0;
 
-    return Scaffold(
+    return PremiumGate(
+      feature: PremiumFeature.profit,
+      fullScreen: true,
+      title: t('Dönemsel kâr / zarar'),
+      description: t('Haftalık, aylık ve yıllık kâr/zarar, ahır ahır karşılaştırma ve gelir-gider grafiği Premium\'da.'),
+      child: Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,6 +262,7 @@ class _ProfitScreenState extends State<ProfitScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 

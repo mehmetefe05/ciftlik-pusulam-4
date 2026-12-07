@@ -20,6 +20,7 @@ import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
+import '../platform/ads.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -87,7 +88,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const AdSlot(),
+      bottomNavigationBar: const BannerAdSlot(),
     );
   }
 }

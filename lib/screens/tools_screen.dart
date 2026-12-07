@@ -8,6 +8,8 @@ import '../data/store.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/reports.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -43,6 +45,7 @@ Future<void> showToolsSheet(BuildContext context) => showAppSheet<void>(
 
 Future<void> _run(BuildContext context, Future<void> Function() job) async {
   final messenger = ScaffoldMessenger.of(context);
+  if (!await ensureFeature(context, PremiumFeature.reports)) return;
   messenger.showSnackBar(SnackBar(content: Text(t('Hazırlanıyor…')), duration: const Duration(seconds: 2)));
   try {
     await job();
@@ -387,6 +390,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
             onPressed: items.length - dup <= 0 || _saving
                 ? null
                 : () async {
+                    if (!await ensureCanAddAnimal(context, items.length - dup) || !context.mounted) return;
                     setState(() => _saving = true);
                     final group = _group.text.trim().isEmpty ? 'Grupsuz' : _group.text.trim();
                     final price = parseNum(_price.text);
@@ -648,6 +652,7 @@ class _ImportScreenState extends State<ImportScreen> {
                   onPressed: animals.length - dup <= 0 || _busy
                       ? null
                       : () async {
+                          if (!await ensureCanAddAnimal(context, animals.length - dup) || !context.mounted) return;
                           setState(() => _busy = true);
                           final n = await s.addAnimals(animals);
                           if (!context.mounted) return;
