@@ -14,6 +14,8 @@ import 'feed_plan_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
+import 'repro_screen.dart';
+import '../data/reproduction.dart';
 import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
@@ -69,6 +71,8 @@ class HomeScreen extends StatelessWidget {
                       if (s.showMilkModule)
                         _Tile(t('Süt Takibi'), tf('{n} lt bugün', {'n': fmtNum(_todayMilk(s), decimals: 1)}), Ic.milk, C.blue, C.blueBg,
                             () => _go(context, const MilkScreen())),
+                      if (s.breedingFemales.isNotEmpty)
+                        _Tile(t('Üreme Takibi'), _reproSub(s), Ic.heart, C.rust, C.rustBg, () => _go(context, const ReproHerdScreen())),
                       _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
                       _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
                     ],
@@ -548,4 +552,9 @@ class _TodayTasksState extends State<_TodayTasks> {
       ],
     );
   }
+}
+
+String _reproSub(AppStore s) {
+  final n = s.breedingFemales.where((a) => s.reproInfo(a).state == ReproState.pregnant).length;
+  return tf('{n} gebe', {'n': n});
 }

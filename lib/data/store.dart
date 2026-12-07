@@ -11,6 +11,7 @@ import '../logic/online.dart';
 import '../logic/region.dart';
 import 'database.dart';
 import 'models.dart';
+import 'reproduction.dart';
 
 /// Uygulamanın tüm verisini tutan ve ekranlara haber veren merkez.
 /// Kayıtlar önce telefondaki veritabanına yazılır, sonra ekranlar yenilenir.
@@ -27,6 +28,7 @@ class AppStore extends ChangeNotifier {
   List<Expense> expenses = [];
   List<TaskItem> tasks = [];
   List<MilkRecord> milk = [];
+  List<ReproEvent> repro = [];
   Map<String, String> settings = {};
 
   Future<void> init() async {
@@ -53,6 +55,7 @@ class AppStore extends ChangeNotifier {
     expenses = (await _db.all('expenses', orderBy: 'date, id')).map(Expense.fromMap).toList();
     tasks = (await _db.all('tasks', orderBy: 'id DESC')).map(TaskItem.fromMap).toList();
     milk = (await _db.all('milk_records', orderBy: 'date, id')).map(MilkRecord.fromMap).toList();
+    repro = (await _db.all('repro_events', orderBy: 'date, id')).map(ReproEvent.fromMap).toList();
     settings = {
       for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
     };
@@ -233,6 +236,81 @@ class AppStore extends ChangeNotifier {
     }
     await _reload();
     return id;
+  }
+
+  // ---------------------------------------------------------------- Üreme
+  List<ReproEvent> reproOf(int animalId) => repro.where((e) => e.animalId == animalId).toList();
+
+  /// Üreme olayı ekler ve hayvanın gebelik / doğum bilgilerini günceller.
+  /// [calves] doğumda yavruları yeni hayvan olarak ekler (küpe, cinsiyet).
+  Future<void> addRepro(ReproEvent e, {List<(String, String)> calves = const []}) async {
+    await _db.insert('repro_events', e.toMap());
+    final mother = animals.where((x) => x.id == e.animalId).firstOrNull;
+    if (mother != null && e.type == ReproType.birth) {
+      for (final c in calves) {
+        final tag = c.$1.trim().toUpperCase();
+        if (tag.isEmpty || animals.any((x) => x.tag == tag)) continue;
+        await _db.insert(
+            'animals',
+            Animal(
+              tag: tag,
+              species: mother.species,
+              sex: c.$2,
+              breed: mother.breed,
+              entryDate: e.date,
+              birthDate: e.date,
+              motherTag: mother.tag,
+              groupName: mother.groupName,
+            ).toMap());
+      }
+    }
+    await _reload();
+    if (mother != null) await _syncRepro(mother.id!);
+  }
+
+  Future<void> deleteRepro(ReproEvent e) async {
+    await _db.delete('repro_events', e.id!);
+    await _reload();
+    await _syncRepro(e.animalId);
+  }
+
+  /// Hayvan kartındaki gebelik, tohumlama, son doğum ve doğum sayısını üreme kayıtlarından yeniden hesaplar.
+  /// Üreme kaydı olmayan hayvanda elle girilmiş bilgilere dokunmaz.
+  Future<void> _syncRepro(int animalId) async {
+    final a = animals.where((x) => x.id == animalId).firstOrNull;
+    if (a == null) return;
+    final ev = reproOf(animalId)..sort((x, y) => x.date.compareTo(y.date) != 0 ? x.date.compareTo(y.date) : (x.id ?? 0).compareTo(y.id ?? 0));
+    if (ev.isEmpty) return;
+    final births = ev.where((e) => e.type == ReproType.birth).toList();
+    if (births.isNotEmpty) {
+      a.calvingDate = births.last.date;
+      final before = a.parity ?? 0;
+      // Doğum sayısı: kayıtlı doğumlardan az olamaz
+      if (before < births.length) a.parity = births.length;
+    }
+    // Son doğum / düşükten sonraki olaylara göre gebelik durumu
+    final lastEnd = ev.lastWhere((e) => e.type == ReproType.birth || e.type == ReproType.abortion,
+        orElse: () => ReproEvent(animalId: animalId, date: '0000-00-00', type: ''));
+    final after = lastEnd.type.isEmpty ? ev : ev.where((e) => e.date.compareTo(lastEnd.date) > 0).toList();
+    final ins = after.where((e) => e.type == ReproType.insemination).toList();
+    final checks = after.where((e) => e.type == ReproType.check).toList();
+    if (lastEnd.type.isNotEmpty && ins.isEmpty) {
+      a.pregnant = false;
+      a.inseminationDate = null;
+    }
+    if (ins.isNotEmpty) {
+      a.inseminationDate = ins.last.date;
+      final laterCheck = checks.where((c) => c.date.compareTo(ins.last.date) >= 0).toList();
+      if (laterCheck.isEmpty) {
+        a.pregnant = null; // kontrol bekleniyor
+      } else {
+        a.pregnant = laterCheck.last.result == 'gebe';
+      }
+    } else if (checks.isNotEmpty) {
+      a.pregnant = checks.last.result == 'gebe';
+    }
+    await _db.update('animals', a.toMap());
+    await _reload();
   }
 
   Future<void> updateAnimal(Animal a) async {
@@ -772,6 +850,9 @@ class AppStore extends ChangeNotifier {
       if (d != null && d < 15) out.add((tf('{name} stoğu {n} gün sonra bitiyor', {'name': f.name, 'n': d}), true));
     }
     if (activeWithdrawals.isNotEmpty) out.add((tf('{n} hayvan ilaç arınma süresinde', {'n': activeWithdrawals.length}), false));
+    for (final (k, n) in reproAlerts()) {
+      out.add((tf(k, {'n': n}), false));
+    }
     return out;
   }
 

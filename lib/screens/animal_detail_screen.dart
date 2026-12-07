@@ -12,6 +12,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_form_screen.dart';
 import 'forecast_tab.dart';
+import 'repro_screen.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
 import 'slaughter_screen.dart';
@@ -227,6 +228,8 @@ class _GeneralTab extends StatelessWidget {
           ),
         ],
         if (a.isActive && a.sex == 'Dişi') ...[
+          const SizedBox(height: 12),
+          ReproCard(animal: a),
           const SizedBox(height: 12),
           AppCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => MilkScreen(initialSpecies: a.species))),

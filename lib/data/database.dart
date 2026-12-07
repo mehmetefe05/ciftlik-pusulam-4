@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 3;
+  static const _version = 4;
 
   Database? _db;
 
@@ -125,6 +125,7 @@ class AppDatabase {
             done_date TEXT
           )''');
         batch.execute(_milkTable);
+        batch.execute(_reproTable);
         batch.execute('''
           CREATE TABLE settings (
             key TEXT PRIMARY KEY,
@@ -156,6 +157,9 @@ class AppDatabase {
             await db.execute('ALTER TABLE feeds ADD COLUMN $c');
           }
         }
+        if (oldVersion < 4) {
+          await db.execute(_reproTable);
+        }
       },
     );
   }
@@ -169,6 +173,20 @@ class AppDatabase {
       species TEXT NOT NULL DEFAULT 'sigir',
       session TEXT NOT NULL DEFAULT 'Günlük',
       liters REAL NOT NULL
+    )''';
+
+  /// Üreme olayları: kızgınlık, tohumlama, gebelik kontrolü, doğum, düşük, kuruya çıkarma.
+  static const _reproTable = '''
+    CREATE TABLE IF NOT EXISTS repro_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
+      date TEXT NOT NULL,
+      type TEXT NOT NULL,
+      result TEXT NOT NULL DEFAULT '',
+      sire TEXT NOT NULL DEFAULT '',
+      technician TEXT NOT NULL DEFAULT '',
+      offspring INTEGER NOT NULL DEFAULT 0,
+      note TEXT NOT NULL DEFAULT ''
     )''';
 
   Future<List<Map<String, Object?>>> all(String table, {String? orderBy}) =>
@@ -193,6 +211,7 @@ class AppDatabase {
   Future<void> wipe() async {
     final batch = db.batch();
     for (final t in [
+      'repro_events',
       'milk_records',
       'feed_logs',
       'ration_items',

@@ -515,3 +515,71 @@ class FarmType {
         _ => s,
       };
 }
+
+
+/// Üreme olayı türleri.
+class ReproType {
+  static const heat = 'kizginlik';
+  static const insemination = 'tohumlama';
+  static const check = 'gebelik_kontrol';
+  static const birth = 'dogum';
+  static const abortion = 'dusuk';
+  static const dryOff = 'kuruya_cikma';
+  static const all = [heat, insemination, check, birth, abortion, dryOff];
+  static String label(String t) => switch (t) {
+        heat => t('Kızgınlık'),
+        insemination => t('Tohumlama / aşım'),
+        check => t('Gebelik kontrolü'),
+        birth => t('Doğum'),
+        abortion => t('Düşük (yavru atma)'),
+        dryOff => t('Kuruya çıkarma'),
+        _ => t,
+      };
+}
+
+class ReproEvent {
+  int? id;
+  int animalId;
+  String date;
+  String type;
+  String result; // kontrol: 'gebe' | 'bos'; doğum: 'canli' | 'olu'
+  String sire; // boğa / sperma / koç / teke
+  String technician;
+  int offspring; // doğumda yavru sayısı
+  String note;
+  ReproEvent({
+    this.id,
+    required this.animalId,
+    required this.date,
+    required this.type,
+    this.result = '',
+    this.sire = '',
+    this.technician = '',
+    this.offspring = 0,
+    this.note = '',
+  });
+
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'animal_id': animalId,
+        'date': date,
+        'type': type,
+        'result': result,
+        'sire': sire,
+        'technician': technician,
+        'offspring': offspring,
+        'note': note,
+      };
+
+  factory ReproEvent.fromMap(Map<String, Object?> m) => ReproEvent(
+        id: m['id'] as int?,
+        animalId: m['animal_id'] as int,
+        date: m['date'] as String,
+        type: m['type'] as String,
+        result: (m['result'] ?? '') as String,
+        sire: (m['sire'] ?? '') as String,
+        technician: (m['technician'] ?? '') as String,
+        offspring: ((m['offspring'] ?? 0) as num).toInt(),
+        note: (m['note'] ?? '') as String,
+      );
+}
