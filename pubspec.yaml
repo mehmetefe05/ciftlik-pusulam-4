@@ -21,6 +21,7 @@ dependencies:
   path_provider: ^2.1.5
   pdf: ^3.11.3
   excel: ^4.0.6
+  google_mobile_ads: ^9.2.0
 
 flutter:
   uses-material-design: true
