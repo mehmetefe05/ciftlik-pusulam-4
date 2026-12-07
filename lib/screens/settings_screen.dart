@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../data/backup.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/notifications.dart';
 import '../logic/online.dart';
-import '../logic/premium.dart';
-import 'premium_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
-import '../logic/monetization_config.dart';
 import '../logic/region.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -91,30 +86,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
         children: [
-          // ------------------------------------------------ Premium
-          ListenableBuilder(
-            listenable: Premium.instance,
-            builder: (context, _) {
-              final on = Premium.instance.isPremium;
-              return Material(
-                color: on ? C.leafBg : C.green,
-                borderRadius: BorderRadius.circular(16),
-                child: ListTile(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                  leading: Icon(Icons.workspace_premium, color: on ? C.green : C.gold, size: 32),
-                  title: Text(on ? t('Premium etkin') : t('Premium\'a geç'),
-                      style: TextStyle(fontWeight: FontWeight.w800, color: on ? C.green : C.cream)),
-                  subtitle: Text(on ? t('Bütün özellikler açık, reklam yok') : t('Sınırsız hayvan, tahminler, kâr/zarar, reklamsız'),
-                      style: TextStyle(color: on ? C.ink2 : C.mint)),
-                  trailing: Icon(Icons.chevron_right, color: on ? C.green : C.cream),
-                  onTap: () => PremiumScreen.open(context),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 20),
-
           // ------------------------------------------------ Bölge ve dil
           SectionTitle(t('Bölge ve dil')),
           const SizedBox(height: 6),
@@ -229,9 +200,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Text(t('Telefonun pil tasarrufu bazı bildirimleri birkaç dakika geciktirebilir.'),
               style: const TextStyle(fontSize: 12, color: C.muted)),
           const SizedBox(height: 20),
-          SectionTitle(t('Yedekleme')),
-          const SizedBox(height: 6),
-          _BackupCard(store: s),
+          InfoBanner(
+            t('Bütün kayıtlarınız bu telefonda tutulur, internet gerekmez. Telefon değiştirirseniz veya uygulamayı silerseniz kayıtlar da silinir; bulut yedekleme sonraki sürümde gelecek.'),
+            kind: BannerKind.info,
+          ),
           const SizedBox(height: 20),
           OutlinedButton(
             style: OutlinedButton.styleFrom(foregroundColor: C.red, side: const BorderSide(color: C.red, width: 1.5)),
@@ -249,99 +221,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
             child: Text(t('Tüm verileri sil ve baştan başla')),
           ),
-          const SizedBox(height: 12),
-          TextButton.icon(
-            onPressed: () => launchUrl(Uri.parse(MonetConfig.privacyUrl), mode: LaunchMode.externalApplication),
-            icon: const Icon(Icons.privacy_tip_outlined),
-            label: Text(t('Gizlilik politikası')),
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
           Text(
-            'Çiftlik Pusulam 0.6\n'
+            'Çiftlik Pusulam 0.5\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Yedeği dışa aktarma ve geri yükleme.
-class _BackupCard extends StatefulWidget {
-  final AppStore store;
-  const _BackupCard({required this.store});
-
-  @override
-  State<_BackupCard> createState() => _BackupCardState();
-}
-
-class _BackupCardState extends State<_BackupCard> {
-  bool _busy = false;
-
-  Future<void> _export() async {
-    setState(() => _busy = true);
-    final r = await Backup.export(widget.store);
-    if (!mounted) return;
-    setState(() => _busy = false);
-    showSnack(context, tf(r.message, r.args));
-  }
-
-  Future<void> _restore() async {
-    final (data, err) = await Backup.pick();
-    if (!mounted) return;
-    if (err != null) {
-      showSnack(context, t(err.message));
-      return;
-    }
-    if (data == null) return;
-    final created = DateTime.tryParse(data['created']?.toString() ?? '');
-    final ok = await confirm(
-      context,
-      title: t('Yedek geri yüklensin mi?'),
-      message: tf('Yedek tarihi: {date} · {n} hayvan.\n\nTelefondaki mevcut kayıtların yerine yedektekiler yazılacak. Önce mevcut kayıtların yedeğini almanızı öneririz.',
-          {'date': created == null ? '—' : fmtDate(created), 'n': Backup.animalCount(data)}),
-      ok: t('Geri yükle'),
-      danger: true,
-    );
-    if (!ok || !mounted) return;
-    setState(() => _busy = true);
-    final r = await Backup.restore(widget.store, data);
-    if (!mounted) return;
-    setState(() => _busy = false);
-    showSnack(context, tf(r.message, r.args));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final last = DateTime.tryParse(widget.store.settings['lastBackup'] ?? '');
-    final days = last == null ? null : daysBetween(last, today());
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            t('Kayıtlarınız bu telefonda tutulur. Telefon değişir, kaybolur veya uygulama silinirse kayıtlar da gider. Düzenli yedek alıp Google Drive\'a veya e-postanıza kaydedin.'),
-            style: const TextStyle(fontSize: 13, color: C.ink2, height: 1.4),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            last == null ? t('Henüz yedek alınmadı.') : tf('Son yedek: {date} ({n} gün önce)', {'date': fmtDate(last), 'n': days!}),
-            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: last == null || days! > 30 ? C.red : C.green),
-          ),
-          const SizedBox(height: 10),
-          FilledButton.icon(
-            onPressed: _busy ? null : _export,
-            icon: _busy
-                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: C.cream))
-                : const Icon(Icons.upload_file),
-            label: Text(t('Yedek al ve paylaş')),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _busy ? null : _restore,
-            icon: const Icon(Icons.restore),
-            label: Text(t('Yedekten geri yükle')),
           ),
         ],
       ),

@@ -171,49 +171,6 @@ class AppDatabase {
       liters REAL NOT NULL
     )''';
 
-  /// Yedekte tablolar bu sırayla yazılır ve geri yüklenir (önce bağımsız tablolar).
-  static const backupTables = [
-    'settings',
-    'animals',
-    'feeds',
-    'weighings',
-    'ration_items',
-    'feed_logs',
-    'health_records',
-    'expenses',
-    'tasks',
-    'milk_records',
-  ];
-
-  int get schemaVersion => _version;
-
-  /// Bütün tabloların ham satırları (kimlikler dahil).
-  Future<Map<String, List<Map<String, Object?>>>> exportAll() async {
-    return {for (final t in backupTables) t: await db.query(t)};
-  }
-
-  /// Mevcut verinin yerine yedeği yazar. Hepsi tek işlemde: hata olursa hiçbir şey değişmez.
-  Future<void> importAll(Map<String, dynamic> tables) async {
-    await db.transaction((txn) async {
-      for (final t in backupTables.reversed) {
-        await txn.delete(t);
-      }
-      for (final t in backupTables) {
-        final rows = tables[t];
-        if (rows is! List) continue;
-        final cols = (await txn.rawQuery('PRAGMA table_info($t)')).map((c) => c['name'] as String).toSet();
-        for (final r in rows) {
-          if (r is! Map) continue;
-          final row = <String, Object?>{
-            for (final e in r.entries)
-              if (cols.contains(e.key)) e.key as String: e.value,
-          };
-          await txn.insert(t, row, conflictAlgorithm: ConflictAlgorithm.replace);
-        }
-      }
-    });
-  }
-
   Future<List<Map<String, Object?>>> all(String table, {String? orderBy}) =>
       db.query(table, orderBy: orderBy);
 

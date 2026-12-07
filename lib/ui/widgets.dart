@@ -608,6 +608,33 @@ String shortDate(String iso) {
   return '${d.day} ${monthsShort[d.month - 1]}';
 }
 
+/// Reklam alanı. AdMob eklenene kadar yer tutucudur; [kShowAdPlaceholder] false yapılırsa gizlenir.
+const bool kShowAdPlaceholder = true;
+
+class AdSlot extends StatelessWidget {
+  const AdSlot({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kShowAdPlaceholder) return const SizedBox.shrink();
+    return SafeArea(
+      top: false,
+      child: Container(
+        height: 56,
+        margin: const EdgeInsets.fromLTRB(12, 4, 12, 6),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: C.border),
+        ),
+        alignment: Alignment.center,
+        child: Text(t('Reklam alanı'), style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+}
+
+
 // ======================================================================= Sayı ve tarih girişi
 /// Yazarken binlik ayraç koyar: 100000 -> 100.000 (Türkiye) / 100,000 (İngiltere).
 /// Ondalık için bölgenin ayracı kullanılır; klavyedeki diğer ayraç da ondalık sayılır.

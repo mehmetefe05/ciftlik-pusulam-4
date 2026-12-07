@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'data/store.dart';
-import 'logic/premium.dart';
-import 'ui/ads.dart';
 import 'logic/region.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -19,18 +17,6 @@ Future<void> main() async {
     startupError = e;
   }
   runApp(CiftlikPusulamApp(store: store, startupError: startupError));
-  // Satın alma ve reklam altyapısı ilk ekran çizildikten sonra, hata verirse uygulamayı etkilemeden başlar.
-  if (startupError == null) {
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      try {
-        await Premium.instance.init(store);
-      } catch (_) {}
-      await Future<void>.delayed(const Duration(seconds: 2));
-      try {
-        await Ads.init();
-      } catch (_) {}
-    });
-  }
 }
 
 class CiftlikPusulamApp extends StatelessWidget {

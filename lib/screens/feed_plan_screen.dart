@@ -9,8 +9,6 @@ import '../logic/format.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
-import '../logic/monetization_config.dart';
-import 'premium_screen.dart';
 
 /// Önümüzdeki 12 ayın yem ihtiyacı, eksikler, satın alma takvimi ve bütçe.
 class FeedPlanScreen extends StatefulWidget {
@@ -71,12 +69,7 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
           ],
         ),
       ),
-      body: PremiumGate(
-        feature: PremiumFeature.feedPlan,
-        fullScreen: true,
-        title: t('Yıllık yem planı'),
-        description: t('12 aylık yem ihtiyacı, satın alma takvimi ve bütçe Premium\'da.'),
-        child: rows.isEmpty
+      body: rows.isEmpty
           ? Center(
               child: Padding(
                 padding: EdgeInsets.all(30),
@@ -174,7 +167,6 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                 ),
               ],
             ),
-      ),
     );
   }
 

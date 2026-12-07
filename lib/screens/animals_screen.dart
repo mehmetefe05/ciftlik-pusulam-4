@@ -5,13 +5,11 @@ import '../data/store.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
-import '../ui/ads.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_detail_screen.dart';
 import 'animal_form_screen.dart';
-import 'premium_screen.dart';
 
 class AnimalsScreen extends StatefulWidget {
   const AnimalsScreen({super.key});
@@ -34,7 +32,6 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
   }
 
   Future<void> _add() async {
-    if (!await ensureCanAddAnimal(context) || !context.mounted) return;
     final id = await Navigator.of(context).push<int>(MaterialPageRoute(builder: (_) => const AnimalFormScreen()));
     if (id != null && mounted) {
       setState(() {
@@ -64,7 +61,6 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
     final speciesPresent = Species.all.where((sp) => s.animals.any((a) => a.species == sp)).toList();
 
     return Scaffold(
-      bottomNavigationBar: const BannerAdSlot(),
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

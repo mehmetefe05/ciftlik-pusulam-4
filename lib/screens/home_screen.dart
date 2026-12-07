@@ -14,7 +14,6 @@ import 'feed_plan_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
 import 'milk_screen.dart';
-import '../ui/ads.dart';
 import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
@@ -84,7 +83,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const BannerAdSlot(),
+      bottomNavigationBar: const AdSlot(),
     );
   }
 }

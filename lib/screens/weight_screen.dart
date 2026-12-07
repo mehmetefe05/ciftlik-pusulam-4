@@ -5,7 +5,6 @@ import '../data/store.dart';
 import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
-import '../ui/ads.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -45,7 +44,6 @@ class _WeightScreenState extends State<WeightScreen> {
     final speciesPresent = Species.all.where((sp) => active.any((a) => a.species == sp)).toList();
     final species = _species != null && speciesPresent.contains(_species) ? _species! : (speciesPresent.isEmpty ? Species.sigir : speciesPresent.first);
     return Scaffold(
-      bottomNavigationBar: const BannerAdSlot(),
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
