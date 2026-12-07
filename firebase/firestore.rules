@@ -36,7 +36,8 @@ service cloud.firestore {
     }
 
     match /invites/{code} {
-      allow read: if signedIn();
+      // Sadece kodu (şifre özeti) bilen okuyabilir; listeleme kapalı.
+      allow get: if signedIn();
       allow create: if signedIn() && request.resource.data.createdBy == request.auth.uid && isOwner(request.resource.data.farmId);
       allow delete: if signedIn() && isOwner(resource.data.farmId);
     }
