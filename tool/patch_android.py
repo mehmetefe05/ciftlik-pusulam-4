@@ -111,3 +111,17 @@ else:
             g += "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n}\n"
         old.write_text(g, encoding="utf-8")
         print("build.gradle guncellendi.")
+
+# Sürüm derlemesindeki "lintVital" kontrolü bazı eklentilerde (in_app_purchase_android) Java 17 ile çöküyor.
+# Bu kontrol uygulamanın çalışmasını etkilemez; derlemeyi durdurmaması için kapatılır.
+root_gradle = pathlib.Path("android/build.gradle.kts")
+if root_gradle.exists():
+    rg = root_gradle.read_text(encoding="utf-8")
+    if "lintVital" not in rg:
+        rg += """
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
+"""
+        root_gradle.write_text(rg, encoding="utf-8")
+        print("lintVital kapatildi.")
