@@ -11,6 +11,7 @@ import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'premium_screen.dart';
+import '../logic/animal_names.dart';
 
 /// Yeni hayvan ekleme veya mevcut hayvanı düzenleme.
 class AnimalFormScreen extends StatefulWidget {
@@ -23,6 +24,7 @@ class AnimalFormScreen extends StatefulWidget {
 
 class _AnimalFormScreenState extends State<AnimalFormScreen> {
   late final TextEditingController _tag;
+  late final TextEditingController _name;
   late final TextEditingController _breed;
   late final TextEditingController _weight;
   late final TextEditingController _price;
@@ -51,6 +53,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     super.initState();
     final a = widget.existing;
     _tag = TextEditingController(text: a?.tag ?? '');
+    _name = TextEditingController(text: a?.name ?? '');
     _breed = TextEditingController(text: a?.breed ?? '');
     _weight = TextEditingController(text: a?.entryWeight == null ? '' : fmtInput(a!.entryWeight!, decimals: 1));
     _price = TextEditingController(text: a?.buyPrice == null ? '' : a!.buyPrice!.round().toString());
@@ -80,7 +83,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
 
   @override
   void dispose() {
-    for (final c in [_tag, _breed, _weight, _price, _group, _mother, _notes, _target, _parity, _fat, _protein]) {
+    for (final c in [_tag, _name, _breed, _weight, _price, _group, _mother, _notes, _target, _parity, _fat, _protein]) {
       c.dispose();
     }
     super.dispose();
@@ -135,6 +138,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     if (_editing) {
       final a = widget.existing!
         ..tag = tag
+        ..name = _name.text.trim()
         ..species = _species
         ..sex = _sex
         ..breed = _breed.text.trim()
@@ -157,6 +161,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     } else {
       final id = await s.addAnimal(Animal(
         tag: tag,
+        name: _name.text.trim(),
         species: _species,
         sex: _sex,
         breed: _breed.text.trim(),
@@ -204,6 +209,21 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           ),
           const SizedBox(height: 6),
           Text(Region.current.tagNote, style: const TextStyle(fontSize: 12, color: C.muted)),
+          const SizedBox(height: 14),
+          Field(
+            label: t('Adı (isteğe bağlı)'),
+            controller: _name,
+            hint: t('Örn. Sarıkız'),
+            suffix: IconButton(
+              tooltip: t('Rastgele ad öner'),
+              icon: const Icon(Icons.casino_outlined, color: C.green),
+              onPressed: () {
+                final s = StoreScope.read(context);
+                final used = {for (final x in s.animals) x.name.trim().toLowerCase()}..remove('');
+                setState(() => _name.text = randomAnimalName(_sex, avoid: used, current: _name.text.trim()));
+              },
+            ),
+          ),
           const SizedBox(height: 16),
           Text(t('Tür'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),

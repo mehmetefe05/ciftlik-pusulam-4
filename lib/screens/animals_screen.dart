@@ -50,7 +50,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
     final list = s.animals.where((a) {
       final inFilter = _filter == 'arsiv' ? !a.isActive : a.isActive && (_filter == 'all' || a.species == _filter);
       final inGroup = _filter == 'arsiv' || _groupFilter == null || a.groupName == _groupFilter;
-      return inFilter && inGroup && (q.isEmpty || a.tag.toLowerCase().contains(q));
+      return inFilter && inGroup && (q.isEmpty || a.tag.toLowerCase().contains(q) || a.name.toLowerCase().contains(q));
     }).toList()
       ..sort((a, b) {
         if (a.id == _justAdded) return -1;
@@ -71,10 +71,19 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: t('Toplu işlemler ve raporlar'),
-            icon: const Icon(Icons.dashboard_customize_outlined),
-            onPressed: () => showToolsSheet(context),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: TextButton.icon(
+              onPressed: () => showToolsSheet(context),
+              icon: const Icon(Icons.checklist_rtl, size: 20),
+              label: Text(t('Toplu işlem'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              style: TextButton.styleFrom(
+                foregroundColor: C.green,
+                backgroundColor: C.cream,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            ),
           ),
         ],
       ),
@@ -98,7 +107,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
               textCapitalization: TextCapitalization.characters,
               style: const TextStyle(fontSize: 16),
               decoration: InputDecoration(
-                hintText: t('Küpe no ile ara'),
+                hintText: t('Küpe no veya ad ile ara'),
                 prefixIcon: const Padding(padding: EdgeInsets.all(12), child: AppIcon(Ic.search, size: 20, color: C.muted)),
                 suffixIcon: _query.text.isEmpty
                     ? null
@@ -255,7 +264,16 @@ class _AnimalRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(a.tag, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                Text.rich(
+                  TextSpan(children: [
+                    TextSpan(text: a.tag),
+                    if (a.name.trim().isNotEmpty)
+                      TextSpan(text: '  ${a.name.trim()}', style: const TextStyle(fontWeight: FontWeight.w600, color: C.green)),
+                  ]),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                ),
                 Text(
                   a.isActive
                       ? [

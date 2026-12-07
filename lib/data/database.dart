@@ -19,7 +19,7 @@ String newUid() {
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 6;
+  static const _version = 7;
 
   Database? _db;
 
@@ -41,6 +41,7 @@ class AppDatabase {
           CREATE TABLE animals (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             tag TEXT NOT NULL UNIQUE,
+            name TEXT NOT NULL DEFAULT '',
             species TEXT NOT NULL,
             breed TEXT NOT NULL DEFAULT '',
             sex TEXT NOT NULL DEFAULT 'Erkek',
@@ -193,6 +194,9 @@ class AppDatabase {
         }
         if (oldVersion < 6) {
           await _addSyncColumns(db);
+        }
+        if (oldVersion < 7) {
+          await db.execute("ALTER TABLE animals ADD COLUMN name TEXT NOT NULL DEFAULT ''");
         }
       },
     );

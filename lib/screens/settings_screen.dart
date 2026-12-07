@@ -408,26 +408,54 @@ class RegionPicker extends StatelessWidget {
   final ValueChanged<String> onSelect;
   const RegionPicker({super.key, required this.selected, required this.onSelect});
 
+  /// Ülke kodundan bayrak (🇹🇷): iki harf, Unicode bölgesel gösterge harflerine çevrilir.
+  static String flag(String code) => String.fromCharCodes(code.toUpperCase().codeUnits.map((c) => 0x1F1E6 + c - 65));
+
+  static String _langName(String lang) => switch (lang) {
+        'tr' => 'Türkçe',
+        'de' => 'Deutsch',
+        'es' => 'Español',
+        'pt' => 'Português',
+        _ => 'English',
+      };
+
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    return Column(
       children: [
         for (final r in Region.all)
-          ChoiceChip(
-            avatar: CircleAvatar(
-              backgroundColor: r.code == selected ? C.green : C.sand,
-              child: Text(r.code, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: r.code == selected ? C.cream : C.ink2)),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: r.code == selected ? C.leafBg : Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(color: r.code == selected ? C.green : C.border, width: r.code == selected ? 2 : 1),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => onSelect(r.code),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  child: Row(
+                    children: [
+                      Text(flag(r.code), style: const TextStyle(fontSize: 30)),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(r.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                            Text('${_langName(r.lang)} · ${r.currency} ${r.currencyCode}', style: const TextStyle(fontSize: 12.5, color: C.muted)),
+                          ],
+                        ),
+                      ),
+                      if (r.code == selected) const Icon(Icons.check_circle, color: C.green),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            label: Text('${r.name} · ${r.currency}'),
-            selected: r.code == selected,
-            showCheckmark: false,
-            selectedColor: C.leafBg,
-            backgroundColor: Colors.white,
-            side: BorderSide(color: r.code == selected ? C.green : C.border, width: 1.5),
-            labelStyle: const TextStyle(fontWeight: FontWeight.w700, color: C.ink),
-            onSelected: (_) => onSelect(r.code),
           ),
       ],
     );

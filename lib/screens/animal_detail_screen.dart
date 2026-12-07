@@ -121,6 +121,10 @@ class _IdentityCard extends StatelessWidget {
                   Row(
                     children: [
                       Flexible(child: Text(a.tag, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
+                      if (a.name.trim().isNotEmpty) ...[
+                        const SizedBox(width: 6),
+                        Flexible(child: Text(a.name.trim(), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: C.green))),
+                      ],
                       if (cls != null) ...[const SizedBox(width: 6), Pill(cls, bg: C.rustBg, fg: C.rust)],
                     ],
                   ),

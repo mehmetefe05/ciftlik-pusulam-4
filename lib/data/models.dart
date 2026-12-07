@@ -45,6 +45,7 @@ class AnimalStatus {
 class Animal {
   int? id;
   String tag;
+  String name; // isteğe bağlı ad (Sarıkız, Paşa…)
   String species;
   String breed;
   String sex; // 'Erkek' | 'Dişi'
@@ -75,6 +76,7 @@ class Animal {
   Animal({
     this.id,
     required this.tag,
+    this.name = '',
     required this.species,
     this.breed = '',
     this.sex = 'Erkek',
@@ -104,9 +106,13 @@ class Animal {
 
   bool get isActive => status == AnimalStatus.aktif;
 
+  /// "TR-34-0452 · Sarıkız" (adı yoksa sadece küpe).
+  String get label => name.trim().isEmpty ? tag : '$tag · ${name.trim()}';
+
   Map<String, Object?> toMap() => {
         'id': id,
         'tag': tag,
+        'name': name,
         'species': species,
         'breed': breed,
         'sex': sex,
@@ -137,6 +143,7 @@ class Animal {
   factory Animal.fromMap(Map<String, Object?> m) => Animal(
         id: m['id'] as int?,
         tag: (m['tag'] ?? '') as String,
+        name: (m['name'] ?? '') as String,
         species: (m['species'] ?? Species.sigir) as String,
         breed: (m['breed'] ?? '') as String,
         sex: (m['sex'] ?? 'Erkek') as String,

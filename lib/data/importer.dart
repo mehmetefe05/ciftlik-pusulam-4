@@ -12,7 +12,7 @@ import '../logic/nutrition.dart' show normalize;
 import 'models.dart';
 
 /// İçe aktarılabilecek alanlar.
-enum ImportField { tag, species, breed, sex, birth, entry, mother, group, weight, ignore }
+enum ImportField { tag, name, species, breed, sex, birth, entry, mother, group, weight, ignore }
 
 class ImportTable {
   final List<String> headers;
@@ -134,6 +134,7 @@ class AnimalImporter {
     if (has(['giris', 'entry', 'kayit tar', 'gelis'])) return ImportField.entry;
     if (has(['kupe', 'kulak', 'hayvan no', 'hayvan kimlik', ' tag ', ' ear ', ' id '])) return ImportField.tag;
     if (has(['irk', 'breed'])) return ImportField.breed;
+    if (has([' adi ', ' ad ', ' isim ', ' ismi ', ' name '])) return ImportField.name;
     if (has(['cinsiyet', ' sex ', 'gender'])) return ImportField.sex;
     if (has([' tur ', ' turu ', 'species'])) return ImportField.species;
     if (has(['grup', 'group', 'padok', 'bolme'])) return ImportField.group;
@@ -198,6 +199,7 @@ class AnimalImporter {
         tag: tag,
         species: _species(cell(r, ImportField.species), defaultSpecies) ?? defaultSpecies,
         breed: cell(r, ImportField.breed).trim(),
+        name: cell(r, ImportField.name).trim(),
         sex: _sex(cell(r, ImportField.sex)),
         birthDate: birth,
         entryDate: entry,

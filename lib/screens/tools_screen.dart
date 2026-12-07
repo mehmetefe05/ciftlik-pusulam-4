@@ -560,6 +560,7 @@ class _ImportScreenState extends State<ImportScreen> {
 
   String _fieldLabel(ImportField f) => switch (f) {
         ImportField.tag => t('Küpe'),
+        ImportField.name => t('Adı'),
         ImportField.species => t('Tür'),
         ImportField.breed => t('Irk'),
         ImportField.sex => t('Cinsiyet'),

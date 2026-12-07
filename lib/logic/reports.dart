@@ -117,7 +117,7 @@ class Reports {
         _table([t('Küpe'), t('Tür'), t('Irk'), t('Cinsiyet'), t('Yaş'), t('Grup'), t('Son kilo'), t('Üreme')], [
           for (final a in active)
             [
-              a.tag,
+              a.label,
               Species.label(a.species),
               a.breed.isEmpty ? '—' : a.breed,
               t(a.sex),
@@ -162,7 +162,7 @@ class Reports {
       margin: const pw.EdgeInsets.all(28),
       build: (ctx) => [
         pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pw.Expanded(child: _header(s, tf('Hayvan karnesi: {tag}', {'tag': a.tag}))),
+          pw.Expanded(child: _header(s, tf('Hayvan karnesi: {tag}', {'tag': a.label}))),
           pw.BarcodeWidget(barcode: pw.Barcode.qrCode(), data: a.tag, width: 64, height: 64),
         ]),
         _table([t('Bilgi'), t('Değer')], [
@@ -226,6 +226,7 @@ class Reports {
                       mainAxisAlignment: pw.MainAxisAlignment.center,
                       children: [
                         pw.Text(a.tag, style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                        if (a.name.trim().isNotEmpty) pw.Text(a.name.trim(), style: const pw.TextStyle(fontSize: 9)),
                         pw.Text('${Species.label(a.species)}${a.breed.isEmpty ? '' : ' · ${a.breed}'}', style: const pw.TextStyle(fontSize: 7.5)),
                         pw.Text(a.groupName, style: const pw.TextStyle(fontSize: 7.5, color: PdfColors.grey700)),
                       ],
@@ -261,12 +262,12 @@ class Reports {
 
     String tagOf(int id) => s.animalById(id)?.tag ?? '';
     sheet(t('Hayvanlar'), [
-      t('Küpe'), t('Tür'), t('Irk'), t('Cinsiyet'), t('Doğum tarihi'), t('Giriş tarihi'), t('Giriş kilosu'), t('Alış fiyatı'),
+      t('Küpe'), t('Adı'), t('Tür'), t('Irk'), t('Cinsiyet'), t('Doğum tarihi'), t('Giriş tarihi'), t('Giriş kilosu'), t('Alış fiyatı'),
       t('Grup'), t('Ana küpe'), t('Amaç'), t('Durum'), t('Çıkış tarihi'), t('Son kilo'), t('Notlar'),
     ], [
       for (final a in s.animals)
         [
-          a.tag, Species.label(a.species), a.breed, t(a.sex), a.birthDate ?? '', a.entryDate, a.entryWeight, a.buyPrice,
+          a.tag, a.name, Species.label(a.species), a.breed, t(a.sex), a.birthDate ?? '', a.entryDate, a.entryWeight, a.buyPrice,
           a.groupName, a.motherTag, Purpose.label(a.purpose), AnimalStatus.label(a.status), a.exitDate ?? '', s.lastWeight(a), a.notes,
         ],
     ]);

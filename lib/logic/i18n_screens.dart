@@ -962,4 +962,10 @@ final Map<String, Map<String, String>> screenDict = {
   'İnternet yok: değişiklikler telefonda bekliyor, bağlantı gelince yüklenecek.': _e('No internet: changes are waiting on the phone and will upload when online.', 'Kein Internet: Änderungen warten auf dem Handy und werden später hochgeladen.', 'Sin internet: los cambios esperan en el teléfono y se subirán al conectar.', 'Sem internet: as alterações aguardam no celular e serão enviadas ao conectar.'),
   'İşlem yapılamadı.': _e('The action failed.', 'Aktion fehlgeschlagen.', 'No se pudo completar.', 'Não foi possível concluir.'),
   'Şifre en az 6 karakter olmalı.': _e('Password must be at least 6 characters.', 'Passwort muss mindestens 6 Zeichen haben.', 'La contraseña debe tener al menos 6 caracteres.', 'A senha deve ter pelo menos 6 caracteres.'),
+  'Adı (isteğe bağlı)': _e('Name (optional)', 'Name (optional)', 'Nombre (opcional)', 'Nome (opcional)'),
+  'Örn. Sarıkız': _e('e.g. Daisy', 'z. B. Berta', 'p. ej. Paloma', 'ex.: Mimosa'),
+  'Rastgele ad öner': _e('Suggest a random name', 'Zufälligen Namen vorschlagen', 'Sugerir un nombre al azar', 'Sugerir um nome aleatório'),
+  'Toplu işlem': _e('Bulk actions', 'Sammelaktionen', 'Acciones en bloque', 'Ações em lote'),
+  'Küpe no veya ad ile ara': _e('Search by tag or name', 'Nach Ohrmarke oder Name suchen', 'Buscar por crotal o nombre', 'Buscar por brinco ou nome'),
+  'Adı': _e('Name', 'Name', 'Nombre', 'Nome'),
 };
