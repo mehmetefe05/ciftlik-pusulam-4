@@ -113,6 +113,25 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     if (!mounted) return;
     setState(() => _saving = true);
     final group = _group.text.trim().isEmpty ? 'Grupsuz' : _group.text.trim();
+    var recordMove = true;
+    if (_editing && widget.existing!.groupName != group) {
+      final moved = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(t('Grup değişti')),
+          content: Text(tf('{a} → {b}. Hayvan bugün mü taşındı, yoksa grup yanlış mı girilmişti?', {'a': widget.existing!.groupName, 'b': group})),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Yanlış girilmişti'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(t('Bugün taşındı'))),
+          ],
+        ),
+      );
+      if (moved == null) {
+        setState(() => _saving = false);
+        return;
+      }
+      recordMove = moved;
+    }
     if (_editing) {
       final a = widget.existing!
         ..tag = tag
@@ -133,7 +152,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
         ..inseminationDate = _female && _pregnant == true && _insemination != null ? toIso(_insemination!) : null
         ..milkFat = _female ? _num(_fat) : null
         ..milkProtein = _female ? _num(_protein) : null;
-      await s.updateAnimal(a);
+      await s.updateAnimal(a, recordMove: recordMove);
       if (mounted) Navigator.of(context).pop(a.id);
     } else {
       final id = await s.addAnimal(Animal(

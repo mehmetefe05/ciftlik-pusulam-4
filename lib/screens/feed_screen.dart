@@ -517,8 +517,10 @@ class _RationFormState extends State<_RationForm> {
         const SizedBox(height: 12),
         FilledButton(
           onPressed: () async {
+            // Grubun ilk rasyonu: geçmiş günler için de bu rasyon geçerli sayılır (başlangıç değeri).
+            final first = s.rationOf(widget.group).isEmpty && !s.rationHistory.any((h) => h.groupName == widget.group);
             for (final e in _c.entries) {
-              await s.setRation(widget.group, e.key, parseNum(e.value.text) ?? 0.0);
+              await s.setRation(widget.group, e.key, parseNum(e.value.text) ?? 0.0, date: first ? '0000-01-01' : null);
             }
             if (context.mounted) Navigator.of(context).pop();
           },

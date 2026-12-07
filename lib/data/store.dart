@@ -396,11 +396,12 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
-  Future<void> updateAnimal(Animal a, {String? moveDate}) async {
+  /// [recordMove] false ise grup değişikliği "düzeltme" sayılır, geçiş kaydı tutulmaz.
+  Future<void> updateAnimal(Animal a, {String? moveDate, bool recordMove = true}) async {
     final old = await _db.db.query('animals', columns: ['group_name'], where: 'id = ?', whereArgs: [a.id]);
     final oldGroup = old.isEmpty ? null : old.first['group_name'] as String?;
     await _db.update('animals', a.toMap());
-    if (oldGroup != null && oldGroup != a.groupName) {
+    if (recordMove && oldGroup != null && oldGroup != a.groupName) {
       await _db.insert('group_moves',
           GroupMove(animalId: a.id!, date: moveDate ?? toIso(today()), fromGroup: oldGroup, toGroup: a.groupName).toMap());
     }
