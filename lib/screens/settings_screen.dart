@@ -9,6 +9,8 @@ import '../logic/notifications.dart';
 import '../logic/online.dart';
 import '../logic/premium.dart';
 import 'premium_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../logic/monetization_config.dart';
 import '../logic/region.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -247,9 +249,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
             child: Text(t('Tüm verileri sil ve baştan başla')),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
+          TextButton.icon(
+            onPressed: () => launchUrl(Uri.parse(MonetConfig.privacyUrl), mode: LaunchMode.externalApplication),
+            icon: const Icon(Icons.privacy_tip_outlined),
+            label: Text(t('Gizlilik politikası')),
+          ),
+          const SizedBox(height: 12),
           Text(
-            'Çiftlik Pusulam 0.5\n'
+            'Çiftlik Pusulam 0.6\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
           ),

@@ -30,6 +30,8 @@ class AppCard extends StatelessWidget {
     final radius = BorderRadius.circular(16);
     return Material(
       color: color,
+      elevation: 1,
+      shadowColor: const Color(0x1F2B2A26),
       shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: borderColor, width: borderWidth)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -51,6 +53,12 @@ class SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: 6, bottom: 2),
       child: Row(
         children: [
+          Container(
+            width: 4,
+            height: 18,
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(color: C.gold, borderRadius: BorderRadius.circular(2)),
+          ),
           Expanded(child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
           if (trailing != null) trailing!,
         ],

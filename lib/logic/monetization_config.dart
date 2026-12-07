@@ -19,6 +19,9 @@ class MonetConfig {
   /// Ücretsiz sürümde en çok kaç aktif hayvan.
   static const freeAnimalLimit = 25;
 
+  /// Gizlilik politikası (GitHub Pages: depo Ayarlar › Pages › main /docs).
+  static const privacyUrl = 'https://mehmetefe05.github.io/ciftlik-pusulam-4/gizlilik.html';
+
   /// Ödüllü reklam izlenince kilitli bölüm kaç saat açık kalır.
   static const rewardHours = 24;
 }

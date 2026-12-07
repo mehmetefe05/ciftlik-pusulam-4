@@ -56,6 +56,12 @@ if "com.google.android.gms.ads.APPLICATION_ID" not in text:
     meta = f'<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{ADMOB_APP_ID}"/>'
     text = re.sub(r"(<application[^>]*>)", lambda m: m.group(1) + "\n        " + meta, text, count=1)
 
+# Bağlantı açabilmek için (gizlilik politikası) Android 11+ paket görünürlüğü
+if 'android:scheme="https"' not in text:
+    q = ('<queries>\n        <intent>\n            <action android:name="android.intent.action.VIEW"/>\n'
+         '            <data android:scheme="https"/>\n        </intent>\n    </queries>\n')
+    text = text.replace("</manifest>", "    " + q + "</manifest>", 1)
+
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 

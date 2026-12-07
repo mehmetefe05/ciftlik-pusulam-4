@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Renkler prototiple aynı: koyu yeşil, krem zemin, toprak tonları.
 class C {
@@ -54,7 +55,33 @@ ThemeData buildTheme() {
       elevation: 0,
       centerTitle: false,
       titleTextStyle: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: C.cream),
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: C.green,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: C.paper,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      titleTextStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: C.ink),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: C.paper,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+    ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      labelStyle: const TextStyle(fontWeight: FontWeight.w700, color: C.ink2),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? C.cream : null),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? C.green : null),
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(color: C.green),
+    listTileTheme: const ListTileThemeData(iconColor: C.green),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
@@ -90,7 +117,12 @@ ThemeData buildTheme() {
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
       ),
     ),
-    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating, backgroundColor: C.green),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: C.greenDark,
+      contentTextStyle: const TextStyle(fontSize: 14.5, color: C.cream, fontWeight: FontWeight.w600),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
     dividerTheme: const DividerThemeData(color: C.line, thickness: 1, space: 1),
   );
 }
