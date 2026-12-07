@@ -15,21 +15,9 @@ class Ads {
 
   /// Onay formunu (gerekirse) gösterir ve reklam SDK'sını başlatır. Hata olursa reklamsız devam edilir.
   static Future<void> init() async {
+    // DENEME B: onay formu (UMP) yok; SDK açılıştan 5 sn sonra başlatılır.
     try {
-      final done = Completer<void>();
-      ConsentInformation.instance.requestConsentInfoUpdate(
-        ConsentRequestParameters(),
-        () {
-          ConsentForm.loadAndShowConsentFormIfRequired((_) {
-            if (!done.isCompleted) done.complete();
-          });
-        },
-        (_) {
-          if (!done.isCompleted) done.complete();
-        },
-      );
-      await done.future.timeout(const Duration(seconds: 15), onTimeout: () {});
-      if (!await ConsentInformation.instance.canRequestAds()) return;
+      await Future<void>.delayed(const Duration(seconds: 5));
       await MobileAds.instance.initialize();
       ready = true;
       readyNotifier.value = true;

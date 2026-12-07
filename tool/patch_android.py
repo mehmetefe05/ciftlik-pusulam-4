@@ -58,6 +58,14 @@ if "google_mobile_ads" in pubspec and "com.google.android.gms.ads.APPLICATION_ID
     text = re.sub(r"(<application[^>]*>)", lambda m: m.group(1) + "\n        " + meta, text, count=1)
     print("AdMob kimligi eklendi.")
 
+# DENEME B: reklam SDK'sının uygulama açılırken kendi kendine başlamasını engelle (çökme açılış sağlayıcısında mı?)
+if "google_mobile_ads" in pubspec and "MobileAdsInitProvider" not in text:
+    if "xmlns:tools" not in text:
+        text = text.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+    prov = '<provider android:name="com.google.android.gms.ads.MobileAdsInitProvider" android:authorities="${applicationId}.mobileadsinitprovider" tools:node="remove"/>'
+    text = text.replace("</application>", "    " + prov + "\n    </application>", 1)
+    print("MobileAdsInitProvider kaldirildi.")
+
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 
