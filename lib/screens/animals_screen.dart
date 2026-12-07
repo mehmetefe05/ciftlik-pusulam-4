@@ -10,6 +10,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'animal_detail_screen.dart';
 import 'animal_form_screen.dart';
+import 'tools_screen.dart';
 
 class AnimalsScreen extends StatefulWidget {
   const AnimalsScreen({super.key});
@@ -69,6 +70,13 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
             Text(tf('{a} aktif · {b} arşivde', {'a': active, 'b': archived}), style: const TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: t('Toplu işlemler ve raporlar'),
+            icon: const Icon(Icons.dashboard_customize_outlined),
+            onPressed: () => showToolsSheet(context),
+          ),
+        ],
       ),
       body: Column(
         children: [

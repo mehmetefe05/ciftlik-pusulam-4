@@ -493,6 +493,33 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
+  /// Toplu tartım: hayvan kimliği -> kg, hepsi aynı tarihte. Tek seferde kaydeder.
+  Future<void> addWeighings(Map<int, double> kgById, String date, {String note = ''}) async {
+    for (final e in kgById.entries) {
+      if (e.value <= 0) continue;
+      await _db.insert('weighings', Weighing(animalId: e.key, date: date, kg: e.value, note: note).toMap());
+    }
+    await _reload();
+  }
+
+  /// Birden fazla hayvanı tek seferde ekler. Küpesi zaten kayıtlı olanları atlar; eklenen sayısını döndürür.
+  Future<int> addAnimals(List<Animal> list) async {
+    var n = 0;
+    final seen = <String>{for (final a in animals) a.tag.toUpperCase()};
+    for (final a in list) {
+      a.tag = a.tag.trim().toUpperCase();
+      if (a.tag.isEmpty || seen.contains(a.tag)) continue;
+      seen.add(a.tag);
+      final id = await _db.insert('animals', a.toMap());
+      if (a.entryWeight != null && a.entryWeight! > 0) {
+        await _db.insert('weighings', Weighing(animalId: id, date: a.entryDate, kg: a.entryWeight!, note: 'Giriş tartımı').toMap());
+      }
+      n++;
+    }
+    await _reload();
+    return n;
+  }
+
   Future<void> deleteWeighing(Weighing w) async {
     await _db.delete('weighings', w.id!);
     await _reload();

@@ -8,6 +8,7 @@ import '../logic/format.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'tools_screen.dart';
 
 class WeightScreen extends StatefulWidget {
   final int? initialAnimalId;
@@ -52,6 +53,13 @@ class _WeightScreenState extends State<WeightScreen> {
             Text(t('Kim ne kadar kilo aldı?'), style: TextStyle(fontSize: 13, color: C.mint, fontWeight: FontWeight.w500)),
           ],
         ),
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BulkWeighScreen())),
+            icon: const Icon(Icons.playlist_add, color: C.cream),
+            label: Text(t('Toplu tartım'), style: const TextStyle(color: C.cream, fontWeight: FontWeight.w700)),
+          ),
+        ],
       ),
       body: active.isEmpty
           ? Center(

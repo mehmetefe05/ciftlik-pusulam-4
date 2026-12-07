@@ -17,6 +17,7 @@ import 'health_screen.dart';
 import 'milk_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
+import '../logic/reports.dart';
 
 class AnimalDetailScreen extends StatefulWidget {
   final int animalId;
@@ -40,6 +41,17 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
       appBar: AppBar(
         title: Text(t('Hayvan Detayı')),
         actions: [
+          IconButton(
+            tooltip: t('Hayvan karnesi (PDF)'),
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: () async {
+              try {
+                await Reports.animalCard(StoreScope.read(context), a);
+              } catch (_) {
+                if (context.mounted) showSnack(context, t('Dosya hazırlanamadı.'));
+              }
+            },
+          ),
           IconButton(
             tooltip: t('Düzenle'),
             icon: const Icon(Icons.edit_outlined),
