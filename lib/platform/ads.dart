@@ -15,6 +15,8 @@ class Ads {
 
   /// Onay formunu (gerekirse) gösterir ve reklam SDK'sını başlatır. Hata olursa reklamsız devam edilir.
   static Future<void> init() async {
+    return; // DENEME A: paket var ama hiç başlatılmıyor (çökme paketin varlığından mı?)
+    // ignore: dead_code
     try {
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
