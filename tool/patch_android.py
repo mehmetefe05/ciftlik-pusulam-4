@@ -61,10 +61,10 @@ if "google_mobile_ads" in pubspec and "com.google.android.gms.ads.APPLICATION_ID
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 
-# Satın alma paketi varsa (sadece deneme-odeme dalı): sürüm derlemesindeki "lintVital" kontrolü
-# in_app_purchase_android ile Java 17'de çöküyor; uygulamayı etkilemez, kapatılır.
+# Satın alma / reklam paketi varsa (deneme dalları): sürüm derlemesindeki "lintVital" kontrolü
+# bu eklentilerle Java 17'de çöküyor; uygulamayı etkilemez, kapatılır.
 root_gradle = pathlib.Path("android/build.gradle.kts")
-if "in_app_purchase" in pubspec and root_gradle.exists():
+if ("in_app_purchase" in pubspec or "google_mobile_ads" in pubspec) and root_gradle.exists():
     rg = root_gradle.read_text(encoding="utf-8")
     if "lintVital" not in rg:
         rg += '\nsubprojects {\n    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }\n}\n'

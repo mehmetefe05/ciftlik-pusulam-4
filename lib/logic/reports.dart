@@ -208,13 +208,13 @@ class Reports {
       doc.addPage(pw.Page(
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(18),
-        build: (ctx) => pw.GridView(
-          crossAxisCount: 3,
-          childAspectRatio: 0.62,
+        build: (ctx) => pw.Wrap(
           children: [
             for (final a in page)
               pw.Container(
-                margin: const pw.EdgeInsets.all(3),
+                width: 181,
+                height: 96,
+                margin: const pw.EdgeInsets.all(1.5),
                 padding: const pw.EdgeInsets.all(5),
                 decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey500, width: 0.5)),
                 child: pw.Row(children: [
