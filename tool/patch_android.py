@@ -62,6 +62,89 @@ if 'android:scheme="https"' not in text:
          '            <data android:scheme="https"/>\n        </intent>\n    </queries>\n')
     text = text.replace("</manifest>", "    " + q + "</manifest>", 1)
 
+# Çökme raporu: uygulama açılırken Java/Kotlin tarafında çökerse hata metnini ayrı bir ekranda gösterir.
+pkg_dir = pathlib.Path("android/app/src/main/kotlin/com/ciftlikpusulam/ciftlik_pusulam")
+pkg_dir.mkdir(parents=True, exist_ok=True)
+(pkg_dir / "CrashApp.kt").write_text("""package com.ciftlikpusulam.ciftlik_pusulam
+
+import android.app.Application
+import android.content.Context
+import android.content.Intent
+import java.io.File
+import java.io.PrintWriter
+import java.io.StringWriter
+
+/** Yakalanmayan hatayı dosyaya yazar ve hata ekranını (ayrı süreçte) açar. */
+class CrashApp : Application() {
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        if (isCrashProcess()) return
+        Thread.setDefaultUncaughtExceptionHandler { _, e ->
+            try {
+                val sw = StringWriter()
+                e.printStackTrace(PrintWriter(sw))
+                val text = sw.toString()
+                File(base.filesDir, "son_cokme.txt").writeText(text)
+                val i = Intent(base, CrashActivity::class.java)
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                i.putExtra("trace", text.take(60000))
+                base.startActivity(i)
+            } catch (_: Throwable) {
+            }
+            android.os.Process.killProcess(android.os.Process.myPid())
+            System.exit(10)
+        }
+    }
+
+    private fun isCrashProcess(): Boolean = try {
+        File("/proc/self/cmdline").readText().trim { it <= ' ' || it == '\\u0000' }.endsWith(":crash")
+    } catch (_: Throwable) {
+        false
+    }
+}
+""", encoding="utf-8")
+(pkg_dir / "CrashActivity.kt").write_text("""package com.ciftlikpusulam.ciftlik_pusulam
+
+import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.Bundle
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+
+/** Çökme ekranı: hata metnini gösterir, kopyalanabilir. */
+class CrashActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val trace = intent.getStringExtra("trace") ?: ""
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad * 2, pad, pad) }
+        root.addView(TextView(this).apply {
+            text = "Uygulama bir hata nedeniyle kapandı.\\nLütfen 'Hatayı kopyala'ya basıp metni geliştiriciye gönderin."
+            textSize = 17f
+        })
+        root.addView(Button(this).apply {
+            text = "Hatayı kopyala"
+            setOnClickListener {
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("hata", trace))
+                Toast.makeText(this@CrashActivity, "Kopyalandı", Toast.LENGTH_SHORT).show()
+            }
+        })
+        val tv = TextView(this).apply { text = trace; textSize = 11f; setTextIsSelectable(true) }
+        root.addView(ScrollView(this).apply { addView(tv) }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+    }
+}
+""", encoding="utf-8")
+text = text.replace('android:name="${applicationName}"', 'android:name=".CrashApp"', 1)
+if "CrashActivity" not in text:
+    text = text.replace("</application>", '    <activity android:name=".CrashActivity" android:process=":crash" android:exported="false" android:theme="@android:style/Theme.Material.Light"/>\n    </application>', 1)
+
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 
