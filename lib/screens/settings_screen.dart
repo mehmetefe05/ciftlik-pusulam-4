@@ -10,6 +10,7 @@ import '../logic/online.dart';
 import '../logic/premium.dart';
 import '../logic/region.dart';
 import 'premium_screen.dart';
+import 'cloud_screen.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -111,6 +112,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               );
             },
           ),
+          const SizedBox(height: 20),
+          SectionTitle(t('Ortak hesap')),
+          const SizedBox(height: 6),
+          const CloudCard(),
           const SizedBox(height: 20),
           SectionTitle(t('Bölge ve dil')),
           const SizedBox(height: 6),

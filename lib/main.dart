@@ -1,7 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'cloud/cloud.dart';
+import 'data/database.dart';
 import 'data/store.dart';
+import 'logic/i18n.dart';
 import 'logic/premium.dart';
 import 'logic/region.dart';
 import 'platform/ads.dart';
@@ -9,8 +14,21 @@ import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'ui/theme.dart';
 
+/// Uygulamanın her yerinden kısa bilgi göstermek için.
+final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Ortak çiftlikte "sadece görüntüleme" yetkisi olan kişi kayıt değiştirmeye çalışırsa uygulama çökmesin, uyarsın.
+  PlatformDispatcher.instance.onError = (error, stack) {
+    if (error is ReadOnlyException) {
+      messengerKey.currentState
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(t('Sadece görüntüleme yetkiniz var; kayıt değiştiremezsiniz.'))));
+      return true;
+    }
+    return false;
+  };
   final store = AppStore();
   Object? startupError;
   try {
@@ -25,6 +43,12 @@ Future<void> main() async {
       try {
         await Premium.instance.init(store);
       } catch (_) {}
+      // Ortak çiftliğe bağlıysa bulut eşitlemesini başlat
+      if ((store.settings['farm_id'] ?? '').isNotEmpty) {
+        try {
+          await CloudService.instance.init(store);
+        } catch (_) {}
+      }
       await Future<void>.delayed(const Duration(seconds: 2));
       try {
         await Ads.init();
@@ -49,6 +73,7 @@ class CiftlikPusulamApp extends StatelessWidget {
           return MaterialApp(
             title: 'Çiftlik Pusulam',
             debugShowCheckedModeBanner: false,
+            scaffoldMessengerKey: messengerKey,
             theme: buildTheme(),
             locale: Region.current.locale,
             supportedLocales: [for (final r in Region.all) r.locale],
