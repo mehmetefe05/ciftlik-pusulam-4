@@ -583,3 +583,66 @@ class ReproEvent {
         note: (m['note'] ?? '') as String,
       );
 }
+
+/// Tarihli fiyat: yem fiyatı (kind='feed', ref=yem kimliği) veya süt fiyatı (kind='milk', ref=tür).
+/// O tarihten bir sonraki kayda kadar geçerlidir. '0000-01-01' tarihi "kayıt öncesinden beri" demektir.
+class PriceEntry {
+  int? id;
+  String kind;
+  String ref;
+  String date;
+  double value;
+  PriceEntry({this.id, required this.kind, required this.ref, required this.date, required this.value});
+
+  Map<String, Object?> toMap() => {'id': id, 'kind': kind, 'ref': ref, 'date': date, 'value': value};
+
+  factory PriceEntry.fromMap(Map<String, Object?> m) => PriceEntry(
+        id: m['id'] as int?,
+        kind: m['kind'] as String,
+        ref: (m['ref'] ?? '') as String,
+        date: m['date'] as String,
+        value: _d(m['value']),
+      );
+}
+
+/// Rasyon değişikliği: o tarihten itibaren grubun hayvan başı günlük [kgPerHead] miktarı (0 = rasyondan çıkarıldı).
+class RationChange {
+  int? id;
+  String date;
+  String groupName;
+  int feedId;
+  double kgPerHead;
+  RationChange({this.id, required this.date, required this.groupName, required this.feedId, required this.kgPerHead});
+
+  Map<String, Object?> toMap() =>
+      {'id': id, 'date': date, 'group_name': groupName, 'feed_id': feedId, 'kg_per_head': kgPerHead};
+
+  factory RationChange.fromMap(Map<String, Object?> m) => RationChange(
+        id: m['id'] as int?,
+        date: m['date'] as String,
+        groupName: (m['group_name'] ?? '') as String,
+        feedId: m['feed_id'] as int,
+        kgPerHead: _d(m['kg_per_head']),
+      );
+}
+
+/// Hayvanın bir gruptan diğerine geçişi.
+class GroupMove {
+  int? id;
+  int animalId;
+  String date;
+  String fromGroup;
+  String toGroup;
+  GroupMove({this.id, required this.animalId, required this.date, required this.fromGroup, required this.toGroup});
+
+  Map<String, Object?> toMap() =>
+      {'id': id, 'animal_id': animalId, 'date': date, 'from_group': fromGroup, 'to_group': toGroup};
+
+  factory GroupMove.fromMap(Map<String, Object?> m) => GroupMove(
+        id: m['id'] as int?,
+        animalId: m['animal_id'] as int,
+        date: m['date'] as String,
+        fromGroup: (m['from_group'] ?? '') as String,
+        toGroup: (m['to_group'] ?? '') as String,
+      );
+}

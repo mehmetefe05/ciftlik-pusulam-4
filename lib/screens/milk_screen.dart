@@ -453,8 +453,8 @@ class _MilkProfitState extends State<_MilkProfit> {
     final days = _period;
     final from = now.subtract(Duration(days: days - 1));
     final liters = s.litersBetween(sp, from, now);
-    final price = parseNum(_price.text) ?? 0.0;
-    final revenue = liters * price;
+    final revenue = s.milkRevenueBetween(sp, from, now);
+    final history = s.priceEntries('milk', sp).where((e) => e.date != '0000-01-01').toList();
     final feed = s.milkFeedCost(sp, days);
     final other = parseNum(_other.text) ?? 0.0;
     final iofc = revenue - feed;
@@ -488,7 +488,7 @@ class _MilkProfitState extends State<_MilkProfit> {
                       onChanged: (v) {
                         setState(() {});
                         final n = parseNum(v);
-                        if (n != null && n > 0) s.setSetting('milkPrice_$sp', n.toString());
+                        if (n != null && n > 0) s.setMilkPrice(sp, n);
                       },
                     ),
                   ),
@@ -510,6 +510,17 @@ class _MilkProfitState extends State<_MilkProfit> {
                     ? (Region.current.code == 'TR' && Region.milk == 24.30 ? t('İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.') : tf('İnek sütü için varsayılan: bölgenizin yakın tarihli ortalama üretici fiyatı ({p}/litre). Kendi aldığınız fiyatı yazın.', {'p': fmtMoneyExact(Region.milk ?? 0)}))
                     : tf('{sp} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.', {'sp': Species.label(sp)}),
                 style: const TextStyle(fontSize: 12, color: C.muted),
+              ),
+              const SizedBox(height: 4),
+              Text(t('Fiyat değişince yeni fiyat bugünden geçerli olur; geçmiş günlerin geliri o günkü fiyatla kalır.'),
+                  style: const TextStyle(fontSize: 12, color: C.muted)),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => _priceHistory(context, sp),
+                  icon: const Icon(Icons.history, size: 20),
+                  label: Text(history.isEmpty ? t('Fiyat geçmişi') : tf('Fiyat geçmişi ({n})', {'n': history.length})),
+                ),
               ),
             ],
           ),
@@ -553,9 +564,90 @@ class _MilkProfitState extends State<_MilkProfit> {
         ),
         const SizedBox(height: 10),
         Text(
-          t('Yem gideri, süt kaydı olan grupların rasyonu × gruptaki dişi hayvan sayısı × gün ile hesaplanır. Kuru dönemdeki hayvanlar aynı gruptaysa gider olduğundan yüksek çıkabilir; onları ayrı gruba alın.'),
+          t('Yem gideri, süt kaydı olan gruplardaki dişilerin yemleme kayıtlarından (kayıt yoksa o günkü rasyondan tahmini) hesaplanır. Kuru dönemdeki hayvanlar aynı gruptaysa gider olduğundan yüksek çıkabilir; onları ayrı gruba alın.'),
           
           style: TextStyle(fontSize: 12, color: C.muted),
+        ),
+      ],
+    );
+  }
+}
+
+/// Süt fiyatı geçmişi: tarihli fiyat ekleme ve silme.
+Future<void> _priceHistory(BuildContext context, String species) =>
+    showAppSheet<void>(context, title: tf('{sp} süt fiyatı geçmişi', {'sp': Species.label(species)}), builder: (_) => _PriceHistory(species: species));
+
+class _PriceHistory extends StatefulWidget {
+  final String species;
+  const _PriceHistory({required this.species});
+
+  @override
+  State<_PriceHistory> createState() => _PriceHistoryState();
+}
+
+class _PriceHistoryState extends State<_PriceHistory> {
+  DateTime _date = today();
+  final _price = TextEditingController();
+
+  @override
+  void dispose() {
+    _price.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = StoreScope.of(context);
+    final list = s.priceEntries('milk', widget.species).reversed.toList();
+    final cur = Region.current.currency;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(t('Her fiyat, girildiği tarihten bir sonraki fiyata kadar geçerlidir. Süt geliri her gün o günkü fiyatla hesaplanır.'),
+            style: const TextStyle(fontSize: 13, color: C.muted)),
+        const SizedBox(height: 10),
+        if (list.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(t('Henüz tarihli fiyat yok; bütün günler şu anki fiyatla hesaplanıyor.'), style: const TextStyle(color: C.muted)),
+          ),
+        for (final e in list)
+          Row(
+            children: [
+              Expanded(
+                child: Text(e.date == '0000-01-01' ? t('Başlangıçtan beri') : fmtIsoDate(e.date),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+              ),
+              Text('${fmtNum(e.value, decimals: 2)} $cur/lt', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              IconButton(
+                tooltip: t('Sil'),
+                onPressed: () => s.deletePriceEntry(e),
+                icon: const Icon(Icons.delete_outline, color: C.red),
+              ),
+            ],
+          ),
+        const Divider(height: 24),
+        Text(t('Tarihli fiyat ekle'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+                child: DateField(label: t('Geçerli olduğu tarih'), value: _date, lastDate: today(), onChanged: (d) => setState(() => _date = d ?? _date))),
+            const SizedBox(width: 10),
+            Expanded(child: Field(label: tf('Fiyat ({cur}/litre)', {'cur': cur}), controller: _price, number: true)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: () async {
+            final p = parseNum(_price.text);
+            if (p == null || p <= 0) return;
+            await s.setMilkPrice(widget.species, p, date: toIso(_date));
+            _price.clear();
+            if (mounted) setState(() {});
+          },
+          child: Text(t('Ekle')),
         ),
       ],
     );

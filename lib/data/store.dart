@@ -38,6 +38,9 @@ class AppStore extends ChangeNotifier {
   List<TaskItem> tasks = [];
   List<MilkRecord> milk = [];
   List<ReproEvent> repro = [];
+  List<PriceEntry> priceHistory = [];
+  List<RationChange> rationHistory = [];
+  List<GroupMove> groupMoves = [];
   Map<String, String> settings = {};
 
   Future<void> init() async {
@@ -65,6 +68,10 @@ class AppStore extends ChangeNotifier {
     tasks = (await _db.all('tasks', orderBy: 'id DESC')).map(TaskItem.fromMap).toList();
     milk = (await _db.all('milk_records', orderBy: 'date, id')).map(MilkRecord.fromMap).toList();
     repro = (await _db.all('repro_events', orderBy: 'date, id')).map(ReproEvent.fromMap).toList();
+    priceHistory = (await _db.all('price_history', orderBy: 'date, id')).map(PriceEntry.fromMap).toList();
+    rationHistory = (await _db.all('ration_history', orderBy: 'date, id')).map(RationChange.fromMap).toList();
+    groupMoves = (await _db.all('group_moves', orderBy: 'date, id')).map(GroupMove.fromMap).toList();
+    _clearCostCache();
     settings = {
       for (final r in await _db.all('settings')) r['key'] as String: r['value'] as String,
     };
@@ -147,6 +154,10 @@ class AppStore extends ChangeNotifier {
       e.amount = c(e.amount);
       await _db.update('expenses', e.toMap());
     }
+    for (final p in priceHistory) {
+      p.value = c(p.value);
+      await _db.update('price_history', p.toMap());
+    }
     await _reload();
   }
 
@@ -170,6 +181,66 @@ class AppStore extends ChangeNotifier {
   double milkPrice(String species) =>
       settingNum('milkPrice_$species') ?? (species == Species.sigir ? (Region.milk ?? 0) : 0);
 
+  /// [iso] tarihindeki süt fiyatı: o tarihte geçerli olan kayıtlı fiyat; kayıt yoksa bugünkü fiyat.
+  double milkPriceAt(String species, String iso) => _priceAt('milk', species, iso) ?? milkPrice(species);
+
+  /// Süt fiyatını [date] tarihinden (varsayılan bugün) itibaren geçerli olarak kaydeder. Geçmiş gelir eski fiyatla kalır.
+  Future<void> setMilkPrice(String species, double price, {String? date}) async {
+    final d = date ?? toIso(today());
+    await _recordPrice('milk', species, d, price, oldValue: milkPrice(species));
+    if (d.compareTo(toIso(today())) <= 0) {
+      // Bugün geçerli olan fiyat ayarı: en son tarihli kayıt
+      final cur = _priceAt('milk', species, toIso(today())) ?? price;
+      await _db.setSetting('milkPrice_$species', cur.toString());
+      settings['milkPrice_$species'] = cur.toString();
+    }
+    await _reload();
+  }
+
+  List<PriceEntry> priceEntries(String kind, String ref) =>
+      priceHistory.where((p) => p.kind == kind && p.ref == ref).toList()..sort((a, b) => a.date.compareTo(b.date));
+
+  Future<void> deletePriceEntry(PriceEntry p) async {
+    await _db.delete('price_history', p.id!);
+    await _reload();
+    if (p.kind == 'milk') {
+      final cur = _priceAt('milk', p.ref, toIso(today()));
+      if (cur != null) {
+        await _db.setSetting('milkPrice_${p.ref}', cur.toString());
+        settings['milkPrice_${p.ref}'] = cur.toString();
+      }
+      notifyListeners();
+    }
+  }
+
+  /// Fiyat kaydı ekler. Bu fiyat için hiç kayıt yoksa önce eski fiyatı "baştan beri" olarak yazar,
+  /// böylece geçmiş günler eski fiyatla hesaplanır. Aynı gün kaydı varsa üzerine yazar.
+  Future<void> _recordPrice(String kind, String ref, String date, double value, {double? oldValue}) async {
+    final rows = priceEntries(kind, ref);
+    if (rows.isEmpty && oldValue != null && oldValue > 0 && date != '0000-01-01') {
+      await _db.insert('price_history', PriceEntry(kind: kind, ref: ref, date: '0000-01-01', value: oldValue).toMap());
+    }
+    final same = rows.where((r) => r.date == date).toList();
+    if (same.isNotEmpty) {
+      same.first.value = value;
+      await _db.update('price_history', same.first.toMap());
+    } else {
+      await _db.insert('price_history', PriceEntry(kind: kind, ref: ref, date: date, value: value).toMap());
+    }
+  }
+
+  /// Kayıtlı fiyatlardan [iso] tarihinde geçerli olan; kayıt yoksa null.
+  /// İlk kayıttan önceki günler için ilk kayıt kullanılır.
+  double? _priceAt(String kind, String ref, String iso) {
+    PriceEntry? first, best;
+    for (final p in priceHistory) {
+      if (p.kind != kind || p.ref != ref) continue;
+      first ??= p;
+      if (p.date.compareTo(iso) <= 0) best = p; // liste tarihe göre sıralı
+    }
+    return (best ?? first)?.value;
+  }
+
   Future<void> setSetting(String key, String value) async {
     if (key == 'region' && value != settings['region']) {
       Region.set(value);
@@ -178,6 +249,9 @@ class AppStore extends ChangeNotifier {
         await _db.setSetting(k, '');
         settings.remove(k);
       }
+      await _db.db.delete('price_history', where: 'kind = ?', whereArgs: ['milk']);
+      priceHistory.removeWhere((p) => p.kind == 'milk');
+      _clearCostCache();
     }
     await _db.setSetting(key, value);
     settings[key] = value;
@@ -322,9 +396,43 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
-  Future<void> updateAnimal(Animal a) async {
+  Future<void> updateAnimal(Animal a, {String? moveDate}) async {
+    final old = await _db.db.query('animals', columns: ['group_name'], where: 'id = ?', whereArgs: [a.id]);
+    final oldGroup = old.isEmpty ? null : old.first['group_name'] as String?;
     await _db.update('animals', a.toMap());
+    if (oldGroup != null && oldGroup != a.groupName) {
+      await _db.insert('group_moves',
+          GroupMove(animalId: a.id!, date: moveDate ?? toIso(today()), fromGroup: oldGroup, toGroup: a.groupName).toMap());
+    }
     await _reload();
+  }
+
+  /// Birden fazla hayvanı başka gruba taşır (geçiş tarihi kaydedilir).
+  Future<void> moveAnimals(List<Animal> list, String group, {String? date}) async {
+    final d = date ?? toIso(today());
+    for (final a in list) {
+      if (a.groupName == group) continue;
+      await _db.insert('group_moves', GroupMove(animalId: a.id!, date: d, fromGroup: a.groupName, toGroup: group).toMap());
+      a.groupName = group;
+      await _db.update('animals', a.toMap());
+    }
+    await _reload();
+  }
+
+  List<GroupMove> movesOf(int animalId) => groupMoves.where((m) => m.animalId == animalId).toList();
+
+  /// Hayvanın [iso] tarihindeki grubu (grup geçiş kayıtlarına göre).
+  String groupAt(Animal a, String iso) {
+    final list = _movesByAnimal[a.id];
+    if (list == null || list.isEmpty) return a.groupName;
+    GroupMove? first, best;
+    for (final m in list) {
+      first ??= m;
+      if (m.date.compareTo(iso) <= 0) best = m;
+    }
+    if (best != null) return best.toGroup;
+    if (first != null) return first.fromGroup;
+    return a.groupName;
   }
 
   Future<void> exitAnimal(
@@ -414,10 +522,25 @@ class AppStore extends ChangeNotifier {
   double rationCostPerHead(String g) =>
       rationOf(g).fold(0.0, (s, r) => s + r.kgPerHead * (feedById(r.feedId)?.pricePerKg ?? 0.0));
 
-  Future<void> setRation(String g, int feedId, double kgPerHead) async {
+  Future<void> setRation(String g, int feedId, double kgPerHead, {String? date}) async {
     RationItem? existing;
     for (final r in rations) {
       if (r.groupName == g && r.feedId == feedId) existing = r;
+    }
+    final oldKg = existing?.kgPerHead ?? 0.0;
+    if ((oldKg - math.max(0.0, kgPerHead)).abs() > 1e-9) {
+      final d = date ?? toIso(today());
+      final hist = rationHistory.where((h) => h.groupName == g && h.feedId == feedId).toList();
+      if (hist.isEmpty && oldKg > 0) {
+        await _db.insert('ration_history', RationChange(date: '0000-01-01', groupName: g, feedId: feedId, kgPerHead: oldKg).toMap());
+      }
+      final same = hist.where((h) => h.date == d).toList();
+      if (same.isNotEmpty) {
+        same.first.kgPerHead = math.max(0.0, kgPerHead);
+        await _db.update('ration_history', same.first.toMap());
+      } else {
+        await _db.insert('ration_history', RationChange(date: d, groupName: g, feedId: feedId, kgPerHead: math.max(0.0, kgPerHead)).toMap());
+      }
     }
     if (kgPerHead <= 0) {
       if (existing != null) await _db.delete('ration_items', existing.id!);
@@ -454,12 +577,139 @@ class AppStore extends ChangeNotifier {
     return total;
   }
 
-  /// Rasyona göre bu hayvanın çiftlikteki süresince yediği yemin tahmini tutarı.
-  double estimatedFeedCost(Animal a) {
-    final end = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
-    final days = math.max(0, daysBetween(fromIso(a.entryDate), end));
-    return rationCostPerHead(a.groupName) * days;
+  /// Bu hayvanın çiftlikteki süresince yediği yemin tutarı (yemleme kayıtları + kaydı olmayan günlerde rasyon tahmini).
+  double estimatedFeedCost(Animal a) => feedCostOf(a).total;
+
+  // ---------------------------------------------------------------- Yem maliyeti (tarihli)
+  final Map<String, double> _costCache = {};
+  final Map<String, int> _headCache = {};
+  Map<String, double> _groupLogCost = {};
+  Map<String, double> _animalLogCost = {};
+  Set<String> _loggedGroups = {};
+  Map<int, List<GroupMove>> _movesByAnimal = {};
+  final Map<int, FeedCost> _lifeCost = {};
+
+  void _clearCostCache() {
+    _costCache.clear();
+    _headCache.clear();
+    _lifeCost.clear();
+    _movesByAnimal = {};
+    for (final m in groupMoves) {
+      _movesByAnimal.putIfAbsent(m.animalId, () => []).add(m);
+    }
+    _groupLogCost = {};
+    _animalLogCost = {};
+    _loggedGroups = {};
+    for (final l in feedLogs) {
+      if (l.animalId == null) {
+        final k = '${l.groupName}|${l.date}';
+        _groupLogCost[k] = (_groupLogCost[k] ?? 0) + l.cost;
+        _loggedGroups.add(l.groupName);
+      } else {
+        final k = '${l.animalId}|${l.date}';
+        _animalLogCost[k] = (_animalLogCost[k] ?? 0) + l.cost;
+      }
+    }
   }
+
+  /// Yemin [iso] tarihindeki kg fiyatı (fiyat geçmişine göre).
+  double feedPriceAt(Feed f, String iso) => _priceAt('feed', '${f.id}', iso) ?? f.pricePerKg;
+
+  /// Grubun [iso] tarihindeki hayvan başı rasyonu: yem kimliği -> kg.
+  Map<int, double> rationAt(String g, String iso) {
+    final out = <int, double>{};
+    final withHistory = <int>{};
+    for (final h in rationHistory) {
+      if (h.groupName != g) continue;
+      withHistory.add(h.feedId);
+      if (h.date.compareTo(iso) <= 0) out[h.feedId] = h.kgPerHead; // tarihe göre sıralı: sonuncusu geçerli
+    }
+    for (final r in rations) {
+      if (r.groupName == g && !withHistory.contains(r.feedId)) out[r.feedId] = r.kgPerHead;
+    }
+    out.removeWhere((id, kg) => kg <= 0 || feedById(id) == null);
+    return out;
+  }
+
+  /// Grubun [iso] günündeki hayvan başı rasyon maliyeti (o günkü rasyon ve fiyatlarla).
+  double rationCostAt(String g, String iso) => _costCache.putIfAbsent('$g|$iso', () {
+        var t = 0.0;
+        rationAt(g, iso).forEach((id, kg) => t += kg * feedPriceAt(feedById(id)!, iso));
+        return t;
+      });
+
+  /// [iso] gününde çiftlikte olan ve o gün [g] grubunda bulunan hayvan sayısı.
+  int headcountAt(String g, String iso) => _headCache.putIfAbsent('$g|$iso', () {
+        var n = 0;
+        for (final a in animals) {
+          if (a.entryDate.compareTo(iso) > 0) continue;
+          if (!a.isActive && a.exitDate != null && a.exitDate!.compareTo(iso) <= 0) continue;
+          if (groupAt(a, iso) == g) n++;
+        }
+        return n;
+      });
+
+  /// Grubun o gün yemleme kaydı var mı?
+  bool groupFedOn(String g, String iso) => _groupLogCost.containsKey('$g|$iso');
+
+  /// Hayvanın [from]–[to] arası yem maliyeti (to hariç; gün sayısı = to − from).
+  /// Grubun yemleme kaydı olan günlerde gerçek tutar hayvan sayısına bölünür; kaydı olmayan günlerde
+  /// o günkü rasyon ve fiyatla tahmin edilir ve "tahmini" sayılır.
+  FeedCost feedCostOf(Animal a, {DateTime? from, DateTime? to}) {
+    if (from == null && to == null) {
+      final c = _lifeCost[a.id];
+      if (c != null) return c;
+      return _lifeCost[a.id!] = _feedCost(a, null, null);
+    }
+    return _feedCost(a, from, to);
+  }
+
+  FeedCost _feedCost(Animal a, DateTime? from, DateTime? to) {
+    final entry = fromIso(a.entryDate);
+    final endAnimal = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
+    final start = from == null || from.isBefore(entry) ? entry : from;
+    final end = to == null || to.isAfter(endAnimal) ? endAnimal : to;
+    var actual = 0.0, est = 0.0;
+    var aDays = 0, eDays = 0;
+    final n = daysBetween(start, end);
+    for (var i = 0; i < n; i++) {
+      final iso = toIso(DateTime(start.year, start.month, start.day + i));
+      final g = groupAt(a, iso);
+      final logged = _groupLogCost['$g|$iso'];
+      if (logged != null) {
+        final heads = headcountAt(g, iso);
+        actual += heads > 0 ? logged / heads : 0;
+        aDays++;
+      } else {
+        est += rationCostAt(g, iso);
+        eDays++;
+      }
+      final single = _animalLogCost['${a.id}|$iso'];
+      if (single != null) actual += single;
+    }
+    return FeedCost(actual: actual, estimated: est, actualDays: aDays, estimatedDays: eDays);
+  }
+
+  /// Yemleme kaydı kullanan gruplarda son [days] gün içinde kaydı olmayan günler (bugün hariç).
+  List<String> missingFeedDays(String g, {int days = 7}) {
+    if (!_loggedGroups.contains(g) || rationOf(g).isEmpty) return [];
+    final out = <String>[];
+    for (var i = days; i >= 1; i--) {
+      final iso = toIso(today().subtract(Duration(days: i)));
+      if (headcountAt(g, iso) > 0 && !groupFedOn(g, iso)) out.add(iso);
+    }
+    return out;
+  }
+
+  /// Yemleme kaydı kullanılıyor mu (son 14 günde en az bir kayıt)?
+  bool get usesFeedLogs {
+    final since = toIso(today().subtract(const Duration(days: 14)));
+    return feedLogs.any((l) => l.date.compareTo(since) >= 0);
+  }
+
+  /// Rasyonu olan ama bugün yemleme kaydı girilmemiş gruplar.
+  List<String> get unfedGroupsToday =>
+      groups.where((g) => rationOf(g).isNotEmpty && animalsInGroup(g).isNotEmpty && !fedToday(g)).toList();
 
   int daysOnFarm(Animal a) {
     final end = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
@@ -472,19 +722,28 @@ class AppStore extends ChangeNotifier {
     for (final f in feeds) {
       if (f.name.toLowerCase() == name.toLowerCase()) existing = f;
     }
+    final d = toIso(today());
     if (existing != null) {
+      final old = existing.pricePerKg;
       existing
         ..stockKg += kg
         ..pricePerKg = price > 0 ? price : existing.pricePerKg;
       await _db.update('feeds', existing.toMap());
+      if (price > 0 && (price - old).abs() > 1e-9) await _recordPrice('feed', '${existing.id}', d, price, oldValue: old);
     } else {
-      await _db.insert('feeds', Feed(name: name, stockKg: kg, pricePerKg: price, icon: icon).toMap());
+      final id = await _db.insert('feeds', Feed(name: name, stockKg: kg, pricePerKg: price, icon: icon).toMap());
+      if (price > 0) await _recordPrice('feed', '$id', '0000-01-01', price);
     }
     await _reload();
   }
 
-  Future<void> updateFeed(Feed f) async {
+  Future<void> updateFeed(Feed f, {String? priceDate}) async {
+    final old = await _db.db.query('feeds', columns: ['price_per_kg'], where: 'id = ?', whereArgs: [f.id]);
+    final oldPrice = old.isEmpty ? null : (old.first['price_per_kg'] as num?)?.toDouble();
     await _db.update('feeds', f.toMap());
+    if (oldPrice != null && (oldPrice - f.pricePerKg).abs() > 1e-9) {
+      await _recordPrice('feed', '${f.id}', priceDate ?? toIso(today()), f.pricePerKg, oldValue: oldPrice);
+    }
     await _reload();
   }
 
@@ -493,9 +752,10 @@ class AppStore extends ChangeNotifier {
 
   bool fedToday(String g) => groupLogsOn(g, toIso(today())).isNotEmpty;
 
-  /// Gruba bugün verilen yemi kaydeder ve stoktan düşer. kgByFeed: feedId -> verilen toplam kg.
-  Future<void> feedGroup(String g, Map<int, double> kgByFeed, {required Map<int, double> planned}) async {
-    final date = toIso(today());
+  /// Gruba verilen yemi kaydeder ve stoktan düşer. kgByFeed: feedId -> verilen toplam kg.
+  /// [date] boşsa bugün; geçmiş bir gün için de girilebilir (o günkü fiyatla).
+  Future<void> feedGroup(String g, Map<int, double> kgByFeed, {required Map<int, double> planned, String? date}) async {
+    date ??= toIso(today());
     for (final entry in kgByFeed.entries) {
       final f = feedById(entry.key);
       if (f == null || entry.value <= 0) continue;
@@ -509,7 +769,7 @@ class AppStore extends ChangeNotifier {
           groupName: g,
           feedId: f.id!,
           kg: give,
-          cost: give * f.pricePerKg,
+          cost: give * feedPriceAt(f, date),
           planned: (entry.value - plan).abs() < 0.05,
         ).toMap(),
       );
@@ -519,8 +779,8 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
-  Future<void> undoGroupFeeding(String g) async {
-    for (final l in groupLogsOn(g, toIso(today()))) {
+  Future<void> undoGroupFeeding(String g, {String? date}) async {
+    for (final l in groupLogsOn(g, date ?? toIso(today()))) {
       final f = feedById(l.feedId);
       if (f != null) {
         f.stockKg += l.kg;
@@ -643,7 +903,7 @@ class AppStore extends ChangeNotifier {
     bool inRange(String? iso) => iso != null && iso.compareTo(a0) >= 0 && iso.compareTo(b0) <= 0;
     final list = animals.where((a) => group == null || a.groupName == group).toList();
     final ids = {for (final a in list) a.id};
-    var sales = 0.0, purchases = 0.0, feed = 0.0, slaughterFees = 0.0, vet = 0.0, other = 0.0, milkIncome = 0.0;
+    var sales = 0.0, purchases = 0.0, feed = 0.0, feedEst = 0.0, slaughterFees = 0.0, vet = 0.0, other = 0.0, milkIncome = 0.0;
     var sold = 0, bought = 0, gainKg = 0.0, gainValue = 0.0;
     final price = defaultCarcassPrice;
     for (final a in list) {
@@ -663,12 +923,16 @@ class AppStore extends ChangeNotifier {
         purchases += a.buyPrice ?? 0.0;
         bought++;
       }
-      // Yem: dönem içinde çiftlikte kaldığı gün × grup rasyonu
+      // Yem: dönem içinde çiftlikte kaldığı günler (yemleme kaydı ya da o günkü rasyon)
       final start = fromIso(a.entryDate).isAfter(from) ? fromIso(a.entryDate) : from;
       final endAnimal = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
       final end = endAnimal.isBefore(to) ? endAnimal : to;
       final days = daysBetween(start, end);
-      if (days > 0) feed += rationCostPerHead(a.groupName) * days;
+      if (days > 0) {
+        final fc = feedCostOf(a, from: start, to: end);
+        feed += fc.total;
+        feedEst += fc.estimated;
+      }
       // Elde kalanların kilo artışı (satılmadı, kâğıt üstünde)
       if (a.isActive && days > 0) {
         final w0 = weightAt(a, start), w1 = weightAt(a, end);
@@ -689,13 +953,14 @@ class AppStore extends ChangeNotifier {
       if (!inRange(m.date)) continue;
       final g = m.animalId == null ? m.groupName : (animalById(m.animalId)?.groupName ?? '');
       if (group != null && g != group) continue;
-      milkIncome += m.liters * milkPrice(m.species);
+      milkIncome += m.liters * milkPriceAt(m.species, m.date);
     }
     return ProfitSummary(
       sales: sales,
       milk: milkIncome,
       purchases: purchases,
       feed: feed,
+      feedEstimated: feedEst,
       slaughterFees: slaughterFees,
       vet: vet,
       other: other,
@@ -843,8 +1108,21 @@ class AppStore extends ChangeNotifier {
     }..remove('');
     final females = activeAnimals.where((a) => a.species == species && a.sex == 'Dişi');
     final included = groupsWithMilk.contains('Tüm ahır') ? females : females.where((a) => groupsWithMilk.contains(a.groupName));
-    final perDay = included.fold(0.0, (t, a) => t + rationCostPerHead(a.groupName));
-    return perDay * days;
+    final to = today().add(const Duration(days: 1));
+    final from = to.subtract(Duration(days: days));
+    return included.fold(0.0, (t, a) => t + feedCostOf(a, from: from, to: to).total);
+  }
+
+  /// [from]–[to] arası (iki gün dahil) süt geliri; her gün o günkü süt fiyatıyla.
+  double milkRevenueBetween(String species, DateTime from, DateTime to) {
+    final a = toIso(from), b = toIso(to);
+    var sum = 0.0;
+    for (final m in milk) {
+      if (m.species == species && m.date.compareTo(a) >= 0 && m.date.compareTo(b) <= 0) {
+        sum += m.liters * milkPriceAt(species, m.date);
+      }
+    }
+    return sum;
   }
 
   // ---------------------------------------------------------------- Uyarılar
@@ -861,6 +1139,10 @@ class AppStore extends ChangeNotifier {
     if (activeWithdrawals.isNotEmpty) out.add((tf('{n} hayvan ilaç arınma süresinde', {'n': activeWithdrawals.length}), false));
     for (final (k, n) in reproAlerts()) {
       out.add((tf(k, {'n': n}), false));
+    }
+    if (usesFeedLogs) {
+      final unfed = unfedGroupsToday.length;
+      if (unfed > 0) out.add((tf('Bugün {n} grubun yemleme kaydı girilmedi', {'n': unfed}), true));
     }
     return out;
   }
@@ -1006,13 +1288,14 @@ class StoreScope extends InheritedNotifier<AppStore> {
 }
 
 class ProfitSummary {
-  final double sales, milk, purchases, feed, slaughterFees, vet, other, gainKg, gainValue;
+  final double sales, milk, purchases, feed, feedEstimated, slaughterFees, vet, other, gainKg, gainValue;
   final int sold, bought;
   const ProfitSummary({
     required this.sales,
     required this.milk,
     required this.purchases,
     required this.feed,
+    this.feedEstimated = 0,
     required this.slaughterFees,
     required this.vet,
     required this.other,
@@ -1024,4 +1307,14 @@ class ProfitSummary {
   double get income => sales + milk;
   double get expense => purchases + feed + slaughterFees + vet + other;
   double get net => income - expense;
+}
+
+/// Yem maliyeti: yemleme kayıtlarından gelen gerçek kısım + kaydı olmayan günlerin rasyon tahmini.
+class FeedCost {
+  final double actual, estimated;
+  final int actualDays, estimatedDays;
+  const FeedCost({this.actual = 0, this.estimated = 0, this.actualDays = 0, this.estimatedDays = 0});
+  double get total => actual + estimated;
+  bool get hasEstimate => estimatedDays > 0 && estimated > 0;
+  bool get allEstimated => actualDays == 0;
 }

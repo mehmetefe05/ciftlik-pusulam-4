@@ -199,7 +199,19 @@ class _ProfitScreenState extends State<ProfitScreen> {
                 KeyValueRow(t('Süt geliri'), fmtMoney(p.milk), valueColor: C.green),
                 const Divider(height: 18),
                 KeyValueRow(tf('Hayvan alımı ({n})', {'n': p.bought}), fmtMoney(p.purchases)),
-                KeyValueRow(t('Yem (rasyona göre)'), fmtMoney(p.feed)),
+                KeyValueRow(t('Yem'), fmtMoney(p.feed)),
+                if (p.feed > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      p.feedEstimated <= 0.5
+                          ? t('Yem gideri tamamen yemleme kayıtlarından.')
+                          : p.feedEstimated >= p.feed - 0.5
+                              ? t('Yem gideri tahmini: yemleme kaydı olmayan günler o günkü rasyon ve fiyattan hesaplandı.')
+                              : tf('Yem giderinin {x} kadarı tahmini (yemleme kaydı olmayan günler, rasyondan).', {'x': fmtMoney(p.feedEstimated)}),
+                      style: const TextStyle(fontSize: 12, color: C.muted),
+                    ),
+                  ),
                 KeyValueRow(t('Veteriner, aşı, ilaç'), fmtMoney(p.vet)),
                 KeyValueRow(t('Diğer giderler'), fmtMoney(p.other)),
                 KeyValueRow(t('Kesim giderleri'), fmtMoney(p.slaughterFees)),

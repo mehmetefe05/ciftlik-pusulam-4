@@ -606,7 +606,8 @@ class _ProfitTabState extends State<_ProfitTab> {
     final a = widget.animal;
     final days = s.daysOnFarm(a);
     final perDayFeed = s.rationCostPerHead(a.groupName);
-    final feedCost = s.estimatedFeedCost(a);
+    final fc = s.feedCostOf(a);
+    final feedCost = fc.total;
     final vetCost = s.healthOf(a.id!).fold(0.0, (t, h) => t + h.cost);
     final manual = s.expensesOf(a.id!);
     final total = s.totalCostOf(a);
@@ -670,7 +671,11 @@ class _ProfitTabState extends State<_ProfitTab> {
           child: Column(
             children: [
               KeyValueRow(t('Alış bedeli'), fmtMoney(a.buyPrice ?? 0.0)),
-              KeyValueRow(tf('Yem ({n} gün × {price})', {'n': days, 'price': fmtMoney(perDayFeed)}), fmtMoney(feedCost)),
+              KeyValueRow(
+                  fc.allEstimated
+                      ? tf('Yem ({n} gün, rasyondan tahmini; bugün {price}/gün)', {'n': days, 'price': fmtMoney(perDayFeed)})
+                      : tf('Yem ({n} gün; {a} gün kayıtlı, {e} gün tahmini)', {'n': days, 'a': fc.actualDays, 'e': fc.estimatedDays}),
+                  fmtMoney(feedCost)),
               KeyValueRow(t('Sağlık kayıtlarındaki giderler'), fmtMoney(vetCost)),
               for (final e in manual)
                 InkWell(

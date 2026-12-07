@@ -10,6 +10,7 @@ import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'feed_plan_screen.dart';
+import 'group_dashboard_screen.dart';
 
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});
@@ -95,6 +96,7 @@ class _FeedScreenState extends State<FeedScreen> {
             _groupCard(s, group!),
             const SizedBox(height: 12),
             _todayFeeding(s, group),
+            _missedDays(s, group),
           ],
           const SizedBox(height: 12),
           AppCard(
@@ -166,6 +168,11 @@ class _FeedScreenState extends State<FeedScreen> {
                     style: const TextStyle(fontSize: 12.5, color: C.muted)),
               ],
             ),
+          ),
+          IconButton(
+            tooltip: t('Grup panosu'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GroupDashboardScreen(group: group))),
+            icon: const Icon(Icons.insights_outlined, color: C.green),
           ),
           OutlinedButton(
             onPressed: () => _editRation(context, group),
@@ -323,6 +330,59 @@ class _FeedScreenState extends State<FeedScreen> {
         ],
       ),
     );
+  }
+
+  /// Yemleme kaydı kullanılan grupta son 7 günde girilmeyen günler: tahmini sayıldığını söyler, geriye dönük giriş sağlar.
+  Widget _missedDays(AppStore s, String group) {
+    final days = s.missingFeedDays(group);
+    if (days.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: AppCard(
+        color: C.warnBg,
+        borderColor: C.warnBorder,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(tf('Son 7 günde {n} gün yemleme girilmedi', {'n': days.length}),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.warnInk)),
+            const SizedBox(height: 2),
+            Text(t('Bu günlerin yem gideri rasyondan tahmin edilip "tahmini" sayılıyor. Yemleme yaptıysanız güne dokunup rasyon kadar verildi diye kaydedin.'),
+                style: const TextStyle(fontSize: 12.5, color: C.warnInk)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final d in days)
+                  ActionChip(
+                    label: Text(fmtIsoDate(d)),
+                    backgroundColor: Colors.white,
+                    onPressed: () => _feedPastDay(s, group, d),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _feedPastDay(AppStore s, String group, String iso) async {
+    final heads = s.headcountAt(group, iso);
+    final ration = s.rationAt(group, iso);
+    final kg = <int, double>{for (final e in ration.entries) e.key: (e.value * heads * 10).round() / 10};
+    final total = kg.values.fold(0.0, (a, b) => a + b);
+    final ok = await confirm(
+      context,
+      title: tf('{d} yemlemesi', {'d': fmtIsoDate(iso)}),
+      message: tf('{g} grubuna o günkü rasyon kadar ({kg}, {n} baş) yem verildi olarak kaydedilsin mi? Miktar stoktan düşülür.',
+          {'g': group, 'kg': fmtKg(total), 'n': heads}),
+      ok: t('Kaydet'),
+    );
+    if (!ok) return;
+    await s.feedGroup(group, kg, planned: kg, date: iso);
+    if (mounted) showSnack(context, tf('{d} yemlemesi kaydedildi', {'d': fmtIsoDate(iso)}));
   }
 
   Widget _stepBtn(IconData icon, String label, VoidCallback onTap) {
@@ -528,6 +588,9 @@ class _FeedEditFormState extends State<_FeedEditForm> {
             Expanded(child: Field(label: tf('Fiyat ({cur}/kg)', {'cur': cur}), controller: _price, number: true)),
           ],
         ),
+        const SizedBox(height: 4),
+        Text(t('Fiyatı değiştirirseniz eski günlerin yem gideri eski fiyatla kalır; yeni fiyat bugünden itibaren geçerli olur.'),
+            style: const TextStyle(fontSize: 11.5, color: C.muted)),
         const SizedBox(height: 18),
         Text(t('Besin değerleri'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
         const SizedBox(height: 2),

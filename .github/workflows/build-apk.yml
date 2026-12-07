@@ -2,7 +2,7 @@ name: APK derle
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, 'deneme-*']
   workflow_dispatch:
 
 permissions:
@@ -71,11 +71,19 @@ jobs:
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk ciftlik-pusulam.apk
           cp build/app/outputs/bundle/release/app-release.aab ciftlik-pusulam.aab
-          TAG="surum-${{ github.run_number }}"
-          gh release create "$TAG" ciftlik-pusulam.apk ciftlik-pusulam.aab \
-            --title "Çiftlik Pusulam (derleme ${{ github.run_number }})" \
-            --notes "Telefona kurmak için ciftlik-pusulam.apk dosyasını indirin. ciftlik-pusulam.aab dosyası Google Play Console'a yüklemek içindir (telefona kurulmaz)." \
-            --latest
+          if [ "${{ github.ref_name }}" = "main" ] || [ "${{ github.ref_name }}" = "master" ]; then
+            TAG="surum-${{ github.run_number }}"
+            gh release create "$TAG" ciftlik-pusulam.apk ciftlik-pusulam.aab \
+              --title "Çiftlik Pusulam (derleme ${{ github.run_number }})" \
+              --notes "Telefona kurmak için ciftlik-pusulam.apk dosyasını indirin. ciftlik-pusulam.aab dosyası Google Play Console'a yüklemek içindir (telefona kurulmaz)." \
+              --latest
+          else
+            # Deneme dalları: ayrı test sürümü (ana sürüm olarak işaretlenmez)
+            TAG="${{ github.ref_name }}-${{ github.run_number }}"
+            gh release create "$TAG" ciftlik-pusulam.apk --target "${{ github.sha }}" --prerelease \
+              --title "DENEME: ${{ github.ref_name }} (derleme ${{ github.run_number }})" \
+              --notes "Test sürümü. Açılıp açılmadığını denemek içindir."
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -94,6 +102,6 @@ jobs:
             echo '```'
           } > hata.md
           gh release delete derleme-hatasi -y --cleanup-tag 2>/dev/null || true
-          gh release create derleme-hatasi --prerelease --title "Derleme hatası (otomatik kayıt)" --notes-file hata.md
+          gh release create derleme-hatasi --prerelease --target "${{ github.sha }}" --title "Derleme hatası (otomatik kayıt)" --notes-file hata.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

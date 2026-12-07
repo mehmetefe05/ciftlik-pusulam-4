@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 /// Telefondaki yerel veritabanı. İnternet gerekmez; tüm kayıtlar cihazda tutulur.
 class AppDatabase {
   static const _name = 'ciftlik_pusulam.db';
-  static const _version = 4;
+  static const _version = 5;
 
   Database? _db;
 
@@ -126,6 +126,9 @@ class AppDatabase {
           )''');
         batch.execute(_milkTable);
         batch.execute(_reproTable);
+        batch.execute(_priceTable);
+        batch.execute(_rationHistTable);
+        batch.execute(_moveTable);
         batch.execute('''
           CREATE TABLE settings (
             key TEXT PRIMARY KEY,
@@ -160,6 +163,18 @@ class AppDatabase {
         if (oldVersion < 4) {
           await db.execute(_reproTable);
         }
+        if (oldVersion < 5) {
+          await db.execute(_priceTable);
+          await db.execute(_rationHistTable);
+          await db.execute(_moveTable);
+          // Geçmiş için bugünkü rasyon ve fiyatlar "baştan beri geçerli" kabul edilir.
+          await db.execute(
+              "INSERT INTO ration_history (date, group_name, feed_id, kg_per_head) SELECT '0000-01-01', group_name, feed_id, kg_per_head FROM ration_items");
+          await db.execute(
+              "INSERT INTO price_history (kind, ref, date, value) SELECT 'feed', CAST(id AS TEXT), '0000-01-01', price_per_kg FROM feeds");
+          await db.execute(
+              "INSERT INTO price_history (kind, ref, date, value) SELECT 'milk', substr(key, 11), '0000-01-01', CAST(value AS REAL) FROM settings WHERE key LIKE 'milkPrice\\_%' ESCAPE '\\' AND value <> ''");
+        }
       },
     );
   }
@@ -189,6 +204,36 @@ class AppDatabase {
       note TEXT NOT NULL DEFAULT ''
     )''';
 
+  /// Tarihli fiyatlar (yem, süt).
+  static const _priceTable = '''
+    CREATE TABLE IF NOT EXISTS price_history (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kind TEXT NOT NULL,
+      ref TEXT NOT NULL DEFAULT '',
+      date TEXT NOT NULL,
+      value REAL NOT NULL
+    )''';
+
+  /// Rasyon değişiklikleri (grup, yem, tarih, hayvan başı kg).
+  static const _rationHistTable = '''
+    CREATE TABLE IF NOT EXISTS ration_history (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      date TEXT NOT NULL,
+      group_name TEXT NOT NULL,
+      feed_id INTEGER NOT NULL REFERENCES feeds(id) ON DELETE CASCADE,
+      kg_per_head REAL NOT NULL
+    )''';
+
+  /// Grup geçişleri.
+  static const _moveTable = '''
+    CREATE TABLE IF NOT EXISTS group_moves (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE CASCADE,
+      date TEXT NOT NULL,
+      from_group TEXT NOT NULL DEFAULT '',
+      to_group TEXT NOT NULL DEFAULT ''
+    )''';
+
   /// Yedekte tablolar bu sırayla yazılır ve geri yüklenir (önce bağımsız tablolar).
   static const backupTables = [
     'settings',
@@ -202,6 +247,9 @@ class AppDatabase {
     'tasks',
     'milk_records',
     'repro_events',
+    'price_history',
+    'ration_history',
+    'group_moves',
   ];
 
   int get schemaVersion => _version;
@@ -255,6 +303,9 @@ class AppDatabase {
   Future<void> wipe() async {
     final batch = db.batch();
     for (final t in [
+      'price_history',
+      'ration_history',
+      'group_moves',
       'repro_events',
       'milk_records',
       'feed_logs',
