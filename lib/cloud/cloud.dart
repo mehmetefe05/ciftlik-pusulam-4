@@ -49,7 +49,7 @@ class CloudService extends ChangeNotifier {
   String? error; // Türkçe anahtar
   bool removed = false; // sahip bu kişiyi çiftlikten çıkardı
 
-  StreamSubscription<User?>? _authSub;
+  StreamSubscription<User?>? _authSub; // ignore: unused_field
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _rowSub;
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _memberSub;
   Timer? _pushTimer;

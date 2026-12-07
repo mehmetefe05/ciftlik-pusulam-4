@@ -35,7 +35,7 @@ class _CloudScreenState extends State<CloudScreen> {
   final _pass = TextEditingController();
   final _name = TextEditingController();
   final _code = TextEditingController();
-  final _farm = TextEditingController();
+  final _farmName = TextEditingController();
   bool _register = false;
   bool _busy = false;
   String? _msg;
@@ -54,7 +54,7 @@ class _CloudScreenState extends State<CloudScreen> {
 
   @override
   void dispose() {
-    for (final x in [_email, _pass, _name, _code, _farm]) {
+    for (final x in [_email, _pass, _name, _code, _farmName]) {
       x.dispose();
     }
     super.dispose();
@@ -186,20 +186,20 @@ class _CloudScreenState extends State<CloudScreen> {
 
   // ------------------------------------------------------------ Çiftlik yok
   List<Widget> _noFarm(AppStore s) {
-    if (_farm.text.isEmpty) _farm.text = s.farmerName.isEmpty ? t('Çiftliğim') : s.farmerName;
+    if (_farmName.text.isEmpty) _farmName.text = s.farmerName.isEmpty ? t('Çiftliğim') : s.farmerName;
     return [
       SectionTitle(t('Bu telefondaki çiftliği paylaş')),
       Text(t('Siz çiftliğin sahibi olursunuz. Bütün kayıtlarınız buluta yüklenir; sonra davet koduyla kişi eklersiniz.'),
           style: const TextStyle(fontSize: 13, color: C.muted)),
       const SizedBox(height: 8),
-      Field(label: t('Çiftlik adı'), controller: _farm),
+      Field(label: t('Çiftlik adı'), controller: _farmName),
       const SizedBox(height: 10),
       FilledButton.icon(
         onPressed: _busy
             ? null
             : () async {
                 if (!await ensureFeature(context, PremiumFeature.share) || !mounted) return;
-                await _run(() => c.createFarm(_farm.text.trim().isEmpty ? t('Çiftliğim') : _farm.text.trim()),
+                await _run(() => c.createFarm(_farmName.text.trim().isEmpty ? t('Çiftliğim') : _farmName.text.trim()),
                     ok: t('Çiftlik paylaşıma açıldı; kayıtlar yükleniyor.'));
               },
         icon: const Icon(Icons.cloud_upload_outlined),
