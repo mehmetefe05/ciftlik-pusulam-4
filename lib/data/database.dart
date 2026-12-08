@@ -403,7 +403,11 @@ class AppDatabase {
   }
 
   /// Mevcut verinin yerine yedeği yazar. Hepsi tek işlemde: hata olursa hiçbir şey değişmez.
+  /// Bu kuruluma ait, yedekten geri yüklenmeyen ayarlar (eşitleme kimliği ve ortak çiftlik bağlantısı).
+  static bool _deviceBound(String k) => k == 'deviceId' || k.startsWith('farm_') || k.startsWith('sync_');
+
   Future<void> importAll(Map<String, dynamic> tables) async {
+    final keep = (await db.query('settings')).where((r) => _deviceBound(r['key'] as String)).toList();
     await db.transaction((txn) async {
       for (final t in backupTables.reversed) {
         await txn.delete(t);
@@ -418,8 +422,12 @@ class AppDatabase {
             for (final e in r.entries)
               if (cols.contains(e.key)) e.key as String: e.value,
           };
+          if (t == 'settings' && _deviceBound('${row['key']}')) continue;
           await txn.insert(t, row, conflictAlgorithm: ConflictAlgorithm.replace);
         }
+      }
+      for (final r in keep) {
+        await txn.insert('settings', r, conflictAlgorithm: ConflictAlgorithm.replace);
       }
     });
   }

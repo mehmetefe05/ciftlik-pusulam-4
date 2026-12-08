@@ -1,6 +1,5 @@
-// Ortak hesap: giriş, çiftliği paylaşma, davet kodu, kişiler ve yetkiler, eşitleme durumu.
+// Ortak hesap: Google ile giriş, çiftliği ad + şifre ile paylaşma veya katılma, kişiler, eşitleme durumu.
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../cloud/cloud.dart';
@@ -11,17 +10,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'premium_screen.dart';
 
-String roleLabel(String r) => switch (r) {
-      FarmRole.owner => t('Sahip'),
-      FarmRole.editor => t('Kayıt girebilir'),
-      _ => t('Sadece görüntüler'),
-    };
-
-String roleHint(String r) => switch (r) {
-      FarmRole.owner => t('Her şeyi yapar, kişileri ve yetkileri yönetir.'),
-      FarmRole.editor => t('Hayvan, tartım, yemleme, süt, sağlık kaydı girer ve düzenler.'),
-      _ => t('Bütün kayıtları görür, değiştiremez.'),
-    };
+String roleLabel(String r) => r == FarmRole.owner ? t('Sahip') : t('Üye');
 
 class CloudScreen extends StatefulWidget {
   const CloudScreen({super.key});
@@ -34,9 +23,8 @@ class _CloudScreenState extends State<CloudScreen> {
   final _email = TextEditingController();
   final _pass = TextEditingController();
   final _name = TextEditingController();
-  final _code = TextEditingController();
-  final _farmName = TextEditingController();
   bool _register = false;
+  bool _emailOpen = false;
   bool _busy = false;
   String? _msg;
   List<FarmMember>? _members;
@@ -54,7 +42,7 @@ class _CloudScreenState extends State<CloudScreen> {
 
   @override
   void dispose() {
-    for (final x in [_email, _pass, _name, _code, _farmName]) {
+    for (final x in [_email, _pass, _name]) {
       x.dispose();
     }
     super.dispose();
@@ -85,148 +73,163 @@ class _CloudScreenState extends State<CloudScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final s = StoreScope.of(context);
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) => Scaffold(
         appBar: AppBar(title: Text(t('Ortak hesap'))),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+        body: Stack(
           children: [
-            if (!c.ready && c.initError == null) const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator())),
-            if (c.initError != null) InfoBanner(t(c.initError!), kind: BannerKind.error),
-            if (c.ready) ...[
-              if (c.removed) ...[
-                InfoBanner(t('Çiftliğin sahibi sizi ortak çiftlikten çıkardı. Telefonunuzdaki kayıtlar duruyor ama artık eşitlenmiyor.')),
-                const SizedBox(height: 12),
+            ListView(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+              children: [
+                if (!c.ready && c.initError == null)
+                  const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator())),
+                if (c.initError != null) InfoBanner(t(c.initError!), kind: BannerKind.error),
+                if (c.ready) ...[
+                  if (c.removed) ...[
+                    InfoBanner(t('Çiftliğin sahibi sizi ortak çiftlikten çıkardı. Telefonunuzdaki kayıtlar duruyor ama artık eşitlenmiyor.')),
+                    const SizedBox(height: 12),
+                  ],
+                  if (!c.inFarm) _intro(),
+                  _step(1, t('Hesabınız'), c.user != null, c.user == null ? _signIn() : _account()),
+                  if (c.user != null && !c.inFarm) ...[
+                    _step(2, t('Çiftliğinizi paylaşın'), false, _ShareForm(busy: _busy, onSubmit: _create)),
+                    _orDivider(),
+                    _step(2, t('Ya da bir çiftliğe katılın'), false, _JoinForm(busy: _busy, onSubmit: _join)),
+                  ],
+                  if (c.user != null && c.inFarm) ..._farm(),
+                  if (_msg != null) ...[const SizedBox(height: 12), InfoBanner(t(_msg!), kind: BannerKind.error)],
+                ],
               ],
-              if (c.user == null) ..._signIn() else ...[
-                _account(),
-                const SizedBox(height: 14),
-                if (!c.inFarm) ..._noFarm(s) else ..._farm(),
-              ],
-              if (_msg != null) ...[const SizedBox(height: 12), InfoBanner(t(_msg!), kind: BannerKind.error)],
-            ],
+            ),
+            if (_busy) const Positioned(top: 0, left: 0, right: 0, child: LinearProgressIndicator(minHeight: 3)),
           ],
         ),
       ),
     );
   }
 
-  // ------------------------------------------------------------ Giriş
-  List<Widget> _signIn() => [
-        Text(t('Çiftliğinizi ortağınız, çobanınız veya veterinerinizle paylaşın. Herkes kendi telefonundan görür; kimin kayıt girebileceğini siz belirlersiniz. Kayıtlar bulutta da saklanır.'),
-            style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4)),
-        const SizedBox(height: 16),
-        FilledButton.icon(
-          onPressed: _busy ? null : () => _run(c.signInGoogle),
-          icon: const Icon(Icons.account_circle_outlined),
-          label: Text(t('Google ile giriş yap')),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
-        ),
-        const SizedBox(height: 18),
-        Row(children: [
-          const Expanded(child: Divider()),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text(t('veya e-posta ile'), style: const TextStyle(color: C.muted))),
-          const Expanded(child: Divider()),
-        ]),
-        const SizedBox(height: 12),
-        if (_register) ...[Field(label: t('Adınız'), controller: _name), const SizedBox(height: 10)],
-        Field(label: t('E-posta'), controller: _email),
-        const SizedBox(height: 10),
-        Text(t('Şifre'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 6),
-        TextField(controller: _pass, obscureText: true, style: const TextStyle(fontSize: 17), decoration: const InputDecoration()),
-        const SizedBox(height: 12),
-        OutlinedButton(
-          onPressed: _busy
-              ? null
-              : () => _run(() => _register ? c.registerEmail(_email.text, _pass.text, _name.text) : c.signInEmail(_email.text, _pass.text)),
-          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-          child: Text(_register ? t('Hesap oluştur') : t('Giriş yap')),
-        ),
-        Row(
-          children: [
-            TextButton(
-              onPressed: () => setState(() => _register = !_register),
-              child: Text(_register ? t('Hesabım var, giriş yap') : t('Hesabım yok, oluştur')),
-            ),
-            const Spacer(),
-            if (!_register)
-              TextButton(
-                onPressed: _busy || _email.text.trim().isEmpty
-                    ? null
-                    : () => _run(() => c.resetPassword(_email.text), ok: t('Şifre sıfırlama bağlantısı e-postanıza gönderildi.')),
-                child: Text(t('Şifremi unuttum')),
-              ),
-          ],
-        ),
-      ];
-
-  Widget _account() => AppCard(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            const Icon(Icons.account_circle, color: C.green, size: 36),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(c.displayName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-                  if (c.user?.email != null && c.user!.email != c.displayName)
-                    Text(c.user!.email!, style: const TextStyle(fontSize: 12.5, color: C.muted)),
-                ],
-              ),
-            ),
-            TextButton(onPressed: _busy ? null : () => c.signOut(), child: Text(t('Çıkış'))),
-          ],
+  Widget _intro() => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Text(
+          t('Çiftliğinizi ortağınız, çobanınız veya veterinerinizle paylaşın. Herkes kendi telefonundan aynı kayıtları görür ve kayıt girer; kayıtlar bulutta da saklanır. İnternet yokken çalışmaya devam edersiniz, bağlantı gelince eşitlenir.'),
+          style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4),
         ),
       );
 
-  // ------------------------------------------------------------ Çiftlik yok
-  List<Widget> _noFarm(AppStore s) {
-    if (_farmName.text.isEmpty) _farmName.text = s.farmerName.isEmpty ? t('Çiftliğim') : s.farmerName;
-    return [
-      SectionTitle(t('Bu telefondaki çiftliği paylaş')),
-      Text(t('Siz çiftliğin sahibi olursunuz. Bütün kayıtlarınız buluta yüklenir; sonra davet koduyla kişi eklersiniz.'),
-          style: const TextStyle(fontSize: 13, color: C.muted)),
-      const SizedBox(height: 8),
-      Field(label: t('Çiftlik adı'), controller: _farmName),
-      const SizedBox(height: 10),
-      FilledButton.icon(
-        onPressed: _busy
-            ? null
-            : () async {
-                if (!await ensureFeature(context, PremiumFeature.share) || !mounted) return;
-                await _run(() => c.createFarm(_farmName.text.trim().isEmpty ? t('Çiftliğim') : _farmName.text.trim()),
-                    ok: t('Çiftlik paylaşıma açıldı; kayıtlar yükleniyor.'));
-              },
-        icon: const Icon(Icons.cloud_upload_outlined),
-        label: Text(t('Çiftliği paylaşıma aç')),
-        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-      ),
-      const SizedBox(height: 22),
-      SectionTitle(t('Davet koduyla katıl')),
-      Text(t('Size verilen 6 haneli kodu yazın.'), style: const TextStyle(fontSize: 13, color: C.muted)),
-      const SizedBox(height: 8),
-      Field(label: t('Davet kodu'), controller: _code, upper: true),
-      const SizedBox(height: 10),
-      OutlinedButton.icon(
-        onPressed: _busy ? null : _join,
-        icon: const Icon(Icons.group_add_outlined),
-        label: Text(t('Çiftliğe katıl')),
-        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-      ),
-    ];
+  Widget _step(int n, String title, bool done, Widget child) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 13,
+                    backgroundColor: done ? C.green : C.sand,
+                    child: done
+                        ? const Icon(Icons.check, size: 16, color: C.cream)
+                        : Text('$n', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: C.ink2)),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+                ],
+              ),
+              const SizedBox(height: 12),
+              child,
+            ],
+          ),
+        ),
+      );
+
+  Widget _orDivider() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(children: [
+          const Expanded(child: Divider()),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text(t('veya'), style: const TextStyle(color: C.muted))),
+          const Expanded(child: Divider()),
+        ]),
+      );
+
+  // ------------------------------------------------------------ Giriş
+  Widget _signIn() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton.icon(
+            onPressed: _busy ? null : () => _run(c.signInGoogle),
+            icon: const Icon(Icons.account_circle_outlined),
+            label: Text(t('Google ile giriş yap')),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: () => setState(() => _emailOpen = !_emailOpen),
+            child: Text(_emailOpen ? t('E-posta ile girişi gizle') : t('Google hesabım yok, e-posta ile gir')),
+          ),
+          if (_emailOpen) ...[
+            if (_register) ...[Field(label: t('Adınız'), controller: _name), const SizedBox(height: 10)],
+            Field(label: t('E-posta'), controller: _email),
+            const SizedBox(height: 10),
+            _PasswordField(label: t('Şifre'), controller: _pass),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              onPressed: _busy
+                  ? null
+                  : () => _run(() => _register ? c.registerEmail(_email.text, _pass.text, _name.text) : c.signInEmail(_email.text, _pass.text)),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+              child: Text(_register ? t('Hesap oluştur') : t('Giriş yap')),
+            ),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: () => setState(() => _register = !_register),
+                  child: Text(_register ? t('Hesabım var, giriş yap') : t('Hesabım yok, oluştur')),
+                ),
+                if (!_register)
+                  TextButton(
+                    onPressed: _busy || _email.text.trim().isEmpty
+                        ? null
+                        : () => _run(() => c.resetPassword(_email.text), ok: t('Şifre sıfırlama bağlantısı e-postanıza gönderildi.')),
+                    child: Text(t('Şifremi unuttum')),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      );
+
+  Widget _account() => Row(
+        children: [
+          const Icon(Icons.account_circle, color: C.green, size: 34),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(c.displayName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                if (c.user?.email != null && c.user!.email != c.displayName)
+                  Text(c.user!.email!, style: const TextStyle(fontSize: 12.5, color: C.muted)),
+              ],
+            ),
+          ),
+          if (!c.inFarm) TextButton(onPressed: _busy ? null : () => c.signOut(), child: Text(t('Çıkış'))),
+        ],
+      );
+
+  // ------------------------------------------------------------ Paylaş / katıl
+  Future<void> _create(String name, String pass) async {
+    if (!await ensureFeature(context, PremiumFeature.share) || !mounted) return;
+    await _run(() => c.createFarm(name, pass), ok: t('Çiftlik paylaşıma açıldı; kayıtlar yükleniyor.'));
   }
 
-  Future<void> _join() async {
+  Future<void> _join(String name, String pass) async {
     setState(() {
       _busy = true;
       _msg = null;
     });
-    final (name, role, err) = await c.checkInvite(_code.text);
+    final err = await c.checkFarm(name, pass);
     if (!mounted) return;
     setState(() => _busy = false);
     if (err != null) {
@@ -235,14 +238,15 @@ class _CloudScreenState extends State<CloudScreen> {
     }
     final ok = await confirm(
       context,
-      title: tf('"{farm}" çiftliğine katıl', {'farm': name ?? ''}),
-      message: tf('Yetkiniz: {role}. Bu telefondaki mevcut çiftlik kayıtları silinecek ve ortak çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.',
-          {'role': roleLabel(role ?? '')}),
+      title: tf('"{farm}" çiftliğine katıl', {'farm': name.trim()}),
+      message: c.inFarm
+          ? t('Bu telefon şimdiki çiftlikten ayrılacak; telefondaki kayıtlar silinip yeni çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.')
+          : t('Bu telefondaki mevcut çiftlik kayıtları silinecek ve ortak çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.'),
       ok: t('Katıl'),
       danger: true,
     );
     if (!ok) return;
-    await _run(() => c.joinFarm(_code.text), ok: t('Çiftliğe katıldınız; kayıtlar iniyor.'));
+    await _run(() => c.joinFarm(name, pass), ok: t('Çiftliğe katıldınız; kayıtlar iniyor.'));
   }
 
   // ------------------------------------------------------------ Çiftlikte
@@ -263,18 +267,27 @@ class _CloudScreenState extends State<CloudScreen> {
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              c.syncing
-                  ? t('Eşitleniyor…')
-                  : c.pending > 0
-                      ? tf('{n} değişiklik yüklenmeyi bekliyor', {'n': c.pending})
-                      : c.lastSync == null
-                          ? t('Eşitleme bekleniyor')
-                          : tf('Son eşitleme: {t}', {'t': '${c.lastSync!.hour.toString().padLeft(2, '0')}:${c.lastSync!.minute.toString().padLeft(2, '0')}'}),
-              style: const TextStyle(fontSize: 13, color: C.ink2),
+            Row(
+              children: [
+                if (c.syncing) const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+                if (c.syncing) const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    c.syncing
+                        ? t('Eşitleniyor…')
+                        : c.pending > 0
+                            ? tf('{n} değişiklik yüklenmeyi bekliyor', {'n': c.pending})
+                            : c.lastSync == null
+                                ? t('Eşitleme bekleniyor')
+                                : tf('Son eşitleme: {t}', {
+                                    't': '${c.lastSync!.hour.toString().padLeft(2, '0')}:${c.lastSync!.minute.toString().padLeft(2, '0')}'
+                                  }),
+                    style: const TextStyle(fontSize: 13, color: C.ink2),
+                  ),
+                ),
+              ],
             ),
             if (c.error != null) Text(t(c.error!), style: const TextStyle(fontSize: 12.5, color: C.red)),
-            if (!c.canWrite) Text(t('Sadece görüntüleme yetkiniz var; kayıt değiştiremezsiniz.'), style: const TextStyle(fontSize: 12.5, color: C.warnInk)),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(onPressed: c.syncing ? null : c.syncNow, icon: const Icon(Icons.sync), label: Text(t('Şimdi eşitle'))),
@@ -282,29 +295,9 @@ class _CloudScreenState extends State<CloudScreen> {
           ],
         ),
       ),
-      const SizedBox(height: 16),
-      if (c.isOwner) ...[
-        SectionTitle(t('Kişi davet et')),
-        Text(t('Yetkiyi seçin, kodu oluşturup kişiye gönderin. Kişi uygulamada Ayarlar › Ortak hesap › Davet koduyla katıl.'),
-            style: const TextStyle(fontSize: 13, color: C.muted)),
-        const SizedBox(height: 8),
-        for (final r in [FarmRole.editor, FarmRole.viewer])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton(
-              onPressed: _busy ? null : () => _invite(r),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56), alignment: Alignment.centerLeft),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(tf('Davet kodu: {role}', {'role': roleLabel(r)}), style: const TextStyle(fontWeight: FontWeight.w800)),
-                  Text(roleHint(r), style: const TextStyle(fontSize: 12, color: C.muted, fontWeight: FontWeight.w500)),
-                ],
-              ),
-            ),
-          ),
-        const SizedBox(height: 10),
-      ],
+      const SizedBox(height: 12),
+      _step(1, t('Hesabınız'), true, _account()),
+      if (c.isOwner) _ownerCard(),
       SectionTitle(t('Kişiler'), trailing: IconButton(onPressed: _loadMembers, icon: const Icon(Icons.refresh), tooltip: t('Yenile'))),
       if (_members == null)
         const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator()))
@@ -315,21 +308,9 @@ class _CloudScreenState extends State<CloudScreen> {
         padding: EdgeInsets.zero,
         child: ExpansionTile(
           leading: const Icon(Icons.group_add_outlined, color: C.green),
-          title: Text(t('Davet koduyla başka çiftliğe katıl'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
+          title: Text(t('Başka bir çiftliğe katıl'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-          children: [
-            Text(t('Katılırsanız bu telefon şimdiki çiftlikten ayrılır; kayıtların yerine yeni çiftliğin kayıtları iner.'),
-                style: const TextStyle(fontSize: 12.5, color: C.muted)),
-            const SizedBox(height: 8),
-            Field(label: t('Davet kodu'), controller: _code, upper: true),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: _busy ? null : _join,
-              icon: const Icon(Icons.login),
-              label: Text(t('Çiftliğe katıl')),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            ),
-          ],
+          children: [_JoinForm(busy: _busy, onSubmit: _join)],
         ),
       ),
       const SizedBox(height: 20),
@@ -355,45 +336,62 @@ class _CloudScreenState extends State<CloudScreen> {
     ];
   }
 
-  Future<void> _invite(String role) async {
-    setState(() => _busy = true);
-    final (code, err) = await c.createInvite(role);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _msg = err;
-    });
-    if (code == null) return;
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(t('Davet kodu')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
+  Widget _ownerCard() {
+    final has = c.hasPassword;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SelectableText(code, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: 4, color: C.green)),
-            const SizedBox(height: 8),
-            Text(tf('Yetki: {role}', {'role': roleLabel(role)}), style: const TextStyle(color: C.muted)),
+            Text(t('Çiftliğe kişi ekleme'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 4),
+            Text(
+              has
+                  ? t('Eklemek istediğiniz kişi uygulamada Ayarlar › Ortak hesap\'a girip Google ile giriş yapar, sonra çiftlik adını ve şifresini yazar.')
+                  : t('Bu çiftliğin henüz şifresi yok. Kişilerin katılabilmesi için bir şifre belirleyin.'),
+              style: const TextStyle(fontSize: 13, color: C.muted, height: 1.35),
+            ),
+            const SizedBox(height: 10),
+            if (has) ...[
+              KeyValueRow(t('Çiftlik adı'), c.farmName, bold: true),
+              if (c.savedPassword.isNotEmpty) KeyValueRow(t('Şifre'), c.savedPassword, bold: true),
+              const SizedBox(height: 6),
+              FilledButton.icon(
+                onPressed: () => SharePlus.instance.share(ShareParams(
+                    text: tf('Çiftlik Pusulam\'da ortak çiftliğimize katılmak için: Ayarlar › Ortak hesap › Google ile giriş yap › Çiftliğe katıl.\nÇiftlik adı: {farm}\nŞifre: {pass}',
+                        {'farm': c.farmName, 'pass': c.savedPassword}))),
+                icon: const Icon(Icons.share),
+                label: Text(t('Adı ve şifreyi gönder')),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+              ),
+              const SizedBox(height: 6),
+            ],
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _editKeys,
+              icon: Icon(has ? Icons.edit_outlined : Icons.lock_outline),
+              label: Text(has ? t('Adı veya şifreyi değiştir') : t('Şifre belirle')),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+            ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: code));
-              Navigator.pop(ctx);
-            },
-            child: Text(t('Kopyala')),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              SharePlus.instance.share(ShareParams(
-                  text: tf('Çiftlik Pusulam\'da "{farm}" çiftliğine katılmak için: Ayarlar › Ortak hesap › Davet koduyla katıl. Kod: {code}',
-                      {'farm': c.farmName, 'code': code})));
-            },
-            child: Text(t('Paylaş')),
-          ),
-        ],
+      ),
+    );
+  }
+
+  Future<void> _editKeys() async {
+    await showAppSheet<void>(
+      context,
+      title: c.hasPassword ? t('Adı veya şifreyi değiştir') : t('Şifre belirle'),
+      builder: (ctx) => _ShareForm(
+        busy: false,
+        initialName: c.farmName,
+        button: t('Kaydet'),
+        note: c.hasPassword ? t('Şifreyi değiştirirseniz eski şifreyle artık kimse katılamaz; mevcut kişiler çiftlikte kalır.') : null,
+        onSubmit: (name, pass) async {
+          Navigator.of(ctx).pop();
+          await _run(() => c.updateNameAndPassword(name, pass), ok: t('Kaydedildi.'));
+        },
       ),
     );
   }
@@ -406,6 +404,12 @@ class _CloudScreenState extends State<CloudScreen> {
         padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
         child: Row(
           children: [
+            CircleAvatar(
+              radius: 17,
+              backgroundColor: m.role == FarmRole.owner ? C.green : C.sand,
+              child: Icon(m.role == FarmRole.owner ? Icons.star : Icons.person, size: 18, color: m.role == FarmRole.owner ? C.cream : C.ink2),
+            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,27 +421,178 @@ class _CloudScreenState extends State<CloudScreen> {
               ),
             ),
             if (c.isOwner && m.role != FarmRole.owner)
-              PopupMenuButton<String>(
-                tooltip: t('Yetkiyi değiştir'),
-                onSelected: (v) async {
-                  if (v == 'remove') {
-                    final ok = await confirm(context, title: t('Kişiyi çıkar'), message: t('Bu kişi artık çiftliği göremez.'), ok: t('Çıkar'), danger: true);
-                    if (ok) await _run(() => c.removeMember(m.uid));
-                  } else {
-                    await _run(() => c.setMemberRole(m.uid, v));
-                  }
+              IconButton(
+                tooltip: t('Çiftlikten çıkar'),
+                icon: const Icon(Icons.person_remove_outlined, color: C.red),
+                onPressed: () async {
+                  final ok = await confirm(context, title: t('Kişiyi çıkar'), message: t('Bu kişi artık çiftliği göremez.'), ok: t('Çıkar'), danger: true);
+                  if (ok) await _run(() => c.removeMember(m.uid));
                 },
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: FarmRole.editor, child: Text(roleLabel(FarmRole.editor))),
-                  PopupMenuItem(value: FarmRole.viewer, child: Text(roleLabel(FarmRole.viewer))),
-                  PopupMenuItem(value: 'remove', child: Text(t('Çiftlikten çıkar'), style: const TextStyle(color: C.red))),
-                ],
               ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Şifre alanı (göster/gizle).
+class _PasswordField extends StatefulWidget {
+  final String label;
+  final TextEditingController controller;
+  final String? error;
+  const _PasswordField({required this.label, required this.controller, this.error});
+
+  @override
+  State<_PasswordField> createState() => _PasswordFieldState();
+}
+
+class _PasswordFieldState extends State<_PasswordField> {
+  bool _show = false;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          TextField(
+            controller: widget.controller,
+            obscureText: !_show,
+            autocorrect: false,
+            enableSuggestions: false,
+            style: const TextStyle(fontSize: 17),
+            decoration: InputDecoration(
+              errorText: widget.error,
+              suffixIcon: IconButton(
+                tooltip: _show ? t('Gizle') : t('Göster'),
+                icon: Icon(_show ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                onPressed: () => setState(() => _show = !_show),
+              ),
+            ),
+          ),
+        ],
+      );
+}
+
+/// Çiftlik adı + şifre (+ tekrar) formu: paylaşıma açma ve ad/şifre değiştirme.
+class _ShareForm extends StatefulWidget {
+  final bool busy;
+  final String? initialName;
+  final String? button;
+  final String? note;
+  final Future<void> Function(String name, String pass) onSubmit;
+  const _ShareForm({required this.busy, required this.onSubmit, this.initialName, this.button, this.note});
+
+  @override
+  State<_ShareForm> createState() => _ShareFormState();
+}
+
+class _ShareFormState extends State<_ShareForm> {
+  late final TextEditingController _name;
+  final _pass = TextEditingController();
+  final _pass2 = TextEditingController();
+  String? _nameErr, _passErr, _pass2Err;
+
+  @override
+  void initState() {
+    super.initState();
+    _name = TextEditingController(text: widget.initialName ?? '');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_name.text.isEmpty && mounted) {
+        final n = StoreScope.read(context).farmerName;
+        if (n.isNotEmpty) _name.text = n;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _pass.dispose();
+    _pass2.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final name = _name.text.trim();
+    setState(() {
+      _nameErr = CloudService.normName(name).length < 3 ? t('Çiftlik adı en az 3 harf olmalı.') : null;
+      _passErr = _pass.text.length < 4 ? t('Şifre en az 4 karakter olmalı.') : null;
+      _pass2Err = _pass2.text != _pass.text ? t('Şifreler aynı değil.') : null;
+    });
+    if (_nameErr != null || _passErr != null || _pass2Err != null) return;
+    widget.onSubmit(name, _pass.text);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (widget.initialName == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(t('Siz çiftliğin sahibi olursunuz ve bütün kayıtlarınız buluta yüklenir. Kişiler çiftlik adı ve şifresiyle katılır.'),
+                  style: const TextStyle(fontSize: 13, color: C.muted, height: 1.35)),
+            ),
+          Field(label: t('Çiftlik adı'), controller: _name, error: _nameErr, hint: t('Örn. Yılmaz Çiftliği - Akyurt')),
+          const SizedBox(height: 4),
+          Text(t('Bu ad başka bir çiftlikte kullanılıyorsa kabul edilmez.'), style: const TextStyle(fontSize: 11.5, color: C.muted)),
+          const SizedBox(height: 10),
+          _PasswordField(label: t('Çiftlik şifresi'), controller: _pass, error: _passErr),
+          const SizedBox(height: 10),
+          _PasswordField(label: t('Şifre (tekrar)'), controller: _pass2, error: _pass2Err),
+          if (widget.note != null) ...[const SizedBox(height: 8), Text(widget.note!, style: const TextStyle(fontSize: 12, color: C.warnInk))],
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: widget.busy ? null : _submit,
+            icon: const Icon(Icons.cloud_upload_outlined),
+            label: Text(widget.button ?? t('Çiftliği paylaşıma aç')),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+          ),
+        ],
+      );
+}
+
+/// Çiftlik adı + şifre ile katılma formu.
+class _JoinForm extends StatefulWidget {
+  final bool busy;
+  final Future<void> Function(String name, String pass) onSubmit;
+  const _JoinForm({required this.busy, required this.onSubmit});
+
+  @override
+  State<_JoinForm> createState() => _JoinFormState();
+}
+
+class _JoinFormState extends State<_JoinForm> {
+  final _name = TextEditingController();
+  final _pass = TextEditingController();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _pass.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t('Çiftlik sahibinin size verdiği çiftlik adını ve şifresini yazın.'), style: const TextStyle(fontSize: 13, color: C.muted)),
+          const SizedBox(height: 10),
+          Field(label: t('Çiftlik adı'), controller: _name),
+          const SizedBox(height: 10),
+          _PasswordField(label: t('Çiftlik şifresi'), controller: _pass),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: widget.busy ? null : () => widget.onSubmit(_name.text.trim(), _pass.text),
+            icon: const Icon(Icons.login),
+            label: Text(t('Çiftliğe katıl')),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+          ),
+        ],
+      );
 }
 
 /// Ayarlar'daki giriş kartı.
@@ -458,7 +613,7 @@ class CloudCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(inFarm ? (s.settings['farm_name'] ?? t('Ortak çiftlik')) : t('Çiftliği paylaş'),
+                Text(inFarm ? (s.settings['farm_name'] ?? t('Ortak çiftlik')) : t('Çiftliği paylaş veya katıl'),
                     style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 Text(
                   inFarm

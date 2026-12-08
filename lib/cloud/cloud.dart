@@ -9,9 +9,11 @@
 // Telefondaki SQLite asıl kayıttır; internet yokken çalışılır. Yerel değişiklikler sync_queue'ya yazılır,
 // internet olunca yüklenir. Başkalarının değişiklikleri dinlenir ve telefona işlenir (son yazan kazanır).
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -20,6 +22,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../data/database.dart';
 import '../data/store.dart';
+import '../logic/i18n.dart';
 import 'firebase_options.dart';
 
 class FarmRole {
@@ -67,7 +70,8 @@ class CloudService extends ChangeNotifier {
   bool get isOwner => role == FarmRole.owner;
   bool get canWrite => role == FarmRole.owner || role == FarmRole.editor;
 
-  String get _deviceId => _set['deviceId'] ?? '';
+  /// Bu kurulumun eşitleme kimliği (hesap + kurulum). Yedekten geri yüklemede kopyalanmaz.
+  String get _deviceId => '${user?.uid ?? ''}:${_set['deviceId'] ?? ''}';
 
   /// Firebase'i başlatır. Hata olursa uygulama ortak hesapsız çalışmaya devam eder.
   Future<void> init(AppStore store) async {
@@ -169,12 +173,41 @@ class CloudService extends ChangeNotifier {
 
   String get displayName => user?.displayName ?? user?.email ?? '';
 
-  // ---------------------------------------------------------------- Çiftlik
-  /// Bu telefondaki çiftliği paylaşıma açar: kişi sahip olur, bütün kayıtlar yüklenir.
-  Future<String?> createFarm(String name) async {
+  // ---------------------------------------------------------------- Çiftlik (ad + şifre)
+  /// Çiftlik adının karşılaştırma biçimi: küçük harf, Türkçe karakterler sade, tek boşluk.
+  static String normName(String name) {
+    const map = {'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u'};
+    final lower = name.trim().replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+    final b = StringBuffer();
+    for (final ch in lower.split('')) {
+      b.write(map[ch] ?? ch);
+    }
+    return b.toString().replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  static String _hash(String s) => sha256.convert(utf8.encode(s)).toString();
+  static String nameKey(String name) => 'ad_${_hash(normName(name))}';
+  static String passKey(String name, String password) => _hash('${normName(name)}|$password');
+
+  CollectionReference<Map<String, dynamic>> get _invites => _fs.collection('invites');
+
+  /// Bu adla kayıtlı çiftliğin kimliği (yoksa null).
+  Future<String?> _farmIdForName(String name) async {
+    final d = await _invites.doc(nameKey(name)).get().timeout(const Duration(seconds: 30));
+    return d.exists ? d.data()!['farmId'] as String? : null;
+  }
+
+  /// Bu telefondaki çiftliği [name] adı ve [password] şifresiyle paylaşıma açar; kişi sahip olur.
+  Future<String?> createFarm(String name, String password) async {
     final u = user;
     if (u == null) return 'Önce giriş yapın.';
+    name = name.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (normName(name).length < 3) return 'Çiftlik adı en az 3 harf olmalı.';
+    if (password.length < 4) return 'Şifre en az 4 karakter olmalı.';
     try {
+      if (await _farmIdForName(name) != null) {
+        return tf("'{name}' adında bir çiftlik zaten kayıtlı. Lütfen ayırt edici bir ad seçin (ör. köy veya ilçe adı ekleyin).", {'name': name});
+      }
       final ref = _fs.collection('farms').doc();
       await ref.set({'name': name, 'owner': u.uid, 'created': FieldValue.serverTimestamp()}).timeout(const Duration(seconds: 30));
       await ref.collection('members').doc(u.uid).set({
@@ -182,7 +215,9 @@ class CloudService extends ChangeNotifier {
         'email': u.email ?? '',
         'name': u.displayName ?? '',
       }).timeout(const Duration(seconds: 30));
+      await _writeKeys(ref.id, name, password);
       await _setFarm(ref.id, name, FarmRole.owner);
+      await _store!.setSetting('farm_pass', password);
       await _db.clearQueue();
       await _db.enqueueAll();
       _startSync();
@@ -191,6 +226,105 @@ class CloudService extends ChangeNotifier {
       return 'İnternet bağlantısı yok veya çok yavaş.';
     } catch (_) {
       return 'Çiftlik oluşturulamadı.';
+    }
+  }
+
+  /// Ad rezervasyonu ve şifre belgesini yazar (sahip).
+  Future<void> _writeKeys(String fid, String name, String password) async {
+    final u = user!;
+    final base = {'farmId': fid, 'farmName': name, 'createdBy': u.uid, 'created': FieldValue.serverTimestamp()};
+    await _invites.doc(nameKey(name)).set({...base, 'role': 'yok'}).timeout(const Duration(seconds: 30));
+    final pk = passKey(name, password);
+    await _invites.doc(pk).set({...base, 'role': FarmRole.editor}).timeout(const Duration(seconds: 30));
+    await _store!.setSetting('farm_passkey', pk);
+    await _store!.setSetting('farm_namekey', nameKey(name));
+  }
+
+  /// Sahip: çiftliğin adını ve/veya şifresini değiştirir (eski şifre artık geçmez).
+  Future<String?> updateNameAndPassword(String name, String password) async {
+    final u = user, fid = farmId;
+    if (u == null || fid == null || !isOwner) return 'Bunu sadece çiftliğin sahibi yapabilir.';
+    name = name.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (normName(name).length < 3) return 'Çiftlik adı en az 3 harf olmalı.';
+    if (password.length < 4) return 'Şifre en az 4 karakter olmalı.';
+    try {
+      final owner = await _farmIdForName(name);
+      if (owner != null && owner != fid) {
+        return tf("'{name}' adında bir çiftlik zaten kayıtlı. Lütfen ayırt edici bir ad seçin (ör. köy veya ilçe adı ekleyin).", {'name': name});
+      }
+      final oldPass = _set['farm_passkey'] ?? '', oldName = _set['farm_namekey'] ?? '';
+      await _writeKeys(fid, name, password);
+      for (final k in [oldPass, if (oldName != nameKey(name)) oldName]) {
+        if (k.isEmpty || k == passKey(name, password)) continue;
+        try {
+          await _invites.doc(k).delete().timeout(const Duration(seconds: 20));
+        } catch (_) {}
+      }
+      if (name != farmName) {
+        await _fs.collection('farms').doc(fid).update({'name': name}).timeout(const Duration(seconds: 20));
+        await _store!.setSetting('farm_name', name);
+      }
+      await _store!.setSetting('farm_pass', password);
+      notifyListeners();
+      return null;
+    } on TimeoutException {
+      return 'İnternet bağlantısı yok veya çok yavaş.';
+    } catch (_) {
+      return 'Kaydedilemedi.';
+    }
+  }
+
+  /// Sahip için: çiftliğin adı ve şifresi belirlenmiş mi (eski davet kodlu çiftliklerde yok).
+  bool get hasPassword => (_set['farm_passkey'] ?? '').isNotEmpty;
+  String get savedPassword => _set['farm_pass'] ?? '';
+
+  /// Ad + şifre ile katılmadan önce kontrol: hata mesajı ya da null.
+  Future<String?> checkFarm(String name, String password) async {
+    if (user == null) return 'Önce giriş yapın.';
+    if (name.trim().isEmpty || password.isEmpty) return 'Çiftlik adını ve şifresini yazın.';
+    try {
+      final fid = await _farmIdForName(name);
+      if (fid == null) return 'Bu adla kayıtlı bir çiftlik bulunamadı. Adı sahibinden yazıldığı gibi alın.';
+      final d = await _invites.doc(passKey(name, password)).get().timeout(const Duration(seconds: 30));
+      if (!d.exists || d.data()?['farmId'] != fid) return 'Şifre yanlış.';
+      if (fid == farmId) return 'Bu telefon zaten bu çiftliğe bağlı.';
+      return null;
+    } on TimeoutException {
+      return 'İnternet bağlantısı yok veya çok yavaş.';
+    } catch (_) {
+      return 'Çiftlik kontrol edilemedi. İnternet bağlantınızı kontrol edin.';
+    }
+  }
+
+  /// Ad + şifre ile çiftliğe katılır. Bu telefondaki çiftlik kayıtları silinir, ortak çiftliğin kayıtları iner.
+  Future<String?> joinFarm(String name, String password) async {
+    final u = user;
+    if (u == null) return 'Önce giriş yapın.';
+    final code = passKey(name, password);
+    try {
+      final inv = await _invites.doc(code).get().timeout(const Duration(seconds: 30));
+      if (!inv.exists) return 'Şifre yanlış.';
+      final m = inv.data()!;
+      final fid = m['farmId'] as String;
+      await _fs.collection('farms').doc(fid).collection('members').doc(u.uid).set({
+        'role': FarmRole.editor,
+        'code': code,
+        'email': u.email ?? '',
+        'name': u.displayName ?? '',
+      }).timeout(const Duration(seconds: 30));
+      _stopSync();
+      await _db.wipeShared();
+      for (final k in ['farm_pass', 'farm_passkey', 'farm_namekey']) {
+        await _store!.setSetting(k, '');
+      }
+      await _setFarm(fid, m['farmName'] as String? ?? name, FarmRole.editor);
+      await _store!.reloadAll();
+      _startSync();
+      return null;
+    } on TimeoutException {
+      return 'İnternet bağlantısı yok veya çok yavaş.';
+    } catch (_) {
+      return 'Çiftliğe katılınamadı. Ad veya şifre değişmiş olabilir.';
     }
   }
 
@@ -205,75 +339,7 @@ class CloudService extends ChangeNotifier {
 
   void _applyRole(String role) {
     _db.syncEnabled = true;
-    _db.readOnly = role == FarmRole.viewer;
-  }
-
-  static const _codeChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
-  /// Davet kodu oluşturur (sadece sahip). Kod, kişinin yetkisini taşır.
-  Future<(String?, String?)> createInvite(String role) async {
-    final u = user, fid = farmId;
-    if (u == null || fid == null || !isOwner) return (null, 'Davet kodunu sadece çiftliğin sahibi oluşturabilir.');
-    final r = math.Random.secure();
-    final code = List.generate(6, (_) => _codeChars[r.nextInt(_codeChars.length)]).join();
-    try {
-      await _fs.collection('invites').doc(code).set({
-        'farmId': fid,
-        'farmName': farmName,
-        'role': role,
-        'createdBy': u.uid,
-        'created': FieldValue.serverTimestamp(),
-      }).timeout(const Duration(seconds: 30));
-      return (code, null);
-    } on TimeoutException {
-      return (null, 'İnternet bağlantısı yok veya çok yavaş.');
-    } catch (_) {
-      return (null, 'Davet kodu oluşturulamadı.');
-    }
-  }
-
-  /// Koda bakar: (çiftlik adı, yetki) ya da hata.
-  Future<(String?, String?, String?)> checkInvite(String code) async {
-    try {
-      final d = await _fs.collection('invites').doc(code.trim().toUpperCase()).get().timeout(const Duration(seconds: 30));
-      if (!d.exists) return (null, null, 'Davet kodu bulunamadı.');
-      final m = d.data()!;
-      return (m['farmName'] as String? ?? '', m['role'] as String? ?? FarmRole.viewer, null);
-    } on TimeoutException {
-      return (null, null, 'İnternet bağlantısı yok veya çok yavaş.');
-    } catch (_) {
-      return (null, null, 'Davet kodu okunamadı.');
-    }
-  }
-
-  /// Davet koduyla çiftliğe katılır. Bu telefondaki çiftlik kayıtları silinir, ortak çiftliğin kayıtları iner.
-  Future<String?> joinFarm(String code) async {
-    final u = user;
-    if (u == null) return 'Önce giriş yapın.';
-    final c = code.trim().toUpperCase();
-    try {
-      final inv = await _fs.collection('invites').doc(c).get().timeout(const Duration(seconds: 30));
-      if (!inv.exists) return 'Davet kodu bulunamadı.';
-      final m = inv.data()!;
-      final fid = m['farmId'] as String;
-      final role = m['role'] as String? ?? FarmRole.viewer;
-      await _fs.collection('farms').doc(fid).collection('members').doc(u.uid).set({
-        'role': role,
-        'code': c,
-        'email': u.email ?? '',
-        'name': u.displayName ?? '',
-      }).timeout(const Duration(seconds: 30));
-      _stopSync();
-      await _db.wipeShared();
-      await _setFarm(fid, m['farmName'] as String? ?? '', role);
-      await _store!.reloadAll();
-      _startSync();
-      return null;
-    } on TimeoutException {
-      return 'İnternet bağlantısı yok veya çok yavaş.';
-    } catch (_) {
-      return 'Çiftliğe katılınamadı. Kod geçersiz olabilir.';
-    }
+    _db.readOnly = false; // "sadece görüntüle" rolü şimdilik yok
   }
 
   /// Çiftlikten ayrılır (sahip değilse üyeliği silinir). Telefondaki kayıtlar kalır.
@@ -290,7 +356,7 @@ class CloudService extends ChangeNotifier {
   Future<void> _detach() async {
     _stopSync();
     final s = _store!;
-    for (final k in ['farm_id', 'farm_name', 'farm_role', 'sync_lastAt']) {
+    for (final k in ['farm_id', 'farm_name', 'farm_role', 'sync_lastAt', 'farm_pass', 'farm_passkey', 'farm_namekey']) {
       await s.setSetting(k, '');
     }
     _db.syncEnabled = false;
@@ -307,17 +373,6 @@ class CloudService extends ChangeNotifier {
       for (final d in q.docs)
         FarmMember(d.id, d.data()['role'] as String? ?? '', d.data()['email'] as String? ?? '', d.data()['name'] as String? ?? ''),
     ]..sort((a, b) => FarmRole.all.indexOf(a.role).compareTo(FarmRole.all.indexOf(b.role)));
-  }
-
-  Future<String?> setMemberRole(String uid, String role) async {
-    final fid = farmId;
-    if (fid == null || !isOwner) return 'Yetkileri sadece çiftliğin sahibi değiştirebilir.';
-    try {
-      await _fs.collection('farms').doc(fid).collection('members').doc(uid).update({'role': role}).timeout(const Duration(seconds: 20));
-      return null;
-    } catch (_) {
-      return 'Yetki değiştirilemedi.';
-    }
   }
 
   Future<String?> removeMember(String uid) async {
@@ -356,6 +411,14 @@ class CloudService extends ChangeNotifier {
         notifyListeners();
       }
     }, onError: (_) {});
+    // Çiftlik adı sahibince değiştirildiyse güncelle
+    _fs.collection('farms').doc(fid).get().then((d) async {
+      final n = d.data()?['name'] as String?;
+      if (n != null && n.isNotEmpty && n != farmName) {
+        await _store!.setSetting('farm_name', n);
+        notifyListeners();
+      }
+    }).catchError((_) {});
     final since = int.tryParse(_set['sync_lastAt'] ?? '') ?? 0;
     _rowSub = _rows
         .where('at', isGreaterThan: Timestamp.fromMillisecondsSinceEpoch(since))
