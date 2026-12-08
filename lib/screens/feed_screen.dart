@@ -396,7 +396,9 @@ class _FeedScreenState extends State<FeedScreen> {
 
   Widget _stockRow(AppStore s, Feed f) {
     final days = s.daysLeft(f);
-    final use = s.dailyUseKg(f.id!);
+    final actual = s.actualDailyUseKg(f.id!);
+    final planned = s.dailyUseKg(f.id!);
+    final use = actual ?? planned;
     final color = days == null ? C.muted : (days < 15 ? C.redStrong : (days < 45 ? C.amber : C.green));
     final tint = switch (f.icon) {
       'arpa' => C.brownBg,
@@ -429,6 +431,17 @@ class _FeedScreenState extends State<FeedScreen> {
                     Text('${tf('{x} / gün', {'x': fmtKg(use)})} · ${fmtNum(f.pricePerKg, decimals: 2)} $cur/kg', style: const TextStyle(fontSize: 12.5, color: C.muted)),
                   ],
                 ),
+                if (actual != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    planned > 0 && (actual - planned).abs() / planned > 0.15
+                        ? tf('Son 14 günün yemleme kayıtlarına göre; rasyondaki plan {x}/gün', {'x': fmtKg(planned)})
+                        : t('Son 14 günün yemleme kayıtlarına göre'),
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        color: planned > 0 && (actual - planned).abs() / planned > 0.15 ? C.warnInk : C.muted),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 Bar(fraction: days == null ? 0.0 : days / 120, color: color, height: 8),
               ],

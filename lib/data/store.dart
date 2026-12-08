@@ -595,9 +595,23 @@ class AppStore extends ChangeNotifier {
     return total;
   }
 
-  /// Stok kaç gün yeter? Kullanım yoksa null.
+  /// Son 14 günün yemleme kayıtlarına göre gerçek günlük tüketim (kg). En az 3 gün kayıt yoksa null.
+  double? actualDailyUseKg(int feedId) {
+    final since = toIso(today().subtract(const Duration(days: 14)));
+    final byDay = <String, double>{};
+    for (final l in feedLogs) {
+      if (l.feedId == feedId && l.date.compareTo(since) >= 0) byDay[l.date] = (byDay[l.date] ?? 0) + l.kg;
+    }
+    if (byDay.length < 3) return null;
+    return byDay.values.fold(0.0, (a, b) => a + b) / byDay.length;
+  }
+
+  /// Stok tahmininde kullanılan günlük tüketim: yemleme kaydı varsa gerçek, yoksa rasyon.
+  double effectiveDailyUseKg(int feedId) => actualDailyUseKg(feedId) ?? dailyUseKg(feedId);
+
+  /// Stok kaç gün yeter? Kullanım yoksa null. Yemleme kayıtları varsa gerçek tüketime göre.
   int? daysLeft(Feed f) {
-    final use = dailyUseKg(f.id!);
+    final use = effectiveDailyUseKg(f.id!);
     if (use <= 0) return null;
     return (f.stockKg / use).floor();
   }

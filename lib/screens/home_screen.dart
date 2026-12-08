@@ -21,6 +21,7 @@ import 'settings_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
 import '../platform/ads.dart';
+import 'quick_entry.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -38,7 +39,7 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.only(bottom: 16),
+          padding: const EdgeInsets.only(bottom: 90),
           children: [
             _Header(onSettings: () => _go(context, const SettingsScreen())),
             Transform.translate(
@@ -87,6 +88,11 @@ class HomeScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => showQuickEntry(context),
+        icon: const Icon(Icons.add),
+        label: Text(t('Hızlı kayıt'), style: const TextStyle(fontWeight: FontWeight.w800)),
       ),
       bottomNavigationBar: const BannerAdSlot(),
     );
