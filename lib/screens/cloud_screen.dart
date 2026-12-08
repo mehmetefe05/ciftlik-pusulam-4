@@ -295,6 +295,30 @@ class _CloudScreenState extends State<CloudScreen> {
           ],
         ),
       ),
+      if (c.conflicts.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        AppCard(
+          color: C.warnBg,
+          borderColor: C.warnBorder,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(tf('{n} kayıt iki telefonda aynı anda değiştirildi', {'n': c.conflicts.length}),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.warnInk)),
+              const SizedBox(height: 4),
+              Text(t('Bu kayıtların bu telefondaki hâli korundu ve diğer telefonlara gönderildi. Diğer telefondaki değişiklik gerekiyorsa kaydı tekrar düzenleyin.'),
+                  style: const TextStyle(fontSize: 12.5, color: C.warnInk, height: 1.35)),
+              const SizedBox(height: 6),
+              for (final e in c.conflicts.take(5))
+                Text('• ${_conflictText(e)}', style: const TextStyle(fontSize: 12.5, color: C.ink2)),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(onPressed: c.clearConflicts, child: Text(t('Anladım'))),
+              ),
+            ],
+          ),
+        ),
+      ],
       const SizedBox(height: 12),
       _step(1, t('Hesabınız'), true, _account()),
       if (c.isOwner) _ownerCard(),
@@ -334,6 +358,16 @@ class _CloudScreenState extends State<CloudScreen> {
         style: OutlinedButton.styleFrom(foregroundColor: C.red, minimumSize: const Size.fromHeight(48)),
       ),
     ];
+  }
+
+  String _conflictText(String e) {
+    final p = e.split('|');
+    if (p.length < 3) return e;
+    final at = DateTime.tryParse(p[0]);
+    final time = at == null ? '' : '${at.day}.${at.month} ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+    final what = p[1].split(' ');
+    final label = [t(what.first), ...what.skip(1)].join(' ');
+    return p[2] == '1' ? tf('{what} ({time}): diğer telefonda silinmişti, burada tutuldu', {'what': label, 'time': time}) : '$label ($time)';
   }
 
   Widget _ownerCard() {

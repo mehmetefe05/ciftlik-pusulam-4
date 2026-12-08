@@ -628,6 +628,13 @@ class CloudService extends ChangeNotifier {
         return true;
       }
       if (!AppDatabase.syncTables.contains(t)) return true;
+      // Çakışma: bu kayıt bu telefonda da değiştirildi ve henüz yüklenmedi. Sessizce ezmek yerine
+      // bu telefondaki hâli korunur (birazdan yüklenir) ve kullanıcıya bildirilir.
+      final pendingHere = await db.query('sync_queue', columns: ['id'], where: 'tbl = ? AND uid = ?', whereArgs: [t, u], limit: 1);
+      if (pendingHere.isNotEmpty) {
+        await _noteConflict(t, u, del);
+        return true;
+      }
       if (del) {
         await db.delete(t, where: 'uid = ?', whereArgs: [u]);
         return true;
@@ -661,6 +668,39 @@ class CloudService extends ChangeNotifier {
     } catch (_) {
       return true; // bozuk satır: atla, eşitlemeyi durdurma
     }
+  }
+
+  static String _tableLabel(String t) => switch (t) {
+        'animals' => 'Hayvan',
+        'feeds' => 'Yem',
+        'weighings' => 'Tartım',
+        'ration_items' => 'Rasyon',
+        'feed_logs' => 'Yemleme',
+        'health_records' => 'Sağlık kaydı',
+        'expenses' => 'Gider',
+        'tasks' => 'Görev',
+        'milk_records' => 'Süt kaydı',
+        'repro_events' => 'Üreme kaydı',
+        _ => 'Kayıt',
+      };
+
+  /// Çakışmaları (en fazla 30) cihazda saklar; Ortak hesap ekranında gösterilir.
+  Future<void> _noteConflict(String t, String u, bool remoteDeleted) async {
+    var what = _tableLabel(t);
+    if (t == 'animals') {
+      final r = await _db.db.query('animals', columns: ['tag'], where: 'uid = ?', whereArgs: [u]);
+      if (r.isNotEmpty) what = '$what ${r.first['tag']}';
+    }
+    final list = conflicts..insert(0, '${DateTime.now().toIso8601String()}|$what|${remoteDeleted ? 1 : 0}');
+    await _store!.setSetting('sync_conflicts', list.take(30).join('\n'));
+  }
+
+  /// Çakışma kayıtları: (zaman, ne, karşı taraf sildi mi).
+  List<String> get conflicts => (_set['sync_conflicts'] ?? '').split('\n').where((e) => e.isNotEmpty).toList();
+
+  Future<void> clearConflicts() async {
+    await _store!.setSetting('sync_conflicts', '');
+    notifyListeners();
   }
 
   /// Elle "şimdi eşitle".

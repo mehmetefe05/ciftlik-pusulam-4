@@ -167,6 +167,11 @@ class _BulkWeighScreenState extends State<BulkWeighScreen> {
           const SizedBox(height: 8),
           Text(t('Sadece tarttığınız hayvanların kilosunu yazın; boş bırakılanlar kaydedilmez.'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
           const SizedBox(height: 10),
+          if (list.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(t('Bu grupta aktif hayvan yok.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
+            ),
           for (final a in list) _row(s, a),
         ],
       ),
