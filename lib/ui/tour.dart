@@ -138,7 +138,7 @@ class _TourOverlayState extends State<TourOverlay> {
               left: 16,
               right: 16,
               top: below ? (hole == null ? size.height * 0.3 : (hole.bottom + 14).clamp(0.0, size.height - 260)) : null,
-              bottom: below ? null : (size.height - hole!.top + 14).clamp(0.0, size.height - 260),
+              bottom: below ? null : (size.height - hole.top + 14).clamp(0.0, size.height - 260),
               child: card,
             ),
           ],

@@ -1,77 +1,104 @@
-# Çiftlik Pusulam – Play Store metinleri
+# Çiftlik Pusulam – Play Store metinleri (sürüm 0.13)
+
+Ana mesaj: **Hangi hayvan kâr ediyor, ne zaman satmalı?** Öncelikli kitle besiciler; süt üreticileri ikinci.
+Rakiplerin (Herdwatch, My Cattle Manager) iyi yanlarından alınanlar: önce fayda sonra özellik, emoji başlıklı kısa bölümler, içini rahatlatan bilgiler (internetsiz, yedek, veri güvenliği), açık fiyat, sonda sonuç listesi ve çağrı. Kaçınılanlar: doğrulanmamış iddialar ("1 numara", "%99"), belirsiz abonelik bilgisi.
 
 ## Uygulama adı (en çok 30 karakter)
-Çiftlik Pusulam
+Çiftlik Pusulam: Besi ve Kâr
 
 ## Kısa açıklama (en çok 80 karakter)
-- TR: Sürünüzün pusulası: kilo, yem, süt, sağlık ve kâr takibi tek uygulamada.
-- EN: Your herd's compass: track weight, feed, milk, health and profit in one app.
+- TR: Hangi hayvan kâr ediyor, ne zaman satmalı? Kilo, yem, kesim ve kâr hesabı.
+- EN: Which animal makes a profit, when to sell? Weight, feed, slaughter, profit.
+- DE: Welches Tier bringt Gewinn, wann verkaufen? Gewicht, Futter, Schlachtung.
+- ES: ¿Qué animal da beneficio y cuándo vender? Peso, pienso, sacrificio, ganancia.
+- PT: Qual animal dá lucro e quando vender? Peso, ração, abate e lucro.
 
 ## Tam açıklama – Türkçe
-Çiftlik Pusulam; sığır, manda, koyun ve keçi yetiştiricileri için hazırlanmış, kolay kullanımlı bir sürü yönetim uygulamasıdır. Kayıtlarınız internetsiz çalışır ve telefonunuzda kalır.
 
-🐄 HAYVAN KAYITLARI
-• Küpe numarası, ırk, cinsiyet, doğum tarihi ve besleme grubuyla hayvan kaydı
-• Yaş otomatik hesaplanır; buzağı, dana, düve, kuzu, oğlak gibi sınıflar gösterilir
-• Besleme grubuna (ahıra) göre filtreleme ve grup görünümü
+Besi yapan herkesin aklındaki soru aynıdır: **Bu hayvan bana para kazandırıyor mu, ne zaman satmalıyım?** Çiftlik Pusulam bu sorunun cevabını defter tutar gibi kayıt girerek, kendiliğinden verir.
 
-⚖️ KİLO TAKİBİ VE GELİŞİM
-• Tartım geçmişi, iki tartım arası fark, günlük ve aylık kilo artışı
-• Irka ve yaşa göre gelişim değerlendirmesi: düşük, normal, yüksek
-• Grafikte ırk referansı ile hayvanınızın kilo eğrisi
+💰 HANGİ HAYVAN KÂR EDİYOR?
+• Alış bedeli, yem ve diğer giderler hayvan başına kendiliğinden toplanır
+• Yem masrafı rasyondan, o günkü yem fiyatından ve yemleme kayıtlarınızdan hesaplanır; fiyat değişse de eski günlerin hesabı bozulmaz
+• Hayvan hayvan tahmini net kâr; zarar ettirecek hayvan için uyarı
+
+🔪 NE ZAMAN SATMALI?
+• Hedef kilosuna gelen hayvanlar "Kesime hazır" listesinde en üstte
+• Kesim hesabı: karkas, randıman ve net kâr tahmini
+• Başa baş fiyatı: zarar etmemek için karkasın en düşük fiyatı
+• Toplu kesim: bir ahırın ya da seçtiğiniz hayvanların toplam kârı
+• "Kesime gönderildi" ile tek dokunuşla satış kaydı; kesimhane fişi gelince gerçek kiloyu girersiniz
+
+⚖️ KİLO TAKİBİ
+• Günlük kilo artışı, ırka ve yaşa göre değerlendirme
+• Gerçek gidişle hedefe kalan gün; veri azsa "bu tahmin zayıf" uyarısı
 
 🌾 YEM VE RASYON
-• Yem stoğu, grup rasyonu, günlük yemleme ve stoktan otomatik düşme
-• Stoğun kaç gün yeteceği, 12 aylık yem planı ve satın alma takvimi
+• Ahır ahır rasyon, günlük yemleme, stoktan otomatik düşme
+• Stok kaç gün yeter, 12 aylık yem planı
+• Bilimsel beslenme modelleriyle (NRC) rasyonun destekleyebileceği kilo artışı (Premium)
 
-🥛 SÜT TAKİBİ
-• Toplu (ahır) veya hayvan bazında günlük süt kaydı
-• Süt geliri, yem gideri ve süt kâr/zarar hesabı
-
-📈 TAHMİN (Premium)
-• Bilimsel beslenme modelleriyle (NRC) rasyonun destekleyebileceği kilo artışı ve süt verimi
-• Beklenen ve gerçekleşen değer karşılaştırması, laktasyon eğrisi, hedef kiloya kalan süre
-
-💰 KÂR / ZARAR
-• Kesim hesabı: karkas, randıman ve net kâr tahmini
+📈 KÂR / ZARAR
 • Haftalık, aylık, yıllık ve ahır ahır kâr/zarar (Premium)
+• PDF ve Excel rapor, küpeler için QR etiket (Premium)
 
-💉 SAĞLIK VE AŞI
-• Aşı ve tedavi kayıtları, ilaç arınma süresi uyarıları
+🥛 SÜT, 💉 SAĞLIK, ❤️ ÜREME
+• Süt kaydı ve süt geliri; fiyat geçmişi
+• Aşı ve tedavi kayıtları; ilaç arınma süresi bitmemiş hayvan için uyarı
+• Kızgınlık, tohumlama, gebelik ve doğum takibi
 
-🔔 GÜNLÜK İŞLER
-• Saatli hatırlatmalar ve bildirimler
+👨‍👩‍👦 AİLECE KULLANIM (isteğe bağlı)
+• Çiftliğinize bir ad ve şifre koyun; katılmak isteyeni siz onaylayın
+• Ahırda girilen tartı evdeki telefonda da görünür
 
-💾 YEDEKLEME
-• Bütün kayıtları tek dosyaya yedekleyin, Drive veya e-postaya kaydedin, yeni telefona geri yükleyin
+🛡️ İÇİNİZ RAHAT OLSUN
+• İnternetsiz çalışır
+• Kayıtlarınız telefonunuzda durur; tek dosyayla yedekleyip yeni telefona taşıyın
+• Verileriniz satılmaz; ortak hesabı istediğiniz an silebilirsiniz
+• Hızlı kayıt düğmesiyle ahırdayken saniyeler içinde kayıt
+• İlk açılışta adım adım rehber
 
-🌍 Türkçe, İngilizce, Almanca, İspanyolca ve Portekizce; bölgeye göre para birimi ve güncel fiyatlar.
+ÜCRET
+15 hayvana kadar ücretsiz. Premium ile sınırsız hayvan ve analiz ekranları (tahminler, dönemsel kâr/zarar, yem planı, raporlar, ahır panosu, çiftliği paylaşma): aylık 79 ₺ veya yıllık 599 ₺. Abonelik Google Play'den istediğiniz an iptal edilebilir.
 
-Ücretsiz sürümde 25 hayvana kadar kayıt yapılabilir ve reklam gösterilir. Premium ile sınırsız hayvan, tahminler, dönemsel kâr/zarar, yıllık yem planı ve reklamsız kullanım açılır.
+Sonuç:
+✔ Kâğıt kalemle uğraşmadan hayvan başına maliyet
+✔ Doğru zamanda satış
+✔ Zarar ettiren hayvanı erken görme
 
-Not: Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Tahminler bilimsel modellere dayanır ancak kesin sonuç değildir.
+Not: Rakamlar sizin verilerinize ve bilimsel kaynaklara dayanan tahminlerdir. Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez.
 
 ## Full description – English
-Çiftlik Pusulam is an easy-to-use herd management app for cattle, buffalo, sheep and goat farmers. It works offline and your records stay on your phone.
 
-🐄 ANIMAL RECORDS – ear tag, breed, sex, birth date and feeding group; automatic age and age class; filter and group view by barn.
-⚖️ WEIGHT & GROWTH – weighing history, gain between weighings, daily and monthly gain; growth for age assessed against breed references (low / normal / high) with a chart.
-🌾 FEED & RATIONS – feed stock, group rations, daily feeding with automatic stock deduction, days of stock left, 12-month feed plan.
-🥛 MILK – bulk or per-animal daily milk records, milk income vs feed cost.
-📈 FORECASTS (Premium) – ration-supported growth and milk yield using scientific nutrition models (NRC), expected vs actual comparison, lactation curve, time to target weight.
-💰 PROFIT – slaughter calculator; weekly, monthly, yearly and per-barn profit/loss (Premium).
-💉 HEALTH – vaccine and treatment records with withdrawal-period warnings.
-🔔 DAILY TASKS – timed reminders.
-💾 BACKUP – back up everything to one file and restore it on a new phone.
+Every farmer asks the same question: **Is this animal making me money, and when should I sell it?** Çiftlik Pusulam answers it from the records you keep.
 
-Free version: up to 25 animals, with ads. Premium: unlimited animals, forecasts, period profit/loss, yearly feed plan, no ads.
-The app does not diagnose or recommend medicines. Forecasts are estimates, not exact results.
+💰 WHICH ANIMAL MAKES A PROFIT? – purchase price, feed and other costs add up per animal automatically. Feed cost comes from the ration, that day's feed price and your feeding records; old days keep their old prices. Estimated net profit animal by animal, with a warning for loss-makers.
+🔪 WHEN TO SELL? – animals at target weight on top; slaughter calculator with carcass, dressing and net profit; break-even carcass price; bulk slaughter totals; one-tap "sent to slaughter" record, then enter the real carcass weight from the slip.
+⚖️ WEIGHT – daily gain assessed against breed and age; days to target from real gain; "weak estimate" warning when data is thin.
+🌾 FEED & RATIONS – per-barn rations, daily feeding with stock deduction, days of stock left, 12-month feed plan; ration-supported gain from NRC models (Premium).
+📈 PROFIT / LOSS – weekly, monthly, yearly and per-barn (Premium); PDF/Excel reports and QR ear-tag labels (Premium).
+🥛 MILK · 💉 HEALTH · ❤️ BREEDING – milk income with price history; vaccines and treatments with withdrawal-period warnings; heat, insemination, pregnancy and calving.
+👨‍👩‍👦 FAMILY USE (optional) – give your farm a name and password; you approve who joins.
+🛡️ PEACE OF MIND – works offline; records stay on your phone; one-file backup; your data is never sold; step-by-step guide on first launch.
+
+PRICE: free up to 15 animals. Premium unlocks unlimited animals and the analysis screens, monthly or yearly; cancel anytime in Google Play.
+Figures are estimates based on your data and scientific sources. The app does not diagnose or recommend medicines.
 
 ## Kategori ve etiketler
-- Kategori: İş (Business) — alternatif: Verimlilik
-- Etiketler: tarım, hayvancılık, çiftlik yönetimi
+- Kategori: İş (Business)
+- Etiketler: tarım, hayvancılık, besi, çiftlik yönetimi
 
-## Görseller (store klasöründe hazır)
-- Uygulama simgesi 512×512: play-icon-512.png
-- Tanıtım görseli 1024×500: feature-graphic-1024x500.png
-- Ekran görüntüleri: telefondan en az 2, tercihen 4–6 tane (Ana ekran, Hayvanlarım, Kilo, Tahmin, Yem, Kâr/Zarar). Örnek verilerle açıp çekmek en kolayı.
+## Ekran görüntüleri (sırasıyla)
+1. Bu hayvan sana para kazandırıyor mu? – kesim hesabı ve başa baş
+2. Kesime hazır olanlar en üstte
+3. Yem masrafı kuruşu kuruşuna
+4. Kilo artışı ırkına göre değerlendirilir
+5. Ailece kullanın, her telefonda aynı kayıt
+6. 15 hayvana kadar ücretsiz – internetsiz çalışır
+
+Prototipler: tasarım kartı "Çiftlik Pusulam – Play Store görselleri (prototip)". Yayından önce içlerine gerçek ekran görüntüleri konacak.
+
+## Bağlantılar (GitHub Pages açılınca)
+- Gizlilik politikası: https://mehmetefe05.github.io/ciftlik-pusulam-4/gizlilik.html
+- Hesap silme: https://mehmetefe05.github.io/ciftlik-pusulam-4/hesap-silme.html
+- Kullanım koşulları: https://mehmetefe05.github.io/ciftlik-pusulam-4/kullanim-kosullari.html
