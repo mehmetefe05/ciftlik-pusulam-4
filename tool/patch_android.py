@@ -69,6 +69,20 @@ if 'android:scheme="https"' not in text:
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 
+# R8: ML Kit metin tanıma eklentisi Latin dışındaki alfabelerin sınıflarına da atıf yapar;
+# onları kullanmıyoruz (uygulama küçük kalsın diye eklenmedi), R8 eksik sınıf diye durmasın.
+pro = pathlib.Path("android/app/proguard-rules.pro")
+rules = """
+-dontwarn com.google.mlkit.vision.text.chinese.**
+-dontwarn com.google.mlkit.vision.text.devanagari.**
+-dontwarn com.google.mlkit.vision.text.japanese.**
+-dontwarn com.google.mlkit.vision.text.korean.**
+"""
+old = pro.read_text(encoding="utf-8") if pro.exists() else ""
+if "mlkit.vision.text.chinese" not in old:
+    pro.write_text(old + rules, encoding="utf-8")
+    print("proguard-rules.pro guncellendi.")
+
 # Satın alma / reklam paketi varsa (deneme dalları): sürüm derlemesindeki "lintVital" kontrolü
 # bu eklentilerle Java 17'de çöküyor; uygulamayı etkilemez, kapatılır.
 root_gradle = pathlib.Path("android/build.gradle.kts")
@@ -113,6 +127,10 @@ if gradle.exists():
         print("Sabit imza anahtari kullaniliyor.")
     elif not ks_b64:
         print("UYARI: KEYSTORE_BASE64 yok; APK gecici anahtarla imzalanacak ve eski surumun uzerine kurulamayacak.")
+    # Sürüm derlemesinde proguard-rules.pro dosyası da kullanılsın (Flutter çoğu sürümde zaten ekler)
+    if '"proguard-rules.pro"' not in g:
+        g = re.sub(r'(signingConfig = signingConfigs\.getByName\("(?:release|debug)"\))',
+                   r'\1\n            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")', g, count=1)
     gradle.write_text(g, encoding="utf-8")
     print("build.gradle.kts guncellendi.")
 else:
