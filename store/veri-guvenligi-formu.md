@@ -21,6 +21,8 @@ Reklam eklenirse ya da yeni bir veri toplanırsa form güncellenmelidir.
 | Finansal bilgiler › Satın alma geçmişi | Hayır (Google Play işler; uygulama yalnızca abonelik durumunu sorar) | – | – | – |
 | Konum, kişiler, fotoğraf, ses, sağlık, mesajlar | Hayır | – | – | – |
 
+Not: Kamerayla küpe okuma fotoğrafı telefonda işler, saklamaz ve göndermez. Sesle kayıtta uygulama mikrofonu kendisi dinlemez (mikrofon izni yok); telefonun konuşma tanıma hizmeti (Google) yazıya çevirir ve uygulama yalnızca yazıyı alır. Bu yüzden "fotoğraf" ve "ses kaydı" toplanmıyor olarak işaretlenir.
+
 "Paylaşılıyor" cevabı Hayır: Google Firebase, uygulama adına veri işleyen hizmet sağlayıcıdır (Play'in tanımına göre paylaşım sayılmaz).
 Veriler satılmaz, reklam veya analiz için kullanılmaz.
 

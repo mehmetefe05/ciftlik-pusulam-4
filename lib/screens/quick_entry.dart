@@ -17,6 +17,7 @@ import 'milk_screen.dart';
 import 'premium_screen.dart';
 import 'repro_screen.dart';
 import 'tools_screen.dart';
+import 'voice_entry.dart';
 
 Future<void> showQuickEntry(BuildContext context) => showAppSheet<void>(
       context,
@@ -30,6 +31,7 @@ Future<void> showQuickEntry(BuildContext context) => showAppSheet<void>(
 
         void push(Widget w) => close(() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => w)));
         final items = <(String, String, Color, Color, VoidCallback)>[
+          if (voiceEntryAvailable) (Ic.mic, t('Sesle kayıt'), C.green, C.leafBg, () => close(() => startVoiceEntry(context))),
           (Ic.scale, t('Tartım'), C.blue, C.blueBg, () => close(() => _quickWeigh(context))),
           (Ic.scale, t('Toplu tartım'), C.blue, C.blueBg, () => push(const BulkWeighScreen())),
           (Ic.syringe, t('Sağlık / aşı'), C.red, C.redBg, () => close(() => showHealthForm(context))),

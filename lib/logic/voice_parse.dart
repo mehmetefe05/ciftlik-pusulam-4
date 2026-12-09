@@ -314,7 +314,7 @@ const _milkWords = ['sut', 'sagd', 'sagil', 'sagim', 'sagmis'];
 const _vaccineWords = ['asi', 'asila'];
 const _treatWords = ['tedavi', 'ilac', 'igne', 'antibiyotik', 'serum', 'hasta', 'iltihap', 'ishal', 'ates'];
 const _examWords = ['muayene', 'kontrol', 'bakti', 'baktirdim'];
-const _payWords = ['oded', 'odedi', 'odendi', 'harca', 'masraf', 'gider', 'tuttu', 'ucret', 'para', 'fatura'];
+const _payWords = ['oded', 'odedi', 'odendi', 'harca', 'masraf', 'gider', 'tuttu', 'ucret', 'parasi', 'parayi', 'fatura'];
 const _allWords = ['tum', 'butun', 'hepsi', 'hepsin', 'herkes', 'tamami', 'tamamin'];
 const _perHeadWords = ['basina', 'basi', 'tanesine', 'herbirine', 'birine'];
 
@@ -374,6 +374,8 @@ List<Animal> _animalsForDigits(List<Animal> pool, String c) {
     final g = a.tag.split(RegExp(r'\D+')).where((s) => s.isNotEmpty).toList();
     if (n != null && g.isNotEmpty && int.tryParse(g.last) == n) return true;
     final d = _digitsOf(a.tag);
+    // "12 numara" → küpesi …0012 ile biten hayvan (son dört rakam)
+    if (n != null && c.length <= 4 && d.length >= 4 && int.tryParse(d.substring(d.length - 4)) == n) return true;
     return c.length >= 3 && d.length >= 3 && (d.endsWith(c) || c.endsWith(d));
   }).toList();
 }
@@ -545,7 +547,7 @@ VoiceCommand parseVoice(
   final hasTreat = _any(w, _treatWords);
   final hasExam = _any(w, _examWords);
   final hasMilk = milkWord || qty.containsKey('l');
-  final hasPay = _any(w, _payWords);
+  final hasPay = _any(w, _payWords) || w.contains('para');
   final hasWeigh = _any(w, _weighWords);
   final hasFeedVerb = _any(w, _feedWords) || w.any((x) => x == 'yem' || x == 'yemi' || x == 'yemini' || x == 'yemden');
 

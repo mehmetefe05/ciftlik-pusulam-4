@@ -24,6 +24,7 @@ import 'slaughter_screen.dart';
 import 'weight_screen.dart';
 import '../platform/ads.dart';
 import 'quick_entry.dart';
+import 'voice_entry.dart';
 import '../logic/monetization_config.dart';
 import 'premium_screen.dart';
 
@@ -45,7 +46,7 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.only(bottom: 90),
+          padding: EdgeInsets.only(bottom: voiceEntryAvailable ? 150 : 90),
           children: [
             _Header(onSettings: () => _go(context, const SettingsScreen())),
             Transform.translate(
@@ -99,11 +100,22 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: TourKeys.quick,
-        onPressed: () => showQuickEntry(context),
-        icon: const Icon(Icons.add),
-        label: Text(t('Hızlı kayıt'), style: const TextStyle(fontWeight: FontWeight.w800)),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (voiceEntryAvailable) ...[
+            VoiceFab(key: TourKeys.voice),
+            const SizedBox(height: 12),
+          ],
+          FloatingActionButton.extended(
+            key: TourKeys.quick,
+            heroTag: 'hizli-kayit',
+            onPressed: () => showQuickEntry(context),
+            icon: const Icon(Icons.add),
+            label: Text(t('Hızlı kayıt'), style: const TextStyle(fontWeight: FontWeight.w800)),
+          ),
+        ],
       ),
       bottomNavigationBar: const BannerAdSlot(),
     ),

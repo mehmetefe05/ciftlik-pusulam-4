@@ -69,6 +69,81 @@ if 'android:scheme="https"' not in text:
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 
+# Sesle kayıt: Android'in kendi konuşma penceresini açan kanal (ciftlik/speech).
+# Uygulama mikrofonu kendisi dinlemez; Google'ın tanıyıcısı açılır ve yazıya çevrilmiş cümleleri döndürür.
+acts = list(pathlib.Path("android/app/src/main").rglob("MainActivity.kt"))
+if acts:
+    act = acts[0]
+    old_act = act.read_text(encoding="utf-8")
+    if "ciftlik/speech" not in old_act:
+        pkg = re.search(r"^package\s+([\w.]+)", old_act, re.M).group(1)
+        act.write_text(f"""package {pkg}
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.speech.RecognizerIntent
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {{
+    private val speechRequest = 7301
+    private var pendingSpeech: MethodChannel.Result? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {{
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ciftlik/speech").setMethodCallHandler {{ call, result ->
+            if (call.method != "listen") {{
+                result.notImplemented()
+                return@setMethodCallHandler
+            }}
+            if (pendingSpeech != null) {{
+                result.error("mesgul", "Zaten dinleniyor", null)
+                return@setMethodCallHandler
+            }}
+            val lang = call.argument<String>("lang") ?: "tr-TR"
+            val prompt = call.argument<String>("prompt") ?: ""
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {{
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang)
+                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+                if (prompt.isNotEmpty()) putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
+            }}
+            try {{
+                pendingSpeech = result
+                startActivityForResult(intent, speechRequest)
+            }} catch (e: ActivityNotFoundException) {{
+                pendingSpeech = null
+                result.error("yok", e.message, null)
+            }} catch (e: Exception) {{
+                pendingSpeech = null
+                result.error("hata", e.message, null)
+            }}
+        }}
+    }}
+
+    @Deprecated("Flutter eklentileri de bu yolu kullanır")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {{
+        if (requestCode == speechRequest) {{
+            val r = pendingSpeech
+            pendingSpeech = null
+            when (resultCode) {{
+                Activity.RESULT_OK -> r?.success(data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) ?: arrayListOf<String>())
+                Activity.RESULT_CANCELED -> r?.success(null)
+                else -> r?.success(arrayListOf<String>())
+            }}
+            return
+        }}
+        super.onActivityResult(requestCode, resultCode, data)
+    }}
+}}
+""", encoding="utf-8")
+        print("MainActivity: sesle kayit kanali eklendi.")
+else:
+    print("UYARI: MainActivity.kt bulunamadi; sesle kayit calismayacak.")
+
 # R8: ML Kit metin tanıma eklentisi Latin dışındaki alfabelerin sınıflarına da atıf yapar;
 # onları kullanmıyoruz (uygulama küçük kalsın diye eklenmedi), R8 eksik sınıf diye durmasın.
 pro = pathlib.Path("android/app/proguard-rules.pro")

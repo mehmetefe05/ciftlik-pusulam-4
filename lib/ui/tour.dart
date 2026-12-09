@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../logic/i18n.dart';
+import '../logic/region.dart';
 import 'theme.dart';
 
 class TourKeys {
@@ -15,6 +16,7 @@ class TourKeys {
   static final profit = GlobalKey(debugLabel: 'tour-profit');
   static final quick = GlobalKey(debugLabel: 'tour-quick');
   static final settings = GlobalKey(debugLabel: 'tour-settings');
+  static final voice = GlobalKey(debugLabel: 'tour-voice');
 }
 
 class _Step {
@@ -40,7 +42,10 @@ List<_Step> _steps() => [
           t('Çiftliğin ay ay ne kazandırdığını buradan takip edin. Ayrıntı için karta dokunun.')),
       _Step(TourKeys.quick, Icons.add_circle_outline, t('6. Hızlı kayıt'),
           t('Tartı, yemleme, süt ve aşı kayıtlarını ahırdayken tek dokunuşla girin.')),
-      _Step(TourKeys.settings, Icons.settings_outlined, t('7. Ayarlar'),
+      if (Region.current.lang == 'tr')
+        _Step(TourKeys.voice, Icons.mic_none, t('7. Sesle kayıt'),
+            t('Eliniz doluysa mikrofona dokunup söyleyin: "1234 numara 480 kilo geldi". Uygulama yazar, siz onaylarsınız.')),
+      _Step(TourKeys.settings, Icons.settings_outlined, Region.current.lang == 'tr' ? t('8. Ayarlar') : t('7. Ayarlar'),
           t('Ortak hesap (ailece kullanım), yedekleme ve fiyat ayarları burada. Bu rehberi de buradan tekrar açabilirsiniz.')),
     ];
 

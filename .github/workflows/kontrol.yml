@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           sudo apt-get install -y -qq libsqlite3-dev >/dev/null 2>&1 || true
-          flutter test 2>&1 | tee test.log
+          flutter test --reporter expanded 2>&1 | tee test.log
         continue-on-error: true
       - name: Sonucu yaz
         if: always()
@@ -42,7 +42,7 @@ jobs:
             grep -E "error •|error -|warning •" analiz.log | head -120 || true
             tail -n 3 analiz.log || true
             echo "--- testler"
-            grep -E "Expected|Actual|\[E\]|Some tests failed|All tests passed|Error:" test.log | head -40 || true
+            grep -E "Expected|Actual|\[E\]|Some tests failed|All tests passed|Error:" test.log | head -60 || true
             tail -n 2 test.log || true
             grep -iE "because|version solving|error" pub.log | head -20 || true
             echo '```'
