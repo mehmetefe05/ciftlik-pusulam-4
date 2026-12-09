@@ -8,6 +8,7 @@ import '../data/store.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/nutrition.dart';
+import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'terms_screen.dart';
