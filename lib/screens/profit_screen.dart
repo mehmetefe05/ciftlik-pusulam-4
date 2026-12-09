@@ -6,6 +6,7 @@ import '../logic/i18n.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'terms_screen.dart';
 import '../logic/monetization_config.dart';
 import 'premium_screen.dart';
 
@@ -260,6 +261,7 @@ class _ProfitScreenState extends State<ProfitScreen> {
             t('Gelir: dönem içinde satılan/kesilen hayvanlar ve süt. Gider: dönemde alınan hayvanlar, grubun rasyonuna göre yem, sağlık ve diğer giderler. Hayvan alımı alındığı döneme yazıldığı için kısa dönemlerde zarar görünebilir.'),
             style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4),
           ),
+          const EstimateNote(),
         ],
       ),
     ),

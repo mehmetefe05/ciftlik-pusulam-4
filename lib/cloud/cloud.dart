@@ -232,6 +232,8 @@ class CloudService extends ChangeNotifier {
         'role': FarmRole.owner,
         'email': u.email ?? '',
         'name': u.displayName ?? '',
+        'terms': _set['terms_accepted'] ?? '',
+        'termsAt': _set['terms_at'] ?? '',
       }).timeout(const Duration(seconds: 30));
       await _writeKeys(ref.id, name, password);
       await _setFarm(ref.id, name, FarmRole.owner);
@@ -330,6 +332,8 @@ class CloudService extends ChangeNotifier {
         'code': code,
         'email': u.email ?? '',
         'name': u.displayName ?? '',
+        'terms': _set['terms_accepted'] ?? '',
+        'termsAt': _set['terms_at'] ?? '',
         'asked': FieldValue.serverTimestamp(),
       }).timeout(const Duration(seconds: 30));
       await _store!.setSetting('join_farm', fid);

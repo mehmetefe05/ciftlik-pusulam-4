@@ -1,0 +1,151 @@
+// Para hesaplarının otomatik testleri. Her derlemede çalışır; biri bozulursa APK çıkmaz.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'package:ciftlik_pusulam/data/models.dart';
+import 'package:ciftlik_pusulam/data/readiness.dart';
+import 'package:ciftlik_pusulam/data/store.dart';
+import 'package:ciftlik_pusulam/logic/calc.dart';
+import 'package:ciftlik_pusulam/logic/format.dart';
+
+String daysAgo(int n) => toIso(today().subtract(Duration(days: n)));
+
+Future<AppStore> freshStore() async {
+  final path = p.join(await databaseFactory.getDatabasesPath(), 'ciftlik_pusulam.db');
+  await databaseFactory.deleteDatabase(path);
+  final s = AppStore();
+  await s.init();
+  return s;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
+  databaseFactory = databaseFactoryFfi;
+
+  group('Karkas', () {
+    test('Sığır, orta besi, 600 kg: sıcak %54–58, soğuk %2,5 fire', () {
+      final e = estimateCarcass(Species.sigir, 'orta', 600);
+      expect(e.hot.min, closeTo(324, 0.01));
+      expect(e.hot.max, closeTo(348, 0.01));
+      expect(e.cold.min, closeTo(324 * 0.975, 0.01));
+      expect(e.cold.max, closeTo(348 * 0.975, 0.01));
+    });
+
+    test('Kendi ortalamasıyla tahmin: soğuk karkas canlı × oran ± 1 puan', () {
+      final e = estimateCarcassOwn(Species.sigir, 600, 0.55);
+      expect(e.cold.min, closeTo(324, 0.01));
+      expect(e.cold.max, closeTo(336, 0.01));
+      expect(e.cold.mid, closeTo(330, 0.01));
+    });
+
+    test('Başa baş fiyatı = toplam masraf / ortalama soğuk karkas', () {
+      final e = estimateCarcass(Species.sigir, 'orta', 600);
+      const total = 132150.0;
+      final be = total / e.cold.mid;
+      // 600 kg orta: soğuk karkas ortası 327,6 kg
+      expect(e.cold.mid, closeTo(327.6, 0.01));
+      expect(be, closeTo(403.39, 0.01));
+    });
+  });
+
+  group('Yem masrafı', () {
+    test('Kayıt yoksa rasyondan: 10 gün × 10 kg × 10 ₺ = 1.000 ₺', () async {
+      final s = await freshStore();
+      await s.addStock(name: 'Arpa', kg: 5000, price: 10, icon: 'arpa');
+      final feedId = s.feeds.first.id!;
+      final id = await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(10), groupName: 'G'));
+      await s.setRation('G', feedId, 10, date: daysAgo(10));
+      final a = s.animalById(id)!;
+      final c = s.feedCostOf(a);
+      expect(c.estimatedDays, 10);
+      expect(c.total, closeTo(1000, 0.01));
+    });
+
+    test('Fiyat değişince eski günler eski fiyatla kalır', () async {
+      final s = await freshStore();
+      await s.addStock(name: 'Arpa', kg: 5000, price: 10, icon: 'arpa');
+      final f = s.feeds.first;
+      final id = await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(10), groupName: 'G'));
+      await s.setRation('G', f.id!, 10, date: daysAgo(10));
+      f.pricePerKg = 20;
+      await s.updateFeed(f, priceDate: daysAgo(5));
+      final c = s.feedCostOf(s.animalById(id)!);
+      // 5 gün × 100 ₺ + 5 gün × 200 ₺
+      expect(c.total, closeTo(1500, 0.01));
+    });
+
+    test('Yemleme kaydı grubun hayvanlarına bölünür', () async {
+      final s = await freshStore();
+      await s.addStock(name: 'Arpa', kg: 5000, price: 10, icon: 'arpa');
+      final feedId = s.feeds.first.id!;
+      final a1 = await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(3), groupName: 'G'));
+      await s.addAnimal(Animal(tag: 'T2', species: Species.sigir, entryDate: daysAgo(3), groupName: 'G'));
+      await s.setRation('G', feedId, 10, date: daysAgo(3));
+      // Dün gruba 30 kg verildi (300 ₺): hayvan başı 150 ₺
+      await s.feedGroup('G', {feedId: 30}, planned: {feedId: 20}, date: daysAgo(1));
+      final c = s.feedCostOf(s.animalById(a1)!);
+      expect(c.actualDays, 1);
+      expect(c.actual, closeTo(150, 0.01));
+      // Diğer 2 gün rasyondan: 2 × 100 ₺
+      expect(c.estimated, closeTo(200, 0.01));
+    });
+  });
+
+  group('Kâr/zarar', () {
+    test('Ardışık dönemlerin yem masrafı, tek dönemin toplamına eşittir (ay sonu günü kaybolmaz)', () async {
+      final s = await freshStore();
+      await s.addStock(name: 'Arpa', kg: 50000, price: 10, icon: 'arpa');
+      final feedId = s.feeds.first.id!;
+      await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(40), groupName: 'G'));
+      await s.setRation('G', feedId, 10, date: daysAgo(40));
+      final start = today().subtract(const Duration(days: 40));
+      final mid = today().subtract(const Duration(days: 20));
+      final end = today().subtract(const Duration(days: 1));
+      final whole = s.profitFor(start, end).feed;
+      final a = s.profitFor(start, mid).feed;
+      final b = s.profitFor(mid.add(const Duration(days: 1)), end).feed;
+      expect(a + b, closeTo(whole, 0.01));
+      // 40 tam gün × 100 ₺
+      expect(whole, closeTo(4000, 0.01));
+    });
+  });
+
+  group('Kendi randımanı ve kesime hazır', () {
+    test('Tahmini kaydedilen kesim ortalamaya girmez', () async {
+      final s = await freshStore();
+      Future<void> kes(String tag, double live, double carcass, {bool est = false}) async {
+        final id = await s.addAnimal(Animal(tag: tag, species: Species.sigir, entryDate: daysAgo(100), entryWeight: live));
+        final a = s.animalById(id)!;
+        await s.exitAnimal(a, status: AnimalStatus.kesildi, date: daysAgo(1), carcassKg: carcass, carcassPrice: 500, slaughterFee: 0);
+        await s.markCarcassEstimate(a, est);
+      }
+
+      await kes('K1', 600, 330); // %55
+      expect(s.ownDressing(Species.sigir), isNull); // en az 2 kesim gerekir
+      await kes('K2', 500, 285); // %57
+      await kes('K3', 500, 200, est: true); // tahmini, sayılmaz
+      final own = s.ownDressing(Species.sigir)!;
+      expect(own.n, 2);
+      expect(own.pct, closeTo(0.56, 0.0001));
+    });
+
+    test('Hedef kiloya ulaşan hayvan "kesime hazır" listesinde', () async {
+      final s = await freshStore();
+      final id = await s.addAnimal(
+          Animal(tag: 'H1', species: Species.sigir, entryDate: daysAgo(60), entryWeight: 500, targetWeight: 600, purpose: Purpose.besi));
+      await s.addWeighing(id, daysAgo(0), 612);
+      final r = s.readinessOf(s.animalById(id)!);
+      expect(r, isNotNull);
+      expect(r!.reached, isTrue);
+      expect(s.readyForSlaughter().map((e) => e.$1.id), contains(id));
+    });
+
+    test('Hedef kilosu olmayan hayvan için tahmin uydurulmaz', () async {
+      final s = await freshStore();
+      final id = await s.addAnimal(Animal(tag: 'H2', species: Species.sigir, entryDate: daysAgo(60), entryWeight: 500));
+      expect(s.readinessOf(s.animalById(id)!), isNull);
+    });
+  });
+}

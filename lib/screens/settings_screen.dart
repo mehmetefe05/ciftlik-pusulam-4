@@ -13,6 +13,8 @@ import 'premium_screen.dart';
 import 'cloud_screen.dart';
 import '../ui/theme.dart';
 import '../ui/price_note.dart';
+import '../logic/app_info.dart';
+import 'terms_screen.dart';
 import '../ui/widgets.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -228,6 +230,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 6),
           _BackupCard(store: s),
           const SizedBox(height: 20),
+          SectionTitle(t('Yardım ve yasal')),
+          const SizedBox(height: 6),
+          AppCard(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: ListTile(
+              leading: const Icon(Icons.school_outlined, color: C.green),
+              title: Text(t('Uygulama rehberini tekrar göster'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              onTap: () {
+                StoreScope.read(context).setSetting('tour_done', '');
+                Navigator.of(context).popUntil((r) => r.isFirst);
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          const LegalLinks(),
+          const SizedBox(height: 20),
           OutlinedButton(
             style: OutlinedButton.styleFrom(foregroundColor: C.red, side: const BorderSide(color: C.red, width: 1.5)),
             onPressed: () async {
@@ -246,7 +264,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            'Çiftlik Pusulam 0.5\n'
+            'Çiftlik Pusulam $appVersion\n'
             '${t('Uygulama veteriner teşhisi koymaz, ilaç veya doz önermez. Rasyon, randıman ve kârlılık rakamları tahmindir; kesin kararlar için veteriner ve hayvan besleme uzmanına danışın.')}',
             style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.45),
           ),

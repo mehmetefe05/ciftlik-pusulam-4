@@ -12,6 +12,7 @@ import '../logic/nutrition.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'terms_screen.dart';
 import 'animal_form_screen.dart';
 
 // ====================================================================== Tahmin sekmesi
@@ -51,6 +52,7 @@ class ForecastTab extends StatelessWidget {
           t('Hesap yöntemi: sığır ve mandada NRC (2000) net enerji ve metabolik protein sistemi, süt hayvanında NRC (2001), koyun ve keçide NRC (2007); laktasyon eğrisi Wood (1967); yaşa göre gelişim ırkın doğum ve ergin ağırlığından büyüme eğrisi. Yem değerleri, girilmemişse NRC/Feedipedia tablo ortalamalarıdır.'),
           style: const TextStyle(fontSize: 11.5, color: C.muted, height: 1.4),
         ),
+        const EstimateNote(),
       ],
     );
   }

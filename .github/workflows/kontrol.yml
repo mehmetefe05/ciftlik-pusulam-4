@@ -20,11 +20,17 @@ jobs:
       - name: Hazırla
         run: |
           flutter create --platforms=android --org com.ciftlikpusulam --project-name ciftlik_pusulam .
-          rm -rf test
+          rm -f test/widget_test.dart
           flutter pub get 2>&1 | tee pub.log
       - name: Analiz
         shell: bash
         run: flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee analiz.log
+        continue-on-error: true
+      - name: Testler
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq libsqlite3-dev >/dev/null 2>&1 || true
+          flutter test 2>&1 | tee test.log
         continue-on-error: true
       - name: Sonucu yaz
         if: always()
@@ -35,6 +41,9 @@ jobs:
             echo '```'
             grep -E "error •|error -|warning •" analiz.log | head -120 || true
             tail -n 3 analiz.log || true
+            echo "--- testler"
+            grep -E "Expected|Actual|\[E\]|Some tests failed|All tests passed|Error:" test.log | head -40 || true
+            tail -n 2 test.log || true
             grep -iE "because|version solving|error" pub.log | head -20 || true
             echo '```'
           } > sonuc.md

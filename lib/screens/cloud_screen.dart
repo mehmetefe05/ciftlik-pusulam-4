@@ -10,6 +10,7 @@ import '../logic/region.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'premium_screen.dart';
+import 'terms_screen.dart';
 
 String roleLabel(String r) => r == FarmRole.owner ? t('Sahip') : (r == FarmRole.pending ? t('Onay bekliyor') : t('Üye'));
 
@@ -123,9 +124,24 @@ class _CloudScreenState extends State<CloudScreen> {
 
   Widget _intro() => Padding(
         padding: const EdgeInsets.only(bottom: 14),
-        child: Text(
-          t('Çiftliğinizi ortağınız, çobanınız veya veterinerinizle paylaşın. Herkes kendi telefonundan aynı kayıtları görür ve kayıt girer; kayıtlar bulutta da saklanır. İnternet yokken çalışmaya devam edersiniz, bağlantı gelince eşitlenir.'),
-          style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              t('Çiftliğinizi ortağınız, çobanınız veya veterinerinizle paylaşın. Herkes kendi telefonundan aynı kayıtları görür ve kayıt girer; kayıtlar bulutta da saklanır. İnternet yokken çalışmaya devam edersiniz, bağlantı gelince eşitlenir.'),
+              style: const TextStyle(fontSize: 14, color: C.ink2, height: 1.4),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              t('Ortak hesabı açınca adınız, e-postanız ve çiftlik kayıtlarınız Google Firebase\'in Avrupa\'daki sunucularında saklanır. Hesabınızı istediğiniz an silebilirsiniz.'),
+              style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.35),
+            ),
+            TextButton(
+              onPressed: () => openLink(context, privacyUrl()),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              child: Text(t('Gizlilik politikası ve aydınlatma metni')),
+            ),
+          ],
         ),
       );
 

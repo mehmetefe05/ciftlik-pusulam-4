@@ -9,6 +9,7 @@ import '../logic/i18n.dart';
 import '../logic/notifications.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
+import '../ui/tour.dart';
 import '../ui/widgets.dart';
 import 'animals_screen.dart';
 import 'feed_plan_screen.dart';
@@ -36,7 +37,9 @@ class HomeScreen extends StatelessWidget {
     final alerts = s.alerts;
     final species = Species.all.where((sp) => s.countBySpecies(sp) > 0).toList();
 
-    return Scaffold(
+    final showTour = s.settings['tour_done'] != '1';
+    return Stack(children: [
+      Scaffold(
       body: SafeArea(
         bottom: false,
         child: ListView(
@@ -70,9 +73,9 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   _MenuGrid(
                     tiles: [
-                      _Tile(t('Hayvanlarım'), t('Liste & ekle'), Ic.cow, C.green, C.leafBg, () => _go(context, const AnimalsScreen())),
-                      _Tile(t('Kilo Takibi'), t('Tartım gir'), Ic.scale, C.blue, C.blueBg, () => _go(context, const WeightScreen())),
-                      _Tile(t('Yem & Yemleme'), t('Stok, rasyon'), Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen())),
+                      _Tile(t('Hayvanlarım'), t('Liste & ekle'), Ic.cow, C.green, C.leafBg, () => _go(context, const AnimalsScreen()), key: TourKeys.animals),
+                      _Tile(t('Kilo Takibi'), t('Tartım gir'), Ic.scale, C.blue, C.blueBg, () => _go(context, const WeightScreen()), key: TourKeys.weight),
+                      _Tile(t('Yem & Yemleme'), t('Stok, rasyon'), Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen()), key: TourKeys.feed),
                       _Tile(t('Sağlık & Aşı'), tf('{n} aşı bekliyor', {'n': s.pendingVaccines.length}), Ic.syringe, C.red, C.redBg,
                           () => _go(context, const HealthScreen())),
                       if (s.showMilkModule)
@@ -80,12 +83,12 @@ class HomeScreen extends StatelessWidget {
                             () => _go(context, const MilkScreen())),
                       if (s.breedingFemales.isNotEmpty)
                         _Tile(t('Üreme Takibi'), _reproSub(s), Ic.heart, C.rust, C.rustBg, () => _go(context, const ReproHerdScreen())),
-                      _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen())),
+                      _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen()), key: TourKeys.slaughter),
                       _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  const _ProfitCard(),
+                  _ProfitCard(key: TourKeys.profit),
                   const SizedBox(height: 12),
                   const _TodayTasks(),
                 ],
@@ -95,12 +98,15 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
+        key: TourKeys.quick,
         onPressed: () => showQuickEntry(context),
         icon: const Icon(Icons.add),
         label: Text(t('Hızlı kayıt'), style: const TextStyle(fontWeight: FontWeight.w800)),
       ),
       bottomNavigationBar: const BannerAdSlot(),
-    );
+    ),
+      if (showTour) TourOverlay(onDone: () => s.setSetting('tour_done', '1')),
+    ]);
   }
 }
 
@@ -137,6 +143,7 @@ class _Header extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  key: TourKeys.settings,
                   tooltip: t('Ayarlar'),
                   onPressed: onSettings,
                   style: IconButton.styleFrom(backgroundColor: C.green2, minimumSize: const Size(48, 48)),
@@ -219,7 +226,8 @@ class _Tile {
   final Color fg;
   final Color bg;
   final VoidCallback onTap;
-  _Tile(this.title, this.sub, this.icon, this.fg, this.bg, this.onTap);
+  final Key? key;
+  _Tile(this.title, this.sub, this.icon, this.fg, this.bg, this.onTap, {this.key});
 }
 
 class _MenuGrid extends StatelessWidget {
@@ -249,6 +257,7 @@ class _MenuGrid extends StatelessWidget {
 
   Widget _tile(_Tile t) {
     return AppCard(
+      key: t.key,
       onTap: t.onTap,
       padding: const EdgeInsets.all(12),
       child: Row(
@@ -273,7 +282,7 @@ class _MenuGrid extends StatelessWidget {
 }
 
 class _ProfitCard extends StatelessWidget {
-  const _ProfitCard();
+  const _ProfitCard({super.key});
 
   @override
   Widget build(BuildContext context) {

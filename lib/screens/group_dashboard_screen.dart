@@ -10,6 +10,7 @@ import '../logic/i18n.dart';
 import '../logic/nutrition.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'terms_screen.dart';
 import 'animal_detail_screen.dart';
 import 'forecast_tab.dart';
 import '../logic/monetization_config.dart';
@@ -252,6 +253,7 @@ class GroupDashboardScreen extends StatelessWidget {
                 ),
               ),
             ),
+          const EstimateNote(),
         ],
       ),
     ),

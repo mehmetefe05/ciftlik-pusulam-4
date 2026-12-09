@@ -35,7 +35,7 @@ jobs:
         run: |
           flutter --version
           flutter create --platforms=android --org com.ciftlikpusulam --project-name ciftlik_pusulam .
-          rm -rf test
+          rm -f test/widget_test.dart
           python3 tool/patch_android.py
 
       - name: Paketleri indir
@@ -46,6 +46,12 @@ jobs:
         shell: bash
         run: flutter analyze --no-fatal-infos --no-fatal-warnings 2>&1 | tee analiz.log
         continue-on-error: true
+
+      - name: Hesap testleri (biri bozulursa derleme durur)
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq libsqlite3-dev >/dev/null 2>&1 || true
+          flutter test 2>&1 | tee test.log
 
       - name: APK derle
         shell: bash

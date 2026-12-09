@@ -58,6 +58,14 @@ if "google_mobile_ads" in pubspec and "com.google.android.gms.ads.APPLICATION_ID
     text = re.sub(r"(<application[^>]*>)", lambda m: m.group(1) + "\n        " + meta, text, count=1)
     print("AdMob kimligi eklendi.")
 
+# Bağlantıları tarayıcıda açabilmek için (url_launcher, Android 11+)
+view_q = '<intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>'
+if 'android:scheme="https"' not in text:
+    if "<queries>" in text:
+        text = text.replace("<queries>", "<queries>\n        " + view_q, 1)
+    else:
+        text = text.replace("</manifest>", "    <queries>\n        " + view_q + "\n    </queries>\n</manifest>", 1)
+
 manifest.write_text(text, encoding="utf-8")
 print("AndroidManifest.xml guncellendi.")
 

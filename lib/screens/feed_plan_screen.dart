@@ -9,6 +9,7 @@ import '../logic/format.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'terms_screen.dart';
 import '../logic/monetization_config.dart';
 import 'premium_screen.dart';
 
@@ -172,7 +173,8 @@ class _FeedPlanScreenState extends State<FeedPlanScreen> {
                   
                   style: TextStyle(fontSize: 12, color: C.muted),
                 ),
-              ],
+          const EstimateNote(),
+        ],
             ),
     ),
     );
