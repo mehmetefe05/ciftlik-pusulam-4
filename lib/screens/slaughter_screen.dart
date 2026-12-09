@@ -11,6 +11,7 @@ import '../logic/format.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
+import '../ui/price_note.dart';
 import '../ui/widgets.dart';
 import 'animal_filter.dart';
 import 'quick_entry.dart' show pickAnimal;
@@ -38,6 +39,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
   final _other = TextEditingController(text: '0');
   bool _showRation = false;
   bool _bulk = false;
+  bool _useOwn = false;
   bool _inited = false;
 
   @override
@@ -72,20 +74,23 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
     _feedPrice.text = fmtInput(kgDay > 0 ? tlDay / kgDay : 0, decimals: 2);
     _buy.text = (a.buyPrice ?? 0.0).round().toString();
     _other.text = s.otherCostsOf(a).round().toString();
-    _fee.text = Species.isLarge(a.species) ? '2500' : '400';
+    _fee.text = s.slaughterFee(a.species).round().toString();
   }
 
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final animals = s.activeAnimals;
-    final est = estimateCarcass(_species, _cond, _kg);
+    final own = s.ownDressing(_species);
+    final est = (_useOwn && own != null) ? estimateCarcassOwn(_species, _kg, own.pct) : estimateCarcass(_species, _cond, _kg);
     final price = parseNum(_price.text) ?? 0.0;
     final fee = parseNum(_fee.text) ?? 0.0;
     final days = (parseNum(_days.text) ?? 0.0).round();
     final feedKg = parseNum(_feedKg.text) ?? 0.0;
     final feedPrice = parseNum(_feedPrice.text) ?? 0.0;
-    final feedCost = days * feedKg * feedPrice;
+    final animal = s.animalById(_animalId);
+    final fc = animal == null ? null : s.feedCostOf(animal);
+    final feedCost = fc?.total ?? days * feedKg * feedPrice;
     final buy = parseNum(_buy.text) ?? 0.0;
     final other = parseNum(_other.text) ?? 0.0;
     final spent = buy + feedCost + other;
@@ -97,7 +102,6 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
     final positive = profitMin >= 0;
     final mixed = profitMin < 0 && profitMax >= 0;
     final entry = today().subtract(Duration(days: days));
-    final animal = s.animalById(_animalId);
     final ration = animal == null ? <RationItem>[] : s.rationOf(animal.groupName);
     double share(double v) => spent > 0 ? v / spent : 0;
 
@@ -176,6 +180,16 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   height: 44,
                   onSelect: (v) => setState(() => _cond = v),
                 ),
+                if (own != null) ...[
+                  const SizedBox(height: 8),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _useOwn,
+                    onChanged: (v) => setState(() => _useOwn = v),
+                    title: Text(t('Kendi kesim ortalamamı kullan'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text(tf('Sizin {n} kesiminizin ortalaması: soğuk karkas canlı ağırlığın %{p}\'i', {'n': own.n, 'p': fmtNum(own.pct * 100, decimals: 1)})),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -184,6 +198,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                     Expanded(child: Field(label: tf('Kesim + nakliye ({cur})', {'cur': cur}), controller: _fee, number: true, onChanged: (_) => setState(() {}))),
                   ],
                 ),
+                PriceFreshnessNote(kind: 'carcass', userSet: s.userCarcassPrice, date: s.carcassPriceDate),
               ],
             ),
           ),
@@ -216,25 +231,41 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(child: Field(label: t('Gün'), controller: _days, number: true, onChanged: (_) => setState(() {}))),
-                          const SizedBox(width: 8),
-                          Expanded(child: Field(label: t('Yem kg/gün'), controller: _feedKg, number: true, onChanged: (_) => setState(() {}))),
-                          const SizedBox(width: 8),
-                          Expanded(child: Field(label: '$cur/kg', controller: _feedPrice, number: true, onChanged: (_) => setState(() {}))),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text('${tf('{n} gün', {'n': days})} × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} $cur',
-                                style: const TextStyle(fontSize: 12.5, color: C.muted)),
-                          ),
-                          Text(fmtMoney(feedCost), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: C.brown)),
-                        ],
-                      ),
+                      if (fc == null) ...[
+                        Row(
+                          children: [
+                            Expanded(child: Field(label: t('Gün'), controller: _days, number: true, onChanged: (_) => setState(() {}))),
+                            const SizedBox(width: 8),
+                            Expanded(child: Field(label: t('Yem kg/gün'), controller: _feedKg, number: true, onChanged: (_) => setState(() {}))),
+                            const SizedBox(width: 8),
+                            Expanded(child: Field(label: '$cur/kg', controller: _feedPrice, number: true, onChanged: (_) => setState(() {}))),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text('${tf('{n} gün', {'n': days})} × ${fmtNum(feedKg, decimals: 1)} kg × ${fmtNum(feedPrice, decimals: 2)} $cur',
+                                  style: const TextStyle(fontSize: 12.5, color: C.muted)),
+                            ),
+                            Text(fmtMoney(feedCost), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: C.brown)),
+                          ],
+                        ),
+                      ] else ...[
+                        if (fc.actualDays > 0)
+                          KeyValueRow(tf('Kayıtlı yemleme ({n} gün)', {'n': fc.actualDays}), fmtMoney(fc.actual)),
+                        if (fc.estimatedDays > 0)
+                          KeyValueRow(tf('Rasyondan tahmini ({n} gün)', {'n': fc.estimatedDays}), fmtMoney(fc.estimated)),
+                        Row(
+                          children: [
+                            Expanded(child: Text(t('Yem masrafı'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700))),
+                            Text(fmtMoney(feedCost), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: C.brown)),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(t('Kâr/Zarar ekranıyla aynı hesap: yemleme kayıtları ve o günkü yem fiyatları; kayıt olmayan günler rasyondan tahmin edilir.'),
+                            style: const TextStyle(fontSize: 12, color: C.muted)),
+                      ],
                       if (ration.isNotEmpty) ...[
                         TextButton.icon(
                           onPressed: () => setState(() => _showRation = !_showRation),
@@ -357,7 +388,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
           const SizedBox(height: 10),
           ],
           Text(
-            t('Randıman, soğutma firesi ve kemiksiz et oranları örnek aralıklardır; bilimsel kaynaklarla doğrulanıp ırka göre ayarlanmalıdır. Gerçek kesim sonuçlarınızı (Hayvan Detayı › Hayvanı çıkar) girdikçe karşılaştırma yapabilirsiniz.'),
+            t('Randıman aralıkları Türkiye\'de yapılmış kesim çalışmalarıyla uyumludur (sığır: Koçak ve ark. 2025; manda: mandalarda besi çalışması; koyun: Esen ve Yıldız 2000; keçi: Akbaş ve Saatcı 2016). Irk, yaş ve besi durumuna göre değişir. Tahmindir; kararlarınızı kendi değerlendirmenizle verin.'),
             
             style: TextStyle(fontSize: 12, color: C.muted),
           ),
@@ -677,6 +708,8 @@ class _SendFormState extends State<_SendForm> {
     }
     setState(() => _busy = true);
     await s.exitAnimal(a, status: AnimalStatus.kesildi, date: toIso(_date), carcassKg: kg, carcassPrice: price, slaughterFee: parseNum(_fee.text) ?? 0.0);
+    await s.rememberSlaughterFee(a.species, parseNum(_fee.text) ?? 0.0);
+    await s.markCarcassEstimate(a, real == null || real <= 0);
     if (mounted) Navigator.of(context).pop(true);
   }
 
@@ -764,7 +797,7 @@ class _BulkRow {
 class _BulkSlaughterState extends State<_BulkSlaughter> {
   final _f = AnimalFilter(sort: 'ready');
   Set<int>? _picked; // null = başlangıç: hedefe ulaşmış hayvanlar
-  final _fee = TextEditingController(text: '2000');
+  late final _fee = TextEditingController(text: StoreScope.read(context).slaughterFee(Species.sigir).round().toString());
   final _transport = TextEditingController(text: '0');
   bool _busy = false;
 
@@ -872,6 +905,7 @@ class _BulkSlaughterState extends State<_BulkSlaughter> {
               ),
               const SizedBox(height: 12),
               Field(label: tf('Karkas fiyatı ({cur}/kg)', {'cur': cur}), controller: widget.price, number: true, onChanged: (_) => setState(() {})),
+              PriceFreshnessNote(kind: 'carcass', userSet: s.userCarcassPrice, date: s.carcassPriceDate),
               const SizedBox(height: 10),
               Row(children: [
                 Expanded(child: Field(label: tf('Kesim ücreti / baş ({cur})', {'cur': cur}), controller: _fee, number: true, onChanged: (_) => setState(() {}))),
@@ -946,7 +980,7 @@ class _BulkSlaughterState extends State<_BulkSlaughter> {
       context,
       title: tf('{n} hayvan kesime gönderilsin mi?', {'n': sel.length}),
       message: [
-        t('Hayvanlar bugünün tarihiyle "Kesildi" olarak kaydedilir, karkas kilosu tahmini ortalama olarak yazılır. Kesimhaneden gelen gerçek kiloyu her hayvanın detayından çıkışı geri alıp yeniden girerek düzeltebilirsiniz.'),
+        t('Hayvanlar bugünün tarihiyle "Kesildi" olarak kaydedilir, karkas kilosu tahmini ortalama olarak yazılır ve "tahmini" diye işaretlenir. Kesimhane fişi gelince her hayvanın detayında "Düzenle" ile gerçek kiloyu girin.'),
         if (held.isNotEmpty) tf('Dikkat: {tags} ilaç arınma süresinde; eti satılmamalı.', {'tags': held.join(', ')}),
       ].join('\n\n'),
       ok: t('Kaydet'),
@@ -956,7 +990,9 @@ class _BulkSlaughterState extends State<_BulkSlaughter> {
     setState(() => _busy = true);
     for (final r in sel) {
       await s.exitAnimal(r.a, status: AnimalStatus.kesildi, date: toIso(today()), carcassKg: r.cold.mid, carcassPrice: price, slaughterFee: perHead);
+      await s.markCarcassEstimate(r.a, true);
     }
+    if (sel.isNotEmpty) await s.rememberSlaughterFee(sel.first.a.species, parseNum(_fee.text) ?? 0.0);
     if (!mounted) return;
     setState(() {
       _busy = false;

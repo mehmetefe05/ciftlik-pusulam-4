@@ -225,12 +225,18 @@ class AppDatabase {
   static bool isLocalSetting(String key) =>
       const {
         'onboarded', 'notifications', 'online_at', 'online_try', 'fx_json', 'prices_json', 'premium', 'premiumProduct',
-        'testPremium', 'testFree', 'lastBackup', 'bigText', 'feedReminder', 'deviceId', 'region',
+        'testPremium', 'testFree', 'lastBackup', 'backupSnooze', 'bigText', 'feedReminder', 'deviceId', 'region',
       }.contains(key) ||
       key.startsWith('time_') ||
       key.startsWith('unlock_') ||
       key.startsWith('sync_') ||
-      key.startsWith('farm_');
+      key.startsWith('farm_') ||
+      key.startsWith('join_') ||
+      // Yerel kimlik (id) içeren ya da cihaza özgü anahtarlar eşitlenmez
+      key.startsWith('carcassEst_') ||
+      key.startsWith('feedPriceAt_') ||
+      key.startsWith('terms_') ||
+      key.startsWith('tour_');
 
   static Future<void> _addSyncColumns(Database db) async {
     for (final t in syncTables) {
@@ -404,7 +410,8 @@ class AppDatabase {
 
   /// Mevcut verinin yerine yedeği yazar. Hepsi tek işlemde: hata olursa hiçbir şey değişmez.
   /// Bu kuruluma ait, yedekten geri yüklenmeyen ayarlar (eşitleme kimliği ve ortak çiftlik bağlantısı).
-  static bool _deviceBound(String k) => k == 'deviceId' || k.startsWith('farm_') || k.startsWith('sync_');
+  static bool _deviceBound(String k) =>
+      k == 'deviceId' || k.startsWith('farm_') || k.startsWith('sync_') || k.startsWith('join_') || k.startsWith('terms_');
 
   Future<void> importAll(Map<String, dynamic> tables) async {
     final keep = (await db.query('settings')).where((r) => _deviceBound(r['key'] as String)).toList();

@@ -5,8 +5,12 @@ import 'dart:convert';
 import 'dart:io';
 
 class Online {
-  /// Bölge fiyatları dosyası. Depo gizli yapılırsa bu dosya herkese açık başka bir yere taşınmalı.
-  static const pricesUrl = 'https://raw.githubusercontent.com/mehmetefe05/ciftlik-pusulam-4/main/data/fiyatlar.json';
+  /// Bölge fiyatları dosyası; sırayla denenir. Önce GitHub Pages (docs/fiyatlar.json),
+  /// sonra depodaki kopya. Depo gizli yapılırsa docs klasörü herkese açık ayrı bir depoya taşınmalı.
+  static const pricesUrls = [
+    'https://mehmetefe05.github.io/ciftlik-pusulam-4/fiyatlar.json',
+    'https://raw.githubusercontent.com/mehmetefe05/ciftlik-pusulam-4/main/data/fiyatlar.json',
+  ];
 
   /// Avrupa Merkez Bankası kurları (ücretsiz, anahtar gerektirmez).
   static const fxUrl = 'https://api.frankfurter.dev/v1/latest?from=EUR&to=TRY,GBP,BRL,AUD';
@@ -19,6 +23,7 @@ class Online {
   /// Bölge kodu -> {'milk': .., 'carcass': ..}
   static Map<String, Map<String, double>> prices = {};
   static Map<String, Map<String, String>> priceSources = {};
+  static Map<String, Map<String, String>> priceDates = {};
   static String? pricesDate;
 
   /// Kaydedilmiş (daha önce indirilmiş) bilgileri ayarlardan yükler.
@@ -48,6 +53,7 @@ class Online {
       final regions = j['bolgeler'] as Map<String, dynamic>;
       final p = <String, Map<String, double>>{};
       final src = <String, Map<String, String>>{};
+      final dates = <String, Map<String, String>>{};
       regions.forEach((code, v) {
         final m = v as Map<String, dynamic>;
         p[code] = {
@@ -58,9 +64,14 @@ class Online {
           if (m['milkSource'] != null) 'milk': m['milkSource'].toString(),
           if (m['carcassSource'] != null) 'carcass': m['carcassSource'].toString(),
         };
+        dates[code] = {
+          if (m['milkDate'] != null) 'milk': m['milkDate'].toString(),
+          if (m['carcassDate'] != null) 'carcass': m['carcassDate'].toString(),
+        };
       });
       prices = p;
       priceSources = src;
+      priceDates = dates;
       pricesDate = j['guncelleme']?.toString();
       return true;
     } catch (_) {
@@ -82,9 +93,17 @@ class Online {
     }
   }
 
+  static Future<String?> _getFirst(List<String> urls) async {
+    for (final u in urls) {
+      final b = await _get(u);
+      if (b != null) return b;
+    }
+    return null;
+  }
+
   /// İnternetten indirir. Başarılı olan gövdeleri döndürür (kaydetmek için); hiçbiri olmazsa null.
   static Future<({String? fx, String? prices})> fetch() async {
-    final results = await Future.wait([_get(fxUrl), _get(pricesUrl)]);
+    final results = await Future.wait([_get(fxUrl), _getFirst(pricesUrls)]);
     final fxBody = results[0] != null && _applyFx(results[0]!, live: true) ? results[0] : null;
     final pBody = results[1] != null && _applyPrices(results[1]!) ? results[1] : null;
     return (fx: fxBody, prices: pBody);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../data/backup.dart';
 import '../data/models.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
@@ -62,6 +63,10 @@ class HomeScreen extends StatelessWidget {
                         child: InfoBanner(a.$1, icon: a.$2 ? Ic.sack : Ic.syringe),
                       ),
                     ),
+                  if (s.needsBackupReminder) ...[
+                    _BackupReminder(store: s),
+                    const SizedBox(height: 8),
+                  ],
                   const SizedBox(height: 4),
                   _MenuGrid(
                     tiles: [
@@ -564,4 +569,48 @@ class _TodayTasksState extends State<_TodayTasks> {
 String _reproSub(AppStore s) {
   final n = s.breedingFemales.where((a) => s.reproInfo(a).state == ReproState.pregnant).length;
   return tf('{n} gebe', {'n': n});
+}
+
+
+class _BackupReminder extends StatelessWidget {
+  final AppStore store;
+  const _BackupReminder({required this.store});
+
+  @override
+  Widget build(BuildContext context) {
+    final last = DateTime.tryParse(store.settings['lastBackup'] ?? '');
+    return AppCard(
+      borderColor: C.amber,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(children: [
+            const Icon(Icons.cloud_upload_outlined, color: C.amber),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t('Yedek alma zamanı'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+          ]),
+          const SizedBox(height: 4),
+          Text(
+            last == null
+                ? t('Kayıtlarınız sadece bu telefonda. Telefon kaybolur ya da bozulursa hepsi gider. Bir yedek alıp Drive\'a veya e-postanıza kaydedin.')
+                : tf('Son yedek {n} gün önce alındı. Yeni bir yedek alıp Drive\'a veya e-postanıza kaydedin.', {'n': DateTime.now().difference(last).inDays}),
+            style: const TextStyle(fontSize: 13, color: C.ink2),
+          ),
+          const SizedBox(height: 8),
+          Row(children: [
+            TextButton(onPressed: store.snoozeBackupReminder, child: Text(t('Sonra'))),
+            const Spacer(),
+            FilledButton.icon(
+              onPressed: () async {
+                final r = await Backup.export(store);
+                if (context.mounted) showSnack(context, tf(r.message, r.args));
+              },
+              icon: const Icon(Icons.save_alt),
+              label: Text(t('Şimdi yedekle')),
+            ),
+          ]),
+        ],
+      ),
+    );
+  }
 }

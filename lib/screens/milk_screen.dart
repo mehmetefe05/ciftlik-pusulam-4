@@ -8,6 +8,7 @@ import '../logic/format.dart';
 import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
+import '../ui/price_note.dart';
 import '../ui/widgets.dart';
 
 /// Süt takibi: hayvan bazında ya da toplu (grup/ahır) giriş, grafik ve süt kâr/zarar.
@@ -505,12 +506,20 @@ class _MilkProfitState extends State<_MilkProfit> {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
-                sp == Species.sigir
-                    ? (Region.current.code == 'TR' && Region.milk == 24.30 ? t('İnek sütü için varsayılan: Ulusal Süt Konseyi tavsiye fiyatı 24,30 TL/lt (1 Mayıs 2026; %3,6 yağ, %3,2 protein). Kendi aldığınız fiyatı yazın.') : tf('İnek sütü için varsayılan: bölgenizin yakın tarihli ortalama üretici fiyatı ({p}/litre). Kendi aldığınız fiyatı yazın.', {'p': fmtMoneyExact(Region.milk ?? 0)}))
-                    : tf('{sp} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.', {'sp': Species.label(sp)}),
-                style: const TextStyle(fontSize: 12, color: C.muted),
-              ),
+              Builder(builder: (_) {
+                final st = StoreScope.of(context);
+                final hist = st.priceEntries('milk', sp).where((e) => !e.date.startsWith('0000')).toList();
+                final userSet = hist.isNotEmpty || st.settingNum('milkPrice_$sp') != null;
+                if (sp != Species.sigir && !userSet) {
+                  return Text(tf('{sp} sütü için resmî tavsiye fiyatı yok; bölgenizdeki alım fiyatını yazın.', {'sp': Species.label(sp)}),
+                      style: const TextStyle(fontSize: 12, color: C.muted));
+                }
+                return PriceFreshnessNote(
+                  kind: 'milk',
+                  userSet: userSet,
+                  date: userSet ? (hist.isEmpty ? null : hist.last.date) : Region.priceDate('milk'),
+                );
+              }),
               const SizedBox(height: 4),
               Text(t('Fiyat değişince yeni fiyat bugünden geçerli olur; geçmiş günlerin geliri o günkü fiyatla kalır.'),
                   style: const TextStyle(fontSize: 12, color: C.muted)),

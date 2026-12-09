@@ -122,6 +122,14 @@ class _FeedScreenState extends State<FeedScreen> {
           const SizedBox(height: 14),
           SectionTitle(t('Stoğum ne kadar yeter?'), trailing: Text(tf('{x} / gün', {'x': fmtMoney(s.dailyFeedCost)}), style: const TextStyle(color: C.muted, fontSize: 13))),
           const SizedBox(height: 8),
+          if (s.staleFeedPrices().isNotEmpty) ...[
+            InfoBanner(
+              tf('Şu yemlerin fiyatı 90 günden uzun süredir güncellenmedi: {list}. Yeme dokunup güncel fiyatı girin; maliyet hesapları buna göre yapılıyor.',
+                  {'list': s.staleFeedPrices().map((f) => f.name).join(', ')}),
+              kind: BannerKind.warn,
+            ),
+            const SizedBox(height: 10),
+          ],
           if (s.feeds.isEmpty)
             Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
@@ -694,7 +702,9 @@ class _AddStockFormState extends State<_AddStockForm> {
   Widget build(BuildContext context) {
     final s = StoreScope.read(context);
     final names = <(String, String, double)>[
-      for (final c in catalog) (t(c.$1), c.$2, c.$3 * regionPriceFactor),
+      // Katalogdaki yemler için hazır fiyat verilmez: fiyat bölgeye ve zamana göre çok değişir,
+      // kullanıcı kendi fiyatını girer. Kayıtlı yemlerde son fiyat öneri olarak kalır.
+      for (final c in catalog) (t(c.$1), c.$2, s.feeds.where((f) => f.name == t(c.$1)).firstOrNull?.pricePerKg ?? 0.0),
       for (final f in s.feeds)
         if (!catalog.any((c) => t(c.$1) == f.name)) (f.name, f.icon, f.pricePerKg),
       (t('Diğer'), 'cuval', 0.0),
@@ -769,7 +779,12 @@ class _AddStockFormState extends State<_AddStockForm> {
               setState(() => _error = t('Miktarı ton olarak girin (örn. 2 veya 0,5).'));
               return;
             }
-            final price = parseNum(_price.text) ?? selected.$3;
+            final typed = parseNum(_price.text);
+            if (typed == null && selected.$3 <= 0) {
+              setState(() => _error = t('Kilo fiyatını girin. Kendi üretiminizse tahmini maliyetini yazın.'));
+              return;
+            }
+            final price = typed ?? selected.$3;
             await s.addStock(name: name, kg: ton * 1000, price: price, icon: _icon);
             if (context.mounted) {
               Navigator.of(context).pop();

@@ -12,6 +12,7 @@ import '../logic/region.dart';
 import 'premium_screen.dart';
 import 'cloud_screen.dart';
 import '../ui/theme.dart';
+import '../ui/price_note.dart';
 import '../ui/widgets.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -166,17 +167,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             number: true,
             onChanged: (v) {
               final n = parseNum(v);
-              if (n != null && n > 0) s.setSetting('carcassPrice', n.toString());
+              if (n != null && n > 0) s.setCarcassPrice(n);
             },
           ),
-          if (Region.carcass != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              tf('{region} için başlangıç değeri: {p}/kg (yakın tarihli piyasa ortalaması). Kendi aldığınız fiyatı yazın.',
-                  {'region': Region.current.name, 'p': fmtMoneyExact(Region.carcass!)}),
-              style: const TextStyle(fontSize: 12, color: C.muted),
-            ),
-          ],
+          PriceFreshnessNote(kind: 'carcass', userSet: s.userCarcassPrice, date: s.carcassPriceDate),
           const SizedBox(height: 12),
           AppCard(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

@@ -29,8 +29,16 @@ class FarmRole {
   static const owner = 'sahip';
   static const editor = 'kayit';
   static const viewer = 'izleyici';
-  static const all = [owner, editor, viewer];
+  static const pending = 'bekliyor'; // katılmak istedi, sahibin onayını bekliyor
+  static const all = [owner, editor, viewer, pending];
 }
+
+/// Ortak hesabın bu bölgede açık olup olmadığı. AB ve İngiltere'de, oradaki temsilci
+/// yükümlülüğü netleşene kadar kapalı: veriler yalnızca telefonda kalır.
+bool cloudAllowedIn(String regionCode) => !const {'DE', 'ES', 'GB'}.contains(regionCode);
+
+/// Çiftlik şifresinin en kısa uzunluğu (yeni çiftlik ve şifre değişikliğinde).
+const minFarmPassword = 8;
 
 class FarmMember {
   final String uid, role, email, name;
@@ -51,10 +59,15 @@ class CloudService extends ChangeNotifier {
   DateTime? lastSync;
   String? error; // Türkçe anahtar
   bool removed = false; // sahip bu kişiyi çiftlikten çıkardı
+  bool rejected = false; // sahip katılma isteğini reddetti
+  int pendingJoins = 0; // (sahip için) onay bekleyen kişi sayısı
+  bool quotaExceeded = false; // ücretsiz bulut kotası bugünlük doldu
 
   StreamSubscription<User?>? _authSub; // ignore: unused_field
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _rowSub;
   StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _memberSub;
+  StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>? _pendingSub;
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _joinsSub;
   Timer? _pushTimer;
   bool _pushing = false;
   bool _googleReady = false;
@@ -69,6 +82,10 @@ class CloudService extends ChangeNotifier {
   bool get inFarm => farmId != null;
   bool get isOwner => role == FarmRole.owner;
   bool get canWrite => role == FarmRole.owner || role == FarmRole.editor;
+
+  /// Katılma isteği gönderilmiş, sahibin onayı bekleniyor.
+  String? get pendingFarmId => (_set['join_farm'] ?? '').isEmpty ? null : _set['join_farm'];
+  String get pendingFarmName => _set['join_name'] ?? '';
 
   /// Bu kurulumun eşitleme kimliği (hesap + kurulum). Yedekten geri yüklemede kopyalanmaz.
   String get _deviceId => '${user?.uid ?? ''}:${_set['deviceId'] ?? ''}';
@@ -89,6 +106,7 @@ class CloudService extends ChangeNotifier {
         } else {
           _stopSync();
         }
+        if (u != null && pendingFarmId != null) _watchPending();
         notifyListeners();
       });
       ready = true;
@@ -203,7 +221,7 @@ class CloudService extends ChangeNotifier {
     if (u == null) return 'Önce giriş yapın.';
     name = name.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normName(name).length < 3) return 'Çiftlik adı en az 3 harf olmalı.';
-    if (password.length < 4) return 'Şifre en az 4 karakter olmalı.';
+    if (password.length < minFarmPassword) return tf('Şifre en az {n} karakter olmalı.', {'n': minFarmPassword});
     try {
       if (await _farmIdForName(name) != null) {
         return tf("'{name}' adında bir çiftlik zaten kayıtlı. Lütfen ayırt edici bir ad seçin (ör. köy veya ilçe adı ekleyin).", {'name': name});
@@ -246,7 +264,7 @@ class CloudService extends ChangeNotifier {
     if (u == null || fid == null || !isOwner) return 'Bunu sadece çiftliğin sahibi yapabilir.';
     name = name.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normName(name).length < 3) return 'Çiftlik adı en az 3 harf olmalı.';
-    if (password.length < 4) return 'Şifre en az 4 karakter olmalı.';
+    if (password.length < minFarmPassword) return tf('Şifre en az {n} karakter olmalı.', {'n': minFarmPassword});
     try {
       final owner = await _farmIdForName(name);
       if (owner != null && owner != fid) {
@@ -296,7 +314,8 @@ class CloudService extends ChangeNotifier {
     }
   }
 
-  /// Ad + şifre ile çiftliğe katılır. Bu telefondaki çiftlik kayıtları silinir, ortak çiftliğin kayıtları iner.
+  /// Ad + şifre ile çiftliğe katılma isteği gönderir. Sahip onaylayınca bu telefondaki çiftlik
+  /// kayıtları silinir ve ortak çiftliğin kayıtları iner. Şifreyi tahmin eden biri, sahip onaylamadan giremez.
   Future<String?> joinFarm(String name, String password) async {
     final u = user;
     if (u == null) return 'Önce giriş yapın.';
@@ -307,24 +326,82 @@ class CloudService extends ChangeNotifier {
       final m = inv.data()!;
       final fid = m['farmId'] as String;
       await _fs.collection('farms').doc(fid).collection('members').doc(u.uid).set({
-        'role': FarmRole.editor,
+        'role': FarmRole.pending,
         'code': code,
         'email': u.email ?? '',
         'name': u.displayName ?? '',
+        'asked': FieldValue.serverTimestamp(),
       }).timeout(const Duration(seconds: 30));
-      _stopSync();
-      await _db.wipeShared();
-      for (final k in ['farm_pass', 'farm_passkey', 'farm_namekey']) {
-        await _store!.setSetting(k, '');
-      }
-      await _setFarm(fid, m['farmName'] as String? ?? name, FarmRole.editor);
-      await _store!.reloadAll();
-      _startSync();
+      await _store!.setSetting('join_farm', fid);
+      await _store!.setSetting('join_name', m['farmName'] as String? ?? name);
+      rejected = false;
+      _watchPending();
+      notifyListeners();
       return null;
     } on TimeoutException {
       return 'İnternet bağlantısı yok veya çok yavaş.';
     } catch (_) {
       return 'Çiftliğe katılınamadı. Ad veya şifre değişmiş olabilir.';
+    }
+  }
+
+  /// Katılma isteğinin sonucunu dinler: onaylanınca çiftliğe bağlanır, reddedilince bildirir.
+  void _watchPending() {
+    final u = user, fid = pendingFarmId;
+    if (u == null || fid == null) return;
+    _pendingSub?.cancel();
+    _pendingSub = _fs.collection('farms').doc(fid).collection('members').doc(u.uid).snapshots().listen((d) async {
+      if (d.metadata.isFromCache) return;
+      if (!d.exists) {
+        rejected = true;
+        await _clearPending();
+        return;
+      }
+      final r = d.data()?['role'] as String? ?? FarmRole.pending;
+      if (r == FarmRole.pending) return;
+      // Onaylandı: ortak çiftliğe geç
+      final name = pendingFarmName;
+      await _clearPending();
+      _stopSync();
+      await _db.wipeShared();
+      for (final k in ['farm_pass', 'farm_passkey', 'farm_namekey']) {
+        await _store!.setSetting(k, '');
+      }
+      await _setFarm(fid, name, r);
+      await _store!.reloadAll();
+      _startSync();
+      notifyListeners();
+    }, onError: (_) {});
+  }
+
+  Future<void> _clearPending() async {
+    _pendingSub?.cancel();
+    _pendingSub = null;
+    await _store!.setSetting('join_farm', '');
+    await _store!.setSetting('join_name', '');
+    notifyListeners();
+  }
+
+  /// Gönderilen katılma isteğini geri çeker.
+  Future<void> cancelJoin() async {
+    final u = user, fid = pendingFarmId;
+    if (u != null && fid != null) {
+      try {
+        await _fs.collection('farms').doc(fid).collection('members').doc(u.uid).delete().timeout(const Duration(seconds: 20));
+      } catch (_) {}
+    }
+    await _clearPending();
+  }
+
+  /// Sahip: bekleyen kişiyi onaylar (kayıt girebilir).
+  Future<String?> approveMember(String uid) async {
+    final fid = farmId;
+    if (fid == null || !isOwner) return 'Bunu sadece çiftliğin sahibi yapabilir.';
+    try {
+      await _fs.collection('farms').doc(fid).collection('members').doc(uid).update({'role': FarmRole.editor}).timeout(const Duration(seconds: 20));
+      return null;
+    } catch (_) {
+      return 'Onaylanamadı. İnternet bağlantınızı kontrol edin.';
     }
   }
 
@@ -386,6 +463,64 @@ class CloudService extends ChangeNotifier {
     }
   }
 
+  // ---------------------------------------------------------------- Hesap silme
+  /// Hesabı ve buluttaki verileri siler.
+  /// Sahipse: çiftliğin buluttaki bütün kayıtları, üyelikleri, adı ve şifresi silinir; diğer üyeler ayrılmış olur.
+  /// Üyeyse: sadece üyeliği silinir. Her durumda giriş hesabı (Firebase) silinir.
+  /// Telefondaki kayıtlara dokunulmaz.
+  /// Dönen değer: hata mesajı; 'yeniden-giris' ise kullanıcı tekrar giriş yapıp yeniden denemeli.
+  Future<String?> deleteAccount() async {
+    final u = user;
+    if (u == null) return 'Önce giriş yapın.';
+    final fid = farmId;
+    try {
+      if (fid != null && isOwner) {
+        final farm = _fs.collection('farms').doc(fid);
+        Future<void> wipe(CollectionReference<Map<String, dynamic>> c) async {
+          while (true) {
+            final q = await c.limit(400).get().timeout(const Duration(seconds: 40));
+            if (q.docs.isEmpty) break;
+            final b = _fs.batch();
+            for (final d in q.docs) {
+              b.delete(d.reference);
+            }
+            await b.commit().timeout(const Duration(seconds: 40));
+          }
+        }
+
+        await wipe(farm.collection('rows'));
+        // Diğer üyeler önce, kendi üyeliğimiz en son (kurallar sahipliği üyelikle kontrol ediyor)
+        final ms = await farm.collection('members').get().timeout(const Duration(seconds: 30));
+        for (final d in ms.docs.where((d) => d.id != u.uid)) {
+          await d.reference.delete().timeout(const Duration(seconds: 20));
+        }
+        final inv = await _invites.where('farmId', isEqualTo: fid).where('createdBy', isEqualTo: u.uid).get().timeout(const Duration(seconds: 30));
+        for (final d in inv.docs) {
+          await d.reference.delete().timeout(const Duration(seconds: 20));
+        }
+        await farm.collection('members').doc(u.uid).delete().timeout(const Duration(seconds: 20));
+        await farm.delete().timeout(const Duration(seconds: 20));
+      } else if (fid != null) {
+        await _fs.collection('farms').doc(fid).collection('members').doc(u.uid).delete().timeout(const Duration(seconds: 20));
+      }
+      if (pendingFarmId != null) await cancelJoin();
+      await _detach();
+      await u.delete().timeout(const Duration(seconds: 30));
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {}
+      await FirebaseAuth.instance.signOut();
+      return null;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'requires-recent-login') return 'yeniden-giris';
+      return 'Hesap silinemedi.';
+    } on TimeoutException {
+      return 'İnternet bağlantısı yok veya çok yavaş.';
+    } catch (_) {
+      return 'Hesap silinemedi. İnternet bağlantınızı kontrol edin.';
+    }
+  }
+
   // ---------------------------------------------------------------- Eşitleme
   CollectionReference<Map<String, dynamic>> get _rows => _fs.collection('farms').doc(farmId).collection('rows');
 
@@ -424,10 +559,26 @@ class CloudService extends ChangeNotifier {
         .where('at', isGreaterThan: Timestamp.fromMillisecondsSinceEpoch(since))
         .orderBy('at')
         .snapshots()
-        .listen(_onRemote, onError: (_) {
-      error = 'Eşitleme yapılamadı. İnternet bağlantınızı kontrol edin.';
+        .listen(_onRemote, onError: (e) {
+      if (e is FirebaseException) {
+        _handleFirebaseError(e);
+      } else {
+        error = 'Eşitleme yapılamadı. İnternet bağlantınızı kontrol edin.';
+      }
       notifyListeners();
     });
+    if (isOwner) {
+      _joinsSub = _fs
+          .collection('farms')
+          .doc(fid)
+          .collection('members')
+          .where('role', isEqualTo: FarmRole.pending)
+          .snapshots()
+          .listen((q) {
+        pendingJoins = q.docs.length;
+        notifyListeners();
+      }, onError: (_) {});
+    }
     _schedulePush(delay: const Duration(seconds: 1));
     unawaited(_refreshPending());
   }
@@ -437,6 +588,9 @@ class CloudService extends ChangeNotifier {
     _rowSub = null;
     _memberSub?.cancel();
     _memberSub = null;
+    _joinsSub?.cancel();
+    _joinsSub = null;
+    pendingJoins = 0;
     _pushTimer?.cancel();
   }
 
@@ -503,14 +657,28 @@ class CloudService extends ChangeNotifier {
       }
       lastSync = DateTime.now();
       error = null;
+      quotaExceeded = false;
     } on TimeoutException {
       error = 'İnternet yok: değişiklikler telefonda bekliyor, bağlantı gelince yüklenecek.';
+    } on FirebaseException catch (e) {
+      _handleFirebaseError(e);
     } catch (_) {
       error = 'Eşitleme yapılamadı. İnternet bağlantınızı kontrol edin.';
     } finally {
       _pushing = false;
       syncing = false;
       await _refreshPending();
+    }
+  }
+
+  void _handleFirebaseError(FirebaseException e) {
+    if (e.code == 'resource-exhausted') {
+      quotaExceeded = true;
+      error = 'Ücretsiz bulut kotası bugünlük doldu. Kayıtlarınız telefonda güvende; yarın kendiliğinden eşitlenecek.';
+    } else if (e.code == 'unavailable') {
+      error = 'İnternet yok: değişiklikler telefonda bekliyor, bağlantı gelince yüklenecek.';
+    } else {
+      error = 'Eşitleme yapılamadı. İnternet bağlantınızı kontrol edin.';
     }
   }
 

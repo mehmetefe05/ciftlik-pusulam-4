@@ -141,6 +141,22 @@ class Region {
 
   /// Güncel karkas fiyatı: internetten indirilen varsa o, yoksa uygulamadaki değer.
   static double? get carcass => Online.prices[current.code]?['carcass'] ?? current.carcassPrice;
+
+  /// Uygulamaya gömülü varsayılan fiyatların tarihi ve kaynağı (internetten yenisi gelmezse).
+  static const _embedded = <String, Map<String, (String, String)>>{
+    'TR': {'milk': ('2026-05-01', 'Ulusal Süt Konseyi'), 'carcass': ('2026-10-08', 'UKON dana karkas')},
+    'DE': {'milk': ('2026-10-01', 'AMI Erzeugerpreis'), 'carcass': ('2026-10-01', 'Jungbullen R3, topagrar')},
+    'ES': {'milk': ('2026-09-01', 'MAPA'), 'carcass': ('2026-11-01', 'Lonja de Salamanca')},
+    'BR': {'milk': ('2026-10-01', 'Cepea'), 'carcass': ('2026-11-01', 'Cepea boi gordo')},
+    'GB': {'milk': ('2026-10-01', 'Defra farmgate'), 'carcass': ('2026-11-01', 'R4L steer deadweight')},
+    'AU': {'milk': ('2026-07-01', 'Opening prices 2026-27 (estimate)'), 'carcass': ('2026-03-01', 'EYCI')},
+  };
+
+  /// Varsayılan fiyatın geçerli olduğu tarih (ISO) — 'milk' veya 'carcass'.
+  static String? priceDate(String kind) => Online.priceDates[current.code]?[kind] ?? _embedded[current.code]?[kind]?.$1;
+
+  /// Varsayılan fiyatın kaynağı.
+  static String? priceSource(String kind) => Online.priceSources[current.code]?[kind] ?? _embedded[current.code]?[kind]?.$2;
 }
 
 /// Seçili bölgenin para birimi simgesi.

@@ -44,7 +44,7 @@ Future<void> main() async {
         await Premium.instance.init(store);
       } catch (_) {}
       // Ortak çiftliğe bağlıysa bulut eşitlemesini başlat
-      if ((store.settings['farm_id'] ?? '').isNotEmpty) {
+      if ((store.settings['farm_id'] ?? '').isNotEmpty || (store.settings['join_farm'] ?? '').isNotEmpty) {
         try {
           await CloudService.instance.init(store);
         } catch (_) {}

@@ -2,9 +2,14 @@ import '../data/models.dart';
 import 'format.dart';
 import 'i18n.dart';
 
-/// ÖNEMLİ: Aşağıdaki randıman, soğutma firesi ve kemiksiz et oranları
-/// prototip için seçilmiş ÖRNEK aralıklardır. Yayından önce bilimsel kaynaklarla
-/// ve hayvan besleme uzmanlarıyla doğrulanıp ırka göre ayarlanmalıdır.
+/// Randıman aralıkları (canlı ağırlığa göre sıcak karkas) Türkiye'deki kesim
+/// çalışmalarıyla karşılaştırıldı ve uyumlu bulundu:
+/// - Sığır: Koçak ve ark. 2025, Kocatepe Vet. Derg. (Simental %56,5; Charolais/Limousin %58–59)
+/// - Manda: "Rasyonlardaki farklı protein düzeylerinin mandalarda besi performansı…" (soğuk %52,8–53,6)
+/// - Koyun: Esen ve Yıldız 2000, Turk J Vet Anim Sci 24:215 (Akkaraman sıcak %49,5; Sakız×Akkaraman %47,9)
+/// - Keçi: Akbaş ve Saatcı 2016, Erciyes Üniv. Vet. Fak. Derg. 13(2) (Honamlı %45,5; F1 %44,3)
+/// Irk, yaş ve besi durumuna göre değişir; kullanıcının kendi kesim sonuçları varsa
+/// ekranda onun ortalaması da gösterilir.
 class CarcassAssumptions {
   static const Map<String, Map<String, List<double>>> dressing = {
     Species.sigir: {'zayif': [0.50, 0.54], 'orta': [0.54, 0.58], 'iyi': [0.57, 0.62]},
@@ -157,4 +162,15 @@ String? ageClass(String species, String sex, String? birthIso, {String purpose =
       return female ? t('Keçi') : t('Teke');
   }
   return null;
+}
+
+/// Çiftçinin kendi kesim ortalamasıyla tahmin: [coldPct] = soğuk karkas / canlı ağırlık.
+/// Küçük bir aralık (±1 puan) bırakılır; sıcak karkas soğutma firesinden geri hesaplanır.
+CarcassEstimate estimateCarcassOwn(String species, double liveKg, double coldPct) {
+  final b = CarcassAssumptions.boneless[species] ?? CarcassAssumptions.boneless[Species.sigir]!;
+  final cold = Range(liveKg * (coldPct - 0.01), liveKg * (coldPct + 0.01));
+  const k = 1 - CarcassAssumptions.chillLoss;
+  final hot = Range(cold.min / k, cold.max / k);
+  final dressing = Range(liveKg > 0 ? hot.min / liveKg : 0, liveKg > 0 ? hot.max / liveKg : 0);
+  return CarcassEstimate(dressing, hot, cold, Range(cold.min * b[0], cold.max * b[1]), Range(b[0], b[1]));
 }

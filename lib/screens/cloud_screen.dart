@@ -6,11 +6,12 @@ import '../cloud/cloud.dart';
 import '../data/store.dart';
 import '../logic/i18n.dart';
 import '../logic/monetization_config.dart';
+import '../logic/region.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'premium_screen.dart';
 
-String roleLabel(String r) => r == FarmRole.owner ? t('Sahip') : t('Üye');
+String roleLabel(String r) => r == FarmRole.owner ? t('Sahip') : (r == FarmRole.pending ? t('Onay bekliyor') : t('Üye'));
 
 class CloudScreen extends StatefulWidget {
   const CloudScreen({super.key});
@@ -85,14 +86,25 @@ class _CloudScreenState extends State<CloudScreen> {
                 if (!c.ready && c.initError == null)
                   const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator())),
                 if (c.initError != null) InfoBanner(t(c.initError!), kind: BannerKind.error),
-                if (c.ready) ...[
+                if (c.ready && !c.inFarm && !cloudAllowedIn(Region.current.code)) ...[
+                  InfoBanner(
+                    t('Ortak hesap bu bölgede henüz kullanılamıyor. Kayıtlarınız yalnızca bu telefonda tutulur; Ayarlar › Yedekleme ile yedek alabilirsiniz.'),
+                    kind: BannerKind.info,
+                  ),
+                  if (c.user != null) ...[const SizedBox(height: 12), _step(1, t('Hesabınız'), true, _account())],
+                ] else if (c.ready) ...[
+                  if (c.rejected) ...[
+                    InfoBanner(t('Çiftliğin sahibi katılma isteğinizi onaylamadı.'), kind: BannerKind.warn),
+                    const SizedBox(height: 12),
+                  ],
                   if (c.removed) ...[
                     InfoBanner(t('Çiftliğin sahibi sizi ortak çiftlikten çıkardı. Telefonunuzdaki kayıtlar duruyor ama artık eşitlenmiyor.')),
                     const SizedBox(height: 12),
                   ],
                   if (!c.inFarm) _intro(),
                   _step(1, t('Hesabınız'), c.user != null, c.user == null ? _signIn() : _account()),
-                  if (c.user != null && !c.inFarm) ...[
+                  if (c.user != null && !c.inFarm && c.pendingFarmId != null) _pendingCard(),
+                  if (c.user != null && !c.inFarm && c.pendingFarmId == null) ...[
                     _step(2, t('Çiftliğinizi paylaşın'), false, _ShareForm(busy: _busy, onSubmit: _create)),
                     _orDivider(),
                     _step(2, t('Ya da bir çiftliğe katılın'), false, _JoinForm(busy: _busy, onSubmit: _join)),
@@ -200,7 +212,99 @@ class _CloudScreenState extends State<CloudScreen> {
         ],
       );
 
-  Widget _account() => Row(
+  Widget _account() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _accountRow(),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: _busy ? null : _deleteAccount,
+              icon: const Icon(Icons.delete_forever_outlined, size: 18),
+              label: Text(t('Hesabımı ve buluttaki verilerimi sil')),
+              style: TextButton.styleFrom(foregroundColor: C.red, padding: EdgeInsets.zero),
+            ),
+          ),
+        ],
+      );
+
+  Future<void> _deleteAccount() async {
+    final owner = c.inFarm && c.isOwner;
+    final ok = await confirm(
+      context,
+      title: t('Hesabı sil'),
+      message: [
+        owner
+            ? tf('"{farm}" çiftliğinin buluttaki bütün kayıtları, üyelikleri, adı ve şifresi kalıcı olarak silinir. Diğer kişiler artık eşitleme yapamaz.', {'farm': c.farmName})
+            : (c.inFarm ? t('Ortak çiftlikteki üyeliğiniz silinir.') : ''),
+        t('Giriş hesabınız silinir. Bu işlem geri alınamaz.'),
+        t('Bu telefondaki kayıtlar silinmez; onları da silmek isterseniz uygulamayı kaldırabilirsiniz.'),
+      ].where((e) => e.isNotEmpty).join('\n\n'),
+      ok: t('Kalıcı olarak sil'),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    setState(() {
+      _busy = true;
+      _msg = null;
+    });
+    var err = await c.deleteAccount();
+    if (err == 'yeniden-giris' && mounted) {
+      // Güvenlik için yakın zamanda giriş gerekiyor: Google ile yeniden doğrula ve tekrar dene.
+      final again = await confirm(context,
+          title: t('Kimliğinizi doğrulayın'),
+          message: t('Güvenlik için hesabı silmeden önce yeniden giriş yapmanız gerekiyor.'),
+          ok: t('Giriş yap ve sil'));
+      if (again) {
+        final e2 = c.user?.providerData.any((p) => p.providerId == 'google.com') == true ? await c.signInGoogle() : t('Çıkış yapıp e-posta ve şifrenizle tekrar giriş yapın, sonra yeniden deneyin.');
+        err = e2 ?? await c.deleteAccount();
+        if (err == 'yeniden-giris') err = t('Hesap silinemedi. Çıkış yapıp tekrar giriş yapın ve yeniden deneyin.');
+      } else {
+        err = null;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _msg = err;
+    });
+    if (err == null && c.user == null) showSnack(context, t('Hesabınız ve buluttaki verileriniz silindi.'));
+  }
+
+  Widget _pendingCard() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: AppCard(
+          color: C.warnBg,
+          borderColor: C.warnBorder,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(children: [
+                const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(tf('"{farm}" sahibinin onayı bekleniyor', {'farm': c.pendingFarmName}),
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.warnInk)),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Text(
+                t('İsteğiniz gönderildi. Çiftliğin sahibi kendi telefonunda Ayarlar › Ortak hesap ekranından onaylayınca kayıtlar bu telefona iner. Onaylanana kadar bu telefondaki kayıtlarınız olduğu gibi kalır.'),
+                style: const TextStyle(fontSize: 13, color: C.warnInk, height: 1.35),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(onPressed: _busy ? null : () => _run(() async {
+                  await c.cancelJoin();
+                  return null;
+                }), child: Text(t('İsteği geri çek'))),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _accountRow() => Row(
         children: [
           const Icon(Icons.account_circle, color: C.green, size: 34),
           const SizedBox(width: 10),
@@ -241,12 +345,12 @@ class _CloudScreenState extends State<CloudScreen> {
       title: tf('"{farm}" çiftliğine katıl', {'farm': name.trim()}),
       message: c.inFarm
           ? t('Bu telefon şimdiki çiftlikten ayrılacak; telefondaki kayıtlar silinip yeni çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.')
-          : t('Bu telefondaki mevcut çiftlik kayıtları silinecek ve ortak çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.'),
-      ok: t('Katıl'),
+          : t('Çiftliğin sahibi onaylayınca bu telefondaki mevcut çiftlik kayıtları silinecek ve ortak çiftliğin kayıtları indirilecek. Gerekirse önce Ayarlar › Yedekleme ile yedek alın.'),
+      ok: t('İstek gönder'),
       danger: true,
     );
     if (!ok) return;
-    await _run(() => c.joinFarm(name, pass), ok: t('Çiftliğe katıldınız; kayıtlar iniyor.'));
+    await _run(() => c.joinFarm(name, pass), ok: t('Katılma isteği gönderildi; sahibin onayı bekleniyor.'));
   }
 
   // ------------------------------------------------------------ Çiftlikte
@@ -319,6 +423,11 @@ class _CloudScreenState extends State<CloudScreen> {
           ),
         ),
       ],
+      if (c.isOwner && c.pendingJoins > 0) ...[
+        const SizedBox(height: 12),
+        InfoBanner(tf('{n} kişi çiftliğe katılmak için onayınızı bekliyor. Aşağıdaki Kişiler listesinden onaylayın.', {'n': c.pendingJoins}),
+            kind: BannerKind.warn),
+      ],
       const SizedBox(height: 12),
       _step(1, t('Hesabınız'), true, _account()),
       if (c.isOwner) _ownerCard(),
@@ -382,7 +491,7 @@ class _CloudScreenState extends State<CloudScreen> {
             const SizedBox(height: 4),
             Text(
               has
-                  ? t('Eklemek istediğiniz kişi uygulamada Ayarlar › Ortak hesap\'a girip Google ile giriş yapar, sonra çiftlik adını ve şifresini yazar.')
+                  ? t('Eklemek istediğiniz kişi uygulamada Ayarlar › Ortak hesap\'a girip Google ile giriş yapar, sonra çiftlik adını ve şifresini yazar. İsteği burada siz onaylarsınız.')
                   : t('Bu çiftliğin henüz şifresi yok. Kişilerin katılabilmesi için bir şifre belirleyin.'),
               style: const TextStyle(fontSize: 13, color: C.muted, height: 1.35),
             ),
@@ -390,6 +499,11 @@ class _CloudScreenState extends State<CloudScreen> {
             if (has) ...[
               KeyValueRow(t('Çiftlik adı'), c.farmName, bold: true),
               if (c.savedPassword.isNotEmpty) KeyValueRow(t('Şifre'), c.savedPassword, bold: true),
+              if (c.savedPassword.isNotEmpty && c.savedPassword.length < minFarmPassword)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: InfoBanner(tf('Şifreniz kısa. En az {n} karakterlik bir şifreye geçmenizi öneririz.', {'n': minFarmPassword}), kind: BannerKind.warn),
+                ),
               const SizedBox(height: 6),
               FilledButton.icon(
                 onPressed: () => SharePlus.instance.share(ShareParams(
@@ -454,12 +568,21 @@ class _CloudScreenState extends State<CloudScreen> {
                 ],
               ),
             ),
+            if (c.isOwner && m.role == FarmRole.pending)
+              Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: FilledButton(
+                  onPressed: _busy ? null : () => _run(() => c.approveMember(m.uid), ok: t('Onaylandı; kişi artık kayıt girebilir.')),
+                  child: Text(t('Onayla')),
+                ),
+              ),
             if (c.isOwner && m.role != FarmRole.owner)
               IconButton(
-                tooltip: t('Çiftlikten çıkar'),
+                tooltip: m.role == FarmRole.pending ? t('Reddet') : t('Çiftlikten çıkar'),
                 icon: const Icon(Icons.person_remove_outlined, color: C.red),
                 onPressed: () async {
-                  final ok = await confirm(context, title: t('Kişiyi çıkar'), message: t('Bu kişi artık çiftliği göremez.'), ok: t('Çıkar'), danger: true);
+                  final ok = m.role == FarmRole.pending ||
+                      await confirm(context, title: t('Kişiyi çıkar'), message: t('Bu kişi artık çiftliği göremez.'), ok: t('Çıkar'), danger: true);
                   if (ok) await _run(() => c.removeMember(m.uid));
                 },
               ),
@@ -552,7 +675,7 @@ class _ShareFormState extends State<_ShareForm> {
     final name = _name.text.trim();
     setState(() {
       _nameErr = CloudService.normName(name).length < 3 ? t('Çiftlik adı en az 3 harf olmalı.') : null;
-      _passErr = _pass.text.length < 4 ? t('Şifre en az 4 karakter olmalı.') : null;
+      _passErr = _pass.text.length < minFarmPassword ? tf('Şifre en az {n} karakter olmalı.', {'n': minFarmPassword}) : null;
       _pass2Err = _pass2.text != _pass.text ? t('Şifreler aynı değil.') : null;
     });
     if (_nameErr != null || _passErr != null || _pass2Err != null) return;
@@ -652,8 +775,17 @@ class CloudCard extends StatelessWidget {
                 Text(
                   inFarm
                       ? tf('Ortak çiftlik · {role}', {'role': roleLabel(s.settings['farm_role'] ?? '')})
-                      : t('Ortağınız, çobanınız veya veterinerinizle aynı çiftliği görün'),
+                      : (s.settings['join_farm'] ?? '').isNotEmpty
+                          ? tf('"{farm}" sahibinin onayı bekleniyor', {'farm': s.settings['join_name'] ?? ''})
+                          : t('Ortağınız, çobanınız veya veterinerinizle aynı çiftliği görün'),
                   style: const TextStyle(fontSize: 12.5, color: C.muted),
+                ),
+                ListenableBuilder(
+                  listenable: CloudService.instance,
+                  builder: (_, __) => CloudService.instance.pendingJoins > 0
+                      ? Text(tf('{n} kişi onay bekliyor', {'n': CloudService.instance.pendingJoins}),
+                          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: C.warnInk))
+                      : const SizedBox.shrink(),
                 ),
               ],
             ),

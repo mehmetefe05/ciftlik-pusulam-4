@@ -814,7 +814,7 @@ class _ExitResult extends StatelessWidget {
     final live = s.lastWeight(a);
     final est = live == null ? null : estimateCarcass(a.species, 'orta', live);
     String? note;
-    if (kesim && est != null && a.carcassKg != null && live != null) {
+    if (kesim && est != null && a.carcassKg != null && live != null && !s.carcassIsEstimate(a)) {
       final pct = a.carcassKg! / live * 100;
       final inRange = a.carcassKg! >= est.cold.min && a.carcassKg! <= est.cold.max;
       note = '${tf('Gerçek randıman %{n} (soğuk karkas / son tartım).', {'n': fmtNum(pct, decimals: 1)})} '
@@ -835,6 +835,10 @@ class _ExitResult extends StatelessWidget {
                 ),
               ),
               TextButton(
+                onPressed: () => showExitSheet(context, a, edit: true),
+                child: Text(t('Düzenle')),
+              ),
+              TextButton(
                 onPressed: () async {
                   final ok = await confirm(context, title: t('Çıkışı geri al'), message: t('Hayvan tekrar aktif listeye dönsün mü?'));
                   if (ok) await s.undoExit(a);
@@ -843,6 +847,14 @@ class _ExitResult extends StatelessWidget {
               ),
             ],
           ),
+          if (kesim && s.carcassIsEstimate(a))
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: InfoBanner(
+                t('Karkas kilosu tahmini olarak kaydedildi. Kesimhane fişi gelince "Düzenle" ile gerçek kiloyu girin.'),
+                kind: BannerKind.warn,
+              ),
+            ),
           if (kesim && est != null) ...[
             const SizedBox(height: 6),
             Row(
@@ -851,7 +863,8 @@ class _ExitResult extends StatelessWidget {
                   child: _miniBox(t('Tahmin (soğuk karkas)'), '${fmtNum(est.cold.min)}–${fmtNum(est.cold.max)} kg', C.paper, C.ink),
                 ),
                 const SizedBox(width: 8),
-                Expanded(child: _miniBox(t('Gerçek'), fmtKg(a.carcassKg ?? 0.0), C.leafBg, C.green)),
+                Expanded(
+                    child: _miniBox(s.carcassIsEstimate(a) ? t('Kaydedilen (tahmini)') : t('Gerçek'), fmtKg(a.carcassKg ?? 0.0), C.leafBg, C.green)),
               ],
             ),
             if (note != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(note, style: const TextStyle(fontSize: 13, color: C.ink2))),
@@ -881,13 +894,16 @@ class _ExitResult extends StatelessWidget {
 }
 
 // ------------------------------------------------------------------ Çıkış penceresi
-Future<void> showExitSheet(BuildContext context, Animal a) {
-  return showAppSheet<void>(context, title: tf('{tag} çıkış kaydı', {'tag': a.tag}), builder: (ctx) => _ExitForm(animal: a));
+Future<void> showExitSheet(BuildContext context, Animal a, {bool edit = false}) {
+  return showAppSheet<void>(context,
+      title: edit ? tf('{tag} çıkış bilgilerini düzenle', {'tag': a.tag}) : tf('{tag} çıkış kaydı', {'tag': a.tag}),
+      builder: (ctx) => _ExitForm(animal: a, edit: edit));
 }
 
 class _ExitForm extends StatefulWidget {
   final Animal animal;
-  const _ExitForm({required this.animal});
+  final bool edit;
+  const _ExitForm({required this.animal, this.edit = false});
 
   @override
   State<_ExitForm> createState() => _ExitFormState();
@@ -898,7 +914,7 @@ class _ExitFormState extends State<_ExitForm> {
   DateTime _date = today();
   final _carcass = TextEditingController();
   late final TextEditingController _price;
-  final _fee = TextEditingController(text: '2500');
+  final _fee = TextEditingController();
   final _sale = TextEditingController();
   final _reason = TextEditingController();
   String? _error;
@@ -906,8 +922,19 @@ class _ExitFormState extends State<_ExitForm> {
   @override
   void initState() {
     super.initState();
-    _price = TextEditingController(text: StoreScope.read(context).defaultCarcassPrice.round().toString());
-    if (!Species.isLarge(widget.animal.species)) _fee.text = '400';
+    final s = StoreScope.read(context);
+    final a = widget.animal;
+    _price = TextEditingController(text: s.defaultCarcassPrice.round().toString());
+    _fee.text = s.slaughterFee(a.species).round().toString();
+    if (widget.edit) {
+      _type = a.status;
+      _date = a.exitDate == null ? today() : fromIso(a.exitDate!);
+      if (a.carcassKg != null && !s.carcassIsEstimate(a)) _carcass.text = fmtInput(a.carcassKg!, decimals: 1);
+      if (a.carcassPrice != null) _price.text = fmtInput(a.carcassPrice!, decimals: 0);
+      if (a.slaughterFee != null) _fee.text = fmtInput(a.slaughterFee!, decimals: 0);
+      if (a.salePrice != null) _sale.text = fmtInput(a.salePrice!, decimals: 0);
+      _reason.text = a.exitReason;
+    }
   }
 
   @override
@@ -937,7 +964,7 @@ class _ExitFormState extends State<_ExitForm> {
       setState(() => _error = t('Satış bedelini girin.'));
       return;
     }
-    final w = s.withdrawalFor(a.id!);
+    final w = widget.edit ? null : s.withdrawalFor(a.id!);
     if (w != null && _type != AnimalStatus.oldu) {
       final ok = await confirm(
         context,
@@ -959,6 +986,8 @@ class _ExitFormState extends State<_ExitForm> {
       salePrice: _type == AnimalStatus.satildi ? parseNum(_sale.text) : null,
       reason: _type == AnimalStatus.oldu ? _reason.text.trim() : '',
     );
+    await s.markCarcassEstimate(a, false);
+    if (_type == AnimalStatus.kesildi) await s.rememberSlaughterFee(a.species, parseNum(_fee.text) ?? 0.0);
     if (mounted) Navigator.of(context).pop();
   }
 

@@ -1,45 +1,52 @@
 rules_version = '2';
 // Çiftlik Pusulam - Firestore güvenlik kuralları.
-// Rolleri: sahip (her şey), kayit (kayıt girer), izleyici (sadece okur).
+// Roller: sahip (her şey), kayit (kayıt girer), izleyici (sadece okur),
+//         bekliyor (katılmak istedi; sahip onaylayana kadar hiçbir kayda erişemez).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function memberDoc(fid) { return /databases/$(database)/documents/farms/$(fid)/members/$(request.auth.uid); }
     function isMember(fid) { return signedIn() && exists(memberDoc(fid)); }
     function myRole(fid) { return get(memberDoc(fid)).data.role; }
+    function isActive(fid) { return isMember(fid) && myRole(fid) in ['sahip', 'kayit', 'izleyici']; }
     function isOwner(fid) { return signedIn() && get(/databases/$(database)/documents/farms/$(fid)).data.owner == request.auth.uid; }
     function invite(code) { return get(/databases/$(database)/documents/invites/$(code)).data; }
 
     match /farms/{fid} {
       allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
+      // Bekleyen kişi de çiftliğin adını görebilir (onay ekranı için); kayıtları göremez.
       allow read: if isMember(fid);
       allow update: if isOwner(fid) && request.resource.data.owner == resource.data.owner;
       allow delete: if isOwner(fid);
 
       match /members/{uid} {
-        allow read: if isMember(fid);
-        // Sahip kendini ekler; diğerleri geçerli davet koduyla, koddaki yetkiyle kendini ekler.
+        // Aktif üyeler listeyi görür; bekleyen kişi sadece kendi belgesini.
+        allow read: if isActive(fid) || (signedIn() && uid == request.auth.uid);
+        // Sahip kendini ekler; diğerleri doğru ad+şifre özetiyle sadece "bekliyor" olarak kendini ekler.
         allow create: if signedIn() && uid == request.auth.uid && (
           (isOwner(fid) && request.resource.data.role == 'sahip') ||
           (request.resource.data.code is string &&
            invite(request.resource.data.code).farmId == fid &&
-           invite(request.resource.data.code).role == request.resource.data.role &&
-           request.resource.data.role in ['kayit', 'izleyici']));
+           invite(request.resource.data.code).role == 'kayit' &&
+           request.resource.data.role == 'bekliyor'));
+        // Onay ve yetki değişikliği sadece sahipten.
         allow update: if isOwner(fid) && uid != request.auth.uid && request.resource.data.role in ['kayit', 'izleyici'];
         allow delete: if isOwner(fid) || (signedIn() && uid == request.auth.uid);
       }
 
       match /rows/{rowId} {
-        allow read: if isMember(fid);
+        allow read: if isActive(fid);
         allow write: if isMember(fid) && myRole(fid) in ['sahip', 'kayit'];
       }
     }
 
     match /invites/{code} {
-      // Sadece kodu (şifre özeti) bilen okuyabilir; listeleme kapalı.
+      // Sadece kodu (ad/şifre özeti) bilen okuyabilir; herkese açık listeleme kapalı.
       allow get: if signedIn();
-      allow create: if signedIn() && request.resource.data.createdBy == request.auth.uid && isOwner(request.resource.data.farmId);
-      allow delete: if signedIn() && isOwner(resource.data.farmId);
+      // Sahip, hesabını silerken kendi oluşturduğu kayıtları listeleyebilir.
+      allow list: if signedIn() && resource.data.createdBy == request.auth.uid;
+      allow create, update: if signedIn() && request.resource.data.createdBy == request.auth.uid && isOwner(request.resource.data.farmId);
+      allow delete: if signedIn() && (resource.data.createdBy == request.auth.uid || isOwner(resource.data.farmId));
     }
   }
 }

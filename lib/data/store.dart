@@ -171,9 +171,36 @@ class AppStore extends ChangeNotifier {
   /// Ayarlarda saklanan sayı (her zaman noktalı ondalıkla saklanır).
   double? settingNum(String key) => double.tryParse(settings[key] ?? '');
 
+  /// Kesim + nakliye ücreti: kullanıcının son girdiği değer; yoksa başlangıç önerisi.
+  double slaughterFee(String species) =>
+      settingNum(Species.isLarge(species) ? 'fee_large' : 'fee_small') ?? (Species.isLarge(species) ? 2500 : 400);
+
+  Future<void> rememberSlaughterFee(String species, double fee) =>
+      setSetting(Species.isLarge(species) ? 'fee_large' : 'fee_small', fee.round().toString());
+
   String get regionCode => Region.current.code;
 
   double get defaultCarcassPrice => settingNum('carcassPrice') ?? Region.carcass ?? 0;
+
+  /// Karkas fiyatını kullanıcı mı girdi (true) yoksa bölge varsayılanı mı kullanılıyor.
+  bool get userCarcassPrice => settingNum('carcassPrice') != null;
+
+  /// Kullanılan karkas fiyatının tarihi (ISO): kullanıcınınki ya da varsayılanın.
+  String? get carcassPriceDate => userCarcassPrice ? settings['carcassPriceAt'] : Region.priceDate('carcass');
+
+  Future<void> setCarcassPrice(double v) async {
+    await setSetting('carcassPrice', v.toString());
+    await setSetting('carcassPriceAt', toIso(today()));
+  }
+
+  /// Fiyatı [days] günden uzun süredir güncellenmeyen, stoğu olan yemler.
+  List<Feed> staleFeedPrices({int days = 90}) {
+    final limit = toIso(today().subtract(Duration(days: days)));
+    return [
+      for (final f in feeds)
+        if (f.stockKg > 0 && f.pricePerKg > 0 && (settings['feedPriceAt_${f.id}'] ?? '9999').compareTo(limit) < 0) f
+    ];
+  }
   bool get notificationsOn => settings['notifications'] != '0';
 
   static const defaultTimes = {'Sabah': '07:00', 'Öğle': '12:30', 'Akşam': '18:00'};
@@ -462,6 +489,47 @@ class AppStore extends ChangeNotifier {
     await updateAnimal(a);
   }
 
+  /// Yedek hatırlatması: ortak hesap kullanılmıyorsa ve 30 günden uzun süredir yedek alınmadıysa.
+  /// "Sonra" denirse 7 gün susar.
+  bool get needsBackupReminder {
+    if (activeAnimals.isEmpty || (settings['farm_id'] ?? '').isNotEmpty) return false;
+    final now = DateTime.now();
+    final snooze = DateTime.tryParse(settings['backupSnooze'] ?? '');
+    if (snooze != null && now.difference(snooze).inDays < 7) return false;
+    final last = DateTime.tryParse(settings['lastBackup'] ?? '');
+    if (last != null) return now.difference(last).inDays >= 30;
+    // Hiç yedek yok: ilk hayvan eklendikten bir hafta sonra hatırlat.
+    final first = animals.map((a) => a.entryDate).fold<String?>(null, (m, d) => m == null || d.compareTo(m) < 0 ? d : m);
+    return first != null && daysBetween(fromIso(first), today()) >= 7;
+  }
+
+  Future<void> snoozeBackupReminder() => setSetting('backupSnooze', DateTime.now().toIso8601String());
+
+  /// Karkas kilosu tahminle mi kaydedildi (kesimhane fişi henüz girilmedi).
+  bool carcassIsEstimate(Animal a) => settings['carcassEst_${a.id}'] == '1';
+
+  Future<void> markCarcassEstimate(Animal a, bool estimate) async {
+    if (carcassIsEstimate(a) == estimate) return;
+    await setSetting('carcassEst_${a.id}', estimate ? '1' : '');
+  }
+
+  /// Çiftçinin kendi kesimlerinden ortalama randıman (soğuk karkas / son canlı tartım).
+  /// Tahminle kaydedilenler sayılmaz. En az 2 kesim yoksa null.
+  ({double pct, int n})? ownDressing(String species) {
+    var sum = 0.0;
+    var n = 0;
+    for (final a in animals) {
+      if (a.species != species || a.status != AnimalStatus.kesildi || a.carcassKg == null || carcassIsEstimate(a)) continue;
+      final live = lastWeight(a);
+      if (live == null || live <= 0) continue;
+      final r = a.carcassKg! / live;
+      if (r < 0.3 || r > 0.75) continue; // hatalı giriş
+      sum += r;
+      n++;
+    }
+    return n < 2 ? null : (pct: sum / n, n: n);
+  }
+
   Future<void> undoExit(Animal a) async {
     a
       ..status = AnimalStatus.aktif
@@ -472,6 +540,7 @@ class AppStore extends ChangeNotifier {
       ..salePrice = null
       ..exitReason = '';
     await updateAnimal(a);
+    await markCarcassEstimate(a, false);
   }
 
   int countBySpecies(String species) => activeAnimals.where((a) => a.species == species).length;
@@ -777,9 +846,11 @@ class AppStore extends ChangeNotifier {
         ..pricePerKg = price > 0 ? price : existing.pricePerKg;
       await _db.update('feeds', existing.toMap());
       if (price > 0 && (price - old).abs() > 1e-9) await _recordPrice('feed', '${existing.id}', d, price, oldValue: old);
+      if (price > 0) await _db.setSetting('feedPriceAt_${existing.id}', d);
     } else {
       final id = await _db.insert('feeds', Feed(name: name, stockKg: kg, pricePerKg: price, icon: icon).toMap());
       if (price > 0) await _recordPrice('feed', '$id', '0000-01-01', price);
+      if (price > 0) await _db.setSetting('feedPriceAt_$id', d);
     }
     await _reload();
   }
@@ -790,6 +861,7 @@ class AppStore extends ChangeNotifier {
     await _db.update('feeds', f.toMap());
     if (oldPrice != null && (oldPrice - f.pricePerKg).abs() > 1e-9) {
       await _recordPrice('feed', '${f.id}', priceDate ?? toIso(today()), f.pricePerKg, oldValue: oldPrice);
+      await _db.setSetting('feedPriceAt_${f.id}', priceDate ?? toIso(today()));
     }
     await _reload();
   }
@@ -974,7 +1046,10 @@ class AppStore extends ChangeNotifier {
       // Yem: dönem içinde çiftlikte kaldığı günler (yemleme kaydı ya da o günkü rasyon)
       final start = fromIso(a.entryDate).isAfter(from) ? fromIso(a.entryDate) : from;
       final endAnimal = a.isActive || a.exitDate == null ? today() : fromIso(a.exitDate!);
-      final end = endAnimal.isBefore(to) ? endAnimal : to;
+      // [to] dahil: yem hesabı bitiş gününü saymadığı için bir gün sonrası verilir
+      // (aksi hâlde her ayın son günü hiçbir aya yazılmıyordu).
+      final toEx = DateTime(to.year, to.month, to.day + 1);
+      final end = endAnimal.isBefore(toEx) ? endAnimal : toEx;
       final days = daysBetween(start, end);
       if (days > 0) {
         final fc = feedCostOf(a, from: start, to: end);
