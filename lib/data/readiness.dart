@@ -20,7 +20,7 @@ class Readiness {
 
   String get text {
     if (reached) return t('Hedefe ulaştı');
-    if (days != null) return tf('~ {n} gün kaldı', {'n': days});
+    if (days != null) return tf('~ {n} gün kaldı', {'n': days!});
     return tf('{kg} kaldı', {'kg': fmtKg(target - current)});
   }
 }
