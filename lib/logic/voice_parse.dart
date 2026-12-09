@@ -194,8 +194,8 @@ List<_Num> _numbers(List<String> w) {
             cur = 0;
           } else if (p != null && p.length == 1 && p[0] == 100) {
             cur = (cur == 0 ? 1 : cur) * 100;
-          } else if (dj != null && j > i + 1 && cur == 0) {
-            cur = dj;
+          } else if (dj != null && j > i + 1 && (cur == 0 || (cur % 100 == 0 && dj < 100))) {
+            cur += dj; // "2 bin 500", "4 yüz 80"
           } else if (p != null && p.every((x) => x < 100)) {
             cur += p.fold(0, (a, b) => a + b);
           } else {
@@ -354,7 +354,7 @@ const _filler = {
   'ile', 'bir', 'tane', 'e', 'a', 'ye', 'ya', 'nin', 'nun', 'in', 'un', 'lu', 'li', 'tr', 'grubu', 'grubuna', 'grup',
   'grubundaki', 'kilo', 'kg', 'litre', 'lira', 'tl', 'asi', 'asisi', 'asilari', 'asiladim', 'asilandi', 'asilama',
   'asiladik', 'tedavi', 'tedavisi', 'basladi', 'basladim', 'ettim', 'edildi', 'uygulandi', 'uyguladim', 'vurdum',
-  'vuruldu', 'yapilan', 'ona', 'buna', 'suna', 'ben', 'biz', 'olarak', 'kayit', 'kaydet', 'ekle', 'yaz', 'bu', 'su', 'o', 'ne', 'tum',
+  'vuruldu', 'yapilan', 'cagirdim', 'cagirdik', 'geldi', 'gelip', 'ona', 'buna', 'suna', 'ben', 'biz', 'olarak', 'kayit', 'kaydet', 'ekle', 'yaz', 'bu', 'su', 'o', 'ne', 'tum',
   'butun', 'hepsine', 'hepsi', 'hayvanlar', 'bucuk', 'virgul', 'nokta', 'igne', 'ignesi', 'ilac', 'ilaci', 'veteriner',
   'veterinere', 'odedim', 'odendi', 'ucret', 'ucreti', 'para', 'masraf', 'gider', 'muayene', 'muayenesi',
 };
@@ -571,6 +571,11 @@ VoiceCommand parseVoice(
     cmd.kind = VoiceKind.weigh;
   } else if (hasPay) {
     cmd.kind = VoiceKind.expense;
+  }
+
+  // Hiçbir anahtar kelime yok ama iki sayı söylendiyse ("1234 480"): en yaygın kullanım tartımdır
+  if (cmd.kind == VoiceKind.unknown && qty.isEmpty && nums.where((n) => n.value >= 1).length >= 2) {
+    cmd.kind = VoiceKind.weigh;
   }
 
   // Miktar

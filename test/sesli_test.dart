@@ -307,6 +307,57 @@ void main() {
     });
   });
 
+  group('Gerçek söyleyiş biçimleri', () {
+    test('Anahtar kelime yok: "1234 480" tartım sayılır', () {
+      final c = p('1234 480');
+      expect(c.kind, VoiceKind.weigh);
+      expect(c.animal, pasa);
+      expect(c.amount, 480);
+    });
+    test('Karışık: "1234 4 yüz 80 kilo"', () {
+      final c = p('1234 4 yüz 80 kilo');
+      expect(c.animal, pasa);
+      expect(c.amount, 480);
+    });
+    test('Bölünmüş küpe: "TR 34 00 00 00 12 34 480 kg"', () {
+      final c = p('TR 34 00 00 00 12 34 480 kg');
+      expect(c.animal, pasa);
+      expect(c.amount, 480);
+    });
+    test('Kelimeyle küpe: "bin iki yüz otuz dört numara dört yüz seksen kilo"', () {
+      final c = p('bin iki yüz otuz dört numara dört yüz seksen kilo');
+      expect(c.animal, pasa);
+      expect(c.amount, 480);
+    });
+    test('Süt kelimesi olmadan litre', () {
+      final c = p('Sarıkız 18 lt');
+      expect(c.kind, VoiceKind.milk);
+      expect(c.animal, sarikiz);
+      expect(c.amount, 18);
+    });
+    test('Miktar önce, hayvan sonra', () {
+      final c = p("5 kilo arpa 1234'e");
+      expect(c.kind, VoiceKind.feed);
+      expect(c.animal, pasa);
+      expect(c.feed, arpa);
+      expect(c.amount, 5);
+    });
+    test('TL ve binlik nokta', () {
+      final c = p('1234 nakliyesi 1.500 TL');
+      expect(c.kind, VoiceKind.expense);
+      expect(c.amount, 1500);
+      expect(c.expenseCategory, 'Nakliye');
+    });
+    test('Dün akşam süt', () {
+      final c = p('dün akşam 12 numara 16,5 litre süt');
+      expect(c.kind, VoiceKind.milk);
+      expect(c.daysAgo, 1);
+      expect(c.session, 'Akşam');
+      expect(c.animal, sarikiz);
+      expect(c.amount, 16.5);
+    });
+  });
+
   group('Diğer', () {
     test('Anlaşılmayan cümle', () {
       final c = p('merhaba nasılsın');
