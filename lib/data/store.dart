@@ -911,18 +911,20 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
-  /// Tek hayvana verilen yem (ör. sesli kayıt).
-  Future<void> feedSingle(Animal a, Feed f, double kg) async {
+  /// Tek hayvana verilen yem (ör. sesli kayıt). [date] boşsa bugün.
+  Future<void> feedSingle(Animal a, Feed f, double kg, {String? date}) async {
+    date ??= toIso(today());
     final give = math.min(kg, f.stockKg);
+    if (give <= 0) return;
     await _db.insert(
       'feed_logs',
       FeedLog(
-        date: toIso(today()),
+        date: date,
         groupName: a.groupName,
         animalId: a.id,
         feedId: f.id!,
         kg: give,
-        cost: give * f.pricePerKg,
+        cost: give * feedPriceAt(f, date),
         planned: false,
       ).toMap(),
     );

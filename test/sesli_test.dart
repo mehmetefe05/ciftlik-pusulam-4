@@ -7,13 +7,13 @@ import 'package:ciftlik_pusulam/logic/voice_parse.dart';
 Animal _a(int id, String tag, String sp, {String name = '', String group = 'Grupsuz', String sex = 'Erkek'}) =>
     Animal(id: id, tag: tag, name: name, species: sp, groupName: group, sex: sex, entryDate: '2026-01-01');
 
-final paşa = _a(1, 'TR340000001234', Species.sigir, name: 'Paşa', group: 'Besi 1');
+final pasa = _a(1, 'TR340000001234', Species.sigir, name: 'Paşa', group: 'Besi 1');
 final a1235 = _a(2, 'TR340000001235', Species.sigir, group: 'Besi 1');
 final sarikiz = _a(3, 'TR060000000012', Species.sigir, name: 'Sarıkız', group: 'Sağmal', sex: 'Dişi');
 final koyun = _a(4, 'TR060000005012', Species.koyun, group: 'Koyunlar', sex: 'Dişi');
 final keci = _a(5, 'TR060000004480', Species.keci, group: 'Keçiler', sex: 'Dişi');
 final kisa = _a(6, 'A-77', Species.koyun, group: 'Koyunlar');
-final animals = [paşa, a1235, sarikiz, koyun, keci, kisa];
+final animals = [pasa, a1235, sarikiz, koyun, keci, kisa];
 
 final arpa = Feed(id: 1, name: 'Arpa ezmesi');
 final silaj = Feed(id: 2, name: 'Mısır silajı');
@@ -73,19 +73,19 @@ void main() {
     test('numara + kilo + geldi', () {
       final c = p('1234 numara 480 kilo geldi');
       expect(c.kind, VoiceKind.weigh);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 480);
     });
     test('Tam küpe, kelimeyle kilo', () {
       final c = p('TR 34 0000 001234 dört yüz seksen beş kilo');
       expect(c.kind, VoiceKind.weigh);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 485);
     });
     test('Birimsiz: "1234 480 geldi"', () {
       final c = p('1234 480 geldi');
       expect(c.kind, VoiceKind.weigh);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 480);
     });
     test('Kelimeyle numara: "on iki numaralı hayvan 300 kilo geldi"', () {
@@ -96,7 +96,7 @@ void main() {
     });
     test('Adla: "Paşa 520 kilo geldi"', () {
       final c = p('Paşa 520 kilo geldi');
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 520);
       expect(c.kind, VoiceKind.weigh);
     });
@@ -113,7 +113,7 @@ void main() {
     test('"1234\'ün kilosu 480"', () {
       final c = p("1234'ün kilosu 480");
       expect(c.kind, VoiceKind.weigh);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 480);
     });
     test('Ondalık tartım: "1235 numara 512,5 kilo tartıldı"', () {
@@ -125,7 +125,7 @@ void main() {
       final other = _a(7, 'TR-35-1234', Species.sigir);
       final c = p('1234 500 kilo geldi', pool: [...animals, other]);
       expect(c.animal, isNull);
-      expect(c.animalChoices.toSet(), {paşa, other});
+      expect(c.animalChoices.toSet(), {pasa, other});
       expect(c.amount, 500);
     });
   });
@@ -134,7 +134,7 @@ void main() {
     test("Tek hayvana: \"1234'e 5 kilo arpa verdim\"", () {
       final c = p("1234'e 5 kilo arpa verdim");
       expect(c.kind, VoiceKind.feed);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.feed, arpa);
       expect(c.amount, 5);
     });
@@ -166,7 +166,7 @@ void main() {
       expect(c.kind, VoiceKind.feed);
       expect(c.daysAgo, 1);
       expect(c.feed, silaj);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 6);
     });
     test('Ton', () {
@@ -199,14 +199,14 @@ void main() {
     test('"arpa yedi" fiil olarak anlaşılır', () {
       final c = p("1234 5 kilo arpa yedi");
       expect(c.kind, VoiceKind.feed);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 5);
     });
     test('Yem adı söylenmediyse yem boş kalır (kullanıcı seçer)', () {
       final c = p("1234'e 5 kilo yem verdim");
       expect(c.kind, VoiceKind.feed);
       expect(c.feed, isNull);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
     });
   });
 
@@ -246,7 +246,7 @@ void main() {
     test('Tek hayvana aşı ve ücret', () {
       final c = p("1234'e şap aşısı yaptım 200 lira");
       expect(c.kind, VoiceKind.health);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.healthName, 'Şap');
       expect(c.cost, 200);
     });
@@ -268,7 +268,7 @@ void main() {
       final c = p("veteriner 1234'e baktı");
       expect(c.kind, VoiceKind.health);
       expect(c.healthType, HealthType.muayene);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
     });
     test('Keçilere enterotoksemi', () {
       final c = p('keçiler grubuna enterotoksemi aşısı');
@@ -282,7 +282,7 @@ void main() {
     test('Veteriner', () {
       final c = p('1234 için veterinere 1500 lira ödedim');
       expect(c.kind, VoiceKind.expense);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 1500);
       expect(c.expenseCategory, 'Veteriner');
     });
@@ -315,7 +315,7 @@ void main() {
     });
     test('Alternatifler arasından en eksiksiz olan seçilir', () {
       final c = parseBest(['merhaba', '1234 480 kilo geldi'], animals: animals, feeds: feeds, groups: groups);
-      expect(c.animal, paşa);
+      expect(c.animal, pasa);
       expect(c.amount, 480);
     });
   });
