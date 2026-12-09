@@ -11,6 +11,7 @@ import '../logic/reports.dart';
 import '../logic/monetization_config.dart';
 import 'premium_screen.dart';
 import '../ui/icons.dart';
+import 'animal_filter.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -33,11 +34,11 @@ Future<void> showToolsSheet(BuildContext context) => showAppSheet<void>(
             _ToolTile(Ic.doc, t('Excel\'den içe aktar'), t('TÜRKVET veya kendi listenizden (.xlsx, .csv)'), () => go(const ImportScreen())),
             const Divider(height: 22),
             _ToolTile(Ic.doc, t('Çiftlik raporu (PDF)'), t('Hayvan listesi, aşılar, arınma, üreme, 12 ay kâr/zarar'),
-                () => _run(ctx, () => Reports.farmReport(StoreScope.read(context)))),
+                () => _run(ctx, () => Reports.farmReport(StoreScope.read(context))), premium: PremiumFeature.reports),
             _ToolTile(Ic.doc, t('Bütün kayıtlar (Excel)'), t('Hayvanlar, tartım, sağlık, üreme, süt, yemleme, gider'),
-                () => _run(ctx, () => Reports.excelExport(StoreScope.read(context)))),
+                () => _run(ctx, () => Reports.excelExport(StoreScope.read(context))), premium: PremiumFeature.reports),
             _ToolTile(Ic.qr, t('QR küpe etiketleri (PDF)'), t('Yazdırıp ahıra/küpeye yapıştırın; telefon kamerası küpe numarasını okur'),
-                () => _run(ctx, () => Reports.qrLabels(StoreScope.read(context), StoreScope.read(context).activeAnimals))),
+                () => _run(ctx, () => Reports.qrLabels(StoreScope.read(context), StoreScope.read(context).activeAnimals)), premium: PremiumFeature.reports),
           ],
         );
       },
@@ -58,7 +59,8 @@ class _ToolTile extends StatelessWidget {
   final String icon;
   final String title, sub;
   final VoidCallback onTap;
-  const _ToolTile(this.icon, this.title, this.sub, this.onTap);
+  final String? premium;
+  const _ToolTile(this.icon, this.title, this.sub, this.onTap, {this.premium});
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -74,7 +76,10 @@ class _ToolTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                    Row(children: [
+                      Flexible(child: Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+                      if (premium != null) ...[const SizedBox(width: 6), PremiumLock(premium!)],
+                    ]),
                     Text(sub, style: const TextStyle(fontSize: 12.5, color: C.muted)),
                   ],
                 ),
@@ -212,11 +217,13 @@ class _BulkWeighScreenState extends State<BulkWeighScreen> {
       ),
       child: Row(
         children: [
+          IconTile(Ic.forSpecies(a.species), fg: C.green, bg: C.leafBg, box: 40, size: 26),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(a.tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text(a.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                 Text(
                   last == null
                       ? t('Önceki tartım yok')
@@ -332,7 +339,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
         children: [
           Text(t('Tür'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], selected: _species, height: 44, onSelect: (v) => setState(() => _species = v)),
+          ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 44, onSelect: (v) => setState(() => _species = v)),
           const SizedBox(height: 12),
           Text(t('Cinsiyet'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -486,13 +493,11 @@ class _MoveGroupScreenState extends State<MoveGroupScreen> {
             ],
           ),
           for (final a in list)
-            CheckboxListTile(
-              value: _sel.contains(a.id),
-              onChanged: (v) => setState(() => v == true ? _sel.add(a.id!) : _sel.remove(a.id)),
-              title: Text(a.tag, style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text('${Species.label(a.species)} · ${a.groupName}'),
-              controlAffinity: ListTileControlAffinity.leading,
-              contentPadding: EdgeInsets.zero,
+            AnimalRowTile(
+              animal: a,
+              kg: s.lastWeight(a),
+              checked: _sel.contains(a.id),
+              onTap: () => setState(() => _sel.contains(a.id) ? _sel.remove(a.id) : _sel.add(a.id!)),
             ),
         ],
       ),
@@ -625,7 +630,7 @@ class _ImportScreenState extends State<ImportScreen> {
             if (!tb.fields.contains(ImportField.species)) ...[
               Text(t('Dosyada tür sütunu yok; hepsi şu tür olarak eklensin:'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
-              ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], selected: _species, height: 42, onSelect: (v) => setState(() => _species = v)),
+              ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 42, onSelect: (v) => setState(() => _species = v)),
               const SizedBox(height: 12),
             ],
             if (!tb.fields.contains(ImportField.group)) ...[
@@ -637,11 +642,17 @@ class _ImportScreenState extends State<ImportScreen> {
             const SizedBox(height: 6),
             for (final a in animals.take(30))
               Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  '${a.tag} · ${Species.label(a.species)} · ${a.breed.isEmpty ? '—' : a.breed} · ${t(a.sex)} · ${a.birthDate == null ? '—' : fmtIsoDate(a.birthDate)}',
-                  style: TextStyle(fontSize: 13, color: s.tagExists(a.tag) ? C.muted : C.ink),
-                ),
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(children: [
+                  IconTile(Ic.forSpecies(a.species), fg: C.green, bg: C.leafBg, box: 32, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${a.label} · ${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${t(a.sex)} · ${a.birthDate == null ? '—' : fmtIsoDate(a.birthDate)}',
+                      style: TextStyle(fontSize: 13, color: s.tagExists(a.tag) ? C.muted : C.ink),
+                    ),
+                  ),
+                ]),
               ),
             if (animals.length > 30) Text(tf('… ve {n} hayvan daha', {'n': animals.length - 30}), style: const TextStyle(color: C.muted)),
           ],

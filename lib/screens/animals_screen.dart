@@ -144,6 +144,7 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
+                      avatar: speciesIcons[f.$1] == null ? null : AppIcon(speciesIcons[f.$1]!, size: 18, color: _filter == f.$1 ? C.cream : C.green),
                       label: Text(f.$2),
                       selected: _filter == f.$1,
                       onSelected: (_) => setState(() => _filter = f.$1),

@@ -115,7 +115,7 @@ class _WeightScreenState extends State<WeightScreen> {
     return [
       if (speciesPresent.length > 1) ...[
         ChoiceRow<String>(
-          options: [for (final sp in speciesPresent) (sp, Species.label(sp))],
+          options: [for (final sp in speciesPresent) (sp, Species.label(sp))], icons: speciesIcons,
           selected: species,
           height: 44,
           onSelect: (v) => setState(() => _species = v),
@@ -208,11 +208,13 @@ class _WeightScreenState extends State<WeightScreen> {
               child: Text('${i + 1}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
             ),
             const SizedBox(width: 10),
+            IconTile(Ic.forSpecies(a.species), fg: C.green, bg: C.leafBg, box: 36, size: 24),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(a.tag, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+                  Text(a.label, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
                   Text('${a.breed.isEmpty ? Species.label(a.species) : a.breed} · ${fmtKg(g.lastKg)}',
                       style: const TextStyle(fontSize: 12, color: C.muted)),
                 ],
@@ -285,11 +287,13 @@ class _WeightScreenState extends State<WeightScreen> {
       AppCard(
         child: Row(
           children: [
+            IconTile(Ic.forSpecies(sel.species), fg: C.green, bg: C.leafBg, box: 48, size: 30),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(sel.tag, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  Text(sel.label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                   Text('${sel.breed.isEmpty ? Species.label(sel.species) : sel.breed}${g == null ? '' : ' · ${tf('{n} günlük takip', {'n': g.days})}'}',
                       style: const TextStyle(fontSize: 13, color: C.muted)),
                 ],

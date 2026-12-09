@@ -45,7 +45,10 @@ class _AnimalDetailScreenState extends State<AnimalDetailScreen> {
         actions: [
           IconButton(
             tooltip: t('Hayvan karnesi (PDF)'),
-            icon: const Icon(Icons.picture_as_pdf_outlined),
+            icon: const Stack(clipBehavior: Clip.none, children: [
+              Icon(Icons.picture_as_pdf_outlined),
+              Positioned(right: -8, top: -6, child: PremiumLock(PremiumFeature.reports, iconOnly: true)),
+            ]),
             onPressed: () async {
               if (!await ensureFeature(context, PremiumFeature.reports) || !context.mounted) return;
               try {
@@ -179,7 +182,10 @@ class _Tabs extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppIcon(tabs[i].$2, size: 20, color: selected == i ? C.cream : tabs[i].$3, stroke: 1.9),
+                        Stack(clipBehavior: Clip.none, children: [
+                          AppIcon(tabs[i].$2, size: 20, color: selected == i ? C.cream : tabs[i].$3, stroke: 1.9),
+                          if (i == 2) const Positioned(right: -12, top: -6, child: PremiumLock(PremiumFeature.forecast, iconOnly: true)),
+                        ]),
                         const SizedBox(height: 3),
                         Text(tabs[i].$1,
                             maxLines: 1,

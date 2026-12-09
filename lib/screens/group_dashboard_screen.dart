@@ -231,11 +231,13 @@ class GroupDashboardScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnimalDetailScreen(animalId: a.id!))),
                 child: Row(
                   children: [
+                    IconTile(Ic.forSpecies(a.species), fg: C.green, bg: C.leafBg, box: 40, size: 26),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(a.tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                          Text(a.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                           Text(
                             [
                               if (g.currentKg != null) fmtKg(g.currentKg!),

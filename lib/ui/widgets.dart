@@ -7,6 +7,9 @@ import '../logic/region.dart';
 import 'icons.dart';
 import 'theme.dart';
 
+/// Tür seçeneklerinde figür göstermek için: ChoiceRow(icons: speciesIcons)
+final Map<Object?, String> speciesIcons = {for (final sp in const ['sigir', 'manda', 'koyun', 'keci']) sp: Ic.forSpecies(sp)};
+
 class AppCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -109,8 +112,9 @@ class ChoiceRow<T> extends StatelessWidget {
   final ValueChanged<T> onSelect;
   final double height;
   final bool wrap;
+  final Map<Object?, String>? icons; // seçeneğin yanında gösterilecek simge (ör. tür figürü)
 
-  const ChoiceRow({super.key, required this.options, required this.selected, required this.onSelect, this.height = 48, this.wrap = false});
+  const ChoiceRow({super.key, required this.options, required this.selected, required this.onSelect, this.height = 48, this.wrap = false, this.icons});
 
   Widget _chip(T value, String label, {bool expand = true}) {
     final on = value == selected;
@@ -127,10 +131,21 @@ class ChoiceRow<T> extends StatelessWidget {
           height: height,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           alignment: Alignment.center,
-          child: Text(label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: on ? C.green : C.ink)),
+          child: icons?[value] == null
+              ? Text(label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: on ? C.green : C.ink))
+              : Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  AppIcon(icons![value]!, size: 20, color: on ? C.green : C.ink2),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: on ? C.green : C.ink)),
+                  ),
+                ]),
         ),
       ),
     );

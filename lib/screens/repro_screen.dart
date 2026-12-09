@@ -131,7 +131,7 @@ class AnimalReproScreen extends StatelessWidget {
     final r = s.reproInfo(a);
     final events = s.reproOf(a.id!)..sort((x, y) => y.date.compareTo(x.date));
     return Scaffold(
-      appBar: AppBar(title: Text(tf('{tag} · Üreme', {'tag': a.tag}))),
+      appBar: AppBar(title: Text(tf('{tag} · Üreme', {'tag': a.label}))),
       floatingActionButton: a.isActive
           ? FloatingActionButton.extended(
               onPressed: () => showAddReproSheet(context, a),
@@ -447,8 +447,8 @@ class _ReproHerdScreenState extends State<ReproHerdScreen> {
         children: [
           for (final f in females)
             ListTile(
-              leading: AppIcon(_spIcon(f.species), size: 26, color: C.green),
-              title: Text(f.tag, style: const TextStyle(fontWeight: FontWeight.w700)),
+              leading: IconTile(Ic.forSpecies(f.species), fg: C.green, bg: C.leafBg, box: 40, size: 26),
+              title: Text(f.label, style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text(reproStateLabel(StoreScope.read(ctx).reproInfo(f).state)),
               onTap: () => Navigator.of(ctx).pop(f),
             ),
@@ -503,6 +503,7 @@ class _ReproHerdScreenState extends State<ReproHerdScreen> {
             ChoiceRow<String?>(
               height: 42,
               options: [(null, t('Tümü')), for (final sp in speciesList) (sp, Species.label(sp))],
+              icons: speciesIcons,
               selected: _species,
               onSelect: (v) => setState(() => _species = v),
             ),
@@ -593,8 +594,8 @@ class _ReproHerdScreenState extends State<ReproHerdScreen> {
                   ListTile(
                     dense: true,
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnimalReproScreen(animalId: r.$1.id!))),
-                    leading: AppIcon(_spIcon(r.$1.species), size: 26, color: C.green),
-                    title: Text(r.$1.tag, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
+                    leading: IconTile(Ic.forSpecies(r.$1.species), fg: C.green, bg: C.leafBg, box: 38, size: 24),
+                    title: Text(r.$1.label, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5)),
                     subtitle: Text(r.$3, style: const TextStyle(fontSize: 12)),
                     trailing: Text(_when(r.$2), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.ink2)),
                   ),
@@ -607,4 +608,3 @@ class _ReproHerdScreenState extends State<ReproHerdScreen> {
   }
 }
 
-String _spIcon(String sp) => switch (sp) { 'koyun' => Ic.sheep, 'keci' => Ic.goat, _ => Ic.cow };

@@ -11,6 +11,8 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'feed_plan_screen.dart';
 import 'group_dashboard_screen.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});
@@ -180,7 +182,10 @@ class _FeedScreenState extends State<FeedScreen> {
           IconButton(
             tooltip: t('Grup panosu'),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => GroupDashboardScreen(group: group))),
-            icon: const Icon(Icons.insights_outlined, color: C.green),
+            icon: const Stack(clipBehavior: Clip.none, children: [
+              Icon(Icons.insights_outlined, color: C.green),
+              Positioned(right: -8, top: -6, child: PremiumLock(PremiumFeature.groupBoard, iconOnly: true)),
+            ]),
           ),
           OutlinedButton(
             onPressed: () => _editRation(context, group),

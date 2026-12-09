@@ -277,3 +277,39 @@ Future<bool> ensureCanAddAnimal(BuildContext context, [int adding = 1]) async {
   if (go && context.mounted) await PremiumScreen.open(context);
   return false;
 }
+
+
+/// Premium alınmamışken Premium özelliğin yanında görünen "kilit + Premium" etiketi.
+/// Satın alınınca (ya da ödüllü reklamla geçici açılınca) kendiliğinden kaybolur.
+class PremiumLock extends StatelessWidget {
+  final String feature;
+  final bool iconOnly;
+  const PremiumLock(this.feature, {super.key, this.iconOnly = false});
+
+  static bool locked(String feature) => !Premium.instance.can(feature);
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Premium.instance,
+        builder: (_, __) {
+          if (!locked(feature)) return const SizedBox.shrink();
+          if (iconOnly) {
+            return Container(
+              width: 20,
+              height: 20,
+              decoration: const BoxDecoration(color: Color(0xFFE3B341), shape: BoxShape.circle),
+              child: const Icon(Icons.lock, size: 12, color: Color(0xFF3D2A05)),
+            );
+          }
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(color: const Color(0xFFFCEFD0), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE3B341))),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.lock, size: 13, color: Color(0xFF7A5A10)),
+              const SizedBox(width: 3),
+              Text(t('Premium'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Color(0xFF7A5A10))),
+            ]),
+          );
+        },
+      );
+}

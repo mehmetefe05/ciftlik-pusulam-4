@@ -106,7 +106,11 @@ class _CloudScreenState extends State<CloudScreen> {
                   _step(1, t('Hesabınız'), c.user != null, c.user == null ? _signIn() : _account()),
                   if (c.user != null && !c.inFarm && c.pendingFarmId != null) _pendingCard(),
                   if (c.user != null && !c.inFarm && c.pendingFarmId == null) ...[
-                    _step(2, t('Çiftliğinizi paylaşın'), false, _ShareForm(busy: _busy, onSubmit: _create)),
+                    _step(2, t('Çiftliğinizi paylaşın'), false, Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const PremiumLock(PremiumFeature.share),
+                      const SizedBox(height: 6),
+                      _ShareForm(busy: _busy, onSubmit: _create),
+                    ])),
                     _orDivider(),
                     _step(2, t('Ya da bir çiftliğe katılın'), false, _JoinForm(busy: _busy, onSubmit: _join)),
                   ],

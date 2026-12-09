@@ -140,7 +140,8 @@ class HealthRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final h = record;
-    final tag = s.animalById(h.animalId)?.tag ?? '—';
+    final an = s.animalById(h.animalId);
+    final tag = an?.label ?? '—';
 
     if (withdrawalView && h.withdrawalEnd != null) {
       final left = daysBetween(today(), fromIso(h.withdrawalEnd!));
@@ -165,7 +166,10 @@ class HealthRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                  Row(children: [
+                    if (an != null) ...[AppIcon(Ic.forSpecies(an.species), size: 18, color: C.green), const SizedBox(width: 6)],
+                    Flexible(child: Text(tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+                  ]),
                   Text(tf('{name} · {type} yasağı', {'name': h.name, 'type': t(h.withdrawalType)}), style: const TextStyle(fontSize: 13, color: C.muted)),
                   Text(tf('Bitiş: {date}', {'date': fmtIsoDate(h.withdrawalEnd)}), style: const TextStyle(fontSize: 13, color: C.muted)),
                 ],
@@ -337,7 +341,14 @@ class _HealthFormState extends State<_HealthForm> {
             hint: Text(t('Küpe no seçin')),
             items: [
               for (final a in animals)
-                DropdownMenuItem(value: a.id, child: Text('${a.tag} · ${a.breed.isEmpty ? Species.label(a.species) : a.breed}')),
+                DropdownMenuItem(
+                  value: a.id,
+                  child: Row(children: [
+                    AppIcon(Ic.forSpecies(a.species), size: 20, color: C.green),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text('${a.label} · ${a.breed.isEmpty ? Species.label(a.species) : a.breed}', overflow: TextOverflow.ellipsis)),
+                  ]),
+                ),
             ],
             onChanged: (v) => setState(() => _animalId = v),
           ),

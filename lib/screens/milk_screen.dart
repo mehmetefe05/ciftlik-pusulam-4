@@ -55,7 +55,7 @@ class _MilkScreenState extends State<MilkScreen> {
         children: [
           if (options.length > 1) ...[
             ChoiceRow<String>(
-              options: [for (final sp in options) (sp, Species.label(sp))],
+              options: [for (final sp in options) (sp, Species.label(sp))], icons: speciesIcons,
               selected: species,
               height: 44,
               onSelect: (v) => setState(() => _species = v),
@@ -305,11 +305,13 @@ class _MilkRecordsState extends State<_MilkRecords> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(
                       children: [
+                        IconTile(Ic.forSpecies(a.species), fg: C.green, bg: C.leafBg, box: 40, size: 26),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(a.tag, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                              Text(a.label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                               Text(
                                 [
                                   ageClass(a.species, a.sex, a.birthDate, purpose: a.purpose, calved: s.hasMilk(a)) ?? a.breed,
@@ -359,9 +361,9 @@ class _MilkRecordsState extends State<_MilkRecords> {
                     decoration: BoxDecoration(border: i == 0 ? null : const Border(top: BorderSide(color: C.line))),
                     child: Row(
                       children: [
-                        AppIcon(Ic.forSpecies(perAnimal[i].species), size: 24, color: C.rust),
+                        IconTile(Ic.forSpecies(perAnimal[i].species), fg: C.green, bg: C.leafBg, box: 36, size: 24),
                         const SizedBox(width: 10),
-                        Expanded(child: Text(perAnimal[i].tag, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700))),
+                        Expanded(child: Text(perAnimal[i].label, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800))),
                         Text(tf('{n} lt/gün', {'n': fmtNum(s.animalDailyMilk(perAnimal[i])!, decimals: 1)}),
                             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: C.blue)),
                       ],

@@ -141,7 +141,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
               children: [
                 if (animal == null) ...[
                   ChoiceRow<String>(
-                    options: [for (final sp in Species.all) (sp, Species.label(sp))],
+                    options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons,
                     selected: _species,
                     height: 44,
                     onSelect: (v) => setState(() => _species = v),

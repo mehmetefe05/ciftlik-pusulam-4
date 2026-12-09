@@ -24,6 +24,8 @@ import 'slaughter_screen.dart';
 import 'weight_screen.dart';
 import '../platform/ads.dart';
 import 'quick_entry.dart';
+import '../logic/monetization_config.dart';
+import 'premium_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -84,7 +86,7 @@ class HomeScreen extends StatelessWidget {
                       if (s.breedingFemales.isNotEmpty)
                         _Tile(t('Üreme Takibi'), _reproSub(s), Ic.heart, C.rust, C.rustBg, () => _go(context, const ReproHerdScreen())),
                       _Tile(t('Kesim Hesabı'), t('Karkas & kâr'), Ic.slaughter, C.rust, C.rustBg, () => _go(context, const SlaughterScreen()), key: TourKeys.slaughter),
-                      _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen())),
+                      _Tile(t('Yıllık Yem Planı'), t('12 ay, bütçe'), Ic.calendar, C.olive, C.oliveBg, () => _go(context, const FeedPlanScreen()), premium: PremiumFeature.feedPlan),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -227,7 +229,8 @@ class _Tile {
   final Color bg;
   final VoidCallback onTap;
   final Key? key;
-  _Tile(this.title, this.sub, this.icon, this.fg, this.bg, this.onTap, {this.key});
+  final String? premium; // Premium özellik ise kilit etiketi gösterilir
+  _Tile(this.title, this.sub, this.icon, this.fg, this.bg, this.onTap, {this.key, this.premium});
 }
 
 class _MenuGrid extends StatelessWidget {
@@ -272,6 +275,7 @@ class _MenuGrid extends StatelessWidget {
                 Text(t.title, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(t.sub, style: const TextStyle(fontSize: 12, color: C.muted)),
+                if (t.premium != null) ...[const SizedBox(height: 4), PremiumLock(t.premium!)],
               ],
             ),
           ),
@@ -316,7 +320,11 @@ class _ProfitCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(t('Son 30 gün kâr / zarar'), style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
+                Row(children: [
+                  Text(t('Son 30 gün kâr / zarar'), style: const TextStyle(fontSize: 12.5, color: C.mint, fontWeight: FontWeight.w600)),
+                  const SizedBox(width: 8),
+                  const PremiumLock(PremiumFeature.profit),
+                ]),
                 Text(fmtSignedMoney(month.net),
                     style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: C.cream)),
                 Text(tf('Çıkan {n} hayvanın net sonucu: {x}', {'n': exits, 'x': fmtSignedMoney(realized)}),

@@ -1,5 +1,7 @@
 // İlk açılış rehberi: ana ekrandaki bölümleri sırayla vurgulayıp kısa açıklama gösterir.
 // Ekrana dokununca sonraki adıma geçer; "Geç" ile kapanır. Ayarlar'dan tekrar açılabilir.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../logic/i18n.dart';
@@ -50,15 +52,45 @@ class TourOverlay extends StatefulWidget {
   State<TourOverlay> createState() => _TourOverlayState();
 }
 
-class _TourOverlayState extends State<TourOverlay> {
+/// Elle çizilmiş görünümlü ok biçimleri: 120×110'luk kutuda, uç (100,16)'da.
+/// Her adımda farklısı kullanılır: halka sayısı, büyüklüğü, uzunluğu ve eğimi değişir.
+class _ArrowKind {
+  final List<List<double>> segs; // ilk eleman başlangıç [x,y]; sonrakiler kübik [c1x,c1y,c2x,c2y,x,y]
+  final double width, rot, secs;
+  const _ArrowKind(this.segs, this.width, this.rot, this.secs);
+}
+
+const _arrowKinds = [
+  _ArrowKind([[12, 104], [22, 84, 48, 92, 60, 80], [74, 66, 58, 46, 44, 54], [30, 62, 42, 82, 60, 76], [80, 69, 90, 44, 100, 16]], 4.5, 0, 1.3),
+  _ArrowKind([[2, 100], [24, 106, 40, 78, 58, 82], [76, 86, 82, 60, 90, 40], [94, 30, 97, 22, 100, 16]], 5, -0.06, 1.1),
+  _ArrowKind([[0, 104], [14, 92, 30, 98, 34, 86], [38, 72, 20, 72, 24, 84], [28, 96, 56, 92, 60, 78], [64, 62, 46, 62, 50, 74], [54, 88, 92, 66, 100, 16]], 4, 0.09, 1.6),
+  _ArrowKind([[8, 106], [30, 104, 54, 96, 62, 78], [70, 58, 54, 50, 50, 62], [46, 76, 70, 80, 84, 60], [92, 48, 97, 30, 100, 16]], 5, -0.05, 1.3),
+  _ArrowKind([[-10, 96], [10, 104, 14, 84, 3, 85], [-7, 86, 0, 105, 22, 100], [60, 92, 88, 66, 100, 16]], 4.5, 0.14, 1.4),
+  _ArrowKind([[30, 100], [62, 104, 68, 72, 50, 70], [34, 68, 36, 92, 56, 88], [78, 84, 88, 50, 100, 16]], 5, -0.16, 1.2),
+  _ArrowKind([[8, 104], [40, 100, 70, 92, 76, 64], [80, 44, 58, 40, 60, 55], [62, 70, 86, 62, 100, 16]], 4.5, 0.07, 1.4),
+  _ArrowKind([[18, 106], [6, 80, 40, 70, 30, 58], [22, 48, 10, 60, 22, 66], [46, 78, 84, 60, 100, 16]], 5, -0.07, 1.3),
+];
+
+const _gold = Color(0xFFF2C94C);
+
+class _TourOverlayState extends State<TourOverlay> with TickerProviderStateMixin {
   late final List<_Step> _all = _steps();
   int _i = 0;
   Rect? _hole;
+  late final AnimationController _draw = AnimationController(vsync: this);
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
+  }
+
+  @override
+  void dispose() {
+    _draw.dispose();
+    _pulse.dispose();
+    super.dispose();
   }
 
   Future<void> _locate() async {
@@ -78,6 +110,10 @@ class _TourOverlayState extends State<TourOverlay> {
     }
     final topLeft = box.localToGlobal(Offset.zero, ancestor: me);
     setState(() => _hole = (topLeft & box.size).inflate(6));
+    // Ok her adımda bir kez çizilir
+    final kind = _arrowKinds[_i % _arrowKinds.length];
+    _draw.duration = Duration(milliseconds: (kind.secs * 1000).round() + 250);
+    _draw.forward(from: 0);
   }
 
   void _next() {
@@ -89,6 +125,7 @@ class _TourOverlayState extends State<TourOverlay> {
       _i++;
       _hole = null;
     });
+    _draw.value = 0;
     WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
   }
 
@@ -97,35 +134,57 @@ class _TourOverlayState extends State<TourOverlay> {
     final step = _all[_i];
     final size = MediaQuery.of(context).size;
     final hole = _hole;
+    final welcome = step.target == null;
     final below = hole == null || hole.center.dy < size.height * 0.5;
-    final card = Material(
-      color: Colors.white,
-      elevation: 6,
-      borderRadius: BorderRadius.circular(18),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 16, 12, 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(children: [
-              Icon(step.icon, color: C.green, size: 26),
-              const SizedBox(width: 10),
-              Expanded(child: Text(step.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: C.green))),
+    const textH = 230.0;
+    double? top, bottom;
+    if (hole == null) {
+      top = size.height * 0.32;
+    } else if (below) {
+      top = (hole.bottom + 112).clamp(16.0, size.height - textH);
+    } else {
+      bottom = (size.height - hole.top + 112).clamp(16.0, size.height - textH);
+    }
+    final text = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('${_i + 1} / ${_all.length}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _gold, letterSpacing: .5)),
+        const SizedBox(height: 4),
+        Text(step.title, style: const TextStyle(fontSize: 26, height: 1.15, fontWeight: FontWeight.w900, color: Colors.white)),
+        const SizedBox(height: 8),
+        Text(step.text, style: const TextStyle(fontSize: 16.5, height: 1.45, color: Color(0xEBFFFFFF))),
+        const SizedBox(height: 14),
+        Row(children: [
+          TextButton(
+            onPressed: widget.onDone,
+            style: TextButton.styleFrom(foregroundColor: const Color(0xCCFFFFFF)),
+            child: Text(t('Geç'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          ),
+          Expanded(
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              for (var k = 0; k < _all.length; k++)
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                  width: k == _i ? 18 : 7,
+                  height: 7,
+                  decoration: BoxDecoration(color: k == _i ? Colors.white : const Color(0x59FFFFFF), borderRadius: BorderRadius.circular(4)),
+                ),
             ]),
-            const SizedBox(height: 8),
-            Text(step.text, style: const TextStyle(fontSize: 15, height: 1.4, color: C.ink)),
-            const SizedBox(height: 6),
-            Row(children: [
-              TextButton(onPressed: widget.onDone, child: Text(t('Geç'))),
-              const Spacer(),
-              Text('${_i + 1} / ${_all.length}', style: const TextStyle(color: C.muted, fontWeight: FontWeight.w700)),
-              const SizedBox(width: 8),
-              FilledButton(onPressed: _next, child: Text(_i == _all.length - 1 ? t('Bitir') : t('İleri'))),
-            ]),
-          ],
-        ),
-      ),
+          ),
+          FilledButton(
+            onPressed: _next,
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: C.green,
+              minimumSize: const Size(0, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 22),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            ),
+            child: Text(_i == _all.length - 1 ? t('Bitir') : t('İleri'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+          ),
+        ]),
+      ],
     );
     return Positioned.fill(
       child: GestureDetector(
@@ -133,14 +192,22 @@ class _TourOverlayState extends State<TourOverlay> {
         onTap: _next,
         child: Stack(
           children: [
-            Positioned.fill(child: CustomPaint(painter: _HolePainter(hole))),
-            Positioned(
-              left: 16,
-              right: 16,
-              top: below ? (hole == null ? size.height * 0.3 : (hole.bottom + 14).clamp(0.0, size.height - 260)) : null,
-              bottom: below ? null : (size.height - hole.top + 14).clamp(0.0, size.height - 260),
-              child: card,
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: Listenable.merge([_draw, _pulse]),
+                builder: (_, __) => CustomPaint(
+                  painter: _TourPainter(
+                    hole: welcome ? null : hole,
+                    below: below,
+                    kind: _arrowKinds[_i % _arrowKinds.length],
+                    progress: _draw.value,
+                    pulse: _pulse.value,
+                    screenW: size.width,
+                  ),
+                ),
+              ),
             ),
+            Positioned(left: 24, right: 24, top: top, bottom: bottom, child: text),
           ],
         ),
       ),
@@ -148,26 +215,70 @@ class _TourOverlayState extends State<TourOverlay> {
   }
 }
 
-class _HolePainter extends CustomPainter {
+class _TourPainter extends CustomPainter {
   final Rect? hole;
-  _HolePainter(this.hole);
+  final bool below;
+  final _ArrowKind kind;
+  final double progress, pulse, screenW;
+  _TourPainter({required this.hole, required this.below, required this.kind, required this.progress, required this.pulse, required this.screenW});
 
   @override
   void paint(Canvas canvas, Size size) {
     final bg = Path()..addRect(Offset.zero & size);
-    final p = hole == null ? bg : Path.combine(PathOperation.difference, bg, Path()..addRRect(RRect.fromRectAndRadius(hole!, const Radius.circular(16))));
-    canvas.drawPath(p, Paint()..color = const Color(0xB3000000));
-    if (hole != null) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(hole!, const Radius.circular(16)),
-        Paint()
-          ..color = const Color(0xFFE8C98B)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3,
-      );
+    final h = hole;
+    final rr = h == null ? null : RRect.fromRectAndRadius(h, const Radius.circular(18));
+    canvas.drawPath(rr == null ? bg : Path.combine(PathOperation.difference, bg, Path()..addRRect(rr)), Paint()..color = const Color(0xE6060A06));
+    if (h == null || rr == null) return;
+
+    // Nabız gibi atan sarı çerçeve
+    final grow = 1 + pulse * 0.08;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromCenter(center: h.center, width: h.width * grow, height: h.height * grow), const Radius.circular(18)),
+      Paint()
+        ..color = _gold.withValues(alpha: 0.9 * (1 - pulse))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+
+    // Elle çizilmiş ok: kendini bir kez çizer, sonra ucu belirir
+    final drawT = (progress * (kind.secs + 0.25) - 0.25).clamp(0.0, kind.secs) / kind.secs;
+    if (drawT <= 0) return;
+    final path = Path()..moveTo(kind.segs[0][0], kind.segs[0][1]);
+    for (final c in kind.segs.skip(1)) {
+      path.cubicTo(c[0], c[1], c[2], c[3], c[4], c[5]);
     }
+    final tipX = (h.center.dx + 10).clamp(110.0, screenW - 10);
+    final tipY = below ? h.bottom + 10 : h.top - 10;
+    canvas.save();
+    canvas.translate(tipX, tipY);
+    canvas.rotate(kind.rot);
+    if (!below) canvas.scale(1, -1);
+    canvas.translate(-100, -16);
+    final paint = Paint()
+      ..color = _gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = kind.width
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final metric = path.computeMetrics().first;
+    canvas.drawPath(metric.extractPath(0, metric.length * drawT), paint);
+    if (drawT >= 1) {
+      // Ok başı: çizginin son yönüne göre, iki kanat ±28°
+      final last = kind.segs.last;
+      final bx = last[2] - 100, by = last[3] - 16;
+      final bl = math.sqrt(bx * bx + by * by);
+      final ux = bx / bl, uy = by / bl;
+      const a = 0.49, l = 16.0;
+      final ca = math.cos(a), sa = math.sin(a);
+      final head = Path()
+        ..moveTo(100 + l * (ux * ca - uy * sa), 16 + l * (ux * sa + uy * ca))
+        ..lineTo(100, 16)
+        ..lineTo(100 + l * (ux * ca + uy * sa), 16 + l * (-ux * sa + uy * ca));
+      canvas.drawPath(head, paint);
+    }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_HolePainter old) => old.hole != hole;
+  bool shouldRepaint(_TourPainter old) => true;
 }
