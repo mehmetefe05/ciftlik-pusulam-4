@@ -1,7 +1,7 @@
 name: ciftlik_pusulam
 description: "Çiftlik Pusulam — hayvancılık işletmeleri için kayıt, yem ve kârlılık uygulaması."
 publish_to: "none"
-version: 0.13.1+42
+version: 0.14.0+43
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -28,6 +28,9 @@ dependencies:
   google_sign_in: ^7.2.0
   crypto: ^3.0.6
   in_app_purchase: ^3.2.0
+  image_picker: ^1.2.0
+  google_mlkit_text_recognition: ^0.17.1
+  google_mlkit_barcode_scanning: ^0.16.1
 
 dev_dependencies:
   flutter_test:

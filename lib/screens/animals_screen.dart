@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../platform/tag_scanner.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
@@ -110,7 +111,16 @@ class _AnimalsScreenState extends State<AnimalsScreen> {
                 hintText: t('Küpe no veya ad ile ara'),
                 prefixIcon: const Padding(padding: EdgeInsets.all(12), child: AppIcon(Ic.search, size: 20, color: C.muted)),
                 suffixIcon: _query.text.isEmpty
-                    ? null
+                    ? ScanTagButton(
+                        activeOnly: false,
+                        onResult: (r) {
+                          if (r.animal != null) {
+                            Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnimalDetailScreen(animalId: r.animal!.id!)));
+                          } else {
+                            setState(() => _query.text = r.tag);
+                          }
+                        },
+                      )
                     : IconButton(
                         tooltip: t('Aramayı temizle'),
                         icon: const Icon(Icons.close),

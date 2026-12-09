@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/importer.dart';
 import '../data/models.dart';
 import '../data/store.dart';
+import '../platform/tag_scanner.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
 import '../logic/reports.dart';
@@ -156,13 +157,37 @@ class _BulkWeighScreenState extends State<BulkWeighScreen> {
 
   TextEditingController _ctrl(int id) => _c.putIfAbsent(id, TextEditingController.new);
 
+  /// Kamerayla okunan hayvanın kilosunu sorar ve listedeki kutuya yazar.
+  Future<void> _weighScanned(BuildContext context, ScanResult r) async {
+    final a = r.animal;
+    if (a == null) {
+      showSnack(context, tf('{tag} numaralı kayıtlı hayvan bulunamadı.', {'tag': r.tag}));
+      return;
+    }
+    if (_group != null && a.groupName != _group) setState(() => _group = null);
+    final kgCtrl = TextEditingController(text: _ctrl(a.id!).text);
+    final ok = await showAppSheet<bool>(
+      context,
+      title: tf('{tag} kilosu', {'tag': a.label}),
+      builder: (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Field(label: t('Kilo (kg)'), controller: kgCtrl, number: true),
+        const SizedBox(height: 12),
+        FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(t('Tamam'))),
+      ]),
+    );
+    if (ok == true) setState(() => _ctrl(a.id!).text = kgCtrl.text);
+    kgCtrl.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
     final list = (_group == null ? s.activeAnimals : s.animalsInGroup(_group!))..sort((a, b) => a.tag.compareTo(b.tag));
     final entered = list.where((a) => (parseNum(_c[a.id]?.text) ?? 0) > 0).length;
     return Scaffold(
-      appBar: AppBar(title: Text(t('Toplu tartım'))),
+      appBar: AppBar(title: Text(t('Toplu tartım')), actions: [
+        ScanTagButton(onResult: (r) => _weighScanned(context, r)),
+      ]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 110),
         children: [
@@ -373,7 +398,21 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
           const SizedBox(height: 12),
           Field(label: t('Hayvan başı alış fiyatı (isteğe bağlı)'), controller: _price, number: true),
           const SizedBox(height: 12),
-          Text(t('Küpe numaraları'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          Row(children: [
+            Expanded(child: Text(t('Küpe numaraları'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700))),
+            TextButton.icon(
+              onPressed: () async {
+                final r = await scanEarTag(context, activeOnly: false);
+                if (r == null) return;
+                setState(() {
+                  final cur = _tags.text.trimRight();
+                  _tags.text = cur.isEmpty ? r.tag : '$cur\n${r.tag}';
+                });
+              },
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(t('Kamerayla ekle')),
+            ),
+          ]),
           const SizedBox(height: 6),
           TextField(
             controller: _tags,

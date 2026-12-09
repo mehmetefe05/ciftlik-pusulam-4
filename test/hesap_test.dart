@@ -8,6 +8,7 @@ import 'package:ciftlik_pusulam/data/readiness.dart';
 import 'package:ciftlik_pusulam/data/store.dart';
 import 'package:ciftlik_pusulam/logic/calc.dart';
 import 'package:ciftlik_pusulam/logic/format.dart';
+import 'package:ciftlik_pusulam/platform/tag_scanner.dart';
 
 String daysAgo(int n) => toIso(today().subtract(Duration(days: n)));
 
@@ -146,6 +147,25 @@ void main() {
       final s = await freshStore();
       final id = await s.addAnimal(Animal(tag: 'H2', species: Species.sigir, entryDate: daysAgo(60), entryWeight: 500));
       expect(s.readinessOf(s.animalById(id)!), isNull);
+    });
+  });
+
+  group('Küpe okuma', () {
+    test('Boşluklu TR küpesi tek numaraya çevrilir', () {
+      final c = tagCandidates('T.C. TARIM\nTR 06 0001 2345\nSIGIR', const []);
+      expect(c.first, 'TR0600012345');
+    });
+    test('Barkod varsa önce o gelir', () {
+      final c = tagCandidates('TR 06 0001 2345', const ['TR0600012345']);
+      expect(c.first, 'TR0600012345');
+      expect(c.where((e) => e == 'TR0600012345').length, 1);
+    });
+    test('Kısaltılmış kayıtla eşleşme: son rakamlar tek hayvana uyarsa', () async {
+      final s = await freshStore();
+      await s.addAnimal(Animal(tag: 'TR-0142', species: Species.sigir, entryDate: daysAgo(10)));
+      await s.addAnimal(Animal(tag: 'TR-0157', species: Species.sigir, entryDate: daysAgo(10)));
+      final a = matchAnimal(s, tagCandidates('TR 06 0000 0142', const []));
+      expect(a?.tag, 'TR-0142');
     });
   });
 }

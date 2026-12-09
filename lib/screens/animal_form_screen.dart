@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/store.dart';
+import '../platform/tag_scanner.dart';
 import '../logic/i18n.dart';
 import '../logic/calc.dart';
 import '../logic/format.dart';
@@ -197,15 +198,32 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
         children: [
-          Field(
-            label: t('Küpe numarası *'),
-            controller: _tag,
-            hint: Region.current.tagHint,
-            upper: true,
-            error: _tagError,
-            onChanged: (_) {
-              if (_tagError != null) setState(() => _tagError = null);
-            },
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Field(
+                  label: t('Küpe numarası *'),
+                  controller: _tag,
+                  hint: Region.current.tagHint,
+                  upper: true,
+                  error: _tagError,
+                  onChanged: (_) {
+                    if (_tagError != null) setState(() => _tagError = null);
+                  },
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: ScanTagButton(
+                  activeOnly: false,
+                  onResult: (r) => setState(() {
+                    _tag.text = r.tag;
+                    _tagError = null;
+                  }),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 6),
           Text(Region.current.tagNote, style: const TextStyle(fontSize: 12, color: C.muted)),

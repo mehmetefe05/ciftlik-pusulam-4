@@ -855,6 +855,15 @@ class _BulkSlaughterState extends State<_BulkSlaughter> {
           shown: shown.length,
           countText: tf('{n} hayvan · {m} seçili', {'n': shown.length, 'm': picked.length}),
           onChanged: () => setState(() {}),
+          onScan: (r) {
+            final a = r.animal;
+            if (a == null || s.lastWeight(a) == null) {
+              showSnack(context, a == null ? tf('{tag} numaralı kayıtlı hayvan bulunamadı.', {'tag': r.tag}) : t('Tartı kaydı yok'));
+              return;
+            }
+            setState(() => _picked = {...picked, a.id!});
+            showSnack(context, tf('{x} seçildi', {'x': a.label}));
+          },
           action: selectable.isEmpty
               ? null
               : TextButton(

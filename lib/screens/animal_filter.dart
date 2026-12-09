@@ -5,12 +5,14 @@ import '../data/readiness.dart';
 import '../data/store.dart';
 import '../logic/format.dart';
 import '../logic/i18n.dart';
+import '../platform/tag_scanner.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 
 /// Hayvan listelerinde ortak arama / tür / ahır / sıralama durumu.
 class AnimalFilter {
   String q = '';
+  final ctrl = TextEditingController();
   String? species;
   String? group;
   String sort;
@@ -53,6 +55,7 @@ class AnimalFilterBar extends StatelessWidget {
   final int shown;
   final VoidCallback onChanged;
   final String? countText; // "4 hayvan · 3 seçili" gibi
+  final ValueChanged<ScanResult>? onScan; // kamerayla küpe okununca
   final Widget? action; // "Görünenleri seç" gibi
   final bool autofocus;
 
@@ -63,6 +66,7 @@ class AnimalFilterBar extends StatelessWidget {
     required this.shown,
     required this.onChanged,
     this.countText,
+    this.onScan,
     this.action,
     this.autofocus = false,
   });
@@ -93,11 +97,24 @@ class AnimalFilterBar extends StatelessWidget {
       children: [
         TextField(
           autofocus: autofocus,
+          controller: filter.ctrl,
           onChanged: (v) {
             filter.q = v;
             onChanged();
           },
-          decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: t('Küpe no veya ad ile ara')),
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: t('Küpe no veya ad ile ara'),
+            suffixIcon: ScanTagButton(onResult: (r) {
+              if (onScan != null) {
+                onScan!(r);
+              } else {
+                filter.ctrl.text = r.tag;
+                filter.q = r.tag;
+                onChanged();
+              }
+            }),
+          ),
         ),
         const SizedBox(height: 8),
         if (speciesList.length > 1)

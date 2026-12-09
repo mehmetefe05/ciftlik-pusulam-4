@@ -99,7 +99,22 @@ class _AnimalPickerState extends State<_AnimalPicker> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AnimalFilterBar(filter: _f, base: base, shown: list.length, onChanged: () => setState(() {})),
+        AnimalFilterBar(
+          filter: _f,
+          base: base,
+          shown: list.length,
+          onChanged: () => setState(() {}),
+          onScan: (r) {
+            if (r.animal != null && base.any((a) => a.id == r.animal!.id)) {
+              Navigator.of(context).pop(r.animal);
+            } else {
+              setState(() {
+                _f.ctrl.text = r.tag;
+                _f.q = r.tag;
+              });
+            }
+          },
+        ),
         if (list.isEmpty)
           Padding(padding: const EdgeInsets.all(16), child: Text(t('Hayvan bulunamadı.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted))),
         ConstrainedBox(
