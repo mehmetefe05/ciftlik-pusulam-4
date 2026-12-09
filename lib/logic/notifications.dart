@@ -39,7 +39,10 @@ class Notifier {
 
   /// [feedReminder]: (saat "HH:mm", metin, bugün zaten girildi mi). Yemleme kaydı kullananlara akşam hatırlatması.
   static Future<void> rescheduleAll(List<TaskItem> tasks,
-      {required bool enabled, required String todayIso, (String, String, bool)? feedReminder}) async {
+      {required bool enabled,
+      required String todayIso,
+      (String, String, bool)? feedReminder,
+      List<(int, DateTime, String)> births = const []}) async {
     if (!_ready) return;
     try {
       await _plugin.cancelAll();
@@ -83,6 +86,19 @@ class Notifier {
           900001,
           'Çiftlik Pusulam',
           feedReminder.$2,
+          tz.TZDateTime.from(when.toUtc(), tz.UTC),
+          _details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
+      // Doğum öncesi hatırlatmalar: o gün sabah 9'da
+      for (final (id, day, text) in births) {
+        final when = DateTime(day.year, day.month, day.day, 9);
+        if (!when.isAfter(now)) continue;
+        await _plugin.zonedSchedule(
+          id,
+          'Çiftlik Pusulam',
+          text,
           tz.TZDateTime.from(when.toUtc(), tz.UTC),
           _details,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

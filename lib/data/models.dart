@@ -532,6 +532,8 @@ class ReproType {
   static const birth = 'dogum';
   static const abortion = 'dusuk';
   static const dryOff = 'kuruya_cikma';
+  // Koyun/keçide toplu koç-teke katımı: tarih = koçun katıldığı gün, result = çıkarıldığı gün ('' ise hâlâ sürüde)
+  static const mating = 'koc_katimi';
   static const all = [heat, insemination, check, birth, abortion, dryOff];
   static String label(String type) => switch (type) {
         heat => t('Kızgınlık'),
@@ -540,6 +542,7 @@ class ReproType {
         birth => t('Doğum'),
         abortion => t('Düşük (yavru atma)'),
         dryOff => t('Kuruya çıkarma'),
+        mating => t('Koç / teke katımı'),
         _ => type,
       };
 }

@@ -381,17 +381,42 @@ class AppStore extends ChangeNotifier {
     }
     await _reload();
     if (mother != null) await _syncRepro(mother.id!);
+    await rescheduleNotifications();
   }
 
   Future<void> deleteRepro(ReproEvent e) async {
     await _db.delete('repro_events', e.id!);
     await _reload();
     await _syncRepro(e.animalId);
+    await rescheduleNotifications();
+  }
+
+  /// Toplu koç/teke katımı: her dişiye bir kayıt; sonunda tek seferde yenilenir.
+  Future<void> addReproBatch(List<ReproEvent> list) async {
+    for (final e in list) {
+      await _db.insert('repro_events', e.toMap());
+    }
+    await _reload();
+    for (final id in {for (final e in list) e.animalId}) {
+      await _syncRepro(id, reload: false);
+    }
+    await _reload();
+    await rescheduleNotifications();
+  }
+
+  /// Koç/teke sürüden çıkarıldı: katım kayıtlarına bitiş tarihi yazılır.
+  Future<void> endMating(List<ReproEvent> list, String endIso) async {
+    for (final e in list) {
+      e.result = endIso;
+      await _db.update('repro_events', e.toMap());
+    }
+    await _reload();
+    await rescheduleNotifications();
   }
 
   /// Hayvan kartındaki gebelik, tohumlama, son doğum ve doğum sayısını üreme kayıtlarından yeniden hesaplar.
   /// Üreme kaydı olmayan hayvanda elle girilmiş bilgilere dokunmaz.
-  Future<void> _syncRepro(int animalId) async {
+  Future<void> _syncRepro(int animalId, {bool reload = true}) async {
     final a = animals.where((x) => x.id == animalId).firstOrNull;
     if (a == null) return;
     final ev = reproOf(animalId)..sort((x, y) => x.date.compareTo(y.date) != 0 ? x.date.compareTo(y.date) : (x.id ?? 0).compareTo(y.id ?? 0));
@@ -407,14 +432,15 @@ class AppStore extends ChangeNotifier {
     final lastEnd = ev.lastWhere((e) => e.type == ReproType.birth || e.type == ReproType.abortion,
         orElse: () => ReproEvent(animalId: animalId, date: '0000-00-00', type: ''));
     final after = lastEnd.type.isEmpty ? ev : ev.where((e) => e.date.compareTo(lastEnd.date) > 0).toList();
-    final ins = after.where((e) => e.type == ReproType.insemination).toList();
+    // Koç katımı da bir aşımdır; ama tek bir tarih olmadığı için tohumlama tarihi olarak yazılmaz
+    final ins = after.where((e) => e.type == ReproType.insemination || e.type == ReproType.mating).toList();
     final checks = after.where((e) => e.type == ReproType.check).toList();
     if (lastEnd.type.isNotEmpty && ins.isEmpty) {
       a.pregnant = false;
       a.inseminationDate = null;
     }
     if (ins.isNotEmpty) {
-      a.inseminationDate = ins.last.date;
+      a.inseminationDate = ins.last.type == ReproType.insemination ? ins.last.date : null;
       final laterCheck = checks.where((c) => c.date.compareTo(ins.last.date) >= 0).toList();
       if (laterCheck.isEmpty) {
         a.pregnant = null; // kontrol bekleniyor
@@ -425,7 +451,7 @@ class AppStore extends ChangeNotifier {
       a.pregnant = checks.last.result == 'gebe';
     }
     await _db.update('animals', a.toMap());
-    await _reload();
+    if (reload) await _reload();
   }
 
   /// [recordMove] false ise grup değişikliği "düzeltme" sayılır, geçiş kaydı tutulmaz.
@@ -1158,7 +1184,8 @@ class AppStore extends ChangeNotifier {
       final m = parts.length > 1 ? parts[1] : '00';
       feed = ('${h.toString().padLeft(2, '0')}:$m', t('Bugünkü yemleme kaydını girdiniz mi? Girilmeyen günler rasyondan tahmin edilir.'), unfedGroupsToday.isEmpty);
     }
-    return Notifier.rescheduleAll(tasks, enabled: notificationsOn, todayIso: toIso(today()), feedReminder: feed);
+    return Notifier.rescheduleAll(tasks,
+        enabled: notificationsOn, todayIso: toIso(today()), feedReminder: feed, births: birthReminders());
   }
 
   // ---------------------------------------------------------------- Süt

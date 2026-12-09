@@ -4,6 +4,7 @@
 // Süreler türlerin ortalamalarıdır (ırka ve bireye göre birkaç gün oynar):
 // kızgınlık döngüsü sığır/manda/keçi ~21, koyun ~17 gün; gebelik sığır ~283, manda ~310, koyun/keçi ~150 gün.
 import '../logic/format.dart';
+import '../logic/i18n.dart';
 import 'models.dart';
 import 'store.dart';
 
@@ -22,6 +23,11 @@ class ReproInfo {
   final DateTime? readyDate; // doğum sonrası tohumlamaya hazır olacağı tarih
   final int? daysOpen; // doğumdan beri gebe kalmadan geçen gün
   final String sire;
+  // Toplu koç/teke katımı (koyun-keçi): tek bir tohumlama tarihi yerine doğum DÖNEMİ hesaplanır
+  final DateTime? matingStart;
+  final DateTime? matingEnd; // null: koç hâlâ sürüde
+  final DateTime? birthUntil; // doğum döneminin son günü (expectedBirth = ilk gün)
+  bool get byMating => matingStart != null;
   const ReproInfo({
     required this.state,
     this.insemination,
@@ -35,6 +41,9 @@ class ReproInfo {
     this.readyDate,
     this.daysOpen,
     this.sire = '',
+    this.matingStart,
+    this.matingEnd,
+    this.birthUntil,
   });
 }
 
@@ -74,6 +83,35 @@ extension Reproduction on AppStore {
         d = d.add(Duration(days: c));
       }
       return d;
+    }
+
+    // Son doğum/düşükten sonraki koç katımı (tohumlamadan daha yeniyse geçerli)
+    final lastEndIso = ev
+        .where((e) => e.type == ReproType.birth || e.type == ReproType.abortion)
+        .fold<String>('', (m, e) => e.date.compareTo(m) > 0 ? e.date : m);
+    final matings = ev.where((e) => e.type == ReproType.mating && e.date.compareTo(lastEndIso) > 0).toList();
+    final mate = matings.isEmpty ? null : matings.last;
+    if (mate != null && a.pregnant != false && (a.inseminationDate == null || mate.date.compareTo(a.inseminationDate!) >= 0)) {
+      final start = fromIso(mate.date);
+      final end = mate.result.isEmpty ? null : fromIso(mate.result);
+      final g = Duration(days: ReproConst.gestation(sp));
+      final from = start.add(g);
+      // Koç hâlâ sürüdeyse dönem bugüne kadar uzar
+      final until = (end ?? (now.isAfter(start) ? now : start)).add(g);
+      final pregnant = a.pregnant == true;
+      return ReproInfo(
+        state: pregnant ? ReproState.pregnant : ReproState.inseminated,
+        expectedBirth: from,
+        birthUntil: until,
+        daysPregnant: daysBetween(start, now),
+        checkDue: pregnant ? null : (end ?? start).add(Duration(days: ReproConst.checkAfter(sp))),
+        dryOff: pregnant && a.purpose == Purpose.sut ? from.subtract(Duration(days: ReproConst.dryBefore(sp))) : null,
+        driedOff: ev.any((e) => e.type == ReproType.dryOff && e.date.compareTo(mate.date) >= 0),
+        lastBirth: lastBirth,
+        sire: mate.sire,
+        matingStart: start,
+        matingEnd: end,
+      );
     }
 
     if (a.pregnant == true) {
@@ -139,7 +177,12 @@ extension Reproduction on AppStore {
     final now = today();
     for (final a in breedingFemales) {
       final r = reproInfo(a);
-      if (r.expectedBirth != null && r.state == ReproState.pregnant && daysBetween(now, r.expectedBirth!) <= 7) births++;
+      if (r.expectedBirth != null &&
+          (r.state == ReproState.pregnant || r.byMating) &&
+          daysBetween(now, r.expectedBirth!) <= 7 &&
+          (r.birthUntil ?? r.expectedBirth!).isAfter(now.subtract(const Duration(days: 1)))) {
+        births++;
+      }
       if (r.state == ReproState.inseminated && r.checkDue != null && !r.checkDue!.isAfter(now)) checks++;
       if (r.dryOff != null && !r.driedOff && daysBetween(now, r.dryOff!) <= 7) dry++;
     }
@@ -148,5 +191,42 @@ extension Reproduction on AppStore {
       if (checks > 0) ('{n} hayvanın gebelik kontrolü zamanı geldi', checks),
       if (dry > 0) ('{n} hayvan kuruya çıkarılmalı', dry),
     ];
+  }
+
+  /// Doğum öncesi telefon bildirimleri: (kimlik, gün, metin). Gebe hayvana 7 ve 1 gün kala;
+  /// koç katımı gruplarına doğum döneminin başlamasına 7 gün kala (grup başına bir bildirim).
+  List<(int, DateTime, String)> birthReminders() {
+    final now = today();
+    final out = <(int, DateTime, String)>[];
+    final windows = <String, int>{}; // ilk doğum günü → dişi sayısı
+    for (final a in breedingFemales) {
+      final r = reproInfo(a);
+      final eb = r.expectedBirth;
+      if (eb == null) continue;
+      if (r.byMating) {
+        if (r.state == ReproState.pregnant || r.state == ReproState.inseminated) {
+          windows[toIso(eb)] = (windows[toIso(eb)] ?? 0) + 1;
+        }
+        continue;
+      }
+      if (r.state != ReproState.pregnant) continue;
+      for (final (k, days) in [(0, 7), (1, 1)]) {
+        final d = eb.subtract(Duration(days: days));
+        if (d.isBefore(now)) continue;
+        out.add((
+          920000 + (a.id! % 30000) * 2 + k,
+          d,
+          tf('{tag}: doğuma {n} gün kaldı (beklenen {date}).', {'tag': a.label, 'n': days, 'date': fmtDate(eb)}),
+        ));
+      }
+    }
+    var i = 0;
+    for (final e in windows.entries) {
+      final d = fromIso(e.key).subtract(const Duration(days: 7));
+      if (d.isBefore(now)) continue;
+      out.add((990000 + i++, d, tf('Koç/teke katımı: {n} dişinin doğum dönemi {date} civarında başlıyor.', {'n': e.value, 'date': fmtDate(fromIso(e.key))})));
+    }
+    out.sort((x, y) => x.$2.compareTo(y.$2));
+    return out.take(120).toList();
   }
 }
