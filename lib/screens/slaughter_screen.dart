@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
+import '../data/readiness.dart';
 import '../data/store.dart';
 import '../logic/i18n.dart';
 import '../logic/calc.dart';
@@ -9,6 +12,8 @@ import '../logic/region.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'animal_filter.dart';
+import 'quick_entry.dart' show pickAnimal;
 
 /// "Kesime gönderirsem ne kazanırım?" hesabı.
 class SlaughterScreen extends StatefulWidget {
@@ -32,6 +37,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
   final _buy = TextEditingController(text: '0');
   final _other = TextEditingController(text: '0');
   bool _showRation = false;
+  bool _bulk = false;
   bool _inited = false;
 
   @override
@@ -41,7 +47,8 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
     _inited = true;
     final s = StoreScope.read(context);
     _price.text = s.defaultCarcassPrice.round().toString();
-    final id = widget.initialAnimalId ?? (s.activeAnimals.isEmpty ? null : s.activeAnimals.first.id);
+    final ready = s.readyForSlaughter();
+    final id = widget.initialAnimalId ?? (ready.isNotEmpty ? ready.first.$1.id : (s.activeAnimals.isEmpty ? null : s.activeAnimals.first.id));
     final a = s.animalById(id);
     if (a != null) _loadAnimal(s, a);
   }
@@ -107,47 +114,36 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 30),
         children: [
+          ChoiceRow<bool>(
+            options: [(false, t('Tek hayvan')), (true, t('Toplu kesim'))],
+            selected: _bulk,
+            height: 44,
+            onSelect: (v) => setState(() => _bulk = v),
+          ),
+          const SizedBox(height: 12),
+          if (_bulk)
+            _BulkSlaughter(price: _price, cond: _cond, onCond: (v) => setState(() => _cond = v))
+          else ...[
+          _readyStrip(s),
           if (animals.isNotEmpty) ...[
-            Text(t('Hayvan seç'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+            Text(t('Hesaplanan hayvan'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            SizedBox(
-              height: 46,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  for (final a in animals)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(a.tag),
-                        selected: a.id == _animalId,
-                        showCheckmark: false,
-                        selectedColor: C.leafBg,
-                        backgroundColor: Colors.white,
-                        side: BorderSide(color: a.id == _animalId ? C.green : C.border, width: 2),
-                        labelStyle: const TextStyle(fontWeight: FontWeight.w700, color: C.ink),
-                        onSelected: (_) => setState(() => _loadAnimal(s, a)),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+            _selectedCard(s, animal),
             const SizedBox(height: 12),
           ],
           AppCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ChoiceRow<String>(
-                  options: [for (final sp in Species.all) (sp, Species.label(sp))],
-                  selected: _species,
-                  height: 44,
-                  onSelect: (v) => setState(() {
-                    _species = v;
-                    _animalId = null;
-                  }),
-                ),
-                const SizedBox(height: 12),
+                if (animal == null) ...[
+                  ChoiceRow<String>(
+                    options: [for (final sp in Species.all) (sp, Species.label(sp))],
+                    selected: _species,
+                    height: 44,
+                    onSelect: (v) => setState(() => _species = v),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Text(t('Canlı ağırlık'), style: TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
                 Row(
                   children: [
@@ -156,7 +152,6 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                       tooltip: t('Azalt'),
                       onTap: () => setState(() {
                         _kg = (_kg - (Species.isLarge(_species) ? 10 : 2)).clamp(5, 1500).toDouble();
-                        _animalId = null;
                       }),
                     ),
                     Expanded(
@@ -168,7 +163,6 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                       primary: true,
                       onTap: () => setState(() {
                         _kg = (_kg + (Species.isLarge(_species) ? 10 : 2)).clamp(5, 1500).toDouble();
-                        _animalId = null;
                       }),
                     ),
                   ],
@@ -340,13 +334,28 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
                   Text(t('Tahmini net kâr'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fg)),
                   Text('${fmtSignedMoney(profitMin)} … ${fmtSignedMoney(profitMax)}',
                       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: fg)),
-                  const SizedBox(height: 4),
-                  Text(tf('Başabaş karkas fiyatı: {x}', {'x': '${fmtNum(breakeven)} $cur/kg'}), style: TextStyle(fontSize: 13, color: sub)),
                 ],
               );
             }),
           ),
+          const SizedBox(height: 12),
+          _breakevenCard(breakeven, price),
+          if (animal != null && animal.isActive) ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 56,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: C.brown, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                onPressed: () => _send(s, animal, est.cold.mid, price, fee),
+                icon: const Icon(Icons.local_shipping_outlined),
+                label: Text(t('Kesime gönderildi olarak kaydet'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(t('Hayvan sürüden çıkar, satış geliri kâr/zarar ekranına işlenir.'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: C.muted)),
+          ],
           const SizedBox(height: 10),
+          ],
           Text(
             t('Randıman, soğutma firesi ve kemiksiz et oranları örnek aralıklardır; bilimsel kaynaklarla doğrulanıp ırka göre ayarlanmalıdır. Gerçek kesim sonuçlarınızı (Hayvan Detayı › Hayvanı çıkar) girdikçe karşılaştırma yapabilirsiniz.'),
             
@@ -355,6 +364,221 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
         ],
       ),
     );
+  }
+
+  Widget _readyStrip(AppStore s) {
+    final ready = s.readyForSlaughter();
+    if (ready.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(t('Kesime hazır'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
+              Text(t('hedef kiloya göre'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 100,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final (a, r) in ready)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Material(
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: a.id == _animalId ? C.green : C.border, width: a.id == _animalId ? 2 : 1),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => setState(() => _loadAnimal(s, a)),
+                        child: Container(
+                          width: 156,
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(children: [
+                                AppIcon(Ic.forSpecies(a.species), size: 20, color: C.green),
+                                const SizedBox(width: 6),
+                                Expanded(child: Text(a.tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800))),
+                              ]),
+                              Text('${a.name.isEmpty ? '' : '${a.name} · '}${fmtNum(r.current)} / ${fmtNum(r.target)} kg',
+                                  maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: C.ink2)),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                decoration: BoxDecoration(color: r.reached ? C.green : C.warnBg, borderRadius: BorderRadius.circular(8)),
+                                child: Text(r.text, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: r.reached ? C.cream : C.warnInk)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(t('Sadece hedef kilosu girilmiş hayvanlar. Kalan gün, hayvanın kendi tartı kayıtlarındaki günlük artışla hesaplanır.'),
+              style: const TextStyle(fontSize: 12, color: C.muted)),
+        ],
+      ),
+    );
+  }
+
+  Widget _selectedCard(AppStore s, Animal? a) {
+    Future<void> pick() async {
+      final picked = await pickAnimal(context, title: t('Hangi hayvan?'), readySort: true);
+      if (picked != null && mounted) setState(() => _loadAnimal(s, picked));
+    }
+
+    final w = a == null ? null : s.lastWeight(a);
+    final ws = a == null ? const <Weighing>[] : s.weighingsOf(a.id!);
+    final ago = ws.isEmpty ? null : daysBetween(fromIso(ws.last.date), today());
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: C.border)),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: pick,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              IconTile(Ic.forSpecies(a?.species ?? _species), fg: C.green, bg: C.leafBg, box: 52, size: 32),
+              const SizedBox(width: 12),
+              Expanded(
+                child: a == null
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(t('Elle hesap'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                        Text(t('Bir hayvan seçmek için dokunun'), style: const TextStyle(fontSize: 13, color: C.muted)),
+                      ])
+                    : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(a.label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                        Text([a.breed.isEmpty ? Species.label(a.species) : a.breed, a.groupName].where((x) => x.isNotEmpty).join(' · '),
+                            style: const TextStyle(fontSize: 13, color: C.ink2)),
+                        Text(
+                            w == null
+                                ? t('Tartı kaydı yok')
+                                : '${t('Son tartı')} ${fmtKg(w)}${ago == null ? '' : ' · ${ago == 0 ? t('bugün') : tf('{n} gün önce', {'n': ago})}'}',
+                            style: const TextStyle(fontSize: 13, color: C.muted)),
+                      ]),
+              ),
+              Column(children: [
+                const Icon(Icons.expand_more, color: C.green),
+                Text(t('Değiştir'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.green)),
+              ]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _breakevenCard(double breakeven, double price) {
+    if (breakeven <= 0) return const SizedBox.shrink();
+    final scale = math.max(price, breakeven) * 1.3;
+    final bePos = (breakeven / scale).clamp(0.0, 1.0);
+    final pPos = (price / scale).clamp(0.0, 1.0);
+    final diff = price > 0 ? ((price - breakeven) / breakeven * 100).round() : 0;
+    final above = price >= breakeven;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: C.brownBg, borderRadius: BorderRadius.circular(12)),
+              child: const Icon(Icons.balance, color: C.brown),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t('Başa baş fiyatı'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                Text(t('Zarar etmemek için karkasın en düşük fiyatı'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Text('${fmtNum(breakeven)} $cur/kg', style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, color: C.brown)),
+          const SizedBox(height: 6),
+          LayoutBuilder(builder: (context, c) {
+            final w = c.maxWidth;
+            return SizedBox(
+              height: 34,
+              child: Stack(children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 12,
+                  child: Row(children: [
+                    Expanded(flex: (bePos * 1000).round().clamp(1, 1000), child: Container(height: 10, decoration: const BoxDecoration(color: C.redBg, borderRadius: BorderRadius.horizontal(left: Radius.circular(5))))),
+                    Expanded(flex: ((1 - bePos) * 1000).round().clamp(1, 1000), child: Container(height: 10, decoration: const BoxDecoration(color: C.leafBg, borderRadius: BorderRadius.horizontal(right: Radius.circular(5))))),
+                  ]),
+                ),
+                Positioned(left: (w * bePos - 1.5).clamp(0, w - 3), top: 4, child: Container(width: 3, height: 26, color: C.brown)),
+                Positioned(
+                  left: (w * pPos - 11).clamp(0, w - 22),
+                  top: 6,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(color: above ? C.green : C.red, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3)),
+                  ),
+                ),
+              ]),
+            );
+          }),
+          Row(children: [
+            Expanded(child: Text(t('Zarar bölgesi'), style: const TextStyle(fontSize: 12, color: C.muted))),
+            Text(t('Kâr bölgesi'), style: const TextStyle(fontSize: 12, color: C.muted)),
+          ]),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(color: above ? C.leafBg : C.redBg, borderRadius: BorderRadius.circular(12)),
+            child: Text(
+              price <= 0
+                  ? t('Karkas fiyatını girin.')
+                  : above
+                      ? tf('Girdiğiniz fiyat ({p}) başa baş fiyatın %{d} üstünde. Fiyat {b} altına düşerse bu hayvandan zarar edersiniz.',
+                          {'p': '${fmtNum(price)} $cur/kg', 'd': diff, 'b': '${fmtNum(breakeven)} $cur/kg'})
+                      : tf('Girdiğiniz fiyat ({p}) başa baş fiyatın %{d} altında: bu fiyatla zarar edersiniz.',
+                          {'p': '${fmtNum(price)} $cur/kg', 'd': -diff}),
+              style: TextStyle(fontSize: 13.5, color: above ? C.greenDark : const Color(0xFF7A2626)),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(t('Ortalama soğuk karkas tahminiyle hesaplanır.'), style: const TextStyle(fontSize: 12, color: C.muted)),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _send(AppStore s, Animal a, double estCold, double price, double fee) async {
+    final ok = await showAppSheet<bool>(
+      context,
+      title: t('Kesime gönderildi'),
+      builder: (_) => _SendForm(animal: a, estCold: estCold, price: price, fee: fee),
+    );
+    if (ok != true || !mounted) return;
+    showSnack(context, tf('{tag} kesime gönderildi olarak kaydedildi.', {'tag': a.label}));
+    setState(() {
+      _animalId = null;
+      final ready = s.readyForSlaughter();
+      final next = ready.isNotEmpty ? ready.first.$1 : (s.activeAnimals.isEmpty ? null : s.activeAnimals.first);
+      if (next != null) _loadAnimal(s, next);
+    });
   }
 
   Widget _legend(Color c, String t) => Row(
@@ -396,4 +620,348 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
           ],
         ),
       );
+}
+
+/// Tek hayvanı "kesime gönderildi" olarak kaydeder (çıkış + satış).
+class _SendForm extends StatefulWidget {
+  final Animal animal;
+  final double estCold, price, fee;
+  const _SendForm({required this.animal, required this.estCold, required this.price, required this.fee});
+
+  @override
+  State<_SendForm> createState() => _SendFormState();
+}
+
+class _SendFormState extends State<_SendForm> {
+  DateTime _date = today();
+  final _carcass = TextEditingController();
+  late final _price = TextEditingController(text: fmtInput(widget.price, decimals: 0));
+  late final _fee = TextEditingController(text: fmtInput(widget.fee, decimals: 0));
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    for (final c in [_carcass, _price, _fee]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final s = StoreScope.read(context);
+    final a = widget.animal;
+    final live = s.lastWeight(a);
+    final real = parseNum(_carcass.text);
+    final kg = (real != null && real > 0) ? real : widget.estCold;
+    if (live != null && kg > live) {
+      setState(() => _error = tf('Karkas, canlı ağırlıktan ({kg}) büyük olamaz.', {'kg': fmtKg(live)}));
+      return;
+    }
+    final price = parseNum(_price.text) ?? 0.0;
+    if (price <= 0) {
+      setState(() => _error = t('Karkas fiyatını girin.'));
+      return;
+    }
+    final w = s.withdrawalFor(a.id!);
+    if (w != null) {
+      final ok = await confirm(
+        context,
+        title: t('İlaç arınma süresi bitmedi'),
+        message: tf('Bu hayvan {date} tarihine kadar arınma süresinde ({type}). Bu süre bitmeden eti veya sütü satılmamalı. Yine de kaydetmek istiyor musunuz?',
+            {'date': fmtIsoDate(w.withdrawalEnd), 'type': t(w.withdrawalType)}),
+        ok: t('Yine de kaydet'),
+        danger: true,
+      );
+      if (!ok) return;
+    }
+    setState(() => _busy = true);
+    await s.exitAnimal(a, status: AnimalStatus.kesildi, date: toIso(_date), carcassKg: kg, carcassPrice: price, slaughterFee: parseNum(_fee.text) ?? 0.0);
+    if (mounted) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final real = parseNum(_carcass.text);
+    final kg = (real != null && real > 0) ? real : widget.estCold;
+    final price = parseNum(_price.text) ?? 0.0;
+    final fee = parseNum(_fee.text) ?? 0.0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(children: [
+          IconTile(Ic.forSpecies(widget.animal.species), fg: C.brown, bg: C.brownBg, box: 44, size: 26),
+          const SizedBox(width: 10),
+          Expanded(child: Text(widget.animal.label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+        ]),
+        const SizedBox(height: 12),
+        DateField(label: t('Kesim tarihi'), value: _date, firstDate: DateTime(2000), lastDate: today(), onChanged: (d) {
+          if (d != null) setState(() => _date = d);
+        }),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(child: Field(label: t('Gerçek karkas (kg)'), hint: t('Biliniyorsa'), controller: _carcass, number: true, onChanged: (_) => setState(() => _error = null))),
+          const SizedBox(width: 10),
+          Expanded(child: Field(label: tf('Karkas fiyatı ({cur}/kg)', {'cur': cur}), controller: _price, number: true, onChanged: (_) => setState(() => _error = null))),
+        ]),
+        const SizedBox(height: 10),
+        Field(label: tf('Kesim + nakliye ({cur})', {'cur': cur}), controller: _fee, number: true, onChanged: (_) => setState(() {})),
+        const SizedBox(height: 6),
+        Text(
+            real == null || real <= 0
+                ? tf('Gerçek karkas girilmezse tahmini ortalama ({kg}) kaydedilir.', {'kg': fmtKg(widget.estCold)})
+                : t('Kesimhaneden gelen kilo kaydedilecek.'),
+            style: const TextStyle(fontSize: 12, color: C.muted)),
+        const SizedBox(height: 10),
+        AppCard(
+          child: Column(children: [
+            KeyValueRow(t('Satış geliri'), fmtMoney(kg * price)),
+            KeyValueRow(t('Kesim + nakliye'), fmtMoney(-fee)),
+          ]),
+        ),
+        const SizedBox(height: 10),
+        InfoBanner(
+          kind: BannerKind.ok,
+          t('Kaydedince hayvan "Çıkan hayvanlar" listesine taşınır, satış geliri Kâr / Zarar ekranına işlenir. Yanlışlıkla kaydederseniz Hayvan Detayı\'ndan geri alabilirsiniz.'),
+        ),
+        if (_error != null) ...[
+          const SizedBox(height: 8),
+          Text(_error!, style: const TextStyle(color: C.red, fontWeight: FontWeight.w700)),
+        ],
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 52,
+          child: FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: C.brown),
+            onPressed: _busy ? null : _save,
+            child: Text(t('Kaydet'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Bir ahırın tamamı, kesime hazırlar veya elle seçilen hayvanlar için toplu hesap.
+class _BulkSlaughter extends StatefulWidget {
+  final TextEditingController price;
+  final String cond;
+  final ValueChanged<String> onCond;
+  const _BulkSlaughter({required this.price, required this.cond, required this.onCond});
+
+  @override
+  State<_BulkSlaughter> createState() => _BulkSlaughterState();
+}
+
+class _BulkRow {
+  final Animal a;
+  final double? kg;
+  final Range cold;
+  final double cost;
+  _BulkRow(this.a, this.kg, this.cold, this.cost);
+}
+
+class _BulkSlaughterState extends State<_BulkSlaughter> {
+  final _f = AnimalFilter(sort: 'ready');
+  Set<int>? _picked; // null = başlangıç: hedefe ulaşmış hayvanlar
+  final _fee = TextEditingController(text: '2000');
+  final _transport = TextEditingController(text: '0');
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _fee.dispose();
+    _transport.dispose();
+    super.dispose();
+  }
+
+  _BulkRow _row(AppStore s, Animal a) {
+    final kg = s.lastWeight(a);
+    final cold = kg == null ? const Range(0, 0) : estimateCarcass(a.species, widget.cond, kg).cold;
+    return _BulkRow(a, kg, cold, (a.buyPrice ?? 0.0) + s.feedCostOf(a).total + s.otherCostsOf(a));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = StoreScope.of(context);
+    final base = s.activeAnimals;
+    final active = {for (final a in base) a.id!};
+    final picked = (_picked ?? {for (final (a, r) in s.readyForSlaughter()) if (r.reached && s.lastWeight(a) != null) a.id!})
+        .where(active.contains)
+        .toSet();
+    final shown = _f.apply(s, base);
+    final price = parseNum(widget.price.text) ?? 0.0;
+    final fee = parseNum(_fee.text) ?? 0.0;
+    final transport = parseNum(_transport.text) ?? 0.0;
+    final sel = [for (final a in base) if (picked.contains(a.id)) _row(s, a)].where((r) => r.kg != null).toList();
+    final n = sel.length;
+    final perHead = fee + (n > 0 ? transport / n : 0);
+    double mid(_BulkRow r) => r.cold.mid * price - r.cost - perHead;
+    final live = sel.fold(0.0, (x, r) => x + r.kg!);
+    final coldMin = sel.fold(0.0, (x, r) => x + r.cold.min), coldMax = sel.fold(0.0, (x, r) => x + r.cold.max);
+    final cost = sel.fold(0.0, (x, r) => x + r.cost) + fee * n + transport;
+    final losers = sel.where((r) => mid(r) < 0).toList();
+    final loss = losers.fold(0.0, (x, r) => x + mid(r));
+    final be = (coldMin + coldMax) / 2 > 0 ? cost / ((coldMin + coldMax) / 2) : 0.0;
+    final positive = coldMin * price - cost >= 0;
+    final selectable = [for (final a in shown) if (s.lastWeight(a) != null) a.id!];
+    final allShownPicked = selectable.isNotEmpty && selectable.every(picked.contains);
+
+    void toggle(Animal a) => setState(() {
+          final p = {...picked};
+          p.contains(a.id) ? p.remove(a.id) : p.add(a.id!);
+          _picked = p;
+        });
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AnimalFilterBar(
+          filter: _f,
+          base: base,
+          shown: shown.length,
+          countText: tf('{n} hayvan · {m} seçili', {'n': shown.length, 'm': picked.length}),
+          onChanged: () => setState(() {}),
+          action: selectable.isEmpty
+              ? null
+              : TextButton(
+                  onPressed: () => setState(() {
+                    final p = {...picked};
+                    allShownPicked ? p.removeAll(selectable) : p.addAll(selectable);
+                    _picked = p;
+                  }),
+                  child: Text(allShownPicked ? t('Seçimi kaldır') : t('Görünenleri seç')),
+                ),
+        ),
+        const SizedBox(height: 4),
+        if (shown.isEmpty)
+          Padding(padding: const EdgeInsets.all(16), child: Text(t('Hayvan bulunamadı.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)))
+        else
+          for (final a in shown.take(300))
+            Builder(builder: (_) {
+              final r = _row(s, a);
+              final rd = _f.readiness(s, a);
+              return AnimalRowTile(
+                animal: a,
+                kg: r.kg,
+                checked: picked.contains(a.id),
+                subRight: r.kg == null
+                    ? t('Tartı kaydı yok')
+                    : price > 0
+                        ? fmtSignedMoney(mid(r))
+                        : rd?.text,
+                subRightColor: r.kg == null || price <= 0 ? C.muted : (mid(r) >= 0 ? C.green : C.red),
+                onTap: r.kg == null ? null : () => toggle(a),
+              );
+            }),
+        if (shown.isNotEmpty)
+          Text(t('Satırdaki tutar, hayvanın şimdi kesilirse tahmini net kârıdır (orta karkas tahmini).'),
+              style: const TextStyle(fontSize: 12, color: C.muted)),
+        const SizedBox(height: 12),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(t('Besi durumu'), style: const TextStyle(fontSize: 13, color: C.muted, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 6),
+              ChoiceRow<String>(
+                options: [for (final c in CarcassAssumptions.conditions) (c, CarcassAssumptions.conditionLabel(c))],
+                selected: widget.cond,
+                height: 44,
+                onSelect: widget.onCond,
+              ),
+              const SizedBox(height: 12),
+              Field(label: tf('Karkas fiyatı ({cur}/kg)', {'cur': cur}), controller: widget.price, number: true, onChanged: (_) => setState(() {})),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: Field(label: tf('Kesim ücreti / baş ({cur})', {'cur': cur}), controller: _fee, number: true, onChanged: (_) => setState(() {}))),
+                const SizedBox(width: 10),
+                Expanded(child: Field(label: tf('Nakliye, toplam ({cur})', {'cur': cur}), controller: _transport, number: true, onChanged: (_) => setState(() {}))),
+              ]),
+              const SizedBox(height: 4),
+              Text(t('Toplu sevkte nakliye bir kez yazılır, hayvan başına bölünür.'), style: const TextStyle(fontSize: 12, color: C.muted)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        if (n > 0) ...[
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(color: positive ? C.green : C.redBg, borderRadius: BorderRadius.circular(16)),
+            child: Builder(builder: (context) {
+              final fg = positive ? C.cream : const Color(0xFF7A2626);
+              final sub = positive ? C.mint : const Color(0xFF7A4A4A);
+              Widget row(String l, String v) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(children: [
+                      Expanded(child: Text(l, style: TextStyle(fontSize: 13.5, color: sub))),
+                      Text(v, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fg)),
+                    ]),
+                  );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(tf('{n} hayvan seçildi', {'n': n}).toUpperCase(), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: sub)),
+                  const SizedBox(height: 6),
+                  row(t('Toplam canlı ağırlık'), fmtKg(live)),
+                  row(t('Toplam soğuk karkas'), '${fmtNum(coldMin)} – ${fmtNum(coldMax)} kg'),
+                  row(t('Tahmini satış geliri'), '${fmtMoney(coldMin * price)} – ${fmtMoney(coldMax * price)}'),
+                  row(t('Toplam masraf + kesim'), fmtMoney(cost)),
+                  const SizedBox(height: 8),
+                  Text(t('Toplam net kâr'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fg)),
+                  Text('${fmtSignedMoney(coldMin * price - cost)} … ${fmtSignedMoney(coldMax * price - cost)}',
+                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: fg)),
+                  const SizedBox(height: 4),
+                  Text(tf('Başa baş: ortalama {x}', {'x': '${fmtNum(be)} $cur/kg'}), style: TextStyle(fontSize: 13, color: sub)),
+                ],
+              );
+            }),
+          ),
+          if (losers.isNotEmpty && price > 0) ...[
+            const SizedBox(height: 10),
+            InfoBanner(
+              tf('Seçilenlerden {n} hayvan bu fiyatla zarar ettiriyor ({x}). Bunları çıkarırsanız toplam kâr artar.',
+                  {'n': losers.length, 'x': fmtMoney(loss)}),
+            ),
+          ],
+          const SizedBox(height: 14),
+          SizedBox(
+            height: 56,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: C.brown, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+              onPressed: _busy || price <= 0 ? null : () => _sendAll(s, sel, price, perHead),
+              icon: const Icon(Icons.local_shipping_outlined),
+              label: Text(tf('{n} hayvanı kesime gönderildi kaydet', {'n': n}), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+      ],
+    );
+  }
+
+  Future<void> _sendAll(AppStore s, List<_BulkRow> sel, double price, double perHead) async {
+    final held = [for (final r in sel) if (s.withdrawalFor(r.a.id!) != null) r.a.tag];
+    final ok = await confirm(
+      context,
+      title: tf('{n} hayvan kesime gönderilsin mi?', {'n': sel.length}),
+      message: [
+        t('Hayvanlar bugünün tarihiyle "Kesildi" olarak kaydedilir, karkas kilosu tahmini ortalama olarak yazılır. Kesimhaneden gelen gerçek kiloyu her hayvanın detayından çıkışı geri alıp yeniden girerek düzeltebilirsiniz.'),
+        if (held.isNotEmpty) tf('Dikkat: {tags} ilaç arınma süresinde; eti satılmamalı.', {'tags': held.join(', ')}),
+      ].join('\n\n'),
+      ok: t('Kaydet'),
+      danger: held.isNotEmpty,
+    );
+    if (!ok || !mounted) return;
+    setState(() => _busy = true);
+    for (final r in sel) {
+      await s.exitAnimal(r.a, status: AnimalStatus.kesildi, date: toIso(today()), carcassKg: r.cold.mid, carcassPrice: price, slaughterFee: perHead);
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _picked = null;
+    });
+    showSnack(context, tf('{n} hayvan kesime gönderildi olarak kaydedildi.', {'n': sel.length}));
+  }
 }

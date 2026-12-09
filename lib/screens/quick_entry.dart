@@ -9,6 +9,7 @@ import '../logic/i18n.dart';
 import '../ui/icons.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'animal_filter.dart';
 import 'animal_form_screen.dart';
 import 'feed_screen.dart';
 import 'health_screen.dart';
@@ -72,60 +73,51 @@ Future<void> showQuickEntry(BuildContext context) => showAppSheet<void>(
     );
 
 /// Küpe veya adla arayıp hayvan seçtirir.
-Future<Animal?> pickAnimal(BuildContext context, {bool Function(Animal)? filter, String? title}) => showAppSheet<Animal>(
+Future<Animal?> pickAnimal(BuildContext context, {bool Function(Animal)? filter, String? title, bool readySort = false}) => showAppSheet<Animal>(
       context,
       title: title ?? t('Hayvan seçin'),
-      builder: (_) => _AnimalPicker(filter: filter),
+      builder: (_) => _AnimalPicker(filter: filter, readySort: readySort),
     );
 
 class _AnimalPicker extends StatefulWidget {
   final bool Function(Animal)? filter;
-  const _AnimalPicker({this.filter});
+  final bool readySort;
+  const _AnimalPicker({this.filter, this.readySort = false});
 
   @override
   State<_AnimalPicker> createState() => _AnimalPickerState();
 }
 
 class _AnimalPickerState extends State<_AnimalPicker> {
-  String _q = '';
+  late final _f = AnimalFilter(sort: widget.readySort ? 'ready' : 'tag');
 
   @override
   Widget build(BuildContext context) {
     final s = StoreScope.of(context);
-    final q = _q.trim().toLowerCase();
-    final list = s.activeAnimals
-        .where((a) => widget.filter == null || widget.filter!(a))
-        .where((a) => q.isEmpty || a.tag.toLowerCase().contains(q) || a.name.toLowerCase().contains(q))
-        .toList()
-      ..sort((a, b) => a.tag.compareTo(b.tag));
+    final base = s.activeAnimals.where((a) => widget.filter == null || widget.filter!(a)).toList();
+    final list = _f.apply(s, base);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          autofocus: true,
-          onChanged: (v) => setState(() => _q = v),
-          decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: t('Küpe no veya ad ile ara')),
-        ),
-        const SizedBox(height: 8),
+        AnimalFilterBar(filter: _f, base: base, shown: list.length, onChanged: () => setState(() {})),
         if (list.isEmpty)
           Padding(padding: const EdgeInsets.all(16), child: Text(t('Hayvan bulunamadı.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted))),
         ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.5),
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.45),
           child: ListView(
             shrinkWrap: true,
             children: [
-              for (final a in list.take(200))
-                ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  leading: IconTile(Ic.forSpecies(a.species), fg: C.rust, bg: C.rustBg, box: 38, size: 24),
-                  title: Text(a.label, style: const TextStyle(fontWeight: FontWeight.w800)),
-                  subtitle: Text([
-                    a.breed.isEmpty ? Species.label(a.species) : a.breed,
-                    a.groupName,
-                    if (s.lastWeight(a) != null) fmtKg(s.lastWeight(a)!),
-                  ].join(' · ')),
-                  onTap: () => Navigator.of(context).pop(a),
-                ),
+              for (final a in list.take(300))
+                Builder(builder: (_) {
+                  final r = _f.readiness(s, a);
+                  return AnimalRowTile(
+                    animal: a,
+                    kg: s.lastWeight(a),
+                    subRight: r == null ? null : (r.reached ? t('hedefte') : r.text),
+                    subRightColor: r == null ? null : (r.reached ? C.green : C.amber),
+                    onTap: () => Navigator.of(context).pop(a),
+                  );
+                }),
             ],
           ),
         ),
