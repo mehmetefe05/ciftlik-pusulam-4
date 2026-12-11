@@ -49,6 +49,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
     _inited = true;
     final s = StoreScope.read(context);
     _price.text = s.defaultCarcassPrice.round().toString();
+    _species = s.farmSpecies.first;
     final ready = s.readyForSlaughter();
     final id = widget.initialAnimalId ?? (ready.isNotEmpty ? ready.first.$1.id : (s.activeAnimals.isEmpty ? null : s.activeAnimals.first.id));
     final a = s.animalById(id);
@@ -141,7 +142,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
               children: [
                 if (animal == null) ...[
                   ChoiceRow<String>(
-                    options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons,
+                    options: [for (final sp in StoreScope.of(context).speciesChoices(_species)) (sp, Species.label(sp))], icons: speciesIcons,
                     selected: _species,
                     height: 44,
                     onSelect: (v) => setState(() => _species = v),

@@ -1,7 +1,12 @@
-# Play Console › Uygulama içeriği › Veri güvenliği – cevaplar (sürüm 0.13)
+# Play Console › Uygulama içeriği › Veri güvenliği – cevaplar (sürüm 0.17)
 
-Bu cevaplar uygulamanın şu anki hâline göredir: reklam yok, ortak hesap isteğe bağlı (Firebase).
+Bu cevaplar uygulamanın şu anki hâline göredir: reklam yok, ortak hesap isteğe bağlı (Firebase), App Check (Play Integrity) açık.
 Reklam eklenirse ya da yeni bir veri toplanırsa form güncellenmelidir.
+
+**Reklamlı sürüm çıkarsa** (AdMob deneme derlemesi tablette çalışırsa) şunlar değişir:
+- "Cihaz veya diğer kimlikler" satırına **Reklam kimliği** eklenir: Toplanıyor **Evet**, Paylaşılıyor **Evet** (Google AdMob), amaç **Reklam veya pazarlama** ve **Analiz**.
+- "Uygulama etkileşimleri" ve "Tanılama (çökme kayıtları, performans)": AdMob topladığı için **Evet**, paylaşılıyor **Evet**.
+- Uygulama içeriği › Reklamlar: **Evet**. Gizlilik politikasının 5. maddesi de "reklam yok" yerine AdMob'u anlatacak şekilde güncellenmeli.
 
 ## Genel sorular
 - Uygulama gerekli kullanıcı veri türlerini topluyor veya paylaşıyor mu? **Evet** (yalnızca isteğe bağlı ortak hesap için).
@@ -20,6 +25,10 @@ Reklam eklenirse ya da yeni bir veri toplanırsa form güncellenmelidir.
 | Cihaz veya diğer kimlikler | Evet (eşitleme için uygulamanın kendi ürettiği cihaz kimliği) | Hayır | İsteğe bağlı | Uygulama işlevi |
 | Finansal bilgiler › Satın alma geçmişi | Hayır (Google Play işler; uygulama yalnızca abonelik durumunu sorar) | – | – | – |
 | Konum, kişiler, fotoğraf, ses, sağlık, mesajlar | Hayır | – | – | – |
+
+Not: App Check (Play Integrity) çiftlik kaydı ya da kişisel bilgi göndermez; uygulamanın gerçek olduğunu kanıtlayan bir doğrulama sonucu üretir.
+Benim okumama göre ayrıca beyan edilecek bir veri türü eklemez; formu göndermeden önce Firebase belgelerindeki
+"Google Play veri açıklama gereksinimleri" sayfasında App Check satırına bir kez bakın.
 
 Not: Kamerayla küpe okuma fotoğrafı telefonda işler, saklamaz ve göndermez. Sesle kayıtta uygulama mikrofonu kendisi dinlemez (mikrofon izni yok); telefonun konuşma tanıma hizmeti (Google) yazıya çevirir ve uygulama yalnızca yazıyı alır. Bu yüzden "fotoğraf" ve "ses kaydı" toplanmıyor olarak işaretlenir.
 

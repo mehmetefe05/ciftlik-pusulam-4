@@ -16,6 +16,7 @@ import '../ui/price_note.dart';
 import '../logic/app_info.dart';
 import 'terms_screen.dart';
 import '../ui/widgets.dart';
+import '../platform/feedback.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -183,6 +184,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onChanged: (v) => s.setSetting('bigText', v ? '1' : '0'),
                   title: Text(t('Büyük yazı'), style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(t('Tüm yazıları biraz büyütür')),
+                ),
+                const Divider(),
+                SwitchListTile(
+                  value: AppFeedback.hapticsOn(s.settings),
+                  onChanged: (v) async {
+                    await s.setSetting(AppFeedback.hapticsKey, v ? '1' : '0');
+                    if (v) await AppFeedback.preview();
+                  },
+                  title: Text(t('Hafif titreşim'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(t('Kayıt kaydedilince ve yeni bir uyarı çıkınca klavye tıkı gibi tek, kısa bir titreşim')),
+                ),
+                const Divider(),
+                SwitchListTile(
+                  value: AppFeedback.soundOn(s.settings),
+                  onChanged: (v) async {
+                    await s.setSetting(AppFeedback.soundKey, v ? '1' : '0');
+                    if (v) await AppFeedback.tone();
+                  },
+                  title: Text(t('Onay sesi'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(t('Kayıt kaydedilince kısa bir ses. Telefon sessizdeyse çalmaz.')),
                 ),
               ],
             ),

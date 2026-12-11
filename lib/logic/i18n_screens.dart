@@ -1284,4 +1284,18 @@ final Map<String, Map<String, String>> screenDict = {
   '{n} dişiye katım kaydedildi.': _e('Joining saved for {n} females.', 'Einsatz für {n} Tiere gespeichert.', 'Cubrición guardada para {n} hembras.', 'Cobertura salva para {n} fêmeas.'),
   '{tag}: doğuma {n} gün kaldı (beklenen {date}).': _e('{tag}: {n} days to birth (due {date}).', '{tag}: noch {n} Tage bis zur Geburt (Termin {date}).', '{tag}: faltan {n} días para el parto ({date}).', '{tag}: faltam {n} dias para o parto ({date}).'),
   'Koç/teke katımı: {n} dişinin doğum dönemi {date} civarında başlıyor.': _e('Ram/buck joining: births for {n} females start around {date}.', 'Bock-Einsatz: Geburten von {n} Tieren beginnen um den {date}.', 'Cubrición: los partos de {n} hembras empiezan hacia el {date}.', 'Cobertura: os partos de {n} fêmeas começam por volta de {date}.'),
+  // Hafif titreşim ve onay sesi (0.17)
+  'Hafif titreşim': _e('Light vibration', 'Leichte Vibration', 'Vibración suave', 'Vibração leve'),
+  'Kayıt kaydedilince ve yeni bir uyarı çıkınca klavye tıkı gibi tek, kısa bir titreşim': _e(
+      'One short tick, like a keyboard tap, when a record is saved or a new warning appears',
+      'Ein kurzes Tippen wie bei der Tastatur, wenn ein Eintrag gespeichert wird oder eine neue Warnung erscheint',
+      'Un toque corto, como el del teclado, al guardar un registro o al aparecer un aviso nuevo',
+      'Um toque curto, como o do teclado, ao salvar um registro ou quando surge um novo aviso'),
+  'Onay sesi': _e('Confirmation sound', 'Bestätigungston', 'Sonido de confirmación', 'Som de confirmação'),
+  'Kayıt kaydedilince kısa bir ses. Telefon sessizdeyse çalmaz.': _e('A short sound when a record is saved. Silent when the phone is on mute.',
+      'Ein kurzer Ton beim Speichern. Bei stummgeschaltetem Telefon nicht hörbar.', 'Un sonido corto al guardar. No suena si el teléfono está en silencio.',
+      'Um som curto ao salvar. Não toca se o telefone estiver no silencioso.'),
+  'Örn. teke adı veya küpe no': _e('E.g. buck name or tag no.', 'z. B. Name oder Ohrmarke des Bocks', 'P. ej. nombre o crotal del macho cabrío', 'Ex.: nome ou brinco do bode'),
+  'Örn. koç adı veya küpe no': _e('E.g. ram name or tag no.', 'z. B. Name oder Ohrmarke des Bocks', 'P. ej. nombre o crotal del carnero', 'Ex.: nome ou brinco do carneiro'),
+  'Koç / teke': _e('Ram / buck', 'Bock', 'Carnero / macho cabrío', 'Carneiro / bode'),
 };

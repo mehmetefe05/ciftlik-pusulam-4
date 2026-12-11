@@ -308,6 +308,15 @@ class QuickAddScreen extends StatefulWidget {
 
 class _QuickAddScreenState extends State<QuickAddScreen> {
   String _species = Species.sigir;
+  bool _speciesSet = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_speciesSet) return;
+    _speciesSet = true;
+    _species = StoreScope.read(context).farmSpecies.first;
+  }
   String _sex = 'Erkek';
   String _purpose = '';
   final _breed = TextEditingController();
@@ -364,7 +373,7 @@ class _QuickAddScreenState extends State<QuickAddScreen> {
         children: [
           Text(t('Tür'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 44, onSelect: (v) => setState(() => _species = v)),
+          ChoiceRow<String>(options: [for (final sp in StoreScope.of(context).speciesChoices(_species)) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 44, onSelect: (v) => setState(() => _species = v)),
           const SizedBox(height: 12),
           Text(t('Cinsiyet'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
@@ -576,6 +585,15 @@ class ImportScreen extends StatefulWidget {
 class _ImportScreenState extends State<ImportScreen> {
   ImportTable? _table;
   String _species = Species.sigir;
+  bool _speciesSet = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_speciesSet) return;
+    _speciesSet = true;
+    _species = StoreScope.read(context).farmSpecies.first;
+  }
   final _group = TextEditingController();
   String? _error;
   bool _busy = false;
@@ -669,7 +687,7 @@ class _ImportScreenState extends State<ImportScreen> {
             if (!tb.fields.contains(ImportField.species)) ...[
               Text(t('Dosyada tür sütunu yok; hepsi şu tür olarak eklensin:'), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
-              ChoiceRow<String>(options: [for (final sp in Species.all) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 42, onSelect: (v) => setState(() => _species = v)),
+              ChoiceRow<String>(options: [for (final sp in StoreScope.of(context).speciesChoices(_species)) (sp, Species.label(sp))], icons: speciesIcons, selected: _species, height: 42, onSelect: (v) => setState(() => _species = v)),
               const SizedBox(height: 12),
             ],
             if (!tb.fields.contains(ImportField.group)) ...[

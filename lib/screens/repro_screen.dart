@@ -367,7 +367,10 @@ class _AddReproFormState extends State<_AddReproForm> {
         DateField(label: t('Tarih'), value: _date, lastDate: today(), firstDate: DateTime(2000), onChanged: (d) => setState(() => _date = d)),
         if (_type == ReproType.insemination) ...[
           const SizedBox(height: 12),
-          Field(label: t('Boğa / sperma / koç / teke'), controller: _sire, hint: t('Örn. sperma kodu veya boğa adı')),
+          if (Species.isLarge(sp))
+            Field(label: t('Boğa / sperma'), controller: _sire, hint: t('Örn. sperma kodu veya boğa adı'))
+          else
+            Field(label: t('Koç / teke'), controller: _sire, hint: sp == Species.keci ? t('Örn. teke adı veya küpe no') : t('Örn. koç adı veya küpe no')),
           const SizedBox(height: 12),
           Field(label: t('Tohumlayan (isteğe bağlı)'), controller: _tech, hint: t('Veteriner, teknisyen veya doğal aşım')),
         ],

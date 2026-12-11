@@ -12,16 +12,11 @@
 
 ## Play Console › Uygulama içeriği
 - Gizlilik politikası: yukarıdaki adres
-- Reklamlar: **Evet, reklam içeriyor**
+- Reklamlar: reklamsız çıkarsa **Hayır**, AdMob eklenirse **Evet**
 - Uygulama erişimi: tüm işlevler kısıtlamasız (Premium testi için deneme hesabı gerekmez)
 - İçerik derecelendirmesi: anketi doldurun (şiddet, kumar vb. yok) → "Herkes / 3+" çıkması beklenir
 - Hedef kitle: 18 yaş ve üzeri
-- Veri güvenliği formu:
-  - Toplanan veri: **Cihaz veya diğer kimlikler (reklam kimliği)** – AdMob, reklam ve analiz amaçlı; paylaşılıyor (Google ile)
-  - Uygulama etkileşimleri / tanılama: AdMob tarafından toplanabilir
-  - Çiftlik kayıtları: toplanmıyor (yalnızca cihazda)
-  - Veriler aktarım sırasında şifreleniyor: Evet
-  - Kullanıcı veri silme isteyebilir: kayıtlar cihazda, uygulama içinden silinir
+- Veri güvenliği formu: cevapların tamamı `store/veri-guvenligi-formu.md` dosyasında (reklamsız ve reklamlı sürüm için ayrı ayrı).
 - Haber uygulaması: Hayır · Devlet uygulaması: Hayır · Finans özellikleri: Hayır
 
 ## Abonelikler (Play Console › Para kazanma › Abonelikler)
@@ -42,3 +37,14 @@
 
 ## Saklanması gerekenler
 - ciftlik-pusulam.jks ve imza-anahtari.txt (yükleme anahtarı). Kaybolursa Play Console'dan "yükleme anahtarı sıfırlama" istenmesi gerekir.
+
+## KVKK (yayından önce, sizin yapacağınız)
+- [ ] `docs/gizlilik.html`, `kullanim-kosullari.html`, `hesap-silme.html`, `impressum.html` içindeki sarı yer tutucular: **[AD SOYAD]**, **[ADRES]**, **[E-POSTA ADRESİNİZ]**, **[TELEFON]**.
+- [ ] **Yurt dışına aktarım (KVKK m.9):** Ortak hesap verisi Google Firebase'in Avrupa sunucularında durduğu için bu bir yurt dışı aktarımdır.
+  2024 değişikliğinden sonra sürekli aktarımda açık rıza yeterli değil; Kurul'un ilan ettiği **standart sözleşme** imzalanmalı ve
+  imzadan sonra **5 iş günü içinde Kurum'a bildirilmelidir**. Google'ın Firebase / Google Cloud için Türkiye standart sözleşmesi sunup sunmadığını
+  Firebase konsolu › Proje ayarları › veri işleme şartları bölümünden ve kvkk.gov.tr'den kontrol edin. Bu yapılınca
+  gizlilik metnindeki **[AKTARIM DAYANAĞI …]** yer tutucusu silinir.
+- [ ] **VERBİS:** Çalışan sayısı ve yıllık mali bilanço toplamı Kurul'un belirlediği eşiklerin altında kalan ve ana faaliyeti özel nitelikli
+  veri işlemek olmayan veri sorumluları VERBİS kaydından muaftır. Güncel eşikleri yayın öncesi kvkk.gov.tr'den kontrol edin.
+- [ ] Emin olmak için yayından önce metinleri bir KVKK avukatına bir kez okutmanız önerilir (bu dosya hukuki görüş değildir).

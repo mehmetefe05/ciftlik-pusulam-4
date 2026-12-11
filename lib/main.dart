@@ -10,6 +10,7 @@ import 'logic/i18n.dart';
 import 'logic/premium.dart';
 import 'logic/region.dart';
 import 'platform/ads.dart';
+import 'platform/feedback.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/terms_screen.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
     return false;
   };
   final store = AppStore();
+  // Kayıt kaydedilince tek, hafif bir tık (ayarlardan kapatılabilir).
+  store.onRecordSaved = (warning) => AppFeedback.saved(store.settings, warning: warning);
   Object? startupError;
   try {
     await store.init();
