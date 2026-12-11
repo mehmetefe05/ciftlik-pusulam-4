@@ -9,6 +9,7 @@ import 'package:ciftlik_pusulam/data/reproduction.dart';
 import 'package:ciftlik_pusulam/data/store.dart';
 import 'package:ciftlik_pusulam/logic/calc.dart';
 import 'package:ciftlik_pusulam/logic/format.dart';
+import 'package:ciftlik_pusulam/platform/feedback.dart';
 import 'package:ciftlik_pusulam/platform/tag_scanner.dart';
 
 String daysAgo(int n) => toIso(today().subtract(Duration(days: n)));
@@ -241,6 +242,91 @@ void main() {
     expect(r.byMating, isFalse);
     expect(r.state, ReproState.postpartum);
   });
+  });
+
+  group('İşletme türüne göre ekranlar', () {
+    test('Büyükbaş işletmesi koyun-keçi seçeneklerini görmez', () async {
+      final s = await freshStore();
+      await s.setSetting('farmType', FarmType.besi);
+      expect(s.farmSpecies, [Species.sigir, Species.manda]);
+      expect(s.showsSmallRuminants, isFalse);
+      await s.setSetting('farmType', FarmType.sut);
+      expect(s.farmSpecies, [Species.sigir, Species.manda]);
+    });
+
+    test('Küçükbaş işletmesi sığır-manda seçeneklerini görmez', () async {
+      final s = await freshStore();
+      await s.setSetting('farmType', FarmType.koyun);
+      expect(s.farmSpecies, [Species.koyun, Species.keci]);
+      expect(s.showsCattle, isFalse);
+      await s.setSetting('farmType', FarmType.keci);
+      expect(s.farmSpecies, [Species.koyun, Species.keci]);
+    });
+
+    test('Karma ve damızlık işletme hepsini görür', () async {
+      final s = await freshStore();
+      await s.setSetting('farmType', FarmType.karma);
+      expect(s.farmSpecies, Species.all);
+      await s.setSetting('farmType', FarmType.damizlik);
+      expect(s.farmSpecies, Species.all);
+    });
+
+    test('Sürüde başka türden aktif hayvan varsa o tür de görünür', () async {
+      final s = await freshStore();
+      await s.setSetting('farmType', FarmType.koyun);
+      await s.addAnimal(Animal(tag: 'TR-9', species: Species.sigir, entryDate: daysAgo(5)));
+      expect(s.farmSpecies, [Species.sigir, Species.koyun, Species.keci]);
+    });
+
+    test('Seçili tür listede yoksa seçim düğmelerine eklenir', () async {
+      final s = await freshStore();
+      await s.setSetting('farmType', FarmType.besi);
+      expect(s.speciesChoices(Species.sigir), [Species.sigir, Species.manda]);
+      expect(s.speciesChoices(Species.keci), [Species.sigir, Species.manda, Species.keci]);
+    });
+  });
+
+  group('Kayıt geri bildirimi (hafif titreşim)', () {
+    test('Varsayılan: titreşim açık, onay sesi kapalı', () {
+      expect(AppFeedback.hapticsOn({}), isTrue);
+      expect(AppFeedback.soundOn({}), isFalse);
+      expect(AppFeedback.hapticsOn({'haptics': '0'}), isFalse);
+      expect(AppFeedback.soundOn({'confirmSound': '1'}), isTrue);
+    });
+
+    test('Art arda tekrar etmez: 1,5 saniyeden kısa arayla ikinci tık yok', () {
+      final t0 = DateTime(2026, 12, 11, 10);
+      expect(AppFeedback.shouldFire(t0, null), isTrue);
+      expect(AppFeedback.shouldFire(t0.add(const Duration(milliseconds: 400)), t0), isFalse);
+      expect(AppFeedback.shouldFire(t0.add(const Duration(seconds: 2)), t0), isTrue);
+    });
+
+    test('Kayıt kaydedilince bir kez haber verir, ayar değişikliğinde vermez', () async {
+      final s = await freshStore();
+      final id = await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(10), groupName: 'G'));
+      final calls = <bool>[];
+      s.onRecordSaved = calls.add;
+      await s.addWeighing(id, daysAgo(0), 400);
+      expect(calls, [false]);
+      await s.setSetting('bigText', '1');
+      expect(calls, [false]);
+      s.onRecordSaved = null;
+    });
+
+    test('Kayıtla yem stoğu uyarısı çıkarsa uyarı olarak bildirilir', () async {
+      final s = await freshStore();
+      await s.addStock(name: 'Arpa', kg: 100, price: 10, icon: 'arpa');
+      await s.addAnimal(Animal(tag: 'T1', species: Species.sigir, entryDate: daysAgo(10), groupName: 'G'));
+      final calls = <bool>[];
+      s.onRecordSaved = calls.add;
+      await s.setRation('G', s.feeds.first.id!, 10, date: daysAgo(0));
+      expect(s.alerts.any((a) => a.$2), isTrue);
+      expect(calls, [true]);
+      // Aynı uyarı ikinci kayıtta yeniden "yeni uyarı" sayılmaz
+      await s.addWeighing(s.animals.first.id!, daysAgo(0), 410);
+      expect(calls, [true, false]);
+      s.onRecordSaved = null;
+    });
   });
 }
 

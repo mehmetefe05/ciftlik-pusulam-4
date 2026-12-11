@@ -24,6 +24,7 @@ class AppStore extends ChangeNotifier {
   /// Yedek geri yüklendikten sonra her şeyi yeniden okur.
   Future<void> reloadAll() async {
     await _reload();
+    _rememberAlerts();
     await rescheduleNotifications();
   }
 
@@ -46,6 +47,7 @@ class AppStore extends ChangeNotifier {
   Future<void> init() async {
     await _db.open();
     await _reload();
+    _rememberAlerts();
     // Ortak çiftliğe bağlıysa değişiklikler eşitleme kuyruğuna yazılır; izleyici kayıt değiştiremez.
     _db.syncEnabled = (settings['farm_id'] ?? '').isNotEmpty;
     _db.readOnly = _db.syncEnabled && settings['farm_role'] == 'izleyici';
@@ -164,10 +166,67 @@ class AppStore extends ChangeNotifier {
     await _reload();
   }
 
+  // ---------------------------------------------------------------- Kayıt geri bildirimi
+  /// Kullanıcı bir kayıt kaydettiğinde çağrılır (hafif titreşim / isteğe bağlı onay sesi için).
+  /// [warning]: bu kayıtla yeni bir uyarı çıktı (ör. yem stoğu azaldı).
+  void Function(bool warning)? onRecordSaved;
+  Set<String>? _knownAlerts;
+
+  /// Uyarının sayısız hâli: "Arpa stoğu 12 gün sonra bitiyor" ile "… 11 gün …" aynı uyarıdır.
+  static String _alertKey(String s) => s.replaceAll(RegExp(r'\d+'), '#');
+
+  void _rememberAlerts() {
+    try {
+      _knownAlerts = {for (final a in alerts) _alertKey(a.$1)};
+    } catch (_) {
+      _knownAlerts = const {};
+    }
+  }
+
+  /// Bir kayıt işlemi bitti. İç içe çağrılarda (ör. çıkış kaydı → hayvan güncelleme) birden çok kez
+  /// gelebilir; art arda tık çalmasını AppFeedback'teki bekleme süresi önler.
+  void _saved() {
+    final before = _knownAlerts ?? const <String>{};
+    _rememberAlerts();
+    final warning = _knownAlerts!.difference(before).isNotEmpty;
+    final hook = onRecordSaved;
+    if (hook == null) return;
+    try {
+      hook(warning);
+    } catch (_) {}
+  }
+
   // ---------------------------------------------------------------- Ayarlar
   bool get onboarded => settings['onboarded'] == '1';
   String get farmerName => settings['farmerName'] ?? '';
   String get farmType => settings['farmType'] ?? FarmType.besi;
+
+  /// İşletme türüne göre ekranlarda gösterilecek hayvan türleri: büyükbaş işletmesi koyun-keçi
+  /// seçeneklerini, küçükbaş işletmesi sığır-manda seçeneklerini görmez. Damızlık ve karma işletme
+  /// hepsini görür. Sürüde başka türden aktif hayvan varsa o tür de gösterilir.
+  List<String> get farmSpecies {
+    final base = switch (farmType) {
+      FarmType.besi || FarmType.sut => const [Species.sigir, Species.manda],
+      FarmType.koyun || FarmType.keci => const [Species.koyun, Species.keci],
+      _ => Species.all,
+    };
+    return [
+      for (final sp in Species.all)
+        if (base.contains(sp) || activeAnimals.any((a) => a.species == sp)) sp
+    ];
+  }
+
+  /// İşletmede büyükbaş (sığır/manda) işleri gösterilsin mi.
+  bool get showsCattle => farmSpecies.any(Species.isLarge);
+
+  /// İşletmede küçükbaş (koyun/keçi) işleri gösterilsin mi (koç/teke katımı vb.).
+  bool get showsSmallRuminants => farmSpecies.any((sp) => !Species.isLarge(sp));
+
+  /// Tür seçim düğmeleri için: işletmenin türleri, seçili tür başka bir türse o da.
+  List<String> speciesChoices(String current) {
+    final list = farmSpecies;
+    return list.contains(current) ? list : [for (final sp in Species.all) if (list.contains(sp) || sp == current) sp];
+  }
   /// Ayarlarda saklanan sayı (her zaman noktalı ondalıkla saklanır).
   double? settingNum(String key) => double.tryParse(settings[key] ?? '');
 
@@ -350,6 +409,7 @@ class AppStore extends ChangeNotifier {
       await _db.insert('weighings', Weighing(animalId: id, date: a.entryDate, kg: a.entryWeight!, note: 'Giriş tartımı').toMap());
     }
     await _reload();
+    _saved();
     return id;
   }
 
@@ -382,6 +442,7 @@ class AppStore extends ChangeNotifier {
     await _reload();
     if (mother != null) await _syncRepro(mother.id!);
     await rescheduleNotifications();
+    _saved();
   }
 
   Future<void> deleteRepro(ReproEvent e) async {
@@ -402,6 +463,7 @@ class AppStore extends ChangeNotifier {
     }
     await _reload();
     await rescheduleNotifications();
+    _saved();
   }
 
   /// Koç/teke sürüden çıkarıldı: katım kayıtlarına bitiş tarihi yazılır.
@@ -412,6 +474,7 @@ class AppStore extends ChangeNotifier {
     }
     await _reload();
     await rescheduleNotifications();
+    _saved();
   }
 
   /// Hayvan kartındaki gebelik, tohumlama, son doğum ve doğum sayısını üreme kayıtlarından yeniden hesaplar.
@@ -464,6 +527,7 @@ class AppStore extends ChangeNotifier {
           GroupMove(animalId: a.id!, date: moveDate ?? toIso(today()), fromGroup: oldGroup, toGroup: a.groupName).toMap());
     }
     await _reload();
+    _saved();
   }
 
   /// Birden fazla hayvanı başka gruba taşır (geçiş tarihi kaydedilir).
@@ -476,6 +540,7 @@ class AppStore extends ChangeNotifier {
       await _db.update('animals', a.toMap());
     }
     await _reload();
+    _saved();
   }
 
   List<GroupMove> movesOf(int animalId) => groupMoves.where((m) => m.animalId == animalId).toList();
@@ -513,6 +578,7 @@ class AppStore extends ChangeNotifier {
       ..salePrice = salePrice
       ..exitReason = reason;
     await updateAnimal(a);
+    _saved();
   }
 
   /// Yedek hatırlatması: ortak hesap kullanılmıyorsa ve 30 günden uzun süredir yedek alınmadıysa.
@@ -592,6 +658,7 @@ class AppStore extends ChangeNotifier {
   Future<void> addWeighing(int animalId, String date, double kg, {String note = ''}) async {
     await _db.insert('weighings', Weighing(animalId: animalId, date: date, kg: kg, note: note).toMap());
     await _reload();
+    _saved();
   }
 
   /// Toplu tartım: hayvan kimliği -> kg, hepsi aynı tarihte. Tek seferde kaydeder.
@@ -601,6 +668,7 @@ class AppStore extends ChangeNotifier {
       await _db.insert('weighings', Weighing(animalId: e.key, date: date, kg: e.value, note: note).toMap());
     }
     await _reload();
+    _saved();
   }
 
   /// Birden fazla hayvanı tek seferde ekler. Küpesi zaten kayıtlı olanları atlar; eklenen sayısını döndürür.
@@ -618,6 +686,7 @@ class AppStore extends ChangeNotifier {
       n++;
     }
     await _reload();
+    _saved();
     return n;
   }
 
@@ -679,6 +748,7 @@ class AppStore extends ChangeNotifier {
       await _db.insert('ration_items', RationItem(groupName: g, feedId: feedId, kgPerHead: kgPerHead).toMap());
     }
     await _reload();
+    _saved();
   }
 
   /// Bir yemin tüm gruplardaki günlük toplam kullanımı (kg).
@@ -879,6 +949,7 @@ class AppStore extends ChangeNotifier {
       if (price > 0) await _db.setSetting('feedPriceAt_$id', d);
     }
     await _reload();
+    _saved();
   }
 
   Future<void> updateFeed(Feed f, {String? priceDate}) async {
@@ -890,6 +961,7 @@ class AppStore extends ChangeNotifier {
       await _db.setSetting('feedPriceAt_${f.id}', priceDate ?? toIso(today()));
     }
     await _reload();
+    _saved();
   }
 
   List<FeedLog> groupLogsOn(String g, String date) =>
@@ -923,6 +995,7 @@ class AppStore extends ChangeNotifier {
     }
     await _reload();
     await rescheduleNotifications();
+    _saved();
   }
 
   Future<void> undoGroupFeeding(String g, {String? date}) async {
@@ -957,6 +1030,7 @@ class AppStore extends ChangeNotifier {
     f.stockKg -= give;
     await _db.update('feeds', f.toMap());
     await _reload();
+    _saved();
   }
 
   // ---------------------------------------------------------------- Sağlık
@@ -991,11 +1065,13 @@ class AppStore extends ChangeNotifier {
   Future<void> addHealth(HealthRecord h) async {
     await _db.insert('health_records', h.toMap());
     await _reload();
+    _saved();
   }
 
   Future<void> updateHealth(HealthRecord h) async {
     await _db.update('health_records', h.toMap());
     await _reload();
+    _saved();
   }
 
   // ---------------------------------------------------------------- Giderler ve kârlılık
@@ -1004,6 +1080,7 @@ class AppStore extends ChangeNotifier {
   Future<void> addExpense(Expense e) async {
     await _db.insert('expenses', e.toMap());
     await _reload();
+    _saved();
   }
 
   Future<void> deleteExpense(Expense e) async {
@@ -1144,6 +1221,7 @@ class AppStore extends ChangeNotifier {
     );
     await _reload();
     await rescheduleNotifications();
+    _saved();
   }
 
   Future<void> toggleTask(TaskItem t) async {
@@ -1252,6 +1330,7 @@ class AppStore extends ChangeNotifier {
       if (r.liters > 0) await _db.insert('milk_records', r.toMap());
     }
     await _reload();
+    _saved();
   }
 
   Future<void> deleteMilk(MilkRecord r) async {

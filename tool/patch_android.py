@@ -82,6 +82,10 @@ if acts:
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.AudioManager
+import android.media.ToneGenerator
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognizerIntent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -93,6 +97,21 @@ class MainActivity : FlutterActivity() {{
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {{
         super.configureFlutterEngine(flutterEngine)
+        // Isteğe bağlı onay sesi: bildirim ses düzeyinde, kısa ve kısık tek bip. Telefon sessizdeyse duyulmaz.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ciftlik/feedback").setMethodCallHandler {{ call, result ->
+            if (call.method != "tone") {{
+                result.notImplemented()
+                return@setMethodCallHandler
+            }}
+            try {{
+                val tg = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 35)
+                tg.startTone(ToneGenerator.TONE_PROP_BEEP, 80)
+                Handler(Looper.getMainLooper()).postDelayed({{ tg.release() }}, 400)
+            }} catch (e: Exception) {{
+                // Ses çalınamazsa sessiz geç
+            }}
+            result.success(null)
+        }}
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ciftlik/speech").setMethodCallHandler {{ call, result ->
             if (call.method != "listen") {{
                 result.notImplemented()
@@ -140,7 +159,7 @@ class MainActivity : FlutterActivity() {{
     }}
 }}
 """, encoding="utf-8")
-        print("MainActivity: sesle kayit kanali eklendi.")
+        print("MainActivity: sesle kayit ve onay sesi kanallari eklendi.")
 else:
     print("UYARI: MainActivity.kt bulunamadi; sesle kayit calismayacak.")
 

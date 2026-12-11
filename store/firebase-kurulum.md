@@ -19,3 +19,18 @@ Ortak hesap ve bulut eşitlemesi için Google Firebase projesi sizin Google hesa
    (yoksa Play'den indirilen sürümde Google ile giriş çalışmaz).
 
 Not: Firebase'in ücretsiz (Spark) planı başlangıç için yeterlidir; kredi kartı gerekmez.
+
+## App Check (çiftliğe izinsiz erişime karşı ek koruma)
+
+Uygulama 0.17'den itibaren her açılışta Google Play Integrity ile "ben gerçek Çiftlik Pusulam uygulamasıyım" kanıtı gönderir.
+Firebase bunu **zorunlu yapana kadar** hiçbir isteği engellemez; sadece kaç isteğin doğrulandığını gösterir.
+
+1. Play Console › uygulamanız › **Uygulama bütünlüğü** › Play Integrity API › Google Cloud projesini bağla
+   (Firebase projeniz `ciftlik-pusulam`'ı seçin).
+2. Firebase › **Build › App Check** › Apps › Android uygulamanız › **Play Integrity** › kaydet.
+   SHA-256 parmak izi istenirse: Play Console › Uygulama imzalama sayfasındaki **uygulama imzalama anahtarı SHA-256**.
+3. **Zorunlu yapma (Enforce) adımını hemen yapmayın.** Önce uygulama Play'de (kapalı test dahil) yayında olsun ve
+   App Check › APIs › Cloud Firestore ekranında isteklerin çoğunun "doğrulandı" göründüğünü görün. Sonra
+   Cloud Firestore için **Enforce** deyin.
+   - Zorunluluk açıkken GitHub'dan indirilen deneme APK'ları ortak hesapta eşitleme yapamaz (Play Integrity'den geçmez).
+     Deneme APK'sıyla test edecekseniz zorunluluğu kapalı tutun.

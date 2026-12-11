@@ -14,6 +14,7 @@ import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:crypto/crypto.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -96,6 +97,13 @@ class CloudService extends ChangeNotifier {
     if (ready) return;
     try {
       if (Firebase.apps.isEmpty) await Firebase.initializeApp(options: firebaseOptions);
+      // App Check: sunucu yalnızca Google Play'den kurulmuş gerçek uygulamadan gelen isteklere güvensin
+      // (Play Integrity). Firebase konsolunda "zorunlu" yapılana kadar sadece ölçülür, hiçbir isteği engellemez.
+      // Zorunlu yapmayı uygulama Play'de yayımlandıktan sonra açın: dışarıdan kurulan deneme APK'ları
+      // Play Integrity'den geçemez ve zorunluluk açıkken eşitleme yapamaz (bkz. store/firebase-kurulum.md).
+      try {
+        await FirebaseAppCheck.instance.activate(providerAndroid: const AndroidPlayIntegrityProvider());
+      } catch (_) {}
       if ((_set['deviceId'] ?? '').isEmpty) await store.setSetting('deviceId', newUid());
       _db.onLocalChange = _schedulePush;
       if (inFarm) _applyRole(role);

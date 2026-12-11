@@ -61,7 +61,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     _group = TextEditingController(text: a?.groupName ?? '');
     _mother = TextEditingController(text: a?.motherTag ?? '');
     _notes = TextEditingController(text: a?.notes ?? '');
-    _species = a?.species ?? Species.sigir;
+    _species = a?.species ?? StoreScope.read(context).farmSpecies.first;
     _sex = a?.sex ?? 'Erkek';
     final farm = StoreScope.read(context).farmType;
     _purpose = a?.purpose ??
@@ -247,9 +247,9 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
           const SizedBox(height: 6),
           Row(
             children: [
-              for (var i = 0; i < Species.all.length; i++) ...[
+              for (final (i, sp) in StoreScope.of(context).speciesChoices(_species).indexed) ...[
                 if (i > 0) const SizedBox(width: 8),
-                Expanded(child: _speciesButton(Species.all[i])),
+                Expanded(child: _speciesButton(sp)),
               ],
             ],
           ),
