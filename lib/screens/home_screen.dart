@@ -22,7 +22,6 @@ import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
-import 'quick_entry.dart';
 import 'voice_entry.dart';
 import 'main_shell.dart';
 import '../logic/monetization_config.dart';

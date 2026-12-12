@@ -1,7 +1,7 @@
 name: ciftlik_pusulam
 description: "Çiftlik Pusulam — hayvancılık işletmeleri için kayıt, yem ve kârlılık uygulaması."
 publish_to: "none"
-version: 0.17.0+47
+version: 0.18.0+49
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
