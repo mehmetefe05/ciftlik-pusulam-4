@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-07",
+  "guncelleme": "2026-12-13",
   "not": "Uygulama internete bağlanınca bu dosyayı okur. Fiyatlar yerel para birimindedir: milk = çiğ inek sütü / litre, carcass = sığır karkas / kg. milkDate/carcassDate: fiyatın ait olduğu tarih; uygulama 60 günden eskiyse kullanıcıyı uyarır.",
   "bolgeler": {
     "TR": {
@@ -44,11 +44,8 @@
     },
     "AU": {
       "milk": 0.7,
-      "carcass": 8.73,
       "milkSource": "Opening prices 2026-27 (estimate)",
-      "carcassSource": "EYCI, Mar 2026",
-      "milkDate": "2026-07-01",
-      "carcassDate": "2026-03-01"
+      "milkDate": "2026-07-01"
     }
   }
 }

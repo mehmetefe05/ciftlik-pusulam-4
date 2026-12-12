@@ -380,6 +380,18 @@ List<Animal> _animalsForDigits(List<Animal> pool, String c) {
   }).toList();
 }
 
+/// Küpe numarasına (tam ya da son rakamlar) uyan hayvanlar. Asistan da kullanır.
+List<Animal> animalsByNumber(List<Animal> pool, String digits) => _animalsForDigits(pool, digits);
+
+/// Cümlede adı geçen hayvanlar.
+List<Animal> animalsByName(String text, List<Animal> pool) => _matchNames(_tokens(text), pool);
+
+/// Cümledeki sayılar (ham rakamlarıyla): küpe araması için.
+List<String> numberTokensIn(String text) => [
+      for (final n in _numbers(_tokens(text)))
+        if (n.raw.isNotEmpty) n.raw else if (n.value == n.value.roundToDouble()) n.value.toInt().toString()
+    ];
+
 /// Kelime, aranan sözcükle başlıyor mu (Türkçe ekleri tolere eder: "arpayı", "sarıkız'a")
 bool _wordHits(String token, String word) {
   if (word.length < 2) return token == word;

@@ -7,6 +7,7 @@ import 'package:ciftlik_pusulam/data/models.dart';
 import 'package:ciftlik_pusulam/data/readiness.dart';
 import 'package:ciftlik_pusulam/data/reproduction.dart';
 import 'package:ciftlik_pusulam/data/store.dart';
+import 'package:ciftlik_pusulam/logic/assistant.dart';
 import 'package:ciftlik_pusulam/logic/calc.dart';
 import 'package:ciftlik_pusulam/logic/format.dart';
 import 'package:ciftlik_pusulam/platform/feedback.dart';
@@ -326,6 +327,46 @@ void main() {
       await s.addWeighing(s.animals.first.id!, daysAgo(0), 410);
       expect(calls, [true, false]);
       s.onRecordSaved = null;
+    });
+  });
+
+  group('Asistan', () {
+    test('Hayvan sayısı, tek hayvan, yem stoğu, fiyat, nasıl yapılır', () async {
+      final s = await freshStore();
+      final id = await s.addAnimal(Animal(tag: 'TR340000001234', species: Species.sigir, entryDate: _ago(30)));
+      await s.addAnimal(Animal(tag: 'TR340000001235', species: Species.sigir, entryDate: _ago(30)));
+      await s.addAnimal(Animal(tag: 'K-1', species: Species.koyun, sex: 'Dişi', entryDate: _ago(30)));
+      await s.addStock(name: 'Arpa ezmesi', kg: 500, price: 9.5, icon: 'cuval');
+
+      var a = answerQuestion(s, 'Kaç hayvanım var?');
+      expect(a.text, contains('3 aktif hayvan'));
+
+      a = answerQuestion(s, '1234 ne durumda');
+      expect(a.actions.single.target, AssistantTarget.animal);
+      expect(a.actions.single.id, id);
+
+      a = answerQuestion(s, 'Yem stoğum kaç gün yeter?');
+      expect(a.text, contains('Arpa ezmesi'));
+
+      a = answerQuestion(s, 'Arpanın fiyatı ne?');
+      expect(a.text, contains('Arpa ezmesi'));
+      expect(a.text, contains('/kg'));
+
+      a = answerQuestion(s, 'Nasıl hayvan eklerim?');
+      expect(a.actions.first.target, AssistantTarget.animals);
+
+      a = answerQuestion(s, 'Rasyonu nereden görürüm?');
+      expect(a.actions.first.target, AssistantTarget.ration);
+
+      a = answerQuestion(s, 'Bu ay kâr ne durumda?');
+      expect(a.actions.first.target, AssistantTarget.profit);
+
+      a = answerQuestion(s, 'Karkas fiyatı ne?');
+      expect(a.text, contains('Karkas fiyatı'));
+
+      a = answerQuestion(s, 'yarın yağmur yağacak mı');
+      expect(a.text, contains('anlayamadım'));
+      expect(a.suggestions, isNotEmpty);
     });
   });
 }

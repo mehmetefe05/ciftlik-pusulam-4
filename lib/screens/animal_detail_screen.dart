@@ -609,7 +609,7 @@ class _ProfitTabState extends State<_ProfitTab> {
   void initState() {
     super.initState();
     final s = StoreScope.read(context);
-    _price = TextEditingController(text: s.defaultCarcassPrice.round().toString());
+    _price = TextEditingController(text: s.defaultCarcassPrice > 0 ? s.defaultCarcassPrice.round().toString() : '');
   }
 
   @override
@@ -930,7 +930,7 @@ class _ExitFormState extends State<_ExitForm> {
     super.initState();
     final s = StoreScope.read(context);
     final a = widget.animal;
-    _price = TextEditingController(text: s.defaultCarcassPrice.round().toString());
+    _price = TextEditingController(text: s.defaultCarcassPrice > 0 ? s.defaultCarcassPrice.round().toString() : '');
     _fee.text = s.slaughterFee(a.species).round().toString();
     if (widget.edit) {
       _type = a.status;

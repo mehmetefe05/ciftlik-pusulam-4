@@ -22,9 +22,9 @@ import 'profit_screen.dart';
 import 'settings_screen.dart';
 import 'slaughter_screen.dart';
 import 'weight_screen.dart';
-import '../platform/ads.dart';
 import 'quick_entry.dart';
 import 'voice_entry.dart';
+import 'main_shell.dart';
 import '../logic/monetization_config.dart';
 import 'premium_screen.dart';
 
@@ -40,15 +40,15 @@ class HomeScreen extends StatelessWidget {
     final alerts = s.alerts;
     final species = Species.all.where((sp) => s.countBySpecies(sp) > 0).toList();
 
-    final showTour = s.settings['tour_done'] != '1';
-    return Stack(children: [
-      Scaffold(
+    return Scaffold(
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: EdgeInsets.only(bottom: voiceEntryAvailable ? 150 : 90),
+          padding: EdgeInsets.only(bottom: voiceEntryAvailable ? 90 : 24),
           children: [
-            _Header(onSettings: () => _go(context, const SettingsScreen())),
+            _Header(onSettings: () {
+              if (!MainShell.goTab(context, 3)) _go(context, const SettingsScreen());
+            }),
             Transform.translate(
               offset: const Offset(0, -18),
               child: Padding(
@@ -76,7 +76,9 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   _MenuGrid(
                     tiles: [
-                      _Tile(t('Hayvanlarım'), t('Liste & ekle'), Ic.cow, C.green, C.leafBg, () => _go(context, const AnimalsScreen()), key: TourKeys.animals),
+                      _Tile(t('Hayvanlarım'), t('Liste & ekle'), Ic.cow, C.green, C.leafBg, () {
+                        if (!MainShell.goTab(context, 1)) _go(context, const AnimalsScreen());
+                      }, key: TourKeys.animals),
                       _Tile(t('Kilo Takibi'), t('Tartım gir'), Ic.scale, C.blue, C.blueBg, () => _go(context, const WeightScreen()), key: TourKeys.weight),
                       _Tile(t('Yem & Yemleme'), t('Stok, rasyon'), Ic.sack, C.brown, C.brownBg, () => _go(context, const FeedScreen()), key: TourKeys.feed),
                       _Tile(t('Sağlık & Aşı'), tf('{n} aşı bekliyor', {'n': s.pendingVaccines.length}), Ic.syringe, C.red, C.redBg,
@@ -100,27 +102,8 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (voiceEntryAvailable) ...[
-            VoiceFab(key: TourKeys.voice),
-            const SizedBox(height: 12),
-          ],
-          FloatingActionButton.extended(
-            key: TourKeys.quick,
-            heroTag: 'hizli-kayit',
-            onPressed: () => showQuickEntry(context),
-            icon: const Icon(Icons.add),
-            label: Text(t('Hızlı kayıt'), style: const TextStyle(fontWeight: FontWeight.w800)),
-          ),
-        ],
-      ),
-      bottomNavigationBar: const BannerAdSlot(),
-    ),
-      if (showTour) TourOverlay(onDone: () => s.setSetting('tour_done', '1')),
-    ]);
+      floatingActionButton: voiceEntryAvailable ? VoiceFab(key: TourKeys.voice) : null,
+    );
   }
 }
 
@@ -157,7 +140,6 @@ class _Header extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  key: TourKeys.settings,
                   tooltip: t('Ayarlar'),
                   onPressed: onSettings,
                   style: IconButton.styleFrom(backgroundColor: C.green2, minimumSize: const Size(48, 48)),

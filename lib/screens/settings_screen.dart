@@ -17,6 +17,7 @@ import '../logic/app_info.dart';
 import 'terms_screen.dart';
 import '../ui/widgets.dart';
 import '../platform/feedback.dart';
+import 'data_sources_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -262,6 +263,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 StoreScope.read(context).setSetting('tour_done', '');
                 Navigator.of(context).popUntil((r) => r.isFirst);
               },
+            ),
+          ),
+          const SizedBox(height: 8),
+          AppCard(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_outlined, color: C.green),
+              title: Text(t('Veri kaynakları'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(t('Fiyatların, hesap modellerinin ve referans değerlerin kaynağı')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DataSourcesScreen())),
             ),
           ),
           const SizedBox(height: 8),

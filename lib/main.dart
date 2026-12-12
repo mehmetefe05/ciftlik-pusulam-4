@@ -11,7 +11,7 @@ import 'logic/premium.dart';
 import 'logic/region.dart';
 import 'platform/ads.dart';
 import 'platform/feedback.dart';
-import 'screens/home_screen.dart';
+import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/terms_screen.dart';
 import 'ui/theme.dart';
@@ -95,7 +95,7 @@ class CiftlikPusulamApp extends StatelessWidget {
             },
             home: startupError != null
                 ? _StartupError(error: startupError!)
-                : (!s.termsAccepted ? const TermsScreen() : (s.onboarded ? const HomeScreen() : const OnboardingScreen())),
+                : (!s.termsAccepted ? const TermsScreen() : (s.onboarded ? const MainShell() : const OnboardingScreen())),
           );
         },
       ),

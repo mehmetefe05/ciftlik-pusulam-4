@@ -24,6 +24,16 @@ class PriceFreshnessNote extends StatelessWidget {
     final line = userSet
         ? (d == null ? t('Sizin girdiğiniz fiyat.') : tf('Sizin girdiğiniz fiyat ({date}).', {'date': when}))
         : tf('Bölge varsayılanı: {src}{date}. Kendi fiyatınızı girin.', {'src': src ?? t('yakın tarihli piyasa ortalaması'), 'date': when.isEmpty ? '' : ', $when'});
+    final noDefault = !userSet && (kind == 'carcass' ? Region.carcass == null : Region.milk == null);
+    if (noDefault) {
+      return Container(
+        margin: const EdgeInsets.only(top: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(color: C.warnBg, borderRadius: BorderRadius.circular(10)),
+        child: Text(t('Bölgeniz için hazır bir fiyat yok. Güncel fiyatınızı girin; hesaplar bu fiyatla yapılır.'),
+            style: const TextStyle(fontSize: 12.5, color: C.warnInk)),
+      );
+    }
     final stale = age != null && age > staleDays;
     if (!stale) {
       return Padding(

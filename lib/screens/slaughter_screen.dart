@@ -48,7 +48,7 @@ class _SlaughterScreenState extends State<SlaughterScreen> {
     if (_inited) return;
     _inited = true;
     final s = StoreScope.read(context);
-    _price.text = s.defaultCarcassPrice.round().toString();
+    _price.text = s.defaultCarcassPrice > 0 ? s.defaultCarcassPrice.round().toString() : '';
     _species = s.farmSpecies.first;
     final ready = s.readyForSlaughter();
     final id = widget.initialAnimalId ?? (ready.isNotEmpty ? ready.first.$1.id : (s.activeAnimals.isEmpty ? null : s.activeAnimals.first.id));

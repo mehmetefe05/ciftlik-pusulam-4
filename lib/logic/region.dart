@@ -121,7 +121,8 @@ class Region {
       tagHint: '982 000123456789',
       tagNote: 'Enter the NLIS tag number. The app does not replace the NLIS database.',
       milkPrice: 0.70, // ~A\$9/kg milk solids opening price 2026-27 ≈ 0.70/L (estimate)
-      carcassPrice: 8.73, // EYCI ~873 c/kg cwt, Mar 2026
+      // Karkas fiyatı yok: Avustralya'daki gösterge fiyatlar (EYCI vb.) MLA'nın; ticari kullanım yazılı izin istiyor.
+      // Kullanıcı kendi fiyatını girer.
     ),
   ];
 
@@ -149,7 +150,7 @@ class Region {
     'ES': {'milk': ('2026-09-01', 'MAPA'), 'carcass': ('2026-11-01', 'Lonja de Salamanca')},
     'BR': {'milk': ('2026-10-01', 'Cepea'), 'carcass': ('2026-11-01', 'Cepea boi gordo')},
     'GB': {'milk': ('2026-10-01', 'Defra farmgate'), 'carcass': ('2026-11-01', 'R4L steer deadweight')},
-    'AU': {'milk': ('2026-07-01', 'Opening prices 2026-27 (estimate)'), 'carcass': ('2026-03-01', 'EYCI')},
+    'AU': {'milk': ('2026-07-01', 'Processor opening prices 2026-27 (estimate)')},
   };
 
   /// Varsayılan fiyatın geçerli olduğu tarih (ISO) — 'milk' veya 'carcass'.
@@ -164,4 +165,12 @@ String get cur => Region.current.currency;
 
 /// Örnek fiyatlar Türkiye için yazıldı (dana karkas 580 ₺/kg). Diğer bölgelerde
 /// o bölgenin karkas fiyatı oranında ölçeklenir; kaba bir başlangıç değeridir.
-double get regionPriceFactor => (Region.carcass ?? 580) / 580;
+double get regionPriceFactor {
+  final c = Region.carcass;
+  if (c != null) return c / 580;
+  // Bölgenin karkas fiyatı yoksa kabaca kur oranı
+  if (Region.current.currencyCode == 'TRY') return 1;
+  final v = Online.convert(580, 'TRY', Region.current.currencyCode);
+  // Kur henüz inmediyse kaba bir oran (yalnızca örnek değerler için; hesaplarda kullanıcının fiyatı esastır)
+  return v == 580 ? 0.035 : v / 580;
+}
