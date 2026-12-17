@@ -7,23 +7,18 @@ def get(url):
     return urllib.request.urlopen(req, timeout=60).read()
 assets = json.loads(get('https://api.polyhaven.com/assets?t=textures'))
 TARGETS = {
-    'wall_tiles': (['tile', 'tiles'], ['white', 'ceramic', 'bathroom', 'kitchen', 'square'], ['roof', 'stone', 'brick', 'floor']),
-    'floor':      (['floor', 'tiles'], ['tile', 'checker', 'terrazzo', 'marble', 'ceramic'], ['wood', 'parquet', 'roof']),
-    'wood':       (['wood'], ['table', 'plank', 'planks', 'oak', 'board'], ['bark', 'rough', 'log', 'floor']),
-    'metal':      (['metal'], ['brushed', 'steel', 'stainless', 'plate', 'sheet'], ['rust', 'corrugated', 'rusty', 'painted', 'grate']),
-    'plaster':    (['plaster', 'paint', 'painted'], ['wall', 'smooth', 'plaster'], ['brick', 'rough', 'damaged', 'stone']),
-    'fabric':     (['fabric', 'cloth'], ['cotton', 'pattern', 'denim', 'linen'], ['leather', 'carpet']),
+    'wall_tiles': 'interior_tiles',
+    'floor': 'floor_tiles_06',
+    'wood': 'kitchen_wood',
+    'marble': 'marble_01',
+    'fabric': 'fabric_pattern_05',
+    'counter_tiles': 'floor_tiles_08',
 }
+import glob
+for f in glob.glob(f'{OUT}/*.jpg'):
+    os.remove(f)
 report = {}
-for key, (must, prefer, avoid) in TARGETS.items():
-    best, best_score = None, -999
-    for aid, a in assets.items():
-        words = ' '.join([aid.lower(), a.get('name', '').lower(), ' '.join(a.get('tags', [])).lower(), ' '.join(a.get('categories', [])).lower()])
-        if not any(m in words for m in must):
-            continue
-        score = sum(3 for p in prefer if p in words) - sum(5 for v in avoid if v in words)
-        if score > best_score:
-            best, best_score = aid, score
+for key, best in TARGETS.items():
     files = json.loads(get(f'https://api.polyhaven.com/files/{best}'))
     got = {}
     for kind, name in [('Diffuse', 'diff'), ('nor_gl', 'nor')]:
@@ -33,7 +28,7 @@ for key, (must, prefer, avoid) in TARGETS.items():
             got[name] = url
         except Exception as e:
             got[name] = f'yok: {e}'
-    report[key] = {'id': best, 'puan': best_score, 'adres': f'https://polyhaven.com/a/{best}', 'dosyalar': got}
-    print(key, best, best_score)
+    report[key] = {'id': best, 'adres': f'https://polyhaven.com/a/{best}', 'dosyalar': got}
+    print(key, best, got)
 json.dump(report, open(f'{OUT}/KAYNAKLAR.json', 'w'), indent=2, ensure_ascii=False)
 open(f'{OUT}/LISANS.txt', 'w').write('Bu klasördeki dokular Poly Haven (polyhaven.com) kaynaklıdır ve CC0 lisanslıdır: telifsiz, ticari kullanım serbest.\n')
