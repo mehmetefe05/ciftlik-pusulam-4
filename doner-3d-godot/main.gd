@@ -2269,7 +2269,7 @@ func _update_customers(delta: float) -> void:
 
 
 func _inspect(c: Dictionary) -> void:
-	var ok := meat_counts["tavuk"] >= PORTION
+	var ok: bool = meat_counts["tavuk"] >= PORTION
 	for t in TOPS:
 		if top_counts[t] < 1:
 			ok = false
