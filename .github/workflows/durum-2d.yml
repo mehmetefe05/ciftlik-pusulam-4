@@ -1,0 +1,118 @@
+name: Dürüm Durağı 2D (Godot) APK
+
+on:
+  push:
+    branches: [oyun-ornekleri]
+    paths: ['durum-duragi-2d/**', '.github/workflows/durum-2d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ayarlarını hazırla
+        run: |
+          mkdir -p logs ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.config/godot ~/.config/ 2>/dev/null || true
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
+      - name: APK derle
+        run: |
+          set -o pipefail
+          KS=/root/debug.keystore
+          if [ ! -f "$KS" ]; then
+            KS=/tmp/debug.keystore
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore "$KS" -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+          fi
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$KS"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          mkdir -p build
+          cd durum-duragi-2d
+          timeout 300 godot --headless --editor --quit 2>&1 | tee ../logs/import.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/import.log
+          godot --headless --export-debug "Android" ../build/durum-duragi.apk 2>&1 | tee ../logs/export.log
+          test -f ../build/durum-duragi.apk
+          ls -la ../build
+      - name: Oyunu bot ile 7 gün oynatıp test et
+        run: |
+          cd durum-duragi-2d
+          timeout 300 stdbuf -oL -eL godot --headless -- selftest > ../logs/selftest.log 2>&1 || true
+          cat ../logs/selftest.log
+          ! grep -E "SCRIPT ERROR|Parse Error|Assertion failed" ../logs/selftest.log
+          grep -q "SELFTEST OK" ../logs/selftest.log
+      - name: Ekran görüntüsü al (çizim kodu hatasız mı)
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libgl1-mesa-dri libegl1 libasound2 libpulse0 > /dev/null
+          mkdir -p ekranlar
+          cd durum-duragi-2d
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-method gl_compatibility --resolution 1280x720 --audio-driver Dummy -- ekran klasor=$GITHUB_WORKSPACE/ekranlar > ../logs/ekran.log 2>&1 || true
+          cat ../logs/ekran.log | tail -40
+          ls -la ../ekranlar
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/ekran.log
+          test -f ../ekranlar/2-oyun.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: durum-duragi-apk
+          path: build/durum-duragi.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: durum-duragi-log
+          path: |
+            logs/
+            ekranlar/
+          retention-days: 7
+
+  log-kaydet:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: oyun-ornekleri
+      - uses: actions/download-artifact@v4
+        with:
+          name: durum-duragi-log
+          path: yeni-log
+        continue-on-error: true
+      - name: Derleme özetini dala yaz
+        run: |
+          mkdir -p derleme-loglari durum-duragi-ekranlar
+          { echo "Sonuç: ${{ needs.build.result }} — $(date -u)"; for f in yeni-log/logs/*.log; do echo; echo "=== $f (son 120 satır)"; tail -n 120 "$f"; done; } > derleme-loglari/durum-2d.txt 2>/dev/null || true
+          cp yeni-log/ekranlar/*.png durum-duragi-ekranlar/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add derleme-loglari/durum-2d.txt durum-duragi-ekranlar
+          git commit -m "Dürüm Durağı derleme özeti" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+  apk-dala-yaz:
+    needs: build
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: durum-duragi-apk
+          path: out
+      - name: APK'yı apk-durum dalına koy (sadece son sürüm tutulur)
+        run: |
+          cd out
+          git init -q -b apk-durum
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Dürüm Durağı APK"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-durum

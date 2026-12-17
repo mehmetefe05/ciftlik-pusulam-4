@@ -1,0 +1,7 @@
+Dokular:
+- duvar.jpg, mermer.jpg, tahta.jpg, zemin.jpg: Poly Haven (polyhaven.com), CC0 (telifsiz, ticari kullanım serbest).
+  Kaynak dosyalar: doner-3d-godot/tex/ph (KAYNAKLAR.json).
+- sis.png, lavas.png, ekmek.png, et.png, domates.png, sogan.png, celik.png: bu depoda
+  tools/blender/dokular.py ile kodla üretildi (dışarıdan alınmadı).
+Sesler ve müzik: tools/durum_ses.py ile tamamen sentezlendi (kayıt ya da dış kaynak yok).
+Karakterler, simgeler ve arayüz: main.gd içinde kodla çiziliyor.
