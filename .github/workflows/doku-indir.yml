@@ -1,0 +1,24 @@
+name: CC0 dokuları indir (Poly Haven)
+on:
+  push:
+    branches: [oyun-ornekleri]
+    paths: ['tools/doku_indir.py', '.github/workflows/doku-indir.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dokuları indir
+        run: python3 tools/doku_indir.py 2>&1 | tee doku.log
+      - name: Dala kaydet
+        if: always()
+        run: |
+          mkdir -p derleme-loglari && cp doku.log derleme-loglari/doku.txt || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add doner-3d-godot/tex/ph derleme-loglari/doku.txt
+          git commit -m "Poly Haven CC0 dokuları" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
