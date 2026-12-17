@@ -1,4 +1,4 @@
-Sonuç: success — Thu Dec 17 13:04:07 UTC 2026
+Sonuç: success — Thu Dec 17 13:15:54 UTC 2026
 
 === yeni-log/2d-analyze.log (son 120 satır)
 Analyzing doner-2d-flutter...                                   
@@ -6,7 +6,7 @@ Analyzing doner-2d-flutter...
 warning • The URI 'package:flutter_lints/flutter.yaml' included in '/home/runner/work/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-2d-flutter/analysis_options.yaml' can't be found when analyzing '/home/runner/work/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-2d-flutter' • analysis_options.yaml:10:10 • include_file_not_found
    info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/main.dart:8:1 • deprecated_member_use
 
-2 issues found. (ran in 4.3s)
+2 issues found. (ran in 4.9s)
 
 === yeni-log/2d-build.log (son 120 satır)
 Running Gradle task 'assembleRelease'...                        
@@ -104,40 +104,40 @@ Loading local repository...
 
 Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 1096 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
 Caught exception: Already watching path: /home/runner/work/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-2d-flutter/android
-Running Gradle task 'assembleRelease'...                          135.6s
+Running Gradle task 'assembleRelease'...                          209.4s
 ✓ Built build/app/outputs/flutter-apk/app-release.apk (43.1MB)
 
 === yeni-log/2d-create.log (son 120 satır)
 Recreating project ....
-  .gitignore (created)
-  README.md (created)
-  android/app/src/main/kotlin/com/mehmetefe/doner2d/MainActivity.kt (created)
-  android/app/build.gradle.kts (created)
-  android/doner2d_android.iml (created)
-  android/build.gradle.kts (created)
-  doner2d.iml (created)
-  android/gradle.properties (created)
-  android/app/src/debug/AndroidManifest.xml (created)
-  android/app/src/profile/AndroidManifest.xml (created)
-  android/app/src/main/AndroidManifest.xml (created)
-  android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (created)
-  android/app/src/main/res/drawable-v21/launch_background.xml (created)
-  android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png (created)
-  android/app/src/main/res/mipmap-xhdpi/ic_launcher.png (created)
-  android/app/src/main/res/mipmap-hdpi/ic_launcher.png (created)
-  android/app/src/main/res/drawable/launch_background.xml (created)
-  android/app/src/main/res/values/styles.xml (created)
-  android/app/src/main/res/values-night/styles.xml (created)
-  android/app/src/main/res/mipmap-mdpi/ic_launcher.png (created)
-  android/settings.gradle.kts (created)
-  android/.gitignore (created)
-  android/gradle/wrapper/gradle-wrapper.properties (created)
-  analysis_options.yaml (created)
+  .idea/libraries/Dart_SDK.xml (created)
+  .idea/libraries/KotlinJavaRuntime.xml (created)
+  .idea/runConfigurations/main_dart.xml (created)
   .idea/modules.xml (created)
   .idea/workspace.xml (created)
-  .idea/libraries/KotlinJavaRuntime.xml (created)
-  .idea/libraries/Dart_SDK.xml (created)
-  .idea/runConfigurations/main_dart.xml (created)
+  android/gradle/wrapper/gradle-wrapper.properties (created)
+  android/gradle.properties (created)
+  android/settings.gradle.kts (created)
+  android/.gitignore (created)
+  android/app/src/profile/AndroidManifest.xml (created)
+  android/app/src/main/res/drawable-v21/launch_background.xml (created)
+  android/app/src/main/res/mipmap-xhdpi/ic_launcher.png (created)
+  android/app/src/main/res/values-night/styles.xml (created)
+  android/app/src/main/res/drawable/launch_background.xml (created)
+  android/app/src/main/res/mipmap-hdpi/ic_launcher.png (created)
+  android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png (created)
+  android/app/src/main/res/mipmap-mdpi/ic_launcher.png (created)
+  android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (created)
+  android/app/src/main/res/values/styles.xml (created)
+  android/app/src/main/AndroidManifest.xml (created)
+  android/app/src/debug/AndroidManifest.xml (created)
+  README.md (created)
+  .gitignore (created)
+  doner2d.iml (created)
+  android/build.gradle.kts (created)
+  android/doner2d_android.iml (created)
+  android/app/build.gradle.kts (created)
+  android/app/src/main/kotlin/com/mehmetefe/doner2d/MainActivity.kt (created)
+  analysis_options.yaml (created)
   test/widget_test.dart (created)
 Got dependencies.
 Wrote 33 files.
