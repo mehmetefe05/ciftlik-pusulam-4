@@ -44,7 +44,9 @@ jobs:
       - name: Oyunu kendi kendine oynatıp test et
         run: |
           cd doner-3d-godot
-          timeout 150 stdbuf -oL -eL godot --headless -- selftest 2>&1 | tee ../logs/3d-run.log || true
+          timeout 150 stdbuf -oL -eL godot --headless -- selftest > ../logs/3d-run-full.log 2>&1 || true
+          grep -v -E 'mesh_storage|Parameter "m"|^\s*$' ../logs/3d-run-full.log > ../logs/3d-run.log || true
+          cat ../logs/3d-run.log
           ! grep -E "SCRIPT ERROR|Parse Error|Assertion failed" ../logs/3d-run.log
           grep -q "SELFTEST OK" ../logs/3d-run.log
       - uses: actions/upload-artifact@v4
