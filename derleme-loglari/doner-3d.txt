@@ -1,4 +1,4 @@
-Sonuç: success — Thu Dec 17 14:09:44 UTC 2026
+Sonuç: success — Thu Dec 17 14:30:18 UTC 2026
 
 === yeni-log/3d-export.log (son 150 satır)
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
@@ -107,6 +107,8 @@ export: end
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
 
 Could not find version of build tools that matches Target SDK, using 33.0.2
+WARNING: Ignoring face with non-finite normal in LOD generation.
+     at: generate_lods (scene/resources/3d/importer_mesh.cpp:521)
 
 === yeni-log/3d-run.log (son 150 satır)
 ERROR: Parameter "m" is null.
@@ -264,23 +266,23 @@ ERROR: Parameter "m" is null.
 HOME=/github/home
 /github/home/.config/godot:
 total 24
-drwxr-xr-x 5 root root 4096 Dec 17 14:09 .
-drwxr-xr-x 3 root root 4096 Dec 17 14:09 ..
--rw-r--r-- 1 root root  558 Dec 17 14:09 editor_settings-4.3.tres
-drwxr-xr-x 2 root root 4096 Dec 17 14:09 feature_profiles
-drwxr-xr-x 2 root root 4096 Dec 17 14:09 script_templates
-drwxr-xr-x 2 root root 4096 Dec 17 14:09 text_editor_themes
+drwxr-xr-x 5 root root 4096 Dec 17 14:29 .
+drwxr-xr-x 3 root root 4096 Dec 17 14:29 ..
+-rw-r--r-- 1 root root  558 Dec 17 14:29 editor_settings-4.3.tres
+drwxr-xr-x 2 root root 4096 Dec 17 14:29 feature_profiles
+drwxr-xr-x 2 root root 4096 Dec 17 14:29 script_templates
+drwxr-xr-x 2 root root 4096 Dec 17 14:29 text_editor_themes
 
 /github/home/.local/share/godot/export_templates:
 total 12
-drwxr-xr-x 3 root root 4096 Dec 17 14:09 .
-drwxr-xr-x 3 root root 4096 Dec 17 14:09 ..
-drwxr-xr-x 2 root root 4096 Dec 17 14:09 4.3.stable
+drwxr-xr-x 3 root root 4096 Dec 17 14:29 .
+drwxr-xr-x 3 root root 4096 Dec 17 14:29 ..
+drwxr-xr-x 2 root root 4096 Dec 17 14:29 4.3.stable
 
 /root:
 total 52
 drwx------ 1 root root 4096 Oct 22  2024 .
-drwxr-xr-x 1 root root 4096 Dec 17 14:09 ..
+drwxr-xr-x 1 root root 4096 Dec 17 14:29 ..
 drwxr-xr-x 3 root root 4096 Oct 22  2024 .android
 -rw-r--r-- 1 root root 3106 Oct 15  2021 .bashrc
 drwxr-xr-x 1 root root 4096 Oct 22  2024 .cache
