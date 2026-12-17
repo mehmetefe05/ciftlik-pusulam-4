@@ -35,23 +35,25 @@ const P_PLATES := Vector3(-0.48, 0, 0.45)
 const P_LAVAS := Vector3(-0.6, 0, 0.97)
 const P_EKMEK := Vector3(-0.22, 0, 0.97)
 const P_BOARD := Vector3(0.1, 0, 0.5)
-const P_TRAY := {"domates": Vector3(0.2, 0, 0.97), "sogan": Vector3(0.56, 0, 0.97), "marul": Vector3(0.92, 0, 0.97)}
-const TOP_PAN := Vector2(0.32, 0.26)
+const P_TRAY := {"domates": Vector3(0.17, 0, 0.97), "sogan": Vector3(0.48, 0, 0.97), "marul": Vector3(0.79, 0, 0.97)}
+const TOP_PAN := Vector2(0.28, 0.26)
 const P_FRYER := Vector3(0.73, 0, 0.42)
 const P_FRIES := Vector3(1.01, 0, 0.45)
 const P_CUT := Vector3(1.45, 0, 0.45)
 const P_VEG := {"domates": Vector3(1.29, 0, 0.45), "sogan": Vector3(1.45, 0, 0.45), "marul": Vector3(1.62, 0, 0.45)}
-const P_DRINKS := Vector3(1.92, 0, 0.7)
-const P_CHOPPER := Vector3(2.05, 0, 0.27)
-const P_TRASH := Vector3(1.98, 0, 0.97)
+const P_DRINKS := Vector3(1.7, 0, 0.97)
+const P_AYRAN := Vector3(1.63, 0, 0.97)
+const P_KOLA := Vector3(1.77, 0, 0.97)
+const P_CHOPPER := Vector3(1.45, 0, 0.72)
+const P_TRASH := Vector3(2.02, 0, 0.97)
 const EXTRA_Z := 0.97
 const EXTRAS := {
-	"aci_sos": {"ad": "acı sos", "x": 1.16, "renk": Color(0.7, 0.08, 0.04), "tip": "sos", "acan": "aci_sos"},
-	"mayonez": {"ad": "mayonez", "x": 1.27, "renk": Color(0.97, 0.92, 0.7), "tip": "sos", "acan": "mayonez"},
-	"ketcap": {"ad": "ketçap", "x": 1.38, "renk": Color(0.85, 0.1, 0.08), "tip": "sos", "acan": "ketcap"},
-	"yogurt": {"ad": "yoğurt", "x": 1.49, "renk": Color(0.97, 0.97, 0.95), "tip": "sos", "acan": "iskender"},
-	"pul_biber": {"ad": "pul biber", "x": 1.62, "renk": Color(0.75, 0.15, 0.05), "tip": "baharat", "acan": "pul_biber"},
-	"sumak": {"ad": "sumak", "x": 1.74, "renk": Color(0.45, 0.08, 0.18), "tip": "baharat", "acan": "sumak"},
+	"aci_sos": {"ad": "acı sos", "x": 1.0, "renk": Color(0.7, 0.08, 0.04), "tip": "sos", "acan": "aci_sos"},
+	"mayonez": {"ad": "mayonez", "x": 1.1, "renk": Color(0.97, 0.92, 0.7), "tip": "sos", "acan": "mayonez"},
+	"ketcap": {"ad": "ketçap", "x": 1.2, "renk": Color(0.85, 0.1, 0.08), "tip": "sos", "acan": "ketcap"},
+	"yogurt": {"ad": "yoğurt", "x": 1.3, "renk": Color(0.97, 0.97, 0.95), "tip": "sos", "acan": "iskender"},
+	"pul_biber": {"ad": "pul biber", "x": 1.41, "renk": Color(0.75, 0.15, 0.05), "tip": "baharat", "acan": "pul_biber"},
+	"sumak": {"ad": "sumak", "x": 1.51, "renk": Color(0.45, 0.08, 0.18), "tip": "baharat", "acan": "sumak"},
 }
 const DRINKS := {"ayran": 30, "kola": 35}
 const FRIES_PRICE := 45
@@ -704,6 +706,16 @@ func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	_pickable("meat_" + kind, Vector3(tp.x, COUNTER_Y + 0.06, tp.z), Vector3(MEAT_PAN.x, 0.16, MEAT_PAN.y), parent)
 
 
+func _fit_camera() -> void:
+	# dar ekranlarda (tablet) yanlar kesilmesin: yatay görüş en az 2:1 ekrandaki kadar olsun
+	var sz := get_viewport().get_visible_rect().size
+	var aspect := sz.x / maxf(1.0, sz.y)
+	var v := tan(deg_to_rad(33.0))
+	if aspect < 2.0:
+		v = v * 2.0 / maxf(aspect, 0.5)
+	cam.fov = rad_to_deg(2.0 * atan(v))
+
+
 func _build_world() -> void:
 	var env_node := WorldEnvironment.new()
 	var env := Environment.new()
@@ -729,6 +741,8 @@ func _build_world() -> void:
 	add_child(cam)
 	cam.position = Vector3(0.2, 2.1, -1.0)
 	cam.look_at(Vector3(0.2, 0.95, 1.15))
+	get_viewport().size_changed.connect(_fit_camera)
+	_fit_camera()
 
 	wall_mat = _ph("wall_tiles", Color(1.08, 1.08, 1.1), 0.7, 0.4).duplicate()
 	var plaster := _ph("marble", Color(1.0, 0.98, 0.95), 0.5)
@@ -872,24 +886,24 @@ func _build_world() -> void:
 	var crate_m := _plain(Color(0.15, 0.4, 0.75), 0.6)
 	var ay := _station("ayran")
 	var ko := _station("kola")
-	_box(Vector3(0.34, 0.03, 0.26), Vector3(P_DRINKS.x, COUNTER_Y + 0.015, P_DRINKS.z), crate_m)
+	_box(Vector3(0.28, 0.03, 0.24), Vector3(P_DRINKS.x, COUNTER_Y + 0.015, P_DRINKS.z), crate_m)
 	for i in 4:
-		_cup(ay, Vector3(P_DRINKS.x - 0.12 + (i % 2) * 0.08, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "ayran")
-		_cup(ko, Vector3(P_DRINKS.x + 0.05 + (i % 2) * 0.07, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "kola")
-	_pickable("ayran", Vector3(P_DRINKS.x - 0.08, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.17, 0.16, 0.26), ay)
-	_pickable("kola", Vector3(P_DRINKS.x + 0.085, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.17, 0.16, 0.26), ko)
+		_cup(ay, Vector3(P_AYRAN.x - 0.035 + (i % 2) * 0.07, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "ayran")
+		_cup(ko, Vector3(P_KOLA.x - 0.03 + (i % 2) * 0.065, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "kola")
+	_pickable("ayran", Vector3(P_AYRAN.x, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.14, 0.16, 0.24), ay)
+	_pickable("kola", Vector3(P_KOLA.x, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.14, 0.16, 0.24), ko)
 
 	# otomatik doğrayıcı
 	var ch := _station("dograyici")
-	_box(Vector3(0.24, 0.26, 0.22), P_CHOPPER + Vector3(0, COUNTER_Y + 0.13, 0), _plain(Color(0.85, 0.2, 0.15), 0.4), ch)
-	_cyl(0.06, 0.08, 0.1, P_CHOPPER + Vector3(0, COUNTER_Y + 0.31, 0), steel, ch)
+	_box(Vector3(0.22, 0.12, 0.14), P_CHOPPER + Vector3(0, COUNTER_Y + 0.06, 0), _plain(Color(0.85, 0.2, 0.15), 0.4), ch)
+	_cyl(0.04, 0.05, 0.05, P_CHOPPER + Vector3(0.05, COUNTER_Y + 0.145, 0), steel, ch)
 	chopper_light = _glow(Color(0.2, 1, 0.3), 2.0)
-	_sphere(0.02, P_CHOPPER + Vector3(0.07, COUNTER_Y + 0.2, -0.115), chopper_light, ch)
+	_sphere(0.015, P_CHOPPER + Vector3(-0.07, COUNTER_Y + 0.08, -0.071), chopper_light, ch)
 
 	var bin_m := _mat("steel", Color(0.45, 0.55, 0.5), 2.0, false, "", 0.5)
 	_cyl(0.15, 0.12, 0.34, Vector3(P_TRASH.x, COUNTER_Y + 0.17, P_TRASH.z), bin_m, null, 32)
 	_cyl(0.155, 0.155, 0.02, Vector3(P_TRASH.x, COUNTER_Y + 0.34, P_TRASH.z), _plain(Color(0.1, 0.1, 0.1)), null, 32)
-	_pickable("trash", Vector3(P_TRASH.x, COUNTER_Y + 0.2, P_TRASH.z), Vector3(0.34, 0.45, 0.34))
+	_pickable("trash", Vector3(P_TRASH.x, COUNTER_Y + 0.2, P_TRASH.z), Vector3(0.3, 0.45, 0.3))
 
 	_build_decor(wood, steel)
 
@@ -2427,7 +2441,7 @@ func _selftest() -> void:
 	_release(cs2)
 	assert(c2["main_done"] and c2["state"] == "bekleyen", "iskender servis edilemedi")
 	print("adim 26")
-	_press(_scr(Vector3(P_DRINKS.x - 0.08, COUNTER_Y + 0.08, P_DRINKS.z)))
+	_press(_scr(Vector3(P_AYRAN.x, COUNTER_Y + 0.08, P_DRINKS.z)))
 	assert(dragging == "ayran", "ayran tutulamadı: '%s'" % dragging)
 	print("adim 27")
 	_release(cs2)
