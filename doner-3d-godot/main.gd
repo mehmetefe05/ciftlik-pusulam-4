@@ -1,4 +1,4 @@
-# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 3).
+# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 4: Blender modelleri, sesler, buhar).
 # Oyuncu tezgâhın arkasında durur:
 #  - Dönerin üstünde parmağını aşağı kaydırarak et keser; et, et küvetine dolar.
 #  - Lavaş/ekmek, et ve malzemeleri sürükleyip tahtaya bırakarak dürüm hazırlar.
@@ -70,7 +70,12 @@ var spawn_in := 2.0
 var cam: Camera3D
 var mats := {}
 var texs := {}
-var doner: MeshInstance3D
+var doner: Node3D
+var models := {}
+var fill_cache := {}
+var fill_layers := {}
+var sfx := {}
+var ui_root: Control
 var doner_mat: StandardMaterial3D
 var knife: Node3D
 var chop_knife: Node3D
@@ -92,6 +97,8 @@ func _ready() -> void:
 	selftest = "selftest" in OS.get_cmdline_user_args()
 	_build_world()
 	_build_ui()
+	_build_audio()
+	_build_steam()
 	if not selftest:
 		_load()
 	_refresh_meat_tray()
@@ -203,6 +210,183 @@ func _mat(tex: String, tint: Color = Color.WHITE, tri: float = 0.0, alpha: bool 
 func _ph(name: String, tint: Color = Color.WHITE, tri: float = 1.0, rough: float = 0.8) -> StandardMaterial3D:
 	# Poly Haven CC0 dokusu (renk + normal haritası)
 	return _mat("res://tex/ph/%s_diff.jpg" % name, tint, tri, false, "res://tex/ph/%s_nor.jpg" % name, rough)
+
+
+func _model(name: String) -> Node3D:
+	if not models.has(name):
+		models[name] = load("res://models/%s.glb" % name)
+	var ps: PackedScene = models[name]
+	return ps.instantiate() as Node3D
+
+
+func _meshes(n: Node) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	if n is MeshInstance3D:
+		out.append(n)
+	for c in n.get_children():
+		out.append_array(_meshes(c))
+	return out
+
+
+func _first_material(n: Node3D) -> StandardMaterial3D:
+	for mi in _meshes(n):
+		var m := mi.mesh.surface_get_material(0)
+		if m is StandardMaterial3D:
+			var d: StandardMaterial3D = (m as StandardMaterial3D).duplicate()
+			mi.set_surface_override_material(0, d)
+			return d
+	return StandardMaterial3D.new()
+
+
+func _replace_material(n: Node3D, mat_name: String, fallback_index: int, m: Material) -> void:
+	for mi in _meshes(n):
+		var done := false
+		for i in mi.mesh.get_surface_count():
+			var sm := mi.mesh.surface_get_material(i)
+			if sm and sm.resource_name.contains(mat_name):
+				mi.set_surface_override_material(i, m)
+				done = true
+		if not done and fallback_index < mi.mesh.get_surface_count():
+			mi.set_surface_override_material(fallback_index, m)
+
+
+func _fill_tex(meat: bool, tops: Array) -> Texture2D:
+	# kesilmiş et ve malzemeler, tek bir doku olarak üst üste bindirilir
+	var key := str(meat) + ",".join(PackedStringArray(tops))
+	if fill_cache.has(key):
+		return fill_cache[key]
+	var img := Image.create(512, 256, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var order: Array[String] = []
+	if meat:
+		order.append("et")
+	for t in ["marul", "domates", "sogan"]:
+		if tops.has(t):
+			order.append(t)
+	for t in order:
+		if not fill_layers.has(t):
+			var src: Texture2D = load("res://tex/fill_%s.png" % t)
+			var li := src.get_image()
+			if li.is_compressed():
+				li.decompress()
+			li.convert(Image.FORMAT_RGBA8)
+			fill_layers[t] = li
+		var layer: Image = fill_layers[t]
+		img.blend_rect(layer, Rect2i(0, 0, 512, 256), Vector2i.ZERO)
+	img.generate_mipmaps()
+	var tex := ImageTexture.create_from_image(img)
+	fill_cache[key] = tex
+	return tex
+
+
+func _fill_mat(tex: Texture2D) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = tex
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.4
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.roughness = 0.7
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	return m
+
+
+func _fill_quad(size: Vector2, tex: Texture2D, pos: Vector3, parent: Node3D) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = size
+	mi.mesh = q
+	mi.material_override = _fill_mat(tex)
+	mi.position = pos
+	mi.rotation_degrees = Vector3(-90, 0, 0)
+	parent.add_child(mi)
+	return mi
+
+
+func _sfx(name: String) -> void:
+	if not sfx.has(name):
+		return
+	var p: AudioStreamPlayer = sfx[name]
+	p.pitch_scale = rng.randf_range(0.93, 1.07)
+	p.play()
+
+
+func _float_text(text: String, col: Color, world: Vector3) -> void:
+	var l := _label(44)
+	l.text = text
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	ui_root.add_child(l)
+	l.position = cam.unproject_position(world) - Vector2(80, 40)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "position:y", l.position.y - 120.0, 1.3)
+	tw.tween_property(l, "modulate:a", 0.0, 1.3).set_delay(0.5)
+	tw.chain().tween_callback(l.queue_free)
+
+
+func _build_audio() -> void:
+	for n in ["kes", "dogra", "kasa", "zil", "yanlis", "birak"]:
+		var p := AudioStreamPlayer.new()
+		p.stream = load("res://ses/%s.wav" % n)
+		p.volume_db = -4.0
+		add_child(p)
+		sfx[n] = p
+	var sz := AudioStreamPlayer3D.new()
+	var st0: AudioStreamWAV = load("res://ses/cizirti.wav")
+	var st := st0.duplicate() as AudioStreamWAV
+	st.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	st.loop_begin = 0
+	st.loop_end = int(st.get_length() * st.mix_rate)
+	sz.stream = st
+	sz.volume_db = -14.0
+	sz.unit_size = 3.0
+	sz.position = Vector3(P_DONER.x, COUNTER_Y + 0.6, P_DONER.z)
+	add_child(sz)
+	sz.play()
+
+
+func _build_steam() -> void:
+	var ps := CPUParticles3D.new()
+	ps.amount = 18
+	ps.lifetime = 2.6
+	ps.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	ps.emission_box_extents = Vector3(0.25, 0.4, 0.25)
+	ps.direction = Vector3(0, 1, 0)
+	ps.spread = 15.0
+	ps.gravity = Vector3(0, 0.12, 0)
+	ps.initial_velocity_min = 0.08
+	ps.initial_velocity_max = 0.18
+	ps.scale_amount_min = 0.6
+	ps.scale_amount_max = 1.2
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 0.4))
+	curve.add_point(Vector2(1, 1.6))
+	ps.scale_amount_curve = curve
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1, 1, 1, 0.0))
+	grad.set_color(1, Color(1, 1, 1, 0.0))
+	grad.add_point(0.25, Color(1, 1, 1, 0.22))
+	ps.color_ramp = grad
+	var q := QuadMesh.new()
+	q.size = Vector2(0.25, 0.25)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	var gt := GradientTexture2D.new()
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	var g2 := Gradient.new()
+	g2.set_color(0, Color(1, 1, 1, 1))
+	g2.set_color(1, Color(1, 1, 1, 0))
+	gt.gradient = g2
+	m.albedo_texture = gt
+	q.material = m
+	ps.mesh = q
+	ps.position = Vector3(P_DONER.x, COUNTER_Y + 0.75, P_DONER.z)
+	add_child(ps)
 
 
 func _box(size: Vector3, pos: Vector3, m: Material, parent: Node3D = null) -> MeshInstance3D:
@@ -410,22 +594,10 @@ func _build_world() -> void:
 	_cyl(0.32, 0.32, 0.03, Vector3(P_DONER.x, COUNTER_Y + 0.015, P_DONER.z), steel, null, 40)
 	_cyl(0.12, 0.12, 0.015, Vector3(P_DONER.x, COUNTER_Y + 1.25, P_DONER.z), steel)
 
-	doner = MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.32
-	cone.bottom_radius = 0.19
-	cone.height = 1.12
-	cone.radial_segments = 48
-	cone.rings = 8
-	doner.mesh = cone
-	doner_mat = StandardMaterial3D.new()
-	doner_mat.albedo_texture = _tex("res://tex/doner.png")
-	doner_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	doner_mat.roughness = 0.45
-	doner_mat.uv1_scale = Vector3(2, 1, 1)
-	doner.material_override = doner_mat
+	doner = _model("doner")
 	doner.position = Vector3(P_DONER.x, COUNTER_Y + 0.64, P_DONER.z)
 	add_child(doner)
+	doner_mat = _first_material(doner)
 	_pickable("doner", doner.position, Vector3(0.75, 1.2, 0.75))
 
 	# döner bıçağı: uzun, yatay ağız, yan açılı
@@ -443,15 +615,18 @@ func _build_world() -> void:
 	_pickable("meat", Vector3(P_MEAT.x, COUNTER_Y + 0.06, P_MEAT.z), Vector3(MEAT_PAN.x, 0.16, MEAT_PAN.y))
 
 	# lavaş yığını ve ekmekler
-	var lavas := _mat("lavas")
-	for i in 10:
-		_cyl(0.15, 0.15, 0.006, Vector3(P_LAVAS.x + rng.randf_range(-0.005, 0.005), COUNTER_Y + 0.004 + i * 0.007, P_LAVAS.z), lavas, null, 32)
+	for i in 8:
+		var lv := _model("lavas")
+		lv.position = Vector3(P_LAVAS.x, COUNTER_Y + 0.006 + i * 0.008, P_LAVAS.z)
+		lv.rotation.y = rng.randf_range(0, TAU)
+		lv.scale = Vector3(0.9, 1, 0.9)
+		add_child(lv)
 	_pickable("lavas", Vector3(P_LAVAS.x, COUNTER_Y + 0.05, P_LAVAS.z), Vector3(0.34, 0.16, 0.34))
-	var bread := _mat("bread", Color.WHITE, 0.0, false, "", 0.7)
 	for i in 4:
-		var b := _capsule(0.045, 0.3, Vector3(P_EKMEK.x + (i % 2) * 0.01, COUNTER_Y + 0.045 + (i / 2) * 0.08, P_EKMEK.z - 0.07 + (i % 2) * 0.1), bread, self)
-		b.rotation_degrees = Vector3(0, 6 * i, 90)
-		b.scale = Vector3(1, 1, 1.25)
+		var br := _model("ekmek_tam")
+		br.position = Vector3(P_EKMEK.x, COUNTER_Y + 0.015 + (i / 2) * 0.07, P_EKMEK.z - 0.055 + (i % 2) * 0.11)
+		br.rotation.y = rng.randf_range(-0.12, 0.12)
+		add_child(br)
 	_pickable("ekmek", Vector3(P_EKMEK.x, COUNTER_Y + 0.07, P_EKMEK.z), Vector3(0.36, 0.2, 0.32))
 
 	# malzeme küvetleri
@@ -493,9 +668,11 @@ func _build_world() -> void:
 
 # ================= Görsel yenileme =================
 
-func _meat_piece(parent: Node3D, pos: Vector3) -> MeshInstance3D:
-	var p := _box(Vector3(0.09, 0.015, 0.05), pos, doner_mat, parent)
-	p.rotation_degrees = Vector3(rng.randf_range(-20, 20), rng.randf_range(0, 360), rng.randf_range(-20, 20))
+func _meat_piece(parent: Node3D, pos: Vector3) -> Node3D:
+	var p := _model("kiyma%d" % rng.randi_range(0, 2))
+	p.position = pos
+	p.rotation = Vector3(rng.randf_range(-0.3, 0.3), rng.randf_range(0, TAU), rng.randf_range(-0.3, 0.3))
+	parent.add_child(p)
 	return p
 
 
@@ -523,43 +700,58 @@ func _rebuild_board() -> void:
 		c.queue_free()
 	if plate_base == "":
 		return
-	var top_y := 0.0
+	var filled := plate_meat > 0 or not plate_tops.is_empty()
+	var ft := _fill_tex(plate_meat > 0, plate_tops)
 	if plate_base == "Dürüm":
-		_cyl(0.16, 0.16, 0.006, Vector3(0, 0.003, 0), _mat("lavas"), board_items, 32)
-		top_y = 0.01
+		var lv := _model("lavas")
+		lv.position = Vector3(0, 0.006, 0)
+		board_items.add_child(lv)
+		if filled:
+			_fill_quad(Vector2(0.27, 0.13), ft, Vector3(0, 0.016, 0), board_items)
 	else:
-		var b := _capsule(0.05, 0.3, Vector3(0, 0.045, 0), _mat("bread", Color.WHITE, 0.0, false, "", 0.7), board_items)
-		b.rotation_degrees = Vector3(0, 0, 90)
-		b.scale = Vector3(1, 0.8, 1.3)
-		top_y = 0.085
-	for i in plate_meat * 6:
-		_meat_piece(board_items, Vector3(rng.randf_range(-0.08, 0.08), top_y + i * 0.004, rng.randf_range(-0.04, 0.04)))
-	var x := -0.07
-	for t in plate_tops:
-		_flat(TOP_TEX[t], 0.08, Vector3(x, top_y + 0.03, 0.02), board_items)
-		x += 0.07
+		# ekmek ortadan açılmış: alt yarı içi yukarıda, üst yarı yanına kapak gibi açılmış
+		var alt := _model("ekmek_alt")
+		alt.position = Vector3(0, 0.015, 0.06)
+		board_items.add_child(alt)
+		var ust := _model("ekmek_ust")
+		ust.rotation_degrees = Vector3(180, 0, 0)
+		ust.position = Vector3(0, 0.073, -0.08)
+		board_items.add_child(ust)
+		if filled:
+			_fill_quad(Vector2(0.22, 0.085), ft, Vector3(0, 0.044, 0.06), board_items)
+
+
+func _make_sandwich(parent: Node3D) -> void:
+	var ft := _fill_tex(plate_meat > 0, plate_tops)
+	if plate_base == "Dürüm":
+		var d := _model("durum")
+		_replace_material(d, "dolgu", 1, _fill_mat(ft))
+		parent.add_child(d)
+	else:
+		var alt := _model("ekmek_alt")
+		var ust := _model("ekmek_ust")
+		ust.position.y = 0.012
+		parent.add_child(alt)
+		parent.add_child(ust)
+		_fill_quad(Vector2(0.24, 0.125), ft, Vector3(0, 0.03, 0), parent)
+		var top_q := _fill_quad(Vector2(0.24, 0.12), ft, Vector3(0, 0.034, 0), parent)
+		top_q.rotation_degrees = Vector3(-90, 180, 0)
 
 
 func _make_held(kind: String) -> Node3D:
 	var n := Node3D.new()
 	match kind:
 		"lavas":
-			_cyl(0.15, 0.15, 0.006, Vector3.ZERO, _mat("lavas"), n, 32)
+			var lv := _model("lavas")
+			lv.scale = Vector3(0.9, 1, 0.9)
+			n.add_child(lv)
 		"ekmek":
-			var b := _capsule(0.045, 0.3, Vector3.ZERO, _mat("bread", Color.WHITE, 0.0, false, "", 0.7), n)
-			b.rotation_degrees = Vector3(0, 0, 90)
-			b.scale = Vector3(1, 1, 1.25)
+			n.add_child(_model("ekmek_tam"))
 		"meat":
 			for k in 5:
 				_meat_piece(n, Vector3(rng.randf_range(-0.04, 0.04), k * 0.008, rng.randf_range(-0.03, 0.03)))
 		"board":
-			if plate_base == "Dürüm":
-				var roll := _cyl(0.05, 0.05, 0.3, Vector3.ZERO, _mat("lavas"), n, 24)
-				roll.rotation_degrees = Vector3(0, 0, 90)
-			else:
-				var b2 := _capsule(0.05, 0.3, Vector3.ZERO, _mat("bread", Color.WHITE, 0.0, false, "", 0.7), n)
-				b2.rotation_degrees = Vector3(0, 0, 90)
-				b2.scale = Vector3(1, 0.9, 1.3)
+			_make_sandwich(n)
 		_:
 			for k in 3:
 				_flat(TOP_TEX[kind], 0.08, Vector3(rng.randf_range(-0.03, 0.03), k * 0.004, rng.randf_range(-0.03, 0.03)), n)
@@ -600,6 +792,7 @@ func _build_ui() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
+	ui_root = root
 
 	var top := VBoxContainer.new()
 	top.position = Vector2(24, 16)
@@ -821,6 +1014,12 @@ func _release(pos: Vector2) -> void:
 			_say("Dürüm çöpe atıldı.")
 			_clear_plate()
 		elif to_customer:
+			if not customer.is_empty() and customer["state"] == "bekleyen":
+				var fly := _make_held("board")
+				fly.position = _plane_point(pos, HOLD_Y)
+				var tw := create_tween()
+				tw.tween_property(fly, "position", COUNTER_SPOT + Vector3(0.25, 1.0, -0.15), 0.25)
+				tw.tween_callback(fly.queue_free)
 			_serve()
 		return
 	if on_board and _add_to_board(kind):
@@ -869,6 +1068,7 @@ func _add_to_board(kind: String) -> bool:
 		plate_tops.append(kind)
 	_rebuild_board()
 	_refresh_ui()
+	_sfx("birak")
 	return true
 
 
@@ -890,6 +1090,7 @@ func _cut() -> void:
 		return
 	doner_ready = 0.0
 	meat_count += 1
+	_sfx("kes")
 	cash -= 10
 	var piece := Node3D.new()
 	for k in 4:
@@ -919,6 +1120,7 @@ func _chop(t: String) -> void:
 	var tw := create_tween()
 	for i in 6:
 		tw.tween_property(chop_knife, "position:y", COUNTER_Y + 0.1, 0.08)
+		tw.tween_callback(_sfx.bind("dogra"))
 		tw.tween_property(chop_knife, "position:y", COUNTER_Y + 0.25, 0.08)
 		tw.tween_property(chop_knife, "position:z", p.z - 0.04 + i * 0.015, 0.02)
 	tw.tween_callback(_chop_done.bind(t))
@@ -999,6 +1201,7 @@ func _spawn_customer() -> void:
 	var base := "Dürüm" if rng.randf() < 0.55 else "Ekmek"
 	n.position = DOOR_SPOT
 	add_child(n)
+	_sfx("zil")
 	var p := maxf(24.0, 45.0 - day * 1.5)
 	customer = {"node": n, "base": base, "tops": tops, "patience": p, "max": p, "state": "gelen"}
 
@@ -1058,12 +1261,18 @@ func _serve() -> void:
 	if err == 0:
 		pay = price + int(25.0 * customer["patience"] / customer["max"])
 		_say("Eline sağlık! +%d TL" % pay)
+		_sfx("kasa")
+		_float_text("+%d TL" % pay, Color(0.4, 1, 0.4), COUNTER_SPOT + Vector3(0, 2.1, 0))
 	elif err == 1:
 		pay = int(price * 0.6)
 		_say("Sipariş biraz yanlış... +%d TL" % pay)
+		_sfx("yanlis")
+		_float_text("Yanlış! +%d TL" % pay, Color(1, 0.8, 0.3), COUNTER_SPOT + Vector3(0, 2.1, 0))
 	else:
 		pay = int(price * 0.3)
 		_say("Sipariş yanlış! +%d TL" % pay)
+		_sfx("yanlis")
+		_float_text("Çok yanlış! +%d TL" % pay, Color(1, 0.4, 0.3), COUNTER_SPOT + Vector3(0, 2.1, 0))
 	cash += pay
 	earned += pay
 	served += 1
