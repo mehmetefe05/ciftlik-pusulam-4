@@ -1,4 +1,4 @@
-Sonuç: failure — Thu Dec 17 15:48:07 UTC 2026
+Sonuç: success — Thu Dec 17 15:51:13 UTC 2026
 
 === yeni-log/3d-export.log (son 150 satır)
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
@@ -93,10 +93,6 @@ ADDING: res/mipmap/icon_foreground.png
 ADDING: res/xml/godot_provider_paths.xml
 ADDING: resources.arsc
 	export: step 1: Adding files...
-SCRIPT ERROR: Parse Error: Cannot infer the type of "ok" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://main.gd:2272)
-ERROR: Failed to load script "res://main.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:2936)
 	export: step 103: Aligning APK...
 Could not find version of build tools that matches Target SDK, using 33.0.2
 	export: step 104: Signing debug APK...
@@ -113,47 +109,224 @@ Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
 Could not find version of build tools that matches Target SDK, using 33.0.2
 WARNING: Ignoring face with non-finite normal in LOD generation.
      at: generate_lods (scene/resources/3d/importer_mesh.cpp:521)
-SCRIPT ERROR: Parse Error: Cannot infer the type of "ok" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://main.gd:2272)
-ERROR: Failed to load script "res://main.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:2936)
 
 === yeni-log/3d-run-full.log (son 150 satır)
-Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Cannot infer the type of "ok" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://main.gd:2272)
-ERROR: Failed to load script "res://main.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:2936)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
+ERROR: Parameter "m" is null.
+   at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
 
 === yeni-log/3d-run.log (son 150 satır)
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
-SCRIPT ERROR: Parse Error: Cannot infer the type of "ok" variable because the value doesn't have a set type.
-          at: GDScript::reload (res://main.gd:2272)
-ERROR: Failed to load script "res://main.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:2936)
+adim 1
+adim 2
+adim 3
+adim 4
+adim 5
+adim 6
+adim 7
+adim 8
+adim 9
+adim 10
+adim 11
+adim 12
+adim 13
+adim 14
+adim 15
+adim 16
+adim 17
+adim 17
+adim 17
+adim 17
+adim 17
+adim 18
+adim 19
+adim 20
+adim 21
+adim 22
+adim 23
+adim 24
+adim 25
+adim 26
+adim 27
+adim 28
+adim 29
+adim 30
+adim karakter
+adim olaylar
+adim 31
+adim 32
+adim 33
+adim 34
+SELFTEST OK
 
 === yeni-log/3d-setup.log (son 150 satır)
 HOME=/github/home
 /github/home/.config/godot:
 total 24
-drwxr-xr-x 5 root root 4096 Dec 17 15:44 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:44 ..
--rw-r--r-- 1 root root  558 Dec 17 15:44 editor_settings-4.3.tres
-drwxr-xr-x 2 root root 4096 Dec 17 15:44 feature_profiles
-drwxr-xr-x 2 root root 4096 Dec 17 15:44 script_templates
-drwxr-xr-x 2 root root 4096 Dec 17 15:44 text_editor_themes
+drwxr-xr-x 5 root root 4096 Dec 17 15:50 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:50 ..
+-rw-r--r-- 1 root root  558 Dec 17 15:50 editor_settings-4.3.tres
+drwxr-xr-x 2 root root 4096 Dec 17 15:50 feature_profiles
+drwxr-xr-x 2 root root 4096 Dec 17 15:50 script_templates
+drwxr-xr-x 2 root root 4096 Dec 17 15:50 text_editor_themes
 
 /github/home/.local/share/godot/export_templates:
 total 12
-drwxr-xr-x 3 root root 4096 Dec 17 15:44 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:44 ..
-drwxr-xr-x 2 root root 4096 Dec 17 15:44 4.3.stable
+drwxr-xr-x 3 root root 4096 Dec 17 15:50 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:50 ..
+drwxr-xr-x 2 root root 4096 Dec 17 15:50 4.3.stable
 
 /root:
 total 52
 drwx------ 1 root root 4096 Oct 22  2024 .
-drwxr-xr-x 1 root root 4096 Dec 17 15:44 ..
+drwxr-xr-x 1 root root 4096 Dec 17 15:50 ..
 drwxr-xr-x 3 root root 4096 Oct 22  2024 .android
 -rw-r--r-- 1 root root 3106 Oct 15  2021 .bashrc
 drwxr-xr-x 1 root root 4096 Oct 22  2024 .cache
