@@ -1,4 +1,4 @@
-# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 8: sokak, gün ışığı, müzik, efektler).
+# Döner Ustası 3D - Godot 4 (sürüm 9: ana menü, eğitim, günlük ödül, başarımlar, ayarlar).
 # Her gün hazırlıkla başlar: küvetler boştur, döner kesilir, sebze doğranır.
 # "Dükkânı Aç" denince müşteriler gelir (aynı anda birkaç kişi).
 # Dürüm tahtada yukarı kaydırılarak sarılır, sonra müşteriye sürüklenir.
@@ -93,6 +93,17 @@ const SHOP := {
 	"boya": {"ad": "Sıcak duvar boyası", "acik": "Daha sıcak bir dükkân, bahşiş +%5.", "fiyat": [700], "gun": 2, "kat": "dekor"},
 	"tabela": {"ad": "Neon tabela", "acik": "Kapı üstünde parlayan neon, bahşiş +%5.", "fiyat": [800], "gun": 2, "kat": "dekor"},
 	"masa": {"ad": "Masa ve sandalyeler", "acik": "Oturup yiyen müşteriler, bahşiş +%5.", "fiyat": [1200], "gun": 3, "kat": "dekor"},
+	"altin_tezgah": {"ad": "Altın tezgâh", "acik": "Parıl parıl altın tezgâh üstü, bahşiş +%5.", "fiyat": [5000], "gun": 5, "kat": "dekor"},
+}
+const ACH := {
+	"ilk": {"ad": "İlk Lokma", "acik": "İlk siparişini ver.", "odul": 100},
+	"yuz": {"ad": "Yüzlük Usta", "acik": "Toplam 100 sipariş ver.", "odul": 1000},
+	"kusursuz": {"ad": "Kusursuz Gün", "acik": "Hiç müşteri kaçırmadan en az 5 sipariş verdiğin bir gün geçir.", "odul": 300},
+	"sarici": {"ad": "Usta Sarıcı", "acik": "10 dürümü mükemmel sar.", "odul": 300},
+	"uc_yildiz": {"ad": "Üç Yıldız", "acik": "Bir günü 3 yıldızla bitir.", "odul": 200},
+	"zengin": {"ad": "Zengin Esnaf", "acik": "Kasada 10.000 TL biriktir.", "odul": 500},
+	"tam_menu": {"ad": "Tam Menü", "acik": "Menüdeki her şeyi aç.", "odul": 1000},
+	"denetim": {"ad": "Temiz Dükkân", "acik": "Belediye denetiminden geç.", "odul": 200},
 }
 const TABS := [["gelistirme", "Geliştirme"], ["menu", "Menü"], ["sos", "Sos & Baharat"], ["dekor", "Dekor"]]
 const CTYPES := [
@@ -159,6 +170,38 @@ var passers: Array = []
 var cars: Array = []
 var music: AudioStreamPlayer
 var tod := 8.5
+var menu_open := false
+var settings := {"muzik": true, "ses": true}
+var ach_done := {}
+var total_served := 0
+var perfect_wraps := 0
+var reward_date := ""
+var reward_streak := 0
+var tut_step := -1
+var tut_done := false
+var tut_timer := 0.0
+var screen_mode := false
+var ad_used := false
+var sizzle: AudioStreamPlayer3D
+var counter_top: MeshInstance3D
+var menu_btn: Button
+var menu_play: Button
+var menu_panel: Control
+var info_panel: PanelContainer
+var settings_panel: PanelContainer
+var ach_panel: PanelContainer
+var ach_list: VBoxContainer
+var reward_panel: PanelContainer
+var reward_label: Label
+var ad_panel: PanelContainer
+var ad_label: Label
+var end_ad_btn: Button
+var music_btn: Button
+var sfx_btn: Button
+var toast_box: VBoxContainer
+var tut_banner: PanelContainer
+var tut_label: Label
+var tut_arrow: Node3D
 
 var cam: Camera3D
 var mats := {}
@@ -197,12 +240,15 @@ var shop_tab := "gelistirme"
 func _ready() -> void:
 	rng.randomize()
 	selftest = "selftest" in OS.get_cmdline_user_args()
+	screen_mode = "ekran" in OS.get_cmdline_user_args()
 	_build_world()
 	_build_ui()
 	_build_audio()
 	_build_steam()
-	if not selftest:
+	_build_menus()
+	if not selftest and not screen_mode:
 		_load()
+	_apply_settings()
 	_apply_unlocks()
 	_refresh_meat_tray()
 	for t in TOPS:
@@ -220,6 +266,10 @@ func _ready() -> void:
 	if selftest:
 		get_tree().create_timer(110.0).timeout.connect(_selftest_timeout)
 		_selftest.call_deferred()
+	elif screen_mode:
+		_screens.call_deferred()
+	else:
+		_open_menu()
 
 
 func lvl(k: String) -> int:
@@ -255,7 +305,7 @@ func _save() -> void:
 		"day": day, "cash": cash, "time_left": time_left, "earned": earned, "tips": tips, "served": served,
 		"lost": lost, "meats": meat_counts, "tops": top_counts, "fries": fries, "base": plate_base,
 		"mtype": plate_mtype, "ptops": plate_tops, "pext": plate_extras, "sarili": plate_wrapped, "sq": wrap_q,
-		"faz": phase, "olay": event, "olay_oldu": event_fired, "lv": lv, "yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
+		"faz": phase, "ayar": settings, "basarim": ach_done, "toplam": total_served, "sarma": perfect_wraps, "odul_tarih": reward_date, "odul_seri": reward_streak, "egitim": tut_done, "reklam": ad_used, "olay": event, "olay_oldu": event_fired, "lv": lv, "yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -305,6 +355,19 @@ func _load() -> void:
 		plate_extras.append(str(t))
 	plate_wrapped = bool(d.get("sarili", false))
 	wrap_q = float(d.get("sq", 0.0))
+	var st = d.get("ayar", {})
+	if typeof(st) == TYPE_DICTIONARY:
+		for k in st:
+			settings[str(k)] = bool(st[k])
+	var ad = d.get("basarim", {})
+	if typeof(ad) == TYPE_DICTIONARY:
+		ach_done = ad
+	total_served = int(d.get("toplam", 0))
+	perfect_wraps = int(d.get("sarma", 0))
+	reward_date = str(d.get("odul_tarih", ""))
+	reward_streak = int(d.get("odul_seri", 0))
+	tut_done = bool(d.get("egitim", day > 1))
+	ad_used = bool(d.get("reklam", false))
 	event = str(d.get("olay", ""))
 	event_fired = bool(d.get("olay_oldu", false))
 	phase = str(d.get("faz", "hazirlik"))
@@ -656,6 +719,7 @@ func _build_audio() -> void:
 	sz.unit_size = 3.0
 	sz.position = Vector3(P_DONER.x, COUNTER_Y + 0.6, P_DONER.z)
 	add_child(sz)
+	sizzle = sz
 	sz.play()
 	music = AudioStreamPlayer.new()
 	var ms0: AudioStreamWAV = load("res://ses/muzik.wav")
@@ -860,7 +924,7 @@ func _build_world() -> void:
 		_cyl(0.25, 0.25, 0.02, Vector3(x, 0.01, 5.0), steel)
 
 	_box(Vector3(4.4, 1.0, 0.95), Vector3(0, 0.5, 0.7), _ph("counter_tiles", Color(1.0, 0.35, 0.3), 1.2, 0.5))
-	_box(Vector3(4.5, 0.06, 1.05), Vector3(0, COUNTER_Y - 0.03, 0.7), steel)
+	counter_top = _box(Vector3(4.5, 0.06, 1.05), Vector3(0, COUNTER_Y - 0.03, 0.7), steel)
 
 	# döner ocakları
 	_box(Vector3(0.1, 1.6, 1.3), Vector3(-2.05, COUNTER_Y + 0.8, 0.7), steel)
@@ -1235,6 +1299,12 @@ func _apply_unlocks() -> void:
 	for k in decor:
 		(decor[k] as Node3D).visible = has(k)
 	wall_mat.albedo_color = Color(1.25, 1.05, 0.85) if has("boya") else Color(1.08, 1.08, 1.1)
+	if has("altin_tezgah"):
+		var gold := StandardMaterial3D.new()
+		gold.albedo_color = Color(1.0, 0.78, 0.32)
+		gold.metallic = 1.0
+		gold.roughness = 0.25
+		counter_top.material_override = gold
 	for k in stations:
 		var on := has(k)
 		(stations[k] as Node3D).visible = on
@@ -1493,6 +1563,9 @@ func _build_ui() -> void:
 	var b2 := _button("Yeni gün", 36, Color(0.15, 0.65, 0.3), _next_day)
 	b2.custom_minimum_size = Vector2(280, 96)
 	row.add_child(b2)
+	end_ad_btn = _button("Kazancı 2 katına çıkar (reklam izle)", 26, Color(0.85, 0.45, 0.1), _watch_ad)
+	end_ad_btn.custom_minimum_size = Vector2(0, 80)
+	box.add_child(end_ad_btn)
 	var r := Button.new()
 	r.text = "Baştan başla"
 	r.flat = true
@@ -1558,7 +1631,9 @@ func _refresh_ui() -> void:
 			lbl_top.text = "Gün %d   ·   Kasa: %d TL" % [day, cash]
 	if event != "" and phase != "bitti":
 		lbl_top.text += "   ·   " + str(EVENTS[event]["ad"])
-	prep_box.visible = phase == "hazirlik" and not shop_panel.visible
+	prep_box.visible = phase == "hazirlik" and not shop_panel.visible and not menu_open
+	if menu_btn:
+		menu_btn.visible = not menu_open and not shop_panel.visible
 
 
 func _say(t: String) -> void:
@@ -1666,6 +1741,12 @@ func _buy(k: String) -> bool:
 		return false
 	cash -= p
 	lv[k] = lvl(k) + 1
+	var all_menu := true
+	for mk in SHOP:
+		if SHOP[mk]["kat"] == "menu" and not has(mk):
+			all_menu = false
+	if all_menu:
+		_ach("tam_menu")
 	_apply_unlocks()
 	_refresh_meat_tray()
 	for t in TOPS:
@@ -1706,7 +1787,7 @@ func _plane_point(screen: Vector2, y: float) -> Vector3:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if phase == "bitti" or shop_panel.visible:
+	if phase == "bitti" or shop_panel.visible or menu_open or ad_panel.visible:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
@@ -1850,6 +1931,10 @@ func _release(pos: Vector2) -> void:
 		if dy >= 110.0:
 			wrap_q = clampf(1.0 - absf(pos.x - wrap_start.x) / dy * 1.6, 0.0, 1.0)
 			plate_wrapped = true
+			if wrap_q > 0.8:
+				perfect_wraps += 1
+				if perfect_wraps >= 10:
+					_ach("sarici")
 			_rebuild_board()
 			_sfx("birak")
 			var msg := "Mükemmel sarma!" if wrap_q > 0.8 else ("Güzel sarma" if wrap_q > 0.5 else "Biraz dağınık oldu")
@@ -2099,8 +2184,11 @@ func _process(delta: float) -> void:
 	for m in spits:
 		var dn: Node3D = spits[m]["node"]
 		dn.rotate_y(delta * 0.6)
-	_update_bubbles()
 	_update_street(delta)
+	if menu_open:
+		return
+	_update_bubbles()
+	_update_tutorial(delta)
 	var h := 8.5
 	if phase == "acik":
 		h = 9.0 + 11.0 * (1.0 - time_left / DAY_LEN)
@@ -2397,7 +2485,10 @@ func _spawn_customer(force_type: Dictionary = {}) -> Dictionary:
 	var ty: Dictionary = force_type if not force_type.is_empty() else _pick_type()
 	var inspector: bool = ty["ad"] == "Müfettiş"
 	var order := _random_order()
-	if ty["ad"] == "Müdavim":
+	if tut_step >= 0 and not inspector and plate_base != "":
+		ty = CTYPES[1]
+		order = {"base": plate_base, "meat": plate_mtype if plate_mtype != "" else "tavuk", "tops": Array(plate_tops), "extras": Array(plate_extras), "drink": "", "fries": false}
+	elif ty["ad"] == "Müdavim":
 		if regular_order.is_empty() or not regular_order.has("meat"):
 			regular_order = order.duplicate(true)
 		order = regular_order.duplicate(true)
@@ -2456,6 +2547,8 @@ func _update_customers(delta: float) -> void:
 			active += 1
 	spawn_in -= delta
 	var cap := 3 if event == "mac" or (event == "iftar" and time_left < 35.0) else _max_customers()
+	if tut_step >= 0:
+		cap = 1
 	if spawn_in <= 0.0 and active < cap:
 		_spawn_customer()
 		spawn_in = _spawn_wait()
@@ -2539,6 +2632,7 @@ func _inspect(c: Dictionary) -> void:
 		_sfx("kasa")
 		_play(c, "emote-yes")
 		_float_text("Denetim başarılı! +200 TL", Color(0.4, 1, 0.4), world)
+		_ach("denetim")
 		_say("Müfettiş memnun kaldı: küvetler dolu, dükkân hazır!")
 	else:
 		cash -= 150
@@ -2680,7 +2774,12 @@ func _serve(c: Dictionary) -> void:
 	earned += pay
 	tips += tip
 	served += 1
+	total_served += 1
 	_coins(world, pay + tip)
+	_ach("ilk")
+	if total_served >= 100:
+		_ach("yuz")
+	_check_rich()
 	c["main_done"] = true
 	_clear_plate()
 	_check_done(c)
@@ -2754,6 +2853,11 @@ func _end_day() -> void:
 		s += 1
 	last_stars = s
 	stars_total += s
+	if s == 3:
+		_ach("uc_yildiz")
+	if lost == 0 and served >= 5:
+		_ach("kusursuz")
+	ad_used = false
 	cash -= _rent()
 	_show_end()
 	_save()
@@ -2766,6 +2870,8 @@ func _show_end() -> void:
 	end_label.text = "Gün %d bitti\n\nServis: %d   ·   Kaçan: %d\nSatış: %d TL   ·   Bahşiş: %d TL\nHedef: %d TL\nKira: -%d TL\nKasa: %d TL   ·   Toplam yıldız: %d" % [
 		day, served, lost, earned, tips, _target(), _rent(), cash, stars_total]
 	end_panel.visible = true
+	end_ad_btn.visible = _ads_supported() and (earned + tips) > 0
+	end_ad_btn.disabled = ad_used
 	_refresh_ui()
 
 
@@ -2806,6 +2912,7 @@ func _next_day() -> void:
 
 
 func _reset_game() -> void:
+	ad_used = false
 	day = 0
 	cash = 0
 	lv.clear()
@@ -3010,6 +3117,31 @@ func _selftest() -> void:
 	_coins(Vector3(0, 1.5, 1.7), 120)
 	_drops(Vector3(-1.4, 1.5, 0.5))
 	assert(music != null and music.stream != null, "müzik yok")
+	print("adim menu")
+	_open_menu()
+	assert(menu_open and menu_panel.visible, "menü açılmadı")
+	_show_info()
+	_show_ach()
+	_show_settings()
+	_toggle_music()
+	assert(not bool(settings["muzik"]) and music.volume_db < -60.0, "müzik kapanmadı")
+	_toggle_music()
+	reward_date = ""
+	_check_reward()
+	assert(reward_panel.visible, "günlük ödül çıkmadı")
+	var c_r := cash
+	_claim_reward()
+	assert(cash > c_r and reward_date == _today(), "ödül alınamadı")
+	_close_menu()
+	assert(not menu_open, "menü kapanmadı")
+	assert(bool(ach_done.get("ilk", false)), "ilk başarım verilmedi")
+	meat_counts["tavuk"] = PORTION
+	tut_step = 0
+	_tut_show()
+	_update_tutorial(0.1)
+	assert(tut_step >= 1 and tut_banner.visible, "eğitim ilerlemedi")
+	tut_step = -1
+	tut_banner.visible = false
 	print("adim 31")
 
 	selftest = false
@@ -3033,4 +3165,589 @@ func _selftest() -> void:
 	assert(phase == "hazirlik" and meat_counts["et"] == 0 and fries == 0, "yeni gün hazırlıkla başlamadı")
 	print("adim 34")
 	print("SELFTEST OK")
+	get_tree().quit()
+
+
+# ================= Ana menü, ayarlar, başarımlar, günlük ödül =================
+
+func _overlay_panel(size: Vector2) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _flat_style(Color(0.99, 0.97, 0.93, 0.99), 26))
+	_center(p, size)
+	p.visible = false
+	ui_root.add_child(p)
+	return p
+
+
+func _build_menus() -> void:
+	# sağ üstte menü düğmesi
+	menu_btn = _button("Menü", 28, Color(0.35, 0.3, 0.3, 0.85), _open_menu)
+	menu_btn.anchor_left = 1.0
+	menu_btn.anchor_right = 1.0
+	menu_btn.offset_left = -170
+	menu_btn.offset_right = -20
+	menu_btn.offset_top = 16
+	menu_btn.offset_bottom = 86
+	ui_root.add_child(menu_btn)
+
+	# başarım bildirimi kutusu
+	toast_box = VBoxContainer.new()
+	toast_box.anchor_left = 0.5
+	toast_box.anchor_right = 0.5
+	toast_box.offset_left = -320
+	toast_box.offset_right = 320
+	toast_box.offset_top = 110
+	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.add_child(toast_box)
+
+	# eğitim şeridi ve oku
+	tut_banner = PanelContainer.new()
+	tut_banner.add_theme_stylebox_override("panel", _flat_style(Color(0.1, 0.1, 0.12, 0.85), 18))
+	tut_banner.anchor_left = 0.5
+	tut_banner.anchor_right = 0.5
+	tut_banner.anchor_top = 1.0
+	tut_banner.anchor_bottom = 1.0
+	tut_banner.offset_left = -560
+	tut_banner.offset_right = 360
+	tut_banner.offset_top = -150
+	tut_banner.offset_bottom = -30
+	tut_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tut_banner.visible = false
+	ui_root.add_child(tut_banner)
+	tut_label = _label(30)
+	tut_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tut_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	tut_banner.add_child(tut_label)
+	tut_arrow = Node3D.new()
+	var cone := _cyl(0.06, 0.0, 0.14, Vector3(0, 0.07, 0), _glow(Color(1, 0.85, 0.1), 2.5), tut_arrow, 16)
+	cone.rotation_degrees = Vector3(0, 0, 0)
+	_cyl(0.022, 0.022, 0.12, Vector3(0, 0.2, 0), _glow(Color(1, 0.85, 0.1), 2.5), tut_arrow, 12)
+	tut_arrow.visible = false
+	add_child(tut_arrow)
+
+	# ana menü
+	menu_panel = Control.new()
+	menu_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu_panel.visible = false
+	ui_root.add_child(menu_panel)
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.03, 0.02, 0.55)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu_panel.add_child(dim)
+	var mv := VBoxContainer.new()
+	mv.alignment = BoxContainer.ALIGNMENT_CENTER
+	mv.add_theme_constant_override("separation", 18)
+	_center(mv, Vector2(640, 860))
+	menu_panel.add_child(mv)
+	var title := _label(96)
+	title.text = "DÖNER USTASI"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color(1, 0.86, 0.35))
+	title.add_theme_color_override("font_outline_color", Color(0.55, 0.12, 0.05))
+	title.add_theme_constant_override("outline_size", 22)
+	mv.add_child(title)
+	var sub := _label(34)
+	sub.text = "Kendi döner dükkânını büyüt!"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mv.add_child(sub)
+	menu_play = _button("Oyna", 48, Color(0.15, 0.65, 0.3), _close_menu)
+	menu_play.custom_minimum_size = Vector2(0, 120)
+	mv.add_child(menu_play)
+	for it in [["Nasıl Oynanır", _show_info], ["Başarımlar", _show_ach], ["Ayarlar", _show_settings]]:
+		var b := _button(it[0], 34, Color(0.55, 0.35, 0.2), it[1])
+		b.custom_minimum_size = Vector2(0, 90)
+		mv.add_child(b)
+	var ver := _label(20)
+	ver.text = "Sürüm 9   ·   Modeller: Kenney (CC0), Poly Haven (CC0)"
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mv.add_child(ver)
+
+	# nasıl oynanır
+	info_panel = _overlay_panel(Vector2(1300, 900))
+	var iv := VBoxContainer.new()
+	iv.add_theme_constant_override("separation", 12)
+	info_panel.add_child(iv)
+	var it_title := _label(44, true)
+	it_title.text = "Nasıl Oynanır"
+	iv.add_child(it_title)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	iv.add_child(sc)
+	var body := _label(28, true)
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.text = """1. Hazırlık: Her gün küvetler boş başlar. Dönere dokunup parmağını aşağı kaydır, et küvete düşer. Bir porsiyon 4 parça ettir.
+2. Sebzeler: Kesme tahtasındaki domates, soğan ya da marula dokun, doğranıp küvete dolar.
+3. Dükkânı Aç: Hazır olunca sağ alttaki düğmeye bas. Saat 09:00'da açılır, 20:00'de kapanır.
+4. Sipariş: Müşterinin balonunu oku. Lavaş, ekmek ya da tabağı tahtaya sürükle; sonra eti, sebzeleri, sosları ekle.
+5. Dürüm sarma: Tahtada parmağını düz bir çizgide yukarı kaydır. Ne kadar düz, o kadar bahşiş.
+6. Servis: Hazırladığını müşteriye sürükle. İçecek ve patatesi de ayrıca sürükle.
+7. Yanlış hazırlanan dürümü çöpe at.
+8. Gün sonunda yıldız kazanır, kira ödersin. Mağazadan geliştirme, yeni menü, sos ve dekor al.
+9. Özel günler: maç, belediye denetimi, elektrik kesintisi, iftar. Sabahtan duyurulur, hazırlığını ona göre yap!"""
+	sc.add_child(body)
+	var ic := _button("Kapat", 32, Color(0.6, 0.25, 0.2), _close_sub)
+	ic.custom_minimum_size = Vector2(0, 84)
+	iv.add_child(ic)
+
+	# ayarlar
+	settings_panel = _overlay_panel(Vector2(760, 620))
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 18)
+	settings_panel.add_child(sv)
+	var st := _label(44, true)
+	st.text = "Ayarlar"
+	sv.add_child(st)
+	music_btn = _button("", 32, Color(0.25, 0.45, 0.8), _toggle_music)
+	music_btn.custom_minimum_size = Vector2(0, 90)
+	sv.add_child(music_btn)
+	sfx_btn = _button("", 32, Color(0.25, 0.45, 0.8), _toggle_sfx)
+	sfx_btn.custom_minimum_size = Vector2(0, 90)
+	sv.add_child(sfx_btn)
+	var tb := _button("Eğitimi yeniden göster", 28, Color(0.55, 0.35, 0.2), _replay_tutorial)
+	tb.custom_minimum_size = Vector2(0, 80)
+	sv.add_child(tb)
+	var sc2 := _button("Kapat", 32, Color(0.6, 0.25, 0.2), _close_sub)
+	sc2.custom_minimum_size = Vector2(0, 84)
+	sv.add_child(sc2)
+
+	# başarımlar
+	ach_panel = _overlay_panel(Vector2(1200, 900))
+	var av := VBoxContainer.new()
+	av.add_theme_constant_override("separation", 12)
+	ach_panel.add_child(av)
+	var at := _label(44, true)
+	at.text = "Başarımlar"
+	av.add_child(at)
+	var asc := ScrollContainer.new()
+	asc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	av.add_child(asc)
+	ach_list = VBoxContainer.new()
+	ach_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ach_list.add_theme_constant_override("separation", 10)
+	asc.add_child(ach_list)
+	var ac := _button("Kapat", 32, Color(0.6, 0.25, 0.2), _close_sub)
+	ac.custom_minimum_size = Vector2(0, 84)
+	av.add_child(ac)
+
+	# günlük ödül
+	reward_panel = _overlay_panel(Vector2(700, 560))
+	var rv := VBoxContainer.new()
+	rv.alignment = BoxContainer.ALIGNMENT_CENTER
+	rv.add_theme_constant_override("separation", 16)
+	reward_panel.add_child(rv)
+	var rt := _label(46, true)
+	rt.text = "Günlük Ödül"
+	rt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rv.add_child(rt)
+	reward_label = _label(32, true)
+	reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rv.add_child(reward_label)
+	var rb := _button("Al", 40, Color(0.9, 0.55, 0.1), _claim_reward)
+	rb.custom_minimum_size = Vector2(0, 110)
+	rv.add_child(rb)
+
+	# reklam (test) ekranı
+	ad_panel = _overlay_panel(Vector2(900, 520))
+	var adv := VBoxContainer.new()
+	adv.alignment = BoxContainer.ALIGNMENT_CENTER
+	ad_panel.add_child(adv)
+	ad_label = _label(34, true)
+	ad_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ad_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	adv.add_child(ad_label)
+	_apply_settings()
+
+
+func _open_menu() -> void:
+	if held or wrapping or cutting:
+		return
+	menu_open = true
+	menu_panel.visible = true
+	menu_play.text = "Oyna" if total_served == 0 and day == 1 else "Devam Et"
+	_refresh_ui()
+	_check_reward()
+
+
+func _close_menu() -> void:
+	menu_open = false
+	menu_panel.visible = false
+	_close_sub()
+	_refresh_ui()
+	if not tut_done and day == 1 and phase == "hazirlik" and tut_step < 0:
+		_start_tutorial()
+
+
+func _close_sub() -> void:
+	info_panel.visible = false
+	settings_panel.visible = false
+	ach_panel.visible = false
+
+
+func _show_info() -> void:
+	_close_sub()
+	info_panel.visible = true
+
+
+func _show_settings() -> void:
+	_close_sub()
+	settings_panel.visible = true
+
+
+func _show_ach() -> void:
+	_close_sub()
+	for c in ach_list.get_children():
+		c.queue_free()
+	for k in ACH:
+		var a: Dictionary = ACH[k]
+		var done := bool(ach_done.get(k, false))
+		var row := PanelContainer.new()
+		row.add_theme_stylebox_override("panel", _flat_style(Color(1, 0.95, 0.75) if done else Color(1, 1, 1), 14))
+		ach_list.add_child(row)
+		var h := HBoxContainer.new()
+		row.add_child(h)
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(v)
+		var n := _label(30, true)
+		n.text = str(a["ad"])
+		v.add_child(n)
+		var d := _label(22, true)
+		d.text = str(a["acik"])
+		d.add_theme_color_override("font_color", Color(0.4, 0.35, 0.3))
+		v.add_child(d)
+		var r := _label(26, true)
+		r.text = ("Tamamlandı" if done else "+%d TL" % int(a["odul"]))
+		r.add_theme_color_override("font_color", Color(0.2, 0.55, 0.2) if done else Color(0.75, 0.45, 0.05))
+		h.add_child(r)
+	ach_panel.visible = true
+
+
+func _apply_settings() -> void:
+	var m_on := bool(settings.get("muzik", true))
+	var s_on := bool(settings.get("ses", true))
+	if music:
+		music.volume_db = -13.0 if m_on else -80.0
+	for k in sfx:
+		(sfx[k] as AudioStreamPlayer).volume_db = -4.0 if s_on else -80.0
+	if sizzle:
+		sizzle.volume_db = -14.0 if s_on else -80.0
+	if music_btn:
+		music_btn.text = "Müzik: " + ("Açık" if m_on else "Kapalı")
+		sfx_btn.text = "Ses efektleri: " + ("Açık" if s_on else "Kapalı")
+
+
+func _toggle_music() -> void:
+	settings["muzik"] = not bool(settings.get("muzik", true))
+	_apply_settings()
+	_save()
+
+
+func _toggle_sfx() -> void:
+	settings["ses"] = not bool(settings.get("ses", true))
+	_apply_settings()
+	_save()
+
+
+func _today() -> String:
+	return Time.get_date_string_from_system()
+
+
+func _check_reward() -> void:
+	var today := _today()
+	if reward_date == today:
+		reward_panel.visible = false
+		return
+	var yesterday := Time.get_date_string_from_unix_time(int(Time.get_unix_time_from_system()) - 86400)
+	var streak := reward_streak + 1 if reward_date == yesterday else 1
+	var amount := 100 + 50 * mini(streak - 1, 6)
+	reward_label.text = "%d. gün üst üste geldin!\n+%d TL" % [streak, amount]
+	reward_panel.set_meta("streak", streak)
+	reward_panel.set_meta("amount", amount)
+	reward_panel.visible = true
+
+
+func _claim_reward() -> void:
+	reward_date = _today()
+	reward_streak = int(reward_panel.get_meta("streak", 1))
+	var amount := int(reward_panel.get_meta("amount", 100))
+	cash += amount
+	reward_panel.visible = false
+	_sfx("kasa")
+	_toast("Günlük ödül: +%d TL" % amount)
+	_check_rich()
+	_refresh_ui()
+	_save()
+
+
+func _toast(text: String) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _flat_style(Color(0.15, 0.12, 0.1, 0.92), 16))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := _label(30)
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_color", Color(1, 0.88, 0.4))
+	p.add_child(l)
+	toast_box.add_child(p)
+	var tw := create_tween()
+	tw.tween_interval(2.6)
+	tw.tween_property(p, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(p.queue_free)
+
+
+func _ach(k: String) -> void:
+	if bool(ach_done.get(k, false)):
+		return
+	ach_done[k] = true
+	var a: Dictionary = ACH[k]
+	cash += int(a["odul"])
+	_sfx("zil")
+	_toast("Başarım: %s!  +%d TL" % [a["ad"], int(a["odul"])])
+	_refresh_ui()
+
+
+func _check_rich() -> void:
+	if cash >= 10000:
+		_ach("zengin")
+
+
+# ================= Eğitim =================
+
+func _start_tutorial() -> void:
+	tut_step = 0
+	tut_timer = 0.0
+	_tut_show()
+
+
+func _replay_tutorial() -> void:
+	tut_done = false
+	_close_sub()
+	_toast("Eğitim, 1. gün hazırlığında ya da şimdi başlar.")
+	if phase == "hazirlik":
+		_start_tutorial()
+
+
+func _tut_target() -> Vector3:
+	match tut_step:
+		0:
+			return (spits["tavuk"]["node"] as Node3D).global_position + Vector3(0, 0.6, 0)
+		1:
+			var v: Vector3 = P_VEG["domates"]
+			return Vector3(v.x, COUNTER_Y + 0.18, v.z)
+		2:
+			return Vector3(P_LAVAS.x, COUNTER_Y + 0.12, P_LAVAS.z)
+		3:
+			var m: Vector3 = MEAT_TRAY["tavuk"]
+			return Vector3(m.x, COUNTER_Y + 0.12, m.z)
+		4:
+			var t: Vector3 = P_TRAY["domates"]
+			return Vector3(t.x, COUNTER_Y + 0.12, t.z)
+		5:
+			return Vector3(P_BOARD.x, COUNTER_Y + 0.15, P_BOARD.z)
+		7:
+			for c in customers:
+				if c["state"] == "bekleyen":
+					return (c["node"] as Node3D).position + Vector3(0, 1.9, 0)
+	return Vector3.INF
+
+
+func _tut_text() -> String:
+	match tut_step:
+		0:
+			return "Döner kes: dönere dokun ve parmağını aşağı kaydır. Bir porsiyon için 4 parça kes."
+		1:
+			return "Sebze doğra: kesme tahtasındaki domatese dokun."
+		2:
+			return "Lavaşı sürükleyip ortadaki tahtaya bırak."
+		3:
+			return "Et küvetinden tahtaya et sürükle."
+		4:
+			return "Domates küvetinden tahtaya domates sürükle."
+		5:
+			return "Dürümü sar: tahtada parmağını düz bir çizgide yukarı kaydır."
+		6:
+			return "Hazırsın! Sağ alttaki Dükkânı Aç düğmesine bas."
+		7:
+			return "Müşterinin balonuna bak ve hazır dürümü müşteriye sürükle."
+		_:
+			return "Harika! Artık kendi başınasın. Gün sonunda mağazadan dükkânını büyütmeyi unutma."
+
+
+func _tut_done_check() -> bool:
+	match tut_step:
+		0:
+			return meat_counts["tavuk"] >= PORTION or plate_mtype != ""
+		1:
+			return top_counts["domates"] > 0 or plate_tops.has("domates")
+		2:
+			return plate_base != ""
+		3:
+			return plate_mtype != ""
+		4:
+			return not plate_tops.is_empty()
+		5:
+			return plate_wrapped or (plate_base != "Dürüm" and plate_base != "")
+		6:
+			return phase == "acik"
+		7:
+			return served > 0
+	return tut_timer > 5.0
+
+
+func _tut_show() -> void:
+	tut_banner.visible = true
+	tut_label.text = _tut_text()
+
+
+func _update_tutorial(delta: float) -> void:
+	if tut_step < 0:
+		tut_arrow.visible = false
+		return
+	tut_timer += delta
+	if _tut_done_check():
+		tut_step += 1
+		tut_timer = 0.0
+		_sfx("birak")
+		if tut_step > 8:
+			tut_step = -1
+			tut_done = true
+			tut_banner.visible = false
+			tut_arrow.visible = false
+			_save()
+			return
+		_tut_show()
+	var tgt := _tut_target()
+	tut_arrow.visible = tgt != Vector3.INF
+	if tut_arrow.visible:
+		tut_arrow.position = tgt + Vector3(0, 0.05 + 0.05 * absf(sin(tut_timer * 5.0)), 0)
+
+
+# ================= Reklam (şimdilik test) =================
+
+func _ads_supported() -> bool:
+	# Gerçek AdMob eklentisi bağlanınca burası onu kullanacak. Şimdilik sadece test sürümünde deneme ekranı var.
+	return Engine.has_singleton("PoingGodotAdMob") or OS.is_debug_build()
+
+
+func _watch_ad() -> void:
+	if ad_used or not _ads_supported():
+		return
+	ad_used = true
+	end_ad_btn.disabled = true
+	ad_panel.visible = true
+	for i in range(5, 0, -1):
+		ad_label.text = "TEST REKLAMI\n\nGerçek reklam, AdMob hesabı bağlanınca burada gösterilecek.\n\n%d" % i
+		await get_tree().create_timer(1.0).timeout
+	ad_panel.visible = false
+	var bonus := earned + tips
+	cash += bonus
+	_sfx("kasa")
+	_toast("Günün kazancı ikiye katlandı: +%d TL" % bonus)
+	_check_rich()
+	_show_end()
+	_save()
+
+
+# ================= Mağaza görselleri için ekran görüntüsü =================
+
+func _shot(path: String) -> void:
+	for i in 45:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(path)
+	print("ekran: ", path)
+
+
+func _stage_customers(orders: Array) -> void:
+	for c in customers:
+		(c["node"] as Node3D).queue_free()
+		(c["ui"]["panel"] as Control).queue_free()
+	customers.clear()
+	for i in orders.size():
+		var o: Array = orders[i]
+		var c := _spawn_customer()
+		if c.is_empty():
+			continue
+		(c["node"] as Node3D).position = c["target"]
+		(c["node"] as Node3D).rotation.y = PI
+		c["state"] = "bekleyen"
+		c["base"] = o[0]
+		c["meat"] = o[1]
+		c["tops"] = o[2]
+		c["extras"] = o[3]
+		c["drink"] = o[4]
+		c["drink_done"] = o[4] == ""
+		c["fries"] = false
+		c["fries_done"] = true
+		c["degis"] = false
+		c["patience"] = c["max"] * (0.95 - i * 0.3)
+		(c["ui"]["soz"] as Label).text = c["line"]
+		(c["ui"]["text"] as Label).text = _order_text(c)
+		_play(c, "idle")
+
+
+func _set_plate(base: String, mt: String, tops: Array, ex: Array, wrapped: bool) -> void:
+	plate_base = base
+	plate_mtype = mt
+	plate_tops.clear()
+	for t in tops:
+		plate_tops.append(str(t))
+	plate_extras.clear()
+	for e in ex:
+		plate_extras.append(str(e))
+	plate_wrapped = wrapped
+	_rebuild_board()
+
+
+func _screens() -> void:
+	var dir := ProjectSettings.globalize_path("res://").path_join("../ekranlar")
+	DirAccess.make_dir_recursive_absolute(dir)
+	music.stop()
+	tut_done = true
+	day = 7
+	cash = 4820
+	stars_total = 16
+	for k in SHOP:
+		lv[k] = (SHOP[k]["fiyat"] as Array).size()
+	lv["altin_tezgah"] = 0
+	_apply_unlocks()
+	for m in MEATS:
+		meat_counts[m] = 14
+	for t in TOPS:
+		top_counts[t] = 12
+		_refresh_top_tray(t)
+	fries = 4
+	_refresh_meat_tray()
+	_refresh_fries()
+	phase = "acik"
+	time_left = DAY_LEN * 0.6
+	spawn_in = 999.0
+	_set_plate("Dürüm", "et", ["domates", "sogan", "marul"], ["aci_sos", "pul_biber"], false)
+	_stage_customers([["Dürüm", "et", ["domates", "sogan", "marul"], ["aci_sos", "pul_biber"], "ayran"],
+		["Ekmek", "tavuk", ["marul", "domates"], ["mayonez"], ""], ["İskender", "et", [], ["yogurt"], "kola"]])
+	_say("Et dürüm hazırlanıyor... Sarmak için yukarı kaydır!")
+	await _shot(dir.path_join("1_oyun.png"))
+	time_left = DAY_LEN * 0.04
+	_set_plate("Dürüm", "tavuk", ["domates", "marul"], ["ketcap"], true)
+	_stage_customers([["Ekmek", "et", ["sogan"], ["sumak"], "kola"], ["Dürüm", "tavuk", ["domates", "marul"], ["ketcap"], ""]])
+	_say("İftar kalabalığı! Şimdi herkes biraz fazla ödüyor.")
+	await _shot(dir.path_join("2_aksam.png"))
+	time_left = DAY_LEN * 0.6
+	_open_shop()
+	_set_tab("menu")
+	await _shot(dir.path_join("3_magaza.png"))
+	_close_shop()
+	_set_plate("İskender", "et", [], ["yogurt"], false)
+	_stage_customers([["İskender", "et", [], ["yogurt"], "ayran"]])
+	_say("İskender: tabak, et döner ve yoğurt!")
+	await _shot(dir.path_join("4_iskender.png"))
+	for c in customers:
+		(c["ui"]["panel"] as Control).visible = false
+	_open_menu()
+	reward_panel.visible = false
+	await _shot(dir.path_join("5_menu.png"))
 	get_tree().quit()

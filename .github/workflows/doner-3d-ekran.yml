@@ -1,0 +1,64 @@
+name: Döner 3D ekran görüntüleri
+on:
+  workflow_dispatch:
+  push:
+    branches: [oyun-ornekleri]
+    paths: ['doner-3d-godot/**', '.github/workflows/doner-3d-ekran.yml']
+permissions:
+  contents: write
+jobs:
+  ekran:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yazılımsal ekran kartı kur
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libgl1-mesa-dri libegl1 mesa-vulkan-drivers libvulkan1 libasound2 libpulse0 > /dev/null
+      - name: Ekran görüntüsü al
+        run: |
+          mkdir -p ekranlar logs
+          cd doner-3d-godot
+          timeout 300 godot --headless --editor --quit > ../logs/import.log 2>&1 || true
+          timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" godot --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
+          if ! ls ../ekranlar/*.png >/dev/null 2>&1; then
+            echo "=== vulkan olmadı, opengl deneniyor" >> ../logs/ekran.log
+            timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --resolution 1920x1080 --audio-driver Dummy -- ekran >> ../logs/ekran.log 2>&1 || true
+          fi
+          ls -la ../ekranlar >> ../logs/ekran.log 2>&1 || true
+          grep -v -E 'mesh_storage|Parameter "m"' ../logs/ekran.log | tail -60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: |
+            ekranlar/
+            logs/ekran.log
+  kaydet:
+    needs: ekran
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: oyun-ornekleri
+      - uses: actions/download-artifact@v4
+        with:
+          name: ekranlar
+          path: gelen
+        continue-on-error: true
+      - name: Dala yaz
+        run: |
+          mkdir -p doner-3d-ekranlar derleme-loglari
+          cp gelen/ekranlar/*.png doner-3d-ekranlar/ 2>/dev/null || true
+          grep -v -E 'mesh_storage|Parameter "m"' gelen/logs/ekran.log | tail -80 > derleme-loglari/ekran.txt 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add doner-3d-ekranlar derleme-loglari/ekran.txt
+          git commit -m "Döner 3D ekran görüntüleri" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
