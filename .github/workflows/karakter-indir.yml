@@ -1,0 +1,46 @@
+name: Karakter modellerini indir (CC0)
+on:
+  workflow_dispatch:
+  push:
+    branches: [oyun-ornekleri]
+    paths: ['.github/workflows/karakter-indir.yml']
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: oyun-ornekleri
+      - name: Kenney Mini Characters indir
+        run: |
+          mkdir -p tmp derleme-loglari
+          set +e
+          URL=https://opengameart.org/sites/default/files/kenney_mini-characters.zip
+          curl -sSL -A "Mozilla/5.0" -o tmp/k.zip "$URL"
+          if ! unzip -tq tmp/k.zip >/dev/null 2>&1; then
+            URL=$(curl -sSL -A "Mozilla/5.0" https://opengameart.org/content/mini-character-1 | grep -oE 'https?://[^"]*kenney_mini-characters[^"]*\.zip' | head -1)
+            echo "sayfadan: $URL"
+            curl -sSL -A "Mozilla/5.0" -o tmp/k.zip "$URL"
+          fi
+          unzip -q -o tmp/k.zip -d tmp/k
+          { echo "kaynak: $URL"; find tmp/k -type f | sed 's#tmp/k/##' | sort; } > derleme-loglari/karakter-liste.txt
+          cat derleme-loglari/karakter-liste.txt | head -80
+          D=doner-3d-godot/models/karakter
+          mkdir -p $D
+          # GLB dosyaları ve dokular
+          find tmp/k -path '*GLB*' -type f \( -name '*.glb' -o -name '*.png' \) -exec cp {} $D/ \;
+          if [ -z "$(ls $D/*.glb 2>/dev/null)" ]; then
+            find tmp/k -type f \( -name '*.glb' -o -name '*.gltf' -o -name '*.bin' -o -name '*.png' \) -exec cp {} $D/ \;
+          fi
+          find tmp/k -iname 'License*' -exec cp {} $D/LISANS.txt \;
+          echo "Kenney Mini Characters - CC0 (kenney.nl)" >> $D/LISANS.txt
+          ls -la $D >> derleme-loglari/karakter-liste.txt
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add doner-3d-godot/models/karakter derleme-loglari/karakter-liste.txt
+          git commit -m "Kenney Mini Characters (CC0) eklendi" || echo "degisiklik yok"
+          git pull --rebase && git push
