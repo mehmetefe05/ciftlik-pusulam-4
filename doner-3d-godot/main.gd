@@ -696,7 +696,7 @@ func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	var m := _first_material(d)
 	m.albedo_color = MEAT_TINT[kind]
 	spits[kind] = {"node": d, "mat": m}
-	_pickable("spit_" + kind, d.position, Vector3(0.66, 1.1, 0.6), parent)
+	_pickable("spit_" + kind, d.position, Vector3(0.5, 1.1, 0.5), parent)
 	# et küveti
 	var tp: Vector3 = MEAT_TRAY[kind]
 	_pan(tp, MEAT_PAN, steel, parent)
@@ -2296,7 +2296,7 @@ func _scr(p: Vector3) -> Vector2:
 
 
 func _cut_n(kind: String, n: int) -> void:
-	var d := _scr((spits[kind]["node"] as Node3D).global_position)
+	var d := _scr((spits[kind]["node"] as Node3D).global_position + Vector3(0.12, 0.2, 0))
 	for i in n:
 		cut_cd = 0.0
 		_press(d)
