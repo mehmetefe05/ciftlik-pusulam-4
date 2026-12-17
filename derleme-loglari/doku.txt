@@ -1,6 +1,6 @@
-wall_tiles rounded_square_tiled_wall 6
-floor floor_tiles_06 9
-wood black_painted_planks 6
-metal blue_metal_plate 4
-plaster beige_wall_001 9
-fabric book_pattern 6
+wall_tiles interior_tiles {'diff': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_diff_1k.jpg', 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_nor_gl_1k.jpg'}
+floor floor_tiles_06 {'diff': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_diff_1k.jpg', 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_nor_gl_1k.jpg'}
+wood kitchen_wood {'diff': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_diff_1k.jpg', 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_nor_gl_1k.jpg'}
+marble marble_01 {'diff': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg', 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_nor_gl_1k.jpg'}
+fabric fabric_pattern_05 {'diff': "yok: 'Diffuse'", 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_05/fabric_pattern_05_nor_gl_1k.jpg'}
+counter_tiles floor_tiles_08 {'diff': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_diff_1k.jpg', 'nor': 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_nor_gl_1k.jpg'}
