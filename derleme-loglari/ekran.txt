@@ -1,0 +1,14 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+Vulkan 1.3.255 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 15.0.7, 256 bits)
+
+ekran: /__w/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-3d-godot/../ekranlar/1_oyun.png
+ekran: /__w/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-3d-godot/../ekranlar/2_aksam.png
+ekran: /__w/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-3d-godot/../ekranlar/3_magaza.png
+ekran: /__w/ciftlik-pusulam-4/ciftlik-pusulam-4/doner-3d-godot/../ekranlar/4_iskender.png
+total 7100
+drwxr-xr-x  2 root root    4096 Dec 17 16:12 .
+drwxr-xr-x 10 1001 1001    4096 Dec 17 16:08 ..
+-rw-r--r--  1 root root 2085397 Dec 17 16:09 1_oyun.png
+-rw-r--r--  1 root root 1903237 Dec 17 16:10 2_aksam.png
+-rw-r--r--  1 root root 1371532 Dec 17 16:11 3_magaza.png
+-rw-r--r--  1 root root 1895022 Dec 17 16:12 4_iskender.png
