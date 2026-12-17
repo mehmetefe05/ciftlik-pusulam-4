@@ -1,4 +1,4 @@
-Sonuç: failure — Thu Dec 17 15:23:23 UTC 2026
+Sonuç: failure — Thu Dec 17 15:27:51 UTC 2026
 
 === yeni-log/3d-export.log (son 150 satır)
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
@@ -110,7 +110,7 @@ Could not find version of build tools that matches Target SDK, using 33.0.2
 WARNING: Ignoring face with non-finite normal in LOD generation.
      at: generate_lods (scene/resources/3d/importer_mesh.cpp:521)
 
-=== yeni-log/3d-run.log (son 150 satır)
+=== yeni-log/3d-run-full.log (son 150 satır)
 ERROR: Parameter "m" is null.
    at: mesh_get_surface_count (servers/rendering/dummy/storage/mesh_storage.h:120)
 ERROR: Parameter "m" is null.
@@ -262,27 +262,57 @@ ERROR: Parameter "m" is null.
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2284)
 
+=== yeni-log/3d-run.log (son 150 satır)
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+adim 1
+adim 2
+adim 3
+adim 4
+adim 5
+adim 6
+adim 7
+adim 8
+adim 9
+adim 10
+adim 11
+adim 12
+adim 13
+adim 14
+adim 15
+adim 16
+adim 17
+adim 17
+adim 17
+adim 17
+adim 17
+adim 18
+SCRIPT ERROR: Assertion failed: et döner kesilmedi: 0
+          at: _selftest (res://main.gd:2401)
+SELFTEST ZAMAN ASIMI
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+
 === yeni-log/3d-setup.log (son 150 satır)
 HOME=/github/home
 /github/home/.config/godot:
 total 24
-drwxr-xr-x 5 root root 4096 Dec 17 15:20 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:20 ..
--rw-r--r-- 1 root root  558 Dec 17 15:20 editor_settings-4.3.tres
-drwxr-xr-x 2 root root 4096 Dec 17 15:20 feature_profiles
-drwxr-xr-x 2 root root 4096 Dec 17 15:20 script_templates
-drwxr-xr-x 2 root root 4096 Dec 17 15:20 text_editor_themes
+drwxr-xr-x 5 root root 4096 Dec 17 15:25 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:25 ..
+-rw-r--r-- 1 root root  558 Dec 17 15:25 editor_settings-4.3.tres
+drwxr-xr-x 2 root root 4096 Dec 17 15:25 feature_profiles
+drwxr-xr-x 2 root root 4096 Dec 17 15:25 script_templates
+drwxr-xr-x 2 root root 4096 Dec 17 15:25 text_editor_themes
 
 /github/home/.local/share/godot/export_templates:
 total 12
-drwxr-xr-x 3 root root 4096 Dec 17 15:20 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:20 ..
-drwxr-xr-x 2 root root 4096 Dec 17 15:20 4.3.stable
+drwxr-xr-x 3 root root 4096 Dec 17 15:25 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:25 ..
+drwxr-xr-x 2 root root 4096 Dec 17 15:25 4.3.stable
 
 /root:
 total 52
 drwx------ 1 root root 4096 Oct 22  2024 .
-drwxr-xr-x 1 root root 4096 Dec 17 15:20 ..
+drwxr-xr-x 1 root root 4096 Dec 17 15:25 ..
 drwxr-xr-x 3 root root 4096 Oct 22  2024 .android
 -rw-r--r-- 1 root root 3106 Oct 15  2021 .bashrc
 drwxr-xr-x 1 root root 4096 Oct 22  2024 .cache
