@@ -33,7 +33,7 @@ jobs:
         run: |
           set -o pipefail
           cd oyun
-          timeout 900 xvfb-run -a godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/test.log || true
+          timeout 900 godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/test.log || true
           ! grep -E "SCRIPT ERROR|Parse Error" ../logs/test.log
           grep -q "SELFTEST OK" ../logs/test.log
       - name: APK derle
