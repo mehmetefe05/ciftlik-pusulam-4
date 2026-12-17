@@ -1,0 +1,16 @@
+name: doner2d
+description: "Döner dükkânı - Flutter + Flame ile 2D örnek oyun"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Flame: Flutter için 2D oyun motoru. "any" = Flutter sürümüne uyan en yeni sürüm.
+  flame: any
+
+flutter:
+  uses-material-design: true

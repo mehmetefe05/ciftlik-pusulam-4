@@ -1,0 +1,77 @@
+name: Döner 3D (Godot) APK
+
+on:
+  push:
+    branches: [oyun-ornekleri]
+    paths: ['doner-3d-godot/**', '.github/workflows/doner-3d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ayarlarını hazırla
+        run: |
+          mkdir -p logs ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.config/godot ~/.config/ 2>/dev/null || true
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
+          { echo "HOME=$HOME"; ls -la /root ~/.config/godot ~/.local/share/godot/export_templates; cat ~/.config/godot/editor_settings-4*.tres; } > logs/3d-setup.log 2>&1 || true
+      - name: APK derle
+        run: |
+          set -o pipefail
+          KS=/root/debug.keystore
+          if [ ! -f "$KS" ]; then
+            KS=/tmp/debug.keystore
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore "$KS" -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+          fi
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$KS"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          mkdir -p build
+          cd doner-3d-godot
+          timeout 300 godot --headless --editor --quit 2>&1 | tee ../logs/3d-import.log || true
+          godot --headless --export-debug "Android" ../build/doner-3d.apk 2>&1 | tee ../logs/3d-export.log
+          test -f ../build/doner-3d.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doner-3d-apk
+          path: build/doner-3d.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doner-3d-log
+          path: logs/
+          retention-days: 7
+
+  log-kaydet:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: oyun-ornekleri
+      - uses: actions/download-artifact@v4
+        with:
+          name: doner-3d-log
+          path: yeni-log
+        continue-on-error: true
+      - name: Derleme özetini dala yaz
+        run: |
+          mkdir -p derleme-loglari
+          { echo "Sonuç: ${{ needs.build.result }} — $(date -u)"; for f in yeni-log/*.log; do echo; echo "=== $f (son 150 satır)"; tail -n 150 "$f"; done; } > derleme-loglari/doner-3d.txt 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add derleme-loglari/doner-3d.txt
+          git commit -m "Döner 3D derleme özeti" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

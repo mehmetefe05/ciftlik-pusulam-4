@@ -1,0 +1,21 @@
+; Godot 4.3 proje dosyası
+config_version=5
+
+[application]
+
+config/name="Doner 3D"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[display]
+
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
