@@ -181,3 +181,60 @@ layer("fill_domates.png", tomato, 11, 22)
 layer("fill_sogan.png", onion, 12, 23)
 layer("fill_marul.png", lettuce, 22, 24)
 print("ok")
+
+# ------------- aşama 2: kırmızı et, soslar, baharatlar -------------
+et = np.asarray(Image.open(OUT + "fill_et.png"), float)
+et[..., 0] *= 0.82; et[..., 1] *= 0.62; et[..., 2] *= 0.55
+Image.fromarray(np.clip(et, 0, 255).astype(np.uint8)).save(OUT + "fill_kirmizi.png")
+
+def sauce_zigzag(name, col, width, seed):
+    img = Image.new("RGBA", (512, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    r = np.random.default_rng(seed)
+    for row in range(2):
+        pts = []
+        y0 = 90 + row * 80 + r.uniform(-10, 10)
+        for k in range(15):
+            x = 40 + k * 31
+            y = y0 + (28 if k % 2 else -28) + r.uniform(-6, 6)
+            pts.append((x, y))
+        d.line(pts, fill=col + (255,), width=width, joint="curve")
+        hl = tuple(min(255, int(c * 1.25 + 40)) for c in col)
+        d.line([(x + 2, y - 2) for x, y in pts], fill=hl + (255,), width=max(2, width // 4), joint="curve")
+    img = img.filter(ImageFilter.SMOOTH)
+    img.save(OUT + name)
+
+sauce_zigzag("fill_aci_sos.png", (150, 20, 10), 11, 31)
+sauce_zigzag("fill_mayonez.png", (245, 232, 180), 12, 32)
+sauce_zigzag("fill_ketcap.png", (210, 25, 20), 11, 33)
+
+def blobs(name, col, n, rmin, rmax, seed, alpha=255):
+    img = Image.new("RGBA", (512, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    r = np.random.default_rng(seed)
+    for i in range(n):
+        x, y = r.uniform(60, 452), r.uniform(50, 206)
+        rx, ry = r.uniform(rmin, rmax), r.uniform(rmin, rmax) * 0.7
+        d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=col + (alpha,))
+    img = img.filter(ImageFilter.GaussianBlur(1.2))
+    a = np.asarray(img, float)
+    a[..., 3] = np.where(a[..., 3] > 60, 255, 0)
+    Image.fromarray(a.astype(np.uint8)).save(OUT + name)
+
+blobs("fill_yogurt.png", (248, 248, 240), 9, 26, 40, 34)
+blobs("fill_sos_domates.png", (190, 40, 20), 26, 18, 34, 35)
+
+def specks(name, cols, n, seed):
+    img = Image.new("RGBA", (512, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    r = np.random.default_rng(seed)
+    for i in range(n):
+        x, y = r.uniform(30, 482), r.uniform(30, 226)
+        s = r.uniform(1.5, 3.5)
+        c = cols[r.integers(0, len(cols))]
+        d.polygon([(x - s, y), (x, y - s * 0.7), (x + s, y + s * 0.3), (x - s * 0.2, y + s)], fill=c + (255,))
+    img.save(OUT + name)
+
+specks("fill_pul_biber.png", [(190, 30, 15), (150, 20, 10), (230, 150, 40)], 700, 36)
+specks("fill_sumak.png", [(120, 20, 45), (90, 15, 35), (150, 40, 60)], 900, 37)
+print("ok2")

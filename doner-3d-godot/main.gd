@@ -1,9 +1,9 @@
-# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 5).
+# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 6).
 # Her gün hazırlıkla başlar: küvetler boştur, döner kesilir, sebze doğranır.
 # "Dükkânı Aç" denince müşteriler gelir (aynı anda birkaç kişi).
 # Dürüm tahtada yukarı kaydırılarak sarılır, sonra müşteriye sürüklenir.
-# Gün sonunda yıldız kazanılır; mağazadan geliştirme ve dekor alınır.
-# Oyun kendini kaydeder.
+# Mağazadan geliştirme, dekor, yeni menü (et döner, iskender, patates, içecek)
+# ve sos/baharat alınır. Oyun kendini kaydeder.
 extends Node3D
 
 const SAVE_PATH := "user://kayit.json"
@@ -14,24 +14,47 @@ const PAN_DEPTH := 0.08
 const PORTION := 4
 const CUT_COOLDOWN := 0.4
 const DONER_S := 0.9
+const FRY_TIME := 5.0
+const FRY_CAP := 6
 const TOPS := ["domates", "sogan", "marul"]
 const TOP_NAMES := {"domates": "Domates", "sogan": "Soğan", "marul": "Marul"}
 const TOP_TEX := {"domates": "tomato_slice", "sogan": "onion_ring", "marul": "lettuce_leaf"}
 const PILE_TEX := {"domates": "tomato_pile", "sogan": "onion_pile", "marul": "lettuce_pile"}
 const SKIN_TEX := {"domates": "tomato_skin", "sogan": "onion_skin", "marul": "lettuce_skin"}
+const MEATS := ["tavuk", "et"]
+const MEAT_NAMES := {"tavuk": "Tavuk", "et": "Et"}
+const MEAT_TINT := {"tavuk": Color(1, 1, 1), "et": Color(0.78, 0.55, 0.48)}
 
-# Tezgâh üstündeki yerler. Arka sıra z≈0.45, ön sıra z≈0.97
-const P_DONER := Vector3(-1.55, 0, 0.45)
+# Tezgâh. Kameraya yakın sıra z≈0.45, uzak sıra z≈0.97
+const SPIT_POS := {"tavuk": Vector3(-1.6, 0, 0.42), "et": Vector3(-1.6, 0, 1.0)}
+const MEAT_TRAY := {"tavuk": Vector3(-0.95, 0, 0.45), "et": Vector3(-0.95, 0, 0.97)}
+const P_DONER := Vector3(-1.6, 0, 0.42)
 const P_MEAT := Vector3(-0.95, 0, 0.45)
-const MEAT_PAN := Vector2(0.4, 0.28)
-const P_LAVAS := Vector3(-0.62, 0, 0.97)
+const MEAT_PAN := Vector2(0.34, 0.26)
+const P_PLATES := Vector3(-0.48, 0, 0.45)
+const P_LAVAS := Vector3(-0.6, 0, 0.97)
 const P_EKMEK := Vector3(-0.22, 0, 0.97)
 const P_BOARD := Vector3(0.1, 0, 0.5)
 const P_TRAY := {"domates": Vector3(0.2, 0, 0.97), "sogan": Vector3(0.56, 0, 0.97), "marul": Vector3(0.92, 0, 0.97)}
 const TOP_PAN := Vector2(0.32, 0.26)
+const P_FRYER := Vector3(0.73, 0, 0.42)
+const P_FRIES := Vector3(1.01, 0, 0.45)
 const P_CUT := Vector3(1.45, 0, 0.45)
 const P_VEG := {"domates": Vector3(1.29, 0, 0.45), "sogan": Vector3(1.45, 0, 0.45), "marul": Vector3(1.62, 0, 0.45)}
+const P_DRINKS := Vector3(1.92, 0, 0.7)
+const P_CHOPPER := Vector3(2.05, 0, 0.27)
 const P_TRASH := Vector3(1.98, 0, 0.97)
+const EXTRA_Z := 0.97
+const EXTRAS := {
+	"aci_sos": {"ad": "acı sos", "x": 1.16, "renk": Color(0.7, 0.08, 0.04), "tip": "sos", "acan": "aci_sos"},
+	"mayonez": {"ad": "mayonez", "x": 1.27, "renk": Color(0.97, 0.92, 0.7), "tip": "sos", "acan": "mayonez"},
+	"ketcap": {"ad": "ketçap", "x": 1.38, "renk": Color(0.85, 0.1, 0.08), "tip": "sos", "acan": "ketcap"},
+	"yogurt": {"ad": "yoğurt", "x": 1.49, "renk": Color(0.97, 0.97, 0.95), "tip": "sos", "acan": "iskender"},
+	"pul_biber": {"ad": "pul biber", "x": 1.62, "renk": Color(0.75, 0.15, 0.05), "tip": "baharat", "acan": "pul_biber"},
+	"sumak": {"ad": "sumak", "x": 1.74, "renk": Color(0.45, 0.08, 0.18), "tip": "baharat", "acan": "sumak"},
+}
+const DRINKS := {"ayran": 30, "kola": 35}
+const FRIES_PRICE := 45
 const SPOTS := [-0.7, 0.3, 1.3]
 const SPOT_Z := 1.75
 const DOOR_SPOT := Vector3(2.8, 0, 7.5)
@@ -40,11 +63,22 @@ const SHOP := {
 	"kuvet": {"ad": "Büyük küvetler", "acik": "Et ve sebze küvetleri daha çok alır.", "fiyat": [600, 1500], "gun": 1, "kat": "gelistirme"},
 	"bicak": {"ad": "Keskin bıçak", "acik": "Her kesişte daha çok et düşer.", "fiyat": [500, 1400], "gun": 2, "kat": "gelistirme"},
 	"dograyici": {"ad": "Otomatik doğrayıcı", "acik": "Dükkân açıkken sebze küvetlerini yavaş yavaş doldurur.", "fiyat": [2000], "gun": 4, "kat": "gelistirme"},
+	"ayran": {"ad": "Ayran", "acik": "Kasadan soğuk ayran: müşteriye sürükle (30 TL).", "fiyat": [400], "gun": 2, "kat": "menu"},
+	"kola": {"ad": "Kola", "acik": "Kutu kola: müşteriye sürükle (35 TL).", "fiyat": [500], "gun": 2, "kat": "menu"},
+	"patates": {"ad": "Patates kızartması", "acik": "Fritöz: dokun, kızarsın, müşteriye sürükle (45 TL).", "fiyat": [1200], "gun": 3, "kat": "menu"},
+	"et_doner": {"ad": "Et döner", "acik": "İkinci ocak ve et döner. Et dürüm 150 TL, et ekmek 130 TL.", "fiyat": [1800], "gun": 3, "kat": "menu"},
+	"iskender": {"ad": "İskender", "acik": "Tabakta et döner, domates sosu ve yoğurt (220 TL). Et döner gerekir.", "fiyat": [2500], "gun": 5, "kat": "menu", "gerek": "et_doner"},
+	"aci_sos": {"ad": "Acı sos", "acik": "Şişeyi tahtaya sürükle. İsteyene +5 TL.", "fiyat": [300], "gun": 2, "kat": "sos"},
+	"mayonez": {"ad": "Mayonez", "acik": "Şişeyi tahtaya sürükle. İsteyene +5 TL.", "fiyat": [300], "gun": 2, "kat": "sos"},
+	"ketcap": {"ad": "Ketçap", "acik": "Şişeyi tahtaya sürükle. İsteyene +5 TL.", "fiyat": [300], "gun": 3, "kat": "sos"},
+	"pul_biber": {"ad": "Pul biber", "acik": "Baharatlığı tahtaya sürükle. İsteyene +5 TL.", "fiyat": [250], "gun": 3, "kat": "sos"},
+	"sumak": {"ad": "Sumak", "acik": "Baharatlığı tahtaya sürükle. İsteyene +5 TL.", "fiyat": [250], "gun": 4, "kat": "sos"},
 	"bitki": {"ad": "Saksı bitkileri", "acik": "Dükkân şenlenir, bahşiş +%5.", "fiyat": [400], "gun": 1, "kat": "dekor"},
 	"boya": {"ad": "Sıcak duvar boyası", "acik": "Daha sıcak bir dükkân, bahşiş +%5.", "fiyat": [700], "gun": 2, "kat": "dekor"},
 	"tabela": {"ad": "Neon tabela", "acik": "Kapı üstünde parlayan neon, bahşiş +%5.", "fiyat": [800], "gun": 2, "kat": "dekor"},
 	"masa": {"ad": "Masa ve sandalyeler", "acik": "Oturup yiyen müşteriler, bahşiş +%5.", "fiyat": [1200], "gun": 3, "kat": "dekor"},
 }
+const TABS := [["gelistirme", "Geliştirme"], ["menu", "Menü"], ["sos", "Sos & Baharat"], ["dekor", "Dekor"]]
 const CTYPES := [
 	{"ad": "Öğrenci", "sabir": 0.75, "bahsis": 0.0, "w": 3, "soz": ["Abi hızlı olsun, derse yetişeceğim!", "Bol olsun abi, çok açım!"]},
 	{"ad": "Turist", "sabir": 1.0, "bahsis": 0.3, "w": 2, "soz": ["Hello! Döner please!", "Merhaba! Çok güzel kokuyor!"]},
@@ -68,15 +102,20 @@ var rng := RandomNumberGenerator.new()
 var save_timer := 0.0
 var selftest := false
 
-var meat_count := 0
+var meat_counts := {"tavuk": 0, "et": 0}
 var top_counts := {"domates": 0, "sogan": 0, "marul": 0}
 var cut_cd := 0.0
+var cut_spit := "tavuk"
 var chopping := false
 var chopper_t := 0.0
+var fries := 0
+var frying := false
+var fry_t := 0.0
 
 var plate_base := ""
-var plate_meat := 0
+var plate_mtype := ""
 var plate_tops: Array[String] = []
+var plate_extras: Array[String] = []
 var plate_wrapped := false
 var wrap_q := 0.0
 
@@ -98,17 +137,19 @@ var models := {}
 var fill_cache := {}
 var fill_layers := {}
 var sfx := {}
-var doner: Node3D
-var doner_mat: StandardMaterial3D
+var spits := {}
 var knife: Node3D
 var chop_knife: Node3D
-var meat_fill: MeshInstance3D
+var meat_fills := {}
 var top_fill := {}
 var board_items: Node3D
 var wall_mat: StandardMaterial3D
 var decor := {}
-var chopper_node: Node3D
+var stations := {}
 var chopper_light: StandardMaterial3D
+var fries_fill: MeshInstance3D
+var basket: Node3D
+var oil_mat: StandardMaterial3D
 
 var ui_root: Control
 var lbl_top: Label
@@ -132,10 +173,11 @@ func _ready() -> void:
 	_build_steam()
 	if not selftest:
 		_load()
-	_apply_decor()
+	_apply_unlocks()
 	_refresh_meat_tray()
 	for t in TOPS:
 		_refresh_top_tray(t)
+	_refresh_fries()
 	_rebuild_board()
 	_refresh_ui()
 	if phase == "bitti":
@@ -150,6 +192,10 @@ func lvl(k: String) -> int:
 	return int(lv.get(k, 0))
 
 
+func has(k: String) -> bool:
+	return lvl(k) > 0
+
+
 func meat_cap() -> int:
 	return 12 + 6 * lvl("kuvet")
 
@@ -161,7 +207,7 @@ func top_cap() -> int:
 func decor_bonus() -> float:
 	var b := 0.0
 	for k in SHOP:
-		if SHOP[k]["kat"] == "dekor" and lvl(k) > 0:
+		if SHOP[k]["kat"] == "dekor" and has(k):
 			b += 0.05
 	return b
 
@@ -173,9 +219,9 @@ func _save() -> void:
 		return
 	var d := {
 		"day": day, "cash": cash, "time_left": time_left, "earned": earned, "tips": tips, "served": served,
-		"lost": lost, "meat": meat_count, "tops": top_counts, "base": plate_base, "pmeat": plate_meat,
-		"ptops": plate_tops, "sarili": plate_wrapped, "sq": wrap_q, "faz": phase, "lv": lv,
-		"yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
+		"lost": lost, "meats": meat_counts, "tops": top_counts, "fries": fries, "base": plate_base,
+		"mtype": plate_mtype, "ptops": plate_tops, "pext": plate_extras, "sarili": plate_wrapped, "sq": wrap_q,
+		"faz": phase, "lv": lv, "yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -204,16 +250,25 @@ func _load() -> void:
 	var ro = d.get("mudavim", {})
 	if typeof(ro) == TYPE_DICTIONARY:
 		regular_order = ro
-	meat_count = clampi(int(d.get("meat", 0)), 0, meat_cap())
+	var md = d.get("meats", {})
+	if typeof(md) == TYPE_DICTIONARY:
+		for m in MEATS:
+			meat_counts[m] = clampi(int(md.get(m, 0)), 0, meat_cap())
+	else:
+		meat_counts["tavuk"] = clampi(int(d.get("meat", 0)), 0, meat_cap())
 	var tops_d = d.get("tops", {})
 	if typeof(tops_d) == TYPE_DICTIONARY:
 		for t in TOPS:
 			top_counts[t] = clampi(int(tops_d.get(t, 0)), 0, top_cap())
+	fries = clampi(int(d.get("fries", 0)), 0, FRY_CAP)
 	plate_base = str(d.get("base", ""))
-	plate_meat = int(d.get("pmeat", 0))
+	plate_mtype = str(d.get("mtype", "tavuk" if int(d.get("pmeat", 0)) > 0 else ""))
 	plate_tops.clear()
 	for t in d.get("ptops", []):
 		plate_tops.append(str(t))
+	plate_extras.clear()
+	for t in d.get("pext", []):
+		plate_extras.append(str(t))
 	plate_wrapped = bool(d.get("sarili", false))
 	wrap_q = float(d.get("sq", 0.0))
 	phase = str(d.get("faz", "hazirlik"))
@@ -328,32 +383,46 @@ func _replace_material(n: Node3D, mat_name: String, fallback_index: int, m: Mate
 			mi.set_surface_override_material(fallback_index, m)
 
 
-func _fill_tex(meat: bool, tops: Array) -> Texture2D:
-	var key := str(meat) + ",".join(PackedStringArray(tops))
+func _layer(name: String) -> Image:
+	if not fill_layers.has(name):
+		var src: Texture2D = load("res://tex/fill_%s.png" % name)
+		var li := src.get_image()
+		if li.is_compressed():
+			li.decompress()
+		li.convert(Image.FORMAT_RGBA8)
+		fill_layers[name] = li
+	return fill_layers[name]
+
+
+func _fill_tex(mtype: String, tops: Array, extras: Array, iskender: bool) -> Texture2D:
+	var key := "%s|%s|%s|%s" % [mtype, ",".join(PackedStringArray(tops)), ",".join(PackedStringArray(extras)), iskender]
 	if fill_cache.has(key):
 		return fill_cache[key]
 	var img := Image.create(512, 256, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var order: Array[String] = []
-	if meat:
+	if mtype == "tavuk":
 		order.append("et")
+	elif mtype == "et":
+		order.append("kirmizi")
+	if iskender:
+		order.append("sos_domates")
 	for t in ["marul", "domates", "sogan"]:
 		if tops.has(t):
 			order.append(t)
+	for e in EXTRAS:
+		if extras.has(e):
+			order.append(e)
 	for t in order:
-		if not fill_layers.has(t):
-			var src: Texture2D = load("res://tex/fill_%s.png" % t)
-			var li := src.get_image()
-			if li.is_compressed():
-				li.decompress()
-			li.convert(Image.FORMAT_RGBA8)
-			fill_layers[t] = li
-		var layer: Image = fill_layers[t]
-		img.blend_rect(layer, Rect2i(0, 0, 512, 256), Vector2i.ZERO)
+		img.blend_rect(_layer(t), Rect2i(0, 0, 512, 256), Vector2i.ZERO)
 	img.generate_mipmaps()
 	var tex := ImageTexture.create_from_image(img)
 	fill_cache[key] = tex
 	return tex
+
+
+func _plate_tex() -> Texture2D:
+	return _fill_tex(plate_mtype, plate_tops, plate_extras, plate_base == "İskender")
 
 
 func _fill_mat(tex: Texture2D) -> StandardMaterial3D:
@@ -453,24 +522,74 @@ func _pickable(id: String, pos: Vector3, size: Vector3, parent: Node3D = null) -
 	return body
 
 
-func _pan(pos: Vector3, size: Vector2, steel: Material) -> void:
+func _pan(pos: Vector3, size: Vector2, steel: Material, parent: Node3D = null) -> void:
 	var y := COUNTER_Y
-	_box(Vector3(size.x, 0.01, size.y), Vector3(pos.x, y + 0.005, pos.z), steel)
-	_box(Vector3(size.x, PAN_DEPTH, 0.01), Vector3(pos.x, y + PAN_DEPTH / 2, pos.z - size.y / 2), steel)
-	_box(Vector3(size.x, PAN_DEPTH, 0.01), Vector3(pos.x, y + PAN_DEPTH / 2, pos.z + size.y / 2), steel)
-	_box(Vector3(0.01, PAN_DEPTH, size.y), Vector3(pos.x - size.x / 2, y + PAN_DEPTH / 2, pos.z), steel)
-	_box(Vector3(0.01, PAN_DEPTH, size.y), Vector3(pos.x + size.x / 2, y + PAN_DEPTH / 2, pos.z), steel)
+	_box(Vector3(size.x, 0.01, size.y), Vector3(pos.x, y + 0.005, pos.z), steel, parent)
+	_box(Vector3(size.x, PAN_DEPTH, 0.01), Vector3(pos.x, y + PAN_DEPTH / 2, pos.z - size.y / 2), steel, parent)
+	_box(Vector3(size.x, PAN_DEPTH, 0.01), Vector3(pos.x, y + PAN_DEPTH / 2, pos.z + size.y / 2), steel, parent)
+	_box(Vector3(0.01, PAN_DEPTH, size.y), Vector3(pos.x - size.x / 2, y + PAN_DEPTH / 2, pos.z), steel, parent)
+	_box(Vector3(0.01, PAN_DEPTH, size.y), Vector3(pos.x + size.x / 2, y + PAN_DEPTH / 2, pos.z), steel, parent)
 
 
-func _fill(pos: Vector3, size: Vector2, tex: String) -> MeshInstance3D:
+func _fill(pos: Vector3, size: Vector2, m: Material, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(size.x - 0.02, 1.0, size.y - 0.02)
 	mi.mesh = bm
-	mi.material_override = _mat(tex, Color.WHITE, 4.0, false, "", 0.6)
+	mi.material_override = m
 	mi.position = Vector3(pos.x, COUNTER_Y, pos.z)
-	add_child(mi)
+	(parent if parent else self).add_child(mi)
 	return mi
+
+
+func _station(key: String) -> Node3D:
+	var n := Node3D.new()
+	add_child(n)
+	stations[key] = n
+	return n
+
+
+func _set_collisions(n: Node, on: bool) -> void:
+	if n is CollisionObject3D:
+		(n as CollisionObject3D).collision_layer = 1 if on else 0
+	for c in n.get_children():
+		_set_collisions(c, on)
+
+
+# küçük nesne modelleri (ilkel şekillerden)
+func _plate(parent: Node3D, pos: Vector3) -> void:
+	var white := _plain(Color(0.96, 0.96, 0.94), 0.25)
+	_cyl(0.16, 0.12, 0.018, pos + Vector3(0, 0.009, 0), white, parent, 40)
+	_cyl(0.165, 0.16, 0.006, pos + Vector3(0, 0.02, 0), _plain(Color(0.2, 0.35, 0.7), 0.3), parent, 40)
+
+
+func _bottle(parent: Node3D, pos: Vector3, col: Color, shaker: bool) -> void:
+	if shaker:
+		_cyl(0.026, 0.028, 0.08, pos + Vector3(0, 0.04, 0), _plain(col, 0.5), parent, 16)
+		_cyl(0.027, 0.027, 0.025, pos + Vector3(0, 0.092, 0), _mat("steel", Color(1.1, 1.1, 1.1), 0.0, false, "", 0.25), parent, 16)
+	else:
+		_cyl(0.034, 0.036, 0.15, pos + Vector3(0, 0.075, 0), _plain(col, 0.35), parent, 16)
+		_cyl(0.034, 0.034, 0.02, pos + Vector3(0, 0.16, 0), _plain(Color(0.95, 0.95, 0.95), 0.4), parent, 16)
+		_cyl(0.004, 0.014, 0.045, pos + Vector3(0, 0.19, 0), _plain(Color(0.95, 0.95, 0.95), 0.4), parent, 12)
+
+
+func _cup(parent: Node3D, pos: Vector3, kind: String) -> void:
+	if kind == "ayran":
+		_cyl(0.036, 0.03, 0.09, pos + Vector3(0, 0.045, 0), _plain(Color(0.97, 0.97, 0.97), 0.4), parent, 16)
+		_cyl(0.037, 0.037, 0.02, pos + Vector3(0, 0.07, 0), _plain(Color(0.15, 0.4, 0.85), 0.4), parent, 16)
+		_cyl(0.037, 0.037, 0.006, pos + Vector3(0, 0.093, 0), _plain(Color(0.85, 0.88, 0.9), 0.3), parent, 16)
+	else:
+		_cyl(0.03, 0.03, 0.11, pos + Vector3(0, 0.055, 0), _plain(Color(0.8, 0.05, 0.05), 0.3), parent, 16)
+		_cyl(0.027, 0.03, 0.01, pos + Vector3(0, 0.115, 0), _mat("steel", Color(1.1, 1.1, 1.1), 0.0, false, "", 0.2), parent, 16)
+		_cyl(0.031, 0.031, 0.015, pos + Vector3(0, 0.04, 0), _plain(Color(0.95, 0.95, 0.95), 0.3), parent, 16)
+
+
+func _fries_cone(parent: Node3D, pos: Vector3) -> void:
+	_cyl(0.05, 0.03, 0.09, pos + Vector3(0, 0.045, 0), _plain(Color(0.85, 0.12, 0.1), 0.6), parent, 16)
+	var fm := _plain(Color(0.98, 0.78, 0.32), 0.6)
+	for k in 9:
+		var st := _box(Vector3(0.012, 0.08, 0.012), pos + Vector3(rng.randf_range(-0.025, 0.025), 0.1, rng.randf_range(-0.02, 0.02)), fm, parent)
+		st.rotation_degrees = Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12))
 
 
 # ================= Ses ve buhar =================
@@ -550,6 +669,40 @@ func _build_steam() -> void:
 
 # ================= Sahne =================
 
+func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
+	var p: Vector3 = SPIT_POS[kind]
+	var heat := MeshInstance3D.new()
+	var hq := QuadMesh.new()
+	hq.size = Vector2(0.55, 1.2)
+	heat.mesh = hq
+	heat.material_override = _glow(Color(1, 0.35, 0.05), 2.5)
+	heat.position = Vector3(-1.99, COUNTER_Y + 0.85, p.z)
+	heat.rotation_degrees = Vector3(0, 90, 0)
+	parent.add_child(heat)
+	var glow := OmniLight3D.new()
+	glow.position = Vector3(-1.8, COUNTER_Y + 0.8, p.z)
+	glow.light_color = Color(1, 0.5, 0.2)
+	glow.light_energy = 1.2
+	glow.omni_range = 1.0
+	parent.add_child(glow)
+	_cyl(0.02, 0.02, 1.75, Vector3(p.x, COUNTER_Y + 0.87, p.z), steel, parent)
+	_cyl(0.3, 0.3, 0.03, Vector3(p.x, COUNTER_Y + 0.015, p.z), steel, parent, 40)
+	_cyl(0.12, 0.12, 0.015, Vector3(p.x, COUNTER_Y + 1.25, p.z), steel, parent)
+	var d := _model("doner")
+	d.scale = Vector3.ONE * DONER_S
+	d.position = Vector3(p.x, COUNTER_Y + 0.56 * DONER_S + 0.04, p.z)
+	parent.add_child(d)
+	var m := _first_material(d)
+	m.albedo_color = MEAT_TINT[kind]
+	spits[kind] = {"node": d, "mat": m}
+	_pickable("spit_" + kind, d.position, Vector3(0.66, 1.1, 0.6), parent)
+	# et küveti
+	var tp: Vector3 = MEAT_TRAY[kind]
+	_pan(tp, MEAT_PAN, steel, parent)
+	meat_fills[kind] = _fill(tp, MEAT_PAN, _mat("meat_pile", MEAT_TINT[kind], 4.0, false, "", 0.6), parent)
+	_pickable("meat_" + kind, Vector3(tp.x, COUNTER_Y + 0.06, tp.z), Vector3(MEAT_PAN.x, 0.16, MEAT_PAN.y), parent)
+
+
 func _build_world() -> void:
 	var env_node := WorldEnvironment.new()
 	var env := Environment.new()
@@ -626,32 +779,10 @@ func _build_world() -> void:
 	_box(Vector3(4.4, 1.0, 0.95), Vector3(0, 0.5, 0.7), _ph("counter_tiles", Color(1.0, 0.35, 0.3), 1.2, 0.5))
 	_box(Vector3(4.5, 0.06, 1.05), Vector3(0, COUNTER_Y - 0.03, 0.7), steel)
 
-	# döner ocağı
-	_box(Vector3(0.1, 1.6, 0.8), Vector3(-2.05, COUNTER_Y + 0.8, P_DONER.z), steel)
-	var heat := MeshInstance3D.new()
-	var hq := QuadMesh.new()
-	hq.size = Vector2(0.6, 1.2)
-	heat.mesh = hq
-	heat.material_override = _glow(Color(1, 0.35, 0.05), 2.5)
-	heat.position = Vector3(-1.99, COUNTER_Y + 0.85, P_DONER.z)
-	heat.rotation_degrees = Vector3(0, 90, 0)
-	add_child(heat)
-	var glow := OmniLight3D.new()
-	glow.position = Vector3(-1.8, COUNTER_Y + 0.8, P_DONER.z)
-	glow.light_color = Color(1, 0.5, 0.2)
-	glow.light_energy = 1.2
-	glow.omni_range = 1.0
-	add_child(glow)
-	_cyl(0.02, 0.02, 1.75, Vector3(P_DONER.x, COUNTER_Y + 0.87, P_DONER.z), steel)
-	_cyl(0.3, 0.3, 0.03, Vector3(P_DONER.x, COUNTER_Y + 0.015, P_DONER.z), steel, null, 40)
-	_cyl(0.12, 0.12, 0.015, Vector3(P_DONER.x, COUNTER_Y + 1.25, P_DONER.z), steel)
-
-	doner = _model("doner")
-	doner.scale = Vector3.ONE * DONER_S
-	doner.position = Vector3(P_DONER.x, COUNTER_Y + 0.56 * DONER_S + 0.04, P_DONER.z)
-	add_child(doner)
-	doner_mat = _first_material(doner)
-	_pickable("doner", doner.position, Vector3(0.7, 1.1, 0.7))
+	# döner ocakları
+	_box(Vector3(0.1, 1.6, 1.3), Vector3(-2.05, COUNTER_Y + 0.8, 0.7), steel)
+	_build_spit("tavuk", steel, self)
+	_build_spit("et", steel, _station("et_doner"))
 
 	var blade := _mat("steel", Color(1.1, 1.1, 1.15), 0.0, false, "", 0.2)
 	blade.metallic = 0.9
@@ -661,18 +792,19 @@ func _build_world() -> void:
 	knife.visible = false
 	add_child(knife)
 
-	# et küveti
-	_pan(P_MEAT, MEAT_PAN, steel)
-	meat_fill = _fill(P_MEAT, MEAT_PAN, "meat_pile")
-	_pickable("meat", Vector3(P_MEAT.x, COUNTER_Y + 0.06, P_MEAT.z), Vector3(MEAT_PAN.x, 0.16, MEAT_PAN.y))
+	# iskender tabakları
+	var isk := _station("iskender")
+	for i in 4:
+		_plate(isk, P_PLATES + Vector3(0, COUNTER_Y + i * 0.02, 0))
+	_pickable("tabak", Vector3(P_PLATES.x, COUNTER_Y + 0.05, P_PLATES.z), Vector3(0.32, 0.14, 0.32), isk)
 
 	for i in 8:
 		var lvs := _model("lavas")
 		lvs.position = Vector3(P_LAVAS.x, COUNTER_Y + 0.006 + i * 0.008, P_LAVAS.z)
 		lvs.rotation.y = rng.randf_range(0, TAU)
-		lvs.scale = Vector3(0.9, 1, 0.9)
+		lvs.scale = Vector3(0.88, 1, 0.88)
 		add_child(lvs)
-	_pickable("lavas", Vector3(P_LAVAS.x, COUNTER_Y + 0.05, P_LAVAS.z), Vector3(0.32, 0.16, 0.32))
+	_pickable("lavas", Vector3(P_LAVAS.x, COUNTER_Y + 0.05, P_LAVAS.z), Vector3(0.3, 0.16, 0.3))
 	for i in 4:
 		var br := _model("ekmek_tam")
 		br.position = Vector3(P_EKMEK.x, COUNTER_Y + 0.015 + (i / 2) * 0.07, P_EKMEK.z - 0.055 + (i % 2) * 0.11)
@@ -683,7 +815,7 @@ func _build_world() -> void:
 	for t in TOPS:
 		var p: Vector3 = P_TRAY[t]
 		_pan(p, TOP_PAN, steel)
-		top_fill[t] = _fill(p, TOP_PAN, PILE_TEX[t])
+		top_fill[t] = _fill(p, TOP_PAN, _mat(PILE_TEX[t], Color.WHITE, 4.0, false, "", 0.6))
 		_pickable(t, Vector3(p.x, COUNTER_Y + 0.06, p.z), Vector3(TOP_PAN.x, 0.16, TOP_PAN.y))
 
 	_box(Vector3(0.6, 0.035, 0.38), Vector3(P_BOARD.x, COUNTER_Y + 0.018, P_BOARD.z), wood)
@@ -692,6 +824,25 @@ func _build_world() -> void:
 	add_child(board_items)
 	_pickable("board", Vector3(P_BOARD.x, COUNTER_Y + 0.05, P_BOARD.z), Vector3(0.62, 0.16, 0.4))
 
+	# fritöz ve patates küveti
+	var fr := _station("patates")
+	_box(Vector3(0.28, 0.16, 0.24), Vector3(P_FRYER.x, COUNTER_Y + 0.08, P_FRYER.z), steel, fr)
+	oil_mat = _glow(Color(0.85, 0.55, 0.1), 0.4)
+	oil_mat.roughness = 0.1
+	_box(Vector3(0.24, 0.005, 0.2), Vector3(P_FRYER.x, COUNTER_Y + 0.162, P_FRYER.z), oil_mat, fr)
+	basket = Node3D.new()
+	basket.position = Vector3(P_FRYER.x, COUNTER_Y + 0.21, P_FRYER.z)
+	fr.add_child(basket)
+	var wire := _plain(Color(0.75, 0.75, 0.72), 0.3)
+	_box(Vector3(0.2, 0.06, 0.16), Vector3(0, 0, 0), _mat("steel", Color(0.9, 0.9, 0.9), 6.0, false, "", 0.3), basket)
+	_box(Vector3(0.02, 0.02, 0.18), Vector3(0, 0.03, -0.16), wire, basket)
+	_box(Vector3(0.03, 0.03, 0.08), Vector3(0, 0.03, -0.27), _plain(Color(0.1, 0.1, 0.1)), basket)
+	_pickable("fritoz", Vector3(P_FRYER.x, COUNTER_Y + 0.12, P_FRYER.z), Vector3(0.3, 0.26, 0.28), fr)
+	_pan(P_FRIES, Vector2(0.2, 0.2), steel, fr)
+	fries_fill = _fill(P_FRIES, Vector2(0.2, 0.2), _plain(Color(0.98, 0.78, 0.32), 0.6), fr)
+	_pickable("patates_al", Vector3(P_FRIES.x, COUNTER_Y + 0.06, P_FRIES.z), Vector3(0.2, 0.16, 0.2), fr)
+
+	# kesme tahtası ve sebzeler
 	_box(Vector3(0.58, 0.035, 0.32), Vector3(P_CUT.x, COUNTER_Y + 0.018, P_CUT.z), wood)
 	for t in TOPS:
 		var p: Vector3 = P_VEG[t]
@@ -707,26 +858,42 @@ func _build_world() -> void:
 	chop_knife.visible = false
 	add_child(chop_knife)
 
-	# otomatik doğrayıcı (mağazadan alınınca görünür)
-	chopper_node = Node3D.new()
-	chopper_node.position = Vector3(1.95, COUNTER_Y, 0.42)
-	add_child(chopper_node)
-	_box(Vector3(0.26, 0.28, 0.26), Vector3(0, 0.14, 0), _plain(Color(0.85, 0.2, 0.15), 0.4), chopper_node)
-	_cyl(0.07, 0.09, 0.12, Vector3(0, 0.34, 0), steel, chopper_node)
+	# soslar ve baharatlar
+	for e in EXTRAS:
+		var info: Dictionary = EXTRAS[e]
+		var key: String = info["acan"]
+		var st: Node3D = stations[key] if stations.has(key) else _station(key)
+		var bp := Vector3(float(info["x"]), COUNTER_Y, EXTRA_Z)
+		_bottle(st, bp, info["renk"], info["tip"] == "baharat")
+		_pickable(e, bp + Vector3(0, 0.1, 0), Vector3(0.1, 0.22, 0.12), st)
+
+	# içecek kasası
+	var crate_m := _plain(Color(0.15, 0.4, 0.75), 0.6)
+	var ay := _station("ayran")
+	var ko := _station("kola")
+	_box(Vector3(0.34, 0.03, 0.26), Vector3(P_DRINKS.x, COUNTER_Y + 0.015, P_DRINKS.z), crate_m)
+	for i in 4:
+		_cup(ay, Vector3(P_DRINKS.x - 0.12 + (i % 2) * 0.08, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "ayran")
+		_cup(ko, Vector3(P_DRINKS.x + 0.05 + (i % 2) * 0.07, COUNTER_Y + 0.03, P_DRINKS.z - 0.05 + (i / 2) * 0.1), "kola")
+	_pickable("ayran", Vector3(P_DRINKS.x - 0.08, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.17, 0.16, 0.26), ay)
+	_pickable("kola", Vector3(P_DRINKS.x + 0.085, COUNTER_Y + 0.08, P_DRINKS.z), Vector3(0.17, 0.16, 0.26), ko)
+
+	# otomatik doğrayıcı
+	var ch := _station("dograyici")
+	_box(Vector3(0.24, 0.26, 0.22), P_CHOPPER + Vector3(0, COUNTER_Y + 0.13, 0), _plain(Color(0.85, 0.2, 0.15), 0.4), ch)
+	_cyl(0.06, 0.08, 0.1, P_CHOPPER + Vector3(0, COUNTER_Y + 0.31, 0), steel, ch)
 	chopper_light = _glow(Color(0.2, 1, 0.3), 2.0)
-	_sphere(0.02, Vector3(0.08, 0.22, -0.135), chopper_light, chopper_node)
-	chopper_node.visible = false
+	_sphere(0.02, P_CHOPPER + Vector3(0.07, COUNTER_Y + 0.2, -0.115), chopper_light, ch)
 
 	var bin_m := _mat("steel", Color(0.45, 0.55, 0.5), 2.0, false, "", 0.5)
 	_cyl(0.15, 0.12, 0.34, Vector3(P_TRASH.x, COUNTER_Y + 0.17, P_TRASH.z), bin_m, null, 32)
 	_cyl(0.155, 0.155, 0.02, Vector3(P_TRASH.x, COUNTER_Y + 0.34, P_TRASH.z), _plain(Color(0.1, 0.1, 0.1)), null, 32)
-	_pickable("trash", Vector3(P_TRASH.x, COUNTER_Y + 0.2, P_TRASH.z), Vector3(0.36, 0.45, 0.36))
+	_pickable("trash", Vector3(P_TRASH.x, COUNTER_Y + 0.2, P_TRASH.z), Vector3(0.34, 0.45, 0.34))
 
 	_build_decor(wood, steel)
 
 
 func _build_decor(wood: Material, steel: Material) -> void:
-	# saksı bitkileri
 	var bitki := Node3D.new()
 	add_child(bitki)
 	var pot := _plain(Color(0.72, 0.35, 0.2), 0.8)
@@ -737,7 +904,6 @@ func _build_decor(wood: Material, steel: Material) -> void:
 				_plain(Color.from_hsv(rng.randf_range(0.27, 0.35), 0.65, rng.randf_range(0.35, 0.6)), 0.8), bitki)
 			leaf.scale = Vector3(1, 1.3, 1)
 	decor["bitki"] = bitki
-	# neon tabela
 	var neon := Node3D.new()
 	add_child(neon)
 	var pink := _glow(Color(1, 0.2, 0.6), 4.0)
@@ -753,7 +919,6 @@ func _build_decor(wood: Material, steel: Material) -> void:
 	nl.omni_range = 3.0
 	neon.add_child(nl)
 	decor["tabela"] = neon
-	# masa ve sandalyeler
 	var masa := Node3D.new()
 	add_child(masa)
 	var seat := _plain(Color(0.8, 0.15, 0.12), 0.5)
@@ -773,19 +938,29 @@ func _build_decor(wood: Material, steel: Material) -> void:
 	decor["masa"] = masa
 
 
-func _apply_decor() -> void:
+func _apply_unlocks() -> void:
 	for k in decor:
-		(decor[k] as Node3D).visible = lvl(k) > 0
-	wall_mat.albedo_color = Color(1.25, 1.05, 0.85) if lvl("boya") > 0 else Color(1.08, 1.08, 1.1)
-	chopper_node.visible = lvl("dograyici") > 0
+		(decor[k] as Node3D).visible = has(k)
+	wall_mat.albedo_color = Color(1.25, 1.05, 0.85) if has("boya") else Color(1.08, 1.08, 1.1)
+	for k in stations:
+		var on := has(k)
+		(stations[k] as Node3D).visible = on
+		_set_collisions(stations[k], on)
 
 
 # ================= Görsel yenileme =================
 
-func _meat_piece(parent: Node3D, pos: Vector3) -> Node3D:
+func _meat_piece(parent: Node3D, pos: Vector3, kind: String = "tavuk") -> Node3D:
 	var p := _model("kiyma%d" % rng.randi_range(0, 2))
 	p.position = pos
 	p.rotation = Vector3(rng.randf_range(-0.3, 0.3), rng.randf_range(0, TAU), rng.randf_range(-0.3, 0.3))
+	if kind == "et":
+		for mi in _meshes(p):
+			var m := mi.mesh.surface_get_material(0)
+			if m is StandardMaterial3D:
+				var dm: StandardMaterial3D = (m as StandardMaterial3D).duplicate()
+				dm.albedo_color = MEAT_TINT["et"]
+				mi.set_surface_override_material(0, dm)
 	parent.add_child(p)
 	return p
 
@@ -801,11 +976,16 @@ func _set_fill(fill: MeshInstance3D, level: float) -> void:
 
 
 func _refresh_meat_tray() -> void:
-	_set_fill(meat_fill, float(meat_count) / meat_cap())
+	for m in MEATS:
+		_set_fill(meat_fills[m], float(meat_counts[m]) / meat_cap())
 
 
 func _refresh_top_tray(t: String) -> void:
 	_set_fill(top_fill[t], float(top_counts[t]) / top_cap())
+
+
+func _refresh_fries() -> void:
+	_set_fill(fries_fill, float(fries) / FRY_CAP)
 
 
 func _rebuild_board() -> void:
@@ -813,67 +993,87 @@ func _rebuild_board() -> void:
 		c.queue_free()
 	if plate_base == "":
 		return
-	var filled := plate_meat > 0 or not plate_tops.is_empty()
-	var ft := _fill_tex(plate_meat > 0, plate_tops)
-	if plate_base == "Dürüm":
-		if plate_wrapped:
-			var d := _model("durum")
-			_replace_material(d, "dolgu", 1, _fill_mat(ft))
-			d.position = Vector3(0, 0.04, 0)
-			d.rotation.y = 0.15
-			board_items.add_child(d)
-			return
-		var lvs := _model("lavas")
-		lvs.position = Vector3(0, 0.006, 0)
-		board_items.add_child(lvs)
-		if filled:
-			_fill_quad(Vector2(0.28, 0.14), ft, Vector3(0, 0.016, 0), board_items)
-	else:
-		var alt := _model("ekmek_alt")
-		alt.position = Vector3(0, 0.015, 0.06)
-		board_items.add_child(alt)
-		var ust := _model("ekmek_ust")
-		ust.rotation_degrees = Vector3(180, 0, 0)
-		ust.position = Vector3(0, 0.073, -0.08)
-		board_items.add_child(ust)
-		if filled:
-			_fill_quad(Vector2(0.23, 0.1), ft, Vector3(0, 0.044, 0.06), board_items)
+	var filled := plate_mtype != "" or not plate_tops.is_empty() or not plate_extras.is_empty()
+	var ft := _plate_tex()
+	match plate_base:
+		"Dürüm":
+			if plate_wrapped:
+				var d := _model("durum")
+				_replace_material(d, "dolgu", 1, _fill_mat(ft))
+				d.position = Vector3(0, 0.04, 0)
+				d.rotation.y = 0.15
+				board_items.add_child(d)
+				return
+			var lvs := _model("lavas")
+			lvs.position = Vector3(0, 0.006, 0)
+			board_items.add_child(lvs)
+			if filled:
+				_fill_quad(Vector2(0.28, 0.14), ft, Vector3(0, 0.016, 0), board_items)
+		"Ekmek":
+			var alt := _model("ekmek_alt")
+			alt.position = Vector3(0, 0.015, 0.06)
+			board_items.add_child(alt)
+			var ust := _model("ekmek_ust")
+			ust.rotation_degrees = Vector3(180, 0, 0)
+			ust.position = Vector3(0, 0.073, -0.08)
+			board_items.add_child(ust)
+			if filled:
+				_fill_quad(Vector2(0.23, 0.1), ft, Vector3(0, 0.044, 0.06), board_items)
+		"İskender":
+			_plate(board_items, Vector3.ZERO)
+			if filled:
+				_fill_quad(Vector2(0.25, 0.17), ft, Vector3(0, 0.026, 0), board_items)
 
 
 func _make_sandwich(parent: Node3D) -> void:
-	var ft := _fill_tex(plate_meat > 0, plate_tops)
-	if plate_base == "Dürüm":
-		var d := _model("durum")
-		_replace_material(d, "dolgu", 1, _fill_mat(ft))
-		parent.add_child(d)
-	else:
-		var alt := _model("ekmek_alt")
-		var ust := _model("ekmek_ust")
-		ust.position.y = 0.014
-		parent.add_child(alt)
-		parent.add_child(ust)
-		_fill_quad(Vector2(0.25, 0.13), ft, Vector3(0, 0.03, 0), parent)
-		var top_q := _fill_quad(Vector2(0.25, 0.125), ft, Vector3(0, 0.035, 0), parent)
-		top_q.rotation_degrees = Vector3(-90, 180, 0)
+	var ft := _plate_tex()
+	match plate_base:
+		"Dürüm":
+			var d := _model("durum")
+			_replace_material(d, "dolgu", 1, _fill_mat(ft))
+			parent.add_child(d)
+		"Ekmek":
+			var alt := _model("ekmek_alt")
+			var ust := _model("ekmek_ust")
+			ust.position.y = 0.014
+			parent.add_child(alt)
+			parent.add_child(ust)
+			_fill_quad(Vector2(0.25, 0.13), ft, Vector3(0, 0.03, 0), parent)
+			var top_q := _fill_quad(Vector2(0.25, 0.125), ft, Vector3(0, 0.035, 0), parent)
+			top_q.rotation_degrees = Vector3(-90, 180, 0)
+		_:
+			_plate(parent, Vector3.ZERO)
+			_fill_quad(Vector2(0.25, 0.17), ft, Vector3(0, 0.026, 0), parent)
 
 
 func _make_held(kind: String) -> Node3D:
 	var n := Node3D.new()
-	match kind:
-		"lavas":
-			var lvs := _model("lavas")
-			lvs.scale = Vector3(0.9, 1, 0.9)
-			n.add_child(lvs)
-		"ekmek":
-			n.add_child(_model("ekmek_tam"))
-		"meat":
-			for k in 6:
-				_meat_piece(n, Vector3(rng.randf_range(-0.04, 0.04), k * 0.008, rng.randf_range(-0.03, 0.03)))
-		"board":
-			_make_sandwich(n)
-		_:
-			for k in 4:
-				_flat(TOP_TEX[kind], 0.08, Vector3(rng.randf_range(-0.03, 0.03), k * 0.004, rng.randf_range(-0.03, 0.03)), n)
+	if kind.begins_with("meat_"):
+		var mt := kind.substr(5)
+		for k in 6:
+			_meat_piece(n, Vector3(rng.randf_range(-0.04, 0.04), k * 0.008, rng.randf_range(-0.03, 0.03)), mt)
+	elif EXTRAS.has(kind):
+		var info: Dictionary = EXTRAS[kind]
+		_bottle(n, Vector3.ZERO, info["renk"], info["tip"] == "baharat")
+	elif DRINKS.has(kind):
+		_cup(n, Vector3.ZERO, kind)
+	else:
+		match kind:
+			"lavas":
+				var lvs := _model("lavas")
+				lvs.scale = Vector3(0.88, 1, 0.88)
+				n.add_child(lvs)
+			"ekmek":
+				n.add_child(_model("ekmek_tam"))
+			"tabak":
+				_plate(n, Vector3.ZERO)
+			"board":
+				_make_sandwich(n)
+			"patates":
+				_fries_cone(n, Vector3.ZERO)
+			_:
+				for k in 4:
+					_flat(TOP_TEX[kind], 0.08, Vector3(rng.randf_range(-0.03, 0.03), k * 0.004, rng.randf_range(-0.03, 0.03)), n)
 	add_child(n)
 	return n
 
@@ -956,7 +1156,6 @@ func _build_ui() -> void:
 	top.add_child(lbl_top)
 	top.add_child(lbl_msg)
 
-	# hazırlık düğmeleri
 	prep_box = HBoxContainer.new()
 	prep_box.anchor_left = 1.0
 	prep_box.anchor_right = 1.0
@@ -976,7 +1175,6 @@ func _build_ui() -> void:
 	open_b.custom_minimum_size = Vector2(320, 100)
 	prep_box.add_child(open_b)
 
-	# gün sonu paneli
 	end_panel = PanelContainer.new()
 	end_panel.add_theme_stylebox_override("panel", _flat_style(Color(1, 1, 1, 0.97), 24))
 	_center(end_panel, Vector2(760, 700))
@@ -1010,10 +1208,9 @@ func _build_ui() -> void:
 	r.pressed.connect(_reset_game)
 	box.add_child(r)
 
-	# mağaza paneli
 	shop_panel = PanelContainer.new()
 	shop_panel.add_theme_stylebox_override("panel", _flat_style(Color(0.98, 0.96, 0.92, 0.99), 24))
-	_center(shop_panel, Vector2(1100, 860))
+	_center(shop_panel, Vector2(1200, 880))
 	shop_panel.visible = false
 	root.add_child(shop_panel)
 	var sv := VBoxContainer.new()
@@ -1028,11 +1225,11 @@ func _build_ui() -> void:
 	shop_cash = _label(32, true)
 	head.add_child(shop_cash)
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 12)
+	tabs.add_theme_constant_override("separation", 10)
 	sv.add_child(tabs)
-	for tab in [["gelistirme", "Geliştirmeler"], ["dekor", "Dekor"]]:
-		var tb := _button(tab[1], 28, Color(0.55, 0.35, 0.2), _set_tab.bind(tab[0]))
-		tb.custom_minimum_size = Vector2(240, 70)
+	for tab in TABS:
+		var tb := _button(tab[1], 26, Color(0.55, 0.35, 0.2), _set_tab.bind(tab[0]))
+		tb.custom_minimum_size = Vector2(250, 68)
 		tabs.add_child(tb)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1152,10 +1349,13 @@ func _fill_shop() -> void:
 		elif day < int(it["gun"]):
 			b = _button("Gün %d" % int(it["gun"]), 28, Color(0.5, 0.5, 0.5), _noop)
 			b.disabled = true
+		elif it.has("gerek") and not has(str(it["gerek"])):
+			b = _button("Önce %s" % str(SHOP[str(it["gerek"])]["ad"]), 22, Color(0.5, 0.5, 0.5), _noop)
+			b.disabled = true
 		else:
 			b = _button("%d TL" % p, 30, Color(0.9, 0.55, 0.1), _buy_click.bind(k))
 			b.disabled = cash < p
-		b.custom_minimum_size = Vector2(220, 80)
+		b.custom_minimum_size = Vector2(230, 80)
 		h.add_child(b)
 
 
@@ -1167,9 +1367,11 @@ func _buy(k: String) -> bool:
 	var p := _price(k)
 	if p < 0 or cash < p or day < int(SHOP[k]["gun"]):
 		return false
+	if SHOP[k].has("gerek") and not has(str(SHOP[k]["gerek"])):
+		return false
 	cash -= p
 	lv[k] = lvl(k) + 1
-	_apply_decor()
+	_apply_unlocks()
 	_refresh_meat_tray()
 	for t in TOPS:
 		_refresh_top_tray(t)
@@ -1222,7 +1424,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _press(pos: Vector2) -> void:
 	var id := _hit_id(pos)
-	if id == "doner":
+	if id.begins_with("spit_"):
+		cut_spit = id.substr(5)
 		cutting = true
 		cut_start_y = pos.y
 		_place_knife(pos)
@@ -1231,20 +1434,34 @@ func _press(pos: Vector2) -> void:
 	if id.begins_with("veg_"):
 		_chop(id.substr(4))
 		return
+	if id.begins_with("meat_"):
+		var mt := id.substr(5)
+		if meat_counts[mt] < PORTION:
+			_say("%s küvetinde yeterli et yok, dönerden kes!" % MEAT_NAMES[mt])
+			return
+		meat_counts[mt] -= PORTION
+		_refresh_meat_tray()
+		_start_drag(id, pos)
+		return
+	if EXTRAS.has(id) or DRINKS.has(id):
+		_start_drag(id, pos)
+		return
 	match id:
-		"lavas", "ekmek":
+		"lavas", "ekmek", "tabak":
 			_start_drag(id, pos)
-		"meat":
-			if meat_count < PORTION:
-				_say("Et küvetinde yeterli et yok, dönerden kes!")
+		"fritoz":
+			_fry()
+		"patates_al":
+			if fries <= 0:
+				_say("Patates yok. Fritöze dokun, kızarsın.")
 				return
-			meat_count -= PORTION
-			_refresh_meat_tray()
-			_start_drag(id, pos)
+			fries -= 1
+			_refresh_fries()
+			_start_drag("patates", pos)
 		"board":
 			if plate_base == "":
 				return
-			if plate_meat == 0:
+			if plate_mtype == "":
 				_say("Önce et koy.")
 				return
 			if plate_base == "Dürüm" and not plate_wrapped:
@@ -1283,13 +1500,14 @@ func _move(pos: Vector2) -> void:
 
 
 func _place_knife(pos: Vector2) -> void:
+	var dn: Node3D = spits[cut_spit]["node"]
 	var hh := 0.56 * DONER_S
-	var top_p := doner.global_position + Vector3(0, hh, 0)
-	var bot_p := doner.global_position - Vector3(0, hh, 0)
+	var top_p := dn.global_position + Vector3(0, hh, 0)
+	var bot_p := dn.global_position - Vector3(0, hh, 0)
 	var top_s := cam.unproject_position(top_p)
 	var bot_s := cam.unproject_position(bot_p)
 	var t := clampf(inverse_lerp(top_s.y, bot_s.y, pos.y), 0.0, 1.0)
-	var to_cam := cam.global_position - doner.global_position
+	var to_cam := cam.global_position - dn.global_position
 	to_cam.y = 0.0
 	to_cam = to_cam.normalized()
 	var center := top_p.lerp(bot_p, t)
@@ -1316,6 +1534,14 @@ func _find_customer(pos: Vector2, hit: Object) -> Dictionary:
 			bd = dd
 			best = c
 	return best
+
+
+func _fly_to(kind: String, from: Vector2, c: Dictionary) -> void:
+	var fly := _make_held(kind)
+	fly.position = _plane_point(from, HOLD_Y)
+	var tw := create_tween()
+	tw.tween_property(fly, "position", (c["node"] as Node3D).position + Vector3(0.25, 1.0, -0.15), 0.25)
+	tw.tween_callback(fly.queue_free)
 
 
 func _release(pos: Vector2) -> void:
@@ -1359,12 +1585,25 @@ func _release(pos: Vector2) -> void:
 			if target == "customer" or ground.z > 1.2:
 				_say("Bekleyen müşteri yok.")
 			return
-		var fly := _make_held("board")
-		fly.position = _plane_point(pos, HOLD_Y)
-		var tw := create_tween()
-		tw.tween_property(fly, "position", (c["node"] as Node3D).position + Vector3(0.25, 1.0, -0.15), 0.25)
-		tw.tween_callback(fly.queue_free)
+		if c["main_done"]:
+			_say("Bu müşteri yemeğini aldı.")
+			return
+		_fly_to("board", pos, c)
 		_serve(c)
+		return
+	if DRINKS.has(kind) or kind == "patates":
+		var c2 := _find_customer(pos, hit)
+		if not c2.is_empty():
+			_give_side(c2, kind, pos)
+		elif on_trash:
+			_say("Çöpe atıldı.")
+		elif kind == "patates":
+			fries = mini(FRY_CAP, fries + 1)
+			_refresh_fries()
+		return
+	if EXTRAS.has(kind):
+		if on_board:
+			_apply_extra(kind)
 		return
 	if on_board and _add_to_board(kind):
 		return
@@ -1375,8 +1614,9 @@ func _release(pos: Vector2) -> void:
 
 
 func _put_back(kind: String) -> void:
-	if kind == "meat":
-		meat_count = mini(meat_cap(), meat_count + PORTION)
+	if kind.begins_with("meat_"):
+		var mt := kind.substr(5)
+		meat_counts[mt] = mini(meat_cap(), meat_counts[mt] + PORTION)
 		_refresh_meat_tray()
 	elif TOPS.has(kind):
 		top_counts[kind] = mini(top_cap(), top_counts[kind] + 1)
@@ -1388,25 +1628,30 @@ func _add_to_board(kind: String) -> bool:
 		_say("Dürüm sarıldı, artık bir şey eklenemez.")
 		_put_back(kind)
 		return true
-	if kind == "lavas" or kind == "ekmek":
+	if kind == "lavas" or kind == "ekmek" or kind == "tabak":
 		if plate_base != "":
-			_say("Tahtada zaten ekmek var.")
+			_say("Tahtada zaten bir şey var.")
 			return false
-		plate_base = "Dürüm" if kind == "lavas" else "Ekmek"
+		if kind == "lavas":
+			plate_base = "Dürüm"
+		elif kind == "ekmek":
+			plate_base = "Ekmek"
+		else:
+			plate_base = "İskender"
 		cash -= 5
-	elif kind == "meat":
+	elif kind.begins_with("meat_"):
 		if plate_base == "":
-			_say("Önce lavaş ya da ekmek koy.")
+			_say("Önce lavaş, ekmek ya da tabak koy.")
 			_put_back(kind)
 			return true
-		if plate_meat >= 1:
+		if plate_mtype != "":
 			_say("Et zaten konuldu.")
 			_put_back(kind)
 			return true
-		plate_meat = 1
+		plate_mtype = kind.substr(5)
 	else:
 		if plate_base == "":
-			_say("Önce lavaş ya da ekmek koy.")
+			_say("Önce lavaş, ekmek ya da tabak koy.")
 			_put_back(kind)
 			return true
 		if plate_tops.has(kind):
@@ -1420,38 +1665,57 @@ func _add_to_board(kind: String) -> bool:
 	return true
 
 
+func _apply_extra(e: String) -> void:
+	if plate_base == "" or plate_mtype == "":
+		_say("Sos ve baharat için önce ekmek ve et koy.")
+		return
+	if plate_wrapped:
+		_say("Dürüm sarıldı, sosu sarmadan önce ekle.")
+		return
+	if plate_extras.has(e):
+		_say("Bundan zaten var.")
+		return
+	plate_extras.append(e)
+	cash -= 2
+	_rebuild_board()
+	_sfx("birak")
+	_float_text(str(EXTRAS[e]["ad"]).capitalize(), Color(1, 0.9, 0.6), P_BOARD + Vector3(0, COUNTER_Y + 0.2, 0))
+
+
 func _clear_plate() -> void:
 	plate_base = ""
-	plate_meat = 0
+	plate_mtype = ""
 	plate_tops.clear()
+	plate_extras.clear()
 	plate_wrapped = false
 	wrap_q = 0.0
 	_rebuild_board()
 
 
-# ================= Kesme ve doğrama =================
+# ================= Kesme, doğrama, kızartma =================
 
 func _cut() -> void:
 	if cut_cd > 0.0:
 		return
-	if meat_count >= meat_cap():
-		_say("Et küveti dolu.")
+	if meat_counts[cut_spit] >= meat_cap():
+		_say("%s küveti dolu." % MEAT_NAMES[cut_spit])
 		return
 	cut_cd = CUT_COOLDOWN
 	var gain := 1 + lvl("bicak")
-	meat_count = mini(meat_cap(), meat_count + gain)
+	meat_counts[cut_spit] = mini(meat_cap(), meat_counts[cut_spit] + gain)
 	cash -= 3
 	_sfx("kes")
 	var piece := Node3D.new()
 	for k in 2 + gain:
-		_meat_piece(piece, Vector3(rng.randf_range(-0.03, 0.03), k * 0.008, 0))
+		_meat_piece(piece, Vector3(rng.randf_range(-0.03, 0.03), k * 0.008, 0), cut_spit)
 	add_child(piece)
 	piece.global_position = knife.global_position
+	var tp: Vector3 = MEAT_TRAY[cut_spit]
 	var tw := create_tween()
-	tw.tween_property(piece, "global_position", Vector3(P_MEAT.x + rng.randf_range(-0.1, 0.1), COUNTER_Y + 0.08, P_MEAT.z), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(piece, "global_position", Vector3(tp.x + rng.randf_range(-0.08, 0.08), COUNTER_Y + 0.08, tp.z), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(piece.queue_free)
 	tw.tween_callback(_refresh_meat_tray)
-	_say("Et: %d / %d  (bir porsiyon %d parça)" % [meat_count, meat_cap(), PORTION])
+	_say("%s: %d / %d  (bir porsiyon %d parça)" % [MEAT_NAMES[cut_spit], meat_counts[cut_spit], meat_cap(), PORTION])
 	_refresh_ui()
 
 
@@ -1485,6 +1749,36 @@ func _chop_done(t: String) -> void:
 	_say("%s küvetine eklendi (%d / %d)." % [TOP_NAMES[t], top_counts[t], top_cap()])
 
 
+func _fry() -> void:
+	if frying:
+		_say("Patatesler kızarıyor...")
+		return
+	if fries >= FRY_CAP:
+		_say("Patates küveti dolu.")
+		return
+	frying = true
+	fry_t = 0.0
+	cash -= 8
+	basket.position.y = COUNTER_Y + 0.15
+	_sfx("kes")
+	_say("Patates kızarıyor...")
+
+
+func _update_fryer(delta: float) -> void:
+	if not frying:
+		oil_mat.emission_energy_multiplier = 0.4
+		return
+	fry_t += delta
+	oil_mat.emission_energy_multiplier = 0.6 + 0.5 * absf(sin(fry_t * 9.0))
+	if fry_t >= FRY_TIME:
+		frying = false
+		basket.position.y = COUNTER_Y + 0.21
+		fries = mini(FRY_CAP, fries + 3)
+		_refresh_fries()
+		_sfx("birak")
+		_say("Patates hazır! (%d porsiyon)" % fries)
+
+
 # ================= Oyun döngüsü =================
 
 func _open_day() -> void:
@@ -1500,13 +1794,18 @@ func _open_day() -> void:
 
 
 func _process(delta: float) -> void:
-	doner.rotate_y(delta * 0.6)
+	for m in spits:
+		var dn: Node3D = spits[m]["node"]
+		dn.rotate_y(delta * 0.6)
 	_update_bubbles()
 	if phase == "bitti":
 		return
 	cut_cd = maxf(0.0, cut_cd - delta)
 	var pale := cut_cd / CUT_COOLDOWN
-	doner_mat.albedo_color = Color(1.0 + 0.25 * pale, 1.0 + 0.22 * pale, 1.0 + 0.15 * pale)
+	var sm: StandardMaterial3D = spits[cut_spit]["mat"]
+	var base: Color = MEAT_TINT[cut_spit]
+	sm.albedo_color = Color(base.r * (1.0 + 0.25 * pale), base.g * (1.0 + 0.22 * pale), base.b * (1.0 + 0.15 * pale))
+	_update_fryer(delta)
 	if phase == "acik":
 		time_left -= delta
 		_update_customers(delta)
@@ -1522,7 +1821,7 @@ func _process(delta: float) -> void:
 
 
 func _update_chopper(delta: float) -> void:
-	if lvl("dograyici") == 0:
+	if not has("dograyici"):
 		return
 	chopper_t += delta
 	chopper_light.emission_energy_multiplier = 1.0 + 2.0 * absf(sin(chopper_t * 4.0))
@@ -1544,12 +1843,43 @@ func _max_customers() -> int:
 	return mini(3, 1 + (day + 1) / 2)
 
 
+func _unlocked_extras() -> Array:
+	var out: Array = []
+	for e in EXTRAS:
+		if e != "yogurt" and has(str(EXTRAS[e]["acan"])):
+			out.append(e)
+	return out
+
+
 func _random_order() -> Dictionary:
-	var tops: Array = []
-	for t in TOPS:
-		if rng.randf() < 0.55:
-			tops.append(t)
-	return {"base": "Dürüm" if rng.randf() < 0.55 else "Ekmek", "tops": tops}
+	var o := {"base": "Dürüm", "meat": "tavuk", "tops": [], "extras": [], "drink": "", "fries": false}
+	if has("iskender") and rng.randf() < 0.2:
+		o["base"] = "İskender"
+		o["meat"] = "et"
+		o["extras"] = ["yogurt"]
+	else:
+		o["base"] = "Dürüm" if rng.randf() < 0.55 else "Ekmek"
+		if has("et_doner") and rng.randf() < 0.5:
+			o["meat"] = "et"
+		var tops: Array = []
+		for t in TOPS:
+			if rng.randf() < 0.55:
+				tops.append(t)
+		o["tops"] = tops
+		var ex: Array = []
+		for e in _unlocked_extras():
+			if rng.randf() < 0.3:
+				ex.append(e)
+		o["extras"] = ex
+	var drinks: Array = []
+	for dname in DRINKS:
+		if has(dname):
+			drinks.append(dname)
+	if not drinks.is_empty() and rng.randf() < 0.4:
+		o["drink"] = drinks[rng.randi_range(0, drinks.size() - 1)]
+	if has("patates") and rng.randf() < 0.35:
+		o["fries"] = true
+	return o
 
 
 func _pick_type() -> Dictionary:
@@ -1592,7 +1922,7 @@ func _make_bubble() -> Dictionary:
 	soz.add_theme_color_override("font_color", Color(0.45, 0.4, 0.38))
 	soz.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bv.add_child(soz)
-	var text := _label(28, true)
+	var text := _label(26, true)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bv.add_child(text)
 	var bar := ProgressBar.new()
@@ -1614,11 +1944,30 @@ func _make_bubble() -> Dictionary:
 
 
 func _order_text(c: Dictionary) -> String:
-	var names: Array[String] = []
-	for t in c["tops"]:
-		names.append(str(TOP_NAMES[t]).to_lower())
-	var tops_text: String = "sade" if names.is_empty() else ", ".join(PackedStringArray(names))
-	return "%s\n%s" % [c["base"], tops_text]
+	var lines: Array[String] = []
+	if not c["main_done"]:
+		if c["base"] == "İskender":
+			lines.append("İskender")
+		else:
+			var title := "%s %s" % [MEAT_NAMES[c["meat"]] if has("et_doner") else "", str(c["base"]).to_lower()]
+			lines.append(title.strip_edges().capitalize() if not has("et_doner") else title)
+			var names: Array[String] = []
+			for t in c["tops"]:
+				names.append(str(TOP_NAMES[t]).to_lower())
+			lines.append("sade" if names.is_empty() else ", ".join(PackedStringArray(names)))
+			var ex: Array[String] = []
+			for e in c["extras"]:
+				ex.append(str(EXTRAS[e]["ad"]))
+			if not ex.is_empty():
+				lines.append(", ".join(PackedStringArray(ex)))
+	var side: Array[String] = []
+	if c["drink"] != "" and not c["drink_done"]:
+		side.append(str(c["drink"]))
+	if c["fries"] and not c["fries_done"]:
+		side.append("patates")
+	if not side.is_empty():
+		lines.append("+ " + ", ".join(PackedStringArray(side)))
+	return "\n".join(PackedStringArray(lines))
 
 
 func _build_person(n: Node3D) -> void:
@@ -1662,9 +2011,9 @@ func _spawn_customer() -> Dictionary:
 	var ty: Dictionary = _pick_type()
 	var order := _random_order()
 	if ty["ad"] == "Müdavim":
-		if regular_order.is_empty():
-			regular_order = order
-		order = {"base": regular_order.get("base", "Dürüm"), "tops": (regular_order.get("tops", []) as Array).duplicate()}
+		if regular_order.is_empty() or not regular_order.has("meat"):
+			regular_order = order.duplicate(true)
+		order = regular_order.duplicate(true)
 	var n := Node3D.new()
 	_build_person(n)
 	cid_next += 1
@@ -1674,11 +2023,17 @@ func _spawn_customer() -> Dictionary:
 	add_child(n)
 	_sfx("zil")
 	var sz: Array = ty["soz"]
-	var p := maxf(30.0, 55.0 - day * 1.5) * float(ty["sabir"])
+	var items := 1 + (1 if order["drink"] != "" else 0) + (1 if order["fries"] else 0)
+	var p := maxf(30.0, 55.0 - day * 1.5) * float(ty["sabir"]) * (1.0 + 0.25 * (items - 1))
 	var c := {
 		"id": cid_next, "node": n, "spot": spot, "target": Vector3(SPOTS[spot], 0, SPOT_Z), "type": ty,
-		"base": order["base"], "tops": order["tops"], "patience": p, "max": p, "state": "gelen",
-		"line": sz[rng.randi_range(0, sz.size() - 1)], "degis": ty["ad"] == "Mızmız", "ui": _make_bubble(),
+		"base": order["base"], "meat": order.get("meat", "tavuk"), "tops": (order["tops"] as Array).duplicate(),
+		"extras": (order.get("extras", []) as Array).duplicate(), "drink": str(order.get("drink", "")),
+		"fries": bool(order.get("fries", false)), "main_done": false,
+		"drink_done": str(order.get("drink", "")) == "", "fries_done": not bool(order.get("fries", false)),
+		"patience": p, "max": p, "state": "gelen",
+		"line": sz[rng.randi_range(0, sz.size() - 1)], "degis": ty["ad"] == "Mızmız" and order["base"] != "İskender",
+		"ui": _make_bubble(),
 	}
 	customers.append(c)
 	return c
@@ -1708,7 +2063,7 @@ func _update_customers(delta: float) -> void:
 					(c["ui"]["text"] as Label).text = _order_text(c)
 			"bekleyen":
 				c["patience"] -= delta
-				if c["degis"] and c["patience"] < c["max"] * 0.6:
+				if c["degis"] and not c["main_done"] and c["patience"] < c["max"] * 0.6:
 					c["degis"] = false
 					var t: String = TOPS[rng.randi_range(0, 2)]
 					var tops: Array = c["tops"]
@@ -1752,20 +2107,45 @@ func _update_bubbles() -> void:
 		panel.position = s - Vector2(panel.size.x / 2.0, panel.size.y)
 
 
+func _main_price(c: Dictionary) -> int:
+	if c["base"] == "İskender":
+		return 220
+	var p := 120 if c["base"] == "Dürüm" else 100
+	if c["meat"] == "et":
+		p += 30
+	return p
+
+
+func _check_done(c: Dictionary) -> void:
+	if c["main_done"] and c["drink_done"] and c["fries_done"]:
+		c["state"] = "giden"
+	else:
+		(c["ui"]["text"] as Label).text = _order_text(c)
+
+
 func _serve(c: Dictionary) -> void:
 	var err := 0
 	if plate_base != c["base"]:
+		err += 1
+	if plate_mtype != c["meat"]:
 		err += 1
 	var want: Array = c["tops"]
 	for t in TOPS:
 		if plate_tops.has(t) != want.has(t):
 			err += 1
-	var price := 120 if c["base"] == "Dürüm" else 100
+	var want_ex: Array = c["extras"]
+	var ex_ok := 0
+	for e in EXTRAS:
+		if plate_extras.has(e) != want_ex.has(e):
+			err += 1
+		elif plate_extras.has(e):
+			ex_ok += 1
+	var price := _main_price(c)
 	var pay := 0
 	var tip := 0
 	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
 	if err == 0:
-		pay = price
+		pay = price + ex_ok * 5
 		var ratio: float = c["patience"] / c["max"]
 		var tip_rate: float = 0.1 * ratio + float(c["type"]["bahsis"]) + decor_bonus()
 		tip = int(price * tip_rate)
@@ -1788,10 +2168,36 @@ func _serve(c: Dictionary) -> void:
 	earned += pay
 	tips += tip
 	served += 1
-	c["state"] = "giden"
+	c["main_done"] = true
 	_clear_plate()
+	_check_done(c)
 	_refresh_ui()
 	_save()
+
+
+func _give_side(c: Dictionary, kind: String, from: Vector2) -> void:
+	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
+	var ok := false
+	var price := 0
+	if DRINKS.has(kind) and c["drink"] == kind and not c["drink_done"]:
+		c["drink_done"] = true
+		price = int(DRINKS[kind])
+		ok = true
+	elif kind == "patates" and c["fries"] and not c["fries_done"]:
+		c["fries_done"] = true
+		price = FRIES_PRICE
+		ok = true
+	if not ok:
+		_sfx("yanlis")
+		_float_text("Bunu istemedim!", Color(1, 0.5, 0.3), world)
+		return
+	_fly_to(kind, from, c)
+	cash += price
+	earned += price
+	_sfx("kasa")
+	_float_text("+%d TL" % price, Color(0.4, 1, 0.4), world)
+	_check_done(c)
+	_refresh_ui()
 
 
 # ================= Gün sonu =================
@@ -1813,6 +2219,8 @@ func _end_day() -> void:
 		dragging = ""
 	wrapping = false
 	cutting = false
+	frying = false
+	basket.position.y = COUNTER_Y + 0.21
 	board_items.visible = true
 	board_items.scale = Vector3.ONE
 	knife.visible = false
@@ -1852,10 +2260,13 @@ func _next_day() -> void:
 	lost = 0
 	time_left = DAY_LEN
 	phase = "hazirlik"
-	meat_count = 0
+	for m in MEATS:
+		meat_counts[m] = 0
 	for t in TOPS:
 		top_counts[t] = 0
 		_refresh_top_tray(t)
+	fries = 0
+	_refresh_fries()
 	_refresh_meat_tray()
 	_clear_plate()
 	end_panel.visible = false
@@ -1872,7 +2283,7 @@ func _reset_game() -> void:
 	stars_total = 0
 	last_stars = 0
 	regular_order = {}
-	_apply_decor()
+	_apply_unlocks()
 	_next_day()
 	_say("Yeni dükkân açıldı! Önce hazırlık yap.")
 
@@ -1883,19 +2294,41 @@ func _scr(p: Vector3) -> Vector2:
 	return cam.unproject_position(p)
 
 
-func _selftest() -> void:
-	for i in 5:
-		await get_tree().physics_frame
-	assert(phase == "hazirlik", "hazırlık ile başlamadı")
-	assert(meat_count == 0 and top_counts["domates"] == 0, "küvetler boş değil")
-	var board_s := _scr(Vector3(P_BOARD.x, COUNTER_Y + 0.05, P_BOARD.z))
-	var d := _scr(doner.global_position)
-	for i in PORTION:
+func _cut_n(kind: String, n: int) -> void:
+	var d := _scr((spits[kind]["node"] as Node3D).global_position)
+	for i in n:
 		cut_cd = 0.0
 		_press(d)
 		_move(d + Vector2(0, 60))
 		_release(d + Vector2(0, 60))
-	assert(meat_count == PORTION, "kesme çalışmadı: %d" % meat_count)
+
+
+func _ready_customer(base: String, meat: String, tops: Array, extras: Array, drink: String) -> Dictionary:
+	var c := _spawn_customer()
+	assert(not c.is_empty(), "müşteri gelmedi")
+	(c["node"] as Node3D).position = c["target"]
+	c["state"] = "bekleyen"
+	c["base"] = base
+	c["meat"] = meat
+	c["tops"] = tops
+	c["extras"] = extras
+	c["drink"] = drink
+	c["drink_done"] = drink == ""
+	c["fries"] = false
+	c["fries_done"] = true
+	c["degis"] = false
+	return c
+
+
+func _selftest() -> void:
+	for i in 5:
+		await get_tree().physics_frame
+	assert(phase == "hazirlik", "hazırlık ile başlamadı")
+	assert(meat_counts["tavuk"] == 0 and top_counts["domates"] == 0, "küvetler boş değil")
+	assert(not (stations["et_doner"] as Node3D).visible, "et döner baştan açık")
+	var board_s := _scr(Vector3(P_BOARD.x, COUNTER_Y + 0.05, P_BOARD.z))
+	_cut_n("tavuk", PORTION)
+	assert(meat_counts["tavuk"] == PORTION, "kesme çalışmadı: %d" % meat_counts["tavuk"])
 	var vp: Vector3 = P_VEG["domates"]
 	_press(_scr(Vector3(vp.x, COUNTER_Y + 0.1, vp.z)))
 	await get_tree().create_timer(1.9).timeout
@@ -1906,8 +2339,9 @@ func _selftest() -> void:
 	_release(board_s)
 	assert(plate_base == "Dürüm", "lavaş tahtaya konmadı")
 	_press(_scr(Vector3(P_MEAT.x, COUNTER_Y + 0.05, P_MEAT.z)))
+	assert(dragging == "meat_tavuk", "et tutulamadı: '%s'" % dragging)
 	_release(board_s)
-	assert(plate_meat == 1 and meat_count == 0, "et konmadı")
+	assert(plate_mtype == "tavuk" and meat_counts["tavuk"] == 0, "et konmadı")
 	var tp: Vector3 = P_TRAY["domates"]
 	_press(_scr(Vector3(tp.x, COUNTER_Y + 0.05, tp.z)))
 	_release(board_s)
@@ -1919,12 +2353,7 @@ func _selftest() -> void:
 	assert(plate_wrapped and wrap_q > 0.9, "sarma çalışmadı")
 	_open_day()
 	assert(phase == "acik", "dükkân açılmadı")
-	var c := _spawn_customer()
-	assert(not c.is_empty(), "müşteri gelmedi")
-	(c["node"] as Node3D).position = c["target"]
-	c["state"] = "bekleyen"
-	c["base"] = "Dürüm"
-	c["tops"] = ["domates"]
+	var c := _ready_customer("Dürüm", "tavuk", ["domates"], [], "")
 	for i in 3:
 		await get_tree().physics_frame
 	var before := cash
@@ -1935,31 +2364,64 @@ func _selftest() -> void:
 	_release(cs)
 	assert(cash > before, "servis çalışmadı")
 	assert(c["state"] == "giden", "müşteri gitmedi")
-	var c2 := _spawn_customer()
-	var c3 := _spawn_customer()
-	assert(not c2.is_empty() and not c3.is_empty(), "birden fazla müşteri gelmedi")
-	cash = 5000
-	assert(_buy("kuvet") and lvl("kuvet") == 1, "mağaza çalışmadı")
-	assert(meat_cap() == 18, "küvet büyümedi")
-	_buy("bitki")
-	assert((decor["bitki"] as Node3D).visible, "dekor görünmedi")
+
+	# aşama 2: menü ve soslar
+	day = 6
+	cash = 20000
+	for k in ["et_doner", "iskender", "patates", "ayran", "aci_sos"]:
+		assert(_buy(k), "satın alınamadı: " + k)
+	assert((stations["et_doner"] as Node3D).visible and (stations["yogurt" if stations.has("yogurt") else "iskender"] as Node3D).visible, "istasyonlar açılmadı")
+	for i in 3:
+		await get_tree().physics_frame
+	_cut_n("et", PORTION)
+	assert(meat_counts["et"] == PORTION, "et döner kesilmedi: %d" % meat_counts["et"])
+	_press(_scr(Vector3(P_PLATES.x, COUNTER_Y + 0.05, P_PLATES.z)))
+	assert(dragging == "tabak", "tabak tutulamadı: '%s'" % dragging)
+	_release(board_s)
+	assert(plate_base == "İskender", "tabak konmadı")
+	var et_tray: Vector3 = MEAT_TRAY["et"]
+	_press(_scr(Vector3(et_tray.x, COUNTER_Y + 0.05, et_tray.z)))
+	assert(dragging == "meat_et", "et küveti tutulamadı: '%s'" % dragging)
+	_release(board_s)
+	assert(plate_mtype == "et", "et konmadı")
+	_press(_scr(Vector3(float(EXTRAS["yogurt"]["x"]), COUNTER_Y + 0.1, EXTRA_Z)))
+	assert(dragging == "yogurt", "yoğurt tutulamadı: '%s'" % dragging)
+	_release(board_s)
+	assert(plate_extras.has("yogurt"), "yoğurt eklenmedi")
+	var c2 := _ready_customer("İskender", "et", [], ["yogurt"], "ayran")
+	for i in 3:
+		await get_tree().physics_frame
+	var cs2 := _scr((c2["target"] as Vector3) + Vector3(0, 1.0, 0))
+	_press(board_s)
+	_release(cs2)
+	assert(c2["main_done"] and c2["state"] == "bekleyen", "iskender servis edilemedi")
+	_press(_scr(Vector3(P_DRINKS.x - 0.08, COUNTER_Y + 0.08, P_DRINKS.z)))
+	assert(dragging == "ayran", "ayran tutulamadı: '%s'" % dragging)
+	_release(cs2)
+	assert(c2["drink_done"] and c2["state"] == "giden", "ayran verilemedi")
+	_press(_scr(Vector3(P_FRYER.x, COUNTER_Y + 0.12, P_FRYER.z)))
+	assert(frying, "fritöz çalışmadı")
+	await get_tree().create_timer(FRY_TIME + 0.4).timeout
+	assert(fries == 3, "patates kızarmadı: %d" % fries)
+	var o := _random_order()
+	assert(o.has("drink") and o.has("extras"), "sipariş eksik")
+
 	selftest = false
 	_save()
 	var saved_day := day
 	day = 99
 	lv.clear()
 	_load()
-	assert(day == saved_day and lvl("kuvet") == 1, "kayıt yüklenmedi")
+	assert(day == saved_day and has("iskender"), "kayıt yüklenmedi")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 	selftest = true
-	for i in 20:
-		await get_tree().process_frame
 	_end_day()
 	assert(phase == "bitti" and customers.is_empty(), "gün bitmedi")
-	_open_shop()
-	_set_tab("dekor")
-	_close_shop()
+	for t in TABS:
+		_open_shop()
+		_set_tab(t[0])
+		_close_shop()
 	_next_day()
-	assert(phase == "hazirlik" and meat_count == 0, "yeni gün hazırlıkla başlamadı")
+	assert(phase == "hazirlik" and meat_counts["et"] == 0 and fries == 0, "yeni gün hazırlıkla başlamadı")
 	print("SELFTEST OK")
 	get_tree().quit()
