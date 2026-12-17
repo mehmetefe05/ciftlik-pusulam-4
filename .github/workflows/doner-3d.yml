@@ -80,3 +80,22 @@ jobs:
           git add derleme-loglari/doner-3d.txt
           git commit -m "Döner 3D derleme özeti" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+  apk-dala-yaz:
+    needs: build
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: doner-3d-apk
+          path: out
+      - name: APK'yı apk-3d dalına koy (sadece son sürüm tutulur)
+        run: |
+          cd out
+          git init -q -b apk-3d
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Döner 3D APK"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-3d
