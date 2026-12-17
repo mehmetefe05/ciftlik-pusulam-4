@@ -1,0 +1,673 @@
+class_name Arayuz
+extends CanvasLayer
+## Bütün 2D arayüz: üst bilgi, sahne düğmeleri, balonlar, para üstü ve POS panelleri, gün sonu, menü.
+
+const KREM := Color("fff6e3")
+const KOYU := Color("2b1d15")
+const KIRMIZI := Color("b3261e")
+const YESIL := Color("2c8a55")
+const SARI := Color("ffc93c")
+const GRI := Color("8d7f72")
+static var _f := {}
+
+var main: Node
+var kok: Control
+var ust: HBoxContainer
+var l_gun: Label
+var l_saat: Label
+var l_para: Label
+var l_hedef: Label
+var b_hedef: ProgressBar
+var ipucu_p: PanelContainer
+var ipucu_l: Label
+var gez := {}
+var rozet := {}
+var ana: Button
+var nakit: PanelContainer
+var n_l := {}
+var ver_b: Button
+var posp: PanelContainer
+var pos_l: Label
+var pos_t: Label
+var pos_v := 0
+var son: Control
+var menu: Control
+var ayar_p: Control
+var balon := {}
+var el: TextureRect
+var el_a := Vector3.INF
+var el_b := Vector3.INF
+var _el_t := 0.0
+var _paneller: Array[Control] = []
+
+
+static func font(w: int) -> Font:
+	if not _f.has(w):
+		var v := FontVariation.new()
+		v.base_font = load("res://font/Montserrat.ttf")
+		v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): w}
+		_f[w] = v
+	return _f[w]
+
+
+static func stil(c: Color, r: int = 22, kenar: Color = Color.TRANSPARENT, k: int = 0, pay: int = 18) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.set_corner_radius_all(r)
+	s.corner_detail = 10
+	if k > 0:
+		s.border_color = kenar
+		s.set_border_width_all(k)
+	s.content_margin_left = pay
+	s.content_margin_right = pay
+	s.content_margin_top = pay * .55
+	s.content_margin_bottom = pay * .55
+	s.shadow_color = Color(0, 0, 0, .28)
+	s.shadow_size = 8
+	s.shadow_offset = Vector2(0, 4)
+	return s
+
+
+static func yazi(t: String, b: int, c: Color = KOYU, w: int = 700) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", font(w))
+	l.add_theme_font_size_override("font_size", b)
+	l.add_theme_color_override("font_color", c)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+static func dugme(t: String, b: int, c: Color, f: Callable, ik: String = "") -> Button:
+	var d := Button.new()
+	d.text = t
+	d.focus_mode = Control.FOCUS_NONE
+	d.add_theme_font_override("font", font(800))
+	d.add_theme_font_size_override("font_size", b)
+	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		d.add_theme_color_override(k, Color.WHITE)
+	var s := stil(c, 24, c.lightened(.25), 3, 26)
+	var p := stil(c.darkened(.18), 24, c, 3, 26)
+	p.shadow_size = 2
+	d.add_theme_stylebox_override("normal", s)
+	d.add_theme_stylebox_override("hover", s)
+	d.add_theme_stylebox_override("pressed", p)
+	var ds := stil(Color("9b8f84"), 24, Color("b3a89d"), 3, 26)
+	d.add_theme_stylebox_override("disabled", ds)
+	if ik != "":
+		d.icon = load("res://tex/ik_%s.png" % ik)
+		d.expand_icon = false
+		d.add_theme_constant_override("icon_max_width", int(b * 1.35))
+		d.add_theme_constant_override("h_separation", 14)
+	d.pressed.connect(func() -> void:
+		Ses.cal("tus")
+		f.call())
+	return d
+
+
+func kur(mn: Node) -> void:
+	main = mn
+	kok = Control.new()
+	kok.set_anchors_preset(Control.PRESET_FULL_RECT)
+	kok.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(kok)
+	_ust()
+	_gezinme()
+	_nakit()
+	_pos()
+	el = TextureRect.new()
+	el.texture = load("res://tex/ik_el.png")
+	el.size = Vector2(118, 118)
+	el.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	el.visible = false
+	kok.add_child(el)
+	get_viewport().size_changed.connect(_kenar)
+	_kenar()
+
+
+## Çentik ve yuvarlak köşelerden uzak dur
+func _kenar() -> void:
+	var sol := 26.0
+	var sag := 26.0
+	if OS.has_feature("mobile"):
+		var g := DisplayServer.get_display_safe_area()
+		var e := DisplayServer.window_get_size()
+		var o := get_viewport().get_visible_rect().size.x / maxf(1, e.x)
+		sol = maxf(sol, g.position.x * o + 8)
+		sag = maxf(sag, (e.x - g.end.x) * o + 8)
+	kok.offset_left = sol
+	kok.offset_right = -sag
+	kok.offset_top = 18
+	kok.offset_bottom = -22
+
+
+func _hap(ik: String, c: Color) -> Array:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", stil(KREM, 30, Color("e6d3ac"), 3, 18))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(h)
+	if ik != "":
+		var t := TextureRect.new()
+		t.texture = load("res://tex/ik_%s.png" % ik)
+		t.modulate = c
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(38, 38)
+		h.add_child(t)
+	var l := yazi("", 33, KOYU, 800)
+	h.add_child(l)
+	return [p, l, h]
+
+
+func _ust() -> void:
+	ust = HBoxContainer.new()
+	ust.add_theme_constant_override("separation", 14)
+	ust.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kok.add_child(ust)
+	var a := _hap("saat", KIRMIZI)
+	l_gun = a[1]
+	ust.add_child(a[0])
+	l_saat = l_gun
+	a = _hap("para", Color("c98a12"))
+	l_para = a[1]
+	ust.add_child(a[0])
+	a = _hap("yildiz", Color("f0a91b"))
+	l_hedef = a[1]
+	b_hedef = ProgressBar.new()
+	b_hedef.custom_minimum_size = Vector2(110, 22)
+	b_hedef.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b_hedef.show_percentage = false
+	b_hedef.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b_hedef.add_theme_stylebox_override("background", _cubuk(Color("e2d5bd")))
+	b_hedef.add_theme_stylebox_override("fill", _cubuk(YESIL))
+	(a[2] as Control).add_child(b_hedef)
+	ust.add_child(a[0])
+	var m := dugme("", 30, Color("6b4a34"), func() -> void: ayar_ac(), "menu")
+	m.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	m.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	kok.add_child(m)
+	_paneller.append(m)
+	ipucu_p = PanelContainer.new()
+	ipucu_p.add_theme_stylebox_override("panel", stil(Color(.14, .09, .06, .84), 26, Color.TRANSPARENT, 0, 22))
+	ipucu_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ipucu_l = yazi("", 25, Color("fff3d6"), 700)
+	ipucu_p.add_child(ipucu_l)
+	kok.add_child(ipucu_p)
+	ipucu_p.visible = false
+
+
+## Sabah sağ kenarda, kasada sağ altta
+func ana_yer(t: String, altta: bool) -> void:
+	ana.text = t
+	ana.custom_minimum_size = Vector2(330, 108) if altta else Vector2(225, 170)
+	ana.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT if altta else Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE)
+	ana.visible = true
+
+
+func _cubuk(c: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.set_corner_radius_all(11)
+	return s
+
+
+func _gezinme() -> void:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 16)
+	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kok.add_child(v)
+	for x: Array in [["kasa", "Kasa"], ["raf", "Raflar"], ["dolap", "Dolap"]]:
+		var b := dugme(x[1], 25, Color("6b4a34"), func() -> void: main.sahne(x[0]), x[0])
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_constant_override("icon_max_width", 58)
+		b.custom_minimum_size = Vector2(140, 126)
+		v.add_child(b)
+		gez[x[0]] = b
+		_paneller.append(b)
+		var r := PanelContainer.new()
+		r.add_theme_stylebox_override("panel", stil(Color("e0311f"), 24, Color.WHITE, 3, 12))
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.add_child(yazi("1", 25, Color.WHITE, 900))
+		r.position = Vector2(106, -12)
+		r.visible = false
+		b.add_child(r)
+		rozet[x[0]] = r
+	ana = dugme("", 40, YESIL, func() -> void: main.ana_dugme())
+	ana.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	ana.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	ana.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	ana.visible = false
+	kok.add_child(ana)
+	_paneller.append(ana)
+
+
+func _panel_sag(g: float) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", stil(KREM, 30, Color("d9b777"), 5, 30))
+	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	p.offset_top = 96
+	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	p.custom_minimum_size.x = g
+	p.visible = false
+	kok.add_child(p)
+	_paneller.append(p)
+	return p
+
+
+func _satir(u: Container, a: String, b: int, c: Color = KOYU, w: int = 800) -> Label:
+	var h := HBoxContainer.new()
+	var x := yazi(a, int(b * .78), GRI.darkened(.25), 700)
+	x.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(x)
+	var l := yazi("", b, c, w)
+	h.add_child(l)
+	u.add_child(h)
+	return l
+
+
+func _nakit() -> void:
+	nakit = _panel_sag(430)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	nakit.add_child(v)
+	n_l["t"] = _satir(v, "Toplam", 34)
+	n_l["v"] = _satir(v, "Verilen", 34)
+	v.add_child(HSeparator.new())
+	v.add_child(yazi("Para üstü", 28, GRI.darkened(.25), 700))
+	n_l["u"] = yazi("", 60, KIRMIZI, 900)
+	v.add_child(n_l["u"])
+	n_l["k"] = _satir(v, "Tablada", 36)
+	ver_b = dugme("Ver", 42, YESIL, func() -> void: main.kasa.ustu_ver())
+	ver_b.custom_minimum_size.y = 96
+	v.add_child(ver_b)
+
+
+func nakit_ac(t: int, v: int, u: int) -> void:
+	n_l["t"].text = Veri.tl(t)
+	n_l["v"].text = Veri.tl(v)
+	n_l["u"].text = Veri.tl(u)
+	nakit.visible = true
+	nakit_yaz(0, u)
+
+
+func nakit_yaz(t: int, u: int) -> void:
+	n_l["k"].text = Veri.tl(t)
+	n_l["k"].add_theme_color_override("font_color", YESIL if t == u else (KIRMIZI if t > u else KOYU))
+	ver_b.modulate = Color.WHITE if t == u else Color(1, 1, 1, .6)
+
+
+func _pos() -> void:
+	posp = _panel_sag(430)
+	posp.add_theme_stylebox_override("panel", stil(Color("23344a"), 34, Color("16222f"), 6, 28))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	posp.add_child(v)
+	pos_t = yazi("", 30, Color("b7cbe0"), 700)
+	v.add_child(pos_t)
+	var e := PanelContainer.new()
+	e.add_theme_stylebox_override("panel", stil(Color("cfe8c6"), 14, Color("0c131a"), 4, 18))
+	pos_l = yazi("0,00 TL", 52, Color("16301c"), 900)
+	pos_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	e.add_child(pos_l)
+	v.add_child(e)
+	var g := GridContainer.new()
+	g.columns = 3
+	g.add_theme_constant_override("h_separation", 10)
+	g.add_theme_constant_override("v_separation", 10)
+	v.add_child(g)
+	for t: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Sil", "0", "00"]:
+		var b := dugme(t, 38 if t != "Sil" else 30, Color("48617d") if t != "Sil" else Color("b5482f"), func() -> void: pos_tus(t))
+		b.custom_minimum_size = Vector2(132, 82)
+		b.name = "tus" + t
+		g.add_child(b)
+	var o := dugme("Onayla", 40, YESIL, func() -> void: main.kasa.pos_onay(pos_v))
+	o.custom_minimum_size.y = 92
+	o.name = "onay"
+	v.add_child(o)
+
+
+func pos_ac(t: int) -> void:
+	pos_v = 0
+	pos_t.text = "Kartla ödeme: %s yaz" % Veri.tl(t)
+	posp.visible = true
+	_pos_yaz()
+
+
+func pos_tus(t: String) -> void:
+	if t == "Sil":
+		pos_v = pos_v / 10
+	elif pos_v < 1000000:
+		pos_v = pos_v * (100 if t == "00" else 10) + int(t)
+	_pos_yaz()
+
+
+func _pos_yaz() -> void:
+	pos_l.text = "%d,%02d TL" % [pos_v / 100, pos_v % 100]
+
+
+func odeme_kapat() -> void:
+	nakit.visible = false
+	posp.visible = false
+
+
+# ---------- bilgi
+func bilgi(gun: int, h: float, para: int, ciro: int, hedef: int, acik: bool) -> void:
+	l_gun.text = "Gün %d   %02d:%02d" % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else "Gün %d   Hazırlık" % gun
+	l_para.text = Veri.tl(para)
+	l_hedef.text = "%s / %s" % [Veri.tl(ciro - ciro % 100).trim_suffix(" TL"), Veri.tl(hedef)]
+	b_hedef.max_value = hedef
+	b_hedef.value = ciro
+
+
+func ipucu(t: String) -> void:
+	ipucu_l.text = t
+	ipucu_p.visible = t != ""
+	ipucu_p.reset_size()
+	var x0 := ust.size.x + 18
+	var x1 := kok.size.x - 110
+	ipucu_p.position = Vector2(clampf((x0 + x1 - ipucu_p.size.x) / 2, x0, maxf(x0, x1 - ipucu_p.size.x)), 6)
+
+
+func rozet_yaz(k: String, n: int) -> void:
+	rozet[k].visible = n > 0
+	(rozet[k].get_child(0) as Label).text = str(n)
+
+
+func sahne_isaret(k: String) -> void:
+	for x: String in gez:
+		var c := KIRMIZI if x == k else Color("6b4a34")
+		(gez[x] as Button).add_theme_stylebox_override("normal", stil(c, 24, c.lightened(.25), 3, 16))
+		(gez[x] as Button).add_theme_stylebox_override("hover", stil(c, 24, c.lightened(.25), 3, 16))
+
+
+func el_goster(a: Vector3, b: Vector3) -> void:
+	if a == el_a and b == el_b:
+		return
+	el_a = a
+	el_b = b
+	_el_t = 0
+	el.visible = a != Vector3.INF
+
+
+func ucan(t: String, c: Color, yer: Vector3) -> void:
+	var l := yazi(t, 40, c, 900)
+	l.add_theme_color_override("font_outline_color", Color(.12, .07, .04))
+	l.add_theme_constant_override("outline_size", 12)
+	add_child(l)
+	var p: Vector2 = main.dukkan.cam.unproject_position(yer)
+	l.reset_size()
+	var s := get_viewport().get_visible_rect().size
+	l.position = Vector2(clampf(p.x - l.size.x / 2, 20, s.x - l.size.x - 20), clampf(p.y, 120, s.y - 120))
+	var tw := create_tween().set_parallel()
+	tw.tween_property(l, "position:y", l.position.y - 90, .95).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate:a", 0.0, .35).set_delay(.6)
+	tw.chain().tween_callback(l.queue_free)
+
+
+# ---------- balonlar
+func _balon(m: Musteri) -> Dictionary:
+	if balon.has(m):
+		return balon[m]
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_theme_stylebox_override("panel", stil(Color(1, 1, 1, .97), 22, Color("d8c9b0"), 2, 18))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(v)
+	var ad := yazi(m.tip["ad"], 22, GRI, 800)
+	ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ad)
+	var l := yazi("", 29, KOYU, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 330
+	v.add_child(l)
+	var b := ProgressBar.new()
+	b.show_percentage = false
+	b.custom_minimum_size = Vector2(120, 15)
+	b.max_value = 1.0
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_theme_stylebox_override("background", _cubuk(Color("ddd3c4")))
+	var dolu := _cubuk(YESIL)
+	b.add_theme_stylebox_override("fill", dolu)
+	v.add_child(b)
+	add_child(p)
+	move_child(p, 0)
+	balon[m] = {"p": p, "l": l, "ad": ad, "b": b, "d": dolu, "t": 0.0, "kalici": ""}
+	return balon[m]
+
+
+func soyle(m: Musteri, t: String, kizgin: bool = false, kalici: bool = false) -> void:
+	var b := _balon(m)
+	b["l"].text = t
+	b["l"].add_theme_color_override("font_color", KIRMIZI if kizgin else KOYU)
+	b["t"] = 3.6
+	if kalici:
+		b["kalici"] = t
+	(b["p"] as Control).reset_size()
+
+
+func balon_sil(m: Musteri) -> void:
+	if balon.has(m):
+		(balon[m]["p"] as Node).queue_free()
+		balon.erase(m)
+
+
+func _process(delta: float) -> void:
+	var ekran := get_viewport().get_visible_rect().size
+	var c: Camera3D = main.dukkan.cam
+	var dolu_yer: Array[Rect2] = []
+	var hepsi: Array = balon.keys()
+	hepsi.sort_custom(func(a: Musteri, b: Musteri) -> bool: return a.hal == "kasa" and b.hal != "kasa")
+	for m: Musteri in hepsi:
+		var b: Dictionary = balon[m]
+		var p: PanelContainer = b["p"]
+		b["t"] = maxf(0, float(b["t"]) - delta)
+		if b["t"] <= 0.0 and b["kalici"] != "" and b["l"].text != b["kalici"]:
+			b["l"].text = b["kalici"]
+			b["l"].add_theme_color_override("font_color", KOYU)
+		var kasada: bool = m.hal == "kasa"
+		var konus: bool = b["t"] > 0.0 or (kasada and b["kalici"] != "")
+		var sirada: bool = m.hal in ["sira", "kasa"]
+		var gor: bool = main.dukkan.gorunum in ["kasa", "odeme"] and (konus or sirada) and not c.is_position_behind(m.kafa()) and not _perde()
+		p.visible = gor
+		if not gor:
+			continue
+		b["l"].visible = konus
+		b["ad"].visible = konus
+		b["b"].visible = sirada
+		b["b"].value = m.sabir
+		(b["d"] as StyleBoxFlat).bg_color = YESIL if m.sabir > .5 else (Color("f09a1a") if m.sabir > .25 else Color("e0311f"))
+		p.reset_size()
+		var q := c.unproject_position(m.kafa())
+		var y := q.y - p.size.y - 6
+		p.position = Vector2(clampf(q.x - p.size.x / 2, 190, ekran.x - p.size.x - (500 if nakit.visible or posp.visible else 24)), clampf(y, 108, ekran.y - p.size.y - 20))
+		var rc := Rect2(p.position, p.size).grow(6)
+		if dolu_yer.any(func(o: Rect2) -> bool: return o.intersects(rc)):
+			p.visible = false
+		else:
+			dolu_yer.append(rc)
+	# eğitim eli
+	if el.visible:
+		_el_t = fmod(_el_t + delta, 1.5)
+		var t := smoothstep(.15, 1.05, _el_t)
+		var w := el_a.lerp(el_b, t)
+		el.position = c.unproject_position(w) - kok.position - Vector2(44, 14)
+		el.modulate.a = clampf(minf(_el_t * 6, (1.5 - _el_t) * 4), 0, 1)
+	if ana.visible and not ana.disabled:
+		ana.pivot_offset = ana.size / 2
+		ana.scale = Vector2.ONE * (1.0 + .025 * sin(Time.get_ticks_msec() * .006))
+
+
+func _perde() -> bool:
+	return (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p))
+
+
+## Dokunuş bir panelin/düğmenin üstünde mi?
+func ustunde(p: Vector2) -> bool:
+	if _perde():
+		return true
+	for c in _paneller:
+		if c.is_visible_in_tree() and c.get_global_rect().has_point(p):
+			return true
+	return false
+
+
+# ---------- tam ekran paneller
+func _karart(a: float) -> Control:
+	var k := ColorRect.new()
+	k.color = Color(.07, .04, .02, a)
+	k.set_anchors_preset(Control.PRESET_FULL_RECT)
+	k.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(k)
+	return k
+
+
+func _orta(k: Control, g: float) -> VBoxContainer:
+	var m := CenterContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	k.add_child(m)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", stil(KREM, 36, Color("d9b777"), 6, 46))
+	p.custom_minimum_size.x = g
+	m.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	return v
+
+
+func gun_sonu(s: Dictionary) -> void:
+	son = _karart(.55)
+	kok.visible = false
+	var v := _orta(son, 880)
+	var b := yazi("%d. gün bitti" % s["gun"], 52, KIRMIZI, 900)
+	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(b)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 26)
+	v.add_child(h)
+	var ad := ["Satış hedefi", "Kaçan müşteri yok", "Hatasız kasa, dolu raf"]
+	for i in 3:
+		var y := VBoxContainer.new()
+		y.custom_minimum_size.x = 235
+		var t := TextureRect.new()
+		t.texture = load("res://tex/ik_yildiz.png")
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(112, 112)
+		t.modulate = Color("f5b323") if s["yildiz"][i] else Color("d6c8b2")
+		y.add_child(t)
+		var l := yazi(ad[i], 22, KOYU if s["yildiz"][i] else GRI, 700)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		y.add_child(l)
+		h.add_child(y)
+		t.pivot_offset = Vector2(117, 56)
+		t.scale = Vector2.ZERO
+		var tw := create_tween()
+		tw.tween_interval(.25 + i * .28)
+		tw.tween_property(t, "scale", Vector2.ONE, .3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for x: Array in [["Satış (%d müşteri)" % s["musteri"], s["ciro"], YESIL], ["Satılan malın alışı", -s["maliyet"], KOYU], ["Kira ve elektrik", -s["kira"], KOYU], ["Bayat ekmek ve kayıp", -s["zarar"], KOYU]]:
+		_satir(v, x[0], 34, x[2]).text = Veri.tl(x[1])
+	v.add_child(HSeparator.new())
+	var kar: int = s["kar"]
+	_satir(v, "Günün kârı", 44, YESIL if kar >= 0 else KIRMIZI, 900).text = Veri.tl(kar)
+	var n := yazi("Toptancı yarının mallarını getirdi: %s ödendi. Kasada %s var." % [Veri.tl(s["toptanci"]), Veri.tl(Durum.para)], 24, GRI.darkened(.2), 600)
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(n)
+	var d := dugme("Yarına hazırlan", 40, YESIL, func() -> void:
+		son.queue_free()
+		son = null
+		kok.visible = true
+		main.sabah())
+	d.name = "devam"
+	d.custom_minimum_size.y = 100
+	v.add_child(d)
+
+
+func menu_ac() -> void:
+	if menu and is_instance_valid(menu):
+		menu.queue_free()
+	menu = _karart(.12)
+	kok.visible = false
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 20)
+	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	v.offset_left = 110
+	v.custom_minimum_size.x = 720
+	menu.add_child(v)
+	var t := TextureRect.new()
+	t.texture = load("res://tex/tabela.png")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.custom_minimum_size = Vector2(720, 180)
+	v.add_child(t)
+	var o := dugme("Devam et: %d. gün" % Durum.gun if Durum.kayit_var else "Oyna", 46, YESIL, func() -> void:
+		menu.queue_free()
+		menu = null
+		kok.visible = true
+		main.sabah())
+	o.name = "oyna"
+	o.custom_minimum_size.y = 118
+	v.add_child(o)
+	if Durum.kayit_var:
+		var y := dugme("Yeni oyun", 32, Color("6b4a34"), func() -> void: _yeni_sor())
+		y.custom_minimum_size.y = 84
+		v.add_child(y)
+
+
+func _yeni_sor() -> void:
+	ayar_p = _karart(.5)
+	var v := _orta(ayar_p, 760)
+	var l := yazi("Kayıtlı dükkânın silinecek. Baştan başlansın mı?", 34, KOYU, 700)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	v.add_child(dugme("Baştan başla", 34, KIRMIZI, func() -> void:
+		Durum.sifirla()
+		Durum.kaydet()
+		get_tree().reload_current_scene()))
+	v.add_child(dugme("Vazgeç", 34, Color("6b4a34"), func() -> void:
+		ayar_p.queue_free()
+		ayar_p = null))
+
+
+func ayar_ac() -> void:
+	if _perde():
+		return
+	get_tree().paused = true
+	ayar_p = _karart(.5)
+	ayar_p.process_mode = Node.PROCESS_MODE_ALWAYS
+	var v := _orta(ayar_p, 620)
+	var b := yazi("Mola", 48, KIRMIZI, 900)
+	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(b)
+	var mz: Button
+	mz = dugme("Müzik: %s" % ("açık" if Durum.muzik else "kapalı"), 34, Color("6b4a34"), func() -> void:
+		Durum.muzik = not Durum.muzik
+		mz.text = "Müzik: %s" % ("açık" if Durum.muzik else "kapalı")
+		Ses.ayar())
+	v.add_child(mz)
+	var se: Button
+	se = dugme("Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"), 34, Color("6b4a34"), func() -> void:
+		Durum.efekt = not Durum.efekt
+		se.text = "Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"))
+	v.add_child(se)
+	var d := dugme("Devam et", 40, YESIL, func() -> void:
+		get_tree().paused = false
+		Durum.kaydet()
+		ayar_p.queue_free()
+		ayar_p = null)
+	d.name = "devam"
+	d.custom_minimum_size.y = 96
+	v.add_child(d)

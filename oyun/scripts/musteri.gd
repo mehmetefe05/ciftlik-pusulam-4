@@ -1,0 +1,220 @@
+class_name Musteri
+extends Node3D
+## Bir müşteri: yürür, raftan alır, sıraya girer, öder, çıkar. Animasyon iskeletten canlı hesaplanır.
+
+const KAPI := Vector3(2.45, 0, -5.5)
+const DIS := Vector3(2.45, 0, -7.2)
+const KASA_YER := Vector3(-.05, 0, -1.02)
+const SIRA := [Vector3(-1.05, 0, -1.55), Vector3(-1.95, 0, -2.0), Vector3(-1.5, 0, -3.0), Vector3(-.6, 0, -3.5)]
+
+var tip: Dictionary
+var liste: Array[String] = []
+var sepet: Array[String] = []
+var yokluk := 0
+var hal := "gez"       # gez, al, sira, kasa, cik
+var sabir := 1.0
+var sabir_sure := 60.0
+var poset_ister := false
+var kartla := false
+var sure := 0.0
+var kizgin := false
+var main: Node
+var boy := 1.55
+var _yol: Array[Vector3] = []
+var _isk: Skeleton3D
+var _kem := {}
+var _faz := 0.0
+var _yuru := 0.0
+var _uzan := 0.0
+var _bekle := 0.0
+var _hedef := -1
+var _bak := Vector3(0, 0, 1)
+var _sepet_n: Node3D
+var _tasi := 0.0
+var mat: StandardMaterial3D
+
+
+func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
+	tip = t
+	var s := (load("res://models/karakter/%s.glb" % t["model"]) as PackedScene).instantiate()
+	add_child(s)
+	scale = Vector3.ONE * float(t["olcek"])
+	boy = 1.58 * float(t["olcek"])
+	_isk = s.find_children("*", "Skeleton3D", true, false)[0]
+	for i in _isk.get_bone_count():
+		_kem[_isk.get_bone_name(i)] = i
+	var m: MeshInstance3D = s.find_children("*", "MeshInstance3D", true, false)[0]
+	mat = StandardMaterial3D.new()
+	mat.albedo_texture = _palet(t["model"], r)
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = .62
+	mat.metallic_specular = .35
+	m.material_override = mat
+	var g := Gorsel.golge(.34)
+	g.position.y = .012
+	add_child(g)
+	_sepet_n = Node3D.new()
+	_sepet_n.add_child(Gorsel.esya("sepet"))
+	_sepet_n.position = Vector3(0, .86, .31)
+	_sepet_n.visible = false
+	add_child(_sepet_n)
+	position = DIS
+	sabir_sure = 58.0 * float(t["sabir"])
+
+
+func _palet(ad: String, r: RandomNumberGenerator) -> ImageTexture:
+	var im := Image.create(16, 1, false, Image.FORMAT_RGB8)
+	var p: Array = Renkler.P[ad]
+	for i in 16:
+		im.set_pixel(i, 0, Color(p[i]) if i < p.size() else Color.WHITE)
+	# aynı kişi her gün başka renk giyinebilsin (tanıdık yüz değişmez)
+	if r.randf() < .45:
+		var c := Color(p[2])
+		c.h = fposmod(c.h + r.randf_range(.12, .8), 1.0)
+		im.set_pixel(2, 0, c)
+		im.set_pixel(10, 0, c.darkened(.3))
+	return ImageTexture.create_from_image(im)
+
+
+func git(yol: Array[Vector3]) -> void:
+	_yol = yol
+
+
+func vardi() -> bool:
+	return _yol.is_empty()
+
+
+func kafa() -> Vector3:
+	return global_position + Vector3(0, boy + .10, 0)
+
+
+func basla() -> void:
+	git([KAPI])
+	hal = "gez"
+	_siradaki()
+
+
+func _siradaki() -> void:
+	if liste.is_empty():
+		_sepet_n.visible = not sepet.is_empty()
+		if sepet.is_empty():
+			kizgin = true
+			main.musteri_kacti(self, "Aradığımı bulamadım…")
+			return
+		hal = "sira"
+		main.siraya_gir(self)
+		return
+	var u: String = liste[0]
+	_hedef = Durum.yuva_bul(u)
+	var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
+	var p := t.origin + t.basis.z * .62
+	p.y = 0
+	p.z += randf_range(-.12, .12)
+	p.x = clampf(p.x, -2.85, 2.65)
+	if _yol.is_empty() and absf(position.x - p.x) > 2.5:
+		_yol.append(Vector3(0, 0, -4.2))
+	_yol.append(p)
+
+
+func _al() -> void:
+	var u: String = liste.pop_front()
+	var y: Dictionary = Durum.yuvalar[Durum.yuva_bul(u)]
+	if int(y["adet"]) > 0:
+		y["adet"] = int(y["adet"]) - 1
+		sepet.append(u)
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+		_sepet_n.visible = true
+		var g := Gorsel.urun(u)
+		g.position = Vector3(-.09 + .09 * ((sepet.size() - 1) % 3), .02, -.04 + .07 * ((sepet.size() - 1) / 3))
+		g.scale = Vector3.ONE * .62
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_sepet_n.add_child(g)
+		main.raftan_alindi(u)
+	else:
+		yokluk += 1
+		main.urun_yok(self, u)
+
+
+func sepeti_bosalt() -> void:
+	_sepet_n.visible = false
+
+
+func cik(mutlu: bool) -> void:
+	hal = "cik"
+	kizgin = not mutlu
+	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, -4.6), KAPI, DIS, Vector3(-6 if randf() < .5 else 8, 0, -7.4)]
+	git(y)
+
+
+func ilerle(delta: float) -> void:
+	sure += delta
+	var hiz := 1.45 * float(tip["hiz"])
+	var yuruyor := false
+	if not _yol.is_empty():
+		var d := _yol[0] - position
+		d.y = 0
+		var adim := hiz * delta
+		if d.length() <= adim:
+			position = Vector3(_yol[0].x, 0, _yol[0].z)
+			_yol.pop_front()
+		else:
+			position += d.normalized() * adim
+			_bak = d.normalized()
+			yuruyor = true
+	elif hal == "gez":
+		var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
+		_bak = -t.basis.z
+		_bekle += delta
+		if _bekle > .95:
+			_bekle = 0
+			_uzan = 0.0
+			_al()
+			if hal == "gez":
+				_siradaki()
+	elif hal in ["sira", "kasa"]:
+		_bak = Vector3(.0, 0, 1) if hal == "kasa" else (KASA_YER - position + Vector3(0, 0, .3)).normalized()
+	elif hal == "cik":
+		main.musteri_gitti(self)
+		return
+	_poz(delta, yuruyor, hiz)
+
+
+func _don(k: String, e: Vector3) -> void:
+	var i: int = _kem[k]
+	var g := _isk.get_bone_global_rest(i).basis.orthonormalized()
+	var q := Basis.from_euler(e)
+	var yer := _isk.get_bone_rest(i).basis.orthonormalized()
+	_isk.set_bone_pose_rotation(i, (yer * g.inverse() * q * g).get_rotation_quaternion())
+
+
+func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
+	_yuru = move_toward(_yuru, 1.0 if yuruyor else 0.0, delta * 5)
+	_faz += delta * hiz * 4.6 / float(tip["olcek"])
+	_tasi = move_toward(_tasi, 1.0 if _sepet_n.visible else 0.0, delta * 4)
+	var uz_h := 1.0 if hal == "gez" and not yuruyor and _bekle > .15 and _bekle < .9 else 0.0
+	_uzan = move_toward(_uzan, uz_h, delta * 4)
+	rotation.y = lerp_angle(rotation.y, atan2(_bak.x, _bak.z), clampf(delta * 8, 0, 1))
+	var s := sin(_faz) * _yuru
+	var nefes := sin(sure * 1.8) * .018
+	var etek := .55 if tip["model"] in ["fatma", "zeynep"] else 1.0
+	_don("bacak_L", Vector3(-s * .42 * etek, 0, 0))
+	_don("bacak_R", Vector3(s * .42 * etek, 0, 0))
+	_don("baldir_L", Vector3(maxf(0, -cos(_faz)) * .75 * _yuru * etek, 0, 0))
+	_don("baldir_R", Vector3(maxf(0, cos(_faz)) * .75 * _yuru * etek, 0, 0))
+	_isk.set_bone_pose_position(_kem["kalca"], _isk.get_bone_rest(_kem["kalca"]).origin + Vector3(0, absf(cos(_faz)) * .022 * _yuru, 0))
+	_don("govde", Vector3(nefes + (.10 if kizgin else 0.0), s * .10, 0))
+	_don("kafa", Vector3(-nefes + (.12 if _tasi > .5 and hal == "gez" else 0.0), -s * .08 + sin(sure * .7) * .12 * (1 - _yuru), sin(sure * 1.1) * .03))
+	var kol := s * .5 * (1 - _tasi)
+	var t := _tasi
+	_don("kol_L", Vector3(kol - .55 * t, 0, -.02 - .10 * t))
+	_don("onkol_L", Vector3(-.18 * (1 - t) - 1.0 * t, 0, -.25 * t))
+	_don("kol_R", Vector3(-kol - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t))
+	_don("onkol_R", Vector3(-.18 * (1 - t) - 1.0 * t * (1 - _uzan), 0, .25 * t))
+
+
+## Raf ekranında önümüzdeki müşteri saydamlaşır (dokunmayı ve görüşü kapatmaz)
+func soluk(acik: bool) -> void:
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER if acik else BaseMaterial3D.DISTANCE_FADE_DISABLED
+	mat.distance_fade_min_distance = 2.2
+	mat.distance_fade_max_distance = 5.0

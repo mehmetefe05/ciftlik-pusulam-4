@@ -1,0 +1,106 @@
+name: Mahalle Bakkalı 3D
+on:
+  push:
+    branches: [mahalle-bakkali]
+    paths: ['oyun/**', '.github/workflows/mahalle-bakkali.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mahalle-bakkali
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ayarları
+        run: |
+          mkdir -p logs build ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.config/godot ~/.config/ 2>/dev/null || true
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
+      - name: İçe aktar
+        run: |
+          cd oyun
+          timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
+          tail -5 ../logs/import.log
+      - name: Otomatik test (oyun bir gün oynar)
+        run: |
+          set -o pipefail
+          cd oyun
+          timeout 900 xvfb-run -a godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/test.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/test.log
+          grep -q "SELFTEST OK" ../logs/test.log
+      - name: APK derle
+        run: |
+          KS=/root/debug.keystore
+          test -f "$KS" || { KS=/tmp/debug.keystore; keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore "$KS" -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999; }
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$KS" GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          cd oyun
+          godot --headless --export-debug "Android" ../build/mahalle-bakkali.apk > ../logs/export.log 2>&1 || true
+          tail -15 ../logs/export.log
+          test -f ../build/mahalle-bakkali.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk
+          path: |
+            build/
+            logs/
+          retention-days: 30
+  ekran:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yazılımsal ekran kartı
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 mesa-vulkan-drivers libvulkan1 libasound2 libpulse0 > /dev/null
+      - name: Ekran görüntüleri
+        run: |
+          mkdir -p ekranlar logs
+          export EKRAN_KLASOR="$PWD/ekranlar"
+          cd oyun
+          timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
+          timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
+          grep -E "EKRAN|ERROR|Vulkan" ../logs/ekran.log | head -40
+          ls ../ekranlar/*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: |
+            ekranlar/
+            logs/
+  cikti:
+    needs: [apk, ekran]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: gelen
+      - name: Çıktıları ayrı dala yaz (yalnızca son sürüm)
+        run: |
+          mkdir -p cikti && cd cikti
+          cp ../gelen/apk/build/*.apk . 2>/dev/null || true
+          cp ../gelen/ekranlar/ekranlar/*.png . 2>/dev/null || true
+          mkdir -p loglar && cp ../gelen/apk/logs/*.log loglar/ 2>/dev/null || true
+          cp ../gelen/ekranlar/logs/ekran.log loglar/ 2>/dev/null || true
+          echo "Kaynak: ${{ github.sha }}  apk: ${{ needs.apk.result }}  ekran: ${{ needs.ekran.result }}" > DURUM.txt
+          git init -q -b mahalle-bakkali-cikti
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Mahalle Bakkalı 3D çıktıları"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" mahalle-bakkali-cikti
