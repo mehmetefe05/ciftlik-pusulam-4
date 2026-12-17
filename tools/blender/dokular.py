@@ -118,13 +118,20 @@ def layer(name, draw_fn, n, seed):
     for i in range(n):
         draw_fn(d, r, float(r.uniform(30, 482)), float(r.uniform(34, 222)))
     img = img.filter(ImageFilter.SMOOTH)
+    al = img.split()[3].filter(ImageFilter.GaussianBlur(3))
+    sh = Image.new("RGBA", img.size, (40, 20, 5, 0))
+    sh.putalpha(al.point(lambda v: int(v * 0.55)))
+    base = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    base.alpha_composite(sh, (3, 4))
+    base.alpha_composite(img)
+    img = base
     a = np.asarray(img, float)
     shade = 0.85 + 0.3 * noise(256, 512, 6, 2, seed)
     a[..., :3] *= shade[..., None]
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(OUT + name)
 
 def meat(d, r, x, y):
-    L = r.uniform(26, 46); w = r.uniform(9, 15); a = r.uniform(0, np.pi)
+    L = r.uniform(44, 72); w = r.uniform(15, 24); a = r.uniform(0, np.pi)
     pts = []
     for k in range(10):
         t = k / 9
@@ -136,11 +143,11 @@ def meat(d, r, x, y):
         px = x + (t - 0.5) * L * np.cos(a); py = y + (t - 0.5) * L * np.sin(a)
         off = w * (0.6 + 0.4 * r.random()) * np.sin(np.pi * t) ** 0.5
         pts.append((px + off * np.sin(a), py - off * np.cos(a)))
-    col = tuple(int(c) for c in np.array([150, 82, 40]) * r.uniform(0.75, 1.15))
+    col = tuple(int(c) for c in np.array([168, 96, 44]) * r.uniform(0.75, 1.15))
     d.polygon(pts, fill=col + (255,), outline=(90, 40, 15, 255))
 
 def tomato(d, r, x, y):
-    R = r.uniform(16, 22)
+    R = r.uniform(24, 31)
     d.pieslice([x - R, y - R, x + R, y + R], r.uniform(0, 360), 0, fill=(205, 30, 25, 255)) if False else None
     d.ellipse([x - R, y - R, x + R, y + R], fill=(200, 28, 22, 255))
     d.ellipse([x - R * 0.82, y - R * 0.82, x + R * 0.82, y + R * 0.82], fill=(232, 70, 50, 255))
@@ -152,25 +159,25 @@ def tomato(d, r, x, y):
     d.ellipse([x - R * 0.15, y - R * 0.15, x + R * 0.15, y + R * 0.15], fill=(240, 110, 80, 255))
 
 def onion(d, r, x, y):
-    R = r.uniform(14, 22)
+    R = r.uniform(22, 30)
     for k in range(3):
         rr = R * (1 - k * 0.28)
-        d.arc([x - rr, y - rr, x + rr, y + rr], r.uniform(0, 90), r.uniform(250, 360), fill=(150, 50, 120, 255), width=4)
+        d.arc([x - rr, y - rr, x + rr, y + rr], r.uniform(0, 90), r.uniform(250, 360), fill=(150, 50, 120, 255), width=6)
         d.arc([x - rr + 3, y - rr + 3, x + rr - 3, y + rr - 3], 0, 360, fill=(235, 215, 235, 255), width=2)
 
 def lettuce(d, r, x, y):
-    L = r.uniform(30, 55); a = r.uniform(0, np.pi)
+    L = r.uniform(45, 80); a = r.uniform(0, np.pi)
     pts = []
     for k in range(14):
         t = k / 13
         px = x + (t - 0.5) * L * np.cos(a) + r.normal(0, 2); py = y + (t - 0.5) * L * np.sin(a) + r.normal(0, 2)
         pts.append((px, py))
     g = tuple(int(c) for c in np.array([90, 170, 50]) * r.uniform(0.8, 1.2))
-    d.line(pts, fill=g + (255,), width=int(r.uniform(10, 16)), joint="curve")
+    d.line(pts, fill=g + (255,), width=int(r.uniform(16, 24)), joint="curve")
     d.line(pts, fill=(200, 235, 150, 255), width=3)
 
-layer("fill_et.png", meat, 70, 21)
-layer("fill_domates.png", tomato, 14, 22)
-layer("fill_sogan.png", onion, 18, 23)
-layer("fill_marul.png", lettuce, 34, 24)
+layer("fill_et.png", meat, 55, 21)
+layer("fill_domates.png", tomato, 11, 22)
+layer("fill_sogan.png", onion, 12, 23)
+layer("fill_marul.png", lettuce, 22, 24)
 print("ok")
