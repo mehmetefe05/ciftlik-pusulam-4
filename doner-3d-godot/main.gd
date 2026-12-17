@@ -22,7 +22,7 @@ const SKIN_TEX := {"domates": "tomato_skin", "sogan": "onion_skin", "marul": "le
 
 # Tezgâh üstündeki yerler. Arka sıra z≈0.45, ön sıra z≈0.97
 const P_DONER := Vector3(-1.55, 0, 0.45)
-const P_MEAT := Vector3(-1.55, 0, 0.97)
+const P_MEAT := Vector3(-0.95, 0, 0.45)
 const MEAT_PAN := Vector2(0.4, 0.28)
 const P_LAVAS := Vector3(-0.62, 0, 0.97)
 const P_EKMEK := Vector3(-0.22, 0, 0.97)
