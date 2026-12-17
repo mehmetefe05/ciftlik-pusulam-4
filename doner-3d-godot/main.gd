@@ -185,6 +185,7 @@ func _ready() -> void:
 	elif phase == "hazirlik":
 		_say("Hazırlık: döneri kes, sebzeleri doğra. Hazır olunca dükkânı aç!")
 	if selftest:
+		get_tree().create_timer(110.0).timeout.connect(_selftest_timeout)
 		_selftest.call_deferred()
 
 
@@ -2320,74 +2321,104 @@ func _ready_customer(base: String, meat: String, tops: Array, extras: Array, dri
 	return c
 
 
+func _selftest_timeout() -> void:
+	print("SELFTEST ZAMAN ASIMI")
+	get_tree().quit(1)
+
+
 func _selftest() -> void:
 	for i in 5:
 		await get_tree().physics_frame
 	assert(phase == "hazirlik", "hazırlık ile başlamadı")
+	print("adim 1")
 	assert(meat_counts["tavuk"] == 0 and top_counts["domates"] == 0, "küvetler boş değil")
+	print("adim 2")
 	assert(not (stations["et_doner"] as Node3D).visible, "et döner baştan açık")
+	print("adim 3")
 	var board_s := _scr(Vector3(P_BOARD.x, COUNTER_Y + 0.05, P_BOARD.z))
 	_cut_n("tavuk", PORTION)
 	assert(meat_counts["tavuk"] == PORTION, "kesme çalışmadı: %d" % meat_counts["tavuk"])
+	print("adim 4")
 	var vp: Vector3 = P_VEG["domates"]
 	_press(_scr(Vector3(vp.x, COUNTER_Y + 0.1, vp.z)))
 	await get_tree().create_timer(1.9).timeout
 	assert(top_counts["domates"] == 5, "doğrama çalışmadı")
+	print("adim 5")
 	_press(_scr(Vector3(P_LAVAS.x, COUNTER_Y + 0.05, P_LAVAS.z)))
 	assert(dragging == "lavas", "lavaş tutulamadı: '%s'" % dragging)
+	print("adim 6")
 	_move(board_s)
 	_release(board_s)
 	assert(plate_base == "Dürüm", "lavaş tahtaya konmadı")
+	print("adim 7")
 	_press(_scr(Vector3(P_MEAT.x, COUNTER_Y + 0.05, P_MEAT.z)))
 	assert(dragging == "meat_tavuk", "et tutulamadı: '%s'" % dragging)
+	print("adim 8")
 	_release(board_s)
 	assert(plate_mtype == "tavuk" and meat_counts["tavuk"] == 0, "et konmadı")
+	print("adim 9")
 	var tp: Vector3 = P_TRAY["domates"]
 	_press(_scr(Vector3(tp.x, COUNTER_Y + 0.05, tp.z)))
 	_release(board_s)
 	assert(plate_tops.has("domates"), "domates konmadı")
+	print("adim 10")
 	_press(board_s)
 	assert(wrapping, "sarma başlamadı")
+	print("adim 11")
 	_move(board_s - Vector2(0, 200))
 	_release(board_s - Vector2(0, 200))
 	assert(plate_wrapped and wrap_q > 0.9, "sarma çalışmadı")
+	print("adim 12")
 	_open_day()
 	assert(phase == "acik", "dükkân açılmadı")
+	print("adim 13")
 	var c := _ready_customer("Dürüm", "tavuk", ["domates"], [], "")
 	for i in 3:
 		await get_tree().physics_frame
 	var before := cash
 	_press(board_s)
 	assert(dragging == "board", "dürüm tutulamadı")
+	print("adim 14")
 	var cs := _scr((c["target"] as Vector3) + Vector3(0, 1.0, 0))
 	_move(cs)
 	_release(cs)
 	assert(cash > before, "servis çalışmadı")
+	print("adim 15")
 	assert(c["state"] == "giden", "müşteri gitmedi")
+	print("adim 16")
 
 	# aşama 2: menü ve soslar
 	day = 6
 	cash = 20000
 	for k in ["et_doner", "iskender", "patates", "ayran", "aci_sos"]:
 		assert(_buy(k), "satın alınamadı: " + k)
+		print("adim 17")
 	assert((stations["et_doner"] as Node3D).visible and (stations["yogurt" if stations.has("yogurt") else "iskender"] as Node3D).visible, "istasyonlar açılmadı")
+	print("adim 18")
 	for i in 3:
 		await get_tree().physics_frame
 	_cut_n("et", PORTION)
 	assert(meat_counts["et"] == PORTION, "et döner kesilmedi: %d" % meat_counts["et"])
+	print("adim 19")
 	_press(_scr(Vector3(P_PLATES.x, COUNTER_Y + 0.05, P_PLATES.z)))
 	assert(dragging == "tabak", "tabak tutulamadı: '%s'" % dragging)
+	print("adim 20")
 	_release(board_s)
 	assert(plate_base == "İskender", "tabak konmadı")
+	print("adim 21")
 	var et_tray: Vector3 = MEAT_TRAY["et"]
 	_press(_scr(Vector3(et_tray.x, COUNTER_Y + 0.05, et_tray.z)))
 	assert(dragging == "meat_et", "et küveti tutulamadı: '%s'" % dragging)
+	print("adim 22")
 	_release(board_s)
 	assert(plate_mtype == "et", "et konmadı")
+	print("adim 23")
 	_press(_scr(Vector3(float(EXTRAS["yogurt"]["x"]), COUNTER_Y + 0.1, EXTRA_Z)))
 	assert(dragging == "yogurt", "yoğurt tutulamadı: '%s'" % dragging)
+	print("adim 24")
 	_release(board_s)
 	assert(plate_extras.has("yogurt"), "yoğurt eklenmedi")
+	print("adim 25")
 	var c2 := _ready_customer("İskender", "et", [], ["yogurt"], "ayran")
 	for i in 3:
 		await get_tree().physics_frame
@@ -2395,16 +2426,22 @@ func _selftest() -> void:
 	_press(board_s)
 	_release(cs2)
 	assert(c2["main_done"] and c2["state"] == "bekleyen", "iskender servis edilemedi")
+	print("adim 26")
 	_press(_scr(Vector3(P_DRINKS.x - 0.08, COUNTER_Y + 0.08, P_DRINKS.z)))
 	assert(dragging == "ayran", "ayran tutulamadı: '%s'" % dragging)
+	print("adim 27")
 	_release(cs2)
 	assert(c2["drink_done"] and c2["state"] == "giden", "ayran verilemedi")
+	print("adim 28")
 	_press(_scr(Vector3(P_FRYER.x, COUNTER_Y + 0.12, P_FRYER.z)))
 	assert(frying, "fritöz çalışmadı")
+	print("adim 29")
 	await get_tree().create_timer(FRY_TIME + 0.4).timeout
 	assert(fries == 3, "patates kızarmadı: %d" % fries)
+	print("adim 30")
 	var o := _random_order()
 	assert(o.has("drink") and o.has("extras"), "sipariş eksik")
+	print("adim 31")
 
 	selftest = false
 	_save()
@@ -2413,15 +2450,18 @@ func _selftest() -> void:
 	lv.clear()
 	_load()
 	assert(day == saved_day and has("iskender"), "kayıt yüklenmedi")
+	print("adim 32")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 	selftest = true
 	_end_day()
 	assert(phase == "bitti" and customers.is_empty(), "gün bitmedi")
+	print("adim 33")
 	for t in TABS:
 		_open_shop()
 		_set_tab(t[0])
 		_close_shop()
 	_next_day()
 	assert(phase == "hazirlik" and meat_counts["et"] == 0 and fries == 0, "yeni gün hazırlıkla başlamadı")
+	print("adim 34")
 	print("SELFTEST OK")
 	get_tree().quit()
