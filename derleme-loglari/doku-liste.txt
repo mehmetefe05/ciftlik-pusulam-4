@@ -1,0 +1,480 @@
+aerial_wood_snips | rough,wood,mud,dirt,wood chips,wood splinters,tire tracks,organic debris
+american_walnut_veneer | american walnut,natural grain,hardwood,grain,natural wood grain,natural wood,gray,wood grain
+angli_veneer | veneer,veneer wood,natural grain,grain,wood,natural wood grain,wood grain,angli
+anti_skid_tiles | antislip,antiskid,tiles,patio,nonslip,grip,slipresistant,durable
+anti_slip_concrete | rough,concrete,antislip,outdoor,weathered,exterior,scuffed,chipped
+ash_veneer | ash wood,ash,wood,hardwood,veneer,veneer wood,natural grain,natural veneer
+bamboo_veneer | bamboo,bamboo texture,veneer,natural grain,grain,natural wood grain,wood grain,natural wood
+bamboo_wall | wood,raw,bamboo,wood wall,wooden,culm,bamboo culm,bamboo pole
+bamboo_wall_02 | wood,raw,bamboo,wood wall,wooden,culm,bamboo culm,bamboo pole
+bamboo_wall_03 | wood,raw,bamboo,wood wall,wooden,culm,bamboo culm,bamboo pole
+bark_brown_02 | bark,tree,forest,knots,wooden knots,tree trunk
+bark_willow | willow,bark,tree,forest,nature,brown,uneven,sallow
+bark_willow_02 | rough,dry,nature,tree,bark,wood,forest
+beige_wall_001 | beige,painted,smooth,suburb,house,home
+beige_wall_002 | beige,painted,suburb,house,spikey,textured,home
+bi_stretch | yellow,fine,flexible,bi-stretch,polyester,textile ,woven
+black_oak_veneer | raw,wood,oak,natural wood grain,natural grain,grain,gray,wood grain
+black_painted_planks | painted,painted wood,wood,wooden planks,weathered,scratched,worn,grain
+black_walnut_veneer_01 | natural grain,grain,natural wood grain,wood grain,natural wood,fine grain,natural veneer,natural
+black_walnut_veneer_02 | walnut,walnut wood,wood,veneer,natural grain,grain,natural wood,natural wood grain
+black_walnut_veneer_03 | walnut,walnut wood,natural grain,grain,wood,hardwood,veneer,natural veneer
+blue_floor_tiles_01 | floor,moss,damp,wet,bright,walkway,pavement
+blue_metal_plate | scratched,metal sheet,metal,painted,industrial,scratches,scuffed,steel panel
+blue_painted_planks | planks,painted,house,wooden,peeling
+blue_plaster_wall | rough,painted,cracking paint,cracks,bumpy,cracking,plaster,blue
+blue_plaster_weathered | old,weathered,worn,discolored,chipped,damaged,wall,plaster
+book_pattern | plain,book,cover,textile ,olive,olive green,woven
+box_profile_metal_sheet | sheet,metal sheet,box profile,industrial,corrugated,steel,red,roofing material
+brick_pavement | brick,pavement,sidewalk,bricks,red brick,interlocking bricks,pavement patterned,patterned
+brick_wall_005 | rough,uneven,wall,chipped,damaged,concrete,brick,bricks
+brick_wall_006 | rough,wall,chipped,worn,cracked,discolored,dry,red
+brick_wall_02 | weathered,cracked,concrete,scratched,brick,bricks,wall,exterior
+brick_wall_04 | rough,uneven,wall,chipped,damaged,rock,rocks,concrete
+brown_floor_tiles | tiles,ceramic,square,outdoor flooring,flat,continuous,consistent,brown
+brown_leather | leather,brown,chair,seat,upholstery,vintage,matte,wrinkled
+brown_planks_03 | planks,untreated,boat,costal,dry,old,withered
+brown_planks_04 | planks,old,untreated,shed,cabin,cottage,rough
+brown_planks_05 | planks,painted,shed,house,suburb
+brown_planks_07 | planks,shed,house,suburb,untreated
+brown_planks_08 | planks,rough,shed,untreated
+brown_planks_09 | brown,planks,shed,deck,raw wood,nail holes,horizontal layout,weathered wood
+brushed_concrete | rough,weathered,dirty,floor,ground,discolored,stained
+brushed_concrete_03 | rough,weathered,dirty,dry,worn,scratched,brown,concrete
+brushed_concrete_04 | rough,weathered,concrete,plaster,brushed,linear grooves,scratched,grooved
+brushed_concrete_2 | rough,weathered,dirty,discolored,ground,stained,floor
+caban | orange,fluffy,textile ,fabric,fleece,soft,fuzzy,fibrous
+castle_brick_02_white | rough,painted,uneven
+ceiling_interior | paint,spikey,wavy,ceiling,dry paint,dripping paint,dry,faded
+ceramic_roof_01 | ceramic,tiles,roof,old,city,moss
+checkered_pavement_tiles | rough,outdoor,outdoor flooring,concrete,tiled,pavement,urban,sidewalk
+cherry_veneer | natural grain,grain,natural wood grain,wood grain,natural wood,natural veneer,natural,veneer
+chipped_concrete | rough,pitted,weathered,concrete,chipped,cement,stippled,rough  
+clay_floor_001 | flat,cracked,floor,plain,brown,discolored,clay,yellow
+clay_plaster | rough,wall,plaster,plastered,cracked,exterior,cracks,scratched
+clay_roof_tiles | weathered,rough,worn,uneven,discolored,clay,roof,roofing
+clay_roof_tiles_02 | weathered,old,interlocking,roof,roofing,tile roofing,clay,clay tiles
+clay_roof_tiles_03 | weathered,uneven,clay,clay tiles,roof,roofing,tile roofing,overlapping tiles
+climbing_wall_02 | rough,foothold,handholds,climbing,rock climbing,grip,climbing holds,gym
+climbing_wall_base | bouldering,rock climbing,grip,concrete,climbing surface,climbing,holes,climbing gym
+coated_pine | knots,glossy surface,coated finish,pine,coated wood,pine wood,varnished wood,scratched
+coated_pine_02 | knots,glossy surface,coated finish,pine,coated wood,pine wood,varnished wood,scratched
+cobblestone_03 | rough,weathered,concrete,cobblestone,walkway,pavement,outdoor,floor
+cobblestone_04 | rough,concrete,uneven,weathered,exterior,cobblestone,paving,stonework
+cobblestone_floor_02 | cobblestone,plastered,cracked,fixed,smooth,pavement
+cobblestone_floor_03 | cobblestone,plastered,mud,moss,pavement
+concrete | bare,old,weathered,panels
+concrete_block_wall | masonry,concrete,rough,coarse,exterior,blocks,outdoor,stonework
+concrete_block_wall_02 | masonry,concrete,rough,coarse,exterior,blocks,outdoor,stonework
+concrete_block_wall_03 | rough,weathered,worn,uneven,wall,discolored,concrete,exterior
+concrete_brick_wall_001 | wall,blocks,modern,slab
+concrete_debris | stones,dry,debris,crumbling,concrete,broken,grey,plaster
+concrete_floor | rough,concrete,floor,old,brown,wall,dirty,cement
+concrete_floor_01 | rough,park,concrete,cement,rough  ,stone embedded,gravel embedded,weathered
+concrete_floor_02 | rough,moss,plain
+concrete_floor_03 | rough,weathered,concrete,cement,scratched,cemented floor,exterior,gritty
+concrete_floor_damaged_01 | rough,uneven,weathered,chipped,cracked,damaged,dry,concrete
+concrete_floor_painted | painted,rough,textured,urban,worn,weathered
+concrete_floor_worn_001 | worn,old,plain,grey,weathered,bare,discolored
+concrete_floor_worn_02 | rough,uneven,weathered,chipped,cracked,damaged,exterior,dry
+concrete_layers | rough,old,concrete,cracked,chipped,cement,cracked cement,worn
+concrete_layers_02 | worn,chipped,rough,weathered,cracked,damaged,wall,discolored
+concrete_moss | concrete,moss,mossy,mosscovered,scratched,worn,timeworn,weatherbeaten
+concrete_panels | rough,weathered,wall,concrete,stamped concrete,patterned concrete,timeworn,building material
+concrete_pavement | rough,urban,concrete,floor,rough  ,exterior,pavers,outdoor flooring
+concrete_pavement_02 | concrete,sidewalk,urban,city,pavement,street,cityscape,infrastructure
+concrete_pavement_03 | rough,outdoor,outdoor flooring,concrete,tiled,pavement,urban,sidewalk
+concrete_pavers | interlocking,pavers,pavement,outdoor,interlocking bricks,concrete,stamped concrete,precast
+concrete_pavers_02 | weathered,rough,old,concrete,exterior,cement,coarse,outdoor
+concrete_pavers_03 | weathered,rough,old,concrete,exterior,cement,coarse,outdoor
+concrete_rock_path | rough,uneven,old,weathered,brown,rock,dirty,ground
+concrete_slab_wall | rough,old,concrete,cracked,chipped,cement,cracked cement,worn
+concrete_slab_wall_02 | rough,weathered,wall,concrete,precast,concrete panel,exterior,dirty
+concrete_tile_facade | concrete,wall,walling,tiles,tiled wall,grooved,square tiles,square
+concrete_tiles | rough,old,weathered,concrete,pattern,pavement patterned,coarse,outdoor flooring
+concrete_tiles_02 | concrete,rough concrete,outdoor,pavement,walkway,sidewalk texture,sidewalk,urban
+concrete_wall_001 | cracked,plaster,white,trimsheet,painted,chipped,clean,damaged
+concrete_wall_003 | worn,painted,discolored,dirty,yellow,white,weathered,cracked
+concrete_wall_004 | worn,painted,dry,flat,wall,stained,dirty,weathered
+concrete_wall_005 | wall,worn,chipped,dirty,cracked,damaged,weathered,discolored
+concrete_wall_006 | rough,weathered,damaged,chipped,wall,stained,dirty,scratched
+concrete_wall_007 | rough,old,weathered,wall,worn,damaged,chipped,discolored
+concrete_wall_008 | weathered,chipped,wall,damaged,cracked,stained,dry,plaster
+concrete_wall_009 | rough,old,concrete,wall,exterior,discolored,damaged,chipped
+container_side | damaged,worn,metal,container,shipping container,battered,green,industrial
+corrugated_iron | metal,corrugated,roof,roofing,steel,metallic,sheet,metal sheet
+corrugated_iron_02 | metal,metallic,metal sheet,steel sheeting,corrugation,galvanized,sheet,roofing
+corrugated_iron_03 | corrugated,corrugation,corrugated iron,sheet metal,industrial,roofing,galvanized steel,steel sheeting
+cotton_jersey | beige,rough,fabric,textile ,matte,woven,weave,cotton
+cracked_concrete | weathered,cracked,cracks,concrete,damaged,flat,floor,cracked cement
+cracked_concrete_02 | uneven,rough,weathered,gritty,exterior,cracked,concrete,worn
+cracked_concrete_wall | rough,uneven,old,weathered,wall,worn,discolored,cracked
+crepe_satin | gold,shiny,fine,luxury,crepe,satin finish,silky,soft
+curly_teddy_checkered | fluffy,teal,blanket,fleece,plush,soft,fuzzy,shaggy
+curly_teddy_natural | beige,fluffy,blanket,fleece,plush,softbox,fuzzy,shaggy
+damaged_concrete_floor | rough,old,concrete,damaged,cracked,scratched,weathered,chipped
+damaged_concrete_floor_02 | old,damaged,chipped,concrete,scratched,scuffed,rough,industrial
+damaged_concrete_floor_03 | old,damaged,chipped,concrete,floor,dilapidated,cemented floor,battered
+damaged_plaster | brick,bricks,plaster,plasterconcrete,chipped,deteriorating,weathered,cracked
+dark_paneled_wood | rough,wood,painted wood,lacquered,paneling,wood panel ,inlaid,door
+dark_planks | planks,cabin,shed,overlapping planks ,nail holes,weathered,distressed,knots
+dark_wood | brown,wood,wooden,cabinet,mahogany,dark cherry,cherry wood,grain
+dark_wooden_planks | rough,old,weathered,cracked,damaged,brown,wood,wooden
+dashed_anti_skid_tiles | square,floor,antislip,rubber,slipresistant,antiskid,durable,gym floor
+denim_fabric | jeans,pants,cloth,clothing,denim,stitching,textile,fashion
+denim_fabric_03 | jeans,light,blue,denim,twill,matte,durable,textile
+denim_fabric_04 | jeans,light,blue,denim,twill,matte,durable,textile 
+denim_fabric_05 | jeans,dark,grey,denim,twill,matte,durable,textile 
+denim_fabric_06 | dark,worn,jeans,denim,twill,matte,durable,textile 
+denmin_fabric_02 | jeans,pants,cloth,clothing,denim,textile ,creased,folds
+diagonal_parquet | parquet flooring,wood,floor,shiny,coated,interior design,polished,interior
+diamond_concrete_pavers | concrete,pavers,urban,exterior,patterned,diamond pattern,outdoor,paving
+dirt_floor | dirt,ground,brown,nature,uneven,mud,debris,forest
+dirty_carpet | carpet,dirty,floor,textile ,rug,discolored,faded
+dirty_concrete | rough,mud
+dirty_tiles | dirty,tiles,indoor,indoor flooring,grout,scuffed,square tiles,square
+distressed_painted_planks | weathered,old,wood,planks,wooden planks,rustic,distressed,distressed wood
+embedded_plank_flooring | rough,uneven,wood,embedded planks,wood planks,cement,wooden planks,planks
+european_walnut_veneer_04 | natural grain,grain,natural wood grain,wood grain,fine grain,european walnut,walnut,natural wood
+european_walnut_veneer_05 | natural grain,natural wood grain,grain,wood,wood grain,walnut,walnut wood,veneer
+exterior_wall_cladding_03 | rough,grooved,concrete,plaster,plastered,painted,painted concrete,facade
+fabric_leather_01 | leather,couch,seat,chair,wrinkled,aged,vintage,textile 
+fabric_leather_02 | leather,couch,seat,upholstery,stitched,vintage,wrinkled,aged
+fabric_pattern_05 | plain,cloth,towel,checker,checkered,plaid,grid pattern,windowpane plaid
+fabric_pattern_07 | towel,plain,cloth,checkered,woven,textile,picnic
+faux_fur_geometric | pink,luxury,fluffy,textile ,fabric,blanket,geometric,diamond
+fine_grained_wood | clean,wood,plain,damaged,aged,used
+flamed_black_veneer | smooth,grain,wood grain,raw,raw wood,veneer,veneer wood,timber
+floor_tiles_02 | marble,floor,square tiles,smooth surface,stone,wall,dirty,uneven
+floor_tiles_04 | tiles,floor,stone blocks,uneven,smooth finish,square,marble,masonry
+floor_tiles_06 | marble,tiles,checkerboard,checkered,floor,tiled,square tiles,dirty
+floor_tiles_08 | tiles,square,ceramic,regular,grid,beige
+floor_tiles_09 | regular,square,pavement,soviet,sidewalk texture,concrete,concrete tiles,grid pattern
+floral_jacquard | decorative,dark,pattern,fabric,textile ,cloth,floral,embossed
+garage_floor | weathered,chipped,cracked,damaged,discolored,scratched,concrete,grungy
+gingham_check | checker,green,table cloth,picnic,pattern,textile ,checkered,plaid
+granite_tile | granite,tiles,tiled,stone tile,granite tile,flooring,interior,home decor
+granite_tile_02 | home decor,tiled,decorative tiles,grid,interior,square tiles,stone tile,flooring
+granite_tile_03 | granite,granite tile,granite blocks,wall,urban,speckled ,slab,outdoor
+granite_tile_04 | rough,weathered,granite,stone tile,stone tiles,square tiles,grout lines,natural stone
+granular_concrete | rough,stones,rock,gravel,dirt,ground
+grass_concrete_pavement | rough,uneven,weathered,old,discolored,grass,dead grass,dry
+gravel_concrete | rough,uneven,stones,gravel,dry,concrete,cement
+gravel_concrete_02 | rough,uneven,stones,ground,chipped,pavement,pebble,gravel
+gravel_concrete_03 | rough,weathered,old,urban,sidewalk,gravel,concrete,coarse
+gravel_concrete_04 | rough,weathered,old,urban,sidewalk,gravel,concrete,coarse
+gravel_embedded_concrete | pavement,rough,concrete,cement,gravel,coarse,stony,gravelly
+gravel_embedded_concrete_02 | rough,concrete,pavement,coarse,cement,sidewalk,urban,stone embedded
+green_metal_rust | painted,ship,tank,industrial,canister
+green_rough_planks | planks,painted,peeling,weathered
+grey_cartago_01 | rock,tiles,marble,flooring,cartago,smooth,stone,stone tile
+grey_cartago_02 | tiles,grey,cartago,stones,smooth,hard,modern,durable
+grey_cartago_03 | rock,tiles,marble,flooring,cartago,smooth,stone,stone tile
+grey_lati_veneer | natural grain,grain,natural wood grain,wood grain,wood,natural wood,natural veneer,natural
+grey_oak_veneer_01 | natural grain,grain,natural wood grain,wood grain,fine grain,veneer,veneer wood,natural veneer
+grey_oak_veneer_02 | raw,wood,oak,natural wood grain,natural grain,grain,gray,wood grain
+grey_plaster | moss,plain,bare
+grey_plaster_02 | rough,worn,cracked
+grey_plaster_03 | rough,grey,uneven
+grey_roof_01 | modern,tiles,roofing material,gray,gray roof,tiled roofing,interlocking tiles,slate roofing
+grey_roof_tiles | grey,moss,damp,mosscovered,ceramic tiles,overlapping,weathered,overlapping tiles
+grey_roof_tiles_02 | slates,moss,tiles,cottage,roofing material,lichen,housing material,gray
+grey_stone_path | rocks,exterior,stonework,outdoors,path,pathway,footpath,concrete
+grey_tiles | weathered,old,discolored,grey,gray,exterior pavement,pavement,concrete tiles
+grooved_concrete_driveway | driveway,concrete,rough,gritty,driveway texture,cement,grooved,coarse
+ground_grey | gravel,grey,gravelly,rough,uneven,coarse,concrete
+hacked_concrete | rough,weathered,uneven,chipped,concrete,cement,rough  ,pitted
+hangar_concrete_floor | rough,scratched,flat,concrete,cracked,damaged,chipped,scuffed
+herringbone_concrete_tile | weathered,rough,discolored,concrete,herringbone,herringbone pattern,patterned concrete,weatherbeaten
+herringbone_concrete_tile_02 | rough,uneven,weathered,wall,concrete,concrete blocks,retaining wall,urban
+herringbone_concrete_tile_03 | herringbone,weathered,wet patches,herringbone pattern,exterior,urban,concrete pavers,concrete blocks
+herringbone_parquet | smooth,wood,coated,shiny,plank,herringbone,wooden planks,parquet flooring
+hessian_230 | burlap,rough,brown,natural,coarse,sack,hessian,jute
+hessian_380 | burlap,rough,brown,natural,fine,sack,hessian,jute
+hexagonal_concrete_paving | hexagon,tiles,bricks,pavement,paving,courtyard
+hinoki_planks | grain,wood,wooden planks,wooden plank,hinoki,knotty wood,knots,wooden
+interior_tiles | tiles,tiled,floor,indoor flooring,grout lines,square tiles,ceramic,ceramic tiles
+interlocking_concrete_pavers | rough,dirt,concrete,pavers,concrete pavers,patterned,geometric,interlocking
+japanese_cedar_planks | japanese,cedar,japanses cedar,natural wood grain,vertical planks,wood planks,wooden plank,paneling
+japanese_sycamore | dry,tree,bark,wood,nature,forest,wooden,non square
+jersey_melange | blue,patchey,melange,knit,textile ,fabric,heathered,mottled
+jogging_melange | white,grey,tracksuit,joggers,melange,sweatpants,cozy,comfortable
+kitchen_wood | plain,clean,pine,board,varnished wood,wood grain,oak,smooth finish
+knitted_fleece | brown,jersey,warm,knitted,fleece,textile ,knit,dense weave
+lacquered_cherry_wood | lacquered,polished,glossy,reflective,smooth,hardwood,scratch marks,cherry wood
+laminate_floor | damaged,wood,wooden,dirty,scratched,stained,flat,floor
+laminate_floor_02 | even,flat,wooden,floor,laminate,smooth,tiles,brown
+laminate_floor_03 | flat,planks,wood,floor,even,lines,synthetic,varnished
+large_floor_tiles_02 | tiles,flat,large,square,even
+large_grey_tiles | grey,tiles,large,uneven,weathered,damaged
+large_square_pattern_01 | tiles,concrete,large,even,concrete pavers,concrete blocks,urban,urban design
+leather_red_02 | leather,even,smooth,new,creased,wrinkled,semi-gloss,upholstery
+leather_red_03 | leather,red,even,smooth,new,lustrous,textile ,upholstery
+leather_white | leather,white,smooth,new,even,textile ,upholstery,fashion
+linoleum_brown | linolium,wood,wood look,flooring,synthetic,vinyl,canvas,weathered
+long_white_tiles | wall,weathered,chipped,discolored,damaged,long,white,tiles
+marble_01 | marble,smooth,even,tiles
+marble_cliff_01 | uneven,weathered,marble,cliff,discolored,cracked,fractured,metamorphic
+marble_cliff_02 | rough,weathered,uneven,rock,cracked,sedimentary,sedimentary,fissured
+marble_cliff_03 | rough,weathered,uneven,cliff,marble,rock,craggy,sedimentary
+marble_cliff_04 | uneven,rough,weathered,cracked,rock face,rock,cliff,stratified
+marble_cliff_05 | rough,weathered,uneven,rock,chipped,stone,marble,striated
+marble_cliff_06 | rough,uneven,rock,cracked,stone,marble,cliff,veined
+marble_mosaic_tiles | tiles,floor,ceramic,mosaic,marble,decorative,square,tiled
+marble_rock_01 | uneven,rock,rock face,geological,cracked,boulder,craggy,marble
+marble_rock_02 | uneven,rock,cracked,weathered,marble,craggy,stone,rock face
+marble_rock_03 | uneven,weathered,cracked,worn,rock face,rock,dirty,marble
+marble_tiles | floor,tiles,marble,dirty,ceramic,decorative,consistent,square
+medieval_red_brick | concrete,medieval,red,brick,bricks,red brick,walling,building material
+medieval_wall_01 | wall,rough,uneven,plastered
+medieval_wall_02 | rough,uneven,weathered,old,wall,worn,chipped,damaged
+medieval_wood | planks,weathered,old,uneven
+metal_grate_rusty | rusty,rust,metallic,grate,weathered,worn,old,manhole
+metal_plate | bare,painted,rusty,pattern,iron,factory,industrial,steel
+metal_plate_02 | worn,metal sheet,corroded metal sheet,metal sheet ,steel sheeting,rusted,rusty,iron
+mixed_rock_tiles | rough,uneven,old,pebbles,rocks,stone tiles,embedded rock,dirty
+mixed_stone_tiles | tiles,floor,embedded pebble,stone embedded,tiled,square tiles,pebble finish ,mixed stone
+mocha_oak_veneer | oak,veneer,veneer wood,natural grain,natural wood,natural veneer,wood,hardwood
+moss_wood | moss,planks,rough,old,green
+mossy_stone_wall | discolored,weathered,uneven,exterior,moss,concrete,weatherbeaten,aged
+natural_walnut_veneer | natural grain,natural wood grain,grain,wood,wood grain,walnut,walnut wood,veneer
+oak_veneer_01 | veneer,oak,grain,wood grain,natural wood,road
+oak_veneer_02 | oak,raw wood,veneer,veneer wood,natural grain,grain,natural wood grain,wood grain
+oak_veneer_03 | oak,raw wood,veneer,veneer wood,natural grain,grain,natural wood grain,wood grain
+oak_veneer_04 | oak,raw wood,veneer,veneer wood,natural grain,grain,natural wood grain,wood grain
+oak_veneer_05 | natural grain,grain,natural wood grain,wood grain,natural wood,natural veneer,natural,veneer
+oak_wood_planks | wood,planks,oak,wooden floor,wooden flooring ,wooden planks,varnished,timber
+okoume_veneer | natural grain,natural wood grain,grain,wood grain,light,blonde,veneer,smooth surface
+old_linoleum_flooring_01 | smooth,linolium,linoleum,glossy,vinyl,vinyl flooring,patterned,vintage
+old_mosaic_floor | road,weathered,terrazzo,mosaic,tiles,gritty,rough surface,stone chips
+old_planks_02 | planks,old,damaged,worn
+old_wood_floor | wood,wooden,deck,planks,old,uneven,weathered,worn
+old_wooden_floor_01 | wood,hardwood,hardwood floors,wooden flooring ,wooden planks,wooden floor,grain,aged wood
+old_wooden_floor_02 | wood,hardwood,hardwood floors,wooden flooring ,wooden planks,wooden floor,grain,aged wood
+old_wooden_floor_03 | wood,hardwood,hardwood floors,wooden flooring ,wooden planks,wooden floor,grain,aged wood
+olive_veneer | natural grain,grain,natural wood grain,wood grain,natural wood,natural veneer,natural,veneer
+oriented_strand_board | compressed,coated finish,coated wood,coated,osb,industrial,waferboard,oriented strand board
+overgrown_concrete_pavers | rough,weathered,uneven,old,plant debris,dirt,overgrown,concrete pavers
+painted_brick | old,worn,wall,rough,exterior,plaster,painted,paint
+painted_concrete | weathered,worn,dirty,damaged,chipped,cracked,stained,painted
+painted_concrete_02 | concrete,scratched,painted,weatherbeaten,grunge,cemented floor,worn,urban
+painted_metal_shutter | weathered,worn,dirty,stained,scratched,discolored,painted,metal
+painted_plaster_wall | rough,weathered,worn,wall,discolored,plaster,plastered,damaged
+painted_worn_brick | yellow,dirty,weathered,worn,grungy
+patio_tiles | tiles,ceramic,square,outdoor flooring,flat,continuous,consistent,patio
+patterned_brick_floor | bricks,gray,grey,concrete,pattern,pavement patterned,walkway
+patterned_brick_wall_02 | stones,wall,chipped,rocks,pattern,weathered,concrete,bricks
+patterned_clay_plaster | weathered,rough,wall,pattern,clay,patterned,lines,decorative
+patterned_concrete_pavers | interlocking,pavement,pavers,city,concrete,sidewalk,cement,paving
+patterned_concrete_pavers_02 | worn,cracked,patterned,pavers,weathered,paving,concrete,discolored
+patterned_concrete_pavers_03 | concrete,pavers,pavement patterned,patterned concrete,walkway,dirt,grass,dead grass
+patterned_concrete_wall | concrete,wall,patterned,patterned concrete,plasterconcrete,exterior,rough,rough concrete
+patterned_plaster_wall | plaster,plastered,concrete,pattern,patterned,patterned concrete,dirty,exterior
+patterned_slate_tiles | weathered,rough,tiles,slates,slate,exterior,tiled,outdoor
+patterned_terracotta_tiling | terracotta,tiles,grout lines,grout,ceramic tiles,indoor flooring,indoor,geometric pattern
+pavement_01 | pavement,square,pattern,worn,uneven,stone,stone tiles,grid
+pebble_embedded_concrete | embedded pebble,concrete,pavers,rough,outdoor,durable,pavement,coarse
+pebble_embedded_concrete_02 | embedded pebble,concrete,concrete tiles,pavers,rough,outdoor,durable,pavement
+pebble_embedded_pavement | pebbles,pebble,concrete,bumpy,walkway,outdoor,embedded pebble,cemented floor
+peeling_painted_wall | painted,peeling,peeling paint,wall,concrete,cracked,scuffed,scratched
+plank_flooring | brown,worn,dirty,stained,damaged,smooth,scratched,floor
+plank_flooring_02 | flat,planks,scratched,yellow,wood,floor,varnished
+plank_flooring_03 | rough,weathered,old,worn,wood,wooden planks,planks,cabin
+plank_flooring_04 | wooden planks,plank flooring ,wooden flooring ,plank,timber,coated,varnished,wooden floor
+planks_brown_10 | planks,old,discolored,weathered,rough
+plaster_brick_01 | plaster,rough,old,moss,sewer,tunnel,trimsheet
+plaster_brick_pattern | rough,weathered,wall,plastered,outdoor,patterned concrete,patterned,coarse
+plaster_grey_04 | rough,even,plastered
+plaster_stone_wall_01 | rough,uneven,wall,rocks,weathered,old,stone embedded,coarse
+plaster_stone_wall_02 | rough,uneven,weathered,old,stone embedded,embedded rock,concrete,plaster
+plastered_stone_wall | rough,weathered,chipped,wall,damaged,cracked,discolored,worn
+plastered_wall | rough,concrete,discolored,damaged,scratched,plaster,plastered,exterior
+plastered_wall_02 | rough,weathered,wall,discolored,flat,plastered,plaster,urban
+plastered_wall_03 | plaster,plastered,chipped,concrete,scuffed,discolored,scratched,plasterconcrete
+plastered_wall_04 | rough,scratched,gray,plaster,plastered,concrete,plasterconcrete,industrial
+plastered_wall_05 | rough,scratched,gray,plaster,plastered,concrete,plasterconcrete,industrial
+plywood | clean,even,smooth,flat,continuous,consistent
+poly_wool_herringbone | grey,rough,textile ,poly wool,fabric blend,polyester,wool,woven
+precast_concrete_wall | wall,worn,concrete,stamped concrete,exterior,outdoor,weathered,weatherbeaten
+precast_stone_paving | worn,concrete,patterned concrete,floor,outdoor,outdoor walkway,outdoor flooring,precast
+preconcrete_wall_001 | cracked,rough,damaged,house,beige,stained,painted,chipped
+preconcrete_wall_001_long | cracked,rough,damaged,house,beige,painted,stained,chipped
+quatrefoil_jacquard_fabric | red,patterned,floral,jacquard,quatrefoil pattern,red fabric,burgundy,material
+raw_plank_wall | weathered,chipped,worn,scratched,wooden,discolored,damaged,wood
+raw_wooden_floor_01 | wood,planks,weathered,rough-sawn,unfinished,knotty,nail holes,worn
+rebar_reinforced_concrete | weathered,old,rebar,concrete,painted,crumbling,damaged,cement
+rectangular_facade_tiles | tiles,rectangular,building facade,wall,walling,urban design,exterior,concrete
+rectangular_facade_tiles_02 | tiles,rectangular,building facade,wall,walling,urban design,exterior,concrete
+rectangular_parquet | flat,rectangular,parquet flooring,parquet,wood,varnished,wooden flooring ,wooden floor
+red_brick_plaster_patch_02 | red,rough,broken,bricks,crumbling,timeworn,worn down,exposed brick
+red_bricks_02 | rough,broken,red,bricks,brick wall,old brick,brick,exposed brick
+red_oak_veneer | oak,raw wood,veneer,veneer wood,natural grain,grain,natural wood grain,wood grain
+red_plaster_weathered | weathered,red,wall,old,worn,damaged,discolored,stained
+red_sandstone_pavement | weathered,plaster,rock,sandstone,concrete,pavement,floor,dirty
+red_sandstone_tiles | rough,paving,sandstone,coarse,exterior,rough  ,gritty,stone tiles
+red_sandstone_wall | rough,uneven,old,weathered,wall,worn,chipped,damaged
+red_slate_roof_tiles_01 | old,slate,moss,roofing material,roof tiles,tiled roofing,overlapping,weathered
+ribbed_block_wall | wall,weathered,rough,concrete,uneven,exterior,discolored,cement
+ribbed_concrete_wall | grooved,outdoor,patterned,patterned concrete,urban,vertical lines,rough concrete,gritty
+ribbed_corduroy | green,striped,fabric,textile ,corduroy,woven,corded velveteen,wales
+rock_embedded_concrete | rocks,embedded rock,pebbles,stone embedded,embedded pebble,coarse,concrete,rounded pebbles
+rock_embedded_concrete_wall | rough,uneven,old,wall,worn,chipped,cracked,discolored
+rock_embedded_floor | rough,uneven,stone embedded,embedded rock,concrete,embedded pebble,bumpy
+rock_embedded_tiles | rocks,rock,tiles,outdoor,city,wall,tiled wall,exterior
+rock_tile_floor | stone,rough,rock,rocks,gray,rugged,floor,stonework
+rock_tile_floor_02 | rough,weathered,worn,walkway,rocks,rock,grass,dead grass
+rock_wall_07 | rough,uneven,weathered,wall,worn,rock,concrete,exterior
+rock_wall_12 | rock,wall,fortress walls,exterior,weatherbeaten,dungeon,stonework,concrete
+rock_wall_13 | outdoor,weathered,weatherbeaten,concrete,rocks,rock,stone,rugged
+rock_wall_14 | rough,rocks,rock,concrete,wall,embedded rock,stonework,coarse
+rock_wall_15 | rough,rocks,rock,concrete,wall,embedded rock,stonework,coarse
+romantic_veneer | natural grain,grain,natural wood grain,wood,wood grain,fine grain,natural wood,natural veneer
+roof_07 | ceramic,tiles,old,worn,damaged,discolored,roofing material,roof
+roof_09 | ceramic,old,worn,tiles,roofing material,roofing,roof,clay tiles
+roof_3 | ceramic,old,worn,tiles,moss
+roof_planks | weathered,wood,wooden,wooden flooring ,wooden planks,wooden floor,planks,plank
+roof_slates_02 | slates,uneven,old,tiles,weathered,discolored,slate roofing,slate
+roof_slates_03 | slates,even,tiles,slate,roof tiles,overlapping,roofing material,aged
+roof_tiles | roofing material,roof tiles,durable roofing,ceramic tiles,tiled roofing,traditional roof tiles,clay roof tiles,roofing
+roof_tiles_14 | ceramic,tiles,moss,old,discolored,weathered
+rosewood_veneer1 | wood,hardwood,grain,wooden,rose,veneer,natural wood grain,natural grain
+rosewood_veneer_02 | wood,hardwood,grain,wooden,rose,veneer,wood grain,natural grain
+rough_concrete | rough,concrete,dry,plaster,coarse,white,grey
+rough_linen | blue,fine,textile ,fabric,woven,linen,weave,crosshatch
+rough_pine_door | rough,weathered,weatherbeaten,outdoor,pine,pine wood,wood,roughhewn
+rough_plaster_03 | rough,uneven,plaster,brick,old,weathered
+rough_plaster_brick | rough,uneven,plaster,old,dirty,weathered,moss,sewer
+rough_plaster_brick_02 | rough,uneven,weathered,plaster,discolored,patchey,damaged,worn
+rough_plaster_brick_04 | rough,grey,weathered,plaster,old
+rough_plaster_broken | rough,brown,weathered,uneven,old,peeling,patches,cement
+rough_plasterbrick_05 | rough,grey,flat,even
+rough_wood | rough,weathered,old,uneven,aged,cracked,natural grain,natural wood
+rounded_square_tiled_wall | wall,tiles,rounded square,ceramic,building facade,small tiles,cladding,patterned cladding
+rubber_tiles | tiles,smooth,rubber,durable flooring,waterproof tiles,gym floor,gym,square
+rubble | rubble,debris,concrete,waste,building materials,demolition,broken,crumbling
+rust_coarse_01 | coarse,rusty,rust,red,stained,grunge,old,weathered
+rusted_shutter | rusted,weathered,weatherbeaten,metal,corroded,corroded metal sheet,peeling paint,cracking paint
+rusty_corrugated_iron | rough,old,corrugated,corrugation,rusted,rusty,rust,corroded metal sheet
+rusty_metal | rust,old,rusty,shutter,metal shutter,corrosion,weathered,dented
+rusty_metal_02 | rust,old,weathered,painted
+rusty_metal_03 | rough,weathered,worn,old,metal,rusted,rusty,rust
+rusty_metal_04 | metal sheet,metal,rusted,rusty,rust,steel,oxidized,corrosion
+rusty_metal_05 | rough,rusted,metal sheet,metal,sheet metal,corroded,corroded metal sheet,corroded surface
+rusty_metal_grid | rusted,metal sheet,metal,painted,rusty,rust,corroded metal sheet,rusty metal
+rusty_metal_sheet | metal,rusty,rust,rusted,corroded,sheet,tarnished,oxidized
+rusty_metal_shutter | weathered,rusted,metal shutter,corrugated iron,corrosion,painted,horizontal ridges,corroded metal sheet
+rusty_painted_metal | weathered,worn,discolored,rough,metal sheet,rusty,rust,rusted
+sakura_bark | rough,bark,tree,tree bark,nature,japanese,trunk,wood
+sand_01 | sand,uneven,trampled,clay,plaster,dry
+sandstone_cracks | rough,dirt,ground,sandstone,cracked,plaster
+sapele_veneer | grain,wood,wood grain,raw,raw wood,veneer,sapele,veneer wood
+sapele_veneer_02 | grain,wood,wood grain,raw,raw wood,veneer,sapele,veneer wood
+scuffed_cement | weathered,worn,chipped,plaster,concrete,paving,scratched,grey
+seaworn_sandstone_brick | rough,worn,precast,concrete,blocks,brick,bricks,sandstone
+seaworn_stone_tiles | rough,stonework,stone blocks,cast stone blocks,timeworn,wall,exterior,coarse
+silver_oak_veneer_01 | natural grain,oak,natural veneer,grain,natural wood grain,white,white oak,wood grain
+silver_oak_veneer_02 | natural grain,grain,natural wood grain,wood,natural wood,natural veneer,veneer,veneer wood
+slab_tiles | flat,rocks,smooth,floor,stone,slates,tiles
+slate_driveway | rough,old,worn,concrete,slate,slates,rock,exterior
+slate_floor | slates,slate,shiny,coated,polished,reflective,stone,flooring
+slate_floor_03 | slates,slate,floor,rustic architecture,vintage,stone floor,rustic,mosaic
+slumped_mortar_brick | concrete,cement,plasterconcrete,mortar,brick,bricks,weathered,deteriorating
+smoke_speckled_veneer | natural grain,grain,natural wood grain,wood grain,natural wood,natural veneer,natural,dark
+smoked_walnut_veneer | natural grain,grain,walnut,walnut wood,hardwood,natural wood grain,natural wood,brown
+smooth_concrete_floor | worn,scratched,cracked,dirty,floor,scuffed,grungy
+square_cobblestone | weathered,worn,chipped,discolored,grey,concrete,cobblestone,cement
+square_concrete_pavers | pavement,tiles,square,cement,concrete,pattern,weathered,brown
+square_floor | tiles,square
+square_floor_patern_01 | regular,tiles,square,uneven,pattern
+square_tiled_wall | patterned,brick,square tiles,outdoor,pattern,decorative tiles,decorative,walling
+square_tiles | rough,sidewalk,station,urban,pavers,patterned,city,pavement patterned
+square_tiles_02 | uneven,rough,tiles,multicoloured,patterned,outdoor,square,square tiles
+square_tiles_03 | exterior,outdoor,pavement patterned,outdoor flooring,outdoor walkway,parking,walkway design,stone paving
+stained_pine | rough,pine,pine wood,coated finish,coated wood,varnished wood,varnished,tabletop
+stair_planks | planks,wooden,wooden flooring ,wood,wooden planks,varnished,grain,wood grain
+stenciled_brick_floor | worn,old,damaged,dry,brick,bricks,floor,outdoor flooring
+stone_embedded_concrete | rough,weathered,wall,rock,concrete,stone,stonework,dungeon
+stone_embedded_tiles | tiles,outdoor,embedded pebble,stone embedded,mixed stone,speckled ,speckled tiles ,square tiles
+stone_pavers | pavers,concrete,cracked,rough,coarse,weathered,stone,stonework
+stone_tile_wall | stone,wall,walling,stonework,rough,roughhewn,exterior,masonry
+stone_tiles | tiles,stones,flat,rocks,shiny,reflective,uneven,rock
+stone_tiles_02 | uneven,rock,stones,stone,floor,tiles,rocks,slates
+stone_tiles_03 | rough,weathered,dirty,stones,dirt,leaves,pathway,rocks
+stone_wall_03 | rough,uneven,weathered,wall,chipped,cracked,worn,discolored
+stone_wall_05 | rough,stone,stonework,wall,ancient walls,worn,timeworn,weatherbeaten
+stretch_poplin | green,fine,flexible,tight weave,textile ,cotton,stretch cotton,poplin
+synthetic_wood | wall,planks,wood,wooden,brown,flat,square
+t_brick_floor_002 | concrete,stones,tiles,floor,pattern
+t_concrete_wall_002 | wall,concrete,rough,bricks,slits,grid,cement,weathered
+teak_veneer | natural grain,grain,natural wood grain,natural wood,natural veneer,natural,teak,brown
+terlenka | beige,fine,flexible,cream,terlenka,weave,woven,synthetic
+terracotta_floor_tiles | terracotta,tiles,ceramic,square,consistent,grout lines,indoor flooring,chipped
+terrazzo_tiles | floor,home decor,flooring,terrazzo,decorative tiles,speckled tiles ,speckled ,square tiles
+terry_cloth | blue,absorbent,microfiber,terry cloth,terry,woven,textile ,soft
+tiled_floor_001 | tiles,clean,uneven,smooth,square,large
+volcanic_herringbone_01 | weathered,rough,wall,floor,concrete,rocks,exterior,damaged
+volcanic_rock_tiles | wall,rocks,rock,mosaic,rough,volcanic rock
+waffle_pique_cotton | yellow,squares,cotton,woven,waffle weave,waffle pique,grid pattern,grid
+wall_bricks_plaster | rough,uneven,damaged,plastered,chipped
+walnut_veneer | smooth,grain,wood grain,raw,raw wood,veneer,veneer wood,walnut
+walnut_veneer_02 | natural grain,grain,natural wood grain,wood grain,natural wood,natural veneer,natural,veneer
+washed_grey_oak_veneer | veneer,veneer wood,natural grain,grain,oak,flat wood surface,natural wood grain,wood grain
+weathered_brown_planks | wood,planks,old,worn,brown,maroon,painted,chipped
+weathered_peeling_timber | rough,weathered,wood,wood planks,peeling,peeling paint,wooden planks,rustic
+weathered_plank_siding | rough,wood,wooden planks,exterior,rustic,plank siding,weathered,weatherbeaten
+weathered_planks | wood,wooden,bridge,planks,old,weathered,worn,damaged
+white_bricks | rough,old,uneven,damaged,worn,painted,peeling
+white_maple_veneer | natural grain,grain,natural wood grain,wood grain,white,natural wood,wood,natural veneer
+white_oak_veneer | raw,veneer,veneer wood,grain,wood grain,oak,white oak,natural wood
+white_planks_clean | painted,painted wood,wood,wood wall,wooden,wooden planks,white,paneling
+white_plaster_02 | smooth,flat,even
+white_plaster_rough_01 | moss,smooth,flat,even,patches
+white_plaster_rough_02 | rough,broken,cracked,moss,uneven,cement,damaged,old
+white_rough_plaster | broken,chipped,damaged,rough
+white_sandstone_bricks | blocks,sandstone,uneven,damaged,worn,plastered,old,crumbling
+white_stucco | rough,wall,painted,stucco,white,granular,matte,uneven
+whitewashed_brick | rough,old,old brick,white,whitewashed,weathered,aged,distressed
+wood_cabinet_worn_long | wood,planks,cabinet,worn,non square,long,rough,old
+wood_chip_path | wood chips,plant debris,organic debris,petals,pathway,path,mulch,small twigs
+wood_chips | weathered,wood,ground,brown,nature,leaves
+wood_floor | wood,floor,wooden,wooden flooring ,grain,wood grain,interior design,interior
+wood_floor_deck | brown,worn,chipped,stained,wood,scratched,planks,floor
+wood_floor_worn | old,weathered,rough,worn,discolored,flat,pine,wood
+wood_inlaid_concrete_wall | wood,concrete,rough,inlaid,aged wood,decorative,brick pattern,rustic
+wood_inlaid_stone_wall | wood,concrete,rough,inlaid,aged wood,decorative,brick pattern,rustic
+wood_peeling_paint_weathered | rough,old,weathered,wood,planks,painted,chipped,flaked
+wood_plank_wall | planks,varnished,dusty,dirty,brown,wood,cabin
+wood_planks | rough,weathered,old,discolored,wood,floor,wooden planks,wooden flooring 
+wood_planks_dirt | planks,even,weathered
+wood_planks_grey | planks,worn,old,grey,flat,seaside,costal,ocean
+wood_shutter | wood,rough,shutter,wood shutter,planks,wooden planks,wooden,plank
+wood_stone_pathway | dirt,path,pathway,rocks,rock,wood,dusty,worn
+wood_table | pine,coated finish,coated wood,wood,planks,knots,wooden,wooden knots
+wood_table_001 | wood,table,varnished,clean,stained,red,furniture,fancy
+wood_table_large | wood,damaged,weathered,wooden,wooden planks,furniture,table,rustic
+wood_table_worn | rough,planks,table,worn,old,damaged,discolored,stained
+wood_textured_concrete | rough,concrete,plaster,plastered,wood grain,stamped concrete,grain stamped ,grainy
+wood_trunk_wall | tree trunk,wood,wall,trunk,logs,log cabin,brown,timber
+wooden_barrel | rough,weathered,discolored,aged,metal hoops,barrel,wood,wood planks
+wooden_floor_01 | weathered,wood,wooden plank,lacquered,coated finish,coated wood,coated,indoor
+wooden_floor_02 | wood planks,hardwood,wooden,wood,wooden flooring ,wooden plank,wooden floor,wooden knots
+wooden_garage_door | worn,wood,wooden,outdoor,door,weathered,wood grain,stained
+wooden_gate | wood,wooden,wooden planks,gate,varnished,planks,grain,timber
+wooden_panels | rough,wood,paneling,lacquered,wood panel ,wood grain,recessed panels,varnished
+wooden_planks | cracked,flat,even,wooden,wood,old,worn,dry
+wooden_rough_planks | moss,rough,logs,planks,uneven,round,shed,cabin
+wool_boucle | checker,blanket,boucle,wool,textile ,woven,upholstery,wool boucle
+worn_brick_wall | rough,weathered,old,uneven,worn,weatherbeaten,concrete,rough  
+worn_concrete_floor | rough,weathered,uneven,old,cracked,concrete,chipped surface,distressed
+worn_corrugated_iron | rough,weathered,worn,chipped,corrugated,corrugation,metal,metal sheet
+worn_cracked_plaster | rough,weathered,cracked,cracks,damaged,old,worn,wall
+worn_mossy_plasterwall | rough,weathered,weatherbeaten,moss,aged,exterior,worn,discolored
+worn_patterned_pavers | old,weathered,worn,concrete,chipped,discolored,scratched,deteriorated
+worn_planks | aged wood,distressed,wood,wooden planks,wooden,wooden flooring ,wooden floor,peeling
+worn_plaster_wall | uneven,rough,plaster,concrete,wall,crumbling,chipped,weathered
+worn_shutter | weathered,metal sheet,metal,shutter,corrugated,metal shutter,corrugation
+worn_tile_floor | old,weathered,worn,rough,tiles,tiled,distressed,discolored
+yellow_flower_mulch | scattered flowers,mulch,plant debris,floral debris,scattered petals,petals,mulch bed,bark
+yellow_plaster | yellow,plastered,worn,scratched,smooth,concrete,cement,moss
+yellow_plaster_02 | rough,old,yellow,wall,wood,plastered,cracks,weathered
+yellow_stone_wall | wall,damaged,old,cracked,chipped,worn,yellow,concrete
