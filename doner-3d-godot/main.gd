@@ -1,4 +1,4 @@
-# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 6).
+# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 7: animasyonlu müşteriler, özel olaylar).
 # Her gün hazırlıkla başlar: küvetler boştur, döner kesilir, sebze doğranır.
 # "Dükkânı Aç" denince müşteriler gelir (aynı anda birkaç kişi).
 # Dürüm tahtada yukarı kaydırılarak sarılır, sonra müşteriye sürüklenir.
@@ -57,6 +57,19 @@ const EXTRAS := {
 }
 const DRINKS := {"ayran": 30, "kola": 35}
 const FRIES_PRICE := 45
+const CHARS := ["character-male-a", "character-male-b", "character-male-c", "character-male-e", "character-male-f",
+	"character-female-a", "character-female-b", "character-female-c", "character-female-d", "character-female-e", "character-female-f"]
+const INSPECTOR_CHAR := "character-male-d"
+const EVENTS := {
+	"mac": {"ad": "Maç günü!", "acik": "Bugün maç var: kalabalık ve aceleci müşteriler, ama bahşişler bol.", "gun": 2},
+	"denetim": {"ad": "Belediye denetimi", "acik": "Gün ortasında müfettiş gelecek. Küvetlerin dolu olsun!", "gun": 3},
+	"elektrik": {"ad": "Elektrik kesintisi", "acik": "Bugün bir ara elektrik kesilebilir. Küvetleri önceden doldur!", "gun": 3},
+	"iftar": {"ad": "İftar vakti", "acik": "Günün son 35 saniyesinde iftar kalabalığı gelir, herkes biraz fazla öder.", "gun": 4},
+}
+const INSPECTOR := {"ad": "Müfettiş", "sabir": 5.0, "bahsis": 0.0, "w": 0, "soz": ["Belediye denetimi! Küvetlere bakacağım."]}
+const HAPPY := ["Mis gibi olmuş!", "Ellerine sağlık usta!", "Bu dükkânın dönerine bayılıyorum!", "Tam istediğim gibi!", "Yine gelirim!"]
+const ANGRY := ["Bu ne böyle?!", "Ben bunu istemedim ki...", "Bir daha gelmem!"]
+const BORED := ["Çok bekledim, gidiyorum!", "Ooof, bu kadar sürmez ki!"]
 const SPOTS := [-0.7, 0.3, 1.3]
 const SPOT_Z := 1.75
 const DOOR_SPOT := Vector3(2.8, 0, 7.5)
@@ -131,6 +144,13 @@ var wrap_start := Vector2.ZERO
 var customers: Array = []
 var spawn_in := 2.0
 var cid_next := 0
+var event := ""
+var event_fired := false
+var power_off := 0.0
+var lights: Array = []
+var glow_mats: Array = []
+var env_ref: Environment
+var char_cache := {}
 
 var cam: Camera3D
 var mats := {}
@@ -185,7 +205,10 @@ func _ready() -> void:
 	if phase == "bitti":
 		_show_end()
 	elif phase == "hazirlik":
-		_say("Hazırlık: döneri kes, sebzeleri doğra. Hazır olunca dükkânı aç!")
+		if event != "":
+			_say("%s %s" % [EVENTS[event]["ad"], EVENTS[event]["acik"]])
+		else:
+			_say("Hazırlık: döneri kes, sebzeleri doğra. Hazır olunca dükkânı aç!")
 	if selftest:
 		get_tree().create_timer(110.0).timeout.connect(_selftest_timeout)
 		_selftest.call_deferred()
@@ -224,7 +247,7 @@ func _save() -> void:
 		"day": day, "cash": cash, "time_left": time_left, "earned": earned, "tips": tips, "served": served,
 		"lost": lost, "meats": meat_counts, "tops": top_counts, "fries": fries, "base": plate_base,
 		"mtype": plate_mtype, "ptops": plate_tops, "pext": plate_extras, "sarili": plate_wrapped, "sq": wrap_q,
-		"faz": phase, "lv": lv, "yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
+		"faz": phase, "olay": event, "olay_oldu": event_fired, "lv": lv, "yildiz": stars_total, "son_yildiz": last_stars, "mudavim": regular_order,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
@@ -274,6 +297,8 @@ func _load() -> void:
 		plate_extras.append(str(t))
 	plate_wrapped = bool(d.get("sarili", false))
 	wrap_q = float(d.get("sq", 0.0))
+	event = str(d.get("olay", ""))
+	event_fired = bool(d.get("olay_oldu", false))
 	phase = str(d.get("faz", "hazirlik"))
 	if not phase in ["hazirlik", "acik", "bitti"]:
 		phase = "hazirlik"
@@ -678,7 +703,9 @@ func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	var hq := QuadMesh.new()
 	hq.size = Vector2(0.55, 1.2)
 	heat.mesh = hq
-	heat.material_override = _glow(Color(1, 0.35, 0.05), 2.5)
+	var hm := _glow(Color(1, 0.35, 0.05), 2.5)
+	glow_mats.append(hm)
+	heat.material_override = hm
 	heat.position = Vector3(-1.99, COUNTER_Y + 0.85, p.z)
 	heat.rotation_degrees = Vector3(0, 90, 0)
 	parent.add_child(heat)
@@ -687,6 +714,7 @@ func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	glow.light_color = Color(1, 0.5, 0.2)
 	glow.light_energy = 1.2
 	glow.omni_range = 1.0
+	lights.append(glow)
 	parent.add_child(glow)
 	_cyl(0.02, 0.02, 1.75, Vector3(p.x, COUNTER_Y + 0.87, p.z), steel, parent)
 	_cyl(0.3, 0.3, 0.03, Vector3(p.x, COUNTER_Y + 0.015, p.z), steel, parent, 40)
@@ -729,6 +757,7 @@ func _build_world() -> void:
 	env.glow_intensity = 0.4
 	env_node.environment = env
 	add_child(env_node)
+	env_ref = env
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-58, 25, 0)
@@ -777,6 +806,7 @@ func _build_world() -> void:
 		_sphere(0.06, Vector3(x, 3.0, 0.8), _glow(Color(1, 0.85, 0.6), 3.0))
 		_cyl(0.005, 0.005, 0.5, Vector3(x, 3.35, 0.8), _plain(Color(0.1, 0.1, 0.1)))
 		var lamp := OmniLight3D.new()
+		lights.append(lamp)
 		lamp.position = Vector3(x, 2.9, 0.8)
 		lamp.light_color = Color(1, 0.86, 0.65)
 		lamp.light_energy = 0.9
@@ -1278,6 +1308,8 @@ func _refresh_ui() -> void:
 			lbl_top.text = "Gün %d   ·   %d sn   ·   Kasa: %d TL" % [day, ceili(time_left), cash]
 		_:
 			lbl_top.text = "Gün %d   ·   Kasa: %d TL" % [day, cash]
+	if event != "" and phase != "bitti":
+		lbl_top.text += "   ·   " + str(EVENTS[event]["ad"])
 	prep_box.visible = phase == "hazirlik" and not shop_panel.visible
 
 
@@ -1712,6 +1744,9 @@ func _clear_plate() -> void:
 func _cut() -> void:
 	if cut_cd > 0.0:
 		return
+	if power_off > 0.0:
+		_say("Elektrik yok, ocak soğudu! Döner kesilemiyor.")
+		return
 	if meat_counts[cut_spit] >= meat_cap():
 		_say("%s küveti dolu." % MEAT_NAMES[cut_spit])
 		return
@@ -1765,6 +1800,9 @@ func _chop_done(t: String) -> void:
 
 
 func _fry() -> void:
+	if power_off > 0.0:
+		_say("Elektrik yok, fritöz çalışmıyor!")
+		return
 	if frying:
 		_say("Patatesler kızarıyor...")
 		return
@@ -1823,6 +1861,7 @@ func _process(delta: float) -> void:
 	_update_fryer(delta)
 	if phase == "acik":
 		time_left -= delta
+		_update_event(delta)
 		_update_customers(delta)
 		_update_chopper(delta)
 		if time_left <= 0.0:
@@ -2019,18 +2058,100 @@ func _build_person(n: Node3D) -> void:
 		_box(Vector3(0.2, 0.015, 0.12), Vector3(0, 1.74, -0.2), capm, n)
 
 
-func _spawn_customer() -> Dictionary:
+func _find_anim(n: Node) -> AnimationPlayer:
+	if n is AnimationPlayer:
+		return n
+	for c in n.get_children():
+		var a := _find_anim(c)
+		if a:
+			return a
+	return null
+
+
+func _rel_xform(n: Node, root: Node) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur != null and cur != root:
+		if cur is Node3D:
+			t = (cur as Node3D).transform * t
+		cur = cur.get_parent()
+	return t
+
+
+func _model_height(root: Node3D) -> float:
+	var lo := INF
+	var hi := -INF
+	for mi in _meshes(root):
+		var box: AABB = _rel_xform(mi, root) * mi.get_aabb()
+		lo = minf(lo, box.position.y)
+		hi = maxf(hi, box.end.y)
+	return hi - lo if hi > lo else 0.0
+
+
+func _char_model(name: String) -> Node3D:
+	if not char_cache.has(name):
+		char_cache[name] = load("res://models/karakter/%s.glb" % name)
+	var ps = char_cache[name]
+	if ps == null:
+		return null
+	var m := (ps as PackedScene).instantiate() as Node3D
+	var h := _model_height(m)
+	m.scale = Vector3.ONE * (1.7 / h if h > 0.05 else 2.0)
+	var ap := _find_anim(m)
+	if ap:
+		for a in ["idle", "walk", "sprint"]:
+			if ap.has_animation(a):
+				ap.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+	return m
+
+
+func _play(c: Dictionary, anim: String) -> void:
+	var ap = c.get("anim")
+	if ap == null:
+		return
+	var player := ap as AnimationPlayer
+	if player.has_animation(anim) and player.current_animation != anim:
+		player.play(anim, 0.2)
+
+
+func _face(n: Node3D, dir: Vector3) -> void:
+	if Vector2(dir.x, dir.z).length() > 0.001:
+		n.rotation.y = lerp_angle(n.rotation.y, atan2(dir.x, dir.z), 0.25)
+
+
+func _quote(c: Dictionary, lines: Array, col: Color) -> void:
+	var l := _label(24)
+	l.text = "\"%s\"" % str(lines[rng.randi_range(0, lines.size() - 1)])
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("outline_size", 8)
+	ui_root.add_child(l)
+	l.position = cam.unproject_position((c["node"] as Node3D).position + Vector3(0, 1.9, 0)) - Vector2(120, 0)
+	var tw := create_tween()
+	tw.tween_interval(1.4)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
+
+
+func _spawn_customer(force_type: Dictionary = {}) -> Dictionary:
 	var spot := _free_spot()
 	if spot < 0:
 		return {}
-	var ty: Dictionary = _pick_type()
+	var ty: Dictionary = force_type if not force_type.is_empty() else _pick_type()
+	var inspector: bool = ty["ad"] == "Müfettiş"
 	var order := _random_order()
 	if ty["ad"] == "Müdavim":
 		if regular_order.is_empty() or not regular_order.has("meat"):
 			regular_order = order.duplicate(true)
 		order = regular_order.duplicate(true)
 	var n := Node3D.new()
-	_build_person(n)
+	var model := _char_model(INSPECTOR_CHAR if inspector else CHARS[rng.randi_range(0, CHARS.size() - 1)])
+	var ap: AnimationPlayer = null
+	if model:
+		n.add_child(model)
+		ap = _find_anim(model)
+	else:
+		_build_person(n)
 	cid_next += 1
 	var body := _pickable("customer", Vector3(0, 0.95, 0), Vector3(0.7, 1.9, 0.5), n)
 	body.set_meta("cid", cid_next)
@@ -2040,6 +2161,8 @@ func _spawn_customer() -> Dictionary:
 	var sz: Array = ty["soz"]
 	var items := 1 + (1 if order["drink"] != "" else 0) + (1 if order["fries"] else 0)
 	var p := maxf(30.0, 55.0 - day * 1.5) * float(ty["sabir"]) * (1.0 + 0.25 * (items - 1))
+	if event == "mac":
+		p *= 0.85
 	var c := {
 		"id": cid_next, "node": n, "spot": spot, "target": Vector3(SPOTS[spot], 0, SPOT_Z), "type": ty,
 		"base": order["base"], "meat": order.get("meat", "tavuk"), "tops": (order["tops"] as Array).duplicate(),
@@ -2048,10 +2171,25 @@ func _spawn_customer() -> Dictionary:
 		"drink_done": str(order.get("drink", "")) == "", "fries_done": not bool(order.get("fries", false)),
 		"patience": p, "max": p, "state": "gelen",
 		"line": sz[rng.randi_range(0, sz.size() - 1)], "degis": ty["ad"] == "Mızmız" and order["base"] != "İskender",
-		"ui": _make_bubble(),
+		"ui": _make_bubble(), "anim": ap, "react": 0.0, "inspector": inspector, "inspect_t": 0.0,
 	}
+	if inspector:
+		c["main_done"] = true
+		c["drink_done"] = true
+		c["fries_done"] = true
+		c["degis"] = false
+	_play(c, "walk")
 	customers.append(c)
 	return c
+
+
+func _spawn_wait() -> float:
+	var w := rng.randf_range(5.0, 10.0) * maxf(0.5, 1.0 - day * 0.04)
+	if event == "mac":
+		w *= 0.6
+	if event == "iftar" and time_left < 35.0:
+		w *= 0.4
+	return w
 
 
 func _update_customers(delta: float) -> void:
@@ -2060,23 +2198,39 @@ func _update_customers(delta: float) -> void:
 		if c["state"] != "giden":
 			active += 1
 	spawn_in -= delta
-	if spawn_in <= 0.0 and active < _max_customers():
+	var cap := 3 if event == "mac" or (event == "iftar" and time_left < 35.0) else _max_customers()
+	if spawn_in <= 0.0 and active < cap:
 		_spawn_customer()
-		spawn_in = rng.randf_range(5.0, 10.0) * maxf(0.5, 1.0 - day * 0.04)
+		spawn_in = _spawn_wait()
 	var gone: Array = []
 	for c in customers:
 		var n: Node3D = c["node"]
 		var tgt: Vector3 = c["target"]
+		var bob: bool = c["anim"] == null
 		match c["state"]:
 			"gelen":
+				_face(n, tgt - n.position)
 				n.position = n.position.move_toward(tgt, delta * 2.0)
-				n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
-				if n.position.distance_to(tgt) < 0.05:
+				if bob:
+					n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
+				if Vector2(n.position.x - tgt.x, n.position.z - tgt.z).length() < 0.05:
 					n.position = tgt
+					n.rotation.y = PI
 					c["state"] = "bekleyen"
+					_play(c, "idle")
 					(c["ui"]["soz"] as Label).text = c["line"]
-					(c["ui"]["text"] as Label).text = _order_text(c)
+					if c["inspector"]:
+						c["inspect_t"] = 2.5
+						(c["ui"]["text"] as Label).text = "Denetim yapılıyor..."
+					else:
+						(c["ui"]["text"] as Label).text = _order_text(c)
 			"bekleyen":
+				n.rotation.y = lerp_angle(n.rotation.y, PI, 0.2)
+				if c["inspector"]:
+					c["inspect_t"] -= delta
+					if c["inspect_t"] <= 0.0:
+						_inspect(c)
+					continue
 				c["patience"] -= delta
 				if c["degis"] and not c["main_done"] and c["patience"] < c["max"] * 0.6:
 					c["degis"] = false
@@ -2088,20 +2242,95 @@ func _update_customers(delta: float) -> void:
 						tops.append(t)
 					(c["ui"]["soz"] as Label).text = "Aa, fikrimi değiştirdim!"
 					(c["ui"]["text"] as Label).text = _order_text(c)
+					_play(c, "emote-no")
 					_sfx("yanlis")
 				if c["patience"] <= 0.0:
 					lost += 1
 					_say("Bir müşteri beklemekten sıkılıp gitti!")
+					_quote(c, BORED, Color(1, 0.6, 0.5))
+					_play(c, "emote-no")
+					c["react"] = 1.2
 					c["state"] = "giden"
 			"giden":
+				if c["react"] > 0.0:
+					c["react"] -= delta
+					continue
+				_play(c, "walk")
+				_face(n, DOOR_SPOT - n.position)
 				n.position = n.position.move_toward(DOOR_SPOT, delta * 2.4)
-				n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
+				if bob:
+					n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
 				if n.position.distance_to(DOOR_SPOT) < 0.1:
 					gone.append(c)
 	for c in gone:
 		(c["node"] as Node3D).queue_free()
 		(c["ui"]["panel"] as Control).queue_free()
 		customers.erase(c)
+
+
+func _inspect(c: Dictionary) -> void:
+	var ok := meat_counts["tavuk"] >= PORTION
+	for t in TOPS:
+		if top_counts[t] < 1:
+			ok = false
+	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
+	if ok:
+		cash += 200
+		tips += 200
+		_sfx("kasa")
+		_play(c, "emote-yes")
+		_float_text("Denetim başarılı! +200 TL", Color(0.4, 1, 0.4), world)
+		_say("Müfettiş memnun kaldı: küvetler dolu, dükkân hazır!")
+	else:
+		cash -= 150
+		_sfx("yanlis")
+		_play(c, "emote-no")
+		_float_text("Ceza! -150 TL", Color(1, 0.35, 0.3), world)
+		_say("Müfettiş boş küvet buldu, ceza yazdı! Küvetleri dolu tut.")
+	c["state"] = "giden"
+	c["react"] = 1.5
+	_refresh_ui()
+
+
+func _set_power(on: bool) -> void:
+	for l in lights:
+		var light := l as Light3D
+		if not light.has_meta("e"):
+			light.set_meta("e", light.light_energy)
+		light.light_energy = float(light.get_meta("e")) if on else 0.0
+	for m in glow_mats:
+		(m as StandardMaterial3D).emission_energy_multiplier = 2.5 if on else 0.0
+	env_ref.ambient_light_energy = 0.45 if on else 0.18
+
+
+func _update_event(delta: float) -> void:
+	if power_off > 0.0:
+		power_off -= delta
+		if power_off <= 0.0:
+			_set_power(true)
+			_sfx("zil")
+			_say("Elektrik geldi! Ocaklar yeniden ısınıyor.")
+	if event == "" or event_fired:
+		return
+	match event:
+		"elektrik":
+			if time_left < DAY_LEN * 0.6:
+				event_fired = true
+				power_off = 15.0
+				_set_power(false)
+				_sfx("yanlis")
+				_float_text("Elektrik kesildi!", Color(1, 0.8, 0.3), Vector3(0.2, 2.2, 1.5))
+				_say("Elektrik kesildi! 15 saniye döner kesilemez, fritöz çalışmaz.")
+		"denetim":
+			if time_left < DAY_LEN * 0.55 and _free_spot() >= 0:
+				event_fired = true
+				_spawn_customer(INSPECTOR)
+		"iftar":
+			if time_left < 35.0:
+				event_fired = true
+				spawn_in = 0.5
+				_float_text("İftar vakti! Kalabalık geliyor!", Color(1, 0.85, 0.4), Vector3(0.2, 2.2, 1.5))
+				_say("İftar kalabalığı! Şimdi herkes biraz fazla ödüyor.")
 
 
 func _update_bubbles() -> void:
@@ -2134,6 +2363,7 @@ func _main_price(c: Dictionary) -> int:
 func _check_done(c: Dictionary) -> void:
 	if c["main_done"] and c["drink_done"] and c["fries_done"]:
 		c["state"] = "giden"
+		c["react"] = 1.2
 	else:
 		(c["ui"]["text"] as Label).text = _order_text(c)
 
@@ -2162,23 +2392,30 @@ func _serve(c: Dictionary) -> void:
 	if err == 0:
 		pay = price + ex_ok * 5
 		var ratio: float = c["patience"] / c["max"]
-		var tip_rate: float = 0.1 * ratio + float(c["type"]["bahsis"]) + decor_bonus()
+		var tip_rate: float = 0.1 * ratio + float(c["type"]["bahsis"]) + decor_bonus() + (0.2 if event == "mac" else 0.0)
 		tip = int(price * tip_rate)
 		if plate_base == "Dürüm":
 			tip += int(20.0 * wrap_q)
 		_sfx("kasa")
 		_float_text("+%d TL" % (pay + tip), Color(0.4, 1, 0.4), world)
 		_say("Eline sağlık! %d TL + %d TL bahşiş" % [pay, tip])
+		_play(c, "emote-yes")
+		_quote(c, HAPPY, Color(1, 1, 1))
 	elif err == 1:
 		pay = int(price * 0.6)
 		_sfx("yanlis")
 		_float_text("Yanlış! +%d TL" % pay, Color(1, 0.8, 0.3), world)
+		_play(c, "emote-no")
 		_say("Sipariş biraz yanlış... +%d TL" % pay)
 	else:
 		pay = int(price * 0.3)
 		_sfx("yanlis")
 		_float_text("Çok yanlış! +%d TL" % pay, Color(1, 0.4, 0.3), world)
+		_play(c, "emote-no")
+		_quote(c, ANGRY, Color(1, 0.7, 0.6))
 		_say("Sipariş yanlış! +%d TL" % pay)
+	if event == "iftar" and time_left < 35.0:
+		pay = int(pay * 1.15)
 	cash += pay + tip
 	earned += pay
 	tips += tip
@@ -2235,6 +2472,9 @@ func _end_day() -> void:
 	wrapping = false
 	cutting = false
 	frying = false
+	if power_off > 0.0:
+		power_off = 0.0
+		_set_power(true)
 	basket.position.y = COUNTER_Y + 0.21
 	board_items.visible = true
 	board_items.scale = Vector3.ONE
@@ -2287,7 +2527,19 @@ func _next_day() -> void:
 	end_panel.visible = false
 	shop_panel.visible = false
 	_refresh_ui()
-	_say("Gün %d: hazırlık zamanı! Küvetleri doldur, sonra dükkânı aç." % day)
+	event = ""
+	event_fired = false
+	if day >= 2 and rng.randf() < 0.4:
+		var opts: Array = []
+		for k in EVENTS:
+			if day >= int(EVENTS[k]["gun"]):
+				opts.append(k)
+		event = opts[rng.randi_range(0, opts.size() - 1)]
+	if event != "":
+		_say("Gün %d: %s %s" % [day, EVENTS[event]["ad"], EVENTS[event]["acik"]])
+	else:
+		_say("Gün %d: hazırlık zamanı! Küvetleri doldur, sonra dükkânı aç." % day)
+	_refresh_ui()
 	_save()
 
 
@@ -2455,6 +2707,36 @@ func _selftest() -> void:
 	print("adim 30")
 	var o := _random_order()
 	assert(o.has("drink") and o.has("extras"), "sipariş eksik")
+	print("adim karakter")
+	var cm := _char_model("character-female-b")
+	assert(cm != null, "karakter yüklenmedi")
+	var cap := _find_anim(cm)
+	assert(cap != null and cap.has_animation("walk") and cap.has_animation("idle"), "karakter animasyonu yok")
+	assert(_model_height(cm) * cm.scale.y > 1.4, "karakter boyu yanlış: %f" % (_model_height(cm) * cm.scale.y))
+	cm.free()
+	print("adim olaylar")
+	event = "elektrik"
+	event_fired = false
+	time_left = DAY_LEN * 0.5
+	_update_event(0.01)
+	assert(power_off > 0.0 and (lights[0] as Light3D).light_energy == 0.0, "elektrik kesilmedi")
+	var before_cut: int = meat_counts["tavuk"]
+	_cut_n("tavuk", 2)
+	assert(meat_counts["tavuk"] == before_cut, "elektriksiz kesim oldu")
+	_update_event(20.0)
+	assert(power_off <= 0.0 and (lights[0] as Light3D).light_energy > 0.0, "elektrik gelmedi")
+	for cc in customers:
+		(cc["node"] as Node3D).queue_free()
+		(cc["ui"]["panel"] as Control).queue_free()
+	customers.clear()
+	event = "denetim"
+	event_fired = false
+	_update_event(0.01)
+	assert(event_fired and customers.size() == 1 and customers[0]["inspector"], "müfettiş gelmedi")
+	var cash0 := cash
+	_inspect(customers[0])
+	assert(cash != cash0, "denetim sonuç vermedi")
+	event = ""
 	print("adim 31")
 
 	selftest = false
