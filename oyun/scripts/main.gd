@@ -1,11 +1,17 @@
 extends Node3D
-## Oyun akışı: sabah hazırlık -> dükkân açık -> kapanış. Parçaları birbirine bağlar.
+## Oyun akışı: sabah hazırlık -> dükkân açık -> gün sonu -> akşam sipariş -> ertesi sabah. Parçaları birbirine bağlar.
 
 var dukkan: Dukkan
 var kasa: Kasa
 var raf: Raf
 var arayuz: Arayuz
-var hal := "menu"          # menu, hazirlik, acik, kapaniyor, bitti
+var tablet: Tablet
+var hal := "menu"          # menu, hazirlik, acik, kapaniyor, bitti, gece
+var hiz := 1.0             # tablet açıkken dünya yavaşlar
+var calisan := {}          # ad -> Personel düğümü
+var acil: Array = []       # {sure, mal}
+var plan: Array = []       # bugünün müdavimleri {saat, tip}
+var _telas := false
 var zaman := 0.0
 var musteriler: Array[Musteri] = []
 var sira: Array[Musteri] = []
@@ -42,6 +48,9 @@ func _ready() -> void:
 	add_child(arayuz)
 	arayuz.kur(self)
 	kasa.kur(self)
+	tablet = Tablet.new()
+	tablet.main = self
+	add_child(tablet)
 	_gunluk_sifir()
 	arayuz.menu_ac()
 	if "selftest" in arg or "ekran" in arg:
@@ -60,72 +69,391 @@ func _gunluk_sifir() -> void:
 	gunluk = {"ciro": 0, "maliyet": 0, "musteri": 0, "kacan": 0, "hata": 0, "zarar": 0}
 
 
+## Müşteriler arası süre (sn): çeşit, dekor ve itibar arttıkça kısalır
+func ara() -> float:
+	var t := 15.5 - .20 * Durum.urunler.size() - .55 * Durum.dekor() - .025 * (Durum.itibar - 40)
+	if Durum.var_mi("pos"):
+		t -= .7
+	if Durum.var_mi("temassiz"):
+		t -= .4
+	return clampf(t, 6.5 if kasiyer_aktif() else 8.5, 17.0)
+
+
+func sepet_boyu() -> int:
+	return clampi(1 + int(ceil(Durum.urunler.size() / 5.0)), 2, 6)
+
+
 func hedef() -> int:
-	return 60000 + 8000 * (mini(Durum.gun, 25) - 1)
+	var w := 0.0
+	var t := 0.0
+	for u: String in Durum.urunler:
+		w += Veri.URUN[u]["w"]
+		t += float(Veri.URUN[u]["w"]) * int(Veri.URUN[u]["satis"])
+	var bek := Veri.GUN_SURE / ara() * (1 + sepet_boyu()) / 2.0 * t / maxf(1, w)
+	return int(bek * .62 / 5000) * 5000 + 5000
 
 
 func saat() -> float:
 	return minf(Veri.SAAT_KAPA, Veri.SAAT_AC + (Veri.SAAT_KAPA - Veri.SAAT_AC) * zaman / Veri.GUN_SURE)
 
 
+func kasiyer_aktif() -> bool:
+	return Durum.personel.has("kasiyer") and Durum.kasiyer_acik
+
+
 # ---------- gün akışı
+func basla() -> void:
+	if not Durum.hikaye:
+		arayuz.hikaye([
+			["Halil Dede'nin bakkalı", "Deden Halil bu bakkalı 1974'te kendi elleriyle kurdu. Elli yıl boyunca mahallenin ekmeği, çayı, derdi bu tezgâhtan geçti."],
+			["İnmiş bir kepenk", "Deden emekliye ayrılınca kepenk indi. Sıvalar döküldü, raflar boşaldı, mahalleli çarşıdaki markete alıştı."],
+			["Dedenden mektup", "“Evladım, anahtar artık sende. Elde bir raf, bir ekmek dolabı, biraz da mal var. Gerisi senin emeğin. Müşteriye güler yüz göster, hesabı doğru tut.”\n\nHalil Deden"],
+			["Yeni bir başlangıç", "Tezgâhtaki tablet dükkânın tek yeniliği: siparişi, geliştirmeyi ve personeli oradan yönetirsin. Haydi, bakkalı yeniden mahallenin kalbi yap."],
+		], func() -> void:
+			Durum.hikaye = true
+			Durum.kaydet()
+			sabah())
+	elif Durum.gece:
+		gece_basla()
+	else:
+		sabah()
+
+
 func sabah() -> void:
 	hal = "hazirlik"
+	Durum.gece = false
 	zaman = 0.0
+	_telas = false
 	_gunluk_sifir()
 	dukkan.saat(8.0)
+	_personel_diz()
 	raf.yenile()
-	for i in 20:
+	for i in Veri.GOZ:
 		dukkan.yuva_say(i)
+	_plan_yap()
+	arayuz.gezinme_yenile()
 	sahne("raf")
 	arayuz.ana_yer("Kepengi\nkaldır", false)
 	arayuz.ana.disabled = false
 
 
+func _plan_yap() -> void:
+	plan = []
+	for t: Dictionary in Veri.TIPLER:
+		if not t.has("saat") or rng.randf() > .9:
+			continue
+		var l: Array = (t["hep"] as Array).filter(func(u: String) -> bool: return Durum.urunler.has(u))
+		if not l.is_empty():
+			plan.append({"saat": float(t["saat"]) + rng.randf_range(-.15, .15), "tip": t, "liste": l})
+
+
 func ana_dugme() -> void:
 	if hal == "hazirlik":
 		hal = "acik"
+		Durum.gorulen["ac"] = true
 		Ses.cal("kepenk")
 		_dogum = 1.2
 		arayuz.ana.visible = false
 		sahne("kasa")
 		Durum.kaydet()
+	elif hal == "gece":
+		gunu_bitir()
 	elif kasa.hal == "okut":
 		kasa.odeme_al()
 
 
 func gun_sonu() -> void:
 	hal = "bitti"
+	tablet.kapat()
 	arayuz.ipucu("")
 	arayuz.el_goster(Vector3.INF, Vector3.INF)
-	var bos := raf.bekleyen("raf") + raf.bekleyen("dolap")
+	for m: Musteri in musteriler.duplicate():
+		if m is Personel:
+			musteri_gitti(m)
+	# yoldaki acil sipariş kapanışta teslim edilir
+	for a: Dictionary in acil:
+		_mal_gir(a["mal"])
+	acil.clear()
+	var bos := 0
+	for v: String in Dukkan.RAFLAR:
+		bos += raf.bekleyen(v)
+	# bayat ekmek: yarı fiyatına fırın geri alır
 	var bayat := 0
 	for u: String in ["ekmek", "simit"]:
 		var i := Durum.yuva_bul(u)
-		bayat += (int(Durum.yuvalar[i]["adet"]) + int(Durum.depo.get(u, 0))) * int(Veri.URUN[u]["alis"])
+		if i < 0:
+			continue
+		var n := int(Durum.yuvalar[i]["adet"]) + int(Durum.depo.get(u, 0))
+		bayat += n * int(Veri.URUN[u]["alis"]) / 2
 		Durum.yuvalar[i]["adet"] = 0
 		Durum.depo[u] = 0
-	# bayat ekmeğin %70'ini fırın geri alır
-	var bayat_tum := bayat
-	bayat = bayat * 3 / 10
-	Durum.para += bayat_tum - bayat
-	var kira := 6000 + 800 * (Durum.gun - 1)
-	Durum.para -= kira
-	var y := [int(gunluk["ciro"]) >= hedef(), int(gunluk["kacan"]) == 0, int(gunluk["hata"]) == 0 and bos == 0]
+	Durum.para += bayat
+	var kira := 4000 + 200 * (mini(Durum.gun, 30) - 1) + (9000 if Durum.var_mi("genislet") else 0)
+	var maaslar := 0
+	for p: String in Durum.personel:
+		maaslar += maas(p, Durum.seviye(p))
+	Durum.para -= kira + maaslar
+	var hd := hedef()
+	var y := [int(gunluk["ciro"]) >= hd, int(gunluk["kacan"]) == 0, int(gunluk["hata"]) == 0 and bos == 0]
 	for k: bool in y:
 		if k:
 			Durum.yildiz += 1
+	Durum.en_ciro = maxi(Durum.en_ciro, int(gunluk["ciro"]))
 	var s := gunluk.duplicate()
 	s["gun"] = Durum.gun
 	s["yildiz"] = y
 	s["kira"] = kira
+	s["maas"] = maaslar
 	s["zarar"] = int(gunluk["zarar"]) + bayat
-	s["kar"] = int(gunluk["ciro"]) - int(gunluk["maliyet"]) - kira - int(s["zarar"])
-	s["toptanci"] = Durum.toptanci()
-	Durum.gun += 1
+	s["kar"] = int(gunluk["ciro"]) - int(gunluk["maliyet"]) - kira - maaslar - int(s["zarar"])
+	# dükkân batmasın: para ve mal tükenirse dede destek olur
+	if Durum.para + Durum.mal_degeri() < 25000:
+		Durum.para += 40000
+		s["zarf"] = true
+	Durum.gece = true
 	Durum.kaydet()
 	Ses.cal("mutlu")
 	arayuz.gun_sonu(s)
+
+
+## Akşam: dükkân kapalı, raflara bakılır, yarının siparişi verilir
+func gece_basla() -> void:
+	hal = "gece"
+	zaman = Veri.GUN_SURE
+	dukkan.saat(20.6)
+	_personel_diz()
+	raf.yenile()
+	for i in Veri.GOZ:
+		dukkan.yuva_say(i)
+	arayuz.gezinme_yenile()
+	sahne("raf")
+	arayuz.ana_yer("Günü\nbitir", false)
+	arayuz.ana.disabled = false
+	if Durum.para < 0:
+		arayuz.bildir("Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak.", Arayuz.KIRMIZI, 6.0)
+
+
+func gunu_bitir() -> void:
+	tablet.kapat()
+	var n := 0
+	if Durum.personel.has("tedarikci"):
+		n = _oto_siparis()
+	if n > 0:
+		arayuz.bildir("Nuri Abi yarın için %d koli sipariş verdi." % n, Color("2c5f8a"))
+	var gelen := 0
+	for u: String in Durum.yolda:
+		gelen += int(Durum.yolda[u])
+	_mal_gir(Durum.yolda)
+	Durum.yolda = {}
+	Durum.gun += 1
+	Durum.gece = false
+	var h := _defter_sabah()
+	sabah()
+	Durum.kaydet()
+	Ses.cal("kapi")
+	arayuz.bildir("%d. gün. %s" % [Durum.gun, "Siparişler geldi: %d parça mal." % gelen if gelen > 0 else "Bu sabah gelen sipariş yok."], Color("2c8a55") if gelen > 0 else Color("6b4a34"))
+	for x: Array in h:
+		arayuz.bildir(x[0], x[1], 6.0)
+
+
+func _oto_siparis() -> int:
+	var n := 0
+	var sv := Durum.seviye("tedarikci")
+	# seviye arttıkça eksiği daha iyi kapatır
+	for tur in 3:
+		for u: String in Durum.urunler:
+			var ist := Durum.oneri(u, true)
+			if ist > 0 and (sv >= 3 or rng.randf() < .55 + .2 * sv):
+				var f := Veri.koli_fiyat(u, false)
+				if Durum.para - f >= 10000:
+					Durum.para -= f
+					Durum.yolda[u] = int(Durum.yolda.get(u, 0)) + Veri.koli(u)
+					n += 1
+	return n
+
+
+func _mal_gir(mal: Dictionary) -> void:
+	for u: String in mal:
+		Durum.depo[u] = int(Durum.depo.get(u, 0)) + int(mal[u])
+
+
+## Veresiye: güvenilir olan birkaç günde öder, olmayan ortadan kaybolabilir
+func _defter_sabah() -> Array:
+	var l := []
+	for k: String in Durum.defter:
+		var d: Dictionary = Durum.defter[k]
+		var b := int(d["borc"])
+		if b <= 0:
+			continue
+		var g := Durum.gun - int(d["gun"])
+		var gv := float(d["guven"])
+		if g >= 2 and rng.randf() < gv * .55:
+			Durum.para += b
+			d["borc"] = 0
+			d["odedi"] = int(d.get("odedi", 0)) + b
+			Durum.itibar = mini(100, Durum.itibar + 1)
+			l.append(["%s borcunu ödedi: +%s" % [k, Veri.tl(b)], Color("2c8a55")])
+		elif g >= 7 and rng.randf() < (1.0 - gv) * .5:
+			d["borc"] = 0
+			l.append(["%s ortalarda yok. %s yandı." % [k, Veri.tl(b)], Arayuz.KIRMIZI])
+	return l
+
+
+func deftere_yaz(m: Musteri, t: int) -> void:
+	var d: Dictionary = Durum.defter.get(m.ad, {"borc": 0, "gun": Durum.gun, "guven": m.tip["guven"], "odedi": 0})
+	if int(d["borc"]) == 0:
+		d["gun"] = Durum.gun
+	d["borc"] = int(d["borc"]) + t
+	Durum.defter[m.ad] = d
+	Durum.itibar = mini(100, Durum.itibar + 2)
+
+
+# ---------- tablet işlemleri
+func siparis(sepet: Dictionary, hizli: bool) -> bool:
+	var t := 0
+	var mal := {}
+	for u: String in sepet:
+		t += Veri.koli_fiyat(u, hizli) * int(sepet[u])
+		mal[u] = Veri.koli(u) * int(sepet[u])
+	if mal.is_empty() or t > Durum.para:
+		return false
+	Durum.para -= t
+	Durum.gorulen["siparis"] = true
+	if hizli and hal != "gece":
+		acil.append({"sure": Veri.ACIL_SURE, "mal": mal, "kurye": false})
+		arayuz.bildir("Acil sipariş yola çıktı, 10 saniyeye burada.", Color("e0701a"))
+	else:
+		for u: String in mal:
+			Durum.yolda[u] = int(Durum.yolda.get(u, 0)) + int(mal[u])
+		arayuz.bildir("Sipariş verildi, yarın sabah gelecek.", Color("2c8a55"))
+	Ses.cal("mutlu")
+	Durum.kaydet()
+	return true
+
+
+func _acil_isle(delta: float) -> void:
+	if acil.is_empty():
+		arayuz.kurye_p.visible = false
+		return
+	for a: Dictionary in acil.duplicate():
+		a["sure"] = float(a["sure"]) - delta
+		if not a["kurye"] and float(a["sure"]) < 5.2 and hal in ["acik", "kapaniyor"]:
+			a["kurye"] = true
+			var k := Personel.new()
+			k.main = self
+			add_child(k)
+			k.ise_basla("kurye", rng)
+			k.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+			musteriler.append(k)
+			Ses.cal("kapi")
+		if float(a["sure"]) <= 0.0:
+			_mal_gir(a["mal"])
+			acil.erase(a)
+			raf.yenile()
+			Ses.cal("koli")
+			arayuz.bildir("Acil sipariş geldi! Koliler raf sahnesinde.", Color("2c8a55"))
+	if not acil.is_empty():
+		arayuz.kurye_p.visible = true
+		arayuz.kurye_l.text = "Kurye %d sn" % int(ceil(maxf(0, float(acil[0]["sure"]))))
+
+
+func acil_geldi() -> void:
+	Ses.cal("birak")
+
+
+func gelistirme_al(k: String) -> bool:
+	var g: Dictionary = Veri.GELISTIRME[k]
+	if Durum.var_mi(k) or Durum.para < int(g["fiyat"]):
+		return false
+	Durum.para -= int(g["fiyat"])
+	Durum.gel[k] = true
+	if Diyalog.YENI.has(k):
+		Durum.gorulen["yeni"] = k
+	if k in Veri.DEKOR:
+		Durum.itibar = mini(100, Durum.itibar + 4)
+	Ses.cal("mutlu")
+	dukkan.yenile()
+	_personel_diz()
+	raf.yenile()
+	arayuz.gezinme_yenile()
+	arayuz.bildir(str(g["ad"]) + " hazır!", Color("2c8a55"))
+	Durum.kaydet()
+	return true
+
+
+func urun_al(u: String) -> bool:
+	var f: int = Veri.URUN[u]["lisans"]
+	if Durum.urunler.has(u) or Durum.para < f or not Durum.yerlestir(u):
+		return false
+	Durum.para -= f
+	Durum.urunler.append(u)
+	# tanıtım kolisi hediye
+	Durum.depo[u] = int(Durum.depo.get(u, 0)) + Veri.koli(u)
+	Ses.cal("mutlu")
+	for i in Veri.GOZ:
+		dukkan.yuva_kur(i)
+	dukkan.etiket_yaz()
+	raf.yenile()
+	arayuz.bildir("%s artık satışta. İlk koli toptancıdan hediye." % Veri.URUN[u]["ad"], Color("2c8a55"))
+	Durum.kaydet()
+	return true
+
+
+func maas(p: String, s: int) -> int:
+	return int(Veri.PERSONEL[p]["maas"]) * (100 + 15 * (s - 1)) / 100
+
+
+func egitim(p: String) -> int:
+	return int(Veri.PERSONEL[p]["fiyat"]) * (30 + 25 * Durum.seviye(p)) / 100
+
+
+func ise_al(p: String) -> bool:
+	var f: int = Veri.PERSONEL[p]["fiyat"]
+	if Durum.personel.has(p) or Durum.para < f:
+		return false
+	Durum.para -= f
+	Durum.personel[p] = 1
+	Ses.cal("mutlu")
+	_personel_diz()
+	arayuz.gezinme_yenile()
+	arayuz.bildir("%s işe başladı!" % Veri.PERSONEL[p]["ad"], Color("2c8a55"))
+	if dukkan.gorunum == "kasa":
+		dukkan._kamera_koy("kasa")
+	Durum.kaydet()
+	return true
+
+
+func egit(p: String) -> bool:
+	var f := egitim(p)
+	if Durum.para < f or Durum.seviye(p) >= Veri.MAX_SEVIYE:
+		return false
+	Durum.para -= f
+	Durum.personel[p] = Durum.seviye(p) + 1
+	Ses.cal("mutlu")
+	Durum.kaydet()
+	return true
+
+
+func _personel_diz() -> void:
+	for p: String in Durum.personel:
+		if not calisan.has(p):
+			var k := Personel.new()
+			k.main = self
+			add_child(k)
+			k.ise_basla(p, rng)
+			k.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+			calisan[p] = k
+
+
+func gorev_odul() -> void:
+	if Durum.gorev >= Veri.GOREV.size() or not Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]):
+		return
+	var g: Dictionary = Veri.GOREV[Durum.gorev]
+	Durum.para += int(g["odul"])
+	Durum.gorev += 1
+	Ses.cal("mutlu")
+	arayuz.bildir("Ödül: +%s" % Veri.tl(g["odul"]), Color("c98a12"))
+	Durum.kaydet()
 
 
 func sahne(v: String) -> void:
@@ -133,13 +461,18 @@ func sahne(v: String) -> void:
 		return
 	if v == "kasa" and kasa.hal == "nakit" and kasa.ustu > 0:
 		v = "odeme"
+	elif v == "kasa" and kasa.hal == "kart":
+		v = "kart"
 	_birak_hepsi()
 	dukkan.gec(v)
-	arayuz.sahne_isaret("kasa" if v == "odeme" else v)
+	arayuz.sahne_isaret("kasa" if v in ["odeme", "kart"] else v)
+	var rf := v in Dukkan.RAFLAR
 	for m in musteriler:
-		m.soluk(v in ["raf", "dolap"])
+		m.soluk(rf)
+	for p: String in calisan:
+		calisan[p].soluk(rf)
 	arayuz.nakit.visible = v == "odeme"
-	arayuz.posp.visible = v == "kasa" and kasa.hal == "kart"
+	arayuz.defterp.visible = v == "kasa" and kasa.hal == "defter"
 
 
 func _process(delta: float) -> void:
@@ -149,37 +482,67 @@ func _process(delta: float) -> void:
 	if _kayit > 5.0:
 		_kayit = 0.0
 		Durum.kaydet()
+	hiz = .2 if tablet.acik and hal in ["acik", "kapaniyor"] else 1.0
+	var d := delta * hiz
+	# acil sipariş gerçek zamanla gelir
+	if hal in ["hazirlik", "acik", "kapaniyor"]:
+		_acil_isle(delta)
+	for p: String in calisan:
+		calisan[p].ilerle(d if hal != "bitti" else 0.0)
 	if hal in ["acik", "kapaniyor"]:
-		zaman += delta
+		zaman += d
 		dukkan.saat(saat())
 		if hal == "acik":
-			_dogum -= delta
-			if _dogum <= 0.0 and musteriler.size() < 6 and sira.size() < 4:
+			_dogum -= d
+			var h := saat()
+			if not _telas and h >= 18.3:
+				_telas = true
+				arayuz.bildir("Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var." % (Durum.rafta("ekmek") + int(Durum.depo.get("ekmek", 0))), Color("b3261e"), 6.0)
+			var yer := _musteri_sayisi() < 7 and sira.size() < 4
+			if not plan.is_empty() and yer:
+				for x: Dictionary in plan:
+					if h >= float(x["saat"]):
+						plan.erase(x)
+						var mm := musteri_gelsin({"tip": x["tip"], "liste": x["liste"]})
+						mm.hergunku = true
+						_dogum = maxf(_dogum, 2.5)
+						break
+			if _dogum <= 0.0 and yer:
 				musteri_gelsin()
-				var h := saat()
-				var ara := lerpf(17.0, 8.5, clampf((Durum.gun - 1) / 14.0, 0, 1))
-				if h > 18.6 and h < 20.2:
-					ara *= .6
-				_dogum = ara * rng.randf_range(.75, 1.25)
+				var a := ara()
+				if h > 18.4 and h < 20.2:
+					a *= .6
+				_dogum = a * rng.randf_range(.75, 1.25)
 			if saat() >= Veri.SAAT_KAPA:
 				hal = "kapaniyor"
 		for m: Musteri in musteriler.duplicate():
-			m.ilerle(delta)
-		_sira_isle(delta)
-		if hal == "kapaniyor" and musteriler.is_empty() and kasa.hal == "bos":
+			m.ilerle(d)
+		_sira_isle(d)
+		if hal == "kapaniyor" and _musteri_sayisi() == 0 and kasa.hal == "bos":
 			gun_sonu()
 			return
 	_arayuz_isle()
 
 
+func _musteri_sayisi() -> int:
+	var n := 0
+	for m in musteriler:
+		if not m is Personel:
+			n += 1
+	return n
+
+
 func _arayuz_isle() -> void:
-	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], hedef(), hal != "hazirlik")
+	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], hedef(), hal in ["acik", "kapaniyor"])
 	var v := dukkan.gorunum
-	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in ["raf", "dolap"] else 0)
-	arayuz.rozet_yaz("raf", raf.bekleyen("raf"))
-	arayuz.rozet_yaz("dolap", raf.bekleyen("dolap"))
+	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in Dukkan.RAFLAR else 0)
+	for x: String in Dukkan.RAFLAR:
+		arayuz.rozet_yaz(x, raf.bekleyen(x))
+	arayuz.gorev_yaz()
+	arayuz.rozet_yaz("tablet", 1 if Durum.gorev < Veri.GOREV.size() and Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]) else 0)
+	arayuz.kasiyer_b.visible = Durum.personel.has("kasiyer") and v == "kasa"
 	if hal in ["acik", "kapaniyor"]:
-		var g := kasa.hal == "okut" and kasa.kalan() == 0 and v == "kasa"
+		var g := kasa.hal == "okut" and kasa.kalan() == 0 and v == "kasa" and not kasiyer_aktif()
 		if g and not arayuz.ana.visible:
 			arayuz.ana_yer("Ödemeyi al", true)
 		arayuz.ana.visible = g
@@ -191,20 +554,31 @@ func _ipucu() -> void:
 	var t := ""
 	var a := Vector3.INF
 	var b := Vector3.INF
-	if hal == "hazirlik":
-		if v in ["raf", "dolap"]:
+	var g := Durum.gorulen
+	if hal == "gece":
+		if Durum.yolda.is_empty():
+			t = "Eksiklere bak, tabletten yarının siparişini ver."
+			if not g.has("siparis"):
+				arayuz.gez["tablet"].modulate = Color(1, 1, 1, .7 + .3 * sin(Time.get_ticks_msec() * .008))
+		else:
+			t = "Sipariş yolda. Hazırsan günü bitir."
+			arayuz.gez["tablet"].modulate = Color.WHITE
+	elif hal == "hazirlik":
+		if v in Dukkan.RAFLAR:
 			var k := _ilk_koli(v)
 			if k.is_empty():
-				t = "Raflar dolu. Dolaba da bak, sonra kepengi kaldır." if v == "raf" else "Dolap dolu. Hazırsan kepengi kaldır."
+				t = "Burası tamam. Ekmeği de diz, sonra kepengi kaldır." if v == "raf" and raf.bekleyen("dolap") > 0 else "Hazırsan kepengi kaldır."
 			else:
 				t = "Koliye dokunup aç, ürünü parlayan göze sürükle."
-				if not Durum.gorulen.has("raf") and raf.tut.is_empty():
+				if not g.has("raf") and raf.tut.is_empty():
 					a = (k["kok"] as Node3D).global_position + Vector3(0, .2, 0)
 					b = dukkan.yuva_yeri(Durum.yuva_bul(k["u"])).origin + Vector3(0, .2, 0)
-	elif v in ["kasa", "odeme"]:
-		if kasa.hal == "okut":
+	elif v in ["kasa", "odeme", "kart"]:
+		if kasiyer_aktif() and kasa.hal in ["okut", "oto"]:
+			t = ""
+		elif kasa.hal == "okut":
 			if kasa.kalan() > 0:
-				if not Durum.gorulen.has("okut") and kasa.tut.is_empty():
+				if not g.has("okut") and kasa.tut.is_empty():
 					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır."
 					for e in kasa.esya:
 						if not e["okundu"]:
@@ -215,15 +589,25 @@ func _ipucu() -> void:
 					t = "Ağır ürün: iki parmakla daha kolay kalkar."
 			elif kasa.m and kasa.m.poset_ister and not kasa.poset:
 				t = "Poşet istiyor: poşetliğe dokun (+0,25 TL)."
-				if not Durum.gorulen.has("poset"):
+				if not g.has("poset"):
 					a = Kasa.POSETLIK + Vector3(0, .25, 0)
 					b = a + Vector3(0, .02, 0)
-		elif kasa.hal == "nakit" and kasa.ustu > 0 and not Durum.gorulen.has("nakit"):
-			t = "Çekmecedeki paralara dokun, üstünü tamamla."
-		elif kasa.hal == "kart" and not Durum.gorulen.has("kart"):
-			t = "Tutarı kuruşuyla yaz ve onayla."
+		elif kasa.hal == "nakit" and kasa.ustu > 0:
+			if not g.has("nakit"):
+				t = "Verilenden toplamı çıkar, üstünü çekmeceden ver."
+			elif not Durum.var_mi("ustu") and int(g.get("ustu_ip", 0)) < 1:
+				t = "Göstergeyi tabletten alırsan üstünü kasa yazar."
+		elif kasa.hal == "kart" and kasa.tut.is_empty():
+			if kasa.kart_h == "cek" and not g.has("kart"):
+				t = "Kartı tut, yandaki yuvadan aşağı çek."
+				a = Kasa.KART_EV + Vector3(-.15, .1, 0)
+				b = Vector3(Kasa.YUVA_X, 1.08, .40)
+			elif kasa.kart_h == "temas" and not g.has("temas"):
+				t = "Kartı cihazın ekranına yaklaştırıp tut."
+				a = Kasa.KART_EV
+				b = Kasa.KP + Vector3(0, .12, -.19)
 	elif kasadaki or not sira.is_empty():
-		t = "Kasada müşteri bekliyor!"
+		t = "Kasada müşteri bekliyor!" if not kasiyer_aktif() else ""
 	arayuz.ipucu(t)
 	arayuz.el_goster(a, b)
 
@@ -237,11 +621,18 @@ func _ilk_koli(v: String) -> Dictionary:
 
 # ---------- müşteriler
 func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
-	var i := rng.randi() % Veri.TIPLER.size()
-	if i == _son_tip:
-		i = (i + 1) % Veri.TIPLER.size()
-	_son_tip = i
-	var t: Dictionary = Veri.TIPLER[i] if zorla.is_empty() else zorla["tip"]
+	var t: Dictionary
+	if zorla.is_empty():
+		var i := _son_tip
+		for dene in 12:
+			i = rng.randi() % Veri.TIPLER.size()
+			# müdavimler kendi saatinde gelir; aynı kişi içerideyken tekrar gelmez
+			if i != _son_tip and not (Veri.TIPLER[i].has("saat") and rng.randf() < .75) and not musteriler.any(func(x: Musteri) -> bool: return x.tip.get("model", "") == Veri.TIPLER[i]["model"]):
+				break
+		_son_tip = i
+		t = Veri.TIPLER[i]
+	else:
+		t = zorla["tip"]
 	var m := Musteri.new()
 	m.main = self
 	add_child(m)
@@ -249,14 +640,16 @@ func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
 	if zorla.has("liste"):
 		m.liste.assign(zorla["liste"])
 	else:
-		var n := rng.randi_range(1, clampi(2 + Durum.gun / 2, 2, 6))
+		var n := rng.randi_range(1, sepet_boyu())
 		if t.get("cocuk", false):
 			n = mini(n, 2)
 		for k in n:
 			m.liste.append(_urun_sec(t, m.liste))
-	m.kartla = zorla.get("kart", rng.randf() < float(t["kart"]) * .8)
-	m.poset_ister = zorla.get("poset", rng.randf() < float(t["poset"]))
-	m.soluk(dukkan.gorunum in ["raf", "dolap"])
+	m.kartla = zorla.get("kart", rng.randf() < float(t["kart"]) * .85)
+	m.telefonla = zorla.get("telefon", m.kartla and t["model"] in ["mert", "selin", "derya", "burak", "kemal", "ayse"] and rng.randf() < .5)
+	m.poset_ister = zorla.get("poset", rng.randf() < float(t["poset"]) * (.35 if Durum.gun < 3 else 1.0))
+	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and rng.randf() < float(t["defter"]) * .55)
+	m.soluk(dukkan.gorunum in Dukkan.RAFLAR)
 	musteriler.append(m)
 	m.basla()
 	Ses.cal("kapi")
@@ -269,12 +662,14 @@ func _urun_sec(t: Dictionary, var_olan: Array) -> String:
 	var aksam := saat() > 18.5
 	for i in Durum.yuvalar.size():
 		var u: String = Durum.yuvalar[i]["urun"]
+		if u == "":
+			continue
 		var w: float = Veri.URUN[u]["w"]
-		if i < 18:
-			var kat := (i % 6) / 2
+		if Veri.birim(i)["yer"] != "ekmek":
+			var kat := ((i - Veri.birim_bas(Veri.birim(i)["ad"])) % 6) / 2
 			w *= [1.3, 1.0, .8][kat]   # göz hizası daha çok satar
 		if u == "ekmek" and aksam:
-			w *= 1.8
+			w *= 3.0
 		if t.get("cocuk", false) and not u in ["cips", "gazoz", "cikolata", "gofret", "ekmek", "cekirdek"]:
 			w = 0.0
 		if var_olan.has(u) and u != "ekmek":
@@ -309,10 +704,9 @@ func _sira_isle(delta: float) -> void:
 		_sira_diz()
 	if kasadaki and kasa.hal == "bos" and kasadaki.vardi():
 		kasa.baslat(kasadaki)
-		var s: String = kasadaki.tip["soz"][rng.randi() % kasadaki.tip["soz"].size()]
-		arayuz.soyle(kasadaki, s)
+		arayuz.soyle(kasadaki, Diyalog.selam(kasadaki, saat()))
 		if kasadaki.poset_ister:
-			arayuz.balon[kasadaki]["kalici"] = "Bir de poşet alayım."
+			arayuz.balon[kasadaki]["kalici"] = Diyalog.sec("poset", Diyalog.POSET)
 	for m: Musteri in sira.duplicate():
 		arayuz._balon(m)
 		m.sabir -= delta / m.sabir_sure
@@ -333,19 +727,19 @@ func m_sure(m: Musteri) -> float:
 	return m.sabir_sure * 1.6
 
 
-func musteri_kacti(m: Musteri, soz: String = "") -> void:
+func musteri_kacti(m: Musteri, soz: String = "", _bos: bool = false) -> void:
 	gunluk["kacan"] += 1
 	Durum.itibar = maxi(0, Durum.itibar - 2)
 	for u in m.sepet:
-		var y: Dictionary = Durum.yuvalar[Durum.yuva_bul(u)]
-		if int(y["adet"]) < Veri.kapasite(u):
+		if Durum.rafta(u) < Veri.kapasite(u):
+			var y: Dictionary = Durum.yuvalar[Durum.yuva_bul(u)]
 			y["adet"] = int(y["adet"]) + 1
 			dukkan.yuva_say(Durum.yuva_bul(u))
 		else:
 			Durum.depo[u] = int(Durum.depo.get(u, 0)) + 1
 	m.sepet.clear()
 	m.sepeti_bosalt()
-	arayuz.soyle(m, soz if soz != "" else Veri.KIZGIN[rng.randi() % Veri.KIZGIN.size()], true)
+	arayuz.soyle(m, soz if soz != "" else Diyalog.sec("kizgin", Diyalog.KIZGIN), true)
 	Ses.cal("hata")
 	m.cik(false)
 
@@ -357,7 +751,7 @@ func musteri_gitti(m: Musteri) -> void:
 
 
 func urun_yok(m: Musteri, u: String) -> void:
-	arayuz.soyle(m, "%s kalmamış!" % Veri.URUN[u]["ad"], true)
+	arayuz.soyle(m, Diyalog.sec("yok", Diyalog.YOK) % Veri.URUN[u]["ad"], true)
 
 
 func raftan_alindi(_u: String) -> void:
@@ -380,12 +774,18 @@ func zarar(k: int, _neden: String) -> void:
 	gunluk["zarar"] += k
 
 
-func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool) -> void:
+func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = false) -> void:
 	kasadaki = null
-	Durum.gorulen["kart" if m.kartla else "nakit"] = true
-	if m.poset_ister:
-		Durum.gorulen["poset"] = true
-	Durum.para += net
+	if not kasiyer_aktif():
+		if m.kartla:
+			Durum.gorulen["temas" if Durum.var_mi("temassiz") else "kart"] = true
+		elif not veresiye and kasa.ustu > 0:
+			Durum.gorulen["ustu_ip"] = int(Durum.gorulen.get("ustu_ip", -1)) + 1
+			Durum.gorulen["nakit"] = true
+		if m.poset_ister:
+			Durum.gorulen["poset"] = true
+	if not veresiye:
+		Durum.para += net
 	gunluk["ciro"] += net + kayip
 	gunluk["zarar"] += kayip
 	gunluk["musteri"] += 1
@@ -393,11 +793,18 @@ func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool) -> void:
 		gunluk["maliyet"] += int(Veri.URUN[u]["alis"])
 	if hata:
 		gunluk["hata"] += 1
-	else:
+	elif rng.randf() < .5:
 		Durum.itibar = mini(100, Durum.itibar + 1)
 	arayuz.balon[m]["kalici"] = ""
-	arayuz.soyle(m, Veri.MUTLU[rng.randi() % Veri.MUTLU.size()])
-	arayuz.ucan("+" + Veri.tl(net), Color("9dffb0"), m.kafa() + Vector3(.5, -.1, 0))
+	if not veresiye:
+		arayuz.soyle(m, Diyalog.sec("tesekkur", Diyalog.TESEKKUR))
+	arayuz.ucan(("Deftere " if veresiye else "+") + Veri.tl(net), Color("ffd27a") if veresiye else Color("9dffb0"), m.kafa() + Vector3(.5, -.1, 0))
+	# hızlı ve hatasız hizmete bahşiş: müdavimler ve turistler
+	if not hata and not veresiye and m.sabir > .55 and (m.hergunku or m.tip.get("bahsis", false)):
+		var b := 100 * (rng.randi_range(2, 6) + net / 4000)
+		Durum.para += b
+		gunluk["ciro"] += b
+		arayuz.ucan("Bahşiş +" + Veri.tl(b), Color("ffe27a"), m.kafa() + Vector3(-.6, .1, 0))
 	Ses.cal("mutlu")
 	m.cik(true)
 
@@ -408,8 +815,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e.pressed:
 			_parmaklar[e.index] = e.position
 			kasa.parmak = _parmaklar.size()
-			if e.index == 0 and hal in ["hazirlik", "acik", "kapaniyor"] and not arayuz.ustunde(e.position):
-				if dukkan.gorunum in ["kasa", "odeme"]:
+			if e.index == 0 and hal in ["hazirlik", "acik", "kapaniyor", "gece"] and not arayuz.ustunde(e.position):
+				if dukkan.gorunum in ["kasa", "odeme", "kart"]:
 					kasa.dokun(e.position)
 				else:
 					raf.dokun(e.position)

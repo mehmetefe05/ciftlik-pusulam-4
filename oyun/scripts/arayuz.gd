@@ -26,10 +26,14 @@ var ana: Button
 var nakit: PanelContainer
 var n_l := {}
 var ver_b: Button
-var posp: PanelContainer
-var pos_l: Label
-var pos_t: Label
-var pos_v := 0
+var defterp: PanelContainer
+var defter_l: Label
+var gorev_p: PanelContainer
+var gorev_l: Label
+var kurye_p: PanelContainer
+var kurye_l: Label
+var kasiyer_b: Button
+var _bildir_v: VBoxContainer
 var son: Control
 var menu: Control
 var ayar_p: Control
@@ -114,7 +118,7 @@ func kur(mn: Node) -> void:
 	_ust()
 	_gezinme()
 	_nakit()
-	_pos()
+	_defter()
 	el = TextureRect.new()
 	el.texture = load("res://tex/ik_el.png")
 	el.size = Vector2(118, 118)
@@ -216,17 +220,19 @@ func _cubuk(c: Color) -> StyleBoxFlat:
 
 func _gezinme() -> void:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 16)
+	v.add_theme_constant_override("separation", 13)
 	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	v.offset_top = 40
+	v.offset_bottom = 40
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(v)
-	for x: Array in [["kasa", "Kasa"], ["raf", "Raflar"], ["dolap", "Dolap"]]:
-		var b := dugme(x[1], 25, Color("6b4a34"), func() -> void: main.sahne(x[0]), x[0])
+	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["tablet", "Tablet", "tablet"]]:
+		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: main.sahne(x[0]) if x[0] != "tablet" else main.tablet.ac(""), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.add_theme_constant_override("icon_max_width", 58)
-		b.custom_minimum_size = Vector2(140, 126)
+		b.add_theme_constant_override("icon_max_width", 52)
+		b.custom_minimum_size = Vector2(140, 114)
 		v.add_child(b)
 		gez[x[0]] = b
 		_paneller.append(b)
@@ -238,6 +244,37 @@ func _gezinme() -> void:
 		r.visible = false
 		b.add_child(r)
 		rozet[x[0]] = r
+	kasiyer_b = dugme("", 27, Color("6b4a34"), func() -> void:
+		Durum.kasiyer_acik = not Durum.kasiyer_acik
+		gezinme_yenile(), "kisi")
+	kasiyer_b.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	kasiyer_b.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	kasiyer_b.offset_left = 190
+	kasiyer_b.visible = false
+	kok.add_child(kasiyer_b)
+	_paneller.append(kasiyer_b)
+	gorev_p = PanelContainer.new()
+	gorev_p.add_theme_stylebox_override("panel", stil(Color(1, .96, .86, .94), 22, Color("e0b65a"), 3, 16))
+	gorev_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gorev_p.position = Vector2(0, 82)
+	gorev_l = yazi("", 23, KOYU, 700)
+	gorev_p.add_child(gorev_l)
+	kok.add_child(gorev_p)
+	kurye_p = PanelContainer.new()
+	kurye_p.add_theme_stylebox_override("panel", stil(Color("f07d1a"), 22, Color.WHITE, 3, 18))
+	kurye_p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kurye_p.position = Vector2(0, 140)
+	kurye_l = yazi("", 27, Color.WHITE, 800)
+	kurye_p.add_child(kurye_l)
+	kurye_p.visible = false
+	kok.add_child(kurye_p)
+	_bildir_v = VBoxContainer.new()
+	_bildir_v.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_bildir_v.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_bildir_v.offset_top = 96
+	_bildir_v.add_theme_constant_override("separation", 8)
+	_bildir_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kok.add_child(_bildir_v)
 	ana = dugme("", 40, YESIL, func() -> void: main.ana_dugme())
 	ana.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	ana.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -245,6 +282,46 @@ func _gezinme() -> void:
 	ana.visible = false
 	kok.add_child(ana)
 	_paneller.append(ana)
+
+
+func gezinme_yenile() -> void:
+	gez["raf2"].visible = Durum.var_mi("genislet")
+	gez["dolap2"].visible = Durum.var_mi("genislet")
+	(gez["dolap"] as Button).text = "Dolap" if Durum.var_mi("dolap1") else "Ekmek"
+	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı Elif'e bırak"
+
+
+func gorev_yaz() -> void:
+	if Durum.gorev >= Veri.GOREV.size():
+		gorev_p.visible = false
+		return
+	var g: Dictionary = Veri.GOREV[Durum.gorev]
+	var bit := Durum.gorev_bitti(g["id"])
+	var t := ("Görev tamam! Ödül tablette: %s" % Veri.tl(g["odul"])) if bit else "Görev: " + str(g["ad"])
+	if gorev_l.text != t:
+		gorev_l.text = t
+		gorev_l.add_theme_color_override("font_color", YESIL if bit else KOYU)
+		gorev_p.reset_size()
+
+
+## Üst ortada birkaç saniye duran haber
+func bildir(t: String, c: Color = Color("2b1d15"), sure: float = 4.5) -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", stil(c, 24, Color(1, 1, 1, .35), 2, 26))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	p.add_child(yazi(t, 28, Color("fff6e3"), 700))
+	_bildir_v.add_child(p)
+	while _bildir_v.get_child_count() > 4:
+		var e := _bildir_v.get_child(0)
+		e.queue_free()
+		break
+	p.modulate.a = 0
+	var tw := p.create_tween()
+	tw.tween_property(p, "modulate:a", 1.0, .25)
+	tw.tween_interval(sure)
+	tw.tween_property(p, "modulate:a", 0.0, .4)
+	tw.tween_callback(p.queue_free)
 
 
 func _panel_sag(g: float) -> PanelContainer:
@@ -292,74 +369,57 @@ func _nakit() -> void:
 func nakit_ac(t: int, v: int, u: int) -> void:
 	n_l["t"].text = Veri.tl(t)
 	n_l["v"].text = Veri.tl(v)
-	n_l["u"].text = Veri.tl(u)
+	n_l["u"].text = Veri.tl(u) if Durum.var_mi("ustu") else "Sen hesapla"
+	n_l["u"].add_theme_font_size_override("font_size", 60 if Durum.var_mi("ustu") else 40)
 	nakit.visible = true
 	nakit_yaz(0, u)
 
 
 func nakit_yaz(t: int, u: int) -> void:
 	n_l["k"].text = Veri.tl(t)
-	n_l["k"].add_theme_color_override("font_color", YESIL if t == u else (KIRMIZI if t > u else KOYU))
-	ver_b.modulate = Color.WHITE if t == u else Color(1, 1, 1, .6)
+	var g := Durum.var_mi("ustu")
+	n_l["k"].add_theme_color_override("font_color", KOYU if not g else (YESIL if t == u else (KIRMIZI if t > u else KOYU)))
+	ver_b.modulate = Color.WHITE if t == u or not g else Color(1, 1, 1, .6)
 
 
-func _pos() -> void:
-	posp = _panel_sag(430)
-	posp.add_theme_stylebox_override("panel", stil(Color("23344a"), 34, Color("16222f"), 6, 28))
+func _defter() -> void:
+	defterp = _panel_sag(440)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	posp.add_child(v)
-	pos_t = yazi("", 30, Color("b7cbe0"), 700)
-	v.add_child(pos_t)
-	var e := PanelContainer.new()
-	e.add_theme_stylebox_override("panel", stil(Color("cfe8c6"), 14, Color("0c131a"), 4, 18))
-	pos_l = yazi("0,00 TL", 52, Color("16301c"), 900)
-	pos_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	e.add_child(pos_l)
-	v.add_child(e)
-	var g := GridContainer.new()
-	g.columns = 3
-	g.add_theme_constant_override("h_separation", 10)
-	g.add_theme_constant_override("v_separation", 10)
-	v.add_child(g)
-	for t: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Sil", "0", "00"]:
-		var b := dugme(t, 38 if t != "Sil" else 30, Color("48617d") if t != "Sil" else Color("b5482f"), func() -> void: pos_tus(t))
-		b.custom_minimum_size = Vector2(132, 82)
-		b.name = "tus" + t
-		g.add_child(b)
-	var o := dugme("Onayla", 40, YESIL, func() -> void: main.kasa.pos_onay(pos_v))
-	o.custom_minimum_size.y = 92
-	o.name = "onay"
-	v.add_child(o)
+	v.add_theme_constant_override("separation", 14)
+	defterp.add_child(v)
+	v.add_child(yazi("Veresiye", 38, KIRMIZI, 900))
+	defter_l = yazi("", 28, KOYU, 700)
+	defter_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	defter_l.custom_minimum_size.x = 380
+	v.add_child(defter_l)
+	var a := dugme("Deftere yaz", 36, YESIL, func() -> void: main.kasa.defter_cevap(true))
+	a.name = "defter_evet"
+	a.custom_minimum_size.y = 92
+	v.add_child(a)
+	var b := dugme("Peşin olsun", 32, Color("6b4a34"), func() -> void: main.kasa.defter_cevap(false))
+	b.name = "defter_hayir"
+	b.custom_minimum_size.y = 80
+	v.add_child(b)
 
 
-func pos_ac(t: int) -> void:
-	pos_v = 0
-	pos_t.text = "Kartla ödeme: %s yaz" % Veri.tl(t)
-	posp.visible = true
-	_pos_yaz()
+func defter_sor(m: Musteri, t: int) -> void:
+	var eski := int(Durum.defter.get(m.ad, {"borc": 0})["borc"])
+	defter_l.text = "%s %s tutarı deftere yazdırmak istiyor.%s" % [m.ad, Veri.tl(t), " Zaten %s borcu var." % Veri.tl(eski) if eski > 0 else ""]
+	defterp.visible = true
 
 
-func pos_tus(t: String) -> void:
-	if t == "Sil":
-		pos_v = pos_v / 10
-	elif pos_v < 1000000:
-		pos_v = pos_v * (100 if t == "00" else 10) + int(t)
-	_pos_yaz()
-
-
-func _pos_yaz() -> void:
-	pos_l.text = "%d,%02d TL" % [pos_v / 100, pos_v % 100]
+func defter_kapat() -> void:
+	defterp.visible = false
 
 
 func odeme_kapat() -> void:
 	nakit.visible = false
-	posp.visible = false
+	defterp.visible = false
 
 
 # ---------- bilgi
 func bilgi(gun: int, h: float, para: int, ciro: int, hedef: int, acik: bool) -> void:
-	l_gun.text = "Gün %d   %02d:%02d" % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else "Gün %d   Hazırlık" % gun
+	l_gun.text = "Gün %d   %02d:%02d" % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else "Gün %d   %s" % [gun, "Akşam" if Durum.gece else "Hazırlık"]
 	l_para.text = Veri.tl(para)
 	l_hedef.text = "%s / %s" % [Veri.tl(ciro - ciro % 100).trim_suffix(" TL"), Veri.tl(hedef)]
 	b_hedef.max_value = hedef
@@ -422,7 +482,7 @@ func _balon(m: Musteri) -> Dictionary:
 	v.add_theme_constant_override("separation", 3)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(v)
-	var ad := yazi(m.tip["ad"], 22, GRI, 800)
+	var ad := yazi(m.ad, 22, GRI, 800)
 	ad.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ad)
 	var l := yazi("", 29, KOYU, 700)
@@ -477,7 +537,7 @@ func _process(delta: float) -> void:
 		var kasada: bool = m.hal == "kasa"
 		var konus: bool = b["t"] > 0.0 or (kasada and b["kalici"] != "")
 		var sirada: bool = m.hal in ["sira", "kasa"]
-		var gor: bool = main.dukkan.gorunum in ["kasa", "odeme"] and (konus or sirada) and not c.is_position_behind(m.kafa()) and not _perde()
+		var gor: bool = main.dukkan.gorunum in ["kasa", "odeme", "kart"] and (konus or sirada) and not c.is_position_behind(m.kafa()) and not _perde()
 		p.visible = gor
 		if not gor:
 			continue
@@ -489,7 +549,7 @@ func _process(delta: float) -> void:
 		p.reset_size()
 		var q := c.unproject_position(m.kafa())
 		var y := q.y - p.size.y - 6
-		p.position = Vector2(clampf(q.x - p.size.x / 2, 190, ekran.x - p.size.x - (500 if nakit.visible or posp.visible else 24)), clampf(y, 108, ekran.y - p.size.y - 20))
+		p.position = Vector2(clampf(q.x - p.size.x / 2, 190, ekran.x - p.size.x - (500 if nakit.visible or defterp.visible else 24)), clampf(y, 108, ekran.y - p.size.y - 20))
 		var rc := Rect2(p.position, p.size).grow(6)
 		if dolu_yer.any(func(o: Rect2) -> bool: return o.intersects(rc)):
 			p.visible = false
@@ -508,7 +568,7 @@ func _process(delta: float) -> void:
 
 
 func _perde() -> bool:
-	return (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p))
+	return (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p)) or (main.tablet != null and main.tablet.acik)
 
 
 ## Dokunuş bir panelin/düğmenin üstünde mi?
@@ -577,19 +637,20 @@ func gun_sonu(s: Dictionary) -> void:
 		var tw := create_tween()
 		tw.tween_interval(.25 + i * .28)
 		tw.tween_property(t, "scale", Vector2.ONE, .3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	for x: Array in [["Satış (%d müşteri)" % s["musteri"], s["ciro"], YESIL], ["Satılan malın alışı", -s["maliyet"], KOYU], ["Kira ve elektrik", -s["kira"], KOYU], ["Bayat ekmek ve kayıp", -s["zarar"], KOYU]]:
-		_satir(v, x[0], 34, x[2]).text = Veri.tl(x[1])
+	for x: Array in [["Satış (%d müşteri)" % s["musteri"], s["ciro"], YESIL], ["Satılan malın alışı", -s["maliyet"], KOYU], ["Kira ve elektrik", -s["kira"], KOYU], ["Personel maaşı", -s["maas"], KOYU], ["Bayat ekmek ve kayıp", -s["zarar"], KOYU]]:
+		if x[1] != 0 or x[0].begins_with("Satış"):
+			_satir(v, x[0], 34, x[2]).text = Veri.tl(x[1])
 	v.add_child(HSeparator.new())
 	var kar: int = s["kar"]
 	_satir(v, "Günün kârı", 44, YESIL if kar >= 0 else KIRMIZI, 900).text = Veri.tl(kar)
-	var n := yazi("Toptancı yarının mallarını getirdi: %s ödendi. Kasada %s var." % [Veri.tl(s["toptanci"]), Veri.tl(Durum.para)], 24, GRI.darkened(.2), 600)
+	var n := yazi("Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin." % [Veri.tl(Durum.para), ", defterde %s alacak" % Veri.tl(Durum.borc_toplam()) if Durum.borc_toplam() > 0 else ""], 24, GRI.darkened(.2), 600)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(n)
-	var d := dugme("Yarına hazırlan", 40, YESIL, func() -> void:
+	var d := dugme("Raflara bak, sipariş ver", 40, YESIL, func() -> void:
 		son.queue_free()
 		son = null
 		kok.visible = true
-		main.sabah())
+		main.gece_basla())
 	d.name = "devam"
 	d.custom_minimum_size.y = 100
 	v.add_child(d)
@@ -616,7 +677,7 @@ func menu_ac() -> void:
 		menu.queue_free()
 		menu = null
 		kok.visible = true
-		main.sabah())
+		main.basla())
 	o.name = "oyna"
 	o.custom_minimum_size.y = 118
 	v.add_child(o)
@@ -671,3 +732,55 @@ func ayar_ac() -> void:
 	d.name = "devam"
 	d.custom_minimum_size.y = 96
 	v.add_child(d)
+
+
+# ---------- hikâye
+func hikaye(sayfalar: Array, bitince: Callable) -> void:
+	son = _karart(.62)
+	kok.visible = false
+	var k := son
+	var h := HBoxContainer.new()
+	h.set_anchors_preset(Control.PRESET_CENTER)
+	h.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	h.grow_vertical = Control.GROW_DIRECTION_BOTH
+	h.add_theme_constant_override("separation", 46)
+	k.add_child(h)
+	var f := TextureRect.new()
+	f.texture = load("res://tex/foto_dede.png")
+	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	f.custom_minimum_size = Vector2(420, 525)
+	h.add_child(f)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", stil(Color("f7ebcb"), 18, Color("c9a769"), 5, 50))
+	p.custom_minimum_size = Vector2(900, 525)
+	h.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 24)
+	p.add_child(v)
+	var b := yazi("", 46, KIRMIZI, 900)
+	v.add_child(b)
+	var l := yazi("", 34, KOYU, 600)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 780
+	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(l)
+	var no := [0]
+	var yaz := func() -> void:
+		b.text = sayfalar[no[0]][0]
+		l.text = sayfalar[no[0]][1]
+		l.visible_ratio = 0.0
+		l.create_tween().tween_property(l, "visible_ratio", 1.0, 1.4)
+	var d := dugme("Devam", 38, YESIL, func() -> void:
+		no[0] += 1
+		if no[0] >= sayfalar.size():
+			son.queue_free()
+			son = null
+			kok.visible = true
+			bitince.call()
+		else:
+			yaz.call())
+	d.name = "hikaye_devam"
+	d.custom_minimum_size.y = 92
+	v.add_child(d)
+	yaz.call()

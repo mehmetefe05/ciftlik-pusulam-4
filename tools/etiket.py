@@ -22,6 +22,18 @@ R = {
 "damla": '<path d="M50 10Q78 48 78 64A28 28 0 0 1 22 64Q22 48 50 10Z" fill="#1473c4"/><path d="M36 60a14 14 0 0 0 12 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
 "dag": '<path d="M2 84L34 26L52 56L66 36L98 84Z" fill="#0c5aa6"/><path d="M34 26L46 46L38 52L32 44L24 48Z" fill="#fff"/><path d="M66 36L76 52L68 54L62 48L58 49Z" fill="#fff"/><path d="M0 88q12-8 25 0t25 0 25 0 25 0" stroke="#38a3e8" stroke-width="5" fill="none"/>',
 "kase": '<path d="M12 46H88Q84 86 50 86T12 46Z" fill="#2a7fd0"/><path d="M14 46Q30 28 50 34T86 46Z" fill="#fff" stroke="#d5e4f2"/><path d="M50 34q-4-14 8-18q-2 8 4 12" fill="#fff" stroke="#d5e4f2" stroke-width="2"/>',
+"mercimek": ''.join(f'<ellipse cx="{50+((i*41)%66-33)}" cy="{62+((i*29)%40-20)}" rx="9" ry="6.5" transform="rotate({i*37} {50+((i*41)%66-33)} {62+((i*29)%40-20)})" fill="{"#f08a2c" if i%3 else "#d9601a"}" stroke="#b84c12"/>' for i in range(34)),
+"petek": ''.join(f'<path d="M{x} {y-15}l13 7.5v15l-13 7.5l-13-7.5v-15z" fill="{c}" stroke="#a8620c" stroke-width="3"/>' for x,y,c in((37,30,'#f6b52c'),(63,30,'#e89a17'),(24,53,'#e89a17'),(50,53,'#ffc944'),(76,53,'#f6b52c'),(37,76,'#ffc944'),(63,76,'#e89a17'))),
+"cilek": '<path d="M50 92Q14 66 20 40Q30 24 50 32Q70 24 80 40Q86 66 50 92Z" fill="#e5263c"/>'+''.join(f'<ellipse cx="{x}" cy="{y}" rx="2" ry="3.4" fill="#ffe08a"/>' for x,y in((36,46),(50,48),(64,46),(42,60),(58,60),(50,72),(32,56),(68,56)))+'<path d="M50 34L30 22l14 0-2-12 8 9 8-9-2 12 14 0z" fill="#3c9a3a"/>',
+"limon": '<ellipse cx="46" cy="54" rx="34" ry="26" transform="rotate(-18 46 54)" fill="#ffd91c" stroke="#d9a90c" stroke-width="3"/><circle cx="66" cy="66" r="22" fill="#fff6b8" stroke="#f1c40f" stroke-width="5"/>'+''.join(f'<path d="M66 66L{66+17*__import__("math").cos(a*.785):.1f} {66+17*__import__("math").sin(a*.785):.1f}" stroke="#f1c40f" stroke-width="3"/>' for a in range(8))+'<path d="M22 34Q10 18 30 14Q40 26 22 34z" fill="#4c9a35"/>',
+"dis": '<path d="M28 24Q40 14 50 22Q60 14 72 24Q82 38 70 58Q68 88 60 88Q54 88 50 64Q46 88 40 88Q32 88 30 58Q18 38 28 24Z" fill="#fff" stroke="#9fd6ea" stroke-width="3"/><path d="M78 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe14a"/>',
+"gul": ''.join(f'<circle cx="{50+22*__import__("math").cos(a*1.257):.1f}" cy="{48+22*__import__("math").sin(a*1.257):.1f}" r="17" fill="#f7a8c4"/>' for a in range(5))+'<circle cx="50" cy="48" r="14" fill="#e85f8e"/><path d="M50 64v30M50 84q14-4 18-16" stroke="#4c9a35" stroke-width="5" fill="none"/>',
+"rulo": ''.join(f'<g transform="translate({x} {y})"><rect x="-19" y="-14" width="38" height="30" fill="#fff" stroke="#c8d6df" stroke-width="2"/><ellipse cy="-14" rx="19" ry="9" fill="#fff" stroke="#c8d6df" stroke-width="2"/><ellipse cy="-14" rx="6" ry="3" fill="#b99468"/></g>' for x,y in((30,38),(70,38),(50,72))),
+"peynir": '<path d="M10 62L70 28L90 44V78H10Z" fill="#fffdf4" stroke="#d9cfa8" stroke-width="3"/><path d="M10 62H90V78H10Z" fill="#f2ebd0"/><circle cx="36" cy="60" r="5" fill="#e0d5ae"/><circle cx="62" cy="50" r="4" fill="#e0d5ae"/><circle cx="70" cy="68" r="4" fill="#d9cfa8"/>',
+"tereyagi": '<path d="M8 74H92L86 84H14Z" fill="#cfe0ea"/><path d="M18 46H66L82 38H34Z" fill="#fff1a6"/><path d="M18 46H66V74H18Z" fill="#ffd94a"/><path d="M66 46L82 38V66L66 74Z" fill="#f0be22"/>',
+"portakal": '<circle cx="44" cy="56" r="30" fill="#ff8c1a"/><circle cx="68" cy="66" r="21" fill="#fff0d0" stroke="#ff8c1a" stroke-width="5"/>'+''.join(f'<path d="M68 66L{68+16*__import__("math").cos(a*.785):.1f} {66+16*__import__("math").sin(a*.785):.1f}" stroke="#ff8c1a" stroke-width="4"/>' for a in range(8))+'<path d="M44 28Q50 10 70 14Q66 30 44 28z" fill="#4c9a35"/>',
+"sucuk": '<path d="M22 60A28 28 0 1 1 50 84" fill="none" stroke="#7d1b12" stroke-width="20" stroke-linecap="round"/><path d="M22 60A28 28 0 1 1 50 84" fill="none" stroke="#a8321f" stroke-width="12" stroke-linecap="round"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="#f2c9a0"/>' for x,y in((26,46),(40,34),(58,32),(72,42),(77,58),(68,76))),
+"dondurma": '<path d="M32 54L50 96L68 54Z" fill="#e0a052" stroke="#b5772e" stroke-width="3"/><circle cx="37" cy="42" r="17" fill="#fff3dc"/><circle cx="63" cy="42" r="17" fill="#f49ab6"/><circle cx="50" cy="26" r="17" fill="#8a4b2a"/>',
 "yumurta": '<ellipse cx="38" cy="54" rx="20" ry="26" fill="#f0cda4"/><ellipse cx="64" cy="58" rx="19" ry="24" fill="#fbe7cf"/>',
 }
 def barkod(seed, w=120, h=70):
@@ -86,11 +98,12 @@ for i,(k,u) in enumerate(U.items()):
     else:
         W=1024; import math
         cev=math.pi*(w+d)/2; 
-        bant={'salca':(.06,.94),'deterjan':(.22,.78),'ayran':(.02,.86),'gazoz':(.12,.52),'su':(.20,.55),'yogurt':(.03,.80)}[k]
-        kap={'salca':'#cfd3d6','deterjan':'#e23b2e','ayran':'#e9eef2','gazoz':'#d8232a','su':'#0c5aa6','yogurt':'#2a7fd0'}[k]
-        govde={'deterjan':'#1767d1','gazoz':'#1f7f45','su':'#a9daf4','salca':'#cfd3d6'}.get(k,'#fdfdfb')
+        bant={'salca':(.06,.94),'deterjan':(.22,.78),'ayran':(.02,.86),'gazoz':(.12,.52),'su':(.20,.55),'yogurt':(.03,.80)}.get(k) or u['bant']
+        kap={'salca':'#cfd3d6','deterjan':'#e23b2e','ayran':'#e9eef2','gazoz':'#d8232a','su':'#0c5aa6','yogurt':'#2a7fd0'}.get(k) or u['kap']
+        govde={'deterjan':'#1767d1','gazoz':'#1f7f45','su':'#a9daf4','salca':'#cfd3d6'}.get(k) or u.get('gov','#fdfdfb')
         lh=int(512*(bant[1]-bant[0])); ly=int(512*(1-bant[1]))
         uu=dict(u)
+        if 'l1' in u: uu['c1'],uu['c2']=u['l1'],u['l2']
         if k=='gazoz': uu['c1'],uu['c2']='#ffe14a','#2f9e56'
         if k=='su': uu['c1'],uu['c2']='#0c5aa6','#e8f6ff'
         if k=='ayran': uu['c1'],uu['c2']='#1473c4','#f7f9fb'
@@ -126,6 +139,9 @@ sayfa.append(('afis1',384,512,'''<div style="position:absolute;width:384px;heigh
 sayfa.append(('afis2',384,512,f'''<div style="position:absolute;width:384px;height:512px;background:linear-gradient(#0c7bb3,#0a4d7d)"></div><div style="position:absolute;width:384px;top:34px;text-align:center;font:900 62px/1 Montserrat;color:#fff">BUZ GİBİ<br>GAZOZ</div><div style="position:absolute;left:72px;top:180px;width:240px;height:240px">{svg(R['kopuk'])}</div><div style="position:absolute;left:40px;right:0;width:304px;top:436px;text-align:center;font:900 34px/1 Montserrat;color:#0a4d7d;background:#ffe14a;border-radius:99px;padding:10px">YAZ GELDİ</div>'''))
 sayfa.append(('veresiye',256,320,'''<div style="position:absolute;width:256px;height:320px;background:#1f3d2d"></div><div style="position:absolute;left:0;width:28px;height:320px;background:#8c1812"></div><div style="position:absolute;left:52px;top:80px;width:176px;height:110px;background:#f7eed6;border-radius:6px;text-align:center;font:800 30px/1.2 Lora;color:#222;padding-top:18px">Veresiye<br>Defteri</div>'''))
 sayfa.append(('gazete',256,320,'''<div style="position:absolute;width:256px;height:320px;background:#f2efe6"></div><div style="position:absolute;width:256px;top:10px;text-align:center;font:900 38px/1 Lora;color:#b3261e">Mahalle Postası</div><div style="position:absolute;left:14px;top:96px;width:228px;height:96px;background:linear-gradient(120deg,#8aa7c0,#d8c9a0)"></div>'''+''.join(f'<div style="position:absolute;left:{14+(j%2)*118}px;top:{204+(j//2)*12}px;width:{100+(j*13)%10}px;height:4px;background:#777"></div>' for j in range(18))))
+for i,(a,b,ad) in enumerate((('#1f4fa8','#0f2c66','MAHALLE BANK'),('#1a7a55','#0c4330','ÇINAR BANK'),('#7a2a8c','#43124f','LALE BANK'),('#c2571a','#7d300a','ANADOLU KART'))):
+    sayfa.append((f'kart_{i}',512,324,f'''<div style="position:absolute;width:512px;height:324px;background:linear-gradient(125deg,{a},{b})"></div><svg viewBox="0 0 100 100" style="position:absolute;right:-30px;top:20px;width:300px;height:300px;opacity:.16">{lale('#ffffff')}</svg><div style="position:absolute;left:30px;top:24px;font:900 36px Montserrat;color:#fff">{ad}</div><div style="position:absolute;left:34px;top:104px;width:78px;height:60px;border-radius:10px;background:linear-gradient(135deg,#f3d98a,#b98a2c)"></div><div style="position:absolute;left:136px;top:100px;font:900 52px Montserrat;color:#fff;letter-spacing:-8px">)))</div><div style="position:absolute;left:32px;top:196px;font:700 38px DejaVu Sans Mono;color:#fff">•••• •••• •••• {1974+i*11}</div><div style="position:absolute;left:34px;bottom:22px;font:700 24px Montserrat;color:#ffffffcc">MAHALLE SAKİNİ</div>'''))
+sayfa.append(('foto_dede',384,480,'''<div style="position:absolute;width:384px;height:480px;background:#6b4a30"></div><div style="position:absolute;inset:22px;width:340px;height:436px;background:linear-gradient(#d9c39a,#b89a6a)"></div><svg viewBox="0 0 340 436" style="position:absolute;left:22px;top:22px;width:340px;height:436px"><rect y="60" width="340" height="60" fill="#8c6a44"/><path d="M20 120h300v30H20z" fill="#a88455"/><path d="M60 436Q70 290 170 286T280 436Z" fill="#5b4330"/><path d="M140 290l30 60 30-60z" fill="#e8dcc0"/><circle cx="170" cy="222" r="62" fill="#cda67c"/><path d="M104 196Q110 140 170 140T236 196Q170 172 104 196z" fill="#5f4a36"/><path d="M96 200Q170 168 244 200L250 210Q170 182 90 210z" fill="#4a3828"/><circle cx="148" cy="222" r="5" fill="#33241a"/><circle cx="192" cy="222" r="5" fill="#33241a"/><path d="M134 208q14-8 24 0M182 208q10-8 24 0" stroke="#efe6d3" stroke-width="6" fill="none"/><path d="M136 250Q170 236 204 250Q196 266 170 256Q144 266 136 250z" fill="#f2ead8"/><path d="M152 268q18 12 36 0" stroke="#7d4a30" stroke-width="4" fill="none"/></svg>'''))
 sayfa.append(('kutu_etiket',256,256,f'''<div style="position:absolute;width:256px;height:256px;background:#c99a62"></div>'''+''.join(f'<div style="position:absolute;top:0;left:{i*8}px;width:3px;height:256px;background:#b98850;opacity:.5"></div>' for i in range(32))))
 # --- karşı sokak (cam vitrinden görünen)
 def bina(x,w,h,c,dk,ad,tc,kat=3):
@@ -149,6 +165,15 @@ IK={'kasa':'<rect x="14" y="46" width="72" height="38" rx="7"/><rect x="26" y="1
 'saat':'<path d="M50 8a42 42 0 1 0 .01 0zM50 18a32 32 0 1 1-.01 0z" fill-rule="evenodd"/><path d="M46 28h8v20l14 10-5 7-17-13z"/>',
 'para':'<path d="M50 6a44 44 0 1 0 .01 0z"/><path d="M42 24v52M30 46l30-12M30 60l30-12M42 76q28 0 28-26" stroke="#0007" stroke-width="8" fill="none" stroke-linecap="round"/>',
 'el':'<path d="M38 52V16a8 8 0 0 1 16 0v28l22 5q9 3 8 13l-4 24q-2 10-12 10H46q-8 0-13-8L16 64q-4-7 3-11 6-3 11 2z" stroke="#222" stroke-width="5"/>',
+'tablet':'<path d="M20 6h60a8 8 0 0 1 8 8v72a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8zM22 16v60h56V16zM50 80a5 5 0 1 0 .01 0z" fill-rule="evenodd"/><rect x="30" y="52" width="9" height="16"/><rect x="45" y="40" width="9" height="28"/><rect x="60" y="26" width="9" height="42"/>',
+'kamyon':'<path d="M4 24h54v44H4zM62 36h18l14 16v16H62z"/><circle cx="24" cy="74" r="11" stroke="#0006" stroke-width="5"/><circle cx="76" cy="74" r="11" stroke="#0006" stroke-width="5"/>',
+'yukselt':'<path d="M50 6l36 38H64v24H36V44H14zM36 76h28v12H36z"/>',
+'kisi':'<circle cx="50" cy="28" r="20"/><path d="M12 92Q12 54 50 54T88 92z"/>',
+'defter':'<path d="M18 8h58a8 8 0 0 1 8 8v68a8 8 0 0 1-8 8H18zM34 26v8h36v-8zM34 44v8h36v-8zM34 62v8h24v-8z" fill-rule="evenodd"/>',
+'gorev':'<path d="M20 10h60v80H20zM30 24l6 7 11-13-5-4-6 8-3-3zM54 22v8h18v-8zM30 50l6 7 11-13-5-4-6 8-3-3zM54 48v8h18v-8zM32 70v8h40v-8z" fill-rule="evenodd"/>',
+'kilit':'<path d="M24 44h52v44H24z"/><path d="M34 46V30q0-18 16-18t16 18v16" fill="none" stroke="#fff" stroke-width="9"/>',
+'urun':'<path d="M14 30L50 10l36 20v42L50 92 14 72z"/><path d="M14 30l36 20 36-20M50 50v42" stroke="#0005" stroke-width="5" fill="none"/>',
+'arti':'<path d="M40 10h20v30h30v20H60v30H40V60H10V40h30z"/>',
 'poset':'<path d="M18 36h64l6 54H12z"/><path d="M32 46V24q0-14 18-14t18 14v22" fill="none" stroke="#fff" stroke-width="8"/>',
 'menu':'<rect x="14" y="20" width="72" height="13" rx="6.500"/><rect x="14" y="44" width="72" height="13" rx="6.500"/><rect x="14" y="68" width="72" height="13" rx="6.500"/>'}
 for k,v in IK.items(): sayfa.append(('ik_'+k,128,128,f'<svg viewBox="0 0 100 100" width=128 height=128 fill="#fff">{v}</svg>'))

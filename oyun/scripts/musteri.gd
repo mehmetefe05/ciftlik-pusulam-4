@@ -2,12 +2,14 @@ class_name Musteri
 extends Node3D
 ## Bir müşteri: yürür, raftan alır, sıraya girer, öder, çıkar. Animasyon iskeletten canlı hesaplanır.
 
-const KAPI := Vector3(2.45, 0, -5.5)
-const DIS := Vector3(2.45, 0, -7.2)
 const KASA_YER := Vector3(-.05, 0, -1.02)
 const SIRA := [Vector3(-1.05, 0, -1.55), Vector3(-1.95, 0, -2.0), Vector3(-1.5, 0, -3.0), Vector3(-.6, 0, -3.5)]
 
 var tip: Dictionary
+var ad := ""
+var hergunku := false
+var telefonla := false
+var veresiye := false
 var liste: Array[String] = []
 var sepet: Array[String] = []
 var yokluk := 0
@@ -59,22 +61,45 @@ func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 	_sepet_n.position = Vector3(0, .86, .31)
 	_sepet_n.visible = false
 	add_child(_sepet_n)
-	position = DIS
+	position = dis()
 	sabir_sure = 58.0 * float(t["sabir"])
+	ad = t["adlar"][r.randi() % t["adlar"].size()]
 
 
-func _palet(ad: String, r: RandomNumberGenerator) -> ImageTexture:
+func _palet(md: String, r: RandomNumberGenerator) -> ImageTexture:
 	var im := Image.create(16, 1, false, Image.FORMAT_RGB8)
-	var p: Array = Renkler.P[ad]
+	var p: Array = Renkler.P[md]
 	for i in 16:
 		im.set_pixel(i, 0, Color(p[i]) if i < p.size() else Color.WHITE)
 	# aynı kişi her gün başka renk giyinebilsin (tanıdık yüz değişmez)
-	if r.randf() < .45:
+	if r.randf() < (.6 if not tip.has("saat") else .2) and not tip.has("is"):
 		var c := Color(p[2])
 		c.h = fposmod(c.h + r.randf_range(.12, .8), 1.0)
 		im.set_pixel(2, 0, c)
 		im.set_pixel(10, 0, c.darkened(.3))
+	# müdavim olmayanların saç, alt giysi ve aksesuar rengi de değişir
+	if not tip.has("saat") and not tip.has("is") and md != "nine":
+		if r.randf() < .5:
+			var sc := Color(["2b1c14", "4a2a18", "7a4a24", "1a1614", "a8622a", "5c5650"][r.randi() % 6])
+			im.set_pixel(1, 0, sc)
+			im.set_pixel(11, 0, sc.darkened(.2))
+		if r.randf() < .5:
+			var al := Color(p[3])
+			al.h = fposmod(al.h + r.randf(), 1.0)
+			im.set_pixel(3, 0, al)
+		if r.randf() < .6:
+			var ak := Color(p[8])
+			ak.h = fposmod(ak.h + r.randf(), 1.0)
+			im.set_pixel(8, 0, ak)
 	return ImageTexture.create_from_image(im)
+
+
+static func kapi() -> Vector3:
+	return Vector3(2.45, 0, Durum.on_z() + .5)
+
+
+static func dis() -> Vector3:
+	return Vector3(2.45, 0, Durum.on_z() - 1.2)
 
 
 func git(yol: Array[Vector3]) -> void:
@@ -90,7 +115,7 @@ func kafa() -> Vector3:
 
 
 func basla() -> void:
-	git([KAPI])
+	git([kapi()])
 	hal = "gez"
 	_siradaki()
 
@@ -100,26 +125,33 @@ func _siradaki() -> void:
 		_sepet_n.visible = not sepet.is_empty()
 		if sepet.is_empty():
 			kizgin = true
-			main.musteri_kacti(self, "Aradığımı bulamadım…")
+			main.musteri_kacti(self, "Aradığımı bulamadım…", true)
 			return
 		hal = "sira"
 		main.siraya_gir(self)
 		return
 	var u: String = liste[0]
 	_hedef = Durum.yuva_bul(u)
+	if _hedef < 0:
+		liste.pop_front()
+		_siradaki()
+		return
 	var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
 	var p := t.origin + t.basis.z * .62
 	p.y = 0
 	p.z += randf_range(-.12, .12)
 	p.x = clampf(p.x, -2.85, 2.65)
 	if _yol.is_empty() and absf(position.x - p.x) > 2.5:
-		_yol.append(Vector3(0, 0, -4.2))
+		_yol.append(Vector3(0, 0, clampf((position.z + p.z) / 2, Durum.on_z() + 1.0, -2.6)))
 	_yol.append(p)
 
 
 func _al() -> void:
 	var u: String = liste.pop_front()
-	var y: Dictionary = Durum.yuvalar[Durum.yuva_bul(u)]
+	var yi := Durum.yuva_bul(u)
+	if yi < 0:
+		return
+	var y: Dictionary = Durum.yuvalar[yi]
 	if int(y["adet"]) > 0:
 		y["adet"] = int(y["adet"]) - 1
 		sepet.append(u)
@@ -143,7 +175,7 @@ func sepeti_bosalt() -> void:
 func cik(mutlu: bool) -> void:
 	hal = "cik"
 	kizgin = not mutlu
-	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, -4.6), KAPI, DIS, Vector3(-6 if randf() < .5 else 8, 0, -7.4)]
+	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, Durum.on_z() + 1.4), kapi(), dis(), Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)]
 	git(y)
 
 
@@ -188,16 +220,24 @@ func _don(k: String, e: Vector3) -> void:
 	_isk.set_bone_pose_rotation(i, (yer * g.inverse() * q * g).get_rotation_quaternion())
 
 
+func _tasir() -> bool:
+	return _sepet_n.visible
+
+
+func _uzanir(yuruyor: bool) -> bool:
+	return hal == "gez" and not yuruyor and _bekle > .15 and _bekle < .9
+
+
 func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	_yuru = move_toward(_yuru, 1.0 if yuruyor else 0.0, delta * 5)
 	_faz += delta * hiz * 4.6 / float(tip["olcek"])
-	_tasi = move_toward(_tasi, 1.0 if _sepet_n.visible else 0.0, delta * 4)
-	var uz_h := 1.0 if hal == "gez" and not yuruyor and _bekle > .15 and _bekle < .9 else 0.0
+	_tasi = move_toward(_tasi, 1.0 if _tasir() else 0.0, delta * 4)
+	var uz_h := 1.0 if _uzanir(yuruyor) else 0.0
 	_uzan = move_toward(_uzan, uz_h, delta * 4)
 	rotation.y = lerp_angle(rotation.y, atan2(_bak.x, _bak.z), clampf(delta * 8, 0, 1))
 	var s := sin(_faz) * _yuru
 	var nefes := sin(sure * 1.8) * .018
-	var etek := .55 if tip["model"] in ["fatma", "zeynep"] else 1.0
+	var etek := .55 if tip["model"] in ["fatma", "zeynep", "nine"] else 1.0
 	_don("bacak_L", Vector3(-s * .42 * etek, 0, 0))
 	_don("bacak_R", Vector3(s * .42 * etek, 0, 0))
 	_don("baldir_L", Vector3(maxf(0, -cos(_faz)) * .75 * _yuru * etek, 0, 0))

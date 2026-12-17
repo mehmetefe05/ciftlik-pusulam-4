@@ -108,24 +108,33 @@ def karakter(ad,gogus=1,gobek=1,kalca=1,kol='uzun',alt='pantolon',sac='kisa',biy
             d=kafat(P,.017)-(kab-.016)
             if sac in('uzun',): d=smin(.04,d,kap(P,(.075,1.36,-.055),(.085,1.17,-.05),.062,.045),kap(P,(-.075,1.36,-.055),(-.085,1.17,-.05),.062,.045),kap(P,(0,1.36,-.085),(0,1.14,-.085),.075,.06))
             if sac=='kut': d=smin(.04,d,kap(P,(.088,1.38,-.015),(.094,1.285,.0),.052,.044),kap(P,(-.088,1.38,-.015),(-.094,1.285,.0),.052,.044),ell(P,(0,1.33,-.075),(.105,.085,.07)))
+            if sac=='kuyruk': d=smin(.02,d,ell(P,(.165,1.37,-.03),(.048,.085,.048)),ell(P,(-.165,1.37,-.03),(.048,.085,.048)))
             if sac=='topuz': d=smin(.02,d,ell(P,(0,1.55,-.06),(.055,.05,.055)))
             if sac=='daginik':
                 for i in range(9): a=i*.7; d=smin(.018,d,kap(P,(.07*math.cos(a),1.51,.06*math.sin(a)),(.10*math.cos(a+.3),1.575,.09*math.sin(a+.3)+.02),.030,.010))
             if sac=='kisa': d=smin(.03,d,kap(P,(-.05,1.52,.075),(.055,1.535,.08),.026,.032))
             alt_s=1.375 if sac in('kisa','daginik') else (1.10 if sac=='uzun' else 1.235)
             d=np.maximum(d,-ell(P,(0,1.385,.155),(.098,.095 if sac!='kisa' else .100,.105)))
-            if sac in('uzun','kut','topuz'): d=np.maximum(d,-ell(P,(0,1.31,.13),(.092,.155,.135)))
+            if sac in('uzun','kut','topuz','kuyruk'): d=np.maximum(d,-ell(P,(0,1.31,.13),(.092,.155,.135)))
             if sapka: d=np.maximum(d,P[...,1]-(1.475 if sapka!='kasket' else 1.46))
             kulak=np.maximum(ell(P,(0,1.345,.06),(.2,.075,.075)),-9) if sac in('kisa','daginik') else 9+0*d
             d=np.maximum(d,-kulak) if sac in('kisa','daginik') else d
             return np.maximum(d,(alt_s if sac not in('kisa','daginik') else 1.30)-P[...,1])
-        if not sapka or 1: yuzey(sacf,(-.2,1.07,-.2),(.2,1.65,.2),.009,SAC,['kafa'] if sac!='uzun' else ['kafa','govde'],.24)
+        if not sapka or 1: yuzey(sacf,(-.24,1.07,-.2),(.24,1.65,.2),.009,SAC,['kafa'] if sac!='uzun' else ['kafa','govde'],.24)
     if sapka=='kasket':
         yuzey(lambda P:np.maximum(smin(.03,ell(P,(0,1.50,-.005),(.150,.062,.155)),ell(P,(0,1.485,.085),(.11,.035,.09))),1.465-P[...,1]),(-.2,1.4,-.2),(.2,1.6,.22),.009,AKS,'kafa',.3)
         yuzey(lambda P:np.maximum(ell(P,(0,1.468,.11),(.10,.014,.095)),.05-P[...,2]),(-.14,1.43,.02),(.14,1.5,.23),.007,AKS,'kafa',.3)
     if sapka=='kep':
         yuzey(lambda P:np.maximum(kafat(P,.024),1.468-P[...,1]),(-.18,1.42,-.18),(.18,1.62,.18),.009,AKS,'kafa',.3)
         yuzey(lambda P:np.maximum(ell(P,(0,1.474,.125),(.088,.012,.105)),.07-P[...,2]),(-.14,1.44,.04),(.14,1.51,.26),.007,UST2,'kafa',.3)
+    if sapka=='takke': yuzey(lambda P:np.maximum(kafat(P,.022),1.478-P[...,1]),(-.18,1.43,-.18),(.18,1.62,.18),.009,AKS,'kafa',.3)
+    if onluk:
+        def onl(P):
+            d=np.minimum(smin(.07, ell(P,(0,1.07,0),(.165*g+.014,.17,.112*g+(.046 if kadin else .016))), ell(P,(0,.92,.018*b),(.145*b+.016,.16,.112*b+.018))), kap(P*A([1,1,1.28]),(0,.90,.01),(0,.52,.015),.168*max(b,kl),.178*max(b,kl)))
+            en=.085+.06*np.clip((1.10-P[...,1])/.14,0,1)
+            return np.maximum(np.maximum(d,np.abs(P[...,0])-en),np.maximum(np.maximum(P[...,1]-1.12,.56-P[...,1]),.02-P[...,2]))
+        yuzey(onl,(-.2,.52,-.02),(.2,1.16,.24),.011,AKS,['govde','kalca','bacak_L','bacak_R'],.25)
+        for s in(1,-1): tup([(s*.078,1.11,.100*g),(s*.062,1.19,.062),(s*.055,1.215,.0)],.009,AKS,'govde')
     if sapka=='fotr':
         yuzey(lambda P:smin(.015,np.maximum(ell(P,(0,1.50,-.005),(.137,.105,.145)),1.475-P[...,1]),ell(P,(0,1.478,0),(.215,.013,.22))),(-.24,1.43,-.25),(.24,1.63,.25),.010,AKS,'kafa',.3)
     if gozluk:
@@ -196,6 +205,18 @@ T={
  'zeynep':dict(gogus=.95,gobek=.9,alt='etek',sac='kut',kadin=1,gozluk=1),
  'can':dict(gogus=.9,gobek=.92,kol='kisa',alt='sort',sac='kisa',sapka='kep'),
  'kemal':dict(gogus=1.12,gobek=1.02,sac='kisa',sakal=1),
+ 'nine':dict(gogus=1.0,gobek=1.12,kalca=1.15,alt='etek',sac='topuz',kadin=1,gozluk=1),
+ 'kiz':dict(gogus=.88,gobek=.9,kol='kisa',alt='sort',sac='kuyruk'),
+ 'bekci':dict(gogus=1.08,gobek=1.06,sac='kisa',biyik=1,sapka='kep'),
+ 'osman':dict(gogus=1.05,gobek=1.22,kol='kisa',sac='kel',biyik=1,onluk=1),
+ 'selin':dict(gogus=.9,gobek=.84,kalca=1.0,sac='topuz',kadin=1,canta=1),
+ 'derya':dict(gogus=.95,gobek=.88,sac='kut',kadin=1,ceket=1),
+ 'ismail':dict(gogus=.98,gobek=1.05,sac='kel',sakal=1,biyik=1,sapka='takke',ceket=1),
+ 'burak':dict(gogus=1.12,gobek=.94,kol='kisa',alt='sort',sac='kisa'),
+ 'cemal':dict(gogus=1.12,gobek=1.34,kalca=1.08,sac='kel',gozluk=1),
+ 'kurye':dict(gogus=1.0,gobek=.96,sac='kisa',sapka='kep',canta=1),
+ 'kasiyer':dict(gogus=.94,gobek=.88,sac='uzun',kadin=1,onluk=1),
+ 'cirak':dict(gogus=.95,gobek=.92,kol='kisa',sac='daginik',onluk=1),
  'turist':dict(gobek=1.05,kol='kisa',alt='sort',sac='kisa',gozluk=2,sapka='fotr',canta=1),
 }
 for k,v in T.items():

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyirelxj3yfxi"
-path="res://.godot/imported/isik_haritasi.png-8256d0b80e1370767fd4021986e21a56.ctex"
+uid="uid://b05agakq5qj05"
+path="res://.godot/imported/ik_gorev.png-86756f5bcf4d1fec74d03078b86d2866.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tex/isik_haritasi.png"
-dest_files=["res://.godot/imported/isik_haritasi.png-8256d0b80e1370767fd4021986e21a56.ctex"]
+source_file="res://tex/ik_gorev.png"
+dest_files=["res://.godot/imported/ik_gorev.png-86756f5bcf4d1fec74d03078b86d2866.ctex"]
 
 [params]
 
@@ -31,4 +31,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

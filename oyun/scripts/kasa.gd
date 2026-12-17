@@ -8,11 +8,28 @@ const CEK_KAPALI := -.02
 const CEK_ACIK := .56
 const TABLA := Vector3(.10, Y, .16)
 const POSETLIK := Vector3(1.28, .93, -.30)
+const KP := Vector3(.06, Y - .004, .10)        # büyük POS
+const KP_O := 1.55
+const YUVA_X := .275                          # kart yuvası
+const KART_EV := Vector3(.47, Y + .03, -.33)
 const TORBA := Vector3(.78, Y - .01, -.02)
 
 var main: Node
 var m: Musteri
-var hal := "bos"                 # bos, okut, nakit, kart
+var hal := "bos"                 # bos, okut, defter, nakit, kart, oto
+var kart_h := ""                 # cek, temas, telefon, sifre, onay
+var kart: Node3D
+var kart_bas := -1.0
+var temas := 0.0
+var pos_b: Node3D
+var pos_k: Node3D
+var pos_vp: SubViewport
+var pos_1: Label
+var pos_2: Label
+var pos_zemin: ColorRect
+var oto_t := 0.0
+var oto_kol := 0.0
+var tablet_n: Node3D
 var esya: Array[Dictionary] = [] # {n, u, okundu, ev, torbada}
 var toplam := 0
 var poset := false
@@ -63,6 +80,18 @@ func kur(mn: Node) -> void:
 	pos.rotation_degrees.y = 12
 	pos.scale = Vector3.ONE * 1.35
 	add_child(pos)
+	pos_k = pos
+	_pos_kur()
+	tablet_n = Node3D.new()
+	tablet_n.position = Vector3(1.52, .99, .44)
+	tablet_n.rotation_degrees = Vector3(24, -8, 0)
+	tablet_n.add_child(Gorsel.esya("tablet"))
+	var tm := Gorsel.isiksiz("", Color("f4ead2"))
+	Gorsel.yuzey(Vector2(.31, .21), Vector3(0, .0195, 0), tm, tablet_n, Vector3(-90, 0, 0))
+	for i in 3:
+		Gorsel.yuzey(Vector2(.07, .07), Vector3(-.09 + i * .09, .0205, -.03), Gorsel.isiksiz("", [Color("2c8a55"), Color("c98a12"), Color("b3261e")][i]), tablet_n, Vector3(-90, 0, 0))
+	Gorsel.yuzey(Vector2(.25, .05), Vector3(0, .0205, .06), Gorsel.isiksiz("", Color("6b4a34")), tablet_n, Vector3(-90, 0, 0))
+	add_child(tablet_n)
 	var pl := Gorsel.esya("posetlik")
 	pl.position = POSETLIK
 	pl.scale = Vector3.ONE * 1.35
@@ -87,11 +116,11 @@ func kur(mn: Node) -> void:
 		var k := Gorsel.kutu(Vector3(.36, .002, .010), Vector3(0, Y, -.02), lazer, self)
 		k.rotation_degrees.y = -35 + i * 35
 	# tezgâh süsleri
-	var v := Gorsel.kutu(Vector3(.24, .03, .30), Vector3(1.93, .945, .40), Gorsel.duz(Color("1f3d2d"), .7), self)
+	var v := Gorsel.kutu(Vector3(.24, .03, .30), Vector3(2.0, .945, .12), Gorsel.duz(Color("1f3d2d"), .7), self)
 	v.rotation_degrees.y = 14
 	Gorsel.yuzey(Vector2(.238, .298), Vector3(0, .0165, 0), Gorsel.resim("veresiye", .7), v, Vector3(-90, 0, 0))
 	var c := Gorsel.esya("cay_bardagi")
-	c.position = Vector3(1.60, .93, .42)
+	c.position = Vector3(1.86, .93, .36)
 	c.scale = Vector3.ONE * 1.3
 	add_child(c)
 	# çekmece
@@ -123,6 +152,38 @@ func kur(mn: Node) -> void:
 	tabak.visible = false
 	add_child(tabak)
 	ekran_yaz()
+
+
+func _pos_kur() -> void:
+	pos_b = Node3D.new()
+	pos_b.add_child(Gorsel.esya("pos2"))
+	pos_b.scale = Vector3.ONE * KP_O
+	pos_b.visible = false
+	add_child(pos_b)
+	pos_vp = SubViewport.new()
+	pos_vp.size = Vector2i(440, 320)
+	pos_vp.disable_3d = true
+	pos_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(pos_vp)
+	pos_zemin = ColorRect.new()
+	pos_zemin.size = Vector2(440, 320)
+	pos_vp.add_child(pos_zemin)
+	pos_1 = _yazi(pos_zemin, Rect2(10, 24, 420, 120), 78, Color("12301c"))
+	pos_2 = _yazi(pos_zemin, Rect2(10, 160, 420, 130), 50, Color("12301c"))
+	for l: Label in [pos_1, pos_2]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var em := StandardMaterial3D.new()
+	em.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	em.albedo_texture = pos_vp.get_texture()
+	Gorsel.yuzey(Vector2(.168, .122), Vector3(0, .0765, -.12), em, pos_b, Vector3(-90, 0, 0))
+
+
+func pos_yaz(a: String, b: String, c: Color = Color("bfe3b4")) -> void:
+	pos_1.text = a
+	pos_2.text = b
+	pos_zemin.color = c
+	pos_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _yazi(u: Control, r: Rect2, b: int, c: Color) -> Label:
@@ -162,6 +223,20 @@ func hucre(i: int) -> Vector3:
 
 
 func _process(delta: float) -> void:
+	pos_k.visible = Durum.var_mi("pos") and not pos_b.visible
+	oto_kol = maxf(0.0, oto_kol - delta)
+	if main.kasiyer_aktif():
+		_oto(delta * main.hiz)
+	if hal == "kart" and kart_h == "temas":
+		var yakin: bool = kart != null and Vector2(kart.position.x - KP.x, kart.position.z - (KP.z - .19)).length() < .21 and tut.has("n")
+		if yakin:
+			temas += delta
+			pos_yaz(Veri.tl(toplam), "● ".repeat(clampi(int(temas / .12) + 1, 1, 4)), Color("ffe79a"))
+			if temas > .45:
+				_kart_onay()
+		elif temas > 0.0:
+			temas = 0.0
+			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
 	if _bant_hiz > 0.0:
 		bant.uv1_offset.x -= delta * _bant_hiz
 		_bant_hiz = maxf(0, _bant_hiz - delta * 1.6)
@@ -288,21 +363,49 @@ func poset_ekle() -> void:
 
 # ---------- ödeme
 func odeme_al() -> void:
-	if hal != "okut" or kalan() > 0:
+	if hal != "okut" or kalan() > 0 or m == null:
 		return
 	if m.poset_ister and not poset:
 		hata = true
-		main.arayuz.soyle(m, "Poşet istemiştim ama… neyse, bir tane alıyorum.", true)
+		main.arayuz.soyle(m, Diyalog.sec("pos_unut", Diyalog.POSET_UNUT), true)
 		main.zarar(Veri.POSET_UCRETI, "Poşet unutuldu")
 	elif poset and not m.poset_ister:
 		hata = true
 		toplam -= Veri.POSET_UCRETI
-		main.arayuz.soyle(m, "Poşet istememiştim ki!", true)
-	if m.kartla:
-		hal = "kart"
+		main.arayuz.soyle(m, Diyalog.sec("pos_fazla", Diyalog.POSET_FAZLA), true)
+	if m.veresiye:
+		hal = "defter"
 		ekran_yaz()
-		main.arayuz.pos_ac(toplam)
+		main.arayuz.soyle(m, Diyalog.sec("veresiye", Diyalog.VERESIYE), false, true)
+		main.arayuz.defter_sor(m, toplam)
 		return
+	_odeme_sec()
+
+
+## Veresiye cevabı: kabul edersen deftere yazılır
+func defter_cevap(yaz: bool) -> void:
+	if hal != "defter":
+		return
+	main.arayuz.defter_kapat()
+	if yaz:
+		main.deftere_yaz(m, toplam)
+		main.arayuz.soyle(m, Diyalog.sec("ver_ok", Diyalog.VERESIYE_OK))
+		_bitir(0, true)
+		return
+	Durum.itibar = maxi(0, Durum.itibar - 1)
+	main.arayuz.balon[m]["kalici"] = ""
+	main.arayuz.soyle(m, Diyalog.sec("ver_ret", Diyalog.VERESIYE_RET))
+	m.kartla = false
+	_odeme_sec()
+
+
+func _odeme_sec() -> void:
+	if m.kartla and Durum.var_mi("pos"):
+		_kart_basla()
+		return
+	if m.kartla:
+		main.arayuz.soyle(m, Diyalog.sec("kart_yok", Diyalog.KART_YOK))
+		m.kartla = false
 	hal = "nakit"
 	verilen = Veri.verilecek(toplam, rng.randf())
 	if m.tip.get("cocuk", false) and toplam < 5000:
@@ -321,7 +424,7 @@ func odeme_al() -> void:
 		tw.tween_property(p, "position", Vector3(-.72 + (i % 3) * .07, Y + .006 + i * .004, -.02 + .07 * (i % 4)), .35).set_trans(Tween.TRANS_CUBIC)
 		p.rotation.y = rng.randf_range(-.25, .25)
 	if ustu == 0:
-		main.arayuz.soyle(m, "Tam para veriyorum, üstü kalsın demeye gerek yok!")
+		main.arayuz.soyle(m, "Tam para, üstü yok.")
 		await get_tree().create_timer(1.0).timeout
 		if hal == "nakit" and ustu == 0:
 			_bitir(0)
@@ -391,29 +494,20 @@ func ustu_ver() -> void:
 	if t < ustu:
 		hata = true
 		Ses.cal("hata")
-		m.sabir = maxf(.05, m.sabir - .12)
-		main.arayuz.soyle(m, "Eksik verdin, %s daha olacak." % Veri.tl(ustu - t), true)
+		m.sabir = maxf(.05, m.sabir - .10)
+		main.arayuz.soyle(m, "Eksik verdin, %s daha olacak." % Veri.tl(ustu - t) if Durum.var_mi("ustu") else Diyalog.sec("eksik", Diyalog.EKSIK), true)
+		return
+	if t > ustu and rng.randf() < .55:
+		# dürüst müşteri fazlayı geri verir
+		hata = true
+		main.arayuz.soyle(m, Diyalog.sec("fazla", Diyalog.FAZLA_DURUST))
+		_bitir(0)
 		return
 	_bitir(t - ustu)
 
 
-func pos_onay(tutar: int) -> void:
-	if hal != "kart":
-		return
-	if tutar > toplam:
-		hata = true
-		Ses.cal("hata")
-		m.sabir = maxf(.05, m.sabir - .12)
-		main.arayuz.soyle(m, "Fazla yazdın! Toplam %s." % Veri.tl(toplam), true)
-		return
-	if tutar < toplam:
-		hata = true
-	Ses.cal("pos_tamam")
-	_bitir(toplam - tutar)
-
-
 ## kayip: fazla verilen para üstü ya da POS'a eksik yazılan tutar
-func _bitir(kayip: int) -> void:
+func _bitir(kayip: int, veresiye: bool = false) -> void:
 	if kayip > 0:
 		hata = true
 	var mu := m
@@ -421,6 +515,7 @@ func _bitir(kayip: int) -> void:
 	hal = "bos"
 	m = null
 	main.arayuz.odeme_kapat()
+	_kart_topla()
 	for p in musteri_para:
 		var tw := create_tween()
 		tw.tween_property(p, "position", Vector3(0, CEK_Y - .05, .7) if cekmece.visible else Vector3(.9, Y, .5), .25)
@@ -452,11 +547,162 @@ func _bitir(kayip: int) -> void:
 		tw.tween_property(pn, "position", Vector3(.1, 1.0, -.95), .35)
 		tw.tween_property(pn, "scale", Vector3.ONE * .3, .35)
 		tw.chain().tween_callback(pn.queue_free)
-	if main.dukkan.gorunum == "odeme":
+	if main.dukkan.gorunum in ["odeme", "kart"]:
 		main.dukkan.gec("kasa")
-	main.satis_bitti(mu, net, kayip, hata)
+	main.satis_bitti(mu, net, kayip, hata, veresiye)
 	toplam = 0
 	ekran_yaz()
+
+
+# ---------- kartla ödeme
+func _kart_yap(telefon: bool) -> Node3D:
+	var n := Node3D.new()
+	if telefon:
+		Gorsel.kutu(Vector3(.115, .014, .225), Vector3.ZERO, Gorsel.duz(Color("1b1c22"), .25), n)
+		Gorsel.yuzey(Vector2(.10, .205), Vector3(0, .0078, 0), Gorsel.isiksiz("", Color("3aa7e0")), n, Vector3(-90, 0, 0))
+	else:
+		var t := "kart_%d" % (rng.randi() % 4)
+		Gorsel.kutu(Vector3(.30, .005, .19), Vector3.ZERO, Gorsel.duz(Color("e8e8ee"), .4), n)
+		Gorsel.yuzey(Vector2(.298, .188), Vector3(0, .0032, 0), Gorsel.resim(t, .35), n, Vector3(-90, 0, 0))
+	return n
+
+
+func _kart_basla() -> void:
+	hal = "kart"
+	temas = 0.0
+	kart_bas = -1.0
+	var tmz := Durum.var_mi("temassiz")
+	kart_h = "telefon" if tmz and m.telefonla else ("temas" if tmz and rng.randf() < .6 else "cek")
+	pos_b.visible = true
+	pos_b.position = Vector3(1.28, Y, .30)
+	create_tween().tween_property(pos_b, "position", KP, .35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	kart = _kart_yap(kart_h == "telefon")
+	kart.position = Vector3(-.05, 1.15, -.80)
+	add_child(kart)
+	if main.dukkan.gorunum == "kasa":
+		main.dukkan.gec("kart")
+	pos_yaz(Veri.tl(toplam), {"cek": "Kartı çek", "temas": "Kartı yaklaştır", "telefon": "Telefon bekleniyor"}[kart_h])
+	var tw := create_tween()
+	if kart_h == "telefon":
+		var km := m
+		tw.tween_interval(.5)
+		tw.tween_property(kart, "position", KP + Vector3(0, .24, -.20), .6).set_trans(Tween.TRANS_CUBIC)
+		tw.tween_interval(.35)
+		tw.tween_callback(func() -> void:
+			if hal == "kart" and m == km:
+				_kart_onay())
+	else:
+		tw.tween_property(kart, "position", KART_EV, .45).set_trans(Tween.TRANS_CUBIC)
+
+
+func _kart_eve() -> void:
+	kart_bas = -1.0
+	if kart:
+		var tw := create_tween().set_parallel()
+		tw.tween_property(kart, "position", KART_EV, .22)
+		tw.tween_property(kart, "rotation", Vector3.ZERO, .22)
+
+
+## Parmak kartı sürüklerken: yuvaya yaklaşınca dikleşip raya oturur
+func _kart_surukle(h: Vector3) -> void:
+	if kart_h == "temas":
+		kart.position = Vector3(clampf(h.x, -.8, 1.0), Y + .24, clampf(h.z, -.6, .6))
+		return
+	if absf(h.x - YUVA_X) < .24:
+		var z := clampf(h.z, -.46, .50)
+		kart.position = Vector3(YUVA_X, Y + .135, z)
+		kart.rotation = Vector3(0, PI / 2, PI / 2)
+		kart.basis = Basis(Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(0, 1, 0))
+		if kart_bas < 0.0 and z < -.10:
+			kart_bas = Time.get_ticks_msec() / 1000.0
+			Ses.cal("al")
+		elif kart_bas > 0.0 and z > .26:
+			var s := Time.get_ticks_msec() / 1000.0 - kart_bas
+			kart_bas = -1.0
+			tut = {}
+			if s > 2.2:
+				pos_yaz("Okunmadı", "Biraz hızlı çek", Color("f2b8a8"))
+				Ses.cal("hata")
+				_kart_eve()
+			else:
+				Ses.cal("kagit")
+				_sifre()
+	else:
+		kart.rotation = Vector3.ZERO
+		kart.position = Vector3(clampf(h.x, -.8, 1.0), Y + .16, clampf(h.z, -.6, .6))
+		kart_bas = -1.0
+
+
+func _sifre() -> void:
+	kart_h = "sifre"
+	var km := m
+	var tw := create_tween().set_parallel()
+	tw.tween_property(kart, "position", KART_EV, .3)
+	tw.tween_property(kart, "quaternion", Quaternion.IDENTITY, .3)
+	pos_yaz("Şifre", "– – – –", Color("cfe0f2"))
+	for i in 4:
+		await get_tree().create_timer(rng.randf_range(.2, .34)).timeout
+		if hal != "kart" or m != km:
+			return
+		Ses.cal("tus", 1.0 + i * .04)
+		pos_yaz("Şifre", "● ".repeat(i + 1).strip_edges() + " –".repeat(3 - i), Color("cfe0f2"))
+	await get_tree().create_timer(.3).timeout
+	if hal == "kart" and m == km:
+		_kart_onay()
+
+
+func _kart_onay() -> void:
+	if kart_h == "onay":
+		return
+	kart_h = "onay"
+	tut = {}
+	var km := m
+	pos_yaz("Onaylandı", "Teşekkürler", Color("9be39a"))
+	Ses.cal("pos_tamam")
+	if kart:
+		create_tween().tween_property(kart, "position", Vector3(-.05, 1.15, -.85), .4).set_delay(.15)
+	await get_tree().create_timer(.6).timeout
+	if hal == "kart" and m == km:
+		_bitir(0)
+
+
+func _kart_topla() -> void:
+	kart_h = ""
+	if kart:
+		kart.queue_free()
+		kart = null
+	pos_b.visible = false
+
+
+# ---------- kasiyer (otomasyon)
+func _oto(d: float) -> void:
+	if hal not in ["okut", "oto"] or tut.has("n") or m == null:
+		return
+	oto_t -= d
+	if oto_t > 0.0:
+		return
+	var s := Durum.seviye("kasiyer")
+	var ara := 2.3 - .36 * s
+	if hal == "oto":
+		Ses.cal("cekmece", 1.1)
+		_bitir(0)
+		oto_t = ara
+		return
+	for e in esya:
+		if not e["okundu"]:
+			oto_kol = .45
+			_okut(e)
+			_torbaya(e)
+			oto_t = ara
+			return
+	if m.poset_ister and not poset:
+		poset_ekle()
+		oto_t = ara
+		return
+	m.veresiye = false
+	hal = "oto"
+	oto_kol = .6
+	oto_t = ara * 1.4
 
 
 ## Müşteri sabrı bitince kasadan ayrılır: ürünler rafa döner
@@ -479,7 +725,8 @@ func birak() -> void:
 	cekmece.visible = false
 	cekmece.position.z = CEK_KAPALI
 	main.arayuz.odeme_kapat()
-	if main.dukkan.gorunum == "odeme":
+	_kart_topla()
+	if main.dukkan.gorunum in ["odeme", "kart"]:
 		main.dukkan.gec("kasa")
 	tut = {}
 	hal = "bos"
@@ -511,6 +758,9 @@ func dokun(p: Vector2) -> void:
 	_bas = p
 	_on = p
 	var dk: Dukkan = main.dukkan
+	if hal in ["okut", "bos", "oto"] and dk.cam.unproject_position(tablet_n.position).distance_to(p) < 100:
+		main.tablet.ac("")
+		return
 	if hal == "okut":
 		var e := _yakin_esya(p)
 		if not e.is_empty():
@@ -525,6 +775,11 @@ func dokun(p: Vector2) -> void:
 		var c := dk.cam.unproject_position(POSETLIK + Vector3(0, .15, 0))
 		if c.distance_to(p) < 105:
 			poset_ekle()
+	elif hal == "kart":
+		if kart and kart_h in ["cek", "temas"] and dk.cam.unproject_position(kart.position).distance_to(p) < 200:
+			tut = {"n": kart, "tur": "kart"}
+			tut["fark"] = dk.duzlem(p, Plane(Vector3.UP, Y + .14)) - kart.position
+			Ses.cal("al")
 	elif hal == "nakit":
 		var t := dk.duzlem(p, Plane(Vector3.UP, Y + .02))
 		for i in range(tabla.size() - 1, -1, -1):
@@ -554,6 +809,8 @@ func surukle(p: Vector2) -> void:
 	if tut["tur"] == "esya":
 		var h := dk.duzlem(p, Plane(Vector3.UP, Y + .14)) - (tut["fark"] as Vector3)
 		tut["h"] = Vector3(clampf(h.x, -2.0, 1.5), Y + .13, clampf(h.z, -.55, .55))
+	elif tut["tur"] == "kart":
+		_kart_surukle(dk.duzlem(p, Plane(Vector3.UP, Y + .14)) - (tut["fark"] as Vector3) * Vector3(1, 0, 1))
 	else:
 		(tut["n"] as Node3D).position = dk.duzlem(p, Plane(Vector3.UP, Y + .10))
 
@@ -563,6 +820,13 @@ func birakildi(p: Vector2) -> void:
 		return
 	var e := tut
 	tut = {}
+	if e["tur"] == "kart":
+		if hal == "kart" and kart_h in ["cek", "temas"]:
+			temas = 0.0
+			if kart_h == "cek" and kart_bas > 0.0:
+				pos_yaz(Veri.tl(toplam), "Aşağıya kadar çek")
+			_kart_eve()
+		return
 	if e["tur"] == "para":
 		var n: Node3D = e["n"]
 		var dk: Dukkan = main.dukkan
@@ -573,7 +837,7 @@ func birakildi(p: Vector2) -> void:
 		n.queue_free()
 		return
 	# hızlı kaydırma: parmak okuyucuyu geçtiyse okut
-	if not e["okundu"] and (e["h"] as Vector3).x > -.10:
+	if not e["okundu"] and ((e["h"] as Vector3).x > -.10 or (Durum.var_mi("okuyucu") and p.distance_to(_bas) < 40)):
 		_okut(e)
 	if e["okundu"]:
 		_torbaya(e)

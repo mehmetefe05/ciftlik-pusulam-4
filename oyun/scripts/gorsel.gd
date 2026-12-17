@@ -4,6 +4,7 @@ class_name Gorsel
 static var _mesh := {}
 static var _mat := {}
 const RENK := {
+	"bitki": Color(.36, .60, .30), "toprak": Color(.80, .52, .38),
 	"ahsap": Color(1, .93, .84), "ahsap_koyu": Color(.62, .48, .40), "cay": Color(.62, .20, .06), "yesil": Color(.22, .42, .34), "krem": Color(.95, .92, .86), "beyaz": Color(.94, .95, .96),
 	"mavi": Color(.15, .38, .64), "metal": Color(.80, .82, .83), "koyu": Color(.17, .17, .19), "kirmizi": Color(.76, .18, .14), "cuval": Color(.80, .60, .38), "mermer": Color(.93, .92, .9)}
 
@@ -81,6 +82,26 @@ static func esya(ad: String) -> MeshInstance3D:
 		else:
 			m.set_surface_override_material(i, duz(RENK.get(k, Color.WHITE), .3 if k == "metal" else .5, .5 if k == "metal" else 0.0))
 	return m
+
+
+## Arayüz için ürünün küçük ön yüz resmi
+static func kucuk(u: String) -> Texture2D:
+	var k := "kucuk" + u
+	if not _mat.has(k):
+		var a := AtlasTexture.new()
+		a.atlas = load("res://tex/urun/%s.png" % u)
+		var b: Vector3 = Veri.URUN[u]["b"]
+		var o := b.x / b.y
+		if a.atlas.get_width() > 600:
+			a.region = {"gazoz": Rect2(350, 240, 324, 215), "su": Rect2(350, 225, 324, 190), "deterjan": Rect2(350, 110, 324, 292), "kola": Rect2(350, 190, 324, 180), "yag": Rect2(350, 222, 324, 210), "kolonya": Rect2(350, 232, 324, 212)}.get(u, Rect2(350, 140, 324, 290))
+		elif Veri.URUN[u]["yer"] == "ekmek":
+			a.region = Rect2(40, 120, 430, 270)
+		elif o > 1.0:
+			a.region = Rect2(0, 0, 512, 512 / o if u != "yumurta" else 220.0)
+		else:
+			a.region = Rect2(0, 0, minf(352, 512 * o), 512)
+		_mat[k] = a
+	return _mat[k]
 
 
 static func kutu(b: Vector3, p: Vector3, m: Material, ust: Node3D) -> MeshInstance3D:

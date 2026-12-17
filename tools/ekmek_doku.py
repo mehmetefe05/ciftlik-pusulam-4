@@ -47,3 +47,34 @@ for i in range(4):
 yy,xx=np.mgrid[0:512,0:512]; dx=np.minimum(xx%k,k-xx%k); dy=np.minimum(yy%k,k-yy%k); a+=np.clip((10-np.minimum(dx,dy))*2,0,14)[...,None]
 a[np.minimum(dx,dy)<3]=(214,206,190)
 Image.fromarray(np.clip(a,0,255).astype('uint8')).save(f'{O}/fayans.png')
+
+# --- dededen kalma hâl: dökülmüş sıva, yıpranmış beton zemin
+def catlak(a,n,renk,adet,tohum):
+    r=np.random.default_rng(tohum); im=Image.fromarray(np.clip(a,0,255).astype('uint8')); d=ImageDraw.Draw(im)
+    for _ in range(adet):
+        x,y=r.uniform(0,n,2); ang=r.uniform(0,6.28)
+        for _ in range(r.integers(14,38)):
+            ang+=r.normal(0,.45); x2,y2=x+math.cos(ang)*n*.013,y+math.sin(ang)*n*.013
+            for ox in(-n,0,n):
+                for oy in(-n,0,n): d.line((x+ox,y+oy,x2+ox,y2+oy),fill=renk,width=int(r.integers(1,4)))
+            x,y=x2,y2
+    return np.asarray(im).astype(float)
+import math
+from PIL import ImageDraw
+def cev(n,f):  # döşenebilir gürültü
+    a=np.zeros((n,n))
+    for i in range(5):
+        k=f*2**i; q=rng.random((k,k)); q=np.pad(q,((0,2),(0,2)),mode='wrap'); im=Image.fromarray((q*255).astype('uint8')).resize((int(n*(k+2)/k),)*2,Image.BICUBIC); a+=np.asarray(im)[:n,:n]/255/2**i
+    return (a-a.min())/(a.max()-a.min())
+n=1024; g1,g2=cev(n,3),cev(n,6)
+w=karis((206,196,170),(176,164,136),g1); w-=np.clip(g2-.62,0,1)[...,None]*np.array((120,110,90))
+dk=cev(n,4); m=np.clip((dk-.70)*22,0,1)[...,None]
+yy,xx=np.mgrid[0:n,0:n]; sira=yy//32; tx=(xx+(sira%2)*36)%73; harc=((yy%32)<4)|(tx<4)
+tug=np.where(harc[...,None],np.array((168,158,140)),np.array((158,88,62))+((cev(n,16)-.5)*50)[...,None])
+w=w*(1-m)+tug*m; ken=np.clip(1-np.abs(dk-.70)*60,0,1)[...,None]; w=w*(1-ken*.35)
+w=catlak(w,n,(120,108,88),7,4); Image.fromarray(np.clip(w,0,255).astype('uint8')).save(f'{O}/siva_eski.png')
+g1,g2=cev(n,4),cev(n,9); w=karis((150,144,134),(112,106,98),g1); w-=np.clip(g2-.6,0,1)[...,None]*70
+for _ in range(2600):
+    x,y=rng.integers(0,n,2); w[y:y+rng.integers(1,4),x:x+rng.integers(1,4)]+=rng.uniform(-28,34)
+for q in range(0,n,512): w[q:q+5]*=.6; w[:,q:q+5]*=.6
+w=catlak(w,n,(70,64,58),9,8); Image.fromarray(np.clip(w,0,255).astype('uint8')).save(f'{O}/zemin_eski.png')

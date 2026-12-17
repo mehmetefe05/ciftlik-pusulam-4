@@ -1,0 +1,442 @@
+class_name Tablet
+extends CanvasLayer
+## Dükkân tableti: sipariş, geliştirme, ürün çeşitleri, personel, veresiye defteri ve görevler.
+
+const SEKME := [["siparis", "Sipariş", "kamyon"], ["gelistir", "Geliştir", "yukselt"], ["urun", "Ürünler", "urun"], ["personel", "Personel", "kisi"], ["defter", "Veresiye", "defter"], ["gorev", "Görevler", "gorev"]]
+const ZEMIN := Color("fbf3e2")
+var main: Node
+var acik := false
+var sekme := "siparis"
+var sepet := {}              # urun -> koli
+var _kok: Control
+var _ic: VBoxContainer
+var _alt: HBoxContainer
+var _kay: ScrollContainer
+var _sek := {}
+var _para: Label
+var _say := {}
+var _b_acil: Button
+var _b_yarin: Button
+var _toplam: Label
+
+
+func _ready() -> void:
+	layer = 3
+
+
+func ac(s: String) -> void:
+	if acik or main.hal in ["menu", "bitti"] or main.arayuz._perde():
+		return
+	if s != "":
+		sekme = s
+	elif Durum.gorev < Veri.GOREV.size() and Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]):
+		sekme = "gorev"
+	acik = true
+	Ses.cal("al")
+	_kur()
+	_doldur()
+
+
+func kapat() -> void:
+	if not acik:
+		return
+	acik = false
+	_kok.queue_free()
+	_kok = null
+	Durum.kaydet()
+
+
+func _kur() -> void:
+	_kok = ColorRect.new()
+	(_kok as ColorRect).color = Color(.06, .04, .02, .55)
+	_kok.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_kok.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_kok)
+	var e := get_viewport().get_visible_rect().size
+	var gov := PanelContainer.new()
+	var st := Arayuz.stil(Color("1c1d22"), 52, Color("3b3d46"), 4, 30)
+	st.content_margin_top = 26
+	st.content_margin_bottom = 26
+	gov.add_theme_stylebox_override("panel", st)
+	gov.size = Vector2(minf(1660, e.x - 90), minf(1010, e.y - 50))
+	gov.position = (e - gov.size) / 2
+	_kok.add_child(gov)
+	var ek := PanelContainer.new()
+	var es := Arayuz.stil(ZEMIN, 28, Color.TRANSPARENT, 0, 0)
+	es.shadow_size = 0
+	ek.add_theme_stylebox_override("panel", es)
+	ek.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	gov.add_child(ek)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 0)
+	ek.add_child(h)
+	# sol menü
+	var sol := PanelContainer.new()
+	var ss := StyleBoxFlat.new()
+	ss.bg_color = Color("4a3222")
+	ss.set_content_margin_all(16)
+	sol.add_theme_stylebox_override("panel", ss)
+	sol.custom_minimum_size.x = 268
+	h.add_child(sol)
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 10)
+	sol.add_child(sv)
+	_sek.clear()
+	for x: Array in SEKME:
+		var b := Arayuz.dugme(x[1], 27, Color("4a3222"), func() -> void:
+			sekme = x[0]
+			_kay.scroll_vertical = 0
+			_doldur(), x[2])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size.y = 98
+		b.name = "sek_" + x[0]
+		sv.add_child(b)
+		_sek[x[0]] = b
+	# sağ taraf
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 0)
+	h.add_child(v)
+	var ust := PanelContainer.new()
+	var us := StyleBoxFlat.new()
+	us.bg_color = Color("efe0c0")
+	us.set_content_margin_all(14)
+	us.content_margin_left = 30
+	ust.add_theme_stylebox_override("panel", us)
+	v.add_child(ust)
+	var uh := HBoxContainer.new()
+	uh.add_theme_constant_override("separation", 24)
+	ust.add_child(uh)
+	var bas := Arayuz.yazi("", 38, Arayuz.KIRMIZI, 900)
+	bas.name = "baslik"
+	bas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	uh.add_child(bas)
+	_para = Arayuz.yazi("", 36, Arayuz.KOYU, 800)
+	uh.add_child(_para)
+	var k := Arayuz.dugme("Kapat", 28, Arayuz.KIRMIZI, kapat)
+	k.name = "tablet_kapat"
+	uh.add_child(k)
+	_kay = ScrollContainer.new()
+	_kay.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_kay.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_kay.scroll_deadzone = 18
+	v.add_child(_kay)
+	var pay := MarginContainer.new()
+	for y: String in ["left", "right", "top", "bottom"]:
+		pay.add_theme_constant_override("margin_" + y, 24)
+	pay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pay.mouse_filter = Control.MOUSE_FILTER_PASS
+	_kay.add_child(pay)
+	_ic = VBoxContainer.new()
+	_ic.add_theme_constant_override("separation", 16)
+	_ic.mouse_filter = Control.MOUSE_FILTER_PASS
+	pay.add_child(_ic)
+	var ap := PanelContainer.new()
+	ap.add_theme_stylebox_override("panel", us)
+	v.add_child(ap)
+	_alt = HBoxContainer.new()
+	_alt.add_theme_constant_override("separation", 18)
+	ap.add_child(_alt)
+	# açılış hareketi
+	gov.pivot_offset = gov.size / 2
+	gov.scale = Vector2.ONE * .9
+	create_tween().tween_property(gov, "scale", Vector2.ONE, .2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _temiz(n: Node) -> void:
+	for c in n.get_children():
+		c.hide()
+		c.queue_free()
+
+
+func _doldur() -> void:
+	if not acik:
+		return
+	_temiz(_ic)
+	_temiz(_alt)
+	_say.clear()
+	for k: String in _sek:
+		var c := Arayuz.KIRMIZI if k == sekme else Color("4a3222")
+		for d: String in ["normal", "hover"]:
+			(_sek[k] as Button).add_theme_stylebox_override(d, Arayuz.stil(c, 20, c.lightened(.15), 2, 16))
+	_para.text = Veri.tl(Durum.para)
+	var bas: Label = _kok.find_child("baslik", true, false)
+	bas.text = {"siparis": "Toptancı siparişi", "gelistir": "Dükkânı geliştir", "urun": "Yeni ürün çeşitleri", "personel": "Personel", "defter": "Veresiye defteri", "gorev": "Görevler"}[sekme]
+	match sekme:
+		"siparis":
+			_siparis()
+		"gelistir":
+			_gelistir()
+		"urun":
+			_urunler()
+		"personel":
+			_personel()
+		"defter":
+			_defter()
+		"gorev":
+			_gorevler()
+	(_alt.get_parent() as Control).visible = _alt.get_child_count() > 0
+
+
+func _izgara() -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 16)
+	g.add_theme_constant_override("v_separation", 14)
+	g.mouse_filter = Control.MOUSE_FILTER_PASS
+	_ic.add_child(g)
+	return g
+
+
+## Ortak kart: resim, iki satır yazı, sağda düğme yeri
+func _kart(ust: Node, t: Texture2D, ad: String, alt_: String, soluk: bool = false, renk: Color = Color.WHITE) -> HBoxContainer:
+	var p := PanelContainer.new()
+	var s := Arayuz.stil(Color.WHITE if not soluk else Color("efe6d4"), 20, Color("e6d6b6"), 2, 16)
+	s.shadow_size = 3
+	p.add_theme_stylebox_override("panel", s)
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	ust.add_child(p)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 16)
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.add_child(h)
+	var r := TextureRect.new()
+	r.texture = t
+	r.modulate = renk if not soluk else renk * Color(1, 1, 1, .55)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.custom_minimum_size = Vector2(78, 88)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(r)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	var a := Arayuz.yazi(ad, 27, Arayuz.KOYU, 800)
+	a.name = "ad"
+	v.add_child(a)
+	var b := Arayuz.yazi(alt_, 20, Arayuz.GRI.darkened(.25), 600)
+	b.name = "alt"
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size.x = 200
+	v.add_child(b)
+	return h
+
+
+func _dgm(t: String, b: int, c: Color, f: Callable, ad: String, en: float = 0.0) -> Button:
+	var d := Arayuz.dugme(t, b, c, f)
+	d.mouse_filter = Control.MOUSE_FILTER_PASS
+	d.name = ad
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	d.custom_minimum_size = Vector2(en, 70)
+	return d
+
+
+# ---------- sipariş
+func _siparis() -> void:
+	if Durum.yuvalar.all(func(y: Dictionary) -> bool: return y["urun"] == ""):
+		return
+	var g := _izgara()
+	for u: String in Durum.urunler:
+		var h := _kart(g, Gorsel.kucuk(u), Veri.URUN[u]["ad"], _stok(u))
+		(h.find_child("alt", true, false) as Label).add_theme_color_override("font_color", Arayuz.KIRMIZI if Durum.toplam(u) <= 2 else Arayuz.GRI.darkened(.25))
+		h.add_child(_dgm("–", 34, Color("6b4a34"), func() -> void: _kolu(u, -1), "eksi_" + u, 66))
+		var l := Arayuz.yazi("0", 32, Arayuz.KOYU, 900)
+		l.custom_minimum_size.x = 46
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(l)
+		_say[u] = l
+		h.add_child(_dgm("+", 34, Arayuz.YESIL, func() -> void: _kolu(u, 1), "arti_" + u, 66))
+	_alt.add_child(_dgm("Eksikleri doldur", 26, Color("c98a12"), _oner, "oner", 250))
+	_toplam = Arayuz.yazi("", 24, Arayuz.KOYU, 700)
+	_toplam.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_toplam.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_toplam.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_alt.add_child(_toplam)
+	_b_yarin = _dgm("", 26, Arayuz.YESIL, func() -> void: _ver(false), "yarin", 290)
+	_alt.add_child(_b_yarin)
+	_b_acil = _dgm("", 26, Color("e0701a"), func() -> void: _ver(true), "acil", 290)
+	if not Durum.gece:
+		_alt.add_child(_b_acil)
+	_sepet_yaz()
+
+
+func _stok(u: String) -> String:
+	var y := int(Durum.yolda.get(u, 0))
+	return "Rafta %d · Depoda %d%s\nKoli (%d adet) %s" % [Durum.rafta(u), int(Durum.depo.get(u, 0)), " · Yolda %d" % y if y > 0 else "", Veri.koli(u), Veri.tl(Veri.koli_fiyat(u, false))]
+
+
+func _kolu(u: String, d: int) -> void:
+	sepet[u] = clampi(int(sepet.get(u, 0)) + d, 0, 9)
+	if sepet[u] == 0:
+		sepet.erase(u)
+	_sepet_yaz()
+
+
+func _oner() -> void:
+	sepet.clear()
+	var kal := Durum.para
+	# önce en çok eksiği olanlar; para yetmezse durur
+	var l := Durum.urunler.duplicate()
+	l.sort_custom(func(a: String, b: String) -> bool: return float(Durum.toplam(a)) / Durum.hedef(a) < float(Durum.toplam(b)) / Durum.hedef(b))
+	for tur in 3:
+		for u: String in l:
+			if int(sepet.get(u, 0)) < Durum.oneri(u, Durum.gece) and Veri.koli_fiyat(u, false) <= kal:
+				sepet[u] = int(sepet.get(u, 0)) + 1
+				kal -= Veri.koli_fiyat(u, false)
+	if sepet.is_empty():
+		main.arayuz.bildir("Eksik görünmüyor, raflar ve depo iyi durumda.")
+	_sepet_yaz()
+
+
+func tutar(hizli: bool) -> int:
+	var t := 0
+	for u: String in sepet:
+		t += Veri.koli_fiyat(u, hizli) * int(sepet[u])
+	return t
+
+
+func _sepet_yaz() -> void:
+	for u: String in _say:
+		_say[u].text = str(int(sepet.get(u, 0)))
+		_say[u].add_theme_color_override("font_color", Arayuz.YESIL if sepet.has(u) else Arayuz.GRI)
+	var a := tutar(false)
+	var b := tutar(true)
+	_b_yarin.text = "Yarın sabah · %s" % Veri.tl(a)
+	_b_yarin.disabled = sepet.is_empty() or a > Durum.para
+	_b_acil.text = "Acil, 10 sn · %s" % Veri.tl(b)
+	_b_acil.disabled = sepet.is_empty() or b > Durum.para
+	_toplam.text = "Paran yetmiyor" if a > Durum.para else ("Koli ekle" if sepet.is_empty() else "")
+
+
+func _ver(hizli: bool) -> void:
+	if main.siparis(sepet, hizli):
+		sepet.clear()
+		_doldur()
+
+
+# ---------- geliştirme
+func _durum(k: String) -> String:
+	var g: Dictionary = Veri.GELISTIRME[k]
+	if g.has("sart") and not Durum.var_mi(g["sart"]):
+		return "Önce: " + str(Veri.GELISTIRME[g["sart"]]["ad"])
+	if int(g.get("yildiz", 0)) > Durum.yildiz:
+		return "%d yıldız gerek (sende %d)" % [g["yildiz"], Durum.yildiz]
+	return ""
+
+
+func _gelistir() -> void:
+	var g := _izgara()
+	var l := Veri.GELISTIRME.keys()
+	l.sort_custom(func(a: String, b: String) -> bool:
+		var x := (2 if Durum.var_mi(a) else (1 if _durum(a) != "" else 0)) * 100000000 + int(Veri.GELISTIRME[a]["fiyat"])
+		var y := (2 if Durum.var_mi(b) else (1 if _durum(b) != "" else 0)) * 100000000 + int(Veri.GELISTIRME[b]["fiyat"])
+		return x < y)
+	for k: String in l:
+		var v: Dictionary = Veri.GELISTIRME[k]
+		var kilit := _durum(k)
+		var h := _kart(g, load("res://tex/ik_%s.png" % (v["ik"] if kilit == "" else "kilit")), v["ad"], v["acik"] if kilit == "" else str(v["acik"]) + "\n" + kilit, kilit != "", Color("b3261e") if not Durum.var_mi(k) else Arayuz.YESIL)
+		if Durum.var_mi(k):
+			h.add_child(Arayuz.yazi("Alındı", 24, Arayuz.YESIL, 800))
+		else:
+			var b := _dgm(Veri.tl(v["fiyat"]), 25, Arayuz.YESIL, func() -> void: _al(k), "al_" + k, 170)
+			b.disabled = kilit != "" or Durum.para < int(v["fiyat"])
+			h.add_child(b)
+
+
+func _al(k: String) -> void:
+	if main.gelistirme_al(k):
+		_doldur()
+
+
+# ---------- ürünler
+func _urunler() -> void:
+	_ic.add_child(Arayuz.yazi("%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir." % Durum.urunler.size(), 24, Arayuz.GRI.darkened(.3), 600))
+	var g := _izgara()
+	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u))
+	l.sort_custom(func(a: String, b: String) -> bool: return (0 if Durum.bos_goz(a) >= 0 else 10000000) + int(Veri.URUN[a]["lisans"]) < (0 if Durum.bos_goz(b) >= 0 else 10000000) + int(Veri.URUN[b]["lisans"]))
+	for u: String in l:
+		var v: Dictionary = Veri.URUN[u]
+		var yer := Durum.bos_goz(u) >= 0
+		var h := _kart(g, Gorsel.kucuk(u), v["ad"], "Alış %s · Satış %s%s" % [Veri.tl(v["alis"]), Veri.tl(v["satis"]), "" if yer else "\nBoş göz yok: " + {"raf": "yeni raf al", "dolap": "dolap al", "ekmek": ""}[v["yer"]]], not yer)
+		var b := _dgm(Veri.tl(v["lisans"]), 25, Arayuz.YESIL, func() -> void:
+			if main.urun_al(u):
+				_doldur(), "urun_" + u, 150)
+		b.disabled = not yer or Durum.para < int(v["lisans"])
+		h.add_child(b)
+
+
+# ---------- personel
+func _personel() -> void:
+	_ic.add_child(Arayuz.yazi("Personel her gün maaş alır. Eğittikçe hızlanır.", 24, Arayuz.GRI.darkened(.3), 600))
+	for k: String in Veri.PERSONEL:
+		var v: Dictionary = Veri.PERSONEL[k]
+		var s := Durum.seviye(k)
+		var sart: String = v["sart"]
+		var tamam := Durum.var_mi(sart) or Durum.personel.has(sart)
+		var sad: String = Veri.GELISTIRME[sart]["ad"] if Veri.GELISTIRME.has(sart) else Veri.PERSONEL[sart]["ad"]
+		var t := str(v["is"]) + "\nGünlük maaş %s" % Veri.tl(main.maas(k, maxi(1, s)))
+		if not tamam:
+			t += " · Önce: " + sad
+		elif s > 0:
+			t += " · Seviye %d / %d" % [s, Veri.MAX_SEVIYE]
+		var h := _kart(_ic, load("res://tex/ik_%s.png" % ("kisi" if tamam else "kilit")), v["ad"], t, not tamam, Arayuz.YESIL if s > 0 else Arayuz.KIRMIZI)
+		if s == 0:
+			var b := _dgm("İşe al · " + Veri.tl(v["fiyat"]), 25, Arayuz.YESIL, func() -> void:
+				if main.ise_al(k):
+					_doldur(), "ise_" + k, 280)
+			b.disabled = not tamam or Durum.para < int(v["fiyat"])
+			h.add_child(b)
+			continue
+		if k == "kasiyer":
+			h.add_child(_dgm("Kasada" if Durum.kasiyer_acik else "Molada", 24, Color("6b4a34"), func() -> void:
+				Durum.kasiyer_acik = not Durum.kasiyer_acik
+				main.arayuz.gezinme_yenile()
+				_doldur(), "kasiyer_ac", 150))
+		if s < Veri.MAX_SEVIYE:
+			var f: int = main.egitim(k)
+			var b := _dgm("Eğit · " + Veri.tl(f), 25, Color("c98a12"), func() -> void:
+				if main.egit(k):
+					_doldur(), "egit_" + k, 240)
+			b.disabled = Durum.para < f
+			h.add_child(b)
+		else:
+			h.add_child(Arayuz.yazi("Usta", 26, Arayuz.YESIL, 900))
+
+
+# ---------- veresiye
+func _defter() -> void:
+	var t := Durum.borc_toplam()
+	_ic.add_child(Arayuz.yazi("Toplam alacak: %s. Güvendiğin öder, güvenmediğin kaybolabilir." % Veri.tl(t) if t > 0 else "Defter boş. Bazı mahalleliler alışverişi deftere yazdırmak ister.", 26, Arayuz.GRI.darkened(.3), 600))
+	for k: String in Durum.defter:
+		var d: Dictionary = Durum.defter[k]
+		if int(d["borc"]) <= 0 and int(d.get("odedi", 0)) == 0:
+			continue
+		var g := Durum.gun - int(d["gun"])
+		var h := _kart(_ic, load("res://tex/ik_defter.png"), k, ("%d gündür borçlu" % g if int(d["borc"]) > 0 else "Borcu yok") + (" · Bugüne kadar %s ödedi" % Veri.tl(d["odedi"]) if int(d.get("odedi", 0)) > 0 else ""), false, Arayuz.KIRMIZI if int(d["borc"]) > 0 else Arayuz.YESIL)
+		h.add_child(Arayuz.yazi(Veri.tl(d["borc"]), 32, Arayuz.KIRMIZI if int(d["borc"]) > 0 else Arayuz.YESIL, 900))
+
+
+# ---------- görevler
+func _gorevler() -> void:
+	for i in Veri.GOREV.size():
+		if i > Durum.gorev + 4:
+			break
+		var g: Dictionary = Veri.GOREV[i]
+		var bit := i < Durum.gorev
+		var simdi := i == Durum.gorev
+		var h := _kart(_ic, load("res://tex/ik_%s.png" % ("yildiz" if bit or simdi else "kilit")), g["ad"], "Tamamlandı" if bit else "Ödül: " + Veri.tl(g["odul"]), not bit and not simdi, Arayuz.YESIL if bit else Color("f0a91b"))
+		if simdi:
+			var ok := Durum.gorev_bitti(g["id"])
+			var b := _dgm("Ödülü al" if ok else "Sürüyor", 26, Arayuz.YESIL, func() -> void:
+				main.gorev_odul()
+				_doldur(), "odul", 200)
+			b.disabled = not ok
+			h.add_child(b)
+	await get_tree().process_frame
+	if acik and sekme == "gorev":
+		_kay.scroll_vertical = maxi(0, Durum.gorev - 1) * 130

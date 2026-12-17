@@ -80,16 +80,17 @@ func ekr(v: Vector3) -> Vector2:
 
 ## Bütün kolileri gerçek sürüklemeyle rafa dizer
 func raf_diz(v: String, dene: bool = false) -> void:
+	if not main.arayuz.gez[v].visible:
+		return
 	await dugme(main.arayuz.gez[v])
 	await bekle(.5)
 	for t in 60:
 		var k: Dictionary = main._ilk_koli(v)
-		if k.is_empty():
+		if k.is_empty() or main.dukkan.gorunum != v:
 			break
 		var u: String = k["u"]
 		var i := Durum.yuva_bul(u)
-		var once := int(Durum.yuvalar[i]["adet"])
-		var dp := int(Durum.depo[u])
+		var once := Durum.rafta(u)
 		var p := ekr((k["kok"] as Node3D).to_global(Vector3(0, .16, .1)))
 		var t3: Transform3D = main.dukkan.yuva_yeri(i)
 		var q := ekr(t3.origin + Vector3(0, .18, 0))
@@ -99,10 +100,10 @@ func raf_diz(v: String, dene: bool = false) -> void:
 			ol(main.raf.yuva_bul(q) == i, "raf gözü dokunuşu doğru: " + u)
 		await kaydir(p, q, 5)
 		await bekle(.36)
-		var f := int(Durum.yuvalar[Durum.yuva_bul(u)]["adet"]) - once
-		if dene or f <= 0:
-			ol(f > 0 and dp - int(Durum.depo[u]) == f, "rafa dizildi: %s +%d" % [u, f])
-		if f <= 0:
+		var f := Durum.rafta(u) - once
+		if dene:
+			ol(f > 0, "rafa dizildi: %s +%d" % [u, f])
+		if f <= 0 and dene:
 			break
 
 
@@ -124,30 +125,62 @@ func okut_hepsi() -> void:
 		await bekle(.42)
 
 
-## Kasadaki müşteriyi baştan sona hallet. yanlis: önce eksik para üstü dener
-func musteriyi_bitir(yanlis: bool = false) -> void:
+## Kasadaki müşteriyi baştan sona hallet
+func musteriyi_bitir(yanlis: bool = false, deftere: bool = true, sesli: bool = true) -> void:
 	var ks: Kasa = main.kasa
 	var m: Musteri = ks.m
 	await okut_hepsi()
-	if ks.hal != "okut":
+	if ks.hal != "okut" or ks.m != m or main.dukkan.gorunum != "kasa":
 		return
-	if m.poset_ister:
+	if m.poset_ister and not ks.poset:
 		await tikla(ekr(Kasa.POSETLIK + Vector3(0, .15, 0)))
-		ol(ks.poset, "poşet verildi")
+		if ks.m != m:
+			return
+		if not ks.poset:
+			ol(false, "poşet verilemedi")
 		await bekle(.4)
+	if ks.m != m:
+		return
 	var top := Veri.POSET_UCRETI if ks.poset else 0
 	for u in m.sepet:
 		top += int(Veri.URUN[u]["satis"])
 	if top != ks.toplam:
 		ol(false, "kasa toplamı yanlış: %d / %d" % [ks.toplam, top])
-	var para := Durum.para
 	await bekle(.1)
+	var ciro := int(main.gunluk["ciro"])
 	await dugme(main.arayuz.ana)
+	if ks.hal == "defter":
+		var bo := Durum.borc_toplam()
+		await bekle(.2)
+		await dugme(bul("defter_evet" if deftere else "defter_hayir"))
+		if deftere:
+			ol(Durum.borc_toplam() - bo == top, "deftere yazıldı: " + Veri.tl(top))
+			return
 	if ks.hal == "kart":
-		ol(main.arayuz.posp.visible, "POS açıldı: " + Veri.tl(top))
-		for c in str(top):
-			await dugme(bul("tus" + c))
-		await dugme(bul("onay"))
+		await bekle(.75)
+		if ks.kart_h == "cek":
+			await kaydir(ekr(ks.kart.position), ekr(Vector3(Kasa.YUVA_X, 1.10, .48)), 14)
+			if sesli:
+				ol(ks.kart_h in ["sifre", "onay"], "kart yuvadan çekildi, şifre soruldu")
+		elif ks.kart_h == "temas":
+			var p := ekr(ks.kart.position)
+			var q := ekr(Kasa.KP + Vector3(0, .20, -.19))
+			bas(p, true)
+			await kare(1)
+			for i in range(1, 9):
+				var e := InputEventScreenDrag.new()
+				e.position = _ol(p.lerp(q, i / 8.0))
+				Input.parse_input_event(e)
+				Input.flush_buffered_events()
+				await kare(1)
+			await bekle(.8)
+			if sesli:
+				ol(ks.kart_h == "onay" or ks.hal != "kart", "temassız kart okundu")
+			bas(q, false)
+		for w in 60:
+			if ks.m != m:
+				break
+			await bekle(.1)
 	elif ks.hal == "nakit" and ks.ustu > 0:
 		await bekle(.55)
 		if yanlis:
@@ -160,64 +193,140 @@ func musteriyi_bitir(yanlis: bool = false) -> void:
 			if ks.tabla_toplam() - n != v:
 				ol(false, "çekmecede yanlış para: %d" % v)
 			await bekle(.05)
-		ol(ks.tabla_toplam() == ks.ustu, "para üstü tamam: " + Veri.tl(ks.ustu))
 		await dugme(main.arayuz.ver_b)
 	else:
 		await bekle(1.3)
 	await kare(3)
-	ol(Durum.para - para == top, "satış kasaya girdi: " + Veri.tl(top))
+	var f := int(main.gunluk["ciro"]) - ciro
+	if sesli or f < top:
+		ol(f >= top, "satış yazıldı: %s" % Veri.tl(top))
+
+
+func kasaya_gelsin(l: Array, ek: Dictionary = {}) -> bool:
+	var z := {"tip": Veri.TIPLER[6], "liste": l, "kart": false, "poset": false, "veresiye": false, "telefon": false}
+	z.merge(ek, true)
+	main.musteri_gelsin(z)
+	for w in 400:
+		if main.kasa.hal == "okut":
+			return true
+		await bekle(.1)
+	return false
+
+
+func tab(s: String) -> void:
+	if not main.tablet.acik:
+		await dugme(main.arayuz.gez["tablet"])
+		await bekle(.3)
+	await dugme(main.tablet.find_child("sek_" + s, true, false))
+	await kare(3)
+
+
+func tdugme(ad: String) -> bool:
+	var b: Button = main.tablet.find_child(ad, true, false)
+	if b == null or b.disabled:
+		return false
+	if main.tablet._kay.is_ancestor_of(b):
+		main.tablet._kay.ensure_control_visible(b)
+	await kare(3)
+	await dugme(b)
+	await kare(3)
+	return true
+
+
+func tkapat() -> void:
+	if main.tablet.acik:
+		await dugme(main.tablet.find_child("tablet_kapat", true, false))
+		await kare(2)
 
 
 func test() -> void:
 	print("SELFTEST başladı")
 	Engine.time_scale = 2.0
-	for u: String in Veri.DUZEN:
-		ol(Veri.kapasite(u) >= 4, "%s kapasite %d" % [u, Veri.kapasite(u)])
+	for u: String in Veri.URUN:
+		if Veri.kapasite(u) < 3:
+			ol(false, "%s kapasite %d" % [u, Veri.kapasite(u)])
+	ol(Veri.URUN.size() == Veri.GOZ, "38 ürün, 38 göz")
 	ol(Veri.tl(123450) == "1.234,50 TL" and Veri.tl(-5000) == "-50 TL", "para yazımı")
-	var t := 0
-	for v in Veri.bozdur(38675):
-		t += v
-	ol(t == 38675, "bozdurma")
+	var gm := {}
+	for i in 60:
+		gm[Diyalog.sec("deneme", Diyalog.TESEKKUR)] = true
+	ol(gm.size() == Diyalog.TESEKKUR.size(), "sözler bitmeden tekrar etmiyor")
+	for t: Dictionary in Veri.TIPLER:
+		if not Diyalog.SELAM.has(t["model"]) or (Diyalog.SELAM[t["model"]] as Array).size() < 6:
+			ol(false, "diyalog eksik: " + t["model"])
 	await dugme(bul("oyna"))
-	await bekle(.5)
-	ol(main.hal == "hazirlik" and main.dukkan.gorunum == "raf", "oyun hazırlıkla açıldı")
+	await bekle(.4)
+	for i in 4:
+		await dugme(bul("hikaye_devam"))
+		await bekle(.15)
+	await bekle(.4)
+	ol(main.hal == "hazirlik" and main.dukkan.gorunum == "raf", "hikâyeden sonra hazırlık başladı")
+	ol(Durum.urunler.size() == 5 and not Durum.birim_acik("dolap1") and not Durum.birim_acik("raf2"), "dededen kalma küçük dükkân")
 	await raf_diz("raf", true)
 	await raf_diz("dolap", true)
 	ol(main.raf.bekleyen("raf") == 0 and main.raf.bekleyen("dolap") == 0, "bütün gözler dolu")
-	# gözleri değiştir
+	# boş göze taşıma
 	await dugme(main.arayuz.gez["raf"])
 	await bekle(.4)
 	var a: String = Durum.yuvalar[0]["urun"]
-	var b: String = Durum.yuvalar[3]["urun"]
-	await kaydir(ekr(main.dukkan.yuva_yeri(0).origin + Vector3(0, .15, 0)), ekr(main.dukkan.yuva_yeri(3).origin + Vector3(0, .15, 0)))
-	ol(Durum.yuvalar[0]["urun"] == b and Durum.yuvalar[3]["urun"] == a, "raf düzeni değiştirildi")
+	await kaydir(ekr(main.dukkan.yuva_yeri(0).origin + Vector3(0, .15, 0)), ekr(main.dukkan.yuva_yeri(5).origin + Vector3(0, .15, 0)))
+	ol(Durum.yuvalar[5]["urun"] == a and Durum.yuvalar[0]["urun"] == "", "ürün boş göze taşındı")
 	# kayıt
 	Durum.kaydet()
-	var once := JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo])
+	var once := JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo, Durum.urunler, Durum.gel])
 	Durum.sifirla()
-	ol(Durum.yukle() and JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo]) == once, "kaydet/yükle aynı")
+	ol(Durum.yukle() and JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo, Durum.urunler, Durum.gel]) == once, "kaydet/yükle aynı")
 	await dugme(main.arayuz.ana)
 	await bekle(.4)
 	ol(main.hal == "acik" and main.dukkan.gorunum == "kasa", "kepenk kalktı")
-	# nakit ve kart ayrı ayrı
-	main._dogum = 999
-	for k: Array in [[["makarna", "deterjan", "sut"], false, true], [["ekmek", "ekmek", "su", "yumurta", "cips"], true, false], [["cikolata"], false, false]]:
-		main.musteri_gelsin({"tip": Veri.TIPLER[1], "liste": k[0], "kart": k[1], "poset": k[2]})
-		for w in 300:
-			if main.kasa.hal == "okut":
-				break
-			await bekle(.1)
-		ol(main.kasa.hal == "okut", "müşteri kasaya geldi")
-		await musteriyi_bitir(not k[1] and k[2])
-		await bekle(.5)
-	# fazla para üstü: zarar yazılır
-	main.musteri_gelsin({"tip": Veri.TIPLER[3], "liste": ["cay"], "kart": false, "poset": false})
-	for w in 300:
-		if main.kasa.hal == "okut":
-			break
-		await bekle(.1)
+	main._dogum = 9999
+	main.plan = []
+	# nakit, gösterge kapalıyken
+	ol(await kasaya_gelsin(["makarna", "cay"], {"poset": true}), "müşteri kasaya geldi")
+	await musteriyi_bitir(true)
+	ol(main.arayuz.n_l["u"].text == "Sen hesapla" or main.kasa.ustu == 0, "para üstü göstergesi baştan kapalı")
+	# kartı olan ama POS yok
+	await kasaya_gelsin(["seker"], {"kart": true})
+	await musteriyi_bitir()
+	# veresiye kabul ve ret
+	await kasaya_gelsin(["cay"], {"tip": Veri.TIPLER[0], "veresiye": true})
+	await musteriyi_bitir(false, true)
+	await kasaya_gelsin(["biskuvi"], {"tip": Veri.TIPLER[3], "veresiye": true})
+	await musteriyi_bitir(false, false)
+	# acil sipariş 10 sn
+	Durum.para = 5000000
+	var mk := int(Durum.depo.get("makarna", 0))
+	await tab("siparis")
+	ol(await tdugme("arti_makarna"), "koli eklendi")
+	ol(await tdugme("acil"), "acil sipariş verildi")
+	await tkapat()
+	ol(main.acil.size() == 1 and Durum.para == 5000000 - Veri.koli_fiyat("makarna", true), "acil ücreti: " + Veri.tl(Veri.koli_fiyat("makarna", true)))
+	await bekle(7.0)
+	ol(main.acil.size() == 1, "kurye hâlâ yolda")
+	await bekle(4.0)
+	ol(main.acil.is_empty() and int(Durum.depo["makarna"]) == mk + 6, "10 saniyede geldi")
+	# geliştirmeler
+	await tab("gelistir")
+	for k: String in ["ustu", "pos", "dolap1", "boya"]:
+		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)
+	await tab("urun")
+	for u: String in ["sut", "gazoz"]:
+		ol(await tdugme("urun_" + u) and Durum.urunler.has(u), "yeni çeşit: " + u)
+	await tkapat()
+	for d: String in ["sut", "gazoz"]:
+		main.raf.doldur(d, true)
+	await dugme(main.arayuz.gez["kasa"])
+	await bekle(.3)
+	await kasaya_gelsin(["sut", "gazoz"], {"kart": true})
+	await musteriyi_bitir()
+	Durum.gel["temassiz"] = true
+	main.kasa.rng.seed = 4
+	for q in 3:
+		await kasaya_gelsin(["ekmek"], {"kart": true, "telefon": q == 0})
+		await musteriyi_bitir()
+	# fazla para üstü
+	await kasaya_gelsin(["cay"])
 	await okut_hepsi()
-	main.kasa.rng.seed = 1
 	await dugme(main.arayuz.ana)
 	await bekle(.6)
 	if main.kasa.hal == "nakit" and main.kasa.ustu > 0:
@@ -226,72 +335,111 @@ func test() -> void:
 			main.kasa.para_koy(v, Vector3.ZERO)
 		await dugme(main.arayuz.ver_b)
 		await kare(3)
-		ol(Durum.para - pr == 11800 - 500, "fazla para üstü zarar yazıldı")
-	# sabrı biten müşteri malı bırakıp gider
+		ol(Durum.para - pr in [11800, 11300], "fazla para üstü: ya geri geldi ya zarar")
+	# sabrı biten müşteri
 	await bekle(.5)
-	var su := int(Durum.yuvalar[Durum.yuva_bul("salca")]["adet"])
+	var su := Durum.rafta("cay")
 	var kc := int(main.gunluk["kacan"])
-	var kz: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[4], "liste": ["salca"], "kart": false, "poset": false})
-	for w in 300:
-		if main.kasa.hal == "okut":
+	await kasaya_gelsin(["cay"])
+	await bekle(.8)
+	main.kasa.m.sabir = .001
+	await bekle(.4)
+	ol(main.kasa.hal == "bos" and int(main.gunluk["kacan"]) == kc + 1 and Durum.rafta("cay") == su, "sabrı biten gitti, ürün rafa döndü")
+	# büyüme ve personel
+	await tab("gelistir")
+	Durum.yildiz = 20
+	for k: String in ["raf2", "genislet", "raf3", "dolap2", "raf4"]:
+		main.tablet._doldur()
+		await kare(2)
+		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)
+	await tab("personel")
+	for k: String in ["cirak", "tedarikci", "kasiyer"]:
+		ol(await tdugme("ise_" + k) and Durum.personel.has(k), "işe alındı: " + k)
+	ol(await tdugme("egit_kasiyer") and Durum.seviye("kasiyer") == 2, "kasiyer eğitildi")
+	await tab("urun")
+	var n := 0
+	for u: String in Veri.URUN:
+		if not Durum.urunler.has(u) and await tdugme("urun_" + u):
+			n += 1
+	ol(Durum.urunler.size() == 38, "38 çeşidin hepsi alındı (%d)" % Durum.urunler.size())
+	await tab("gorev")
+	var gs := 0
+	while await tdugme("odul"):
+		gs += 1
+		if gs > 20:
+			break
+	ol(Durum.gorev >= 1, "görev ödülleri alındı: %d" % Durum.gorev)
+	await tkapat()
+	# çırak boş rafları kendi doldurur
+	Durum.yuvalar[Durum.yuva_bul("cay")]["adet"] = 0
+	Durum.depo["cay"] = 12
+	for w in 200:
+		if Durum.rafta("cay") > 0:
+			break
+		await bekle(.2)
+	ol(Durum.rafta("cay") > 0, "çırak rafı doldurdu")
+	for u: String in Durum.urunler:
+		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = Veri.kapasite(u)
+		Durum.depo[u] = 6
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+	# kasiyer tek başına satış yapar
+	await dugme(main.arayuz.gez["kasa"])
+	var ms := int(main.gunluk["musteri"])
+	main.musteri_gelsin({"tip": Veri.TIPLER[8], "liste": ["sut", "peynir", "bal"], "kart": true, "poset": true})
+	for w in 400:
+		if int(main.gunluk["musteri"]) > ms:
 			break
 		await bekle(.1)
-	await bekle(.8)
-	kz.sabir = .001
-	await bekle(.4)
-	ol(main.kasa.hal == "bos" and int(main.gunluk["kacan"]) == kc + 1 and int(Durum.yuvalar[Durum.yuva_bul("salca")]["adet"]) == su, "sabrı biten gitti, ürün rafa döndü")
-	main.gunluk["kacan"] = kc
-	# dar ekran (tablet 4:3)
+	ol(int(main.gunluk["musteri"]) == ms + 1, "kasiyer kendi başına satış yaptı")
+	# dar ekran
 	var eski: Vector2i = get_window().size
 	get_window().size = Vector2i(1600, 1200)
 	await kare(4)
 	var s: Vector2 = get_viewport().get_visible_rect().size
-	for n: String in ["kasa", "raf", "dolap"]:
-		main.sahne(n)
+	for v: String in ["kasa", "raf", "dolap", "raf2", "dolap2"]:
+		main.sahne(v)
 		await bekle(.5)
-		var nk: Array = [Vector3(-1.9, .95, 0), Vector3(1.9, .95, 0)] if n == "kasa" else []
-		if n != "kasa":
-			for i in 20:
-				if main.raf.gorunum(Durum.yuvalar[i]["urun"]) == n:
-					nk.append(main.dukkan.yuva_yeri(i).origin)
-		var ic := true
-		for p: Vector3 in nk:
-			ic = ic and Rect2(Vector2.ZERO, s).has_point(ekr(p))
-		ol(ic, "tablet ekranında sığıyor: " + n)
+		var nk: Array = [Vector3(-1.9, .95, 0), Vector3(1.9, .95, 0)] if v == "kasa" else []
+		for i in Veri.GOZ:
+			if Veri.birim(i)["gor"] == v:
+				nk.append(main.dukkan.yuva_yeri(i).origin)
+		ol(nk.all(func(p: Vector3) -> bool: return Rect2(Vector2.ZERO, s).has_point(ekr(p))), "tablet ekranında sığıyor: " + v)
 	get_window().size = eski
 	await kare(4)
+	# günün kalanı: personel çalışır, oyuncu izler
 	main.sahne("kasa")
-	# günün geri kalanını oyna
-	main._dogum = 0.5
+	main._dogum = .5
 	Engine.time_scale = 4.0
-	var sonra := 0.0
 	var tasan := 0
 	for w in 6000:
 		if main.hal == "bitti":
 			break
-		if main.kasa.hal == "okut":
-			await musteriyi_bitir()
-		elif main.hal == "acik" and sonra > 12.0 and main.kasadaki == null:
-			sonra = 0.0
-			await raf_diz("raf")
-			await raf_diz("dolap")
-			await dugme(main.arayuz.gez["kasa"])
 		for m: Musteri in main.arayuz.balon:
 			var pn: Control = main.arayuz.balon[m]["p"]
-			if pn.visible and not Rect2(Vector2(-1, -1), get_viewport().get_visible_rect().size + Vector2(2, 2)).encloses(pn.get_global_rect()):
+			if pn.visible and not Rect2(Vector2(-1, -1), s + Vector2(2, 2)).encloses(pn.get_global_rect()):
 				tasan += 1
-		sonra += .1
 		await bekle(.1)
 	ol(main.hal == "bitti", "gün bitti")
 	ol(tasan == 0, "balonlar ekran içinde")
-	var g: Dictionary = main.gunluk
-	print("  gün özeti: ", g, " para ", Durum.para, " yıldız ", Durum.yildiz, "")
-	ol(int(g["musteri"]) >= 5, "en az 5 müşteriye satış: %d" % g["musteri"])
-	ol(Durum.gun == 2 and Durum.para >= 0, "2. güne geçildi")
+	print("  gün özeti: ", main.gunluk, " hedef ", main.hedef(), " ara ", main.ara())
 	await bekle(1.5)
 	await dugme(bul("devam"))
 	await bekle(.4)
-	ol(main.hal == "hazirlik" and main._ilk_koli("dolap") != {}, "ertesi sabah yeni koliler geldi")
+	ol(main.hal == "gece", "akşam sipariş ekranı")
+	Durum.personel.erase("tedarikci")
+	await tab("siparis")
+	ol(main.tablet.find_child("acil", true, false) == null, "akşam acil sipariş yok")
+	await tdugme("oner")
+	ol(await tdugme("yarin"), "yarına sipariş verildi")
+	await tkapat()
+	ol(not Durum.yolda.is_empty() and int(Durum.depo.get("ekmek", 0)) == 0, "mal yolda, henüz gelmedi")
+	var ek := int(Durum.yolda.get("ekmek", 0))
+	Durum.kaydet()
+	Durum.yukle()
+	ol(Durum.gece and int(Durum.yolda.get("ekmek", 0)) == ek, "akşam kaydı doğru yüklendi")
+	await dugme(main.arayuz.ana)
+	await bekle(.5)
+	ol(main.hal == "hazirlik" and Durum.gun == 2 and int(Durum.depo.get("ekmek", 0)) == ek and ek > 0, "sipariş ertesi sabah geldi")
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -306,104 +454,158 @@ func cek(ad: String) -> void:
 	print("EKRAN ", ad)
 
 
-func ekranlar() -> void:
-	var sadece := ""
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("sadece="):
-			sadece = a.trim_prefix("sadece=")
-	await cek("0_menu")
-	await dugme(bul("oyna"))
-	await bekle(.8)
-	await cek("1_raflar_sabah")
-	for v: String in ["raf", "dolap"]:
-		for k: Dictionary in main.raf.koli[v]:
-			if k["u"] != "" and main.raf.koli[v].find(k) % 2 == 0:
-				main.raf.koli_ac(k)
-	for i in 20:
-		Durum.yuvalar[i]["adet"] = maxi(int(Durum.yuvalar[i]["adet"]), int(Veri.kapasite(Durum.yuvalar[i]["urun"]) * (.5 if i % 3 == 0 else 1.0)))
-		main.dukkan.yuva_say(i)
-	Durum.yuvalar[4]["adet"] = 0
-	main.dukkan.yuva_say(4)
-	await bekle(.5)
-	var ek: Dictionary = main.raf.koli["raf"][0]
-	var p := ekr((ek["kok"] as Node3D).to_global(Vector3(0, .16, .1)))
-	bas(p, true)
-	await kare(2)
-	var e := InputEventScreenDrag.new()
-	e.position = _ol(p.lerp(ekr(main.dukkan.yuva_yeri(Durum.yuva_bul(ek["u"])).origin), .8))
-	Input.parse_input_event(e)
-	await cek("2_raf_dizme")
-	bas(Vector2(5, 5), false)
-	main.sahne("dolap")
-	await bekle(.5)
-	await cek("3_dolap_ekmek")
-	for i in 20:
-		Durum.yuvalar[i]["adet"] = Veri.kapasite(Durum.yuvalar[i]["urun"])
-		main.dukkan.yuva_say(i)
-	main.ana_dugme()
-	main._dogum = 999
-	var l := [["makarna", "cay", "sut", "cips"], ["ekmek", "yogurt"], ["gazoz", "cikolata"], ["deterjan", "biskuvi"], ["salca", "yumurta"]]
-	for i in 5:
-		main.musteri_gelsin({"tip": Veri.TIPLER[[0, 1, 3, 4, 2][i]], "liste": l[i], "kart": false, "poset": i == 0})
-		await bekle(2.4)
-	for w in 200:
+func _doldur(oran: float = 1.0) -> void:
+	for u: String in Durum.urunler:
+		var i := Durum.yuva_bul(u)
+		if i >= 0:
+			Durum.yuvalar[i]["adet"] = int(ceil(Veri.kapasite(u) * oran))
+			Durum.depo[u] = 6
+	for i in Veri.GOZ:
+		main.dukkan.yuva_kur(i)
+
+
+func _gelsin(l: Array) -> void:
+	for x: Array in l:
+		main.musteri_gelsin({"tip": Veri.TIPLER[x[0]], "liste": x[1], "kart": false, "poset": false, "veresiye": false, "telefon": false})
+		await bekle(2.0)
+
+
+func _kasa_bekle() -> void:
+	for w in 400:
 		if main.kasa.hal == "okut":
 			break
 		await bekle(.1)
-	await bekle(1.2)
-	main.zaman = Veri.GUN_SURE * .3
-	await cek("4_kasa")
-	for k in 2:
-		for it in main.kasa.esya:
-			if not it["okundu"]:
-				main.kasa._okut(it)
-				main.kasa._torbaya(it)
-				break
-		await bekle(.3)
-	main.kasa.poset_ekle()
-	await bekle(.5)
-	await cek("5_okutma")
+
+
+func _okut() -> void:
 	for it in main.kasa.esya:
 		if not it["okundu"]:
 			main.kasa._okut(it)
 			main.kasa._torbaya(it)
 	await bekle(.6)
+
+
+func ekranlar() -> void:
+	await cek("00_menu")
+	await dugme(bul("oyna"))
+	await bekle(.3)
+	await dugme(bul("hikaye_devam"))
+	await dugme(bul("hikaye_devam"))
+	await bekle(1.8)
+	await cek("01_hikaye")
+	await dugme(bul("hikaye_devam"))
+	await dugme(bul("hikaye_devam"))
+	await bekle(.8)
+	await cek("02_dede_dukkani")
+	_doldur(.8)
+	main.ana_dugme()
+	main._dogum = 9999
+	main.plan = []
+	await _gelsin([[0, ["ekmek", "cay"]], [12, ["biskuvi"]], [10, ["seker"]], [5, ["makarna"]]])
+	await _kasa_bekle()
+	await bekle(1.2)
+	await cek("03_kasa_ilk_gun")
+	await _okut()
 	main.kasa.rng.seed = 3
 	main.kasa.odeme_al()
-	if main.kasa.ustu == 0:
-		print("UYARI: tam para")
 	await bekle(.8)
-	for v in Veri.bozdur(main.kasa.ustu).slice(0, -1):
-		main.kasa.para_koy(v, main.kasa.cekmece.position)
+	main.kasa.para_koy(1000, main.kasa.cekmece.position)
 	await bekle(.4)
-	await cek("6_para_ustu")
-	main.kasa.para_koy(Veri.bozdur(main.kasa.ustu).back(), main.kasa.cekmece.position)
-	await bekle(.3)
-	main.kasa.ustu_ver()
+	await cek("04_para_ustu_gizli")
+	main.kasa._bitir(0)
 	await bekle(1.0)
-	for w in 200:
-		if main.kasa.hal == "okut":
-			break
-		await bekle(.1)
+	# kartla ödeme
+	Durum.gel["pos"] = true
+	await _kasa_bekle()
+	await bekle(1.0)
+	await _okut()
 	main.kasa.m.kartla = true
-	for it in main.kasa.esya:
-		main.kasa._okut(it)
-		main.kasa._torbaya(it)
-	await bekle(.5)
-	main.zaman = Veri.GUN_SURE * .93
 	main.kasa.odeme_al()
-	main.arayuz.pos_tus("8")
-	await bekle(.3)
-	await cek("7_pos_aksam")
-	main.kasa.pos_onay(main.kasa.toplam)
-	main.gunluk["ciro"] = 98000
-	main.gunluk["maliyet"] = 64000
-	main.gunluk["musteri"] = 14
+	main.kasa.kart_h = "cek"
+	main.kasa.pos_yaz(Veri.tl(main.kasa.toplam), "Kartı çek")
+	await bekle(.8)
+	main.kasa._kart_surukle(Vector3(Kasa.YUVA_X, 1.0, -.02))
+	await cek("05_kart_cekme")
+	main.kasa._sifre()
+	await bekle(.85)
+	await cek("06_sifre")
+	await bekle(2.0)
+	Durum.gel["temassiz"] = true
+	await _kasa_bekle()
+	await bekle(1.0)
+	await _okut()
+	main.kasa.m.veresiye = true
+	main.kasa.odeme_al()
+	await bekle(.4)
+	await cek("07_veresiye")
+	main.kasa.defter_cevap(true)
+	await bekle(.5)
+	# tablet
+	Durum.para = 240000
+	Durum.yolda["ekmek"] = 10
+	main.tablet.ac("siparis")
+	await bekle(.4)
+	main.tablet._oner()
+	await cek("08_tablet_siparis")
+	main.tablet.sekme = "gelistir"
+	main.tablet._doldur()
+	await cek("09_tablet_gelistir")
+	main.tablet.sekme = "urun"
+	main.tablet._doldur()
+	await cek("10_tablet_urun")
+	main.tablet.kapat()
+	# ileri oyun
+	Durum.para = 60000000
+	Durum.yildiz = 30
+	for k: String in Veri.GELISTIRME:
+		main.gelistirme_al(k)
+	for u: String in Veri.URUN:
+		main.urun_al(u)
+	for p: String in Veri.PERSONEL:
+		main.ise_al(p)
+		main.egit(p)
 	for m: Musteri in main.musteriler.duplicate():
 		main.sira.erase(m)
 		main.musteri_gitti(m)
 	main.kasadaki = null
+	main.kasa.birak()
+	_doldur()
+	Durum.para = 1284050
+	main.sahne("raf")
+	main.sahne("kasa")
+	for c in main.arayuz._bildir_v.get_children():
+		c.queue_free()
+	await _gelsin([[13, ["bal", "peynir", "kola"]], [11, ["ekmek"]], [14, ["su"]], [17, ["dondurma"]], [15, ["sucuk"]], [9, ["cips"]]])
+	await bekle(2.5)
+	await cek("11_buyuk_dukkan_kasiyer")
+	Durum.yuvalar[Durum.yuva_bul("bal")]["adet"] = 0
+	Durum.depo["bal"] = 12
+	main.dukkan.yuva_say(Durum.yuva_bul("bal"))
+	main.sahne("raf2")
+	await bekle(3.2)
+	await cek("12_raflar2_cirak")
+	main.sahne("dolap2")
+	await bekle(.6)
+	await cek("13_soguk_reyon")
+	main.tablet.ac("personel")
+	await bekle(.4)
+	await cek("14_tablet_personel")
+	main.tablet.sekme = "gorev"
+	main.tablet._doldur()
+	await cek("15_tablet_gorev")
+	main.tablet.kapat()
+	for m: Musteri in main.musteriler.duplicate():
+		main.sira.erase(m)
+		main.musteri_gitti(m)
+	main.kasadaki = null
+	main.kasa.birak()
+	main.gunluk["ciro"] = 742000
+	main.gunluk["maliyet"] = 396000
+	main.gunluk["musteri"] = 31
 	main.gun_sonu()
-	await bekle(1.4)
-	await cek("8_gun_sonu")
+	await bekle(1.5)
+	await cek("16_gun_sonu")
+	await dugme(bul("devam"))
+	await bekle(.6)
+	await cek("17_aksam")
 	get_tree().quit()

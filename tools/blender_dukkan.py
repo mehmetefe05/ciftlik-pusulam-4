@@ -38,63 +38,56 @@ def kure(x,y,z,r,k,sx=1,sy=1,sz=1,seg=14):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=seg*2//3,radius=r); o=bpy.context.object; o.location=G((x,y,z)); o.scale=(sx,sz,sy)
     for p in o.data.polygons: p.use_smooth=True
     return kayit(o,k)
-X0,X1,Z0,Z1,H=-4,4,-6,2.4,3.3
-# --- oda
-kutu(X0,X1,-.1,0,Z0-.2,Z1,'zemin',0)
-for s,x in((1,X0),(-1,X1)):
-    a,b=(x-.15,x) if s>0 else (x,x+.15)
-    kutu(a,b,0,H,Z0-.15,Z1,'siva',0); c,d=(x,x+.025) if s>0 else (x-.025,x)
-    kutu(c,d,0,.95,Z0,Z1,'lambri',0); c,d=(x,x+.05) if s>0 else (x-.05,x); kutu(c,d,.95,1.0,Z0,Z1,'ahsap_koyu'); kutu(c,d,0,.12,Z0,Z1,'ahsap_koyu')
-wx0,wx1,wy0,wy1,dx0,dx1,dy=-3.5,1.2,.42,2.55,1.85,3.05,2.4
-z=Z0
-kutu(X0,X1,wy1,H,z-.15,z,'siva',0); kutu(X0,wx0,0,wy1,z-.15,z,'siva',0); kutu(wx1,dx0,0,wy1,z-.15,z,'siva',0); kutu(dx1,X1,0,wy1,z-.15,z,'siva',0); kutu(dx0,dx1,dy,wy1,z-.15,z,'siva',0); kutu(wx0,wx1,0,wy0,z-.15,z,'lambri',0)
-kutu(wx0-.06,wx1+.06,wy0-.05,wy0+.02,z-.16,z+.16,'yesil')
-for a in(wx0,-1.95,-.40,wx1): kutu(a-.04,a+.04,wy0,wy1,z-.12,z+.02,'yesil')
-kutu(wx0,wx1,wy1-.06,wy1+.04,z-.12,z+.03,'yesil'); kutu(wx0,wx1,2.05,2.10,z-.1,z,'yesil')
-for a in(dx0,dx1): kutu(a-.05,a+.05,0,dy+.05,z-.14,z+.03,'yesil')
-kutu(dx0-.05,dx1+.05,dy,dy+.1,z-.14,z+.03,'yesil')
-kutu(X0,X1,H,H+.1,Z0,Z1,'tavan',0)
-for zz in(-4.6,-2.6,-.6): kutu(X0,X1,H-.16,H,zz-.08,zz+.08,'ahsap_koyu',0)
-kutu(1.95,2.95,.0,.018,-5.85,-5.15,'koyu')
-# --- raflar (sol duvar, +x'e bakar)
+X0,X1,Z1,H=-4,4,2.4,3.3
+BIRIM=[]
+def oda(Z0):
+    """Z0: ön cephenin yeri. Küçük dükkân -6, genişletilmiş -8.6"""
+    z=Z0
+    kutu(X0,X1,-.1,0,Z0-.2,Z1,'zemin',0)
+    for s,x in((1,X0),(-1,X1)):
+        a,b=(x-.15,x) if s>0 else (x,x+.15)
+        kutu(a,b,0,H,Z0-.15,Z1,'siva',0); c,d=(x,x+.025) if s>0 else (x-.025,x)
+        kutu(c,d,0,.95,Z0,Z1,'lambri',0); c,d=(x,x+.05) if s>0 else (x-.05,x); kutu(c,d,.95,1.0,Z0,Z1,'ahsap_koyu'); kutu(c,d,0,.12,Z0,Z1,'ahsap_koyu')
+    wx0,wx1,wy0,wy1,dx0,dx1,dy=-3.5,1.2,.42,2.55,1.85,3.05,2.4
+    kutu(X0,X1,wy1,H,z-.15,z,'siva',0); kutu(X0,wx0,0,wy1,z-.15,z,'siva',0); kutu(wx1,dx0,0,wy1,z-.15,z,'siva',0); kutu(dx1,X1,0,wy1,z-.15,z,'siva',0); kutu(dx0,dx1,dy,wy1,z-.15,z,'siva',0); kutu(wx0,wx1,0,wy0,z-.15,z,'lambri',0)
+    kutu(wx0-.06,wx1+.06,wy0-.05,wy0+.02,z-.16,z+.16,'yesil')
+    for a in(wx0,-1.95,-.40,wx1): kutu(a-.04,a+.04,wy0,wy1,z-.12,z+.02,'yesil')
+    kutu(wx0,wx1,wy1-.06,wy1+.04,z-.12,z+.03,'yesil'); kutu(wx0,wx1,2.05,2.10,z-.1,z,'yesil')
+    for a in(dx0,dx1): kutu(a-.05,a+.05,0,dy+.05,z-.14,z+.03,'yesil')
+    kutu(dx0-.05,dx1+.05,dy,dy+.1,z-.14,z+.03,'yesil')
+    kutu(X0,X1,H,H+.1,Z0,Z1,'tavan',0)
+    for zz in np.arange(-.6,Z0+.5,-2.0): kutu(X0,X1,H-.16,H,zz-.08,zz+.08,'ahsap_koyu',0)
+    kutu(1.95,2.95,.0,.018,z+.15,z+.85,'koyu')
+    # tezgâh
+    kutu(-2.05,2.05,0,.88,-.48,.50,'fayans',0); kutu(-2.12,2.12,.87,.93,-.56,.62,'mermer',.015); kutu(-2.05,2.05,0,.10,.50,.515,'ahsap_koyu',0)
+    kutu(-2.04,-1.12,.12,.84,.50,.53,'ahsap'); kutu(1.12,2.04,.12,.84,.50,.53,'ahsap'); kutu(-1.10,1.10,.12,.60,.50,.53,'ahsap')
+    kutu(-1.97,-.36,.925,.955,-.38,.34,'metal'); kutu(-.28,.28,.925,.950,-.38,.34,'metal'); kutu(.40,1.16,.925,.94,-.38,.34,'metal')
+    for cx,cz,ic in((-3.15,z+.55,'patates'),(-2.45,z+.50,'sogan')):
+        kure(cx,.24,cz,.29,'cuval',1,1.0,.95,18); sil(cx,.36,.56,cz,.25,.27,'cuval')
+        import random; random.seed(int(cx*10))
+        for i in range(16): a=random.random()*6.28; r=random.random()**.5*.20; kure(cx+r*math.cos(a),.555+random.random()*.05-r*.1,cz+r*math.sin(a),.062,ic,1.15,.85,1,8)
+    kutu(.35,1.05,0,.05,z+.25,z+.6,'koyu')
+    for s in(.37,1.03): kutu(s-.012,s+.012,0,1.0,z+.28,z+.31,'koyu'); kutu(s-.012,s+.012,0,.5,z+.55,z+.58,'koyu')
+    for y,zz in((.30,z+.5),(.62,z+.38)): kutu(.38,1.02,y-.015,y,zz-.10,zz+.10,'koyu')
+    for lx,lz in lambalar(Z0): sil(lx,H-.5,H,lz,.008,.008,'koyu',6); sil(lx,H-.68,H-.48,lz,.20,.05,'yesil',24); kure(lx,H-.66,lz,.07,'isik')
+def lambalar(Z0): return [(x,zz) for zz in ((-1.2,-3.8) if Z0>-7 else (-1.2,-3.9,-6.6)) for x in(-2.2,0,2.2)]
 def raf(zc):
     g=.75; x0=X0+.03; x1=X0+.52
     for s in(-1,1): kutu(x0,x1,0,1.72,zc+s*g-.02,zc+s*g+.02,'ahsap')
     kutu(x0,x0+.02,0,1.72,zc-g,zc+g,'krem',0); kutu(x0,x1,0,.13,zc-g,zc+g,'ahsap_koyu')
     for y in(.16,.66,1.16): kutu(x0,x1+.005,y-.03,y,zc-g,zc+g,'ahsap'); kutu(x1,x1+.018,y-.045,y+.018,zc-g+.02,zc+g-.02,'krem',.004)
     kutu(x0,x1+.03,1.70,1.75,zc-g-.03,zc+g+.03,'ahsap_koyu'); kutu(x1-.06,x1+.01,1.75,1.98,zc-g+.04,zc+g-.04,'yesil')
-raf(-2.2); raf(-3.8)
-# --- soğuk dolap (sağ duvar, -x'e bakar)
-zc,g=-2.25,1.05; x1=X1-.03; x0=X1-.72
-kutu(x1-.05,x1,0,1.95,zc-g,zc+g,'beyaz',0)
-for s in(-1,1): kutu(x0,x1,0,1.95,zc+s*g-.03,zc+s*g+.03,'beyaz',.02)
-kutu(x0-.02,x1,0,.28,zc-g,zc+g,'beyaz',.02); kutu(x0-.025,x0-.01,.05,.2,zc-g+.1,zc+g-.1,'koyu'); kutu(x0-.02,x1,1.72,1.95,zc-g-.03,zc+g+.03,'mavi',.02)
-for y in(.33,.82,1.29): kutu(x0+.06 if y>.4 else x0,x1,y-.025,y,zc-g,zc+g,'metal'); kutu(x0+.045 if y>.4 else x0-.02,x0+.06 if y>.4 else x0-.005,y-.04,y+.018,zc-g+.03,zc+g-.03,'beyaz',.004)
-# --- ekmek dolabı
-zc,g=-4.1,.62; x0=X1-.60
-for s in(-1,1): kutu(x0,x1,0,1.72,zc+s*g-.025,zc+s*g+.025,'ahsap')
-kutu(x1-.02,x1,0,1.72,zc-g,zc+g,'krem',0); kutu(x0,x1,0,.34,zc-g,zc+g,'ahsap'); kutu(x0-.03,x1,1.70,1.76,zc-g-.04,zc+g+.04,'ahsap_koyu'); kutu(x0-.01,x0+.05,1.76,1.98,zc-g+.04,zc+g-.04,'kirmizi')
-for y in(.46,1.02): kutu(x0,x1,y-.03,y,zc-g,zc+g,'ahsap'); kutu(x0-.018,x0,y-.045,y+.05,zc-g+.03,zc+g-.03,'ahsap_koyu',.004)
-# --- tezgâh
-kutu(-2.05,2.05,0,.88,-.48,.50,'fayans',0); kutu(-2.12,2.12,.87,.93,-.56,.62,'mermer',.015); kutu(-2.05,2.05,0,.10,.50,.515,'ahsap_koyu',0)
-kutu(-2.04,-1.12,.12,.84,.50,.53,'ahsap'); kutu(1.12,2.04,.12,.84,.50,.53,'ahsap'); kutu(-1.10,1.10,.12,.60,.50,.53,'ahsap')
-kutu(-1.97,-.36,.925,.955,-.38,.34,'metal'); kutu(-.28,.28,.925,.950,-.38,.34,'metal'); kutu(.40,1.16,.925,.94,-.38,.34,'metal')
-# --- süs
-for cx,cz,ic in((-3.15,-5.45,'patates'),(-2.45,-5.50,'sogan')):
-    o=kure(cx,.24,cz,.29,'cuval',1,1.0,.95,18); sil(cx,.36,.56,cz,.25,.27,'cuval')
-    import random; random.seed(int(cx*10))
-    for i in range(16): a=random.random()*6.28; r=random.random()**.5*.20; kure(cx+r*math.cos(a),.555+random.random()*.05-r*.1,cz+r*math.sin(a),.062,ic,1.15,.85,1,8)
-sil(-3.65,0,.30,-5.0+.0,.13,.18,'toprak')
-for i in range(22): a=i*2.4; r=.05+.012*i; kure(-3.65+r*math.cos(a),.62+.035*i-.0*r,-5.0+r*math.sin(a),.12,'bitki',1.3,.35,.8,8)
-sil(-3.65,.28,.8,-5.0,.02,.015,'ahsap_koyu',8)
-# gazetelik
-kutu(.35,1.05,0,.05,-5.75,-5.4,'koyu')
-for s in(.37,1.03): kutu(s-.012,s+.012,0,1.0,-5.72,-5.69,'koyu'); kutu(s-.012,s+.012,0,.5,-5.45,-5.42,'koyu')
-for y,zz in((.30,-5.50),(.62,-5.62)): kutu(.38,1.02,y-.015,y,zz-.10,zz+.10,'koyu')
-# tavan lambaları
-for lx,lz in((-2.2,-1.2),(0,-1.2),(2.2,-1.2),(-2.2,-3.8),(0,-3.8),(2.2,-3.8)):
-    sil(lx,H-.5,H,lz,.008,.008,'koyu',6); sil(lx,H-.68,H-.48,lz,.20,.05,'yesil',24); kure(lx,H-.66,lz,.07,'isik')
-bpy.context.view_layer.update()
+def dolap(zc):
+    g=1.05; x1=X1-.03; x0=X1-.72
+    kutu(x1-.05,x1,0,1.95,zc-g,zc+g,'beyaz',0)
+    for s in(-1,1): kutu(x0,x1,0,1.95,zc+s*g-.03,zc+s*g+.03,'beyaz',.02)
+    kutu(x0-.02,x1,0,.28,zc-g,zc+g,'beyaz',.02); kutu(x0-.025,x0-.01,.05,.2,zc-g+.1,zc+g-.1,'koyu'); kutu(x0-.02,x1,1.72,1.95,zc-g-.03,zc+g+.03,'mavi',.02)
+    for y in(.33,.82,1.29): kutu(x0+.06 if y>.4 else x0,x1,y-.025,y,zc-g,zc+g,'metal'); kutu(x0+.045 if y>.4 else x0-.02,x0+.06 if y>.4 else x0-.005,y-.04,y+.018,zc-g+.03,zc+g-.03,'beyaz',.004)
+def ekmek():
+    zc,g=-4.1,.62; x0=X1-.60; x1=X1-.03
+    for s in(-1,1): kutu(x0,x1,0,1.72,zc+s*g-.025,zc+s*g+.025,'ahsap')
+    kutu(x1-.02,x1,0,1.72,zc-g,zc+g,'krem',0); kutu(x0,x1,0,.34,zc-g,zc+g,'ahsap'); kutu(x0-.03,x1,1.70,1.76,zc-g-.04,zc+g+.04,'ahsap_koyu'); kutu(x0-.01,x0+.05,1.76,1.98,zc-g+.04,zc+g-.04,'kirmizi')
+    for y in(.46,1.02): kutu(x0,x1,y-.03,y,zc-g,zc+g,'ahsap'); kutu(x0-.018,x0,y-.045,y+.05,zc-g+.03,zc+g-.03,'ahsap_koyu',.004)
 def birles(ad,objs):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
@@ -109,44 +102,63 @@ def birles(ad,objs):
             x,y,zz=m.vertices[m.loops[li].vertex_index].co
             uv[li].uv=((y/s,zz/s) if e==0 else (x/s,zz/s) if e==1 else (x/s,y/s))
     return o
-d=birles('dukkan',gr['dukkan'])
-# görünmeyen dış yüzleri at, sonra ışıklandırma UV'si
-import bmesh
-bm=bmesh.new(); bm.from_mesh(d.data)
-at=[f for f in bm.faces if (lambda c: c.x<-4.04 or c.x>4.04 or c.z<-.03 or c.z>3.34 or c.y>6.12 or c.y<-2.39)(f.calc_center_median())]
-bmesh.ops.delete(bm,geom=at,context='FACES'); bm.to_mesh(d.data); bm.free()
-d.data.uv_layers.new(name='Isik'); d.data.uv_layers.active_index=1
-bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=math.radians(66),island_margin=.0012,area_weight=0,margin_method='ADD'); bpy.ops.object.mode_set(mode='OBJECT')
-s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=32 if HIZLI else 110; s.cycles.max_bounces=6
+import bmesh,cv2
+def dis_at(o,Z0):
+    bm=bmesh.new(); bm.from_mesh(o.data)
+    at=[f for f in bm.faces if (lambda c: c.x<-4.04 or c.x>4.04 or c.z<-.03 or c.z>3.34 or c.y>-Z0+.12 or c.y<-2.39)(f.calc_center_median())]
+    bmesh.ops.delete(bm,geom=at,context='FACES'); bm.to_mesh(o.data); bm.free()
+def isik_uv(o,pay):
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
+    o.data.uv_layers.new(name='Isik'); o.data.uv_layers.active_index=1
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66),island_margin=pay,area_weight=0,margin_method='ADD'); bpy.ops.object.mode_set(mode='OBJECT')
+s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=24 if HIZLI else 90; s.cycles.max_bounces=6
 w=bpy.data.worlds.new('w'); w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.62,.78,1,1); w.node_tree.nodes['Background'].inputs[1].default_value=1.6; s.world=w
 def alan(p,sx,sy,e,c,rot=(0,0,0)):
-    l=bpy.data.lights.new('l','AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=e; l.color=c; o=bpy.data.objects.new('l',l); o.location=G(p); o.rotation_euler=rot; s.collection.objects.link(o)
-for lx,lz in((-2.2,-1.2),(0,-1.2),(2.2,-1.2),(-2.2,-3.8),(0,-3.8),(2.2,-3.8)): alan((lx,H-.75,lz),.45,.45,46,(1,.80,.56))
-alan((0,2.4,2.1),5,1.2,40,(1,.9,.78),(math.radians(35),0,0))
-alan((-1.1,1.6,-6.3),4.6,2.1,95,(.80,.90,1),(math.radians(90),0,math.radians(180)))
-for zz in(-2.25,): alan((3.35,1.68,zz),.1,1.9,16,(.85,.95,1))
-for zz in(-2.2,-3.8): alan((-3.2,2.3,zz),.15,1.4,12,(1,.86,.66),(0,math.radians(-25),0))
-im=bpy.data.images.new('lm',LM,LM,float_buffer=True,alpha=False)
-for m in d.data.materials:
-    n=m.node_tree.nodes; t=n.new('ShaderNodeTexImage'); t.image=im; n.active=t
-    for x in n: x.select=False
-    t.select=True
-s.render.bake.margin=6
-bpy.ops.object.select_all(action='DESELECT'); d.select_set(True); bpy.context.view_layer.objects.active=d
-bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=6)
-a=np.empty(LM*LM*4,'f4'); im.pixels.foreach_get(a); a=a.reshape(LM,LM,4)[::-1,:,:3]
-np.save('/tmp/lm.npy',a)
-# gürültü giderme (bilateral) + karekök kodlama: renk = (v/3)^0.5
-import cv2
-b=np.clip(a,0,4).astype('f4'); b=cv2.bilateralFilter(b,7,.12,3); b=cv2.bilateralFilter(b,5,.08,2)
-e=np.clip(np.sqrt(b/3.0)*255+.5,0,255).astype('uint8'); cv2.imwrite(f'{TX}/isik_haritasi.png',e[:,:,::-1])
-print('ORTALAMA',a.mean(),np.percentile(a,[10,50,90,99]))
+    l=bpy.data.lights.new('l','AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=e; l.color=c; o=bpy.data.objects.new('l',l); o.location=G(p); o.rotation_euler=rot; s.collection.objects.link(o); return o
+def isiklar(Z0,mobilya):
+    L=[alan((lx,H-.75,lz),.45,.45,46,(1,.80,.56)) for lx,lz in lambalar(Z0)]
+    L+=[alan((0,2.4,2.1),5,1.2,40,(1,.9,.78),(math.radians(35),0,0)),alan((-1.1,1.6,Z0-.3),4.6,2.1,95,(.80,.90,1),(math.radians(90),0,math.radians(180)))]
+    if mobilya:
+        L+=[alan((3.35,1.68,zz),.1,1.9,16,(.85,.95,1)) for zz in(-2.25,-6.0)]
+        L+=[alan((-3.2,2.3,zz),.15,1.4,12,(1,.86,.66),(0,math.radians(-25),0)) for zz in(-2.2,-3.8,-5.4,-7.0)]
+    return L
+def pisir(o,ad,boy):
+    im=bpy.data.images.new('lm'+ad,boy,boy,float_buffer=True,alpha=False)
+    for m in o.data.materials:
+        n=m.node_tree.nodes; t=n.new('ShaderNodeTexImage'); t.image=im; n.active=t
+        for x in n: x.select=False
+        t.select=True
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
+    bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=6)
+    a=np.empty(boy*boy*4,'f4'); im.pixels.foreach_get(a); a=a.reshape(boy,boy,4)[::-1,:,:3]
+    b=np.clip(a,0,4).astype('f4'); b=cv2.bilateralFilter(b,7,.14,3); b=cv2.bilateralFilter(b,7,.09,3)
+    e=np.clip(np.sqrt(b/3.0)*255+.5,0,255).astype('uint8'); cv2.imwrite(f'{TX}/isik_{ad}.png',e[:,:,::-1]); print('PISTI',ad,a.mean(),flush=True)
 def ver(o,ad):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
     bpy.ops.export_scene.gltf(filepath=f'{MD}/{ad}.glb',export_format='GLB',use_selection=True,export_image_format='NONE',export_yup=True,export_animations=False)
-    print('MODEL',ad,len(o.data.polygons))
-ver(d,'dukkan')
+    print('MODEL',ad,len(o.data.polygons),flush=True)
+SADE=sys.argv[4] if len(sys.argv)>4 else 'hepsi'
+if SADE!='esya':
+    for ad,Z0 in(('oda_a',-6),('oda_b',-8.6)):
+        gr.clear(); grup='dukkan'; oda(Z0); d=birles(ad,gr['dukkan']); dis_at(d,Z0); isik_uv(d,.0012)
+        L=isiklar(Z0,False); pisir(d,ad,LM); ver(d,ad)
+        for l in L: bpy.data.objects.remove(l)
+        if ad=='oda_a': bpy.data.objects.remove(d)
+    # mobilya: büyük odanın ışığında, birim birim
+    birim=[('raf1',lambda:raf(-2.2)),('raf2',lambda:raf(-3.8)),('raf3',lambda:raf(-5.4)),('raf4',lambda:raf(-7.0)),('dolap1',lambda:dolap(-2.25)),('dolap2',lambda:dolap(-6.0)),('ekmek',ekmek)]
+    ob=[]
+    for i,(ad,f) in enumerate(birim):
+        gr.clear(); f(); o=birles(ad,gr['dukkan']); at=o.data.attributes.new('birim','INT','FACE'); at.data.foreach_set('value',[i]*len(o.data.polygons)); ob.append(o)
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in ob: o.select_set(True)
+    bpy.context.view_layer.objects.active=ob[0]; bpy.ops.object.join(); mb=bpy.context.object
+    isik_uv(mb,.0016); L=isiklar(-8.6,True); pisir(mb,'mobilya',LM)
+    for i,(ad,_) in enumerate(birim):
+        k=mb.copy(); k.data=mb.data.copy(); s.collection.objects.link(k)
+        bm=bmesh.new(); bm.from_mesh(k.data); lay=bm.faces.layers.int['birim']; bmesh.ops.delete(bm,geom=[f for f in bm.faces if f[lay]!=i],context='FACES'); bm.to_mesh(k.data); bm.free()
+        ver(k,ad); bpy.data.objects.remove(k)
+gr.clear()
 # ---------------- kasa eşyaları (merkez: kendi orijini)
 def model(ad,f):
     global grup; grup=ad; f(); ver(birles(ad,gr[ad]),ad)
@@ -206,4 +218,19 @@ def sepet():
     kutu(-w,w,0,.012,-d_,d_,'kirmizi',0)
     for q in(-1,1): kutu(q*w-.006,q*w+.006,0,h,-d_,d_,'kirmizi',0); kutu(-w,w,0,h,q*d_-.006,q*d_+.006,'kirmizi',0)
     kutu(-w-.012,w+.012,h-.012,h+.006,-d_-.012,d_+.012,'kirmizi',.003).scale=(1,1,1)
-for ad,f in(('sepet',sepet),('yazarkasa',yazarkasa),('pos',pos),('cekmece',cekmece),('koli',koli),('araba',araba),('posetlik',posetlik),('poset',poset),('cay_bardagi',suslu)): model(ad,f)
+def bitki():
+    sil(0,0,.30,0,.13,.18,'toprak')
+    for i in range(22): a=i*2.4; r=.05+.012*i; kure(r*math.cos(a),.62+.035*i,r*math.sin(a),.12,'bitki',1.3,.35,.8,8)
+    sil(0,.28,.8,0,.02,.015,'ahsap_koyu',8)
+def tablet():
+    kutu(-.17,.17,0,.018,-.12,.12,'koyu',.008); kutu(-.05,.05,-.04,0,-.10,-.06,'metal',.004)
+def pos2():
+    # büyük POS: sağ yanda kart yuvası (x=.135), üstte ekran
+    kutu(-.12,.12,0,.055,-.22,.24,'koyu',.022); kutu(-.108,.108,.045,.070,-.205,.225,'mavi',.016)
+    kutu(-.088,.088,.066,.075,-.185,-.055,'koyu',.006)
+    for i in range(3):
+        for j in range(4): kutu(-.085+i*.060,-.035+i*.060,.068,.084,-.020+j*.044,.014+j*.044,'beyaz',.006)
+    for i,k in enumerate(('kirmizi','krem','yesil')): kutu(-.085+i*.060,-.035+i*.060,.068,.084,.160,.194,k,.006)
+    kutu(.120,.132,.0,.085,-.24,.24,'koyu',.004); kutu(.146,.162,.0,.085,-.24,.24,'koyu',.004); kutu(.120,.162,.0,.030,-.24,.24,'koyu',.004)
+    kutu(-.06,.06,.06,.095,-.26,-.215,'krem',.006)
+for ad,f in(('bitki',bitki),('tablet',tablet),('pos2',pos2),('sepet',sepet),('yazarkasa',yazarkasa),('pos',pos),('cekmece',cekmece),('koli',koli),('araba',araba),('posetlik',posetlik),('poset',poset),('cay_bardagi',suslu)): model(ad,f)

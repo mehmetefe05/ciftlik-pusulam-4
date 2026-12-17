@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cp3yrjpd16ajh"
-path="res://.godot/imported/dukkan.glb-3d2dd3bb462bbb77185721e04aacbc2c.scn"
+uid="uid://1yrun6ko47v4"
+path="res://.godot/imported/oda_a.glb-7f2a0de1ad6fd93d438768646ffedca2.scn"
 
 [deps]
 
-source_file="res://models/dukkan.glb"
-dest_files=["res://.godot/imported/dukkan.glb-3d2dd3bb462bbb77185721e04aacbc2c.scn"]
+source_file="res://models/oda_a.glb"
+dest_files=["res://.godot/imported/oda_a.glb-7f2a0de1ad6fd93d438768646ffedca2.scn"]
 
 [params]
 

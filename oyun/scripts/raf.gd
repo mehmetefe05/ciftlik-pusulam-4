@@ -4,7 +4,7 @@ extends Node3D
 
 const KOLI_N := 6
 var main: Node
-var koli := {"raf": [], "dolap": []}   # her biri {kok, u, acik, kapak, ic}
+var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": []}   # her biri {kok, u, acik, kapak, ic}
 var tut := {}
 var parlak: MeshInstance3D
 var _pm: StandardMaterial3D
@@ -29,11 +29,12 @@ func kur(mn: Node) -> void:
 
 
 func gorunum(u: String) -> String:
-	return "raf" if Veri.URUN[u]["yer"] == "raf" else "dolap"
+	var i := Durum.yuva_bul(u)
+	return Veri.birim(i)["gor"] if i >= 0 else ""
 
 
 func eksik(u: String) -> int:
-	return Veri.kapasite(u) - int(Durum.yuvalar[Durum.yuva_bul(u)]["adet"])
+	return Veri.kapasite(u) - Durum.rafta(u) if Durum.yuva_bul(u) >= 0 else 0
 
 
 ## Yalnızca yeri olan ürünlerin kolileri arabaya dizilir, en boş göz önce
@@ -41,12 +42,12 @@ func yenile() -> void:
 	for v: String in koli:
 		var duran := []
 		for k: Dictionary in koli[v]:
-			if k["u"] != "" and (int(Durum.depo.get(k["u"], 0)) <= 0 or eksik(k["u"]) <= 0):
+			if k["u"] != "" and (int(Durum.depo.get(k["u"], 0)) <= 0 or eksik(k["u"]) <= 0 or gorunum(k["u"]) != v):
 				_kaldir(k)
 			if k["u"] != "":
 				duran.append(k["u"])
 		var aday := []
-		for u: String in Veri.DUZEN:
+		for u: String in Durum.urunler:
 			if gorunum(u) == v and not duran.has(u) and int(Durum.depo.get(u, 0)) > 0 and eksik(u) > 0:
 				aday.append(u)
 		aday.sort_custom(func(a: String, b: String) -> bool: return float(eksik(a)) / Veri.kapasite(a) > float(eksik(b)) / Veri.kapasite(b))
@@ -58,7 +59,7 @@ func yenile() -> void:
 func bekleyen(v: String) -> int:
 	var n := 0
 	for i in Durum.yuvalar.size():
-		if gorunum(Durum.yuvalar[i]["urun"]) == v and int(Durum.yuvalar[i]["adet"]) == 0:
+		if Durum.yuvalar[i]["urun"] != "" and Veri.birim(i)["gor"] == v and int(Durum.yuvalar[i]["adet"]) == 0:
 			n += 1
 	return n
 
@@ -112,8 +113,8 @@ func _etiket(u: String, kok: Node3D) -> MeshInstance3D:
 	m.albedo_texture = load("res://tex/urun/%s.png" % u)
 	m.roughness = .6
 	var o := b.x / b.y
-	if u in ["salca", "deterjan", "ayran", "gazoz", "su", "yogurt"]:
-		var v: Vector2 = {"gazoz": Vector2(.48, .40), "su": Vector2(.45, .35), "deterjan": Vector2(.22, .56)}.get(u, Vector2(.16, .72))
+	if m.albedo_texture.get_width() > 600:
+		var v: Vector2 = {"gazoz": Vector2(.48, .40), "su": Vector2(.45, .35), "deterjan": Vector2(.22, .56), "kola": Vector2(.38, .34), "yag": Vector2(.44, .40), "kolonya": Vector2(.46, .40)}.get(u, Vector2(.16, .72))
 		m.uv1_scale = Vector3(.34, v.y, 1)
 		m.uv1_offset = Vector3(.33, v.x, 0)
 		o = 1.5
@@ -129,13 +130,11 @@ func koli_ac(k: Dictionary) -> void:
 	k["acik"] = true
 	Ses.cal("koli")
 	var kap: Node3D = k["kapak"]
-	var tw := create_tween().set_parallel()
+	var tw := kap.create_tween().set_parallel()
 	tw.tween_property(kap, "position", Vector3(0, .35, -.25), .25)
 	tw.tween_property(kap, "rotation:x", -1.4, .25)
 	tw.tween_property(kap, "scale", Vector3.ONE * .05, .25).set_delay(.12)
-	tw.chain().tween_callback(func() -> void:
-		if is_instance_valid(kap):
-			kap.visible = false)
+	tw.chain().tween_callback(kap.hide)
 	(k["ic"] as Node3D).visible = true
 
 
@@ -161,7 +160,8 @@ func yuva_bul(p: Vector2) -> int:
 	var en := -1
 	var enk := 1e9
 	for i in Durum.yuvalar.size():
-		if gorunum(Durum.yuvalar[i]["urun"]) != v:
+		var bb := Veri.birim(i)
+		if bb["gor"] != v or not Durum.birim_acik(bb["ad"]):
 			continue
 		var t: Transform3D = main.dukkan.yuva_yeri(i)
 		var h := t.affine_inverse() * (main.dukkan as Dukkan).duzlem(p, Plane(t.basis.z, t.origin))
@@ -183,8 +183,12 @@ func dokun(p: Vector2) -> void:
 			main.koli_acildi()
 		_tut_bas(k["u"], p, -1)
 		return
+	var bos: String = main.dukkan.bos_birim(p)
+	if bos != "":
+		main.tablet.ac("gelistir")
+		return
 	var y := yuva_bul(p)
-	if y >= 0 and int(Durum.yuvalar[y]["adet"]) > 0:
+	if y >= 0 and Durum.yuvalar[y]["urun"] != "" and int(Durum.yuvalar[y]["adet"]) > 0:
 		_tut_bas(Durum.yuvalar[y]["urun"], p, y)
 
 
@@ -196,7 +200,7 @@ func _tut_bas(u: String, p: Vector2, yuva: int) -> void:
 		x.position = Vector3((i - 1) * b.x * .55 if yuva < 0 else 0.0, -b.y / 2 + (.03 if i == 1 else 0.0), .04 if i == 1 else 0.0)
 		x.rotation.z = -(i - 1) * .12 if yuva < 0 else 0.0
 		g.add_child(x)
-	g.rotation_degrees.y = 90 if main.dukkan.gorunum == "raf" else -90
+	g.rotation_degrees.y = 90 if main.dukkan.gorunum.begins_with("raf") else -90
 	add_child(g)
 	tut = {"n": g, "u": u, "yuva": yuva, "bas": p}
 	Ses.cal("al")
@@ -206,7 +210,7 @@ func _tut_bas(u: String, p: Vector2, yuva: int) -> void:
 func surukle(p: Vector2) -> void:
 	if not tut.has("n"):
 		return
-	var sol: bool = main.dukkan.gorunum == "raf"
+	var sol: bool = main.dukkan.gorunum.begins_with("raf")
 	(tut["n"] as Node3D).position = (main.dukkan as Dukkan).duzlem(p, Plane(Vector3.RIGHT, -2.35 if sol else 2.30))
 	var y := yuva_bul(p)
 	var ok: bool = y >= 0 and uygun(tut["u"], y) and not (tut["yuva"] == y)
@@ -220,7 +224,7 @@ func surukle(p: Vector2) -> void:
 
 
 func uygun(u: String, y: int) -> bool:
-	return Durum.yuvalar[y]["yer"] == Veri.URUN[u]["yer"]
+	return Veri.birim(y)["yer"] == Veri.URUN[u]["yer"]
 
 
 func birakildi(p: Vector2) -> void:
@@ -252,14 +256,20 @@ func birakildi(p: Vector2) -> void:
 		Ses.cal("birak")
 
 
-func doldur(u: String) -> int:
+func doldur(u: String, sessiz: bool = false) -> int:
 	var i := Durum.yuva_bul(u)
+	if i < 0:
+		return 0
 	var n := mini(6, mini(eksik(u), int(Durum.depo.get(u, 0))))
 	if n <= 0:
 		return 0
 	Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + n
 	Durum.depo[u] = int(Durum.depo[u]) - n
 	main.dukkan.yuva_say(i, true)
+	if sessiz:
+		main.raf_doldu("")
+		yenile()
+		return n
 	Ses.cal("birak", .9)
 	get_tree().create_timer(.09).timeout.connect(func() -> void: Ses.cal("birak", 1.1))
 	main.arayuz.ucan("+%d %s" % [n, Veri.URUN[u]["ad"]], Color("bfffb0"), main.dukkan.yuva_yeri(i).origin + Vector3(0, .3, 0))

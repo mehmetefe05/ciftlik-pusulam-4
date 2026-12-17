@@ -2,29 +2,102 @@ class_name Veri
 ## Ürünler, fiyatlar (kuruş) ve sabitler.
 
 const URUN := {
-	"makarna": {"ad": "Makarna", "alis": 1600, "satis": 2450, "yer": "raf", "b": Vector3(.22, .32, .10), "w": 9},
-	"pirinc": {"ad": "Pirinç", "alis": 4300, "satis": 6200, "yer": "raf", "b": Vector3(.23, .31, .12), "w": 5},
-	"cay": {"ad": "Çay", "alis": 8500, "satis": 11800, "yer": "raf", "b": Vector3(.18, .27, .10), "w": 6},
-	"seker": {"ad": "Küp şeker", "alis": 3200, "satis": 4675, "yer": "raf", "b": Vector3(.24, .18, .13), "w": 6},
-	"salca": {"ad": "Salça", "alis": 4000, "satis": 5850, "yer": "raf", "b": Vector3(.17, .21, .17), "w": 6},
-	"biskuvi": {"ad": "Bisküvi", "alis": 1100, "satis": 1725, "yer": "raf", "b": Vector3(.27, .15, .08), "w": 9},
-	"cips": {"ad": "Cips", "alis": 2900, "satis": 4400, "yer": "raf", "b": Vector3(.25, .33, .13), "w": 10},
-	"cikolata": {"ad": "Çikolata", "alis": 1800, "satis": 2850, "yer": "raf", "b": Vector3(.13, .25, .05), "w": 10},
-	"cekirdek": {"ad": "Çekirdek", "alis": 2200, "satis": 3500, "yer": "raf", "b": Vector3(.20, .29, .09), "w": 8},
-	"gofret": {"ad": "Gofret", "alis": 750, "satis": 1275, "yer": "raf", "b": Vector3(.26, .12, .07), "w": 9},
-	"deterjan": {"ad": "Deterjan", "alis": 11500, "satis": 16500, "yer": "raf", "b": Vector3(.25, .36, .15), "w": 3, "agir": true},
-	"sabun": {"ad": "Sabun", "alis": 2400, "satis": 3625, "yer": "raf", "b": Vector3(.20, .14, .10), "w": 4},
-	"sut": {"ad": "Süt", "alis": 2700, "satis": 3950, "yer": "dolap", "b": Vector3(.15, .30, .15), "w": 12},
-	"ayran": {"ad": "Ayran", "alis": 800, "satis": 1400, "yer": "dolap", "b": Vector3(.135, .18, .135), "w": 11},
-	"gazoz": {"ad": "Gazoz", "alis": 1300, "satis": 2200, "yer": "dolap", "b": Vector3(.11, .31, .11), "w": 11},
-	"su": {"ad": "Su (5 L)", "alis": 1900, "satis": 3250, "yer": "dolap", "b": Vector3(.23, .38, .23), "w": 6, "agir": true},
-	"yogurt": {"ad": "Yoğurt", "alis": 4700, "satis": 6800, "yer": "dolap", "b": Vector3(.25, .17, .25), "w": 8},
-	"yumurta": {"ad": "Yumurta", "alis": 5200, "satis": 7425, "yer": "dolap", "b": Vector3(.34, .14, .17), "w": 8},
-	"ekmek": {"ad": "Ekmek", "alis": 1000, "satis": 1500, "yer": "ekmek", "b": Vector3(.37, .13, .16), "w": 26},
-	"simit": {"ad": "Simit", "alis": 1000, "satis": 1750, "yer": "ekmek", "b": Vector3(.23, .055, .23), "w": 14},
+	"makarna": {"ad": "Makarna", "alis": 1300, "satis": 2450, "yer": "raf", "b": Vector3(0.22, 0.32, 0.1), "w": 9, "lisans": 0},
+	"cay": {"ad": "Çay", "alis": 6250, "satis": 11800, "yer": "raf", "b": Vector3(0.18, 0.27, 0.1), "w": 5, "lisans": 0},
+	"seker": {"ad": "Küp şeker", "alis": 2500, "satis": 4675, "yer": "raf", "b": Vector3(0.24, 0.18, 0.13), "w": 6, "lisans": 0},
+	"biskuvi": {"ad": "Bisküvi", "alis": 900, "satis": 1725, "yer": "raf", "b": Vector3(0.27, 0.15, 0.08), "w": 9, "lisans": 0},
+	"ekmek": {"ad": "Ekmek", "alis": 800, "satis": 1500, "yer": "ekmek", "b": Vector3(0.37, 0.13, 0.16), "w": 18, "lisans": 0},
+	"simit": {"ad": "Simit", "alis": 950, "satis": 1750, "yer": "ekmek", "b": Vector3(0.23, 0.055, 0.23), "w": 11, "lisans": 9000},
+	"cikolata": {"ad": "Çikolata", "alis": 1500, "satis": 2850, "yer": "raf", "b": Vector3(0.13, 0.25, 0.05), "w": 10, "lisans": 11000},
+	"cips": {"ad": "Cips", "alis": 2350, "satis": 4400, "yer": "raf", "b": Vector3(0.25, 0.33, 0.13), "w": 10, "lisans": 16000},
+	"gazoz": {"ad": "Gazoz", "alis": 1150, "satis": 2200, "yer": "dolap", "b": Vector3(0.11, 0.31, 0.11), "w": 11, "lisans": 9000},
+	"sut": {"ad": "Süt", "alis": 2100, "satis": 3950, "yer": "dolap", "b": Vector3(0.15, 0.3, 0.15), "w": 12, "lisans": 12000},
+	"ayran": {"ad": "Ayran", "alis": 750, "satis": 1400, "yer": "dolap", "b": Vector3(0.135, 0.18, 0.135), "w": 11, "lisans": 7000},
+	"yumurta": {"ad": "Yumurta", "alis": 3950, "satis": 7425, "yer": "dolap", "b": Vector3(0.34, 0.14, 0.17), "w": 9, "lisans": 19000},
+	"su": {"ad": "Su (5 L)", "alis": 1700, "satis": 3250, "yer": "dolap", "b": Vector3(0.23, 0.38, 0.23), "w": 6, "lisans": 13000, "agir": true},
+	"yogurt": {"ad": "Yoğurt", "alis": 3600, "satis": 6800, "yer": "dolap", "b": Vector3(0.25, 0.17, 0.25), "w": 8, "lisans": 21000},
+	"pirinc": {"ad": "Pirinç", "alis": 3300, "satis": 6200, "yer": "raf", "b": Vector3(0.23, 0.31, 0.12), "w": 6, "lisans": 19000},
+	"salca": {"ad": "Salça", "alis": 3100, "satis": 5850, "yer": "raf", "b": Vector3(0.17, 0.21, 0.17), "w": 6, "lisans": 19000},
+	"cekirdek": {"ad": "Çekirdek", "alis": 1850, "satis": 3500, "yer": "raf", "b": Vector3(0.2, 0.29, 0.09), "w": 8, "lisans": 18000},
+	"gofret": {"ad": "Gofret", "alis": 700, "satis": 1275, "yer": "raf", "b": Vector3(0.26, 0.12, 0.07), "w": 9, "lisans": 10000},
+	"deterjan": {"ad": "Deterjan", "alis": 8750, "satis": 16500, "yer": "raf", "b": Vector3(0.25, 0.36, 0.15), "w": 4, "lisans": 36000, "agir": true},
+	"sabun": {"ad": "Sabun", "alis": 1900, "satis": 3625, "yer": "raf", "b": Vector3(0.2, 0.14, 0.1), "w": 4, "lisans": 18000},
+	"mercimek": {"ad": "Mercimek", "alis": 2800, "satis": 5300, "yer": "raf", "b": Vector3(0.21, 0.29, 0.11), "w": 6, "lisans": 31000},
+	"un": {"ad": "Un", "alis": 3250, "satis": 6100, "yer": "raf", "b": Vector3(0.22, 0.31, 0.13), "w": 5, "lisans": 33000},
+	"yag": {"ad": "Ayçiçek yağı", "alis": 8950, "satis": 16900, "yer": "raf", "b": Vector3(0.14, 0.36, 0.12), "w": 6, "lisans": 60000},
+	"bal": {"ad": "Bal", "alis": 10500, "satis": 19800, "yer": "raf", "b": Vector3(0.14, 0.18, 0.14), "w": 4, "lisans": 67000},
+	"recel": {"ad": "Reçel", "alis": 4800, "satis": 9100, "yer": "raf", "b": Vector3(0.14, 0.18, 0.14), "w": 5, "lisans": 45000},
+	"zeytin": {"ad": "Zeytin", "alis": 6850, "satis": 12900, "yer": "raf", "b": Vector3(0.17, 0.2, 0.17), "w": 6, "lisans": 56000},
+	"sampuan": {"ad": "Şampuan", "alis": 5800, "satis": 10900, "yer": "raf", "b": Vector3(0.13, 0.3, 0.09), "w": 5, "lisans": 52000},
+	"bulasik": {"ad": "Bulaşık sıvısı", "alis": 4100, "satis": 7700, "yer": "raf", "b": Vector3(0.14, 0.31, 0.1), "w": 6, "lisans": 42000},
+	"kolonya": {"ad": "Kolonya", "alis": 5200, "satis": 9800, "yer": "raf", "b": Vector3(0.11, 0.29, 0.11), "w": 5, "lisans": 48000},
+	"dismacunu": {"ad": "Diş macunu", "alis": 3500, "satis": 6600, "yer": "raf", "b": Vector3(0.25, 0.08, 0.07), "w": 5, "lisans": 36000},
+	"pecete": {"ad": "Peçete", "alis": 2150, "satis": 4100, "yer": "raf", "b": Vector3(0.23, 0.12, 0.14), "w": 6, "lisans": 28000},
+	"tuvalet": {"ad": "Tuvalet kâğıdı", "alis": 7350, "satis": 13900, "yer": "raf", "b": Vector3(0.27, 0.3, 0.16), "w": 6, "lisans": 58000},
+	"peynir": {"ad": "Peynir", "alis": 6850, "satis": 12900, "yer": "dolap", "b": Vector3(0.2, 0.14, 0.2), "w": 9, "lisans": 61000},
+	"tereyagi": {"ad": "Tereyağı", "alis": 7550, "satis": 14200, "yer": "dolap", "b": Vector3(0.2, 0.09, 0.11), "w": 6, "lisans": 64000},
+	"meyvesuyu": {"ad": "Meyve suyu", "alis": 2750, "satis": 5200, "yer": "dolap", "b": Vector3(0.14, 0.29, 0.14), "w": 8, "lisans": 39000},
+	"kola": {"ad": "Kola", "alis": 2450, "satis": 4600, "yer": "dolap", "b": Vector3(0.13, 0.36, 0.13), "w": 11, "lisans": 42000},
+	"sucuk": {"ad": "Sucuk", "alis": 12650, "satis": 23900, "yer": "dolap", "b": Vector3(0.24, 0.22, 0.08), "w": 6, "lisans": 90000},
+	"dondurma": {"ad": "Dondurma", "alis": 6300, "satis": 11900, "yer": "dolap", "b": Vector3(0.18, 0.16, 0.18), "w": 8, "lisans": 67000},
 }
-const DUZEN := ["makarna", "pirinc", "cay", "biskuvi", "salca", "seker", "deterjan", "sabun", "cikolata", "cips", "gofret", "cekirdek",
-	"su", "yumurta", "sut", "yogurt", "ayran", "gazoz", "ekmek", "simit"]
+const BASLANGIC := ["makarna", "cay", "seker", "biskuvi", "ekmek"]
+## Dükkândaki raf birimleri; gözler bu sırayla numaralanır
+const BIRIM := [
+	{"ad": "raf1", "yer": "raf", "n": 6, "zc": -2.2, "gor": "raf", "tabela": "GIDA"},
+	{"ad": "raf2", "yer": "raf", "n": 6, "zc": -3.8, "gor": "raf", "tabela": "ATIŞTIRMALIK"},
+	{"ad": "raf3", "yer": "raf", "n": 6, "zc": -5.4, "gor": "raf2", "tabela": "KAHVALTILIK"},
+	{"ad": "raf4", "yer": "raf", "n": 6, "zc": -7.0, "gor": "raf2", "tabela": "TEMİZLİK"},
+	{"ad": "dolap1", "yer": "dolap", "n": 6, "zc": -2.25, "gor": "dolap", "tabela": "SÜT · İÇECEK"},
+	{"ad": "ekmek", "yer": "ekmek", "n": 2, "zc": -4.1, "gor": "dolap", "tabela": "TAZE EKMEK"},
+	{"ad": "dolap2", "yer": "dolap", "n": 6, "zc": -6.0, "gor": "dolap2", "tabela": "SOĞUK REYON"},
+]
+const GOZ := 38
+## Tabletten alınan geliştirmeler (fiyat kuruş)
+const GELISTIRME := {
+	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 30000, "ik": "para"},
+	"dolap1": {"ad": "Buzdolabı", "acik": "6 gözlü soğuk dolap. Süt, gazoz, ayran satabilirsin.", "fiyat": 32000, "ik": "dolap"},
+	"cicek": {"ad": "Çiçek ve afişler", "acik": "Dükkân şenlenir, biraz daha müşteri gelir.", "fiyat": 20000, "ik": "yukselt"},
+	"boya": {"ad": "Duvarları boyat", "acik": "Dökülen sıvalar gider, müşteri artar.", "fiyat": 35000, "ik": "yukselt"},
+	"pos": {"ad": "POS cihazı", "acik": "Kartlı müşteriler de gelmeye başlar.", "fiyat": 50000, "ik": "kasa"},
+	"raf2": {"ad": "İkinci raf", "acik": "6 yeni göz, 6 yeni ürün çeşidi için yer.", "fiyat": 65000, "ik": "raf"},
+	"isik": {"ad": "Yeni lambalar", "acik": "Loş dükkân aydınlanır, müşteri artar.", "fiyat": 45000, "ik": "yukselt"},
+	"zemin": {"ad": "Karo zemin", "acik": "Çatlak beton yerine kareli karo.", "fiyat": 60000, "ik": "yukselt"},
+	"temassiz": {"ad": "Temassız ödeme", "acik": "Kartı yaklaştırman yeter, telefonla da ödenir.", "fiyat": 80000, "ik": "kasa", "sart": "pos"},
+	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 150000, "ik": "kasa"},
+	"genislet": {"ad": "Dükkânı genişlet", "acik": "Ön duvar ileri taşınır: yeni raf ve dolap yerleri.", "fiyat": 300000, "ik": "yukselt", "yildiz": 12},
+	"raf3": {"ad": "Kahvaltılık rafı", "acik": "Büyük salonda 6 yeni göz.", "fiyat": 130000, "ik": "raf", "sart": "genislet"},
+	"dolap2": {"ad": "Soğuk reyon", "acik": "İkinci büyük dolap: peynir, sucuk, dondurma.", "fiyat": 180000, "ik": "dolap", "sart": "genislet"},
+	"raf4": {"ad": "Temizlik rafı", "acik": "Büyük salonda 6 yeni göz daha.", "fiyat": 170000, "ik": "raf", "sart": "genislet"},
+}
+const DEKOR := ["cicek", "boya", "isik", "zemin"]
+const PERSONEL := {
+	"cirak": {"ad": "Çırak Yusuf", "is": "Boşalan gözleri depodan doldurur.", "fiyat": 100000, "maas": 6000, "model": "cirak", "sart": "raf2"},
+	"tedarikci": {"ad": "Nuri Abi", "is": "Akşam eksiklere bakıp siparişi kendi verir.", "fiyat": 160000, "maas": 8000, "model": "osman", "sart": "cirak"},
+	"kasiyer": {"ad": "Kasiyer Elif", "is": "Kasaya bakar; istersen kasayı sen devralırsın.", "fiyat": 220000, "maas": 10000, "model": "kasiyer", "sart": "pos"},
+}
+const MAX_SEVIYE := 5
+const KOLI := {"raf": 6, "dolap": 6, "ekmek": 10}
+const ACIL_ORAN := 120       # yüzde: acil siparişte koli fiyatı
+const ACIL_SURE := 10.0
+const GOREV := [
+	{"id": "ac", "ad": "Rafları doldur, kepengi kaldır", "odul": 5000},
+	{"id": "gun1", "ad": "Dedenin dükkânında ilk günü bitir", "odul": 15000},
+	{"id": "siparis", "ad": "Tabletten ilk siparişini ver", "odul": 15000},
+	{"id": "cesit7", "ad": "7 çeşit ürüne ulaş", "odul": 20000},
+	{"id": "dolap1", "ad": "Buzdolabı al", "odul": 25000},
+	{"id": "pos", "ad": "POS cihazı al", "odul": 30000},
+	{"id": "boya", "ad": "Duvarları boyat", "odul": 25000},
+	{"id": "sat1500", "ad": "Bir günde 1.500 TL satış yap", "odul": 40000},
+	{"id": "raf2", "ad": "İkinci rafı kur", "odul": 40000},
+	{"id": "cirak", "ad": "Çırak Yusuf'u işe al", "odul": 50000},
+	{"id": "cesit15", "ad": "15 çeşit ürüne ulaş", "odul": 60000},
+	{"id": "kasiyer", "ad": "Kasiyer Elif'i işe al", "odul": 80000},
+	{"id": "genislet", "ad": "Dükkânı genişlet", "odul": 120000},
+	{"id": "cesit25", "ad": "25 çeşit ürüne ulaş", "odul": 150000},
+	{"id": "sat6000", "ad": "Bir günde 6.000 TL satış yap", "odul": 200000},
+	{"id": "cesit38", "ad": "Bütün ürünleri sat", "odul": 500000},
+]
 const POSET_UCRETI := 25
 const PARALAR := [20000, 10000, 5000, 2000, 1000, 500, 100, 50, 25]
 const GUN_SURE := 210.0
@@ -32,18 +105,27 @@ const SAAT_AC := 8.0
 const SAAT_KAPA := 21.0
 const TEZGAH_Y := 0.955
 
+## saat: her gün aynı saatte gelir, hep: her zamanki siparişi, guven: veresiyeyi ödeme eğilimi
 const TIPLER := [
-	{"model": "fatma", "ad": "Fatma Teyze", "sabir": 1.25, "hiz": .85, "olcek": .98, "soz": ["Kolay gelsin evladım.", "Hayırlı işler yavrum."], "kart": .1, "poset": .75},
-	{"model": "riza", "ad": "Muhtar Rıza Bey", "sabir": 1.3, "hiz": .8, "olcek": 1.02, "soz": ["Selamünaleyküm, nasıl işler?", "Baban da böyle çalışkandı."], "kart": .2, "poset": .5},
-	{"model": "mert", "ad": "Mert", "sabir": .85, "hiz": 1.15, "olcek": 1.03, "soz": ["Abi acelem var, ders başlıyor.", "Selam abi, kolay gelsin."], "kart": .7, "poset": .3},
-	{"model": "ayse", "ad": "Ayşe", "sabir": 1.0, "hiz": 1.05, "olcek": 1.0, "soz": ["Merhaba, kolay gelsin.", "Hayırlı işler!"], "kart": .6, "poset": .5},
-	{"model": "hasan", "ad": "Hasan Usta", "sabir": 1.1, "hiz": .95, "olcek": 1.04, "soz": ["Hayırlı işler komşu.", "Evden liste verdiler gene."], "kart": .3, "poset": .6},
-	{"model": "zeynep", "ad": "Zeynep Hanım", "sabir": .95, "hiz": 1.05, "olcek": 1.0, "soz": ["İyi günler.", "Merhaba, bunları alacağım."], "kart": .75, "poset": .45},
-	{"model": "can", "ad": "Can", "sabir": 1.0, "hiz": 1.2, "olcek": .78, "soz": ["Amca bunlar kaç lira?", "Annem gönderdi."], "kart": 0.0, "poset": .25, "cocuk": true},
-	{"model": "kemal", "ad": "Kemal", "sabir": 1.0, "hiz": 1.0, "olcek": 1.06, "soz": ["Selam, kolay gelsin.", "Eyvallah usta."], "kart": .55, "poset": .4},
+	{"model": "fatma", "adlar": ["Fatma Teyze"], "sabir": 1.25, "hiz": .85, "olcek": .98, "kart": .1, "poset": .7, "saat": 8.7, "hep": ["ekmek", "yumurta"], "guven": .95, "defter": .5},
+	{"model": "riza", "adlar": ["Muhtar Rıza Bey"], "sabir": 1.3, "hiz": .8, "olcek": 1.02, "kart": .2, "poset": .4, "saat": 9.9, "hep": ["cay", "seker"], "guven": .9, "defter": .15},
+	{"model": "bekci", "adlar": ["Gece Bekçisi Hamdi"], "sabir": 1.2, "hiz": .95, "olcek": 1.04, "kart": .2, "poset": .2, "saat": 20.2, "hep": ["simit", "cay", "biskuvi"], "guven": .85, "defter": .3},
+	{"model": "mert", "adlar": ["Mert"], "sabir": .85, "hiz": 1.15, "olcek": 1.03, "kart": .6, "poset": .3, "saat": 12.4, "hep": ["makarna", "cips", "gazoz"], "guven": .35, "defter": .6},
+	{"model": "can", "adlar": ["Can", "Ege", "Yiğit"], "sabir": 1.0, "hiz": 1.2, "olcek": .78, "kart": 0.0, "poset": .15, "cocuk": true, "saat": 15.4, "hep": ["biskuvi", "cips", "gazoz"], "guven": .5, "defter": 0.0},
+	{"model": "kiz", "adlar": ["Defne", "Zehra", "Nil"], "sabir": 1.0, "hiz": 1.15, "olcek": .76, "kart": 0.0, "poset": .15, "cocuk": true, "guven": .5, "defter": 0.0},
+	{"model": "ayse", "adlar": ["Ayşe", "Melike", "Buse"], "sabir": 1.0, "hiz": 1.05, "olcek": 1.0, "kart": .6, "poset": .5, "guven": .8, "defter": .1},
+	{"model": "hasan", "adlar": ["Hasan Usta"], "sabir": 1.1, "hiz": .95, "olcek": 1.04, "kart": .3, "poset": .6, "saat": 18.9, "hep": ["ekmek", "ekmek", "yogurt"], "guven": .75, "defter": .35},
+	{"model": "zeynep", "adlar": ["Zeynep Hanım", "Sevda Hanım"], "sabir": .95, "hiz": 1.05, "olcek": 1.0, "kart": .75, "poset": .45, "guven": .85, "defter": .08},
+	{"model": "kemal", "adlar": ["Kemal", "Serkan", "Tolga"], "sabir": 1.0, "hiz": 1.0, "olcek": 1.06, "kart": .55, "poset": .4, "guven": .6, "defter": .2},
+	{"model": "nine", "adlar": ["Hatice Nine", "Emine Nine"], "sabir": 1.4, "hiz": .72, "olcek": .94, "kart": 0.0, "poset": .7, "guven": .97, "defter": .4},
+	{"model": "ismail", "adlar": ["İsmail Dede"], "sabir": 1.4, "hiz": .74, "olcek": .98, "kart": 0.0, "poset": .4, "saat": 11.0, "hep": ["ekmek", "seker"], "guven": .95, "defter": .3},
+	{"model": "selin", "adlar": ["Selin", "Ceren", "İrem"], "sabir": .9, "hiz": 1.15, "olcek": .98, "kart": .75, "poset": .3, "guven": .6, "defter": .15},
+	{"model": "derya", "adlar": ["Derya Hanım", "Avukat Pınar"], "sabir": .75, "hiz": 1.2, "olcek": 1.02, "kart": .9, "poset": .4, "guven": .85, "defter": .03},
+	{"model": "burak", "adlar": ["Burak", "Emre", "Onur"], "sabir": .95, "hiz": 1.25, "olcek": 1.05, "kart": .6, "poset": .25, "guven": .55, "defter": .15},
+	{"model": "cemal", "adlar": ["Cemal Amca", "Orhan Amca"], "sabir": 1.15, "hiz": .85, "olcek": 1.03, "kart": .25, "poset": .55, "guven": .7, "defter": .35},
+	{"model": "osman", "adlar": ["Kasap Osman"], "sabir": 1.0, "hiz": 1.0, "olcek": 1.04, "kart": .3, "poset": .2, "guven": .9, "defter": .1},
+	{"model": "turist", "adlar": ["Turist John", "Turist Hans"], "sabir": 1.2, "hiz": .95, "olcek": 1.05, "kart": .7, "poset": .5, "guven": 0.0, "defter": 0.0, "bahsis": true},
 ]
-const MUTLU := ["Teşekkürler, hayırlı işler!", "Sağ ol, bereketli olsun.", "Eline sağlık!", "Yine gelirim."]
-const KIZGIN := ["Çok bekledim, gidiyorum!", "Bu kuyruk bitmez…", "Olmaz böyle, kalsın!"]
 
 
 static func tl(k: int) -> String:
@@ -83,6 +165,33 @@ static func verilecek(toplam: int, r: float) -> int:
 		if not secenek.has(v):
 			secenek.append(v)
 	return secenek[clampi(int(r * secenek.size()), 0, secenek.size() - 1)]
+
+
+static func koli(u: String) -> int:
+	return KOLI[URUN[u]["yer"]]
+
+
+static func koli_fiyat(u: String, acil: bool) -> int:
+	var f: int = URUN[u]["alis"] * koli(u)
+	return f * ACIL_ORAN / 100 if acil else f
+
+
+## Gözün bağlı olduğu raf birimi
+static func birim(i: int) -> Dictionary:
+	for b: Dictionary in BIRIM:
+		if i < int(b["n"]):
+			return b
+		i -= int(b["n"])
+	return BIRIM[0]
+
+
+static func birim_bas(ad: String) -> int:
+	var t := 0
+	for b: Dictionary in BIRIM:
+		if b["ad"] == ad:
+			return t
+		t += int(b["n"])
+	return 0
 
 
 static func bozdur(tutar: int, en_buyuk: int = 20000) -> Array[int]:
