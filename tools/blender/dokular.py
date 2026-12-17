@@ -30,15 +30,15 @@ def mix(c1, c2, t):
 H, W, L = 1024, 1024, 28
 v = np.linspace(0, 1, H)[:, None] * np.ones((1, W))
 n1 = noise(H, W, 48, 5, 1); n2 = noise(H, W, 10, 3, 2)
-wave = (noise(H, W, 160, 2, 3) - 0.5) * 0.35
+wave = (noise(H, W, 90, 3, 3) - 0.5) * 0.7
 f = (v * L + wave) % 1.0
 ridge = np.clip(1 - np.abs(f - 0.45) / 0.45, 0, 1) ** 1.6      # katmanın dışa çıkan kısmı
 groove = np.exp(-((f - 0.97) / 0.06) ** 2) + np.exp(-((f + 0.03) / 0.06) ** 2)
 layer_rand = np.random.default_rng(30).uniform(-0.25, 0.25, L + 2)
 lr = layer_rand[np.clip((v * L + wave).astype(int), 0, L + 1)]
-base = mix((206, 138, 70), (138, 68, 22), np.clip(ridge * 0.8 + n1 * 0.35 + lr, 0, 1))  # içi açık, dışı kızarmış
+base = mix((190, 124, 66), (122, 62, 22), np.clip(ridge * 0.8 + n1 * 0.35 + lr, 0, 1))  # içi açık, dışı kızarmış
 base = mix(base, (96, 46, 14), np.clip((n2 - 0.58) * 4, 0, 1) * ridge)  # çıtır uçlar
-base = mix(base, (236, 196, 130), groove * 0.6)                    # katman arası yağlı açık çizgi
+base = mix(base, (214, 168, 112), groove * 0.3)                    # katman arası yağlı açık çizgi
 fib = noise(H, W, 3, 2, 4)
 base *= (0.88 + 0.24 * fib)[..., None]
 spec = np.clip((noise(H, W, 6, 2, 5) - 0.75) * 5, 0, 1) * ridge

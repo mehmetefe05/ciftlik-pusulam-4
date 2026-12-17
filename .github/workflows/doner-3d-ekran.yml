@@ -25,10 +25,10 @@ jobs:
           mkdir -p ekranlar logs
           cd doner-3d-godot
           timeout 300 godot --headless --editor --quit > ../logs/import.log 2>&1 || true
-          timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" godot --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
+          timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
           if ! ls ../ekranlar/*.png >/dev/null 2>&1; then
             echo "=== vulkan olmadı, opengl deneniyor" >> ../logs/ekran.log
-            timeout 300 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --resolution 1920x1080 --audio-driver Dummy -- ekran >> ../logs/ekran.log 2>&1 || true
+            timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --resolution 1920x1080 --audio-driver Dummy -- ekran >> ../logs/ekran.log 2>&1 || true
           fi
           ls -la ../ekranlar >> ../logs/ekran.log 2>&1 || true
           grep -v -E 'mesh_storage|Parameter "m"' ../logs/ekran.log | tail -60

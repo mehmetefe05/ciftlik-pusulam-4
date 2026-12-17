@@ -26,34 +26,34 @@ const MEAT_NAMES := {"tavuk": "Tavuk", "et": "Et"}
 const MEAT_TINT := {"tavuk": Color(1, 1, 1), "et": Color(0.78, 0.55, 0.48)}
 
 # Tezgâh. Kameraya yakın sıra z≈0.45, uzak sıra z≈0.97
-const SPIT_POS := {"tavuk": Vector3(-1.6, 0, 0.42), "et": Vector3(-1.6, 0, 1.0)}
-const MEAT_TRAY := {"tavuk": Vector3(-0.95, 0, 0.45), "et": Vector3(-0.95, 0, 0.97)}
-const P_DONER := Vector3(-1.6, 0, 0.42)
-const P_MEAT := Vector3(-0.95, 0, 0.45)
-const MEAT_PAN := Vector2(0.34, 0.26)
-const P_PLATES := Vector3(-0.48, 0, 0.45)
-const P_LAVAS := Vector3(-0.6, 0, 0.97)
-const P_EKMEK := Vector3(-0.22, 0, 0.97)
-const P_BOARD := Vector3(0.1, 0, 0.5)
-const P_TRAY := {"domates": Vector3(0.17, 0, 0.97), "sogan": Vector3(0.48, 0, 0.97), "marul": Vector3(0.79, 0, 0.97)}
-const TOP_PAN := Vector2(0.28, 0.26)
-const P_FRYER := Vector3(0.73, 0, 0.42)
-const P_FRIES := Vector3(1.01, 0, 0.45)
-const P_CUT := Vector3(1.45, 0, 0.45)
-const P_VEG := {"domates": Vector3(1.29, 0, 0.45), "sogan": Vector3(1.45, 0, 0.45), "marul": Vector3(1.62, 0, 0.45)}
-const P_DRINKS := Vector3(1.7, 0, 0.97)
-const P_AYRAN := Vector3(1.63, 0, 0.97)
-const P_KOLA := Vector3(1.77, 0, 0.97)
-const P_CHOPPER := Vector3(1.45, 0, 0.72)
-const P_TRASH := Vector3(2.02, 0, 0.97)
-const EXTRA_Z := 0.97
+const SPIT_POS := {"tavuk": Vector3(-1.8, 0, 0.95), "et": Vector3(-1.22, 0, 0.95)}
+const MEAT_TRAY := {"tavuk": Vector3(-1.8, 0, 0.42), "et": Vector3(-1.32, 0, 0.42)}
+const P_DONER := Vector3(-1.8, 0, 0.95)
+const P_MEAT := Vector3(-1.8, 0, 0.42)
+const MEAT_PAN := Vector2(0.4, 0.26)
+const P_PLATES := Vector3(-0.75, 0, 0.42)
+const P_LAVAS := Vector3(-0.66, 0, 0.95)
+const P_EKMEK := Vector3(-0.3, 0, 0.95)
+const P_BOARD := Vector3(0.0, 0, 0.45)
+const P_TRAY := {"domates": Vector3(0.06, 0, 0.95), "sogan": Vector3(0.36, 0, 0.95), "marul": Vector3(0.66, 0, 0.95)}
+const TOP_PAN := Vector2(0.27, 0.26)
+const P_FRYER := Vector3(0.55, 0, 0.42)
+const P_FRIES := Vector3(0.85, 0, 0.45)
+const P_CUT := Vector3(1.38, 0, 0.45)
+const P_VEG := {"domates": Vector3(1.22, 0, 0.45), "sogan": Vector3(1.38, 0, 0.45), "marul": Vector3(1.55, 0, 0.45)}
+const P_DRINKS := Vector3(1.7, 0, 0.95)
+const P_AYRAN := Vector3(1.63, 0, 0.95)
+const P_KOLA := Vector3(1.77, 0, 0.95)
+const P_CHOPPER := Vector3(1.95, 0, 0.42)
+const P_TRASH := Vector3(2.03, 0, 0.95)
+const EXTRA_Z := 0.95
 const EXTRAS := {
-	"aci_sos": {"ad": "acı sos", "x": 1.0, "renk": Color(0.7, 0.08, 0.04), "tip": "sos", "acan": "aci_sos"},
-	"mayonez": {"ad": "mayonez", "x": 1.1, "renk": Color(0.97, 0.92, 0.7), "tip": "sos", "acan": "mayonez"},
-	"ketcap": {"ad": "ketçap", "x": 1.2, "renk": Color(0.85, 0.1, 0.08), "tip": "sos", "acan": "ketcap"},
-	"yogurt": {"ad": "yoğurt", "x": 1.3, "renk": Color(0.97, 0.97, 0.95), "tip": "sos", "acan": "iskender"},
-	"pul_biber": {"ad": "pul biber", "x": 1.41, "renk": Color(0.75, 0.15, 0.05), "tip": "baharat", "acan": "pul_biber"},
-	"sumak": {"ad": "sumak", "x": 1.51, "renk": Color(0.45, 0.08, 0.18), "tip": "baharat", "acan": "sumak"},
+	"aci_sos": {"ad": "acı sos", "x": 0.93, "renk": Color(0.7, 0.08, 0.04), "tip": "sos", "acan": "aci_sos"},
+	"mayonez": {"ad": "mayonez", "x": 1.03, "renk": Color(0.97, 0.92, 0.7), "tip": "sos", "acan": "mayonez"},
+	"ketcap": {"ad": "ketçap", "x": 1.13, "renk": Color(0.85, 0.1, 0.08), "tip": "sos", "acan": "ketcap"},
+	"yogurt": {"ad": "yoğurt", "x": 1.23, "renk": Color(0.97, 0.97, 0.95), "tip": "sos", "acan": "iskender"},
+	"pul_biber": {"ad": "pul biber", "x": 1.35, "renk": Color(0.75, 0.15, 0.05), "tip": "baharat", "acan": "pul_biber"},
+	"sumak": {"ad": "sumak", "x": 1.45, "renk": Color(0.45, 0.08, 0.18), "tip": "baharat", "acan": "sumak"},
 }
 const DRINKS := {"ayran": 30, "kola": 35}
 const FRIES_PRICE := 45
@@ -70,8 +70,8 @@ const INSPECTOR := {"ad": "Müfettiş", "sabir": 5.0, "bahsis": 0.0, "w": 0, "so
 const HAPPY := ["Mis gibi olmuş!", "Ellerine sağlık usta!", "Bu dükkânın dönerine bayılıyorum!", "Tam istediğim gibi!", "Yine gelirim!"]
 const ANGRY := ["Bu ne böyle?!", "Ben bunu istemedim ki...", "Bir daha gelmem!"]
 const BORED := ["Çok bekledim, gidiyorum!", "Ooof, bu kadar sürmez ki!"]
-const SPOTS := [-0.7, 0.3, 1.3]
-const SPOT_Z := 1.75
+const SPOTS := [-0.6, 0.4, 1.4]
+const SPOT_Z := 2.0
 const DOOR_SPOT := Vector3(2.15, 0, 11.0)
 const DOOR_IN := Vector3(2.15, 0, 7.9)
 
@@ -659,7 +659,7 @@ func _set_collisions(n: Node, on: bool) -> void:
 func _plate(parent: Node3D, pos: Vector3) -> void:
 	var white := _plain(Color(0.96, 0.96, 0.94), 0.25)
 	_cyl(0.16, 0.12, 0.018, pos + Vector3(0, 0.009, 0), white, parent, 40)
-	_cyl(0.165, 0.16, 0.006, pos + Vector3(0, 0.02, 0), _plain(Color(0.2, 0.35, 0.7), 0.3), parent, 40)
+	_cyl(0.162, 0.162, 0.004, pos + Vector3(0, 0.012, 0), _plain(Color(0.2, 0.35, 0.7), 0.3), parent, 40)
 
 
 func _bottle(parent: Node3D, pos: Vector3, col: Color, shaker: bool) -> void:
@@ -781,18 +781,19 @@ func _build_steam() -> void:
 
 func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	var p: Vector3 = SPIT_POS[kind]
+	_box(Vector3(0.56, 1.4, 0.06), Vector3(p.x, COUNTER_Y + 0.8, p.z + 0.3), steel, parent)
 	var heat := MeshInstance3D.new()
 	var hq := QuadMesh.new()
-	hq.size = Vector2(0.55, 1.2)
+	hq.size = Vector2(0.44, 1.15)
 	heat.mesh = hq
 	var hm := _glow(Color(1, 0.35, 0.05), 2.5)
 	glow_mats.append(hm)
 	heat.material_override = hm
-	heat.position = Vector3(-1.99, COUNTER_Y + 0.85, p.z)
-	heat.rotation_degrees = Vector3(0, 90, 0)
+	heat.position = Vector3(p.x, COUNTER_Y + 0.82, p.z + 0.265)
+	heat.rotation_degrees = Vector3(0, 180, 0)
 	parent.add_child(heat)
 	var glow := OmniLight3D.new()
-	glow.position = Vector3(-1.8, COUNTER_Y + 0.8, p.z)
+	glow.position = Vector3(p.x, COUNTER_Y + 0.8, p.z + 0.1)
 	glow.light_color = Color(1, 0.5, 0.2)
 	glow.light_energy = 1.2
 	glow.omni_range = 1.0
@@ -808,7 +809,7 @@ func _build_spit(kind: String, steel: Material, parent: Node3D) -> void:
 	var m := _first_material(d)
 	m.albedo_color = MEAT_TINT[kind]
 	spits[kind] = {"node": d, "mat": m}
-	_pickable("spit_" + kind, d.position, Vector3(0.5, 1.1, 0.5), parent)
+	_pickable("spit_" + kind, d.position, Vector3(0.52, 1.1, 0.5), parent)
 	# et küveti
 	var tp: Vector3 = MEAT_TRAY[kind]
 	_pan(tp, MEAT_PAN, steel, parent)
@@ -820,9 +821,9 @@ func _fit_camera() -> void:
 	# dar ekranlarda (tablet) yanlar kesilmesin: yatay görüş en az 2:1 ekrandaki kadar olsun
 	var sz := get_viewport().get_visible_rect().size
 	var aspect := sz.x / maxf(1.0, sz.y)
-	var v := tan(deg_to_rad(33.0))
-	if aspect < 2.0:
-		v = v * 2.0 / maxf(aspect, 0.5)
+	var v := tan(deg_to_rad(31.0))
+	if aspect < 1.9:
+		v = v * 1.9 / maxf(aspect, 0.5)
 	cam.fov = rad_to_deg(2.0 * atan(v))
 
 
@@ -852,8 +853,8 @@ func _build_world() -> void:
 	cam = Camera3D.new()
 	cam.fov = 66
 	add_child(cam)
-	cam.position = Vector3(0.2, 2.1, -1.0)
-	cam.look_at(Vector3(0.2, 0.95, 1.15))
+	cam.position = Vector3(0.0, 2.8, -0.5)
+	cam.look_at(Vector3(0.0, 1.0, 1.3))
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
 
@@ -927,7 +928,7 @@ func _build_world() -> void:
 	counter_top = _box(Vector3(4.5, 0.06, 1.05), Vector3(0, COUNTER_Y - 0.03, 0.7), steel)
 
 	# döner ocakları
-	_box(Vector3(0.1, 1.6, 1.3), Vector3(-2.05, COUNTER_Y + 0.8, 0.7), steel)
+	_box(Vector3(0.1, 1.6, 1.0), Vector3(-2.2, COUNTER_Y + 0.8, 0.75), steel)
 	_build_spit("tavuk", steel, self)
 	_build_spit("et", steel, _station("et_doner"))
 
@@ -2205,7 +2206,8 @@ func _process(delta: float) -> void:
 	sm.albedo_color = Color(base.r * (1.0 + 0.25 * pale), base.g * (1.0 + 0.22 * pale), base.b * (1.0 + 0.15 * pale))
 	_update_fryer(delta)
 	if phase == "acik":
-		time_left -= delta
+		if not screen_mode:
+			time_left -= delta
 		_update_event(delta)
 		_update_customers(delta)
 		_update_chopper(delta)
@@ -2441,7 +2443,7 @@ func _char_model(name: String) -> Node3D:
 		return null
 	var m := (ps as PackedScene).instantiate() as Node3D
 	var h := _model_height(m)
-	m.scale = Vector3.ONE * (1.7 / h if h > 0.05 else 2.0)
+	m.scale = Vector3.ONE * (1.5 / h if h > 0.05 else 1.8)
 	var ap := _find_anim(m)
 	if ap:
 		for a in ["idle", "walk", "sprint"]:
@@ -2471,7 +2473,7 @@ func _quote(c: Dictionary, lines: Array, col: Color) -> void:
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 8)
 	ui_root.add_child(l)
-	l.position = cam.unproject_position((c["node"] as Node3D).position + Vector3(0, 1.9, 0)) - Vector2(120, 0)
+	l.position = cam.unproject_position((c["node"] as Node3D).position + Vector3(0, 1.2, 0)) - Vector2(120, 0)
 	var tw := create_tween()
 	tw.tween_interval(1.4)
 	tw.tween_property(l, "modulate:a", 0.0, 0.6)
@@ -2625,7 +2627,7 @@ func _inspect(c: Dictionary) -> void:
 	for t in TOPS:
 		if top_counts[t] < 1:
 			ok = false
-	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
+	var world := (c["node"] as Node3D).position + Vector3(0, 1.85, 0)
 	if ok:
 		cash += 200
 		tips += 200
@@ -2692,7 +2694,7 @@ func _update_bubbles() -> void:
 		if c["state"] != "bekleyen" or phase != "acik":
 			panel.visible = false
 			continue
-		var head := (c["node"] as Node3D).global_position + Vector3(0, 2.05, 0)
+		var head := (c["node"] as Node3D).global_position + Vector3(0, 1.75, 0)
 		if cam.is_position_behind(head):
 			panel.visible = false
 			continue
@@ -2701,7 +2703,11 @@ func _update_bubbles() -> void:
 		(c["ui"]["bar"] as ProgressBar).value = r
 		(c["ui"]["fill"] as StyleBoxFlat).bg_color = Color(0.2, 0.75, 0.3) if r > 0.5 else (Color(1, 0.7, 0.1) if r > 0.25 else Color(0.9, 0.2, 0.15))
 		var s := cam.unproject_position(head)
-		panel.position = s - Vector2(panel.size.x / 2.0, panel.size.y)
+		var vp := get_viewport().get_visible_rect().size
+		var pos := s - Vector2(panel.size.x / 2.0, panel.size.y)
+		pos.x = clampf(pos.x, 8.0, vp.x - panel.size.x - 8.0)
+		pos.y = clampf(pos.y, 100.0, vp.y - panel.size.y - 8.0)
+		panel.position = pos
 
 
 func _main_price(c: Dictionary) -> int:
@@ -2741,7 +2747,7 @@ func _serve(c: Dictionary) -> void:
 	var price := _main_price(c)
 	var pay := 0
 	var tip := 0
-	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
+	var world := (c["node"] as Node3D).position + Vector3(0, 1.85, 0)
 	if err == 0:
 		pay = price + ex_ok * 5
 		var ratio: float = c["patience"] / c["max"]
@@ -2788,7 +2794,7 @@ func _serve(c: Dictionary) -> void:
 
 
 func _give_side(c: Dictionary, kind: String, from: Vector2) -> void:
-	var world := (c["node"] as Node3D).position + Vector3(0, 2.2, 0)
+	var world := (c["node"] as Node3D).position + Vector3(0, 1.85, 0)
 	var ok := false
 	var price := 0
 	if DRINKS.has(kind) and c["drink"] == kind and not c["drink_done"]:
@@ -3081,7 +3087,7 @@ func _selftest() -> void:
 	assert(cm != null, "karakter yüklenmedi")
 	var cap := _find_anim(cm)
 	assert(cap != null and cap.has_animation("walk") and cap.has_animation("idle"), "karakter animasyonu yok")
-	assert(_model_height(cm) * cm.scale.y > 1.4, "karakter boyu yanlış: %f" % (_model_height(cm) * cm.scale.y))
+	assert(_model_height(cm) * cm.scale.y > 1.3, "karakter boyu yanlış: %f" % (_model_height(cm) * cm.scale.y))
 	cm.free()
 	print("adim olaylar")
 	event = "elektrik"
@@ -3654,7 +3660,7 @@ func _watch_ad() -> void:
 # ================= Mağaza görselleri için ekran görüntüsü =================
 
 func _shot(path: String) -> void:
-	for i in 45:
+	for i in 20:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
