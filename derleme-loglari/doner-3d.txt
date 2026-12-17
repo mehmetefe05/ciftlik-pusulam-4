@@ -1,4 +1,4 @@
-Sonuç: failure — Thu Dec 17 15:27:51 UTC 2026
+Sonuç: failure — Thu Dec 17 15:32:40 UTC 2026
 
 === yeni-log/3d-export.log (son 150 satır)
 Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
@@ -286,8 +286,16 @@ adim 17
 adim 17
 adim 17
 adim 18
-SCRIPT ERROR: Assertion failed: et döner kesilmedi: 0
-          at: _selftest (res://main.gd:2401)
+adim 19
+adim 20
+adim 21
+adim 22
+adim 23
+adim 24
+adim 25
+adim 26
+SCRIPT ERROR: Assertion failed: ayran tutulamadı: ''
+          at: _selftest (res://main.gd:2431)
 SELFTEST ZAMAN ASIMI
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2284)
@@ -296,23 +304,23 @@ WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
 HOME=/github/home
 /github/home/.config/godot:
 total 24
-drwxr-xr-x 5 root root 4096 Dec 17 15:25 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:25 ..
--rw-r--r-- 1 root root  558 Dec 17 15:25 editor_settings-4.3.tres
-drwxr-xr-x 2 root root 4096 Dec 17 15:25 feature_profiles
-drwxr-xr-x 2 root root 4096 Dec 17 15:25 script_templates
-drwxr-xr-x 2 root root 4096 Dec 17 15:25 text_editor_themes
+drwxr-xr-x 5 root root 4096 Dec 17 15:30 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:30 ..
+-rw-r--r-- 1 root root  558 Dec 17 15:30 editor_settings-4.3.tres
+drwxr-xr-x 2 root root 4096 Dec 17 15:30 feature_profiles
+drwxr-xr-x 2 root root 4096 Dec 17 15:30 script_templates
+drwxr-xr-x 2 root root 4096 Dec 17 15:30 text_editor_themes
 
 /github/home/.local/share/godot/export_templates:
 total 12
-drwxr-xr-x 3 root root 4096 Dec 17 15:25 .
-drwxr-xr-x 3 root root 4096 Dec 17 15:25 ..
-drwxr-xr-x 2 root root 4096 Dec 17 15:25 4.3.stable
+drwxr-xr-x 3 root root 4096 Dec 17 15:30 .
+drwxr-xr-x 3 root root 4096 Dec 17 15:30 ..
+drwxr-xr-x 2 root root 4096 Dec 17 15:30 4.3.stable
 
 /root:
 total 52
 drwx------ 1 root root 4096 Oct 22  2024 .
-drwxr-xr-x 1 root root 4096 Dec 17 15:25 ..
+drwxr-xr-x 1 root root 4096 Dec 17 15:30 ..
 drwxr-xr-x 3 root root 4096 Oct 22  2024 .android
 -rw-r--r-- 1 root root 3106 Oct 15  2021 .bashrc
 drwxr-xr-x 1 root root 4096 Oct 22  2024 .cache
