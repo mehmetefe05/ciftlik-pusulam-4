@@ -1,0 +1,56 @@
+{
+  "wall_tiles": {
+    "id": "rounded_square_tiled_wall",
+    "puan": 6,
+    "adres": "https://polyhaven.com/a/rounded_square_tiled_wall",
+    "dosyalar": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rounded_square_tiled_wall/rounded_square_tiled_wall_diff_1k.jpg",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rounded_square_tiled_wall/rounded_square_tiled_wall_nor_gl_1k.jpg"
+    }
+  },
+  "floor": {
+    "id": "floor_tiles_06",
+    "puan": 9,
+    "adres": "https://polyhaven.com/a/floor_tiles_06",
+    "dosyalar": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_diff_1k.jpg",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_nor_gl_1k.jpg"
+    }
+  },
+  "wood": {
+    "id": "black_painted_planks",
+    "puan": 6,
+    "adres": "https://polyhaven.com/a/black_painted_planks",
+    "dosyalar": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/black_painted_planks/black_painted_planks_diff_1k.jpg",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/black_painted_planks/black_painted_planks_nor_gl_1k.jpg"
+    }
+  },
+  "metal": {
+    "id": "blue_metal_plate",
+    "puan": 4,
+    "adres": "https://polyhaven.com/a/blue_metal_plate",
+    "dosyalar": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_diff_1k.jpg",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.jpg"
+    }
+  },
+  "plaster": {
+    "id": "beige_wall_001",
+    "puan": 9,
+    "adres": "https://polyhaven.com/a/beige_wall_001",
+    "dosyalar": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_nor_gl_1k.jpg"
+    }
+  },
+  "fabric": {
+    "id": "book_pattern",
+    "puan": 6,
+    "adres": "https://polyhaven.com/a/book_pattern",
+    "dosyalar": {
+      "diff": "yok: 'Diffuse'",
+      "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/book_pattern/book_pattern_nor_gl_1k.jpg"
+    }
+  }
+}
