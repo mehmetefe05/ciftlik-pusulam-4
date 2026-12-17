@@ -41,6 +41,11 @@ jobs:
           timeout 300 godot --headless --editor --quit 2>&1 | tee ../logs/3d-import.log || true
           godot --headless --export-debug "Android" ../build/doner-3d.apk 2>&1 | tee ../logs/3d-export.log
           test -f ../build/doner-3d.apk
+      - name: Oyunu 5 saniye çalıştırıp betik hatalarını yakala
+        run: |
+          cd doner-3d-godot
+          timeout 60 godot --headless --quit-after 300 2>&1 | tee ../logs/3d-run.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/3d-run.log
       - uses: actions/upload-artifact@v4
         with:
           name: doner-3d-apk
