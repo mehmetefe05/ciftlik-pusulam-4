@@ -1,4 +1,4 @@
-# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 7: animasyonlu müşteriler, özel olaylar).
+# Döner Dükkânı 3D - Godot 4 örnek oyun (sürüm 8: sokak, gün ışığı, müzik, efektler).
 # Her gün hazırlıkla başlar: küvetler boştur, döner kesilir, sebze doğranır.
 # "Dükkânı Aç" denince müşteriler gelir (aynı anda birkaç kişi).
 # Dürüm tahtada yukarı kaydırılarak sarılır, sonra müşteriye sürüklenir.
@@ -72,7 +72,8 @@ const ANGRY := ["Bu ne böyle?!", "Ben bunu istemedim ki...", "Bir daha gelmem!"
 const BORED := ["Çok bekledim, gidiyorum!", "Ooof, bu kadar sürmez ki!"]
 const SPOTS := [-0.7, 0.3, 1.3]
 const SPOT_Z := 1.75
-const DOOR_SPOT := Vector3(2.8, 0, 7.5)
+const DOOR_SPOT := Vector3(2.15, 0, 11.0)
+const DOOR_IN := Vector3(2.15, 0, 7.9)
 
 const SHOP := {
 	"kuvet": {"ad": "Büyük küvetler", "acik": "Et ve sebze küvetleri daha çok alır.", "fiyat": [600, 1500], "gun": 1, "kat": "gelistirme"},
@@ -151,6 +152,13 @@ var lights: Array = []
 var glow_mats: Array = []
 var env_ref: Environment
 var char_cache := {}
+var sun_light: DirectionalLight3D
+var street_lights: Array = []
+var night_mats: Array = []
+var passers: Array = []
+var cars: Array = []
+var music: AudioStreamPlayer
+var tod := 8.5
 
 var cam: Camera3D
 var mats := {}
@@ -649,6 +657,16 @@ func _build_audio() -> void:
 	sz.position = Vector3(P_DONER.x, COUNTER_Y + 0.6, P_DONER.z)
 	add_child(sz)
 	sz.play()
+	music = AudioStreamPlayer.new()
+	var ms0: AudioStreamWAV = load("res://ses/muzik.wav")
+	var ms := ms0.duplicate() as AudioStreamWAV
+	ms.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	ms.loop_begin = 0
+	ms.loop_end = int(ms.get_length() * ms.mix_rate)
+	music.stream = ms
+	music.volume_db = -13.0
+	add_child(music)
+	music.play()
 
 
 func _build_steam() -> void:
@@ -763,7 +781,9 @@ func _build_world() -> void:
 	sun.rotation_degrees = Vector3(-58, 25, 0)
 	sun.light_energy = 0.9
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 25.0
 	add_child(sun)
+	sun_light = sun
 
 	cam = Camera3D.new()
 	cam.fov = 66
@@ -778,7 +798,25 @@ func _build_world() -> void:
 	_box(Vector3(10, 0.1, 12), Vector3(0, -0.05, 3), _ph("floor", Color.WHITE, 0.6, 0.5))
 	_box(Vector3(0.2, 3.6, 12), Vector3(-4, 1.8, 3), wall_mat)
 	_box(Vector3(0.2, 3.6, 12), Vector3(4, 1.8, 3), wall_mat)
-	_box(Vector3(5.5, 3.6, 0.2), Vector3(-1.25, 1.8, 8.5), wall_mat)
+	_box(Vector3(5.5, 0.9, 0.2), Vector3(-1.25, 0.45, 8.5), wall_mat)
+	_box(Vector3(5.5, 1.0, 0.2), Vector3(-1.25, 3.1, 8.5), wall_mat)
+	var frame := _plain(Color(0.18, 0.18, 0.2), 0.4)
+	for fx in [-3.96, -2.1, -0.3, 1.46]:
+		_box(Vector3(0.08, 1.7, 0.24), Vector3(fx, 1.75, 8.5), frame)
+	_box(Vector3(5.5, 0.06, 0.26), Vector3(-1.25, 0.92, 8.5), frame)
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.75, 0.88, 1.0, 0.12)
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.roughness = 0.05
+	glass.metallic = 0.3
+	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var gq := MeshInstance3D.new()
+	var gqm := QuadMesh.new()
+	gqm.size = Vector2(5.4, 1.7)
+	gq.mesh = gqm
+	gq.material_override = glass
+	gq.position = Vector3(-1.25, 1.75, 8.5)
+	add_child(gq)
 	_box(Vector3(1.2, 3.6, 0.2), Vector3(3.4, 1.8, 8.5), wall_mat)
 	_box(Vector3(1.6, 1.1, 0.2), Vector3(2.0, 3.05, 8.5), wall_mat)
 	_box(Vector3(10, 3.6, 0.2), Vector3(0, 1.8, -2.2), wall_mat)
@@ -797,8 +835,8 @@ func _build_world() -> void:
 	mq.size = Vector2(1.6, 1.0)
 	menu.mesh = mq
 	menu.material_override = _mat("menu")
-	menu.position = Vector3(-2.6, 1.9, 8.38)
-	menu.rotation_degrees = Vector3(0, 180, 0)
+	menu.position = Vector3(-3.88, 1.9, 5.0)
+	menu.rotation_degrees = Vector3(0, 90, 0)
 	add_child(menu)
 
 	for x in [-1.3, 0.3, 1.6]:
@@ -936,6 +974,216 @@ func _build_world() -> void:
 	_pickable("trash", Vector3(P_TRASH.x, COUNTER_Y + 0.2, P_TRASH.z), Vector3(0.3, 0.45, 0.3))
 
 	_build_decor(wood, steel)
+	_build_street()
+
+
+func _build_street() -> void:
+	var walk := _ph("counter_tiles", Color(0.72, 0.72, 0.74), 0.8, 0.7)
+	_box(Vector3(44, 0.12, 3.0), Vector3(0, -0.06, 10.1), walk)
+	_box(Vector3(44, 0.02, 7.0), Vector3(0, -0.1, 15.1), _mat("asfalt", Color.WHITE, 0.25, false, "", 0.9))
+	var stripe := _plain(Color(0.95, 0.95, 0.9), 0.6)
+	for x in range(-21, 22, 3):
+		_box(Vector3(1.5, 0.01, 0.12), Vector3(x, -0.085, 15.1), stripe)
+	_box(Vector3(44, 0.12, 3.0), Vector3(0, -0.06, 20.1), walk)
+	# karşı binalar
+	var bx := -22.0
+	while bx < 22.0:
+		var w := rng.randf_range(4.0, 6.5)
+		var h := rng.randf_range(7.0, 13.0)
+		var v := rng.randi_range(0, 2)
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = _tex("res://tex/bina%d.png" % v)
+		m.uv1_scale = Vector3(w / 6.0, h / 12.0, 1)
+		m.emission_enabled = true
+		m.emission_texture = _tex("res://tex/bina%d_isik.png" % v)
+		m.emission = Color(1, 1, 1)
+		m.emission_energy_multiplier = 0.0
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		night_mats.append(m)
+		var f := MeshInstance3D.new()
+		var fq := QuadMesh.new()
+		fq.size = Vector2(w, h)
+		f.mesh = fq
+		f.material_override = m
+		f.position = Vector3(bx + w / 2.0, h / 2.0, 21.6)
+		f.rotation_degrees = Vector3(0, 180, 0)
+		add_child(f)
+		_box(Vector3(w - 0.02, 0.4, 0.5), Vector3(bx + w / 2.0, h + 0.2, 21.8), _plain(Color(0.35, 0.3, 0.28), 0.8))
+		bx += w + rng.randf_range(0.0, 0.4)
+	# sokak lambaları ve ağaçlar
+	var pole := _plain(Color(0.15, 0.17, 0.2), 0.5)
+	for lx in [-14.0, -7.0, 0.0, 7.0, 14.0]:
+		_cyl(0.06, 0.08, 4.2, Vector3(lx, 2.1, 11.3), pole)
+		_box(Vector3(0.08, 0.08, 0.9), Vector3(lx, 4.15, 11.7), pole)
+		var bm := _glow(Color(1, 0.85, 0.55), 0.0)
+		night_mats.append(bm)
+		_sphere(0.14, Vector3(lx, 4.0, 12.1), bm)
+		var sl := OmniLight3D.new()
+		sl.position = Vector3(lx, 3.8, 12.0)
+		sl.light_color = Color(1, 0.8, 0.5)
+		sl.light_energy = 0.0
+		sl.omni_range = 7.0
+		add_child(sl)
+		street_lights.append(sl)
+	var trunk := _plain(Color(0.4, 0.27, 0.16), 0.9)
+	for tx in [-10.5, -3.5, 3.5, 10.5]:
+		_cyl(0.1, 0.14, 2.0, Vector3(tx, 1.0, 11.2), trunk)
+		for k in 5:
+			_sphere(rng.randf_range(0.6, 0.85), Vector3(tx + rng.randf_range(-0.4, 0.4), 2.4 + rng.randf_range(0, 0.7), 11.2 + rng.randf_range(-0.3, 0.3)),
+				_plain(Color.from_hsv(rng.randf_range(0.25, 0.33), 0.6, rng.randf_range(0.3, 0.5)), 0.9))
+	# yoldan geçenler ve arabalar
+	for i in 3:
+		var model := _char_model(CHARS[rng.randi_range(0, CHARS.size() - 1)])
+		if model == null:
+			continue
+		var n := Node3D.new()
+		n.add_child(model)
+		add_child(n)
+		var dir := 1.0 if i % 2 == 0 else -1.0
+		n.position = Vector3(rng.randf_range(-15, 15), 0, 9.4 + i * 0.6)
+		n.rotation.y = PI / 2 * dir
+		var ap := _find_anim(model)
+		if ap and ap.has_animation("walk"):
+			ap.play("walk")
+		passers.append({"node": n, "dir": dir, "speed": rng.randf_range(1.0, 1.5)})
+	for i in 3:
+		var car := _make_car(Color.from_hsv(rng.randf(), 0.7, rng.randf_range(0.5, 0.9)))
+		var lane := 1.0 if i % 2 == 0 else -1.0
+		car.position = Vector3(rng.randf_range(-20, 20), -0.09, 13.6 if lane > 0 else 16.6)
+		car.rotation.y = 0.0 if lane > 0 else PI
+		add_child(car)
+		cars.append({"node": car, "dir": lane, "speed": rng.randf_range(5.0, 8.0)})
+
+
+func _make_car(col: Color) -> Node3D:
+	var car := Node3D.new()
+	var body := _plain(col, 0.3)
+	_box(Vector3(2.0, 0.5, 0.95), Vector3(0, 0.5, 0), body, car)
+	_box(Vector3(1.1, 0.42, 0.85), Vector3(-0.1, 0.95, 0), body, car)
+	var win := _plain(Color(0.15, 0.2, 0.28), 0.1)
+	_box(Vector3(1.12, 0.3, 0.87), Vector3(-0.1, 0.98, 0), win, car)
+	var tire := _plain(Color(0.08, 0.08, 0.08), 0.9)
+	for wx in [-0.65, 0.65]:
+		for wz in [-0.45, 0.45]:
+			var w := _cyl(0.2, 0.2, 0.14, Vector3(wx, 0.22, wz), tire, car, 16)
+			w.rotation_degrees = Vector3(90, 0, 0)
+	var lamp := _glow(Color(1, 0.95, 0.8), 1.5)
+	for lz in [-0.3, 0.3]:
+		_box(Vector3(0.04, 0.1, 0.18), Vector3(1.0, 0.55, lz), lamp, car)
+	return car
+
+
+func _update_street(delta: float) -> void:
+	for p in passers:
+		var n: Node3D = p["node"]
+		n.position.x += float(p["dir"]) * float(p["speed"]) * delta
+		if absf(n.position.x) > 18.0:
+			n.position.x = -18.0 * float(p["dir"])
+	for c in cars:
+		var n2: Node3D = c["node"]
+		n2.position.x += float(c["dir"]) * float(c["speed"]) * delta
+		if absf(n2.position.x) > 24.0:
+			n2.position.x = -24.0 * float(c["dir"])
+			c["speed"] = rng.randf_range(5.0, 8.0)
+
+
+func _apply_tod(h: float) -> void:
+	tod = h
+	var day_t := clampf((h - 8.0) / 12.0, 0.0, 1.0)
+	var elev := sin(day_t * PI)
+	sun_light.rotation_degrees = Vector3(-12.0 - 50.0 * elev, 25.0 + 60.0 * day_t, 0)
+	var eve := clampf((h - 16.5) / 3.0, 0.0, 1.0)
+	var night := clampf((h - 19.0) / 1.5, 0.0, 1.0)
+	sun_light.light_color = Color(1, 1, 1).lerp(Color(1, 0.6, 0.35), eve)
+	sun_light.light_energy = lerpf(0.9, 0.4, eve) * (1.0 - night * 0.85)
+	env_ref.background_color = Color(0.55, 0.75, 0.95).lerp(Color(0.98, 0.62, 0.42), eve).lerp(Color(0.06, 0.08, 0.18), night)
+	for l in street_lights:
+		(l as OmniLight3D).light_energy = 2.0 * night
+	for m in night_mats:
+		(m as StandardMaterial3D).emission_energy_multiplier = 1.6 * night
+
+
+func _clock() -> String:
+	var mins := int(tod * 60.0)
+	return "%02d:%02d" % [mins / 60, mins % 60]
+
+
+func _confetti(world: Vector3) -> void:
+	var ps := CPUParticles3D.new()
+	ps.one_shot = true
+	ps.amount = 40
+	ps.lifetime = 1.6
+	ps.explosiveness = 0.95
+	ps.direction = Vector3(0, 1, 0)
+	ps.spread = 50.0
+	ps.initial_velocity_min = 2.0
+	ps.initial_velocity_max = 3.5
+	ps.gravity = Vector3(0, -5, 0)
+	ps.angular_velocity_min = -300.0
+	ps.angular_velocity_max = 300.0
+	var q := QuadMesh.new()
+	q.size = Vector2(0.05, 0.03)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.vertex_color_use_as_albedo = true
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	q.material = m
+	ps.mesh = q
+	var g := Gradient.new()
+	g.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	g.set_color(0, Color(1, 0.2, 0.3))
+	g.set_color(1, Color(0.3, 0.6, 1))
+	g.add_point(0.25, Color(1, 0.85, 0.1))
+	g.add_point(0.5, Color(0.2, 0.85, 0.35))
+	g.add_point(0.75, Color(1, 0.5, 0.1))
+	ps.color_initial_ramp = g
+	ps.position = world
+	add_child(ps)
+	ps.emitting = true
+	get_tree().create_timer(2.0).timeout.connect(ps.queue_free)
+
+
+func _drops(world: Vector3) -> void:
+	var ps := CPUParticles3D.new()
+	ps.one_shot = true
+	ps.amount = 8
+	ps.lifetime = 0.7
+	ps.explosiveness = 0.9
+	ps.direction = Vector3(0, 0.3, -1)
+	ps.spread = 45.0
+	ps.initial_velocity_min = 0.3
+	ps.initial_velocity_max = 0.8
+	ps.gravity = Vector3(0, -6, 0)
+	var sm := SphereMesh.new()
+	sm.radius = 0.007
+	sm.height = 0.014
+	sm.radial_segments = 6
+	sm.rings = 3
+	sm.material = _plain(Color(0.8, 0.5, 0.12), 0.1)
+	ps.mesh = sm
+	ps.position = world
+	add_child(ps)
+	ps.emitting = true
+	get_tree().create_timer(1.0).timeout.connect(ps.queue_free)
+
+
+func _coins(world: Vector3, amount: int) -> void:
+	var from := cam.unproject_position(world)
+	var n := clampi(amount / 25, 2, 8)
+	for i in n:
+		var coin := Panel.new()
+		var st := _flat_style(Color(1, 0.8, 0.15), 14)
+		st.border_color = Color(0.75, 0.5, 0.05)
+		st.set_border_width_all(3)
+		coin.add_theme_stylebox_override("panel", st)
+		coin.size = Vector2(28, 28)
+		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(coin)
+		coin.position = from + Vector2(rng.randf_range(-30, 30), rng.randf_range(-20, 20))
+		var tw := create_tween()
+		tw.tween_interval(i * 0.06)
+		tw.tween_property(coin, "position", Vector2(300, 34), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.tween_callback(coin.queue_free)
 
 
 func _build_decor(wood: Material, steel: Material) -> void:
@@ -1305,7 +1553,7 @@ func _refresh_ui() -> void:
 		"hazirlik":
 			lbl_top.text = "Gün %d   ·   HAZIRLIK   ·   Kasa: %d TL" % [day, cash]
 		"acik":
-			lbl_top.text = "Gün %d   ·   %d sn   ·   Kasa: %d TL" % [day, ceili(time_left), cash]
+			lbl_top.text = "Gün %d   ·   Saat %s   ·   Kasa: %d TL" % [day, _clock(), cash]
 		_:
 			lbl_top.text = "Gün %d   ·   Kasa: %d TL" % [day, cash]
 	if event != "" and phase != "bitti":
@@ -1755,6 +2003,7 @@ func _cut() -> void:
 	meat_counts[cut_spit] = mini(meat_cap(), meat_counts[cut_spit] + gain)
 	cash -= 3
 	_sfx("kes")
+	_drops(knife.global_position)
 	var piece := Node3D.new()
 	for k in 2 + gain:
 		_meat_piece(piece, Vector3(rng.randf_range(-0.03, 0.03), k * 0.008, 0), cut_spit)
@@ -1851,6 +2100,14 @@ func _process(delta: float) -> void:
 		var dn: Node3D = spits[m]["node"]
 		dn.rotate_y(delta * 0.6)
 	_update_bubbles()
+	_update_street(delta)
+	var h := 8.5
+	if phase == "acik":
+		h = 9.0 + 11.0 * (1.0 - time_left / DAY_LEN)
+	elif phase == "bitti":
+		h = 20.5
+	if absf(h - tod) > 0.01:
+		_apply_tod(h)
 	if phase == "bitti":
 		return
 	cut_cd = maxf(0.0, cut_cd - delta)
@@ -2209,8 +2466,9 @@ func _update_customers(delta: float) -> void:
 		var bob: bool = c["anim"] == null
 		match c["state"]:
 			"gelen":
-				_face(n, tgt - n.position)
-				n.position = n.position.move_toward(tgt, delta * 2.0)
+				var goal: Vector3 = DOOR_IN if n.position.z > DOOR_IN.z + 0.05 else tgt
+				_face(n, goal - n.position)
+				n.position = n.position.move_toward(goal, delta * 2.0)
 				if bob:
 					n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
 				if Vector2(n.position.x - tgt.x, n.position.z - tgt.z).length() < 0.05:
@@ -2256,8 +2514,9 @@ func _update_customers(delta: float) -> void:
 					c["react"] -= delta
 					continue
 				_play(c, "walk")
-				_face(n, DOOR_SPOT - n.position)
-				n.position = n.position.move_toward(DOOR_SPOT, delta * 2.4)
+				var out_goal: Vector3 = DOOR_IN if n.position.z < DOOR_IN.z - 0.05 else DOOR_SPOT
+				_face(n, out_goal - n.position)
+				n.position = n.position.move_toward(out_goal, delta * 2.4)
 				if bob:
 					n.position.y = absf(sin(n.position.z * 6.0)) * 0.03
 				if n.position.distance_to(DOOR_SPOT) < 0.1:
@@ -2401,6 +2660,7 @@ func _serve(c: Dictionary) -> void:
 		_say("Eline sağlık! %d TL + %d TL bahşiş" % [pay, tip])
 		_play(c, "emote-yes")
 		_quote(c, HAPPY, Color(1, 1, 1))
+		_confetti((c["node"] as Node3D).position + Vector3(0, 1.9, 0))
 	elif err == 1:
 		pay = int(price * 0.6)
 		_sfx("yanlis")
@@ -2420,6 +2680,7 @@ func _serve(c: Dictionary) -> void:
 	earned += pay
 	tips += tip
 	served += 1
+	_coins(world, pay + tip)
 	c["main_done"] = true
 	_clear_plate()
 	_check_done(c)
@@ -2446,6 +2707,7 @@ func _give_side(c: Dictionary, kind: String, from: Vector2) -> void:
 	_fly_to(kind, from, c)
 	cash += price
 	earned += price
+	_coins(world, price)
 	_sfx("kasa")
 	_float_text("+%d TL" % price, Color(0.4, 1, 0.4), world)
 	_check_done(c)
@@ -2737,6 +2999,17 @@ func _selftest() -> void:
 	_inspect(customers[0])
 	assert(cash != cash0, "denetim sonuç vermedi")
 	event = ""
+	print("adim sokak")
+	_apply_tod(21.0)
+	assert(sun_light.light_energy < 0.3 and (street_lights[0] as OmniLight3D).light_energy > 1.0, "gece olmadı")
+	_apply_tod(12.0)
+	assert(sun_light.light_energy > 0.7 and (street_lights[0] as OmniLight3D).light_energy == 0.0, "gündüz olmadı")
+	assert(passers.size() == 3 and cars.size() == 3, "sokak boş")
+	_update_street(0.5)
+	_confetti(Vector3(0, 2, 2))
+	_coins(Vector3(0, 1.5, 1.7), 120)
+	_drops(Vector3(-1.4, 1.5, 0.5))
+	assert(music != null and music.stream != null, "müzik yok")
 	print("adim 31")
 
 	selftest = false
