@@ -981,6 +981,8 @@ func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = 
 		gunluk["ciro"] += b
 		arayuz.ucan("Bahşiş +" + Veri.tl(b), Color("ffe27a"), m.kafa() + Vector3(-.6, .1, 0))
 	Ses.cal("mutlu")
+	# poşet aldıysa poşetle, almadıysa kendi bez torbasıyla çıkar
+	m.torba_al(kasa.poset if not oto and kasa.m == null and not kasiyer_aktif() else m.poset_ister)
 	m.cik(true)
 
 

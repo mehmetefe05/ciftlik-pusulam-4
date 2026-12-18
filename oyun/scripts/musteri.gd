@@ -124,6 +124,45 @@ func _araba_al() -> void:
 	_sepet_n.get_child(0).visible = false
 
 
+## Çıkarken elinde alışveriş: poşet ya da bez torba
+var torba := ""
+var _torba_n: Node3D
+
+
+func torba_al(poset: bool) -> void:
+	if sepet.is_empty() or torba != "":
+		return
+	torba = "poset" if poset else "bez"
+	var t := Node3D.new()
+	t.name = "torba"
+	_torba_n = t
+	if poset:
+		var b := Gorsel.duz(Color(.96, .96, .94), .6)
+		Gorsel.kutu(Vector3(.24, .26, .12), Vector3(0, -.13, 0), b, t)
+		Gorsel.kutu(Vector3(.25, .02, .125), Vector3(0, -.13, 0), Gorsel.duz(Color("b3261e"), .5), t)
+		for s: int in [-1, 1]:
+			Gorsel.kutu(Vector3(.012, .08, .012), Vector3(s * .06, .03, 0), b, t)
+	else:
+		var b := Gorsel.duz(Color(.80, .70, .52), .95)
+		Gorsel.kutu(Vector3(.26, .28, .09), Vector3(0, -.15, 0), b, t)
+		Gorsel.kutu(Vector3(.015, .17, .015), Vector3(0, .02, 0), Gorsel.duz(Color(.55, .42, .28), .9), t)
+	_torba_yer()
+
+
+## Arabalıysa torba arabanın içinde, değilse elinde
+func _torba_yer() -> void:
+	if _torba_n == null:
+		return
+	if _torba_n.get_parent():
+		_torba_n.get_parent().remove_child(_torba_n)
+	if arabali:
+		_torba_n.position = Vector3(0, .82, .05)
+		_araba_n.add_child(_torba_n)
+	else:
+		_torba_n.position = Vector3(.24, .62, .02)
+		add_child(_torba_n)
+
+
 ## Kasada araba yana çekilir; çıkarken girişteki yerine bırakılır
 func araba_yana(yan: bool) -> void:
 	if not arabali:
@@ -136,6 +175,10 @@ func araba_birak() -> void:
 	if not arabali:
 		return
 	arabali = false
+	if _torba_n and _torba_n.get_parent() == _araba_n:
+		_araba_n.remove_child(_torba_n)
+		_torba_n.position = Vector3(.24, .62, .02)
+		add_child(_torba_n)
 	_araba_n.queue_free()
 	_araba_n = null
 	main.dukkan.park_degis(-1)

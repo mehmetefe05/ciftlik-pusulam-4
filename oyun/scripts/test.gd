@@ -539,9 +539,20 @@ func test() -> void:
 			await dugme(bul("elle_" + c))
 	await dugme(bul("elle_gir"))
 	ol(ec["okundu"] and main.kasa.toplam == fc and not main.arayuz.ellep.visible, "elle girilen fiyat doğru okundu (%s)" % Veri.tl(main.kasa.toplam))
+	var mkes: Musteri = main.kasa.m
+	mkes.kartla = true
 	main.kasa.odeme_al()
-	ol(main.kasa.hal == "nakit", "kesintide kart yerine nakit")
-	await musteriyi_bitir()
+	ol(main.kasa.hal == "nakit" and not mkes.kartla, "kesintide kart yerine nakit")
+	await bekle(.5)
+	if main.kasa.hal == "nakit" and main.kasa.ustu > 0:
+		for v in Veri.bozdur(main.kasa.ustu):
+			main.kasa.para_koy(v, main.kasa.cekmece.position)
+		main.kasa.ustu_ver()
+	for w in 40:
+		if is_instance_valid(mkes) and mkes.hal == "cik":
+			break
+		await bekle(.1)
+	ol(is_instance_valid(mkes) and mkes.hal == "cik" and mkes.torba != "", "müşteri elinde torbayla çıktı (%s)" % (mkes.torba if is_instance_valid(mkes) else "?"))
 	main.olay._kes_bitir()
 	await kare(2)
 	ol(main.kasa.ekran_l.visible, "elektrik gelince kasa ekranı yandı")
@@ -1010,4 +1021,21 @@ func kus() -> void:
 		for d: Node3D in gizli:
 			d.visible = true
 		gizli.clear()
+	var ms: Array = main.musteriler.filter(func(x: Musteri) -> bool: return not x is Personel)
+	for i in mini(2, ms.size()):
+		var x: Musteri = ms[i]
+		x.sepet.append("cay")
+		x.torba_al(i == 0)
+		x._yol.clear()
+		x.position = Vector3(-.4 + i * .8, 0, -3.0)
+		x.rotation.y = 0.0
+		x._bak = Vector3(0, 0, 1)
+	var tc := Camera3D.new()
+	main.add_child(tc)
+	tc.fov = 40
+	tc.position = Vector3(0, 1.3, -.6)
+	tc.look_at(Vector3(0, .7, -3.0))
+	tc.make_current()
+	await bekle(.6)
+	await cek("kus_torba")
 	get_tree().quit()
