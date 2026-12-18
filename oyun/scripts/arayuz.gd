@@ -866,7 +866,6 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: b
 	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	f.custom_minimum_size = Vector2(420, 525)
-	f.visible = resim   # dedenin fotoğrafı yalnız onun sahnelerinde
 	h.add_child(f)
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", stil(Color("f7ebcb"), 18, Color("c9a769"), 5, 50))
@@ -906,6 +905,11 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: b
 	var yaz := func() -> void:
 		b.text = sayfalar[no[0]][0]
 		l.text = sayfalar[no[0]][1]
+		# sayfanın kişisi: üçüncü öğe (portre adı ya da "dede")
+		var kim: String = str(sayfalar[no[0]][2]) if (sayfalar[no[0]] as Array).size() > 2 else ("dede" if resim else "")
+		f.visible = kim != ""
+		if kim != "":
+			f.texture = load("res://tex/foto_dede.png" if kim == "dede" else "res://tex/portre/%s.png" % kim)
 		l.visible_ratio = 0.0
 		l.create_tween().tween_property(l, "visible_ratio", 1.0, 1.4)
 		var sonda: bool = no[0] == sayfalar.size() - 1 and not secenekler.is_empty()

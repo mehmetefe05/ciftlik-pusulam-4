@@ -14,6 +14,8 @@ func _ready() -> void:
 		await test()
 	elif mod == "kus":
 		await kus()
+	elif mod == "portre":
+		await portre()
 	else:
 		await ekranlar()
 
@@ -1094,4 +1096,54 @@ func kus() -> void:
 	tc.make_current()
 	await bekle(.6)
 	await cek("kus_torba")
+	get_tree().quit()
+
+
+## Geliştirme aracı: hikâye sahneleri için karakter portreleri (oyundaki modellerden)
+func portre() -> void:
+	await dugme(bul("oyna"))
+	for i in 5:
+		await dugme(bul("hikaye_devam"))
+	await bekle(.5)
+	Durum.gel["isik"] = true
+	main.dukkan.yenile()
+	main.dukkan.saat(11.0)
+	var y := OS.get_environment("EKRAN_KLASOR")
+	main.arayuz.visible = false
+	var fon := Gorsel.yuzey(Vector2(3, 3), Vector3(-.6, 1.3, -3.75), Gorsel.isiksiz("", Color(.86, .76, .58)), main)
+	fon.visible = true
+	for md: String in ["mudur", "bekci", "cemal", "hasan", "riza", "osman", "kemal", "fatma"]:
+		var m := Musteri.new()
+		m.main = main
+		main.add_child(m)
+		var t: Dictionary = {"model": md, "adlar": ["x"], "sabir": 1.0, "hiz": 1.0, "olcek": 1.0, "is": true}
+		for x: Dictionary in Veri.TIPLER:
+			if x["model"] == md:
+				t["olcek"] = x["olcek"]
+		var r := RandomNumberGenerator.new()
+		r.seed = 1
+		m.kur(t, r)
+		m.position = Vector3(-.6, 0, -3.3)
+		m.rotation.y = 0.0
+		m._bak = Vector3(0, 0, 1)
+		m._poz(.5, false, 1.0)
+		var c := Camera3D.new()
+		main.add_child(c)
+		var h := m.boy
+		c.fov = 30
+		c.position = Vector3(-.6, h * .9, -3.3 + 1.7)
+		c.look_at(Vector3(-.6, h * .82, -3.3))
+		c.make_current()
+		await kare(8)
+		await RenderingServer.frame_post_draw
+		var im := get_viewport().get_texture().get_image()
+		var w := im.get_width()
+		var hh := im.get_height()
+		var pw := int(hh * .8)
+		im = im.get_region(Rect2i((w - pw) / 2, 0, pw, hh))
+		im.save_png((y if y != "" else "user://") + "/portre_" + md + ".png")
+		print("EKRAN portre_", md)
+		m.queue_free()
+		c.queue_free()
+		await kare(2)
 	get_tree().quit()

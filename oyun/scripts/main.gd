@@ -29,7 +29,7 @@ var bot := false
 
 func _ready() -> void:
 	var arg := OS.get_cmdline_user_args()
-	if "selftest" in arg or "ekran" in arg or "kus" in arg:
+	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg:
 		Durum.yol = "user://test_kayit.json"
 		Durum.sifirla()
 		Durum.efekt = false
@@ -62,10 +62,10 @@ func _ready() -> void:
 	grafik()
 	_gunluk_sifir()
 	arayuz.menu_ac()
-	if "selftest" in arg or "ekran" in arg or "kus" in arg:
+	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg:
 		var t: Node = load("res://scripts/test.gd").new()
 		t.main = self
-		t.mod = "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
+		t.mod = "portre" if "portre" in arg else "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
 		add_child(t)
 
 
@@ -330,7 +330,7 @@ func gece_basla() -> void:
 	if not ak.is_empty():
 		Durum.olay["aksam"] = Durum.gun
 		var se := Hikaye.secenekler(str(ak.get("secim", "")), self)
-		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se, ak.get("dede", false))
+		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se, false)
 		return
 	hal = "gece"
 	zaman = Veri.GUN_SURE

@@ -127,19 +127,19 @@ const MUDUR_ARK := [
 
 ## Akşam sahneleri: kepenk inince. "secim" varsa son sayfada karar verilir.
 const AKSAM := {
-	1: {"dede": true, "sayfa": [["Dededen telefon", "Telefonda Halil Dede'nin sesi titriyordu: \"İlk günün nasıldı evlat? Tezgâh seni sevdi mi?\"\n\nOna müşterileri, rafları, çayı anlattın. Uzun uzun güldü. \"Otuz gün sonra gelip bakacağım, ona göre\" dedi."]]},
-	3: {"sayfa": [["Karşıda ışıklar", "Kepengi indirirken karşı köşe gündüz gibi aydınlıktı. Ucuz Zincir'in kocaman tabelası mahalleyi maviye boyamıştı.\n\nBekçi Hamdi yanına geldi: \"Işık çok, ama sıcaklık yok orada. Sen merak etme.\""]]},
-	4: {"sayfa": [["Kapıdaki misafir", "Bekçi Hamdi kapının önündeki beyaz kediyi gösterdi: \"Üç gündür burada yatıyor. Deden ona mama koyardı, Pamuk derdi. Bu da Pamuk'un yavrusu olmalı.\""]], "secim": "kedi"},
-	8: {"sayfa": [["Rafın dibinde", "Gün sonu temizliğinde rafın dibinde eski, deri bir cüzdan buldun. İçinde 600 TL ve Cemal Amca'nın emekli kartı var."]], "secim": "cuzdan"},
-	10: {"dede": true, "sayfa": [["Bir bölüm bitti", "On gün geçti. Raflar doldu, mahalle seni tanıdı. Ama karşıdaki zincir de boş durmuyor: merkezden yeni kampanyalar geliyormuş.\n\nHalil Dede telefonda sadece şunu dedi: \"Asıl sınav şimdi başlıyor evlat.\""]]},
-	11: {"sayfa": [["Hasan Usta", "Boyacı Hasan Usta kepenk inerken geldi, gözlerini kaçırarak: \"Komşu, şantiyede iş bitti. Deftere yazdırdığım borcu bir süre ödeyemeyeceğim. Utanıyorum ama söylemem lazımdı.\""]], "secim": "hasan"},
-	14: {"sayfa": [["Seçim afişi", "Muhtar Rıza Bey elinde rulo bir afişle geldi: \"Seçime giriyorum, bu afişi camına asar mısın? Bütün mahalle önünden geçiyor.\"\n\nKarşı aday da senin müdavimlerinden biri."]], "secim": "afis"},
-	15: {"sayfa": [["Kim şikâyet etti?", "Zabıta gittikten sonra Osman Abi fısıldadı: \"Şikâyet belediyeye karşıdan gitmiş diyorlar. Kendi gözümle görmedim ama…\"\n\nKarşıya baktın. Kerem Bey camın arkasında telefonla konuşuyordu."]]},
-	18: {"sayfa": [["Müjdeli haber", "Taksici Kemal kapıdan koşarak girdi: \"Kızım oldu! Halime! Mahalleye lokum dağıtıyorum!\""]], "secim": "kemal"},
-	20: {"dede": true, "sayfa": [["Dedenin bakışı", "Halil Dede gün boyu taburesinde oturdu, kimseye bir şey demeden seni izledi. Giderken bastonunu tezgâha dayadı, elini omzuna koydu.\n\n\"Bu dükkân artık seni tanıyor evlat.\""]]},
-	21: {"sayfa": [["Kerem Bey", "Kepengi indirirken karşıdan Kerem Bey geldi. Kravatını gevşetmiş, yüzü solgundu.\n\n\"Merkez beni sıkıştırıyor. Rakamlar tutmuyor. Bir çay içebilir miyim? Kimseyle konuşamıyorum.\""]], "secim": "kerem"},
-	25: {"sayfa": [["Karşıdan bir teklif", "Kerem Bey bu sefer elinde bir listeyle geldi: \"Depoda tarihi yaklaşan kolilerimiz var. Merkez imha edin diyor, yazık. Yarı fiyatına senin olsun mu?\""]], "secim": "stok"},
-	29: {"sayfa": [["Son nöbet", "Bekçi Hamdi son nöbetinde kapına uğradı. Düdüğünü tezgâha bıraktı.\n\n\"Otuz yıl bu sokakları korudum. Senin dükkânın ışığı yanınca içim rahat ederdi. Yarın büyük gün, biliyorum. Hayırlısı olsun evlat.\""]]},
+	1: {"sayfa": [["Dededen telefon", "Telefonda Halil Dede'nin sesi titriyordu: \"İlk günün nasıldı evlat? Tezgâh seni sevdi mi?\"\n\nOna müşterileri, rafları, çayı anlattın. Uzun uzun güldü. \"Otuz gün sonra gelip bakacağım, ona göre\" dedi.", "dede"]]},
+	3: {"sayfa": [["Karşıda ışıklar", "Kepengi indirirken karşı köşe gündüz gibi aydınlıktı. Ucuz Zincir'in kocaman tabelası mahalleyi maviye boyamıştı.\n\nBekçi Hamdi yanına geldi: \"Işık çok, ama sıcaklık yok orada. Sen merak etme.\"", "bekci"]]},
+	4: {"sayfa": [["Kapıdaki misafir", "Bekçi Hamdi kapının önündeki beyaz kediyi gösterdi: \"Üç gündür burada yatıyor. Deden ona mama koyardı, Pamuk derdi. Bu da Pamuk'un yavrusu olmalı.\"", "bekci"]], "secim": "kedi"},
+	8: {"sayfa": [["Rafın dibinde", "Gün sonu temizliğinde rafın dibinde eski, deri bir cüzdan buldun. İçinde 600 TL ve Cemal Amca'nın emekli kartı var.", "cemal"]], "secim": "cuzdan"},
+	10: {"sayfa": [["Bir bölüm bitti", "On gün geçti. Raflar doldu, mahalle seni tanıdı. Ama karşıdaki zincir de boş durmuyor: merkezden yeni kampanyalar geliyormuş.\n\nHalil Dede telefonda sadece şunu dedi: \"Asıl sınav şimdi başlıyor evlat.\"", "dede"]]},
+	11: {"sayfa": [["Hasan Usta", "Boyacı Hasan Usta kepenk inerken geldi, gözlerini kaçırarak: \"Komşu, şantiyede iş bitti. Deftere yazdırdığım borcu bir süre ödeyemeyeceğim. Utanıyorum ama söylemem lazımdı.\"", "hasan"]], "secim": "hasan"},
+	14: {"sayfa": [["Seçim afişi", "Muhtar Rıza Bey elinde rulo bir afişle geldi: \"Seçime giriyorum, bu afişi camına asar mısın? Bütün mahalle önünden geçiyor.\"\n\nKarşı aday da senin müdavimlerinden biri.", "riza"]], "secim": "afis"},
+	15: {"sayfa": [["Kim şikâyet etti?", "Zabıta gittikten sonra Osman Abi fısıldadı: \"Şikâyet belediyeye karşıdan gitmiş diyorlar. Kendi gözümle görmedim ama…\"\n\nKarşıya baktın. Kerem Bey camın arkasında telefonla konuşuyordu.", "osman"]]},
+	18: {"sayfa": [["Müjdeli haber", "Taksici Kemal kapıdan koşarak girdi: \"Kızım oldu! Halime! Mahalleye lokum dağıtıyorum!\"", "kemal"]], "secim": "kemal"},
+	20: {"sayfa": [["Dedenin bakışı", "Halil Dede gün boyu taburesinde oturdu, kimseye bir şey demeden seni izledi. Giderken bastonunu tezgâha dayadı, elini omzuna koydu.\n\n\"Bu dükkân artık seni tanıyor evlat.\"", "dede"]]},
+	21: {"sayfa": [["Kerem Bey", "Kepengi indirirken karşıdan Kerem Bey geldi. Kravatını gevşetmiş, yüzü solgundu.\n\n\"Merkez beni sıkıştırıyor. Rakamlar tutmuyor. Bir çay içebilir miyim? Kimseyle konuşamıyorum.\"", "mudur"]], "secim": "kerem"},
+	25: {"sayfa": [["Karşıdan bir teklif", "Kerem Bey bu sefer elinde bir listeyle geldi: \"Depoda tarihi yaklaşan kolilerimiz var. Merkez imha edin diyor, yazık. Yarı fiyatına senin olsun mu?\"", "mudur"]], "secim": "stok"},
+	29: {"sayfa": [["Son nöbet", "Bekçi Hamdi son nöbetinde kapına uğradı. Düdüğünü tezgâha bıraktı.\n\n\"Otuz yıl bu sokakları korudum. Senin dükkânın ışığı yanınca içim rahat ederdi. Yarın büyük gün, biliyorum. Hayırlısı olsun evlat.\"", "bekci"]]},
 }
 
 
@@ -249,11 +249,11 @@ static func final_sayfalar() -> Array:
 	var dost := int(Durum.olay.get("kerem", 0)) > 0
 	var l := [
 		["Otuzuncu gün", ("Sabah karşı köşede kamyonlar bekliyordu. Mahalle sana bağlı kalmıştı; Ucuz Zincir'in kasaları bomboştu." if iyi else "Sabah karşı köşede kamyonlar bekliyordu. Zincir hâlâ kalabalıktı ama merkez bu şubenin zararından bıkmıştı.")],
-		["Kerem Bey'in teklifi", "Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\""],
-		["Halil Dede", "Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\""],
+		["Kerem Bey'in teklifi", "Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\"", "mudur"],
+		["Halil Dede", "Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\"", "dede"],
 	]
 	if dost:
-		l.append(["Yeni bir ekip arkadaşı", "Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\""])
+		l.append(["Yeni bir ekip arkadaşı", "Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\"", "mudur"])
 	return l
 
 
