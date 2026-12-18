@@ -220,19 +220,19 @@ func _cubuk(c: Color) -> StyleBoxFlat:
 
 func _gezinme() -> void:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 13)
+	v.add_theme_constant_override("separation", 10)
 	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	v.offset_top = 40
 	v.offset_bottom = 40
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(v)
-	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["tablet", "Tablet", "tablet"]]:
+	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["tablet", "Tablet", "tablet"]]:
 		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: main.sahne(x[0]) if x[0] != "tablet" else main.tablet.ac(""), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.add_theme_constant_override("icon_max_width", 52)
-		b.custom_minimum_size = Vector2(140, 114)
+		b.add_theme_constant_override("icon_max_width", 44)
+		b.custom_minimum_size = Vector2(136, 100)
 		v.add_child(b)
 		gez[x[0]] = b
 		_paneller.append(b)
@@ -287,6 +287,7 @@ func _gezinme() -> void:
 func gezinme_yenile() -> void:
 	gez["raf2"].visible = Durum.var_mi("genislet")
 	gez["dolap2"].visible = Durum.var_mi("genislet")
+	gez["manav"].visible = Durum.var_mi("manav")
 	(gez["dolap"] as Button).text = "Dolap" if Durum.var_mi("dolap1") else "Ekmek"
 	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı Elif'e bırak"
 

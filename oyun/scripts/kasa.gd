@@ -12,6 +12,7 @@ const KP := Vector3(.06, Y - .004, .10)        # büyük POS
 const KP_O := 1.55
 const YUVA_X := .275                          # kart yuvası
 const KART_EV := Vector3(.47, Y + .03, -.33)
+const TERAZI := Vector3(.50, Y, .44)          # dedenin terazisi (manav)
 const TORBA := Vector3(.78, Y - .01, -.02)
 
 var main: Node
@@ -30,6 +31,8 @@ var pos_zemin: ColorRect
 var oto_t := 0.0
 var oto_kol := 0.0
 var tablet_n: Node3D
+var terazi_n: Node3D
+var terazi_l: Label3D
 var esya: Array[Dictionary] = [] # {n, u, okundu, ev, torbada}
 var toplam := 0
 var poset := false
@@ -82,6 +85,23 @@ func kur(mn: Node) -> void:
 	add_child(pos)
 	pos_k = pos
 	_pos_kur()
+	terazi_n = Node3D.new()
+	terazi_n.position = TERAZI
+	var trm := Gorsel.duz(Color(.55, .14, .1), .4)
+	Gorsel.kutu(Vector3(.30, .05, .24), Vector3(0, .025, 0), trm, terazi_n)
+	Gorsel.kutu(Vector3(.32, .012, .26), Vector3(0, .056, 0), Gorsel.duz(Color(.82, .82, .84), .2, .8), terazi_n)
+	Gorsel.kutu(Vector3(.14, .07, .02), Vector3(0, .07, .135), Gorsel.duz(Color(.12, .14, .12), .3), terazi_n)
+	terazi_l = Label3D.new()
+	terazi_l.text = "0,000 kg"
+	terazi_l.font = Arayuz.font(800)
+	terazi_l.font_size = 40
+	terazi_l.pixel_size = .0011
+	terazi_l.modulate = Color(.55, 1, .6)
+	terazi_l.shaded = false
+	terazi_l.position = Vector3(0, .07, .146)
+	terazi_l.rotation_degrees.x = -20
+	terazi_n.add_child(terazi_l)
+	add_child(terazi_n)
 	tablet_n = Node3D.new()
 	tablet_n.position = Vector3(1.52, .99, .44)
 	tablet_n.rotation_degrees = Vector3(24, -8, 0)
@@ -224,6 +244,7 @@ func hucre(i: int) -> Vector3:
 
 func _process(delta: float) -> void:
 	pos_k.visible = Durum.var_mi("pos") and not pos_b.visible
+	terazi_n.visible = Durum.var_mi("manav")
 	oto_kol = maxf(0.0, oto_kol - delta)
 	if main.kasiyer_aktif():
 		_oto(delta * main.hiz)
@@ -248,7 +269,10 @@ func _process(delta: float) -> void:
 		var onceki := n.position
 		n.position = n.position.lerp(tut["h"], clampf(delta * k, 0, 1))
 		n.rotation.z = lerpf(n.rotation.z, clampf((onceki.x - n.position.x) * 4.0, -.35, .35), clampf(delta * 12, 0, 1))
-		if not tut["okundu"] and n.position.x > -.14 and absf(n.position.z) < .75:
+		if not tut["okundu"] and Gorsel.kg(tut["u"]):
+			if Vector2(n.position.x - TERAZI.x, n.position.z - TERAZI.z).length() < .16:
+				_okut(tut)
+		elif not tut["okundu"] and n.position.x > -.14 and absf(n.position.z) < .75:
 			_okut(tut)
 
 
@@ -272,7 +296,13 @@ func baslat(mu: Musteri) -> void:
 		add_child(g)
 		var tw := create_tween()
 		tw.tween_property(g, "position", ev, .75 + i * .05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		esya.append({"n": g, "u": u, "okundu": false, "ev": ev, "tur": "esya", "h": ev, "i": i, "tw": tw})
+		var e := {"n": g, "u": u, "okundu": false, "ev": ev, "tur": "esya", "h": ev, "i": i, "tw": tw}
+		if Gorsel.kg(u):
+			# tartıda görünen ağırlık: alınan kilonun biraz altı
+			var kg := float(m.kilo.get(u, 1)) - rng.randf_range(0, .3)
+			e["kg"] = snappedf(kg, .005)
+			e["fiyat"] = int(round(kg * Durum.satis(u) / 25.0)) * 25
+		esya.append(e)
 	ekran_yaz()
 
 
@@ -286,11 +316,15 @@ func kalan() -> int:
 
 func _okut(e: Dictionary) -> void:
 	e["okundu"] = true
-	toplam += Durum.satis(e["u"])
+	var f: int = e.get("fiyat", Durum.satis(e["u"]))
+	toplam += f
+	if e.has("kg"):
+		terazi_l.text = "%.3f kg" % e["kg"]
+		terazi_l.text = terazi_l.text.replace(".", ",")
 	Ses.cal("bip")
 	lazer.albedo_color = Color(2.2, 1.2, .9)
 	create_tween().tween_property(lazer, "albedo_color", Color(1, .12, .08), .25)
-	main.arayuz.ucan(Veri.tl(Durum.satis(e["u"])), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
+	main.arayuz.ucan(Veri.tl(f), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
 	ekran_yaz()
 	main.okutuldu(e["u"])
 	_bant_hiz = .7
@@ -837,7 +871,9 @@ func birakildi(p: Vector2) -> void:
 		n.queue_free()
 		return
 	# hızlı kaydırma: parmak okuyucuyu geçtiyse okut
-	if not e["okundu"] and ((e["h"] as Vector3).x > -.10 or (Durum.var_mi("okuyucu") and p.distance_to(_bas) < 40)):
+	if not e["okundu"] and Gorsel.kg(e["u"]):
+		pass
+	elif not e["okundu"] and ((e["h"] as Vector3).x > -.10 or (Durum.var_mi("okuyucu") and p.distance_to(_bas) < 40)):
 		_okut(e)
 	if e["okundu"]:
 		_torbaya(e)

@@ -78,3 +78,19 @@ for _ in range(2600):
     x,y=rng.integers(0,n,2); w[y:y+rng.integers(1,4),x:x+rng.integers(1,4)]+=rng.uniform(-28,34)
 for q in range(0,n,512): w[q:q+5]*=.6; w[:,q:q+5]*=.6
 w=catlak(w,n,(70,64,58),9,8); Image.fromarray(np.clip(w,0,255).astype('uint8')).save(f'{O}/zemin_eski.png')
+
+# --- kozmetik: tezgâh fayansı ve karo zemin renkleri
+def fayans(ad,renk):
+    a=np.zeros((512,512,3)); k=128
+    for i in range(4):
+        for j in range(4): a[i*k:(i+1)*k,j*k:(j+1)*k]=np.array(renk)+rng.uniform(-9,9)
+    yy,xx=np.mgrid[0:512,0:512]; dx=np.minimum(xx%k,k-xx%k); dy=np.minimum(yy%k,k-yy%k); a+=np.clip((10-np.minimum(dx,dy))*2,0,14)[...,None]
+    a[np.minimum(dx,dy)<3]=(214,206,190); Image.fromarray(np.clip(a,0,255).astype('uint8')).save(f'{O}/{ad}.png')
+for ad,r in(('fayans_kirmizi',(168,46,38)),('fayans_lacivert',(36,58,112)),('fayans_zumrut',(28,112,72)),('fayans_krem',(222,206,170))): fayans(ad,r)
+def karo(ad,c1,c2):
+    N=1024; k=N//4; a=np.zeros((N,N,3)); gg=gur(N,8)
+    for i in range(4):
+        for j in range(4): a[i*k:(i+1)*k,j*k:(j+1)*k]=np.array(c1 if (i+j)%2 else c2)+rng.uniform(-6,6)
+    a+=((gg-.5)*30)[...,None]; yy,xx=np.mgrid[0:N,0:N]; dx=np.minimum(xx%k,k-xx%k); dy=np.minimum(yy%k,k-yy%k); a[np.minimum(dx,dy)<4]=(146,128,108)
+    Image.fromarray(np.clip(a,0,255).astype('uint8')).save(f'{O}/{ad}.png')
+karo('zemin_sb',(226,222,214),(38,38,42)); karo('zemin_mavi',(226,218,200),(52,96,150)); karo('zemin_yesil',(226,214,186),(60,110,70))

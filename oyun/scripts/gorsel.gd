@@ -58,7 +58,48 @@ static func mesh(yol: String) -> Mesh:
 	return _mesh[yol]
 
 
+static func kg(u: String) -> bool:
+	return Veri.URUN[u].get("kg", false)
+
+
+## Manav ürünü tanesi (küre, biraz basık)
+static func manav_mesh(u: String) -> Mesh:
+	var k := "manav" + u
+	if not _mesh.has(k):
+		var s := SphereMesh.new()
+		var b: Vector3 = Veri.URUN[u]["b"]
+		s.radius = b.x / 2
+		s.height = b.y
+		s.radial_segments = 12
+		s.rings = 6
+		_mesh[k] = s
+	return _mesh[k]
+
+
+static func manav_mat(u: String) -> StandardMaterial3D:
+	return duz({"domates": Color(.82, .14, .08), "patates": Color(.72, .54, .30), "sogan": Color(.70, .36, .14)}[u], .45 if u == "domates" else .8)
+
+
 static func urun(u: String) -> MeshInstance3D:
+	if kg(u):
+		# kesekâğıdında birkaç tane
+		var t := MeshInstance3D.new()
+		var b := BoxMesh.new()
+		b.size = Vector3(.16, .15, .11)
+		t.mesh = b
+		t.material_override = duz(Color(.74, .58, .38), .9)
+		t.position.y = .075
+		var kok := MeshInstance3D.new()
+		kok.mesh = BoxMesh.new()
+		(kok.mesh as BoxMesh).size = Vector3(.001, .001, .001)
+		kok.add_child(t)
+		for i in 3:
+			var q := MeshInstance3D.new()
+			q.mesh = manav_mesh(u)
+			q.material_override = manav_mat(u)
+			q.position = Vector3(-.04 + i * .04, .16 + (i % 2) * .01, (i % 2) * .02)
+			kok.add_child(q)
+		return kok
 	var m := MeshInstance3D.new()
 	m.mesh = mesh("urun/" + u)
 	m.material_override = urun_mat(u)
@@ -94,6 +135,8 @@ static func kucuk(u: String) -> Texture2D:
 		var o := b.x / b.y
 		if a.atlas.get_width() > 600:
 			a.region = {"gazoz": Rect2(350, 240, 324, 215), "su": Rect2(350, 225, 324, 190), "deterjan": Rect2(350, 110, 324, 292), "kola": Rect2(350, 190, 324, 180), "yag": Rect2(350, 222, 324, 210), "kolonya": Rect2(350, 232, 324, 212)}.get(u, Rect2(350, 140, 324, 290))
+		elif Veri.URUN[u]["yer"] == "manav":
+			a.region = Rect2(40, 80, 440, 360)
 		elif Veri.URUN[u]["yer"] == "ekmek":
 			a.region = Rect2(40, 120, 430, 270)
 		elif o > 1.0:

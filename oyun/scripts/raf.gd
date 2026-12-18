@@ -4,7 +4,7 @@ extends Node3D
 
 const KOLI_N := 6
 var main: Node
-var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": []}   # her biri {kok, u, acik, kapak, ic}
+var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": [], "manav": []}   # her biri {kok, u, acik, kapak, ic}
 var tut := {}
 var parlak: MeshInstance3D
 var _pm: StandardMaterial3D
@@ -200,7 +200,7 @@ func _tut_bas(u: String, p: Vector2, yuva: int) -> void:
 		x.position = Vector3((i - 1) * b.x * .55 if yuva < 0 else 0.0, -b.y / 2 + (.03 if i == 1 else 0.0), .04 if i == 1 else 0.0)
 		x.rotation.z = -(i - 1) * .12 if yuva < 0 else 0.0
 		g.add_child(x)
-	g.rotation_degrees.y = 90 if main.dukkan.gorunum.begins_with("raf") else -90
+	g.rotation_degrees.y = 90 if main.dukkan.gorunum.begins_with("raf") else (0 if main.dukkan.gorunum == "manav" else -90)
 	add_child(g)
 	tut = {"n": g, "u": u, "yuva": yuva, "bas": p}
 	Ses.cal("al")
@@ -211,7 +211,8 @@ func surukle(p: Vector2) -> void:
 	if not tut.has("n"):
 		return
 	var sol: bool = main.dukkan.gorunum.begins_with("raf")
-	(tut["n"] as Node3D).position = (main.dukkan as Dukkan).duzlem(p, Plane(Vector3.RIGHT, -2.35 if sol else 2.30))
+	var dz := Plane(Vector3.BACK, Durum.on_z() + 1.15) if main.dukkan.gorunum == "manav" else Plane(Vector3.RIGHT, -2.35 if sol else 2.30)
+	(tut["n"] as Node3D).position = (main.dukkan as Dukkan).duzlem(p, dz)
 	var y := yuva_bul(p)
 	var ok: bool = y >= 0 and uygun(tut["u"], y) and not (tut["yuva"] == y)
 	parlak.visible = true

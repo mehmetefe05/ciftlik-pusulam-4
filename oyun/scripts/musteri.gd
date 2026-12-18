@@ -11,6 +11,7 @@ var hergunku := false
 var telefonla := false
 var veresiye := false
 var ozel := ""
+var kilo := {}               # manav ürünü -> alınan kilo
 var ozel_soz := ""
 var liste: Array[String] = []
 var sepet: Array[String] = []
@@ -155,7 +156,11 @@ func _al() -> void:
 		return
 	var y: Dictionary = Durum.yuvalar[yi]
 	if int(y["adet"]) > 0:
-		y["adet"] = int(y["adet"]) - 1
+		var k := 1
+		if Gorsel.kg(u):
+			k = mini(int(y["adet"]), randi_range(1, 3))
+			kilo[u] = k
+		y["adet"] = int(y["adet"]) - k
 		sepet.append(u)
 		main.dukkan.yuva_say(Durum.yuva_bul(u))
 		_sepet_n.visible = true

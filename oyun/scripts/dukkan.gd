@@ -11,10 +11,11 @@ const KAMERA := {
 	"kart": {"p": Vector3(.10, 2.12, 1.62), "b": Vector3(.10, 1.02, .02), "f": 40.0},
 	"raf2": {"p": Vector3(.45, 1.95, -6.2), "b": Vector3(-3.7, .80, -6.2), "f": 37.5},
 	"dolap2": {"p": Vector3(-.45, 1.95, -6.0), "b": Vector3(3.7, .80, -6.0), "f": 37.5},
+	"manav": {"p": Vector3.ZERO, "b": Vector3.ZERO, "f": 42.0},
 	"menu": {"p": Vector3(2.9, 1.75, 1.6), "b": Vector3(-1.0, 1.15, -3.4), "f": 46.0},
 }
-const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0)}
-const RAFLAR := ["raf", "dolap", "raf2", "dolap2"]
+const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0), "manav": Vector3(-.95, 0, -4.4)}
+const RAFLAR := ["raf", "dolap", "raf2", "dolap2", "manav"]
 
 var cam: Camera3D
 var gunes: DirectionalLight3D
@@ -29,6 +30,7 @@ var etiket_l: Array[Label] = []
 var etiket_q: Array[MeshInstance3D] = []
 var tabela: Array[MeshInstance3D] = []
 var sokak_n: Node3D
+var manav_n: Node3D
 var araba := {}
 var gorunum := "kasa"
 var _tw: Tween
@@ -46,11 +48,12 @@ func kur() -> void:
 	for v: String in ARABA:
 		var a := Node3D.new()
 		a.position = ARABA[v]
-		a.rotation_degrees.y = 90.0 if v.begins_with("raf") else -90.0
+		a.rotation_degrees.y = 90.0 if v.begins_with("raf") else (0.0 if v == "manav" else -90.0)
 		a.add_child(Gorsel.esya("araba"))
 		a.visible = false
 		add_child(a)
 		araba[v] = a
+	yerleri_yenile()
 	cam = Camera3D.new()
 	cam.near = .1
 	cam.far = 45.0
@@ -111,6 +114,13 @@ const MLZ := {"zemin": ["zemin", Vector3(1, 1, 1), .38, 0.0], "siva": ["siva", V
 	"sogan": ["", Vector3(.66, .30, .14), .5, 0.0], "tavan": ["", Vector3(.93, .90, .84), .9, 0.0]}
 
 
+func _koz(kat: String) -> Vector3:
+	for x: Array in Veri.KOZMETIK:
+		if x[0] == kat and x[1] == Durum.sec(kat):
+			return x[3]
+	return Vector3.ONE
+
+
 func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 	var d := (load("res://models/%s.glb" % ad) as PackedScene).instantiate()
 	ust.add_child(d)
@@ -130,6 +140,12 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 		var t: Array = (MLZ.get(k, ["", Vector3.ONE, .6, 0.0]) as Array).duplicate()
 		if oda:
 			# dededen kalma hâl: dökük sıva, çatlak beton
+			if k == "siva" and Durum.var_mi("boya"):
+				t[1] = _koz("duvar")
+			elif k == "fayans":
+				t[0] = Durum.sec("fayans")
+			elif k == "zemin" and Durum.var_mi("zemin"):
+				t[0] = Durum.sec("zemin")
 			if k == "siva" and not Durum.var_mi("boya"):
 				t[0] = "siva_eski"
 			elif k == "zemin" and not Durum.var_mi("zemin"):
@@ -189,6 +205,8 @@ func birimleri_kur() -> void:
 	for b: Dictionary in Veri.BIRIM:
 		var ad: String = b["ad"]
 		var acik := Durum.birim_acik(ad)
+		if b["yer"] == "manav":
+			continue
 		if acik and not birim_n.has(ad):
 			var n := Node3D.new()
 			add_child(n)
@@ -242,6 +260,7 @@ func bos_birim(p: Vector2) -> String:
 func yenile() -> void:
 	oda_kur()
 	birimleri_kur()
+	yerleri_yenile()
 	for i in Veri.GOZ:
 		yuva_kur(i)
 	etiket_yaz()
@@ -346,6 +365,20 @@ func esya_kur() -> void:
 	for q: Vector2 in [Vector2(-.14, -.14), Vector2(.14, -.14), Vector2(-.14, .14), Vector2(.14, .14)]:
 		Gorsel.kutu(Vector3(.04, .45, .04), Vector3(2.42 + q.x, .225, -.98 + q.y), koyu, sabit_n)
 	rozet_kur()
+	# dedenin eşyaları
+	if Durum.esya.has("tabela"):
+		Gorsel.yuzey(Vector2(2.1, .47), Vector3(-2.35, 2.9, Durum.on_z() + .02), Gorsel.resim("eski_tabela", .6), sabit_n)
+	if Durum.esya.has("radyo"):
+		var rd := Node3D.new()
+		rd.position = Vector3(1.95, .93, -.40)
+		rd.rotation_degrees.y = -20
+		Gorsel.kutu(Vector3(.30, .18, .13), Vector3(0, .09, 0), Gorsel.resim("ahsap", .5), rd)
+		Gorsel.kutu(Vector3(.15, .12, .01), Vector3(-.05, .095, .066), Gorsel.duz(Color(.82, .74, .55), .8), rd)
+		Gorsel.kutu(Vector3(.08, .035, .01), Vector3(.085, .125, .066), Gorsel.duz(Color(.95, .85, .55), .3), rd)
+		for k in 2:
+			Gorsel.kutu(Vector3(.03, .03, .02), Vector3(.065 + k * .045, .055, .07), Gorsel.duz(Color(.15, .1, .08), .4), rd)
+		Gorsel.kutu(Vector3(.006, .22, .006), Vector3(.12, .28, -.03), Gorsel.duz(Color(.7, .7, .72), .3, .8), rd)
+		sabit_n.add_child(rd)
 	# köstekli saat (final ödülü)
 	if Durum.esya.has("saat"):
 		var s := Node3D.new()
@@ -384,17 +417,17 @@ func rozet_kur() -> void:
 	for r: Array in Veri.ROZET:
 		if not Durum.rozet.has(r[0]):
 			continue
-		var x := -3.3 + (i % 16) * .29
-		var y := 2.82 + (i / 16) * .27
-		var c := Gorsel.kutu(Vector3(.24, .24, .02), Vector3(x, y, z), Gorsel.duz(Color(.72, .55, .2), .3, .7), sabit_n)
+		var x := -.95 + (i % 12) * .25
+		var y := 2.76 + (i / 12) * .25
+		var c := Gorsel.kutu(Vector3(.21, .21, .02), Vector3(x, y, z), Gorsel.duz(Color(.72, .55, .2), .3, .7), sabit_n)
 		c.set_meta("rozet", true)
 		var m := StandardMaterial3D.new()
 		m.albedo_texture = t
 		m.albedo_color = Color(1, .85, .35)
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		Gorsel.kutu(Vector3(.20, .20, .005), Vector3(0, 0, .011), Gorsel.duz(Color("8c1812"), .6), c)
-		Gorsel.yuzey(Vector2(.17, .17), Vector3(0, 0, .015), m, c)
+		Gorsel.kutu(Vector3(.18, .18, .005), Vector3(0, 0, .011), Gorsel.duz(Color("8c1812"), .6), c)
+		Gorsel.yuzey(Vector2(.15, .15), Vector3(0, 0, .015), m, c)
 		i += 1
 
 
@@ -411,7 +444,7 @@ func saat(h: float) -> void:
 		(o[0] as StandardMaterial3D).albedo_color = (o[1] as Color) * dis
 	yer_mat[1].albedo_color = Color(.72, .70, .68) * dis
 	var g := Vector3(.40, .41, .42).lerp(Vector3(.42, .345, .27), ak)
-	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba * _kes)
+	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba * _kes * _koz("isik"))
 	ortam.ambient_light_color = Color(1, .94, .86).lerp(Color(1, .84, .66), ak)
 	ortam.ambient_light_energy = lerpf(.56, .46, ak) * lerpf(.6, 1.0, _lamba) * lerpf(.55, 1.0, _kes)
 	gunes.light_energy = lerpf(.52, .36, ak)
@@ -427,11 +460,13 @@ func yuva_yeri(i: int) -> Transform3D:
 		return Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-3.50, [1.16, .66, .16][k / 2], zc + (.375 if k % 2 == 0 else -.375)))
 	if b["yer"] == "dolap":
 		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.36 if k < 4 else 3.30, [1.29, .82, .33][k / 2], zc + (-.525 if k % 2 == 0 else .525)))
+	if b["yer"] == "manav":
+		return Transform3D(Basis.IDENTITY, Vector3(-1.65 + k * .70, .60, Durum.on_z() + .62))
 	return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.43, [1.02, .46][k], zc))
 
 
 func yuva_boyut(i: int) -> Vector2:
-	return {"raf": Vector2(.74, .46), "dolap": Vector2(1.02, .44), "ekmek": Vector2(1.2, .50)}[Veri.birim(i)["yer"]]
+	return {"raf": Vector2(.74, .46), "dolap": Vector2(1.02, .44), "ekmek": Vector2(1.2, .50), "manav": Vector2(.62, .30)}[Veri.birim(i)["yer"]]
 
 
 func _yuvalar() -> void:
@@ -449,6 +484,9 @@ func yuva_kur(i: int) -> void:
 	var u: String = Durum.yuvalar[i]["urun"]
 	yuva_mm[i].visible = u != ""
 	if u == "":
+		return
+	if Gorsel.kg(u):
+		_manav_kur(i, u)
 		return
 	var d := Veri.dizilim(u)
 	var b: Vector3 = Veri.URUN[u]["b"]
@@ -475,6 +513,68 @@ func yuva_kur(i: int) -> void:
 	yuva_say(i)
 
 
+## Sandıkta yığın: önce taban, sonra üstü
+func _manav_kur(i: int, u: String) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = Gorsel.manav_mesh(u)
+	mm.instance_count = 12
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(u)
+	for k in 12:
+		var kat := 0 if k < 6 else (1 if k < 10 else 2)
+		var j := k if kat == 0 else (k - 6 if kat == 1 else k - 10)
+		var nx: int = [3, 2, 1][kat]
+		var p := Vector3((j % nx - (nx - 1) / 2.0) * .16 + r.randf_range(-.02, .02), .03 + kat * .07, (j / nx - .5) * .14 + r.randf_range(-.02, .02))
+		mm.set_instance_transform(k, Transform3D(Basis.from_euler(Vector3(r.randf() * 3, r.randf() * 6, r.randf() * 3)), p))
+	yuva_mm[i].multimesh = mm
+	yuva_mm[i].material_override = Gorsel.manav_mat(u)
+	yuva_say(i)
+
+
+## Odaya bağlı yerler (genişleyince ön duvar ilerler): manav, etiketler, arabalar
+func yerleri_yenile() -> void:
+	for i in yuva_mm.size():
+		yuva_mm[i].transform = yuva_yeri(i)
+	for i in etiket_q.size():
+		var t := yuva_yeri(i)
+		var bb := Veri.birim(i)
+		var on := .075 if bb["yer"] == "dolap" and i - Veri.birim_bas(bb["ad"]) < 4 else .05
+		if bb["yer"] == "manav":
+			etiket_q[i].transform = Transform3D(Basis.IDENTITY, t.origin + Vector3(0, -.12, .245))
+		else:
+			etiket_q[i].transform = Transform3D(t.basis, t.origin + t.basis.z * on + Vector3(0, -.028, 0))
+	var mi := Veri.BIRIM.size() - 1
+	if tabela.size() > mi:
+		tabela[mi].position = Vector3(-.95, .92, Durum.on_z() + .30)
+	if araba.has("manav"):
+		araba["manav"].position = Vector3(-.95, 0, Durum.on_z() + 1.75)
+	if manav_n:
+		manav_n.queue_free()
+		manav_n = null
+	if Durum.birim_acik("manav"):
+		# tezgâh ve üç sandık
+		manav_n = Node3D.new()
+		add_child(manav_n)
+		var z := Durum.on_z() + .62
+		var ah := Gorsel.resim("ahsap", .7)
+		Gorsel.kutu(Vector3(2.25, .05, .62), Vector3(-.95, .55, z), ah, manav_n)
+		for q: Vector2 in [Vector2(-1.0, -.25), Vector2(1.0, -.25), Vector2(-1.0, .25), Vector2(1.0, .25)]:
+			Gorsel.kutu(Vector3(.06, .55, .06), Vector3(-.95 + q.x, .275, z + q.y), ah, manav_n)
+		var sa := Gorsel.resim("ahsap", .8).duplicate() as StandardMaterial3D
+		sa.albedo_color = Color(.85, .66, .46)
+		for k in 3:
+			var x := -1.65 + k * .70
+			Gorsel.kutu(Vector3(.62, .015, .48), Vector3(x, .585, z), sa, manav_n)
+			for s: int in [-1, 1]:
+				Gorsel.kutu(Vector3(.02, .14, .48), Vector3(x + s * .30, .65, z), sa, manav_n)
+				Gorsel.kutu(Vector3(.62, .14, .02), Vector3(x, .65, z + s * .23), sa, manav_n)
+		var g := Gorsel.golge(1.0)
+		g.scale = Vector3(1.3, 1, .45)
+		g.position = Vector3(-.95, .008, z)
+		manav_n.add_child(g)
+
+
 func yuva_say(i: int, zipla: bool = false) -> void:
 	if i < 0 or Durum.yuvalar[i]["urun"] == "" or yuva_mm[i].multimesh == null:
 		return
@@ -488,7 +588,7 @@ func yuva_say(i: int, zipla: bool = false) -> void:
 
 func _etiketler() -> void:
 	etiket_vp = SubViewport.new()
-	etiket_vp.size = Vector2i(1024, 1288)
+	etiket_vp.size = Vector2i(1024, 1380)
 	etiket_vp.disable_3d = true
 	etiket_vp.transparent_bg = false
 	etiket_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -524,9 +624,9 @@ func _etiketler() -> void:
 		etiket_l.append(l)
 	for i in Veri.BIRIM.size():
 		var b: Dictionary = Veri.BIRIM[i]
-		var r := Rect2((i % 2) * 512, 920 + (i / 2) * 92, 512, 92)
+		var r := Rect2((i % 2) * 512, 1012 + (i / 2) * 92, 512, 92)
 		var c := ColorRect.new()
-		c.color = {"raf": Color("2c4f40"), "dolap": Color("1f5fa8"), "ekmek": Color("a8281d")}[b["yer"]]
+		c.color = {"raf": Color("2c4f40"), "dolap": Color("1f5fa8"), "ekmek": Color("a8281d"), "manav": Color("3f7a2a")}[b["yer"]]
 		c.size = r.size
 		c.position = r.position
 		etiket_vp.add_child(c)
@@ -539,9 +639,9 @@ func _etiketler() -> void:
 		l.add_theme_font_size_override("font_size", 54)
 		l.add_theme_color_override("font_color", Color("ffe9b0"))
 		c.add_child(l)
-		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, b["zc"]), "dolap": Vector3(3.255, 1.835, b["zc"]), "ekmek": Vector3(3.355, 1.87, b["zc"])}[b["yer"]]
-		var by: Vector2 = {"raf": Vector2(1.36, .205), "dolap": Vector2(2.06, .205), "ekmek": Vector2(1.10, .20)}[b["yer"]]
-		tabela.append(Gorsel.yuzey(by, yer, _atlas(r), self, Vector3(0, 90 if b["yer"] == "raf" else -90, 0)))
+		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, b["zc"]), "dolap": Vector3(3.255, 1.835, b["zc"]), "ekmek": Vector3(3.355, 1.87, b["zc"]), "manav": Vector3(-.95, .92, -5.7)}[b["yer"]]
+		var by: Vector2 = {"raf": Vector2(1.36, .205), "dolap": Vector2(2.06, .205), "ekmek": Vector2(1.10, .20), "manav": Vector2(1.3, .2)}[b["yer"]]
+		tabela.append(Gorsel.yuzey(by, yer, _atlas(r), self, Vector3(0, 90 if b["yer"] == "raf" else (0 if b["yer"] == "manav" else -90), 0)))
 	for i in Veri.GOZ:
 		var t := yuva_yeri(i)
 		var q := Gorsel.yuzey(Vector2(.25, .09), Vector3.ZERO, _atlas(Rect2((i % 4) * 256, (i / 4) * 92, 256, 92)), self)
@@ -549,14 +649,15 @@ func _etiketler() -> void:
 		var on := .075 if bb["yer"] == "dolap" and i - Veri.birim_bas(bb["ad"]) < 4 else .05
 		q.transform = Transform3D(t.basis, t.origin + t.basis.z * on + Vector3(0, -.028, 0))
 		etiket_q.append(q)
+	yerleri_yenile()
 	etiket_yaz()
 
 
 func _atlas(r: Rect2) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = etiket_vp.get_texture()
-	m.uv1_scale = Vector3(r.size.x / 1024.0, r.size.y / 1288.0, 1)
-	m.uv1_offset = Vector3(r.position.x / 1024.0, r.position.y / 1288.0, 0)
+	m.uv1_scale = Vector3(r.size.x / 1024.0, r.size.y / 1380.0, 1)
+	m.uv1_offset = Vector3(r.position.x / 1024.0, r.position.y / 1380.0, 0)
 	m.roughness = .7
 	return m
 
@@ -589,6 +690,9 @@ func _kam(ad: String) -> String:
 
 func _kamera_t(ad: String) -> Transform3D:
 	ad = _kam(ad)
+	if ad == "manav":
+		var z := Durum.on_z()
+		return Transform3D(Basis.IDENTITY, Vector3(-.95, 1.85, z + 3.05)).looking_at(Vector3(-.95, .52, z + .45))
 	return Transform3D(Basis.IDENTITY, KAMERA[ad]["p"]).looking_at(KAMERA[ad]["b"])
 
 

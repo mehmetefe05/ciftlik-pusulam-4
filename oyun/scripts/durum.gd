@@ -26,6 +26,8 @@ var olay := {}               # senaryo kayıtları (dede_tamam, final...)
 var hikaye_bitti := false
 var grafik := 1              # 0 pil dostu, 1 dengeli, 2 akıcı
 var esya := {}               # dedenin eşyaları
+var kozmetik := {}           # alınan görünümler
+var gorunum := {}            # kategori -> seçili
 var en_ciro := 0
 var gece := false
 var hikaye := false
@@ -63,6 +65,8 @@ func sifirla() -> void:
 	olay = {}
 	hikaye_bitti = false
 	esya = {}
+	kozmetik = {}
+	gorunum = {}
 	gece = false
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
@@ -78,7 +82,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum"]
 
 
 func kaydet() -> void:
@@ -173,6 +177,10 @@ func birim_acik(ad: String) -> bool:
 	return ad in ["raf1", "ekmek"] or gel.has(ad)
 
 
+func sec(k: String) -> String:
+	return str(gorunum.get(k, {"duvar": "krem", "fayans": "fayans", "zemin": "zemin", "isik": "sicak"}[k]))
+
+
 func on_z() -> float:
 	return -8.6 if gel.has("genislet") else -6.0
 
@@ -260,6 +268,10 @@ func gorev_bitti(id: String) -> bool:
 		return personel.has(id)
 	if Veri.GELISTIRME.has(id):
 		return gel.has(id)
+	if id == "gun10":
+		return gun >= 10
+	if id == "usta":
+		return unvan != ""
 	if id == "gun1":
 		return gun > 1 or gece
 	return gorulen.has(id)

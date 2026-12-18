@@ -507,6 +507,10 @@ func gorev_odul() -> void:
 	var g: Dictionary = Veri.GOREV[Durum.gorev]
 	Durum.para += int(g["odul"])
 	Durum.gorev += 1
+	if g.has("esya"):
+		Durum.esya[g["esya"]] = true
+		dukkan.esya_kur()
+		arayuz.bildir({"radyo": "Dedenin radyosu tezgâhta yerini aldı!", "tabela": "Dedenin eski tabelası duvara asıldı!"}[g["esya"]], Color("8c4a1f"), 6.0)
 	Ses.cal("mutlu")
 	arayuz.bildir("Ödül: +%s" % Veri.tl(g["odul"]), Color("c98a12"))
 	Durum.kaydet()
@@ -642,6 +646,8 @@ func _ipucu() -> void:
 							a = (e["n"] as Node3D).global_position + Vector3(0, .12, 0)
 							b = Vector3(.62, 1.07, 0)
 							break
+				elif kasa.esya.any(func(e: Dictionary) -> bool: return not e["okundu"] and e.has("kg")) and not g.has("tarti"):
+					t = "Sebze meyveyi tartıya koy, fiyatı kendisi hesaplar."
 				elif kasa.tut.has("u") and Veri.URUN[kasa.tut["u"]].get("agir", false):
 					t = "Ağır ürün: iki parmakla daha kolay kalkar."
 			elif kasa.m and kasa.m.poset_ister and not kasa.poset:
@@ -791,12 +797,12 @@ func musteri_kacti(m: Musteri, soz: String = "", _bos: bool = false) -> void:
 	gunluk["kacan"] += 1
 	Durum.itibar = maxi(0, Durum.itibar - 2)
 	for u in m.sepet:
-		if Durum.rafta(u) < Veri.kapasite(u):
+		if Durum.rafta(u) + int(m.kilo.get(u, 1)) - 1 < Veri.kapasite(u):
 			var y: Dictionary = Durum.yuvalar[Durum.yuva_bul(u)]
-			y["adet"] = int(y["adet"]) + 1
+			y["adet"] = int(y["adet"]) + int(m.kilo.get(u, 1))
 			dukkan.yuva_say(Durum.yuva_bul(u))
 		else:
-			Durum.depo[u] = int(Durum.depo.get(u, 0)) + 1
+			Durum.depo[u] = int(Durum.depo.get(u, 0)) + int(m.kilo.get(u, 1))
 	m.sepet.clear()
 	m.sepeti_bosalt()
 	arayuz.soyle(m, soz if soz != "" else Diyalog.sec("kizgin", Diyalog.KIZGIN), true)
@@ -828,6 +834,8 @@ func koli_acildi() -> void:
 
 func okutuldu(_u: String) -> void:
 	Durum.gorulen["okut"] = true
+	if Gorsel.kg(_u):
+		Durum.gorulen["tarti"] = true
 
 
 func zarar(k: int, _neden: String) -> void:
@@ -854,7 +862,7 @@ func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = 
 	if m.kartla and not veresiye:
 		Durum.say("kart")
 	for u in m.sepet:
-		gunluk["maliyet"] += Durum.alis(u)
+		gunluk["maliyet"] += Durum.alis(u) * int(m.kilo.get(u, 1))
 	if hata:
 		gunluk["hata"] += 1
 	elif rng.randf() < .5:
