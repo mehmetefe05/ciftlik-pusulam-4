@@ -643,6 +643,10 @@ func gun_sonu(s: Dictionary) -> void:
 	v.add_child(HSeparator.new())
 	var kar: int = s["kar"]
 	_satir(v, "Günün kârı", 44, YESIL if kar >= 0 else KIRMIZI, 900).text = Veri.tl(kar)
+	for o: String in s.get("olay", []):
+		var ol := yazi(o, 25, Color("8c1812"), 700)
+		ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(ol)
 	var n := yazi("Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin." % [Veri.tl(Durum.para), ", defterde %s alacak" % Veri.tl(Durum.borc_toplam()) if Durum.borc_toplam() > 0 else ""], 24, GRI.darkened(.2), 600)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(n)
@@ -724,6 +728,13 @@ func ayar_ac() -> void:
 		Durum.efekt = not Durum.efekt
 		se.text = "Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"))
 	v.add_child(se)
+	var gr: Button
+	var gad := ["Pil dostu", "Dengeli", "Akıcı (60 FPS)"]
+	gr = dugme("Grafik: %s" % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
+		Durum.grafik = (Durum.grafik + 1) % 3
+		gr.text = "Grafik: %s" % gad[Durum.grafik]
+		main.grafik())
+	v.add_child(gr)
 	var d := dugme("Devam et", 40, YESIL, func() -> void:
 		get_tree().paused = false
 		Durum.kaydet()

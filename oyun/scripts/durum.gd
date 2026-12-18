@@ -16,6 +16,16 @@ var personel := {}           # ad -> seviye
 var kasiyer_acik := true
 var defter := {}             # kişi -> {borc, gun, guven}
 var gorev := 0
+var pay := 60                # mahalle payı (zincire karşı, yüzde)
+var fiyat := {}              # urun -> yüzde (100 = liste fiyatı)
+var zam := 100               # toptancı fiyat endeksi
+var rozet := {}
+var sayac := {}
+var unvan := ""
+var olay := {}               # senaryo kayıtları (dede_tamam, final...)
+var hikaye_bitti := false
+var grafik := 1              # 0 pil dostu, 1 dengeli, 2 akıcı
+var esya := {}               # dedenin eşyaları
 var en_ciro := 0
 var gece := false
 var hikaye := false
@@ -44,6 +54,15 @@ func sifirla() -> void:
 	defter = {}
 	gorev = 0
 	en_ciro = 0
+	pay = 60
+	fiyat = {}
+	zam = 100
+	rozet = {}
+	sayac = {}
+	unvan = ""
+	olay = {}
+	hikaye_bitti = false
+	esya = {}
 	gece = false
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
@@ -59,7 +78,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya"]
 
 
 func kaydet() -> void:
@@ -90,11 +109,13 @@ func yukle() -> bool:
 				set(a, int(d[a]))
 			TYPE_BOOL:
 				set(a, bool(d[a]))
+			TYPE_STRING:
+				set(a, str(d[a]))
 			TYPE_DICTIONARY:
 				var t := {}
 				for k: String in d[a]:
 					var v: Variant = d[a][k]
-					t[k] = int(v) if v is float and a in ["depo", "yolda", "personel"] else v
+					t[k] = int(v) if v is float and a in ["depo", "yolda", "personel", "fiyat", "sayac"] else v
 				set(a, t)
 	urunler = (d["urunler"] as Array).filter(func(u: Variant) -> bool: return Veri.URUN.has(u))
 	for i in mini((d["yuvalar"] as Array).size(), yuvalar.size()):
@@ -102,6 +123,42 @@ func yukle() -> bool:
 		yuvalar[i] = {"urun": str(y["urun"]) if Veri.URUN.has(y["urun"]) else "", "adet": int(y["adet"])}
 	kayit_var = true
 	return true
+
+
+func fiyat_yuzde(u: String) -> int:
+	return int(fiyat.get(u, 100))
+
+
+func satis(u: String) -> int:
+	return int(round(float(Veri.URUN[u]["satis"]) * zam / 100.0 * fiyat_yuzde(u) / 100.0 / 25.0)) * 25
+
+
+func alis(u: String) -> int:
+	return int(Veri.URUN[u]["alis"]) * zam / 100
+
+
+## Ucuz ürün daha çok satılır
+func fiyat_etki(u: String) -> float:
+	return pow(100.0 / fiyat_yuzde(u), 2.2)
+
+
+func fiyat_endeksi() -> float:
+	if urunler.is_empty():
+		return 100.0
+	var t := 0.0
+	for u: String in urunler:
+		t += fiyat_yuzde(u)
+	return t / urunler.size()
+
+
+func say(k: String, n: int = 1) -> void:
+	sayac[k] = int(sayac.get(k, 0)) + n
+
+
+func zincir() -> String:
+	if hikaye_bitti or gun > 50:
+		return "kapali"
+	return "insaat" if gun < 5 else "acik"
 
 
 func var_mi(g: String) -> bool:

@@ -8,13 +8,19 @@ var _adim := ""
 var _sayac := 0.0
 var _kutu: Node3D
 
-const DEPO := Vector3(1.2, 0, -1.35)
-const KASA_YANI := Vector3(2.52, 0, -.02)
+## Depo kapısı sağ duvarda, tezgâhın arkasında; kasiyer okuyucunun yanında
+const DEPO := Vector3(3.45, 0, 1.3)
+const KOSE := Vector3(2.85, 0, -.95)
+const KASA_YANI := Vector3(1.02, 0, .98)
+const TABURE := Vector3(2.42, 0, -.98)
+const OZEL := {"dede": {"ad": "Halil Dede", "model": "dede"}, "zabita": {"ad": "Zabıta Memuru", "model": "zabita"}, "kurye": {"ad": "Kurye", "model": "kurye"}}
+var oturur := 0.0
+var _konus := 12.0
 
 
 func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 	gorevi = g
-	var p: Dictionary = Veri.PERSONEL.get(g, {"ad": "Kurye", "model": "kurye"})
+	var p: Dictionary = Veri.PERSONEL.get(g, OZEL.get(g, OZEL["kurye"]))
 	kur({"model": p["model"], "adlar": [p["ad"]], "sabir": 1.0, "hiz": 1.0, "olcek": 1.02, "is": true}, r)
 	_kutu = Node3D.new()
 	var k := Gorsel.esya("koli")
@@ -27,9 +33,13 @@ func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 		"cirak":
 			position = DEPO
 		"tedarikci":
-			position = Vector3(3.3, 0, -.4)
+			position = Vector3(3.15, 0, 1.95)
 		"kasiyer":
 			position = KASA_YANI
+		"dede":
+			git([kapi(), Vector3(2.6, 0, -2.2), TABURE])
+		"zabita":
+			git([kapi(), Vector3(.2, 0, -3.3)])
 		"kurye":
 			_tut(true)
 			git([kapi(), Vector3(.6, 0, -3.0)])
@@ -62,9 +72,29 @@ func ilerle(delta: float) -> void:
 			"cirak":
 				_cirak()
 			"kasiyer":
-				_bak = Vector3(-1, 0, .15).normalized()
+				_bak = Vector3(-.25, 0, -1).normalized()
 			"tedarikci":
-				_bak = Vector3(-.8, 0, .6).normalized()
+				_bak = Vector3(-1, 0, -.3).normalized()
+			"dede":
+				_bak = Vector3(-.9, 0, .45).normalized()
+				oturur = move_toward(oturur, 1.0, delta * 2)
+				_konus -= delta
+				if _konus <= 0.0 and main.hal in ["acik", "kapaniyor"]:
+					_konus = randf_range(18, 30)
+					main.arayuz.soyle(self, Diyalog.sec("dede", Diyalog.DEDE))
+			"zabita":
+				if _sayac < -6.0 and not _is.has("karar"):
+					_is["karar"] = true
+					main.olay.zabita_karar()
+					_sayac = 0.0
+				elif _is.has("karar") and _sayac < -4.0 and not _is.has("cik"):
+					_is["cik"] = true
+					git([kapi(), dis(), Vector3(-6, 0, Durum.on_z() - 1.4)])
+				elif _is.has("cik"):
+					main.calisan_gitti(self)
+					return
+				else:
+					_bak = Vector3(sin(sure * .8), 0, -cos(sure * .8)).normalized()
 			"kurye":
 				if _kutu.visible:
 					_tut(false)
@@ -74,6 +104,17 @@ func ilerle(delta: float) -> void:
 					main.musteri_gitti(self)
 					return
 	_poz(delta, yuruyor, hizi())
+	if oturur > 0.0:
+		var o := oturur
+		_don("bacak_L", Vector3(-1.45 * o, 0, -.08 * o))
+		_don("bacak_R", Vector3(-1.45 * o, 0, .08 * o))
+		_don("baldir_L", Vector3(1.5 * o, 0, 0))
+		_don("baldir_R", Vector3(1.5 * o, 0, 0))
+		_isk.set_bone_pose_position(_kem["kalca"], _isk.get_bone_rest(_kem["kalca"]).origin + Vector3(0, -.33 * o, -.02 * o))
+		_don("kol_L", Vector3(-.5 * o, 0, -.1))
+		_don("onkol_L", Vector3(-.9 * o, 0, -.2))
+		_don("kol_R", Vector3(-.5 * o, 0, .1))
+		_don("onkol_R", Vector3(-.9 * o, 0, .2))
 	if gorevi in ["kasiyer", "tedarikci"]:
 		_don("kol_L", Vector3(-.45 - .5 * _uzan, 0, -.1))
 		_don("onkol_L", Vector3(-.95, 0, -.2))
@@ -118,7 +159,7 @@ func _cirak() -> void:
 			var p := t.origin + t.basis.z * .62
 			p.y = 0
 			p.x = clampf(p.x, -2.85, 2.65)
-			git([Vector3(0, 0, clampf(p.z + .4, Durum.on_z() + 1.0, -1.6)), p])
+			git([KOSE, Vector3(clampf(p.x * .5, -1.8, 1.8), 0, clampf(p.z + .4, Durum.on_z() + 1.0, -1.6)), p])
 		"yuru":
 			_adim = "koy"
 			_sayac = 1.5 - .22 * Durum.seviye("cirak")
@@ -130,7 +171,7 @@ func _cirak() -> void:
 			main.raf.doldur(_is["u"], true)
 			_tut(false)
 			_adim = "don"
-			git([Vector3(.2, 0, -2.4), DEPO])
+			git([Vector3(.2, 0, -2.4), KOSE, DEPO])
 		"don":
 			_adim = ""
 			_sayac = 2.6 - .42 * Durum.seviye("cirak")

@@ -217,6 +217,9 @@ T={
  'kurye':dict(gogus=1.0,gobek=.96,sac='kisa',sapka='kep',canta=1),
  'kasiyer':dict(gogus=.94,gobek=.88,sac='uzun',kadin=1,onluk=1),
  'cirak':dict(gogus=.95,gobek=.92,kol='kisa',sac='daginik',onluk=1),
+ 'dede':dict(gogus=1.0,gobek=1.08,kalca=1.02,sac='kel',biyik=1,gozluk=1,sapka='kasket',ceket=1),
+ 'mudur':dict(gogus=1.04,gobek=1.14,sac='kisa',gozluk=1,ceket=1),
+ 'zabita':dict(gogus=1.06,gobek=1.02,sac='kisa',biyik=1,sapka='kep',ceket=1),
  'turist':dict(gobek=1.05,kol='kisa',alt='sort',sac='kisa',gozluk=2,sapka='fotr',canta=1),
 }
 for k,v in T.items():

@@ -10,6 +10,8 @@ var ad := ""
 var hergunku := false
 var telefonla := false
 var veresiye := false
+var ozel := ""
+var ozel_soz := ""
 var liste: Array[String] = []
 var sepet: Array[String] = []
 var yokluk := 0
@@ -255,6 +257,6 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 
 ## Raf ekranında önümüzdeki müşteri saydamlaşır (dokunmayı ve görüşü kapatmaz)
 func soluk(acik: bool) -> void:
-	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER if acik else BaseMaterial3D.DISTANCE_FADE_DISABLED
-	mat.distance_fade_min_distance = 2.2
-	mat.distance_fade_max_distance = 5.0
+	# piksel titreştirme (dither) Mali'de renkleri bozuyordu: düz saydamlık
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if acik else BaseMaterial3D.TRANSPARENCY_DISABLED
+	mat.albedo_color.a = .38 if acik else 1.0

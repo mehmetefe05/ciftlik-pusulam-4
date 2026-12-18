@@ -143,7 +143,7 @@ func musteriyi_bitir(yanlis: bool = false, deftere: bool = true, sesli: bool = t
 		return
 	var top := Veri.POSET_UCRETI if ks.poset else 0
 	for u in m.sepet:
-		top += int(Veri.URUN[u]["satis"])
+		top += Durum.satis(u)
 	if top != ks.toplam:
 		ol(false, "kasa toplamı yanlış: %d / %d" % [ks.toplam, top])
 	await bekle(.1)
@@ -256,7 +256,9 @@ func test() -> void:
 			ol(false, "diyalog eksik: " + t["model"])
 	await dugme(bul("oyna"))
 	await bekle(.4)
-	for i in 4:
+	for i in 9:
+		if main.arayuz.find_children("hikaye_devam", "Button", true, false).is_empty():
+			break
 		await dugme(bul("hikaye_devam"))
 		await bekle(.15)
 	await bekle(.4)
@@ -345,6 +347,47 @@ func test() -> void:
 	main.kasa.m.sabir = .001
 	await bekle(.4)
 	ol(main.kasa.hal == "bos" and int(main.gunluk["kacan"]) == kc + 1 and Durum.rafta("cay") == su, "sabrı biten gitti, ürün rafa döndü")
+	# fiyat ayarlama
+	await tab("urun")
+	var cf := Durum.satis("cay")
+	ol(await tdugme("pahali_cay") and await tdugme("pahali_cay") and Durum.fiyat_yuzde("cay") == 110 and Durum.satis("cay") > cf, "çay fiyatı %10 artırıldı")
+	await tkapat()
+	await kasaya_gelsin(["cay"])
+	await musteriyi_bitir()
+	# hikâye: müdür
+	await kasaya_gelsin(["ekmek"], {})
+	await musteriyi_bitir()
+	main.ozel_musteri("mudur", ["ekmek"])
+	for w in 400:
+		if main.kasa.hal == "okut" and main.kasa.m.ozel == "mudur":
+			break
+		await bekle(.1)
+	ol(main.kasa.m != null and main.kasa.m.ozel == "mudur" and main.olay.son_mudur != "", "müdür geldi ve laf attı: " + main.olay.son_mudur)
+	await musteriyi_bitir()
+	# zabıta
+	Durum.para = 5000000
+	main.calisan_gelsin("zabita")
+	for w in 300:
+		if Durum.rozet.has("zabita") or not main.calisan.has("zabita"):
+			break
+		await bekle(.1)
+	ol(Durum.rozet.has("zabita") or int(main.gunluk["zarar"]) > 0, "zabıta denetledi")
+	# dede gelir, tabureye oturur
+	main.calisan_gelsin("dede")
+	for w in 300:
+		if main.calisan["dede"].oturur > .95:
+			break
+		await bekle(.1)
+	ol(main.calisan["dede"].oturur > .95, "Halil Dede tabureye oturdu")
+	main.calisan_gitti(main.calisan["dede"])
+	# düğün siparişi
+	main.olay._dugun_hazirla()
+	for u: String in main.olay.dugun["liste"]:
+		Durum.depo[u] = int(Durum.depo.get(u, 0)) + 30
+	var dp := Durum.para
+	await tab("mahalle")
+	ol(await tdugme("dugun") and main.olay.dugun["bitti"] and Durum.para > dp, "düğün siparişi gönderildi")
+	await tkapat()
 	# büyüme ve personel
 	await tab("gelistir")
 	Durum.yildiz = 20
@@ -440,6 +483,19 @@ func test() -> void:
 	await dugme(main.arayuz.ana)
 	await bekle(.5)
 	ol(main.hal == "hazirlik" and Durum.gun == 2 and int(Durum.depo.get("ekmek", 0)) == ek and ek > 0, "sipariş ertesi sabah geldi")
+	# final: 50. gün
+	main.olay.final_bekliyor = true
+	await dugme(main.arayuz.ana)
+	await bekle(.6)
+	main.hal = "bitti"
+	main.gece_basla()
+	await bekle(.4)
+	for i in 6:
+		if main.arayuz.find_children("hikaye_devam", "Button", true, false).is_empty():
+			break
+		await dugme(bul("hikaye_devam"))
+		await bekle(.15)
+	ol(Durum.hikaye_bitti and Durum.zincir() == "kapali" and Durum.esya.has("saat"), "final: zincir kapandı, saat verildi")
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -493,8 +549,8 @@ func ekranlar() -> void:
 	await dugme(bul("hikaye_devam"))
 	await bekle(1.8)
 	await cek("01_hikaye")
-	await dugme(bul("hikaye_devam"))
-	await dugme(bul("hikaye_devam"))
+	for i in 3:
+		await dugme(bul("hikaye_devam"))
 	await bekle(.8)
 	await cek("02_dede_dukkani")
 	_doldur(.8)
@@ -577,6 +633,12 @@ func ekranlar() -> void:
 		c.queue_free()
 	await _gelsin([[13, ["bal", "peynir", "kola"]], [11, ["ekmek"]], [14, ["su"]], [17, ["dondurma"]], [15, ["sucuk"]], [9, ["cips"]]])
 	await bekle(2.5)
+	main.calisan_gelsin("dede")
+	main.calisan["dede"].position = Personel.TABURE
+	main.calisan["dede"]._yol.clear()
+	await bekle(2.0)
+	main.arayuz.soyle(main.calisan["dede"], Diyalog.DEDE[0])
+	await bekle(.3)
 	await cek("11_buyuk_dukkan_kasiyer")
 	Durum.yuvalar[Durum.yuva_bul("bal")]["adet"] = 0
 	Durum.depo["bal"] = 12
@@ -590,9 +652,19 @@ func ekranlar() -> void:
 	main.tablet.ac("personel")
 	await bekle(.4)
 	await cek("14_tablet_personel")
-	main.tablet.sekme = "gorev"
+	Durum.gun = 20
+	Durum.pay = 57
+	main.olay.son_mudur = Diyalog.MUDUR_ONDE[0]
+	main.olay._dugun_hazirla()
+	main.tablet.sekme = "mahalle"
 	main.tablet._doldur()
-	await cek("15_tablet_gorev")
+	await cek("15_tablet_mahalle")
+	main.olay.rozet_ver("siftah")
+	main.olay.rozet_ver("usta")
+	main.olay.rozet_ver("m100")
+	main.tablet.sekme = "urun"
+	main.tablet._doldur()
+	await cek("15b_tablet_fiyat")
 	main.tablet.kapat()
 	for m: Musteri in main.musteriler.duplicate():
 		main.sira.erase(m)
@@ -608,4 +680,17 @@ func ekranlar() -> void:
 	await dugme(bul("devam"))
 	await bekle(.6)
 	await cek("17_aksam")
+	Durum.olay["final"] = 50
+	main.olay.final_bekliyor = true
+	main.hal = "bitti"
+	main.gece_basla()
+	for i in 3:
+		await dugme(bul("hikaye_devam"))
+	await bekle(1.6)
+	await cek("18_final_saat")
+	await dugme(bul("hikaye_devam"))
+	await bekle(.6)
+	main.sahne("kasa")
+	await bekle(.6)
+	await cek("19_saat_tezgahta")
 	get_tree().quit()

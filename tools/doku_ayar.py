@@ -8,3 +8,7 @@ for f in glob.glob('oyun/tex/**/*.png.import',recursive=True):
     for a,b in k.items(): s=re.sub(re.escape(a)+r'=.*',f'{a}={b}',s)
     open(f,'w').write(s)
 f='oyun/ses/muzik.wav.import'; s=open(f).read(); open(f,'w').write(re.sub(r'compress/mode=.*','compress/mode=2',s))
+
+# Mali ekran kartlarında sıkıştırılmış (özellikle iskeletli) modeller bozuk renkle çiziliyor: sıkıştırma kapalı
+for f in glob.glob('oyun/models/**/*.glb.import',recursive=True):
+    s=open(f).read(); s=re.sub(r'meshes/force_disable_compression=.*','meshes/force_disable_compression=true',s); open(f,'w').write(s)

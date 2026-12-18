@@ -7,7 +7,7 @@ const KAMERA := {
 	"odeme": {"p": Vector3(0, 2.50, 2.42), "b": Vector3(0, .98, .20), "f": 43.0},
 	"raf": {"p": Vector3(.45, 1.95, -3.0), "b": Vector3(-3.7, .80, -3.0), "f": 37.5},
 	"dolap": {"p": Vector3(-.45, 1.95, -2.92), "b": Vector3(3.7, .80, -2.92), "f": 37.5},
-	"kasa_oto": {"p": Vector3(0, 2.78, 3.35), "b": Vector3(.12, 1.16, -.30), "f": 41.0},
+	"kasa_oto": {"p": Vector3(-.25, 2.95, 3.3), "b": Vector3(.05, 1.12, -.35), "f": 41.0},
 	"kart": {"p": Vector3(.10, 2.12, 1.62), "b": Vector3(.10, 1.02, .02), "f": 40.0},
 	"raf2": {"p": Vector3(.45, 1.95, -6.2), "b": Vector3(-3.7, .80, -6.2), "f": 37.5},
 	"dolap2": {"p": Vector3(-.45, 1.95, -6.0), "b": Vector3(3.7, .80, -6.0), "f": 37.5},
@@ -69,7 +69,7 @@ func _isik() -> void:
 	ortam.ambient_light_color = Color(1, .93, .84)
 	ortam.ambient_light_energy = .62
 	ortam.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	ortam.glow_enabled = true
+	ortam.glow_enabled = false
 	ortam.glow_intensity = .35
 	ortam.glow_bloom = .03
 	ortam.glow_hdr_threshold = 1.1
@@ -84,7 +84,7 @@ func _isik() -> void:
 	gunes.light_energy = .55
 	gunes.light_color = Color(1, .93, .82)
 	gunes.light_specular = .6
-	gunes.shadow_enabled = true
+	gunes.shadow_enabled = false
 	gunes.shadow_blur = 1.6
 	gunes.shadow_opacity = .75
 	gunes.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
@@ -97,6 +97,9 @@ var suslu: Node3D
 var birim_n := {}            # raf birimi -> düğüm
 var bos_yer := {}            # alınmamış birimin yer işareti
 var _lamba := 1.0
+var _kes := 1.0
+var zincir_q: MeshInstance3D
+var sabit_n: Node3D          # depo kapısı, tabure, rozetler, dede eşyaları
 var _saat := 9.0
 
 # blender_dukkan.py'deki malzemelerle aynı: doku, renk (doğrusal), pürüz, metal
@@ -176,6 +179,8 @@ func oda_kur() -> void:
 	Gorsel.yuzey(Vector2(4.7, 2.1), Vector3(-1.15, 1.48, z - .07), cam_m, kabuk)
 	if sokak_n:
 		sokak_n.position.z = z + 6.0
+	zincir_kur()
+	esya_kur()
 	saat(_saat)
 
 
@@ -290,20 +295,125 @@ func _process(delta: float) -> void:
 
 
 ## Saate göre ışık: sabah serin, öğlen parlak, akşam sıcak ve dışarısı karanlık
+func kesinti(var_: bool) -> void:
+	_kes = .42 if var_ else 1.0
+	saat(_saat)
+
+
+## Karşı köşedeki zincir market: inşaat, açık ya da kapalı
+func zincir_kur() -> void:
+	if sokak_n == null:
+		return
+	if zincir_q == null:
+		zincir_q = Gorsel.yuzey(Vector2(6.4, 4.8), Vector3(-1.3, 2.3, -12.9), Gorsel.isiksiz("zincir_acik"), sokak_n)
+	var m: StandardMaterial3D = zincir_q.material_override
+	m.albedo_texture = load("res://tex/zincir_%s.png" % Durum.zincir())
+	if sokak_mat:
+		m.albedo_color = sokak_mat.albedo_color
+
+
+## Depo kapısı, dedenin taburesi, rozet çerçeveleri ve dedenin eşyaları
+func esya_kur() -> void:
+	if sabit_n:
+		sabit_n.queue_free()
+	sabit_n = Node3D.new()
+	add_child(sabit_n)
+	var ah := Gorsel.resim("ahsap", .6)
+	var koyu := Gorsel.resim("ahsap", .6).duplicate() as StandardMaterial3D
+	koyu.albedo_color = Color(.45, .33, .25)
+	# depo kapısı (sağ duvar, tezgâhın arkası)
+	Gorsel.kutu(Vector3(.06, 2.2, 1.12), Vector3(3.96, 1.1, 1.3), koyu, sabit_n)
+	Gorsel.kutu(Vector3(.05, 2.06, .96), Vector3(3.94, 1.05, 1.3), ah, sabit_n)
+	Gorsel.kutu(Vector3(.03, .5, .5), Vector3(3.915, 1.55, 1.3), Gorsel.duz(Color(.55, .7, .78), .1), sabit_n)
+	Gorsel.kutu(Vector3(.05, .05, .14), Vector3(3.9, 1.0, .95), Gorsel.duz(Color(.8, .7, .3), .3, .6), sabit_n)
+	var lv := Gorsel.yuzey(Vector2(.42, .14), Vector3(3.905, 2.0, 1.3), Gorsel.duz(Color("8c1812"), .5), sabit_n, Vector3(0, -90, 0))
+	var l := Label3D.new()
+	l.text = "DEPO"
+	l.font = Arayuz.font(900)
+	l.font_size = 64
+	l.pixel_size = .0016
+	l.modulate = Color("ffe9b0")
+	l.position = Vector3(0, 0, .004)
+	l.shaded = false
+	lv.add_child(l)
+	for i in 2:
+		var k := Gorsel.esya("koli")
+		k.position = Vector3(3.55, i * .23, 2.05)
+		k.rotation.y = i * .3
+		sabit_n.add_child(k)
+	# tabure (dede oturur)
+	Gorsel.kutu(Vector3(.36, .04, .36), Vector3(2.42, .45, -.98), ah, sabit_n)
+	for q: Vector2 in [Vector2(-.14, -.14), Vector2(.14, -.14), Vector2(-.14, .14), Vector2(.14, .14)]:
+		Gorsel.kutu(Vector3(.04, .45, .04), Vector3(2.42 + q.x, .225, -.98 + q.y), koyu, sabit_n)
+	rozet_kur()
+	# köstekli saat (final ödülü)
+	if Durum.esya.has("saat"):
+		var s := Node3D.new()
+		s.position = Vector3(-1.86, .93, .44)
+		var g := Gorsel.duz(Color(.86, .68, .25), .25, .85)
+		var c := CylinderMesh.new()
+		c.top_radius = .055
+		c.bottom_radius = .055
+		c.height = .018
+		var mi := MeshInstance3D.new()
+		mi.mesh = c
+		mi.material_override = g
+		mi.position.y = .06
+		mi.rotation_degrees.x = 70
+		s.add_child(mi)
+		var yz := Gorsel.yuzey(Vector2(.09, .09), Vector3(0, .063, .008), Gorsel.isiksiz("", Color("fbf3e2")), s, Vector3(-20, 0, 0))
+		yz.position = Vector3(0, .066, .012)
+		var ak := Gorsel.kutu(Vector3(.004, .035, .002), Vector3(0, .075, .018), Gorsel.duz(Color.BLACK), s)
+		ak.rotation_degrees = Vector3(-20, 0, 30)
+		Gorsel.kutu(Vector3(.09, .008, .07), Vector3(0, .004, 0), Gorsel.duz(Color(.3, .12, .08), .4), s)
+		for i in 9:
+			Gorsel.kutu(Vector3(.012, .006, .012), Vector3(.06 + i * .016, .004, .03 + sin(i * .9) * .02), g, s)
+		sabit_n.add_child(s)
+
+
+## Kazanılan rozetler ön duvarda, camın üstünde altın çerçeveler
+func rozet_kur() -> void:
+	if sabit_n == null:
+		return
+	for c in sabit_n.get_children():
+		if c.has_meta("rozet"):
+			c.queue_free()
+	var t: Texture2D = load("res://tex/ik_rozet.png")
+	var z := Durum.on_z() + .02
+	var i := 0
+	for r: Array in Veri.ROZET:
+		if not Durum.rozet.has(r[0]):
+			continue
+		var x := -3.3 + (i % 16) * .29
+		var y := 2.82 + (i / 16) * .27
+		var c := Gorsel.kutu(Vector3(.24, .24, .02), Vector3(x, y, z), Gorsel.duz(Color(.72, .55, .2), .3, .7), sabit_n)
+		c.set_meta("rozet", true)
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = t
+		m.albedo_color = Color(1, .85, .35)
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		Gorsel.kutu(Vector3(.20, .20, .005), Vector3(0, 0, .011), Gorsel.duz(Color("8c1812"), .6), c)
+		Gorsel.yuzey(Vector2(.17, .17), Vector3(0, 0, .015), m, c)
+		i += 1
+
+
 func saat(h: float) -> void:
 	_saat = h
 	var ak := smoothstep(17.0, 20.5, h)
 	var sab := 1.0 - smoothstep(8.0, 9.5, h)
 	var dis := Color(1, 1, 1).lerp(Color(1.0, .86, .70), sab * .6).lerp(Color(1.0, .62, .38), clampf(ak * 2.0, 0, 1) * .55).lerp(Color(.16, .19, .34), clampf(ak * 2.0 - .8, 0, 1))
 	sokak_mat.albedo_color = dis
+	if zincir_q:
+		(zincir_q.material_override as StandardMaterial3D).albedo_color = dis
 	yer_mat[0].albedo_color = dis * .95
 	for o: Array in oto_mat:
 		(o[0] as StandardMaterial3D).albedo_color = (o[1] as Color) * dis
 	yer_mat[1].albedo_color = Color(.72, .70, .68) * dis
 	var g := Vector3(.40, .41, .42).lerp(Vector3(.42, .345, .27), ak)
-	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba)
+	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba * _kes)
 	ortam.ambient_light_color = Color(1, .94, .86).lerp(Color(1, .84, .66), ak)
-	ortam.ambient_light_energy = lerpf(.56, .46, ak) * lerpf(.6, 1.0, _lamba)
+	ortam.ambient_light_energy = lerpf(.56, .46, ak) * lerpf(.6, 1.0, _lamba) * lerpf(.55, 1.0, _kes)
 	gunes.light_energy = lerpf(.52, .36, ak)
 	gunes.light_color = Color(1, .94, .85).lerp(Color(1, .80, .58), ak)
 
@@ -458,7 +568,7 @@ func etiket_yaz() -> void:
 		if u == "":
 			continue
 		etiket_l[i * 2].text = Veri.URUN[u]["ad"]
-		etiket_l[i * 2 + 1].text = Veri.tl(Veri.URUN[u]["satis"])
+		etiket_l[i * 2 + 1].text = Veri.tl(Durum.satis(u))
 	etiket_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 

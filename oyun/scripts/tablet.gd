@@ -2,7 +2,7 @@ class_name Tablet
 extends CanvasLayer
 ## Dükkân tableti: sipariş, geliştirme, ürün çeşitleri, personel, veresiye defteri ve görevler.
 
-const SEKME := [["siparis", "Sipariş", "kamyon"], ["gelistir", "Geliştir", "yukselt"], ["urun", "Ürünler", "urun"], ["personel", "Personel", "kisi"], ["defter", "Veresiye", "defter"], ["gorev", "Görevler", "gorev"]]
+const SEKME := [["mahalle", "Mahalle", "rakip"], ["siparis", "Sipariş", "kamyon"], ["gelistir", "Geliştir", "yukselt"], ["urun", "Ürünler", "urun"], ["personel", "Personel", "kisi"], ["defter", "Veresiye", "defter"], ["gorev", "Görevler", "gorev"]]
 const ZEMIN := Color("fbf3e2")
 var main: Node
 var acik := false
@@ -88,7 +88,7 @@ func _kur() -> void:
 			_kay.scroll_vertical = 0
 			_doldur(), x[2])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.y = 98
+		b.custom_minimum_size.y = 86
 		b.name = "sek_" + x[0]
 		sv.add_child(b)
 		_sek[x[0]] = b
@@ -161,7 +161,7 @@ func _doldur() -> void:
 			(_sek[k] as Button).add_theme_stylebox_override(d, Arayuz.stil(c, 20, c.lightened(.15), 2, 16))
 	_para.text = Veri.tl(Durum.para)
 	var bas: Label = _kok.find_child("baslik", true, false)
-	bas.text = {"siparis": "Toptancı siparişi", "gelistir": "Dükkânı geliştir", "urun": "Yeni ürün çeşitleri", "personel": "Personel", "defter": "Veresiye defteri", "gorev": "Görevler"}[sekme]
+	bas.text = {"siparis": "Toptancı siparişi", "gelistir": "Dükkânı geliştir", "urun": "Yeni ürün çeşitleri", "personel": "Personel", "defter": "Veresiye defteri", "gorev": "Görevler", "mahalle": "Mahalle ve rakip"}[sekme]
 	match sekme:
 		"siparis":
 			_siparis()
@@ -175,6 +175,8 @@ func _doldur() -> void:
 			_defter()
 		"gorev":
 			_gorevler()
+		"mahalle":
+			_mahalle()
 	(_alt.get_parent() as Control).visible = _alt.get_child_count() > 0
 
 
@@ -355,6 +357,15 @@ func _al(k: String) -> void:
 
 # ---------- ürünler
 func _urunler() -> void:
+	_ic.add_child(Arayuz.yazi("Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar.", 23, Arayuz.GRI.darkened(.3), 600))
+	var fg := _izgara()
+	for u: String in Durum.urunler:
+		var f := Durum.fiyat_yuzde(u)
+		var h := _kart(fg, Gorsel.kucuk(u), Veri.URUN[u]["ad"], "Alış %s · Satış %s (%%%d)" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), f])
+		(h.find_child("alt", true, false) as Label).add_theme_color_override("font_color", Arayuz.YESIL if f < 100 else (Arayuz.KIRMIZI if f > 100 else Arayuz.GRI.darkened(.25)))
+		h.add_child(_dgm("–", 32, Color("6b4a34"), func() -> void: _fiyat(u, -5), "ucuz_" + u, 62))
+		h.add_child(_dgm("+", 32, Arayuz.YESIL, func() -> void: _fiyat(u, 5), "pahali_" + u, 62))
+	_ic.add_child(HSeparator.new())
 	_ic.add_child(Arayuz.yazi("%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir." % Durum.urunler.size(), 24, Arayuz.GRI.darkened(.3), 600))
 	var g := _izgara()
 	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u))
@@ -362,12 +373,76 @@ func _urunler() -> void:
 	for u: String in l:
 		var v: Dictionary = Veri.URUN[u]
 		var yer := Durum.bos_goz(u) >= 0
-		var h := _kart(g, Gorsel.kucuk(u), v["ad"], "Alış %s · Satış %s%s" % [Veri.tl(v["alis"]), Veri.tl(v["satis"]), "" if yer else "\nBoş göz yok: " + {"raf": "yeni raf al", "dolap": "dolap al", "ekmek": ""}[v["yer"]]], not yer)
+		var h := _kart(g, Gorsel.kucuk(u), v["ad"], "Alış %s · Satış %s%s" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), "" if yer else "\nBoş göz yok: " + {"raf": "yeni raf al", "dolap": "dolap al", "ekmek": ""}[v["yer"]]], not yer)
 		var b := _dgm(Veri.tl(v["lisans"]), 25, Arayuz.YESIL, func() -> void:
 			if main.urun_al(u):
 				_doldur(), "urun_" + u, 150)
 		b.disabled = not yer or Durum.para < int(v["lisans"])
 		h.add_child(b)
+
+
+func _fiyat(u: String, d: int) -> void:
+	Durum.fiyat[u] = clampi(Durum.fiyat_yuzde(u) + d, 80, 140)
+	if Durum.fiyat[u] == 100:
+		Durum.fiyat.erase(u)
+	main.dukkan.etiket_yaz()
+	var k := _kay.scroll_vertical
+	_doldur()
+	await get_tree().process_frame
+	if acik:
+		_kay.scroll_vertical = k
+
+
+# ---------- mahalle
+func _mahalle() -> void:
+	var z := Durum.zincir()
+	var bas: String = {"insaat": "Karşıdaki inşaat sürüyor. Ucuz Zincir 5. gün açılacak.", "acik": "Ucuz Zincir açık. Mahalle payını yüksek tut!", "kapali": "Ucuz Zincir kapandı. Mahalle senin!"}[z]
+	_ic.add_child(Arayuz.yazi(bas, 28, Arayuz.KIRMIZI, 800))
+	if z == "acik":
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		_ic.add_child(h)
+		h.add_child(Arayuz.yazi("Sen %%%d" % Durum.pay, 28, Arayuz.YESIL, 900))
+		var b := ProgressBar.new()
+		b.show_percentage = false
+		b.max_value = 100
+		b.value = Durum.pay
+		b.custom_minimum_size = Vector2(500, 34)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var a := StyleBoxFlat.new()
+		a.bg_color = Color("f0c419")
+		a.set_corner_radius_all(14)
+		var d := StyleBoxFlat.new()
+		d.bg_color = Arayuz.YESIL
+		d.set_corner_radius_all(14)
+		b.add_theme_stylebox_override("background", a)
+		b.add_theme_stylebox_override("fill", d)
+		h.add_child(b)
+		h.add_child(Arayuz.yazi("%%%d Zincir" % (100 - Durum.pay), 28, Color("c81e1e"), 900))
+		_ic.add_child(Arayuz.yazi("Payı artıran: üç yıldızlı gün, kaçmayan müşteri, yüksek itibar, uygun fiyat. Fiyat ortalaman: %%%d" % int(Durum.fiyat_endeksi()), 22, Arayuz.GRI.darkened(.3), 600))
+	if Durum.unvan != "":
+		_ic.add_child(Arayuz.yazi("Unvanın: " + Durum.unvan, 28, Color("b8860b"), 900))
+	var o: Olay = main.olay
+	var bg := o.senaryo(Durum.gun)
+	if not bg.is_empty():
+		_kart(_ic, load("res://tex/ik_olay.png"), "Bugün: " + str(bg["ad"]), bg["haber"], false, Arayuz.KIRMIZI)
+	var yr := o.yarin()
+	if not yr.is_empty():
+		_kart(_ic, load("res://tex/ik_olay.png"), "Yarın: " + str(yr["ad"]), yr["haber"], false, Color("e0701a"))
+	if o.son_mudur != "":
+		_kart(_ic, load("res://tex/ik_kisi.png"), "Müdür Kerem Bey dedi ki:", "“%s”" % o.son_mudur, false, Color("262b38"))
+	if not o.dugun.is_empty():
+		var t := ""
+		for u: String in o.dugun["liste"]:
+			t += "%s: %d (elde %d)   " % [Veri.URUN[u]["ad"], o.dugun["liste"][u], Durum.rafta(u) + int(Durum.depo.get(u, 0))]
+		var dk := _kart(_ic, load("res://tex/ik_gorev.png"), "Düğün siparişi · %s + 300 TL ikram" % Veri.tl(o.dugun_tutar()), t + ("\nGönderildi!" if o.dugun["bitti"] else ("\nYetişmedi." if o.dugun["iptal"] else "\n19:00'a kadar. Eksik varsa acil sipariş ver.")), o.dugun["bitti"] or o.dugun["iptal"], Arayuz.YESIL)
+		if not o.dugun["bitti"] and not o.dugun["iptal"]:
+			var b := _dgm("Hazırla, gönder", 25, Arayuz.YESIL, func() -> void:
+				if o.dugun_gonder():
+					_doldur(), "dugun", 240)
+			b.disabled = not o.dugun_hazir()
+			dk.add_child(b)
 
 
 # ---------- personel
@@ -437,6 +512,12 @@ func _gorevler() -> void:
 				_doldur(), "odul", 200)
 			b.disabled = not ok
 			h.add_child(b)
+	_ic.add_child(HSeparator.new())
+	_ic.add_child(Arayuz.yazi("Rozetler (%d / %d) · her biri %s" % [Durum.rozet.size(), Veri.ROZET.size(), Veri.tl(Veri.ROZET_ODUL)], 28, Arayuz.KIRMIZI, 800))
+	var g := _izgara()
+	for r: Array in Veri.ROZET:
+		var var_ := Durum.rozet.has(r[0])
+		_kart(g, load("res://tex/ik_%s.png" % ("rozet" if var_ else "kilit")), r[1], r[2] + (" · %d. gün" % Durum.rozet[r[0]] if var_ else ""), not var_, Color("d4a017"))
 	await get_tree().process_frame
 	if acik and sekme == "gorev":
 		_kay.scroll_vertical = maxi(0, Durum.gorev - 1) * 130

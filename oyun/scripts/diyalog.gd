@@ -63,6 +63,24 @@ static func sec(k: String, l: Array) -> String:
 
 static func selam(m: Musteri, h: float) -> String:
 	var r := randf()
+	if m.ozel == "mudur":
+		return m.main.olay.mudur_sozu()
+	if m.ozel_soz != "":
+		return m.ozel_soz
+	var o: Olay = m.main.olay
+	if o.bugun == "bayram" and m.tip.get("cocuk", false):
+		return sec("bayram", BAYRAM)
+	for u: String in m.sepet:
+		if Durum.fiyat_yuzde(u) >= 115 and r < .5:
+			return sec("pahali", PAHALI) % Veri.URUN[u]["ad"]
+	var yr := o.yarin()
+	if not yr.is_empty() and YARIN.has(yr["id"]) and h > 14.0 and r < .3:
+		return sec("yarin_" + yr["id"], YARIN[yr["id"]])
+	if o.zincir_acik() and r < .16:
+		return sec("dz_iyi", DEDIKODU_ZINCIR_IYI) if Durum.pay >= 50 else sec("dz_kotu", DEDIKODU_ZINCIR_KOTU)
+	if r > .9:
+		return sec("dedikodu", DEDIKODU)
+	r = randf()
 	if m.hergunku and r < .45:
 		return sec("hep", HEP)
 	if not Durum.gorulen.get("yeni", "").is_empty() and r < .8:
@@ -87,3 +105,29 @@ static func selam(m: Musteri, h: float) -> String:
 		if h > 18.5 and r < .75:
 			return sec("aksam", AKSAM)
 	return sec(m.tip["model"], SELAM[m.tip["model"]])
+
+const MUDUR_ILK := ["Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.", "Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin."]
+const MUDUR_ONDE := ["Müşteriniz artmış… şanstır, geçer.", "Genel müdürlük sizi soruyor, rahatsız oldular.", "Bu veresiye işi ne kadar sürer acaba?", "Fiyatlarınız fena değil, kimden alıyorsunuz?", "Bizim kasada kuyruk yok, sizde de yokmuş. İlginç."]
+const MUDUR_GERIDE := ["Bizde kasiyer üç saniyede okutuyor, sizde?", "Hâlâ veresiye mi? Yıl 2026, kardeşim.", "Bizim kampanyayı gördünüz mü? Yarı fiyatına!", "Bu dükkân müze olur, müze.", "Mahalleli artık bize alıştı, üzülmeyin."]
+const MUDUR_ESIT := ["Çekişmeli gidiyor, değil mi?", "Bir gün bize satarsınız bu dükkânı, görürsünüz.", "Rekabet iyidir… bizim için.", "Şu ekmekten bir tane alayım, bizimki bitti."]
+const DEDE := ["Tezgâh hâlâ sağlam, bilerek yaptırmıştım.", "Müşteriye önce selam, sonra hesap.", "Bak şu rafa, benim zamanımda burası boştu.", "Çayın demi iyi olmuş evlat.", "Karşıdaki zincir mi? Bizim gibi gönül satamazlar.", "Defter tutmak güven işidir, unutma.", "Fatma'nın annesi de buradan alırdı ekmeği.", "Hesabı doğru tut, gerisi gelir.", "Yorulmadın ya? Ben otuz yıl ayakta durdum burada."]
+const DOSTLAR := ["Halil Abi! Ne zamandır görmedim seni!", "Ooo Halil Usta, dükkâna döndün mü yoksa?", "Halil Abi, torunun maşallah, aslan gibi çalışıyor."]
+const DEDE_USTA := ["Bugün seni izledim evlat. Artık sen de bir usta bakkalsın.", "Elin hızlı, hesabın doğru. Gururlandım."]
+const DEDE_TEKRAR := ["Bugün biraz telaşlıydın, olsun. Yine gelirim, bakarız.", "Acele işe şeytan karışır. Bir dahakine daha dikkatli ol."]
+const DEDIKODU_ZINCIR_IYI := ["Karşıdaki zincirin ekmeği bayatmış, duydun mu?", "Zincirde kasiyer kimseyi tanımıyor, sen öyle değilsin.", "Komşular hep seni konuşuyor, iyi şeyler.", "Zincirin müdürü sinirli sinirli dolaşıyor."]
+const DEDIKODU_ZINCIR_KOTU := ["Zincirin indirimleri çok cazip, ne yalan söyleyeyim.", "Herkes karşıya gidiyor, sen de bir şeyler yap.", "Zincir bütün mahalleye broşür attı.", "Senin fiyatlar biraz yüksek geldi bana."]
+const DEDIKODU := ["Hasan Usta'nın oğlu askerden döndü.", "Muhtar yine kaldırım derdinde.", "Eczacı kızın nişanı varmış.", "Köşedeki kedi doğurmuş, beş yavru!", "Bekçi Hamdi emekli oluyormuş diyorlar.", "Fatma Teyze'nin torunu evlenecekmiş, düğünü büyük olacak.", "Okulun önüne kasis yapacaklarmış."]
+const YARIN := {
+	"mac": ["Yarın akşam derbi var, çekirdeği bol tut!", "Yarın maç var, mahalle sende toplanır."],
+	"zabita": ["Zabıta yarın denetime çıkacakmış.", "Belediye yarın dükkânları gezecek diyorlar."],
+	"bayram": ["Bayram yaklaştı, şekerler hazır mı?", "Yarın bayram, çocuklar harçlıkla gelir."],
+	"elektrik": ["Yarın elektrik kesilecekmiş, duydun mu?"],
+	"kar": ["Hava kar kokuyor, yarın yollar kapanabilir."],
+	"zam": ["Toptancıda zam söylentisi var."],
+	"dugun": ["Düğün hazırlıkları başladı, büyük sipariş gelecek."],
+	"dede": ["Halil Dede yarın uğrayacakmış!"],
+}
+const BAYRAM := ["Bayramınız mübarek olsun!", "İyi bayramlar amca!", "Harçlığımı aldım, şeker alacağım!"]
+const PAHALI := ["%s pahalanmış biraz.", "%s karşıda daha ucuz ama neyse.", "Bu %s fiyatı ne böyle?"]
+const ZABITA_IYI := "Raflar dolu, dükkân temiz. Tebrikler, böyle devam."
+const ZABITA_KOTU := "Boş raflar var, etiketsiz gözler var. Ceza yazmak zorundayım."

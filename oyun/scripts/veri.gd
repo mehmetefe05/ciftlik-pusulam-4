@@ -172,7 +172,7 @@ static func koli(u: String) -> int:
 
 
 static func koli_fiyat(u: String, acil: bool) -> int:
-	var f: int = URUN[u]["alis"] * koli(u)
+	var f: int = Durum.alis(u) * koli(u)
 	return f * ACIL_ORAN / 100 if acil else f
 
 
@@ -203,3 +203,51 @@ static func bozdur(tutar: int, en_buyuk: int = 20000) -> Array[int]:
 			l.append(p)
 			tutar -= p
 	return l
+
+
+## Hikâye: her 5 günde bir senaryo. 50'den sonra tekrar eden olaylar karışık gelir.
+const SENARYO := {
+	1: {"id": "insaat", "ad": "Karşıda inşaat", "haber": "Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor."},
+	5: {"id": "acilis", "ad": "Ucuz Zincir açıldı", "haber": "Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir."},
+	10: {"id": "mac", "ad": "Derbi günü", "haber": "Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır."},
+	13: {"id": "brosur", "ad": "Zincirin broşürü", "haber": "Ucuz Zincir bütün mahalleye indirim broşürü dağıttı."},
+	15: {"id": "zabita", "ad": "Zabıta denetimi", "haber": "Belediye bugün dükkânları denetleyecek. Rafların dolu olsun!"},
+	20: {"id": "dede", "ad": "Dede ziyareti", "haber": "Halil Dede bugün dükkâna uğrayacak! Onu mahcup etme."},
+	25: {"id": "bayram", "ad": "Bayram", "haber": "Bayram geldi! Şeker, çikolata ve kolonya çok satılır, çocuklar harçlıkla gelir."},
+	27: {"id": "indirim", "ad": "Zincirin indirim haftası", "haber": "Ucuz Zincir üç günlük indirim haftası başlattı."},
+	30: {"id": "elektrik", "ad": "Elektrik kesintisi", "haber": "Bugün öğleden sonra mahallede planlı elektrik kesintisi var."},
+	35: {"id": "kar", "ad": "Kar yağdı", "haber": "Gece lapa lapa kar yağdı. Kimse çarşıya inemez, herkes sana gelecek!"},
+	40: {"id": "zam", "ad": "Zam haberi", "haber": "Toptancı yarından itibaren her şeye %10 zam yapıyor. Bugün stok yapmanın tam zamanı."},
+	42: {"id": "kart", "ad": "Zincirin müşteri kartı", "haber": "Ucuz Zincir puan kartı çıkardı, mahalleli kart kapmaya gidiyor."},
+	45: {"id": "dugun", "ad": "Mahalle düğünü", "haber": "Fatma Teyze'nin torunu evleniyor! Düğün için büyük bir sipariş gelecek."},
+	50: {"id": "final", "ad": "Son gün", "haber": "Ucuz Zincir'in önüne kamyonlar yanaşmış. Bir şeyler oluyor…"},
+}
+const TEKRAR := ["mac", "zabita", "bayram", "elektrik", "kar", "dugun"]
+const MUDUR_GUN := [5, 8, 12, 17, 22, 28, 33, 38, 43, 48]
+const ROZET := [
+	["siftah", "Siftah", "İlk satışını yaptın"],
+	["m100", "Mahallenin bakkalı", "100 müşteriye hizmet"],
+	["m500", "Herkes seni tanıyor", "500 müşteriye hizmet"],
+	["m1000", "Mahalle efsanesi", "1000 müşteriye hizmet"],
+	["e100", "Fırının dostu", "100 ekmek sattın"],
+	["e500", "Ekmek teknesi", "500 ekmek sattın"],
+	["k25", "Kartlı devir", "25 kartlı ödeme"],
+	["v10", "Defter tutan", "10 kez deftere yazdın"],
+	["o5", "Alacak tahsil", "5 veresiye borcu ödendi"],
+	["a5", "Acil kurye", "5 acil sipariş verdin"],
+	["s10", "Düzenli toptancı", "10 sipariş verdin"],
+	["h3", "Hatasız kasa", "3 gün hiç hata yapmadın"],
+	["y3", "Üç yıldız", "Bir günü üç yıldızla bitirdin"],
+	["y10", "Yıldızlar ustası", "10 günü üç yıldızla bitirdin"],
+	["c20", "Zengin raflar", "20 çeşit ürün"],
+	["usta", "Usta Bakkal", "Dedenin sınavını geçtin"],
+	["zabita", "Temiz dükkân", "Zabıta denetiminden alnının akıyla çıktın"],
+	["mac", "Derbi gecesi", "Maç günü hedefini tuttun"],
+	["bayram", "Bayram şekeri", "Bayramda hedefini tuttun"],
+	["elektrik", "Karanlıkta kasa", "Elektrik kesintisinde kimseyi kaçırmadın"],
+	["kar", "Kar kahramanı", "Karlı günde kimseyi kaçırmadın"],
+	["dugun", "Düğün bizden", "Düğün siparişini yetiştirdin"],
+	["ekip", "Ekip kuruldu", "Üç çalışanın da işe başladı"],
+	["pay70", "Mahallenin gözdesi", "Mahalle payın %70'i geçti"],
+]
+const ROZET_ODUL := 5000

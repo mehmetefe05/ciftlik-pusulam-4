@@ -286,11 +286,11 @@ func kalan() -> int:
 
 func _okut(e: Dictionary) -> void:
 	e["okundu"] = true
-	toplam += int(Veri.URUN[e["u"]]["satis"])
+	toplam += Durum.satis(e["u"])
 	Ses.cal("bip")
 	lazer.albedo_color = Color(2.2, 1.2, .9)
 	create_tween().tween_property(lazer, "albedo_color", Color(1, .12, .08), .25)
-	main.arayuz.ucan(Veri.tl(Veri.URUN[e["u"]]["satis"]), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
+	main.arayuz.ucan(Veri.tl(Durum.satis(e["u"])), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
 	ekran_yaz()
 	main.okutuldu(e["u"])
 	_bant_hiz = .7
@@ -400,7 +400,7 @@ func defter_cevap(yaz: bool) -> void:
 
 
 func _odeme_sec() -> void:
-	if m.kartla and Durum.var_mi("pos"):
+	if m.kartla and Durum.var_mi("pos") and not main.olay.elektrik_yok():
 		_kart_basla()
 		return
 	if m.kartla:
