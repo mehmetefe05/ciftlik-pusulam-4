@@ -81,7 +81,9 @@ def kaydet(o, ad, m):
     bpy.ops.export_scene.gltf(filepath=f'{OUT}/{ad}.glb', export_format='GLB', export_image_format='NONE', export_apply=True, export_yup=True, export_animations=False)
 def P(h,w,d,nokta,e=2.0):
     return [(y*h, rx*w/2, rx*d/2, e, 1-vv) for y,rx,vv in nokta]
+SADECE=set(os.environ.get('SADECE','').split(',')) - {''}
 for k,u in U.items():
+    if SADECE and k not in SADECE: continue
     yeni(); tip=u['tip']; w,h,d=u['b']; tex=f'{ET}/{k}.png'
     if tip=='kutu': o=kutu(k,u['b'],UV[k])
     elif tip=='poset': o=poset(k,u['b'],UV[k])

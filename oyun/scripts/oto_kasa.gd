@@ -15,10 +15,24 @@ var hal := "bos"           # bos, gel, okut, ode
 var t := 0.0
 var toplam := 0
 var kol := 0.0
+## Markette ek şeritler: aynı kasa, başka x; gel ve kasiyeri ayrı
+var ox := 0.0
+var gel := ""
+var per := ""
 
 
 func aktif() -> bool:
+	if gel != "":
+		return Durum.var_mi(gel) and Durum.personel.has(per)
 	return Durum.var_mi("ekkasa") and Durum.personel.has("kasiyer")
+
+
+func servis() -> Vector3:
+	return SERVIS + Vector3(ox, 0, 0)
+
+
+func boy() -> int:
+	return sira.size() + (1 if m else 0)
 
 
 func ekle(mu: Musteri) -> void:
@@ -29,7 +43,7 @@ func ekle(mu: Musteri) -> void:
 func _diz() -> void:
 	for i in sira.size():
 		var a := Durum.var_mi("araba")
-		var y: Array[Vector3] = [(SIRA_A if a else SIRA)[mini(i, 1)] + Vector3(0, 0, -(1.2 if a else .5) * maxi(0, i - 1))]
+		var y: Array[Vector3] = [(SIRA_A if a else SIRA)[mini(i, 1)] + Vector3(ox, 0, -(1.2 if a else .5) * maxi(0, i - 1))]
 		sira[i].git(y)
 
 
@@ -46,7 +60,7 @@ func isle(d: float) -> void:
 		if not sira.is_empty() and aktif():
 			m = sira.pop_front()
 			m.hal = "kasa"
-			var y: Array[Vector3] = [SERVIS]
+			var y: Array[Vector3] = [servis()]
 			m.git(y)
 			_diz()
 			hal = "gel"
@@ -61,7 +75,7 @@ func isle(d: float) -> void:
 			toplam = 0
 			for i in m.sepet.size():
 				var g := Gorsel.urun(m.sepet[i])
-				g.position = Vector3(-3.5 + (i % 4) * .17, MASA_Y, -.15 + (i / 4) * .18)
+				g.position = Vector3(-3.5 + ox + (i % 4) * .17, MASA_Y, -.15 + (i / 4) * .18)
 				g.scale = Vector3.ONE * .85
 				add_child(g)
 				esya.append(g)
@@ -71,7 +85,7 @@ func isle(d: float) -> void:
 	t -= d
 	if t > 0.0:
 		return
-	var ara := (2.3 - .36 * Durum.seviye("kasiyer")) * (2.0 if main.olay.elektrik_yok() else 1.0)
+	var ara := (2.3 - .36 * Durum.seviye(per if per != "" else "kasiyer")) * (2.0 if main.olay.elektrik_yok() else 1.0)
 	if hal == "okut":
 		for i in esya.size():
 			var g := esya[i]
@@ -82,7 +96,7 @@ func isle(d: float) -> void:
 			toplam += int(round(Durum.satis(u) * float(m.kilo.get(u, 1)) * (.92 if Gorsel.kg(u) else 1.0) / 25.0)) * 25 if Gorsel.kg(u) else Durum.satis(u)
 			kol = .45
 			Ses.cal("bip", 1.1)
-			create_tween().tween_property(g, "position", Vector3(-2.75 + (i % 3) * .08, MASA_Y, .2 + (i / 3) * .06), .25)
+			create_tween().tween_property(g, "position", Vector3(-2.75 + ox + (i % 3) * .08, MASA_Y, .2 + (i / 3) * .06), .25)
 			t = ara
 			return
 		hal = "ode"

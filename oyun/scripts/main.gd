@@ -8,6 +8,7 @@ var arayuz: Arayuz
 var tablet: Tablet
 var olay: Olay
 var kasa2: OtoKasa
+var oto_kasalar: Array[OtoKasa] = []
 var hal := "menu"          # menu, hazirlik, acik, kapaniyor, bitti, gece
 var hiz := 1.0             # tablet açıkken dünya yavaşlar
 var calisan := {}          # ad -> Personel düğümü
@@ -62,6 +63,16 @@ func _ready() -> void:
 	kasa2 = OtoKasa.new()
 	kasa2.main = self
 	add_child(kasa2)
+	oto_kasalar = [kasa2]
+	if Durum.mekan == "market":
+		for k: Array in Dukkan.KASA_SERIT:
+			var o := OtoKasa.new()
+			o.main = self
+			o.ox = float(k[1]) + 3.0
+			o.gel = k[0]
+			o.per = "kasiyer" + str(k[0]).substr(4)
+			add_child(o)
+			oto_kasalar.append(o)
 	grafik()
 	_gunluk_sifir()
 	if devam:
@@ -308,7 +319,8 @@ func gun_sonu() -> void:
 	for m: Musteri in musteriler.duplicate():
 		if m is Personel:
 			musteri_gitti(m)
-	kasa2.sifirla()
+	for o: OtoKasa in oto_kasalar:
+		o.sifirla()
 	dukkan.park_sifirla()
 	# yoldaki acil sipariş kapanışta teslim edilir
 	for a: Dictionary in acil:
@@ -742,7 +754,8 @@ func _process(delta: float) -> void:
 		for m: Musteri in musteriler.duplicate():
 			m.ilerle(d)
 		_sira_isle(d)
-		kasa2.isle(d)
+		for o: OtoKasa in oto_kasalar:
+			o.isle(d)
 		olay.isle(d, saat())
 		if hal == "kapaniyor" and _musteri_sayisi() == 0 and kasa.hal == "bos":
 			gun_sonu()
@@ -917,8 +930,24 @@ func _urun_sec(t: Dictionary, var_olan: Array) -> String:
 
 func siraya_gir(m: Musteri) -> void:
 	# iki kasa varsa kısa sıraya geçer
-	if kasa2.aktif() and kasa2.sira.size() + (1 if kasa2.m else 0) < sira.size() + (1 if kasadaki else 0):
-		kasa2.ekle(m)
+	# kasa önü standı: sırada beklerken bir şey daha alır
+	if Durum.var_mi("kasa_onu") and Dukkan.market() and rng.randf() < .4:
+		var al: Array = ["sakiz", "cikolata", "gofret", "pil"].filter(func(u: String) -> bool: return Durum.urunler.has(u) and Durum.rafta(u) > 0)
+		if not al.is_empty():
+			var u: String = al[rng.randi() % al.size()]
+			var i := Durum.yuva_bul(u)
+			Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) - 1
+			dukkan.yuva_say(i)
+			m.sepet.append(u)
+	# birden çok kasa varsa en kısa sıraya geçer
+	var en: OtoKasa = null
+	var eb := sira.size() + (1 if kasadaki else 0)
+	for o: OtoKasa in oto_kasalar:
+		if o.aktif() and o.boy() < eb:
+			en = o
+			eb = o.boy()
+	if en:
+		en.ekle(m)
 		return
 	sira.append(m)
 	_sira_diz()

@@ -207,15 +207,18 @@ func oda_kur() -> void:
 		Gorsel.yuzey(Vector2(.62, .83), Vector3(3.62, 1.62, z + .015), Gorsel.resim("afis1", .7), kabuk)
 		Gorsel.yuzey(Vector2(.54, .72), Vector3(1.52, 1.50, z + .015), Gorsel.resim("afis2", .7), kabuk)
 		# köşelerde: raflara ve araba yerine değmez
-		var kx := 9.4 if market() else 3.6
-		for p: Vector3 in [Vector3(-kx, 0, z + .36), Vector3(kx, 0, z + .42)]:
+		var kl := [Vector3(-3.6, 0, z + .36), Vector3(3.6, 0, z + .42)]
+		if market():
+			kl = [Vector3(7.1, 0, 1.95), Vector3(-9.35, 0, -14.6), Vector3(9.35, 0, -14.6)]
+		for p: Vector3 in kl:
 			var f := Gorsel.esya("bitki")
 			f.position = p
 			f.scale = Vector3.ONE * (1.0 if p.x < 0 else .8)
 			kabuk.add_child(f)
 	for q in 2:
 		for k in 2:
-			Gorsel.yuzey(Vector2(.27, .34), Vector3(.54 + k * .31, .46 + q * .32, z + .51 - q * .12), Gorsel.resim("gazete", .8), kabuk, Vector3(-14, 0, 0))
+			if not market():
+				Gorsel.yuzey(Vector2(.27, .34), Vector3(.54 + k * .31, .46 + q * .32, z + .51 - q * .12), Gorsel.resim("gazete", .8), kabuk, Vector3(-14, 0, 0))
 	# dedenin fotoğrafı kapının yanındaki duvarda
 	Gorsel.yuzey(Vector2(.34, .43), Vector3(1.52, 2.14, z + .02), Gorsel.resim("foto_dede", .5), kabuk)
 	var cam_m := StandardMaterial3D.new()
@@ -229,6 +232,11 @@ func oda_kur() -> void:
 		Gorsel.yuzey(Vector2(4.7, 2.1), Vector3(-1.15, 1.48, z - .07), cam_m, kabuk)
 	if sokak_n:
 		sokak_n.position.z = z + 6.0
+		sokak_n.rotation.y = 0.0
+		if market():
+			# vitrin kasaların arkasında: sokak o tarafta
+			sokak_n.position.z = -3.6
+			sokak_n.rotation.y = PI
 	zincir_kur()
 	esya_kur()
 	saat(_saat)
@@ -407,7 +415,7 @@ func esya_kur() -> void:
 	# Pamuk: kapının yanında kıvrılmış beyaz kedi (akşam seçimiyle gelir)
 	if Durum.olay.get("kedi", false):
 		var k := Node3D.new()
-		k.position = Vector3(1.75, 0, Durum.on_z() + .55)
+		k.position = Vector3(1.75, 0, Durum.on_z() + .55) if not market() else Vector3(7.0, 0, 1.2)
 		k.rotation_degrees.y = 35
 		var km := Gorsel.duz(Color(.95, .94, .9), .8)
 		for x: Array in [[Vector3(0, .09, 0), Vector3(.30, .17, .19)], [Vector3(.15, .15, .04), Vector3(.13, .12, .12)]]:
@@ -439,25 +447,13 @@ func esya_kur() -> void:
 	rozet_kur()
 	# ek kasa: tezgâhın sol ucunda küçük tezgâh
 	if Durum.var_mi("ekkasa"):
-		var fy := Gorsel.resim("fayans", .3)
-		Gorsel.kutu(Vector3(1.55, .88, .98), Vector3(-3.0, .44, .01), fy, sabit_n)
-		Gorsel.kutu(Vector3(1.65, .06, 1.16), Vector3(-3.0, .90, .03), Gorsel.duz(Color(.93, .92, .9), .25), sabit_n)
-		Gorsel.kutu(Vector3(.9, .01, .5), Vector3(-3.15, .935, -.05), Gorsel.duz(Color(.15, .155, .17), .7), sabit_n)
-		var yk := Gorsel.esya("yazarkasa")
-		yk.position = Vector3(-2.45, .93, .05)
-		yk.rotation_degrees.y = 12
-		sabit_n.add_child(yk)
-		var k2 := Label3D.new()
-		k2.text = "KASA 2"
-		k2.font = Arayuz.font(900)
-		k2.font_size = 48
-		k2.pixel_size = .002
-		k2.modulate = Color("ffe9b0")
-		k2.outline_modulate = Color("8c1812")
-		k2.outline_size = 14
-		k2.position = Vector3(-3.0, 1.9, -.3)
-		k2.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		sabit_n.add_child(k2)
+		_serit_kur(-3.0, "KASA 2")
+	if market():
+		for i in KASA_SERIT.size():
+			if Durum.var_mi(KASA_SERIT[i][0]):
+				_serit_kur(float(KASA_SERIT[i][1]), "KASA %d" % (i + 3))
+		if Durum.var_mi("kasa_onu"):
+			_kasa_onu()
 	if Durum.var_mi("klima"):
 		var k := Node3D.new()
 		k.position = Vector3(-9.61, 2.7, -2.0) if market() else Vector3(-3.86, 2.55, -1.15)
@@ -469,13 +465,13 @@ func esya_kur() -> void:
 	if Durum.var_mi("jenerator"):
 		var j := Node3D.new()
 		# dışarıda, vitrinin sağında (gürültü içeri girmesin)
-		j.position = Vector3(3.3, 0, Durum.on_z() - .6)
+		j.position = Vector3(3.3, 0, Durum.on_z() - .6) if not market() else Vector3(-8.5, 0, 3.2)
 		j.rotation_degrees.y = 90
 		Gorsel.kutu(Vector3(.55, .5, .8), Vector3(0, .25, 0), Gorsel.duz(Color(.95, .72, .12), .4), j)
 		Gorsel.kutu(Vector3(.5, .1, .5), Vector3(0, .55, 0), Gorsel.duz(Color(.2, .2, .22), .5), j)
 		Gorsel.kutu(Vector3(.04, .22, .04), Vector3(.15, .7, -.25), Gorsel.duz(Color(.3, .3, .32), .3, .6), j)
 		sabit_n.add_child(j)
-	if Durum.var_mi("neon"):
+	if Durum.var_mi("neon") and not market():
 		var n := Node3D.new()
 		n.position = Vector3(2.75, 2.88, Durum.on_z() + .04)
 		Gorsel.kutu(Vector3(1.35, .40, .04), Vector3.ZERO, Gorsel.duz(Color(.08, .07, .1), .5), n)
@@ -709,7 +705,7 @@ func yerleri_yenile() -> void:
 		var bb := Veri.birim(i)
 		var on := .075 if bb["yer"] == "dolap" and i - Veri.birim_bas(bb["ad"]) < 4 else .05
 		if bb["yer"] == "manav":
-			etiket_q[i].transform = Transform3D(Basis.IDENTITY, t.origin + Vector3(0, -.12, .245))
+			etiket_q[i].transform = Transform3D(t.basis, t.origin + t.basis * Vector3(0, -.12, .245))
 		elif bb["yer"] == "dondurucu":
 			etiket_q[i].transform = Transform3D(t.basis, t.origin + t.basis.z * .33 + Vector3(0, -.035, 0))
 		else:
@@ -720,10 +716,14 @@ func yerleri_yenile() -> void:
 	if tabela.size() > Veri.birimler().size() - 1:
 		tabela[Veri.birimler().size() - 1].visible = false   # manav2 aynı tabelayı kullanır
 	if tabela.size() > mi:
-		tabela[mi].position = Vector3(-.75, .92, Durum.on_z() + .30)
+		tabela[mi].transform = Transform3D(Basis.IDENTITY, Vector3(-.75, .92, Durum.on_z() + .30))
+		if market():
+			tabela[mi].transform = birim_t(_birim_bul("manav")) * tabela[mi].transform
 	if araba.has("manav"):
 		# sol düğmelerin altında kalmasın: görüşün ortasında, biraz küçük
 		araba["manav"].position = Vector3(-.52, 0, Durum.on_z() + 1.55)
+		if market():
+			araba["manav"].transform = _market_araba("manav")
 		araba["manav"].scale = Vector3.ONE * .78
 	if manav_n:
 		manav_n.queue_free()
@@ -768,6 +768,8 @@ func yerleri_yenile() -> void:
 		# tezgâh ve üç sandık
 		manav_n = Node3D.new()
 		add_child(manav_n)
+		if market():
+			manav_n.transform = birim_t(_birim_bul("manav"))
 		var z := Durum.on_z() + .62
 		var ah := Gorsel.resim("ahsap", .7)
 		Gorsel.kutu(Vector3(2.25, .05, .62), Vector3(-.75, .55, z), ah, manav_n)
@@ -922,7 +924,7 @@ func _kam(ad: String) -> String:
 
 func _kamera_t(ad: String) -> Transform3D:
 	ad = _kam(ad)
-	if market() and not KAMERA.has(ad) or (market() and ad == "dondurucu"):
+	if market() and (not KAMERA.has(ad) or ad in ["dondurucu", "manav"]):
 		return _market_kamera(ad)
 	if ad == "manav":
 		var z := Durum.on_z()
@@ -972,6 +974,8 @@ var park_kullan := 0
 
 
 static func park_yeri() -> Vector3:
+	if Durum.mekan == "market":
+		return Vector3(8.6, 0, -.1)
 	return Vector3(2.32, 0, Durum.on_z() + 1.0)
 
 
@@ -986,6 +990,9 @@ func park_kur() -> void:
 		var a := Musteri.araba_model()
 		a.position = Vector3(3.42 - i * .15, 0, Durum.on_z() + 1.0)
 		a.rotation_degrees.y = 90
+		if market():
+			a.position = Vector3(9.3, 0, 1.25 - i * .15)
+			a.rotation_degrees.y = 180
 		park_n.add_child(a)
 	_park_goster()
 
@@ -1016,10 +1023,10 @@ func park_sifirla() -> void:
 
 # ---------- Halil Market (büyük market)
 ## Bakkaldaki birimin yeri ve baktığı yön: markette bunlar taşınıp döndürülür
-const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.83)}
-const KANON_YON := {"raf": 1, "dolap": -1, "ekmek": -1, "dondurucu": -1}
-const MARKET_GOR := ["sol1", "sol2", "a1", "a2", "b1", "b2", "soguk1", "soguk2", "firin", "dondurucu", "manav"]
-const MARKET_AD := {"sol1": "Raflar 1", "sol2": "Raflar 2", "a1": "Koridor A1", "a2": "Koridor A2", "b1": "Koridor B1", "b2": "Koridor B2", "soguk1": "Soğuk reyon", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
+const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.83), "manav": Vector3(-.75, 0, 0)}
+const KANON_YUZ := {"raf": Vector3(1, 0, 0), "dolap": Vector3(-1, 0, 0), "ekmek": Vector3(-1, 0, 0), "dondurucu": Vector3(-1, 0, 0), "manav": Vector3(0, 0, 1)}
+const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "soguk1", "soguk2", "firin", "dondurucu"]
+const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Ev", "b2": "Kırtasiye", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
 
 
 static func market() -> bool:
@@ -1037,27 +1044,40 @@ func _birim_bul(ad: String) -> Dictionary:
 	return {}
 
 
-## Bakkal çerçevesinden markete: önce kanon yerine göre, sonra döndür ve taşı
+## Birimin yüzünün baktığı yön (markette: yon = x yönü, yz = z yönü)
+static func yuz(b: Dictionary) -> Vector3:
+	if b.has("yz"):
+		return Vector3(0, 0, float(b["yz"]))
+	return Vector3(float(b.get("yon", 1)), 0, 0)
+
+
+static func _kanon(yer: String) -> Vector3:
+	return Vector3(-.75, 0, Durum.on_z() + .62) if yer == "manav" else KANON[yer]
+
+
+## Bakkal çerçevesinden markete: kanon yerine göre döndür ve taşı
 static func birim_t(b: Dictionary) -> Transform3D:
 	if b.is_empty() or not b.has("x"):
 		return Transform3D.IDENTITY
-	var a := 0.0 if int(b["yon"]) == int(KANON_YON[b["yer"]]) else PI
-	return Transform3D(Basis(Vector3.UP, a), Vector3(b["x"], 0, b["zc"])) * Transform3D(Basis.IDENTITY, -KANON[b["yer"]])
+	var k: Vector3 = KANON_YUZ[b["yer"]]
+	var h := yuz(b)
+	var a := atan2(-h.z, h.x) - atan2(-k.z, k.x)
+	return Transform3D(Basis(Vector3.UP, a), Vector3(b["x"], 0, b["zc"])) * Transform3D(Basis.IDENTITY, -_kanon(b["yer"]))
 
 
 ## Bir reyonun (görünümün) açık birimleri: orta nokta, yön, tür
 func gor_bilgi(g: String) -> Dictionary:
 	var t := Vector3.ZERO
 	var n := 0
-	var yon := 1
+	var f := Vector3.RIGHT
 	var tip := ""
 	for b: Dictionary in Veri.birimler():
-		if b["gor"] == g and b.has("x"):
+		if b["gor"] == g and b.has("x") and b["ad"] != "manav2":
 			t += Vector3(b["x"], 0, b["zc"])
 			n += 1
-			yon = int(b["yon"])
+			f = yuz(b)
 			tip = b["yer"]
-	return {"merkez": t / maxi(1, n), "yon": yon, "tip": tip, "var": n > 0}
+	return {"merkez": t / maxi(1, n), "yuz": f, "tip": tip, "var": n > 0}
 
 
 func gor_acik(g: String) -> bool:
@@ -1071,8 +1091,11 @@ func _market_kamera(g: String) -> Transform3D:
 	var bi := gor_bilgi(g)
 	if g == "dondurucu":
 		return birim_t(_birim_bul("dondurucu")) * Transform3D(Basis.IDENTITY, Vector3(1.72, 1.52, DONDUR.z)).looking_at(Vector3(3.6, .95, DONDUR.z))
+	if g == "manav":
+		var z := Durum.on_z()
+		return birim_t(_birim_bul("manav")) * Transform3D(Basis.IDENTITY, Vector3(-.85, 1.85, z + 3.0)).looking_at(Vector3(-.75, .5, z + .6))
 	var m: Vector3 = bi["merkez"]
-	var n := Vector3(float(bi["yon"]), 0, 0)
+	var n: Vector3 = bi["yuz"]
 	var d: float = {"raf": 3.55, "dolap": 3.5, "ekmek": 2.6}.get(bi["tip"], 3.2)
 	return Transform3D(Basis.IDENTITY, m + n * d + Vector3(0, 2.05, 0)).looking_at(m + Vector3(0, .86, 0) + n * .2)
 
@@ -1089,22 +1112,29 @@ func _kf(ad: String) -> float:
 func _market_araba(g: String) -> Transform3D:
 	if g == "dondurucu":
 		return birim_t(_birim_bul("dondurucu")) * Transform3D(Basis(Vector3.UP, -PI / 2), ARABA["dondurucu"])
+	if g == "manav":
+		return birim_t(_birim_bul("manav")) * Transform3D(Basis.IDENTITY, Vector3(-.52, 0, Durum.on_z() + 1.55)).scaled_local(Vector3.ONE * .78)
 	var bi := gor_bilgi(g)
-	var yon := float(bi["yon"])
-	return Transform3D(Basis(Vector3.UP, yon * PI / 2), (bi["merkez"] as Vector3) + Vector3(yon * 1.7, 0, 0))
+	var n: Vector3 = bi["yuz"]
+	return Transform3D(Basis(Vector3.UP, atan2(n.x, n.z)), (bi["merkez"] as Vector3) + n * 1.7)
 
 
 ## Rafa dizerken ürünün kaydığı düzlem
 func dizme_duzlem(g: String) -> Plane:
-	if g == "manav":
-		return Plane(Vector3.BACK, Durum.on_z() + 1.15)
 	if not market():
+		if g == "manav":
+			return Plane(Vector3.BACK, Durum.on_z() + 1.15)
 		return Plane(Vector3.RIGHT, -2.35 if g.begins_with("raf") else (2.85 if g == "dondurucu" else 2.30))
+	if g == "manav":
+		var tm := birim_t(_birim_bul("manav"))
+		return tm * Plane(Vector3.BACK, Durum.on_z() + 1.15)
 	if g == "dondurucu":
 		var b := _birim_bul("dondurucu")
-		return Plane(Vector3.RIGHT, float(b["x"]) + int(b["yon"]) * .68)
+		var f := yuz(b)
+		return Plane(f, f.dot(Vector3(b["x"], 0, b["zc"]) + f * .68))
 	var bi := gor_bilgi(g)
-	return Plane(Vector3.RIGHT, (bi["merkez"] as Vector3).x + float(bi["yon"]) * 1.15)
+	var n: Vector3 = bi["yuz"]
+	return Plane(n, n.dot((bi["merkez"] as Vector3) + n * 1.15))
 
 
 ## Markette yürüme: raf adalarının içinden geçilmez, ara koridordan dolanılır
@@ -1112,38 +1142,136 @@ static func engeller() -> Array:
 	var l := [Rect2(-2.25, -.65, 4.5, 1.3)]
 	if not market():
 		return []
-	l.append(Rect2(-4.35, -9.05, 1.1, 3.3))
-	if Durum.birim_acik("m_raf9") or Durum.birim_acik("m_raf11"):
-		l.append(Rect2(.65, -9.05, 1.1, 3.3))
-	l.append(Rect2(-2.05, Durum.on_z() + .25, 2.6, 1.25))
+	l.append(Rect2(-4.9, -8.85, 1.1, 3.3))
+	if Durum.birim_acik("m_raf9"):
+		l.append(Rect2(.4, -8.85, 1.1, 3.3))
+	if Durum.birim_acik("manav"):
+		l.append(Rect2(7.8, -8.65, 1.2, 2.5))
 	if Durum.var_mi("ekkasa"):
 		l.append(Rect2(-3.9, -.6, 1.8, 1.2))
+	for k: Array in KASA_SERIT:
+		if Durum.var_mi(k[0]):
+			l.append(Rect2(float(k[1]) - .9, -.6, 1.8, 1.2))
+	if Durum.var_mi("kasa_onu"):
+		l.append(Rect2(-1.45, -1.15, .6, .4))
 	return l
 
 
 static func _kesiyor(a: Vector3, b: Vector3) -> bool:
-	var n := int(ceil(Vector2(b.x - a.x, b.z - a.z).length() / .2))
-	for r: Rect2 in engeller():
-		for i in range(1, n):
-			var p := a.lerp(b, float(i) / n)
-			if r.has_point(Vector2(p.x, p.z)):
-				return true
+	for r: Rect2 in _engel_cache():
+		if _dogru_kutu(Vector2(a.x, a.z), Vector2(b.x, b.z), r):
+			return true
 	return false
 
 
+static var _ec: Array = []
+static var _ec_t := -1
+
+
+## Engeller her karede bir kez hesaplanır
+static func _engel_cache() -> Array:
+	var f := Engine.get_process_frames()
+	if f != _ec_t:
+		_ec = engeller()
+		_ec_t = f
+	return _ec
+
+
+## Doğru parçası dikdörtgene değiyor mu (Liang-Barsky)
+static func _dogru_kutu(p: Vector2, q: Vector2, r: Rect2) -> bool:
+	var d := q - p
+	var t0 := 0.0
+	var t1 := 1.0
+	for k in 4:
+		var pp: float = [-d.x, d.x, -d.y, d.y][k]
+		var qq: float = [p.x - r.position.x, r.end.x - p.x, p.y - r.position.y, r.end.y - p.y][k]
+		if absf(pp) < 1e-6:
+			if qq < 0.0:
+				return false
+		else:
+			var t := qq / pp
+			if pp < 0.0:
+				t0 = maxf(t0, t)
+			else:
+				t1 = minf(t1, t)
+			if t0 > t1:
+				return false
+	return true
+
+
+## En kısa boş yol: doğrudan, ara koridordan ya da boyuna koridorlardan dolanarak
 static func rota(a: Vector3, b: Vector3) -> Array[Vector3]:
 	var l: Array[Vector3] = []
 	if not market() or not _kesiyor(a, b):
 		l.append(b)
 		return l
+	var adaylar: Array = []
+	for z: float in [-4.9, -9.8, -12.9]:
+		adaylar.append([Vector3(a.x, 0, z), Vector3(b.x, 0, z)])
+		for x: float in [-6.8, -1.7, 3.5, 7.1]:
+			adaylar.append([Vector3(a.x, 0, z), Vector3(x, 0, z), Vector3(x, 0, b.z)])
+			adaylar.append([Vector3(x, 0, a.z), Vector3(x, 0, z), Vector3(b.x, 0, z)])
+	for x: float in [-6.8, -1.7, 3.5, 7.1]:
+		adaylar.append([Vector3(x, 0, a.z), Vector3(x, 0, b.z)])
 	var en := 1e9
-	var zc := -4.9
-	for z: float in [-4.9, -10.1, -13.0]:
-		var d := absf(a.z - z) + absf(b.z - z)
-		if d < en:
-			en = d
-			zc = z
-	l.append(Vector3(a.x, 0, zc))
-	l.append(Vector3(b.x, 0, zc))
+	var sec: Array = []
+	for ad: Array in adaylar:
+		var p := a
+		var uz := 0.0
+		var ok := true
+		for q: Vector3 in ad + [b]:
+			if _kesiyor(p, q):
+				ok = false
+				break
+			uz += p.distance_to(q)
+			p = q
+		if ok and uz < en:
+			en = uz
+			sec = ad
+	if sec.is_empty():
+		sec = [Vector3(a.x, 0, -4.9), Vector3(b.x, 0, -4.9)]
+	for q: Vector3 in sec:
+		l.append(q)
 	l.append(b)
 	return l
+
+
+## Markette ek kasa şeritleri: (geliştirme, x)
+const KASA_SERIT := [["kasa3", -6.0], ["kasa4", -8.4], ["kasa5", 3.5], ["kasa6", 6.0]]
+
+
+## Küçük kasa şeridi: tezgâh, yazarkasa ve tabela
+func _serit_kur(x: float, ad: String) -> void:
+	var fy := Gorsel.resim("fayans", .3)
+	Gorsel.kutu(Vector3(1.55, .88, .98), Vector3(x, .44, .01), fy, sabit_n)
+	Gorsel.kutu(Vector3(1.65, .06, 1.16), Vector3(x, .90, .03), Gorsel.duz(Color(.93, .92, .9), .25), sabit_n)
+	Gorsel.kutu(Vector3(.9, .01, .5), Vector3(x - .15, .935, -.05), Gorsel.duz(Color(.15, .155, .17), .7), sabit_n)
+	var yk := Gorsel.esya("yazarkasa")
+	yk.position = Vector3(x + .55, .93, .05)
+	yk.rotation_degrees.y = 12
+	sabit_n.add_child(yk)
+	var k2 := Label3D.new()
+	k2.text = ad
+	k2.font = Arayuz.font(900)
+	k2.font_size = 48
+	k2.pixel_size = .002
+	k2.modulate = Color("ffe9b0")
+	k2.outline_modulate = Color("8c1812")
+	k2.outline_size = 14
+	k2.position = Vector3(x, 1.9, -.3)
+	k2.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	sabit_n.add_child(k2)
+
+
+## Ana kasanın önünde dürtüsel alışveriş standı (sakız, çikolata, pil)
+func _kasa_onu() -> void:
+	var r := Node3D.new()
+	r.position = Vector3(-1.15, 0, -.95)
+	var m := Gorsel.duz(Color(.75, .1, .08), .4)
+	Gorsel.kutu(Vector3(.5, .9, .3), Vector3(0, .45, 0), m, r)
+	for y: float in [.35, .62, .88]:
+		Gorsel.kutu(Vector3(.52, .02, .32), Vector3(0, y, 0), Gorsel.duz(Color(.9, .9, .88), .3), r)
+		for i in 4:
+			var c := Color.from_hsv(fmod(y * 3.1 + i * .23, 1.0), .7, .9)
+			Gorsel.kutu(Vector3(.09, .07, .05), Vector3(-.18 + i * .12, y + .045, -.09), Gorsel.duz(c, .5), r)
+	sabit_n.add_child(r)

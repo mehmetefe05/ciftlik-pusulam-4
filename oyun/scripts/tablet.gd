@@ -341,7 +341,12 @@ func _durum(k: String) -> String:
 
 func _gelistir() -> void:
 	var g := _izgara()
-	var l := Veri.GELISTIRME.keys()
+	# markette bakkala ait yapılar (raf2, genişletme…) gizlenir; bakkalda marketinkiler
+	var mk := Dukkan.market()
+	var l := Veri.GELISTIRME.keys().filter(func(k: String) -> bool:
+		if Veri.GELISTIRME[k].get("mekan", "") == "market":
+			return mk
+		return not (mk and k in ["raf2", "raf3", "raf4", "dolap1", "dolap2", "genislet"]))
 	l.sort_custom(func(a: String, b: String) -> bool:
 		var x := (2 if Durum.var_mi(a) else (1 if _durum(a) != "" else 0)) * 100000000 + int(Veri.GELISTIRME[a]["fiyat"])
 		var y := (2 if Durum.var_mi(b) else (1 if _durum(b) != "" else 0)) * 100000000 + int(Veri.GELISTIRME[b]["fiyat"])
@@ -380,7 +385,7 @@ func _urunler() -> void:
 	_ic.add_child(HSeparator.new())
 	_ic.add_child(Arayuz.yazi("%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir." % Durum.urunler.size(), 24, Arayuz.GRI.darkened(.3), 600))
 	var g := _izgara()
-	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u))
+	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u) and (Dukkan.market() or Veri.URUN[u].get("mekan", "") != "market"))
 	l.sort_custom(func(a: String, b: String) -> bool: return (0 if Durum.bos_goz(a) >= 0 else 10000000) + int(Veri.URUN[a]["lisans"]) < (0 if Durum.bos_goz(b) >= 0 else 10000000) + int(Veri.URUN[b]["lisans"]))
 	for u: String in l:
 		var v: Dictionary = Veri.URUN[u]
@@ -606,6 +611,8 @@ func _personel() -> void:
 	_ic.add_child(Arayuz.yazi("Personel her gün maaş alır. Eğittikçe hızlanır.", 24, Arayuz.GRI.darkened(.3), 600))
 	for k: String in Veri.PERSONEL:
 		var v: Dictionary = Veri.PERSONEL[k]
+		if k.begins_with("kasiyer") and k.length() == 8 and int(k.substr(7)) >= 3 and not Dukkan.market():
+			continue
 		var s := Durum.seviye(k)
 		var sart: String = v["sart"]
 		var tamam := Durum.var_mi(sart) or Durum.personel.has(sart)

@@ -192,7 +192,7 @@ func birim_acik(ad: String) -> bool:
 	if mekan == "market":
 		for b: Dictionary in Veri.BIRIM_M:
 			if b["ad"] == ad:
-				return b.get("acik", false) or gel.has(ad)
+				return b.get("acik", false) or gel.has(b.get("gel", ad))
 		return false
 	return ad in ["raf1", "ekmek"] or gel.has(ad)
 

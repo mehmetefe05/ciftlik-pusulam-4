@@ -216,11 +216,21 @@ func _palet(md: String, r: RandomNumberGenerator) -> ImageTexture:
 
 
 static func kapi() -> Vector3:
+	if Durum.mekan == "market":
+		return Vector3(8.2, 0, 1.5)   # giriş kasaların yanında (vitrin tarafı)
 	return Vector3(2.45, 0, Durum.on_z() + .5)
 
 
 static func dis() -> Vector3:
+	if Durum.mekan == "market":
+		return Vector3(8.2, 0, 3.8)
 	return Vector3(2.45, 0, Durum.on_z() - 1.2)
+
+
+static func sokak() -> Vector3:
+	if Durum.mekan == "market":
+		return Vector3(-14 if randf() < .5 else 15, 0, 4.4)
+	return Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)
 
 
 func git(yol: Array[Vector3]) -> void:
@@ -311,7 +321,10 @@ func _siradaki() -> void:
 	if not Dukkan.market():
 		p.x = clampf(p.x, -2.85, 2.65)
 	if Veri.birim(_hedef)["yer"] == "manav":
-		p.z = Durum.on_z() + 1.8   # iki basamaklı tezgâhın önünde durur
+		# iki basamaklı tezgâhın önünde durur
+		var on: bool = Veri.birim(_hedef)["ad"] == "manav2"
+		p = t.origin + t.basis.z * (.65 if on else 1.18)
+		p.y = 0
 	if Dukkan.market():
 		_yol.append_array(Dukkan.rota(_yol.back() if not _yol.is_empty() else position, p))
 		return
@@ -356,9 +369,12 @@ func cik(mutlu: bool) -> void:
 	hal = "cik"
 	kizgin = not mutlu
 	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, Durum.on_z() + 1.6)]
+	if Durum.mekan == "market":
+		# kasalardan sağa, girişin yanındaki kapıdan çıkar
+		y = [Vector3(position.x, 0, -1.6), Vector3(7.3, 0, -1.6)]
 	if arabali:
 		y.append(Dukkan.park_yeri())
-	y.append_array([kapi(), dis(), Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)])
+	y.append_array([kapi(), dis(), sokak()])
 	git(y)
 
 

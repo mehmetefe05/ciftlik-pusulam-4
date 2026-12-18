@@ -898,6 +898,19 @@ func ayar_ac() -> void:
 		gr.text = "Grafik: %s" % gad[Durum.grafik]
 		main.grafik())
 	v.add_child(gr)
+	if Durum.mekan != "market":
+		# deneme kısayolu: hikâyeyi bitirip Halil Market'e geçer
+		var tm := dugme("Test: Halil Market'e geç", 28, Color("3c4a5c"), func() -> void:
+			get_tree().paused = false
+			ayar_p.queue_free()
+			ayar_p = null
+			Durum.hikaye_bitti = true
+			Durum.esya["saat"] = true
+			Durum.olay["market"] = Durum.gun
+			Durum.para = maxi(Durum.para, 2000000)
+			main.markete_tasin())
+		tm.name = "test_market"
+		v.add_child(tm)
 	var d := dugme("Devam et", 40, YESIL, func() -> void:
 		get_tree().paused = false
 		Durum.kaydet()
