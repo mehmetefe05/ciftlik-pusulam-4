@@ -130,9 +130,8 @@ func kur(mn: Node) -> void:
 	Gorsel.yuzey(Vector2(.10, .10), Vector3(0, .115, .034), im, pl)
 	# bant
 	bant = StandardMaterial3D.new()
-	bant.albedo_texture = _bant_doku()
-	bant.roughness = .75
-	bant.uv1_scale = Vector3(8, 1, 1)
+	# başta düz tezgâh; "Akıllı okuyucu" alınınca kayan bant olur
+	_bant_ayarla()
 	Gorsel.yuzey(Vector2(1.55, .62), Vector3(-1.165, Y + .002, -.02), bant, self, Vector3(-90, 0, 0))
 	# okuyucu camı
 	Gorsel.yuzey(Vector2(.46, .60), Vector3(0, Y - .003, -.02), Gorsel.duz(Color(.05, .06, .08), .08), self, Vector3(-90, 0, 0))
@@ -226,6 +225,39 @@ func _yazi(u: Control, r: Rect2, b: int, c: Color) -> Label:
 	return l
 
 
+var _bantli := false
+
+
+func _bant_ayarla() -> void:
+	_bantli = Durum.var_mi("okuyucu")
+	if _bantli:
+		bant.albedo_texture = _bant_doku()
+		bant.roughness = .75
+		bant.uv1_scale = Vector3(8, 1, 1)
+	else:
+		bant.albedo_texture = _masa_doku()
+		bant.roughness = .55
+		bant.uv1_scale = Vector3(1, 1, 1)
+		bant.uv1_offset = Vector3.ZERO
+
+
+func _masa_doku() -> ImageTexture:
+	# açık renk laminat tezgâh: hafif ahşap damarlı
+	var im := Image.create(256, 96, false, Image.FORMAT_RGB8)
+	var g := FastNoiseLite.new()
+	g.frequency = .02
+	for x in 256:
+		for y in 96:
+			var n := g.get_noise_2d(x * .25, y * 3.0)
+			var c := Color(.80, .70, .55).darkened(.06 + n * .06)
+			im.set_pixel(x, y, c)
+	for x in 256:
+		im.set_pixel(x, 0, Color(.55, .46, .35))
+		im.set_pixel(x, 95, Color(.55, .46, .35))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+
+
 func _bant_doku() -> ImageTexture:
 	var im := Image.create(64, 64, false, Image.FORMAT_RGB8)
 	im.fill(Color(.15, .155, .17))
@@ -294,7 +326,9 @@ func _process(delta: float) -> void:
 		if not e["okundu"] and is_instance_valid(e["n"]):
 			_okut(e)
 			_torbaya(e)
-	if _bant_hiz > 0.0:
+	if _bantli != Durum.var_mi("okuyucu"):
+		_bant_ayarla()
+	if _bant_hiz > 0.0 and _bantli:
 		bant.uv1_offset.x -= delta * _bant_hiz
 		_bant_hiz = maxf(0, _bant_hiz - delta * 1.6)
 	if tut.has("n") and tut["tur"] == "esya":

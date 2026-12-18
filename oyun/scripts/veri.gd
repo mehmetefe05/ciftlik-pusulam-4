@@ -128,7 +128,7 @@ const GELISTIRME := {
 	"isik": {"ad": "Yeni lambalar", "acik": "Loş dükkân aydınlanır, müşteri artar.", "fiyat": 25000, "ik": "yukselt"},
 	"zemin": {"ad": "Karo zemin", "acik": "Çatlak beton yerine kareli karo.", "fiyat": 35000, "ik": "yukselt"},
 	"temassiz": {"ad": "Temassız ödeme", "acik": "Kartı yaklaştırman yeter, telefonla da ödenir.", "fiyat": 50000, "ik": "kasa", "sart": "pos"},
-	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 90000, "ik": "kasa"},
+	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Tezgâha kayan bant ve okuyucu: ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 90000, "ik": "kasa"},
 	"otookuyucu": {"ad": "Otomatik etiket okuyucu", "acik": "Banttaki ürünleri sen dokunmadan sırayla okutur; sen poşet ve paraya bakarsın.", "fiyat": 120000, "ik": "kasa", "sart": "okuyucu"},
 	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 40000, "ik": "urun"},
 	"manav2": {"ad": "Manav genişletme", "acik": "Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.", "fiyat": 150000, "ik": "urun", "sart": "manav"},
