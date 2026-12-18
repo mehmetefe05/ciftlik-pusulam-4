@@ -365,7 +365,10 @@ func _al(k: String) -> void:
 
 # ---------- ürünler
 func _urunler() -> void:
-	_ic.add_child(Arayuz.yazi("Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar. %%%d üstü fahiş sayılır, zabıta ceza yazar." % Veri.FAHIS, 23, Arayuz.GRI.darkened(.3), 600))
+	var ac := Arayuz.yazi("Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar. %%%d üstü fahiş sayılır, zabıta ceza yazar." % Veri.FAHIS, 23, Arayuz.GRI.darkened(.3), 600)
+	ac.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ac.custom_minimum_size.x = 300
+	_ic.add_child(ac)
 	_toplu()
 	var fg := _izgara()
 	for u: String in Durum.urunler:

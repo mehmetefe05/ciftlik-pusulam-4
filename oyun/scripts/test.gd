@@ -916,6 +916,10 @@ func kus() -> void:
 	await bekle(.5)
 	await cek("kus_on")
 	main.dukkan.cam.make_current()
+	main.tablet.ac("urun")
+	await bekle(.5)
+	await cek("kus_tablet")
+	main.tablet.kapat()
 	for i in 7:
 		main.musteri_gelsin({"tip": Veri.TIPLER[i % Veri.TIPLER.size()], "liste": ["kiyma", "domates", "sut", "cips"], "kart": false, "poset": false, "veresiye": false, "telefon": false})
 		await bekle(1.3)
