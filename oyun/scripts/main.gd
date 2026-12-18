@@ -330,7 +330,7 @@ func gece_basla() -> void:
 	if not ak.is_empty():
 		Durum.olay["aksam"] = Durum.gun
 		var se := Hikaye.secenekler(str(ak.get("secim", "")), self)
-		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se)
+		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se, ak.get("dede", false))
 		return
 	hal = "gece"
 	zaman = Veri.GUN_SURE

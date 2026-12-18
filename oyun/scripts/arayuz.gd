@@ -851,7 +851,7 @@ func ayar_ac() -> void:
 
 # ---------- hikâye
 ## secenekler: [[etiket, sonuç yazısı, iş], ...] verilirse son sayfada "Devam" yerine seçim düğmeleri çıkar
-func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = []) -> void:
+func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: bool = true) -> void:
 	son = _karart(.62)
 	kok.visible = false
 	var k := son
@@ -866,6 +866,7 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = []) -> void:
 	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	f.custom_minimum_size = Vector2(420, 525)
+	f.visible = resim   # dedenin fotoğrafı yalnız onun sahnelerinde
 	h.add_child(f)
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", stil(Color("f7ebcb"), 18, Color("c9a769"), 5, 50))
