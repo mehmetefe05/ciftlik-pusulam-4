@@ -943,7 +943,7 @@ func sube_maliyet(id: String, ne: String) -> int:
 func sube_gelir() -> int:
 	var t := 0
 	for id: String in Durum.subeler:
-		var n := int((sube_ciro(id) * rng.randf_range(.85, 1.15)) - sube_masraf(id))
+		var n := int(round((sube_ciro(id) * rng.randf_range(.85, 1.15) - sube_masraf(id)) / 100.0)) * 100
 		Durum.subeler[id]["son"] = n
 		t += n
 	return t
