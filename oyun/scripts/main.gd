@@ -29,9 +29,12 @@ var bot := false
 
 func _ready() -> void:
 	var arg := OS.get_cmdline_user_args()
-	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg:
+	var devam := Engine.has_meta("tasindi")
+	if ("selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg) and not devam:
 		Durum.yol = "user://test_kayit.json"
 		Durum.sifirla()
+		if "market" in arg:
+			Durum.mekan_ayarla("market")
 		Durum.efekt = false
 		Durum.muzik = false
 		Ses.ayar()
@@ -61,11 +64,19 @@ func _ready() -> void:
 	add_child(kasa2)
 	grafik()
 	_gunluk_sifir()
-	arayuz.menu_ac()
+	if devam:
+		# markete taşındık: menüyü atla, açılış sahnesi
+		Engine.remove_meta("tasindi")
+		hal = "hazirlik"
+		arayuz.hikaye(Hikaye.MARKET_ACILIS, func() -> void: sabah())
+	else:
+		arayuz.menu_ac()
 	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg:
 		var t: Node = load("res://scripts/test.gd").new()
 		t.main = self
 		t.mod = "portre" if "portre" in arg else "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
+		if Engine.has_meta("test_devam"):
+			t.mod = "market_" + t.mod
 		add_child(t)
 
 
@@ -140,7 +151,48 @@ func basla() -> void:
 		sabah()
 
 
+## Final sonrası ilk sabah: dükkân Halil Market'e taşınır (sahne yeniden kurulur)
+func markete_tasin() -> void:
+	var eski := {}
+	for y: Dictionary in Durum.yuvalar:
+		if y["urun"] != "":
+			eski[y["urun"]] = int(y["adet"])
+	Durum.mekan_ayarla("market")
+	# ürünler açık birimlere sırayla dağıtılır: hiçbir raf bomboş kalmasın
+	var sira := {}
+	for u: String in Durum.urunler:
+		var yer: String = Veri.URUN[u]["yer"]
+		var bl: Array = Veri.birimler().filter(func(b: Dictionary) -> bool: return b["yer"] == yer and Durum.birim_acik(b["ad"]))
+		var k := int(sira.get(yer, 0))
+		sira[yer] = k + 1
+		if bl.is_empty() or yer == "manav":
+			continue
+		var b: Dictionary = bl[k % bl.size()]
+		var bas := Veri.birim_bas(b["ad"])
+		for j in int(b["n"]):
+			if Durum.yuvalar[bas + j]["urun"] == "":
+				Durum.yuvalar[bas + j] = {"urun": u, "adet": 0}
+				break
+	for u: String in Durum.urunler:
+		var n := int(eski.get(u, 0))
+		if Durum.yerlestir(u):
+			var i := Durum.yuva_bul(u)
+			var r := mini(n, Veri.kapasite(u))
+			Durum.yuvalar[i]["adet"] = r
+			n -= r
+		if n > 0:
+			Durum.depo[u] = int(Durum.depo.get(u, 0)) + n
+	Durum.olay["market_acilis"] = Durum.gun
+	Durum.gece = false
+	Durum.kaydet()
+	Engine.set_meta("tasindi", true)
+	get_tree().reload_current_scene.call_deferred()
+
+
 func sabah() -> void:
+	if Durum.olay.has("market") and Durum.mekan == "bakkal":
+		markete_tasin()
+		return
 	hal = "hazirlik"
 	Durum.gece = false
 	zaman = 0.0
@@ -149,7 +201,7 @@ func sabah() -> void:
 	dukkan.saat(8.0)
 	_personel_diz()
 	raf.yenile()
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		dukkan.yuva_say(i)
 	_plan_yap()
 	olay.gun_basi()
@@ -184,6 +236,9 @@ func ana_dugme() -> void:
 		gunu_bitir()
 	elif kasa.hal == "okut":
 		kasa.odeme_al()
+
+
+var son_rapor := {}
 
 
 # ---------- gün atlama (hikâye bittikten sonra, senaryosuz günlerde)
@@ -237,7 +292,7 @@ func gunu_atla() -> void:
 			gunluk["musteri"] += 1
 		else:
 			gunluk["kacan"] += 1
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		dukkan.yuva_say(i)
 	atla = {"satilan": satilan, "yok": yok}
 	zaman = Veri.GUN_SURE
@@ -260,7 +315,7 @@ func gun_sonu() -> void:
 		_mal_gir(a["mal"])
 	acil.clear()
 	var bos := 0
-	for v: String in Dukkan.RAFLAR:
+	for v: String in Dukkan.raflar():
 		bos += raf.bekleyen(v)
 	# bayat ekmek: yarı fiyatına fırın geri alır
 	var bayat := 0
@@ -297,6 +352,9 @@ func gun_sonu() -> void:
 		if int(atla["yok"]) > 0:
 			s["olay"].append("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla." % int(atla["yok"]))
 		atla = {}
+	if Durum.mekan == "market":
+		Durum.para += Hikaye.ESKI_BAKKAL
+		s["olay"].append("Dedenin bakkalı (Osman Abi bakıyor): +%s" % Veri.tl(Hikaye.ESKI_BAKKAL))
 	var tk := Hikaye.taksit_ode()
 	if tk > 0:
 		s["olay"].append("Market taksiti ödendi: %s" % Veri.tl(tk))
@@ -315,6 +373,7 @@ func gun_sonu() -> void:
 	Durum.gece = true
 	Durum.kaydet()
 	Ses.cal("mutlu")
+	son_rapor = s
 	arayuz.gun_sonu(s)
 
 
@@ -337,7 +396,7 @@ func gece_basla() -> void:
 	dukkan.saat(20.6)
 	_personel_diz()
 	raf.yenile()
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		dukkan.yuva_say(i)
 	arayuz.gezinme_yenile()
 	sahne("raf")
@@ -463,7 +522,7 @@ func _acil_isle(delta: float) -> void:
 			k.main = self
 			add_child(k)
 			k.ise_basla("kurye", rng)
-			k.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+			k.soluk(dukkan.gorunum in Dukkan.raflar())
 			musteriler.append(k)
 			Ses.cal("kapi")
 		if float(a["sure"]) <= 0.0:
@@ -514,7 +573,7 @@ func urun_al(u: String) -> bool:
 	# tanıtım kolisi hediye
 	Durum.depo[u] = int(Durum.depo.get(u, 0)) + Veri.koli(u)
 	Ses.cal("mutlu")
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		dukkan.yuva_kur(i)
 	dukkan.etiket_yaz()
 	raf.yenile()
@@ -581,7 +640,7 @@ func calisan_gelsin(g: String) -> void:
 	add_child(k)
 	k.ise_basla(g, rng)
 	k.position = Musteri.dis()
-	k.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+	k.soluk(dukkan.gorunum in Dukkan.raflar())
 	calisan[g] = k
 	Ses.cal("kapi")
 
@@ -602,7 +661,7 @@ func _personel_diz() -> void:
 			k.main = self
 			add_child(k)
 			k.ise_basla(p, rng)
-			k.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+			k.soluk(dukkan.gorunum in Dukkan.raflar())
 			calisan[p] = k
 
 
@@ -631,7 +690,7 @@ func sahne(v: String) -> void:
 	_birak_hepsi()
 	dukkan.gec(v)
 	arayuz.sahne_isaret("kasa" if v in ["odeme", "kart"] else v)
-	var rf := v in Dukkan.RAFLAR
+	var rf := v in Dukkan.raflar()
 	for m in musteriler:
 		m.soluk(rf)
 	for p: String in calisan:
@@ -702,8 +761,8 @@ func _musteri_sayisi() -> int:
 func _arayuz_isle() -> void:
 	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], hedef(), hal in ["acik", "kapaniyor"])
 	var v := dukkan.gorunum
-	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in Dukkan.RAFLAR else 0)
-	for x: String in Dukkan.RAFLAR:
+	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in Dukkan.raflar() else 0)
+	for x: String in Dukkan.raflar():
 		arayuz.rozet_yaz(x, raf.bekleyen(x))
 	arayuz.gorev_yaz()
 	arayuz.rozet_yaz("tablet", 1 if Durum.gorev < Veri.GOREV.size() and Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]) else 0)
@@ -731,7 +790,7 @@ func _ipucu() -> void:
 			t = "Sipariş yolda. Hazırsan günü bitir."
 			arayuz.gez["tablet"].modulate = Color.WHITE
 	elif hal == "hazirlik":
-		if v in Dukkan.RAFLAR:
+		if v in Dukkan.raflar():
 			var k := _ilk_koli(v)
 			if k.is_empty():
 				t = "Burası tamam. Ekmeği de diz, sonra kepengi kaldır." if v == "raf" and raf.bekleyen("dolap") > 0 else "Hazırsan kepengi kaldır."
@@ -821,7 +880,7 @@ func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
 	m.telefonla = zorla.get("telefon", m.kartla and t["model"] in ["mert", "selin", "derya", "burak", "kemal", "ayse"] and rng.randf() < .5)
 	m.poset_ister = zorla.get("poset", rng.randf() < float(t["poset"]) * (.35 if Durum.gun < 3 else 1.0))
 	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and rng.randf() < float(t["defter"]) * .55)
-	m.soluk(dukkan.gorunum in Dukkan.RAFLAR)
+	m.soluk(dukkan.gorunum in Dukkan.raflar())
 	musteriler.append(m)
 	m.basla()
 	Ses.cal("kapi")

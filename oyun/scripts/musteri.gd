@@ -224,6 +224,14 @@ static func dis() -> Vector3:
 
 
 func git(yol: Array[Vector3]) -> void:
+	if Dukkan.market():
+		# markette raf adalarının etrafından dolanır
+		var l: Array[Vector3] = []
+		var a := position
+		for p: Vector3 in yol:
+			l.append_array(Dukkan.rota(a, p))
+			a = p
+		yol = l
 	_yol = yol
 
 
@@ -300,9 +308,13 @@ func _siradaki() -> void:
 	var p := t.origin + t.basis.z * .62
 	p.y = 0
 	p.z += randf_range(-.12, .12)
-	p.x = clampf(p.x, -2.85, 2.65)
+	if not Dukkan.market():
+		p.x = clampf(p.x, -2.85, 2.65)
 	if Veri.birim(_hedef)["yer"] == "manav":
 		p.z = Durum.on_z() + 1.8   # iki basamaklı tezgâhın önünde durur
+	if Dukkan.market():
+		_yol.append_array(Dukkan.rota(_yol.back() if not _yol.is_empty() else position, p))
+		return
 	if _yol.is_empty() and absf(position.x - p.x) > 2.5:
 		_yol.append(Vector3(0, 0, clampf((position.z + p.z) / 2, Durum.on_z() + 1.0, -2.6)))
 	_yol.append(p)

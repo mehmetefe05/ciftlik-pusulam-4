@@ -10,7 +10,16 @@ var adim := 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	await get_tree().create_timer(.5).timeout
-	if mod == "test":
+	if mod.begins_with("market_"):
+		var d: Dictionary = Engine.get_meta("test_devam")
+		Engine.remove_meta("test_devam")
+		adim = int(d.get("adim", 0))
+		hatalar = int(d.get("hata", 0))
+		if mod == "market_test":
+			await market_test()
+		else:
+			await market_ekran()
+	elif mod == "test":
 		await test()
 	elif mod == "kus":
 		await kus()
@@ -98,10 +107,21 @@ func ekr(v: Vector3) -> Vector2:
 
 ## Bütün kolileri gerçek sürüklemeyle rafa dizer
 func raf_diz(v: String, dene: bool = false) -> void:
-	if not main.arayuz.gez[v].visible:
-		return
-	await dugme(main.arayuz.gez[v])
-	await bekle(.5)
+	if Dukkan.market():
+		await dugme(main.arayuz.gez["reyonlar"])
+		await bekle(.3)
+		var rb: Array = main.arayuz.find_children("reyon_" + v, "Button", true, false)
+		if rb.is_empty():
+			ol(false, "reyon seçicide yok: " + v)
+			return
+		await dugme(rb.back())
+		await bekle(.5)
+		ol(main.dukkan.gorunum == v, "reyon seçiciyle geçildi: " + v)
+	else:
+		if not main.arayuz.gez[v].visible:
+			return
+		await dugme(main.arayuz.gez[v])
+		await bekle(.5)
 	for t in 60:
 		var k: Dictionary = main._ilk_koli(v)
 		if k.is_empty() or main.dukkan.gorunum != v:
@@ -268,7 +288,7 @@ func test() -> void:
 	for u: String in Veri.URUN:
 		if Veri.kapasite(u) < 3:
 			ol(false, "%s kapasite %d" % [u, Veri.kapasite(u)])
-	ol(Veri.URUN.size() == Veri.GOZ, "her ürüne bir göz")
+	ol(Veri.URUN.size() == Veri.goz(), "her ürüne bir göz")
 	ol(Veri.tl(123450) == "1.234,50 TL" and Veri.tl(-5000) == "-50 TL", "para yazımı")
 	var gm := {}
 	for i in 60:
@@ -625,12 +645,15 @@ func test() -> void:
 		main.sahne(v)
 		await bekle(.5)
 		var nk: Array = [Vector3(-1.9, .95, 0), Vector3(1.9, .95, 0)] if v == "kasa" else []
-		for i in Veri.GOZ:
+		for i in Veri.goz():
 			if Veri.birim(i)["gor"] == v:
 				nk.append(main.dukkan.yuva_yeri(i).origin)
 		ol(nk.all(func(p: Vector3) -> bool: return Rect2(Vector2.ZERO, s).has_point(ekr(p))), "tablet ekranında sığıyor: " + v)
 	get_window().size = eski
 	await kare(4)
+	# (final gününe denk gelmesin: o akşam markete taşınma başlar)
+	if Durum.gun >= Veri.FINAL_GUN - 1:
+		Durum.gun = 18
 	# günün kalanı: personel çalışır, oyuncu izler
 	main.sahne("kasa")
 	main._dogum = .5
@@ -719,7 +742,8 @@ func test() -> void:
 	ol(await tdugme("sube_kisi_cami") and int(Durum.subeler["cami"]["kisi"]) == 1, "şubeye personel alındı")
 	await tkapat()
 	ol(main.sube_gelir() > 0 and Durum.rozet.has("sube1"), "şube kâr getiriyor")
-	# gün atlama: hikâye bitti, senaryosuz gün
+	# gün atlama: hikâye bitti, senaryosuz gün (taşınma en sonda denenir)
+	Durum.olay.erase("market")
 	Durum.gun = 53
 	main.sabah()
 	await kare(3)
@@ -739,6 +763,11 @@ func test() -> void:
 	main.sabah()
 	await kare(3)
 	ol(not main.arayuz.atla_b.visible, "senaryo gününde atlama yok")
+	# Halil Market: ertesi sabah taşınma (sahne yeniden kurulur, test orada sürer)
+	Engine.set_meta("test_devam", {"adim": adim, "hata": hatalar})
+	Durum.olay["market"] = Durum.gun
+	main.markete_tasin()
+	return
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -759,7 +788,7 @@ func _doldur(oran: float = 1.0) -> void:
 		if i >= 0:
 			Durum.yuvalar[i]["adet"] = int(ceil(Veri.kapasite(u) * oran))
 			Durum.depo[u] = 6
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		main.dukkan.yuva_kur(i)
 
 
@@ -984,7 +1013,9 @@ func ekranlar() -> void:
 	main.tablet.ac("sube")
 	await bekle(.4)
 	await cek("20_subeler")
-	get_tree().quit()
+	Engine.set_meta("test_devam", {})
+	Durum.olay["market"] = Durum.gun
+	main.markete_tasin()
 
 
 ## Geliştirme aracı: her şey alınmış dükkânı yukarıdan ve önemli açılardan çeker (yerleşim kontrolü)
@@ -1033,7 +1064,8 @@ func kus() -> void:
 		Durum.depo[u] = 12
 		main.dukkan.yuva_say(Durum.yuva_bul(u))
 	main.raf.yenile()
-	for v: String in ["manav", "dondurucu", "dolap"]:
+		
+	for v: String in (["sol1", "a1", "soguk1", "dondurucu", "manav", "firin"] if Dukkan.market() else ["manav", "dondurucu", "dolap"]):
 		main.sahne(v)
 		await bekle(.8)
 		await cek("kus_" + v)
@@ -1063,13 +1095,13 @@ func kus() -> void:
 		main.add_child(c)
 		if a == "ust":
 			c.projection = Camera3D.PROJECTION_ORTHOGONAL
-			c.size = 11.5
-			c.position = Vector3(0, 12, -3.4)
+			c.size = 18.5 if Dukkan.market() else 11.5
+			c.position = Vector3(0, 12, -6.3 if Dukkan.market() else -3.4)
 			c.rotation_degrees = Vector3(-90, 0, 0)
 		else:
 			c.fov = 70
-			c.position = Vector3(-1.2, 3.4, -4.6)
-			c.look_at(Vector3(2.4, .6, -1.2))
+			c.position = Vector3(6.5, 3.3, -14.0) if Dukkan.market() else Vector3(-1.2, 3.4, -4.6)
+			c.look_at(Vector3(-2.0, .6, -4.0) if Dukkan.market() else Vector3(2.4, .6, -1.2))
 		c.make_current()
 		for d in main.dukkan.find_children("*", "MeshInstance3D", true, false):
 			if a == "ust" and (d as Node3D).global_position.y > 2.6 and (d as Node3D).visible:
@@ -1146,4 +1178,115 @@ func portre() -> void:
 		m.queue_free()
 		c.queue_free()
 		await kare(2)
+	get_tree().quit()
+
+
+# ---------- Halil Market
+func market_test() -> void:
+	await bekle(.6)
+	ol(main.arayuz.find_children("hikaye_devam", "Button", true, false).size() > 0, "market açılış sahnesi")
+	await sahne_gec()
+	await bekle(.4)
+	ol(Durum.mekan == "market" and main.hal == "hazirlik", "Halil Market'e taşınıldı")
+	ol(Durum.yuvalar.size() == Veri.goz() and Durum.urunler.all(func(u: String) -> bool: return Durum.yuva_bul(u) >= 0), "bütün ürünler market raflarında (%d göz)" % Veri.goz())
+	ol(main.arayuz.gez["reyonlar"].visible and not main.arayuz.gez["raf"].visible, "markette Reyonlar düğmesi")
+	await dugme(main.arayuz.gez["reyonlar"])
+	await bekle(.3)
+	var rs: int = main.arayuz.find_children("reyon_*", "Button", true, false).size()
+	ol(rs >= 6, "reyon seçicide %d reyon" % rs)
+	await dugme(bul("reyon_a1"))
+	await bekle(.4)
+	ol(main.dukkan.gorunum == "a1", "koridora geçildi")
+	var s: Vector2 = get_viewport().get_visible_rect().size
+	for v: String in ["sol1", "sol2", "a1", "soguk1", "firin", "dondurucu", "manav"]:
+		if not main.dukkan.gor_acik(v):
+			continue
+		main.sahne(v)
+		await bekle(.4)
+		var nk := []
+		for i in Veri.goz():
+			if Veri.birim(i)["gor"] == v and Durum.birim_acik(Veri.birim(i)["ad"]):
+				nk.append(main.dukkan.yuva_yeri(i).origin)
+		ol(nk.all(func(p: Vector3) -> bool: return Rect2(Vector2.ZERO, s).has_point(ekr(p)) and main.dukkan.cam.is_position_in_frustum(p)), "reyon ekrana sığıyor: " + v)
+	# reyonlara koli dizme
+	for u: String in [Durum.yuvalar[Veri.birim_bas("m_raf5")]["urun"], Durum.yuvalar[Veri.birim_bas("m_dolap1")]["urun"]]:
+		if u == "":
+			continue
+		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
+		Durum.depo[u] = 12
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+	main.raf.yenile()
+	await raf_diz("a1", true)
+	await raf_diz("soguk1", true)
+	_doldur()
+	# müşteriler koridorlarda dolanır, raf adasının içinden geçmez
+	main.sahne("kasa")
+	main.ana_dugme()
+	main._dogum = 9999
+	main.plan = []
+	var ms := int(main.gunluk["musteri"])
+	var hedefler := []
+	for g: String in ["sol2", "a1", "soguk1", "firin"]:
+		for i in Veri.goz():
+			if Veri.birim(i)["gor"] == g and Durum.yuvalar[i]["urun"] != "":
+				hedefler.append(Durum.yuvalar[i]["urun"])
+				break
+	for k in 4:
+		main.musteri_gelsin({"tip": Veri.TIPLER[3 + k], "liste": hedefler.slice(k % 2, k % 2 + 3), "kart": false, "poset": false, "veresiye": false, "telefon": false})
+		await bekle(1.0)
+	var icinde := 0
+	Durum.kasiyer_acik = true
+	for w in 900:
+		for m: Musteri in main.musteriler:
+			for r: Rect2 in Dukkan.engeller().slice(1):
+				if r.grow(-.12).has_point(Vector2(m.position.x, m.position.z)):
+					icinde += 1
+		if int(main.gunluk["musteri"]) >= ms + 4:
+			break
+		if main.kasa.hal == "okut" and not main.kasiyer_aktif():
+			await musteriyi_bitir()
+		await bekle(.1)
+	ol(int(main.gunluk["musteri"]) >= ms + 3, "markette müşteriler alışveriş yaptı (%d)" % (int(main.gunluk["musteri"]) - ms))
+	ol(icinde == 0, "müşteriler raf adalarının içinden geçmedi")
+	main.gun_sonu()
+	await bekle(1.0)
+	ol(main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "bakkalı" in x), "eski bakkal gelir getiriyor")
+	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
+	get_tree().quit(0 if hatalar == 0 else 1)
+
+
+func market_ekran() -> void:
+	await bekle(.6)
+	await cek("21_market_acilis")
+	await sahne_gec()
+	await bekle(.4)
+	_doldur()
+	main.ana_dugme()
+	main._dogum = 9999
+	main.plan = []
+	for k in 6:
+		main.musteri_gelsin({"tip": Veri.TIPLER[3 + k], "liste": [Durum.urunler[(k * 7) % Durum.urunler.size()], Durum.urunler[(k * 5 + 3) % Durum.urunler.size()]], "kart": false, "poset": false, "veresiye": false, "telefon": false})
+		await bekle(1.2)
+	await bekle(3.0)
+	main.sahne("kasa")
+	await bekle(.6)
+	await cek("22_market_kasa")
+	main.sahne("sol1")
+	await bekle(.6)
+	await cek("23_market_reyon")
+	main.sahne("soguk1")
+	await bekle(.6)
+	await cek("24_market_soguk")
+	await dugme(main.arayuz.gez["reyonlar"])
+	await bekle(.4)
+	await cek("25_market_reyonlar")
+	main.arayuz.reyon_p.queue_free()
+	var c := Camera3D.new()
+	main.add_child(c)
+	c.fov = 64
+	c.position = Vector3(6.5, 3.3, -14.0)
+	c.look_at(Vector3(-2.0, .6, -4.0))
+	c.make_current()
+	await bekle(.4)
+	await cek("26_market_genel")
 	get_tree().quit()

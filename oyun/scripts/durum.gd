@@ -36,6 +36,7 @@ var muzik := true
 var efekt := true
 var gorulen := {}            # ilk karşılaşma ipuçları
 var kayit_var := false
+var mekan := "bakkal"         # bakkal ya da market (Halil Market)
 
 
 func _ready() -> void:
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 
 func sifirla() -> void:
+	mekan = "bakkal"
 	gun = 1
 	para = 60000
 	yildiz = 0
@@ -73,7 +75,7 @@ func sifirla() -> void:
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
 	yuvalar = []
-	for i in Veri.GOZ:
+	for i in Veri.goz():
 		yuvalar.append({"urun": "", "adet": 0})
 	for u: String in urunler:
 		yerlestir(u)
@@ -84,7 +86,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan"]
 
 
 func kaydet() -> void:
@@ -124,6 +126,9 @@ func yukle() -> bool:
 					t[k] = int(v) if v is float and a in ["depo", "yolda", "personel", "fiyat", "sayac"] else v
 				set(a, t)
 	urunler = (d["urunler"] as Array).filter(func(u: Variant) -> bool: return Veri.URUN.has(u))
+	yuvalar = []
+	for i in Veri.goz():
+		yuvalar.append({"urun": "", "adet": 0})
 	for i in mini((d["yuvalar"] as Array).size(), yuvalar.size()):
 		var y: Dictionary = d["yuvalar"][i]
 		yuvalar[i] = {"urun": str(y["urun"]) if Veri.URUN.has(y["urun"]) else "", "adet": int(y["adet"])}
@@ -175,7 +180,20 @@ func seviye(p: String) -> int:
 	return int(personel.get(p, 0))
 
 
+## Bakkal ya da market: göz listesi boşaltılıp yeni yerin boyuna getirilir
+func mekan_ayarla(m: String) -> void:
+	mekan = m
+	yuvalar = []
+	for i in Veri.goz():
+		yuvalar.append({"urun": "", "adet": 0})
+
+
 func birim_acik(ad: String) -> bool:
+	if mekan == "market":
+		for b: Dictionary in Veri.BIRIM_M:
+			if b["ad"] == ad:
+				return b.get("acik", false) or gel.has(ad)
+		return false
 	return ad in ["raf1", "ekmek"] or gel.has(ad)
 
 
@@ -184,6 +202,8 @@ func sec(k: String) -> String:
 
 
 func on_z() -> float:
+	if mekan == "market":
+		return -15.0
 	return -8.6 if gel.has("genislet") else -6.0
 
 
@@ -202,7 +222,7 @@ func rafta(u: String) -> int:
 ## Ürüne uygun boş göz; yoksa -1
 func bos_goz(u: String) -> int:
 	var i := 0
-	for b: Dictionary in Veri.BIRIM:
+	for b: Dictionary in Veri.birimler():
 		if b["yer"] == Veri.URUN[u]["yer"] and birim_acik(b["ad"]):
 			for k in int(b["n"]):
 				if yuvalar[i + k]["urun"] == "":

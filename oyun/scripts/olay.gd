@@ -259,7 +259,7 @@ static func fahisler() -> Array:
 
 func zabita_karar() -> void:
 	var bos := 0
-	for v: String in Dukkan.RAFLAR:
+	for v: String in Dukkan.raflar():
 		bos += main.raf.bekleyen(v)
 	var fh := fahisler()
 	var z: Personel = main.calisan.get("zabita")

@@ -287,3 +287,11 @@ static func taksit_ode() -> int:
 		Durum.olay["taksit"] = t
 	Durum.para -= o
 	return o
+
+
+# ---------- Halil Market
+const ESKI_BAKKAL := 60000      # eski bakkalın günlük getirisi (600 TL)
+const MARKET_ACILIS := [
+	["Halil Market", "Sabah kepenkler bu sefer kocaman bir camın önünde kalktı. Tabelada büyük harflerle yazıyordu: HALİL MARKET.\n\nHalil Dede kurdeleyi kesti, mahalle alkışladı.", "dede"],
+	["Yeni düzen", "Raflar koridorlara dizildi, soğuk reyon bir duvar boyu uzadı. Reyonlar arasında soldaki \"Reyonlar\" düğmesiyle gezersin.\n\nKasa yine senin. Dedenin bakkalı da kapanmadı: Osman Abi bakıyor, her gün küçük bir gelir getiriyor."],
+]

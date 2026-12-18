@@ -240,8 +240,8 @@ func _gezinme() -> void:
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(v)
-	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["dondurucu", "Dondurucu", "dolap"], ["tablet", "Tablet", "tablet"]]:
-		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: main.sahne(x[0]) if x[0] != "tablet" else main.tablet.ac(""), x[2])
+	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["dondurucu", "Dondurucu", "dolap"], ["reyonlar", "Reyonlar", "raf"], ["tablet", "Tablet", "tablet"]]:
+		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: _gez_bas(x[0]), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		b.add_theme_constant_override("icon_max_width", 38)
@@ -303,7 +303,57 @@ func _gezinme() -> void:
 	_paneller.append(ana)
 
 
+## Markette raf düğmeleri yerine tek "Reyonlar" düğmesi: reyon seçici açar
+func _gez_bas(k: String) -> void:
+	if k == "tablet":
+		main.tablet.ac("")
+	elif k == "reyonlar":
+		reyon_ac()
+	else:
+		main.sahne(k)
+
+
+var reyon_p: Control
+var _reyon_say := {}
+
+
+func reyon_ac() -> void:
+	if reyon_p and is_instance_valid(reyon_p):
+		reyon_p.queue_free()
+	reyon_p = _karart(.45)
+	var v := _orta(reyon_p, 900)
+	v.add_child(yazi("Reyonlar", 40, KIRMIZI, 900))
+	var g := GridContainer.new()
+	g.columns = 3
+	g.add_theme_constant_override("h_separation", 14)
+	g.add_theme_constant_override("v_separation", 14)
+	v.add_child(g)
+	for r: String in Dukkan.MARKET_GOR:
+		if not main.dukkan.gor_acik(r):
+			continue
+		var n := int(_reyon_say.get(r, 0))
+		var b := dugme(Dukkan.MARKET_AD[r] + ("  (%d)" % n if n > 0 else ""), 28, KIRMIZI if n > 0 else Color("6b4a34"), func() -> void:
+			reyon_p.queue_free()
+			reyon_p = null
+			main.sahne(r))
+		b.name = "reyon_" + r
+		b.custom_minimum_size = Vector2(280, 96)
+		g.add_child(b)
+	var k := dugme("Kapat", 28, Color("9b8f84"), func() -> void:
+		reyon_p.queue_free()
+		reyon_p = null)
+	k.custom_minimum_size.y = 76
+	v.add_child(k)
+
+
 func gezinme_yenile() -> void:
+	var mk := Dukkan.market()
+	for k: String in ["raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]:
+		gez[k].visible = not mk
+	gez["reyonlar"].visible = mk
+	if mk:
+		kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
+		return
 	gez["raf2"].visible = Durum.var_mi("genislet")
 	gez["dolap2"].visible = Durum.var_mi("genislet")
 	gez["manav"].visible = Durum.var_mi("manav")
@@ -540,6 +590,15 @@ func ipucu(t: String) -> void:
 
 
 func rozet_yaz(k: String, n: int) -> void:
+	if not rozet.has(k) or (Dukkan.market() and k in Dukkan.MARKET_GOR):
+		_reyon_say[k] = n
+		var t := 0
+		for x: String in _reyon_say:
+			t += int(_reyon_say[x])
+		rozet["reyonlar"].visible = t > 0
+		(rozet["reyonlar"].get_child(0) as Label).text = str(t)
+		if not rozet.has(k):
+			return
 	rozet[k].visible = n > 0
 	(rozet[k].get_child(0) as Label).text = str(n)
 
@@ -672,7 +731,7 @@ func _process(delta: float) -> void:
 
 
 func _perde() -> bool:
-	return (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p)) or (main.tablet != null and main.tablet.acik)
+	return (reyon_p != null and is_instance_valid(reyon_p)) or (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p)) or (main.tablet != null and main.tablet.acik)
 
 
 ## Dokunuş bir panelin/düğmenin üstünde mi?

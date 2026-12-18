@@ -66,6 +66,40 @@ const BIRIM := [
 	{"ad": "manav2", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
 ]
 const GOZ := 48
+## Halil Market (hikâye sonrası): birimler bakkaldaki modellerin taşınmış hâli.
+## x: rafın yüz düzlemi, zc: ortası, yon: yüzün baktığı yön (+1 sağa, -1 sola), model: kullanılan bakkal modeli
+const BIRIM_M := [
+	{"ad": "m_raf1", "yer": "raf", "n": 6, "x": -9.35, "zc": -5.4, "yon": 1, "model": "raf1", "gor": "sol1", "tabela": "GIDA", "acik": true},
+	{"ad": "m_raf2", "yer": "raf", "n": 6, "x": -9.35, "zc": -7.0, "yon": 1, "model": "raf1", "gor": "sol1", "tabela": "ATIŞTIRMALIK", "acik": true},
+	{"ad": "m_raf3", "yer": "raf", "n": 6, "x": -9.35, "zc": -9.6, "yon": 1, "model": "raf1", "gor": "sol2", "tabela": "KAHVALTILIK", "acik": true},
+	{"ad": "m_raf4", "yer": "raf", "n": 6, "x": -9.35, "zc": -11.2, "yon": 1, "model": "raf1", "gor": "sol2", "tabela": "TEMİZLİK", "acik": true},
+	{"ad": "m_raf5", "yer": "raf", "n": 6, "x": -4.2, "zc": -6.6, "yon": -1, "model": "raf1", "gor": "a1", "tabela": "BAKLİYAT", "acik": true},
+	{"ad": "m_raf6", "yer": "raf", "n": 6, "x": -4.2, "zc": -8.2, "yon": -1, "model": "raf1", "gor": "a1", "tabela": "ŞEKERLEME", "acik": true},
+	{"ad": "m_raf7", "yer": "raf", "n": 6, "x": -3.4, "zc": -6.6, "yon": 1, "model": "raf1", "gor": "a2", "tabela": "KAHVE · ÇAY"},
+	{"ad": "m_raf8", "yer": "raf", "n": 6, "x": -3.4, "zc": -8.2, "yon": 1, "model": "raf1", "gor": "a2", "tabela": "KONSERVE"},
+	{"ad": "m_raf9", "yer": "raf", "n": 6, "x": .8, "zc": -6.6, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "KİŞİSEL BAKIM"},
+	{"ad": "m_raf10", "yer": "raf", "n": 6, "x": .8, "zc": -8.2, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "EV"},
+	{"ad": "m_raf11", "yer": "raf", "n": 6, "x": 1.6, "zc": -6.6, "yon": 1, "model": "raf1", "gor": "b2", "tabela": "BEBEK"},
+	{"ad": "m_raf12", "yer": "raf", "n": 6, "x": 1.6, "zc": -8.2, "yon": 1, "model": "raf1", "gor": "b2", "tabela": "KIRTASİYE"},
+	{"ad": "m_dolap1", "yer": "dolap", "n": 6, "x": 9.11, "zc": -5.6, "yon": -1, "model": "dolap1", "gor": "soguk1", "tabela": "SÜT · İÇECEK", "acik": true},
+	{"ad": "m_dolap2", "yer": "dolap", "n": 6, "x": 9.11, "zc": -7.9, "yon": -1, "model": "dolap1", "gor": "soguk1", "tabela": "SOĞUK REYON", "acik": true},
+	{"ad": "m_dolap3", "yer": "dolap", "n": 6, "x": 9.11, "zc": -10.2, "yon": -1, "model": "dolap1", "gor": "soguk2", "tabela": "ŞARKÜTERİ"},
+	{"ad": "m_dolap4", "yer": "dolap", "n": 6, "x": 9.11, "zc": -12.5, "yon": -1, "model": "dolap1", "gor": "soguk2", "tabela": "SÜT ÜRÜNLERİ"},
+	{"ad": "m_ekmek", "yer": "ekmek", "n": 2, "x": -9.18, "zc": -3.0, "yon": 1, "model": "ekmek", "gor": "firin", "tabela": "TAZE EKMEK", "acik": true},
+	{"ad": "dondurucu", "yer": "dondurucu", "n": 4, "x": 9.3, "zc": -3.2, "yon": -1, "gor": "dondurucu", "tabela": "DONDURUCU"},
+	{"ad": "manav", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
+	{"ad": "manav2", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
+]
+## Bakkal mı market mi: birim listesi ve göz sayısı buna göre
+static func birimler() -> Array:
+	return BIRIM_M if Durum.mekan == "market" else BIRIM
+
+
+static func goz() -> int:
+	var n := 0
+	for b: Dictionary in birimler():
+		n += int(b["n"])
+	return n
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
 const GELISTIRME := {
 	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 20000, "ik": "para"},
@@ -218,16 +252,16 @@ static func koli_fiyat(u: String, acil: bool) -> int:
 
 ## Gözün bağlı olduğu raf birimi
 static func birim(i: int) -> Dictionary:
-	for b: Dictionary in BIRIM:
+	for b: Dictionary in birimler():
 		if i < int(b["n"]):
 			return b
 		i -= int(b["n"])
-	return BIRIM[0]
+	return birimler()[0]
 
 
 static func birim_bas(ad: String) -> int:
 	var t := 0
-	for b: Dictionary in BIRIM:
+	for b: Dictionary in birimler():
 		if b["ad"] == ad:
 			return t
 		t += int(b["n"])

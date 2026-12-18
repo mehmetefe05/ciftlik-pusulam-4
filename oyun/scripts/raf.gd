@@ -4,7 +4,7 @@ extends Node3D
 
 const KOLI_N := 6
 var main: Node
-var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": [], "manav": [], "dondurucu": []}   # her biri {kok, u, acik, kapak, ic}
+var koli := {}   # görünüm -> [{kok, u, acik, kapak, ic}]
 var tut := {}
 var parlak: MeshInstance3D
 var _pm: StandardMaterial3D
@@ -12,6 +12,8 @@ var _pm: StandardMaterial3D
 
 func kur(mn: Node) -> void:
 	main = mn
+	for v: String in Dukkan.raflar():
+		koli[v] = []
 	for v: String in koli:
 		for i in KOLI_N:
 			var k := Node3D.new()
@@ -200,7 +202,7 @@ func _tut_bas(u: String, p: Vector2, yuva: int) -> void:
 		x.position = Vector3((i - 1) * b.x * .55 if yuva < 0 else 0.0, -b.y / 2 + (.03 if i == 1 else 0.0), .04 if i == 1 else 0.0)
 		x.rotation.z = -(i - 1) * .12 if yuva < 0 else 0.0
 		g.add_child(x)
-	g.rotation_degrees.y = 90 if main.dukkan.gorunum.begins_with("raf") else (0 if main.dukkan.gorunum == "manav" else -90)
+	g.rotation.y = (main.dukkan.araba[main.dukkan.gorunum] as Node3D).rotation.y
 	add_child(g)
 	tut = {"n": g, "u": u, "yuva": yuva, "bas": p}
 	Ses.cal("al")
@@ -210,8 +212,7 @@ func _tut_bas(u: String, p: Vector2, yuva: int) -> void:
 func surukle(p: Vector2) -> void:
 	if not tut.has("n"):
 		return
-	var sol: bool = main.dukkan.gorunum.begins_with("raf")
-	var dz := Plane(Vector3.BACK, Durum.on_z() + 1.15) if main.dukkan.gorunum == "manav" else Plane(Vector3.RIGHT, -2.35 if sol else (2.85 if main.dukkan.gorunum == "dondurucu" else 2.30))
+	var dz: Plane = main.dukkan.dizme_duzlem(main.dukkan.gorunum)
 	(tut["n"] as Node3D).position = (main.dukkan as Dukkan).duzlem(p, dz)
 	var y := yuva_bul(p)
 	var ok: bool = y >= 0 and uygun(tut["u"], y) and not (tut["yuva"] == y)
