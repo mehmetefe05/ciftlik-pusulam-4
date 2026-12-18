@@ -57,6 +57,8 @@ func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 	for i in _isk.get_bone_count():
 		_kem[_isk.get_bone_name(i)] = i
 	var m: MeshInstance3D = s.find_children("*", "MeshInstance3D", true, false)[0]
+	# iskeletli modelin sınır kutusu bayatlayınca karakter birden kaybolmasın
+	m.extra_cull_margin = 1.6
 	mat = StandardMaterial3D.new()
 	mat.albedo_texture = _palet(t["model"], r)
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -391,7 +393,7 @@ func ilerle(delta: float) -> void:
 		var engel := _engel(d.normalized(), adim) if d.length() > adim else false
 		if engel:
 			_takili += delta
-			if _takili >= 2.6:
+			if _takili >= 2.2:
 				_gec = 1.2
 				_takili = 0.0
 			if d.length() < (.55 if hal == "gez" else .8) and _yol.size() == 1 and hal in ["gez", "sira"]:
@@ -400,13 +402,26 @@ func ilerle(delta: float) -> void:
 				_takili = 0.0
 				_poz(delta, false, hiz)
 				return
-			if _takili > .9:
-				var yan := Vector3(-d.z, 0, d.x).normalized() * (1.0 if get_instance_id() % 2 == 0 else -1.0)
-				var q := position + yan * adim * .7
-				if absf(q.x) < 3.0:
-					position = q
-			_bak = d.normalized()
-			_poz(delta, _takili > .9, hiz)
+			# durmaz: herkes yürüdüğü yönün sağına kayarak yol verir
+			var dn := d.normalized()
+			var sag := Vector3(-dn.z, 0, dn.x)
+			for k: float in [.7, 1.6, 3.5]:
+				var yn := (dn + sag * k).normalized()
+				if not _engel(yn, adim):
+					var q := position + yn * adim * .9
+					if (Dukkan.market() and not Dukkan._kesiyor(position, q)) or (not Dukkan.market() and absf(q.x) < 2.95):
+						position = q
+						if Dukkan.market() and Dukkan._kesiyor(position, _yol[0]):
+							# yana kayınca yol bir rafa çarpıyorsa yeniden dolan
+							var r := Dukkan.rota(position, _yol[0])
+							_yol.pop_front()
+							for ri in range(r.size() - 1, -1, -1):
+								_yol.push_front(r[ri])
+						_bak = yn
+						_poz(delta, true, hiz)
+						return
+			_bak = dn
+			_poz(delta, false, hiz)
 			return
 		elif _takili > 0.0:
 			_takili = maxf(0.0, _takili - delta * 2.0)
@@ -474,10 +489,11 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	_don("govde", Vector3(nefes + (.10 if kizgin else 0.0), s * .10, 0))
 	_don("kafa", Vector3(-nefes + (.12 if _tasi > .5 and hal == "gez" else 0.0), -s * .08 + sin(sure * .7) * .12 * (1 - _yuru), sin(sure * 1.1) * .03))
 	var kol := s * .5 * (1 - _tasi)
+	var torba_el := _torba_n != null and _torba_n.get_parent() == self
 	var t := _tasi
 	_don("kol_L", Vector3(kol - .55 * t, 0, -.02 - .10 * t))
 	_don("onkol_L", Vector3(-.18 * (1 - t) - 1.0 * t, 0, -.25 * t))
-	_don("kol_R", Vector3(-kol - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t))
+	_don("kol_R", Vector3((0.0 if torba_el else -kol) - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t + (.10 if torba_el else 0.0)))
 	_don("onkol_R", Vector3(-.18 * (1 - t) - 1.0 * t * (1 - _uzan), 0, .25 * t))
 
 

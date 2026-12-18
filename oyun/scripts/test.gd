@@ -324,6 +324,21 @@ func test() -> void:
 	await dugme(main.arayuz.ana)
 	await bekle(.4)
 	ol(main.hal == "acik" and main.dukkan.gorunum == "kasa", "kepenk kalktı")
+	# mola menüsü: düğmeler oyun dururken de çalışır
+	main.arayuz.ayar_ac()
+	await kare(3)
+	var mz0 := Durum.muzik
+	var gr0 := Durum.grafik
+	await dugme(bul("ayar_muzik"))
+	await dugme(bul("ayar_grafik"))
+	ol(Durum.muzik != mz0 and Durum.grafik != gr0 and get_tree().paused, "mola menüsü düğmeleri çalışıyor")
+	ol(bul("ana_menu") != null, "mola menüsünde ana menüye dön var")
+	await dugme(bul("ayar_muzik"))
+	for i in 2:
+		await dugme(bul("ayar_grafik"))
+	await dugme(bul("devam"))
+	await kare(2)
+	ol(not get_tree().paused and Durum.grafik == gr0, "mola menüsünden devam edildi")
 	main._dogum = 9999
 	main.plan = []
 	# nakit, gösterge kapalıyken
@@ -494,7 +509,7 @@ func test() -> void:
 	main.zaman = minf(main.zaman, Veri.GUN_SURE * .35)
 	Durum.para = 50000000
 	await tab("gelistir")
-	for k: String in ["isik", "araba", "bant", "klima", "dondurucu", "jenerator", "neon", "ekkasa", "manav2"]:
+	for k: String in ["isik", "araba", "klima", "dondurucu", "jenerator", "neon", "ekkasa", "manav2"]:
 		main.tablet._doldur()
 		await kare(2)
 		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)

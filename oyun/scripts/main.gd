@@ -1116,9 +1116,10 @@ func _birak_hepsi() -> void:
 ## Grafik: 0 pil dostu, 1 dengeli, 2 akıcı
 func grafik() -> void:
 	var g := Durum.grafik
-	Engine.max_fps = [30, 30, 60][g]
+	Engine.max_fps = [24, 30, 60][g]
 	if OS.has_feature("mobile"):
-		get_viewport().scaling_3d_scale = [.7, .85, 1.0][g]
+		# ısınmayı azaltmak için düşük çözünürlükte çizip büyütür
+		get_viewport().scaling_3d_scale = [.6, .75, .9][g]
 
 
 # ---------- şubeler (hikâye sonrası tycoon)

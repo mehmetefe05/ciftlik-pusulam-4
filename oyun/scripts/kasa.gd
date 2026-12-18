@@ -46,6 +46,8 @@ var parmak := 0
 var _on := Vector2.ZERO
 var _bas := Vector2.ZERO
 var cekmece: Node3D
+var cek_acik := false
+var _oto_ok := 1.0          # kapalıyken de görünür: tezgâhta çekmece yüzü durur
 var tabak: Node3D
 var ekran_vp: SubViewport
 var ekran_l: Label
@@ -168,7 +170,7 @@ func kur(mn: Node) -> void:
 				p.rotation = Vector3(rng.randf_range(-.15, .15), rng.randf_range(-.6, .6), rng.randf_range(-.15, .15))
 				p.scale = Vector3.ONE * 1.15
 			cekmece.add_child(p)
-	cekmece.visible = false
+	cek_acik = false
 	# para üstü tablası
 	tabak = Node3D.new()
 	tabak.position = TABLA
@@ -268,6 +270,16 @@ func _process(delta: float) -> void:
 		elif temas > 0.0:
 			temas = 0.0
 			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
+	# otomatik etiket okuyucu: banttaki ürünleri sırayla kendisi okutur
+	if Durum.var_mi("otookuyucu") and hal == "okut" and not main.kasiyer_aktif() and elle.is_empty() and not tut.has("n") and not main.olay.elektrik_yok():
+		_oto_ok -= delta
+		if _oto_ok <= 0.0:
+			_oto_ok = 1.1
+			for e in esya:
+				if not e["okundu"] and not Gorsel.kg(e["u"]):
+					_okut(e)
+					_torbaya(e)
+					break
 	if main.olay.elektrik_yok() != _karanlik:
 		ekran_yaz()
 		if not _karanlik:
@@ -355,7 +367,7 @@ func _okut(e: Dictionary) -> void:
 	_bant_hiz = .7
 	# bant ilerler
 	var i := 0
-	var mot := .2 if Durum.var_mi("bant") else 0.0
+	var mot := 0.0
 	for o in esya:
 		if not o["okundu"]:
 			o["ev"].x = (-.50 - .33 * i if esya.size() <= 4 else -.50 - .34 * (i / 2) - .06 * (i % 2)) + mot
@@ -489,7 +501,7 @@ func _odeme_sec() -> void:
 		if hal == "nakit" and ustu == 0:
 			_bitir(0)
 		return
-	cekmece.visible = true
+	cek_acik = true
 	tabak.visible = true
 	Ses.cal("cekmece")
 	create_tween().tween_property(cekmece, "position:z", CEK_ACIK, .4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -578,7 +590,7 @@ func _bitir(kayip: int, veresiye: bool = false) -> void:
 	_kart_topla()
 	for p in musteri_para:
 		var tw := create_tween()
-		tw.tween_property(p, "position", Vector3(0, CEK_Y - .05, .7) if cekmece.visible else Vector3(.9, Y, .5), .25)
+		tw.tween_property(p, "position", Vector3(0, CEK_Y - .05, .7) if cek_acik else Vector3(.9, Y, .5), .25)
 		tw.tween_callback(p.queue_free)
 	musteri_para.clear()
 	for d in tabla:
@@ -587,10 +599,10 @@ func _bitir(kayip: int, veresiye: bool = false) -> void:
 		tw.tween_callback((d["n"] as Node).queue_free)
 	tabla.clear()
 	tabak.visible = false
-	if cekmece.visible:
+	if cek_acik:
 		var tw := create_tween()
 		tw.tween_property(cekmece, "position:z", CEK_KAPALI, .3)
-		tw.tween_callback(func() -> void: cekmece.visible = false)
+		tw.tween_callback(func() -> void: cek_acik = false)
 	# eşyalar müşteriyle gider
 	for e in esya:
 		if e.has("tw") and e["tw"]:
@@ -821,7 +833,7 @@ func birak() -> void:
 		(d["n"] as Node).queue_free()
 	tabla.clear()
 	tabak.visible = false
-	cekmece.visible = false
+	cek_acik = false
 	cekmece.position.z = CEK_KAPALI
 	main.arayuz.odeme_kapat()
 	_kart_topla()

@@ -880,24 +880,32 @@ func ayar_ac() -> void:
 	var b := yazi("Mola", 48, KIRMIZI, 900)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
-	var mz: Button
-	mz = dugme("Müzik: %s" % ("açık" if Durum.muzik else "kapalı"), 34, Color("6b4a34"), func() -> void:
+	# düğme yazıları lambda içinden düğmeyi adından bulup günceller
+	var mz := dugme("Müzik: %s" % ("açık" if Durum.muzik else "kapalı"), 34, Color("6b4a34"), func() -> void:
 		Durum.muzik = not Durum.muzik
-		mz.text = "Müzik: %s" % ("açık" if Durum.muzik else "kapalı")
+		(ayar_p.find_child("ayar_muzik", true, false) as Button).text = "Müzik: %s" % ("açık" if Durum.muzik else "kapalı")
 		Ses.ayar())
+	mz.name = "ayar_muzik"
 	v.add_child(mz)
-	var se: Button
-	se = dugme("Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"), 34, Color("6b4a34"), func() -> void:
+	var se := dugme("Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"), 34, Color("6b4a34"), func() -> void:
 		Durum.efekt = not Durum.efekt
-		se.text = "Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"))
+		(ayar_p.find_child("ayar_efekt", true, false) as Button).text = "Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı")
+		Ses.ayar())
+	se.name = "ayar_efekt"
 	v.add_child(se)
-	var gr: Button
 	var gad := ["Pil dostu", "Dengeli", "Akıcı (60 FPS)"]
-	gr = dugme("Grafik: %s" % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
+	var gr := dugme("Grafik: %s" % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
 		Durum.grafik = (Durum.grafik + 1) % 3
-		gr.text = "Grafik: %s" % gad[Durum.grafik]
+		(ayar_p.find_child("ayar_grafik", true, false) as Button).text = "Grafik: %s" % gad[Durum.grafik]
 		main.grafik())
+	gr.name = "ayar_grafik"
 	v.add_child(gr)
+	var am := dugme("Ana menüye dön", 30, Color("6b4a34"), func() -> void:
+		get_tree().paused = false
+		Durum.kaydet()
+		get_tree().reload_current_scene())
+	am.name = "ana_menu"
+	v.add_child(am)
 	if Durum.mekan != "market":
 		# deneme kısayolu: hikâyeyi bitirip Halil Market'e geçer
 		var tm := dugme("Test: Halil Market'e geç", 28, Color("3c4a5c"), func() -> void:
