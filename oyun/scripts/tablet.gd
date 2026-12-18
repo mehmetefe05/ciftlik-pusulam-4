@@ -2,7 +2,7 @@ class_name Tablet
 extends CanvasLayer
 ## Dükkân tableti: sipariş, geliştirme, ürün çeşitleri, personel, veresiye defteri ve görevler.
 
-const SEKME := [["mahalle", "Mahalle", "rakip"], ["siparis", "Sipariş", "kamyon"], ["gelistir", "Geliştir", "yukselt"], ["urun", "Ürünler", "urun"], ["personel", "Personel", "kisi"], ["defter", "Veresiye", "defter"], ["gorev", "Görevler", "gorev"], ["gorunum", "Görünüm", "gorunum"]]
+const SEKME := [["mahalle", "Mahalle", "rakip"], ["siparis", "Sipariş", "kamyon"], ["gelistir", "Geliştir", "yukselt"], ["urun", "Ürünler", "urun"], ["personel", "Personel", "kisi"], ["defter", "Veresiye", "defter"], ["gorev", "Görevler", "gorev"], ["gorunum", "Görünüm", "gorunum"], ["sube", "Şubeler", "sube"]]
 const ZEMIN := Color("fbf3e2")
 var main: Node
 var acik := false
@@ -88,7 +88,7 @@ func _kur() -> void:
 			_kay.scroll_vertical = 0
 			_doldur(), x[2])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.y = 78
+		b.custom_minimum_size.y = 72
 		b.name = "sek_" + x[0]
 		sv.add_child(b)
 		_sek[x[0]] = b
@@ -161,7 +161,7 @@ func _doldur() -> void:
 			(_sek[k] as Button).add_theme_stylebox_override(d, Arayuz.stil(c, 20, c.lightened(.15), 2, 16))
 	_para.text = Veri.tl(Durum.para)
 	var bas: Label = _kok.find_child("baslik", true, false)
-	bas.text = {"siparis": "Toptancı siparişi", "gelistir": "Dükkânı geliştir", "urun": "Yeni ürün çeşitleri", "personel": "Personel", "defter": "Veresiye defteri", "gorev": "Görevler", "mahalle": "Mahalle ve rakip", "gorunum": "Dükkânın görünümü"}[sekme]
+	bas.text = {"siparis": "Toptancı siparişi", "gelistir": "Dükkânı geliştir", "urun": "Yeni ürün çeşitleri", "personel": "Personel", "defter": "Veresiye defteri", "gorev": "Görevler", "mahalle": "Mahalle ve rakip", "gorunum": "Dükkânın görünümü", "sube": "Şubeler"}[sekme]
 	match sekme:
 		"siparis":
 			_siparis()
@@ -179,6 +179,8 @@ func _doldur() -> void:
 			_mahalle()
 		"gorunum":
 			_gorunum()
+		"sube":
+			_sube()
 	(_alt.get_parent() as Control).visible = _alt.get_child_count() > 0
 
 
@@ -485,6 +487,41 @@ func _gorunum() -> void:
 				await get_tree().process_frame
 				_kay.scroll_vertical = k, "koz_" + id, 110)
 			b.disabled = not_ != "" or (not var_ and Durum.para < int(x[4]))
+			h.add_child(b)
+
+
+# ---------- şubeler
+func _sube() -> void:
+	if not Durum.hikaye_bitti:
+		_ic.add_child(Arayuz.yazi("Şubeler hikâye bitince açılır: önce Ucuz Zincir'le 50 günlük kapışmayı kazan.", 28, Arayuz.KIRMIZI, 800))
+		return
+	var top := 0
+	for id: String in Durum.subeler:
+		top += int(Durum.subeler[id]["son"])
+	_ic.add_child(Arayuz.yazi("%d şube · dünkü toplam kâr %s. Kâr her akşam kasaya girer." % [Durum.subeler.size(), Veri.tl(top)], 26, Arayuz.KIRMIZI, 800))
+	for id: String in Veri.SUBE:
+		var v: Dictionary = Veri.SUBE[id]
+		if not Durum.subeler.has(id):
+			var h := _kart(_ic, load("res://tex/ik_sube.png"), "%s · %s" % [v["ad"], v["yer"]], "%s\n%d raf ile başlar, günlük kira %s" % [v["acik"], v["raf"], Veri.tl(v["kira"])], false, Arayuz.GRI)
+			var b := _dgm("Satın al · " + Veri.tl(v["fiyat"]), 24, Arayuz.YESIL, func() -> void:
+				if main.sube_al(id):
+					_doldur(), "sube_al_" + id, 300)
+			b.disabled = Durum.para < int(v["fiyat"])
+			h.add_child(b)
+			continue
+		var d: Dictionary = Durum.subeler[id]
+		var h := _kart(_ic, load("res://tex/ik_sube.png"), "%s · %s" % [v["ad"], v["yer"]], "Raf %d/%d · Personel %d/%d · Dekor %d/%d\nGünlük ciro ~%s, masraf %s, dün %s" % [d["raf"], v["max"], d["kisi"], Veri.SUBE_KISI, d["dekor"], Veri.SUBE_DEKOR, Veri.tl(main.sube_ciro(id)), Veri.tl(main.sube_masraf(id)), Veri.tl(d["son"])], false, Arayuz.YESIL)
+		for ne: Array in [["raf", "+Raf"], ["kisi", "+Personel"], ["dekor", "Yenile"]]:
+			var ust: int = {"raf": v["max"], "kisi": Veri.SUBE_KISI, "dekor": Veri.SUBE_DEKOR}[ne[0]]
+			var f: int = main.sube_maliyet(id, ne[0])
+			var b := _dgm("%s\n%s" % [ne[1], Veri.tl(f)] if int(d[ne[0]]) < ust else ne[1] + "\ntamam", 19, Color("c98a12"), func() -> void:
+				if main.sube_gelistir(id, ne[0]):
+					var k := _kay.scroll_vertical
+					_doldur()
+					await get_tree().process_frame
+					_kay.scroll_vertical = k, "sube_%s_%s" % [ne[0], id], 132)
+			b.custom_minimum_size.y = 84
+			b.disabled = int(d[ne[0]]) >= ust or Durum.para < f
 			h.add_child(b)
 
 

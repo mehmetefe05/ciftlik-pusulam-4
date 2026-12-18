@@ -28,6 +28,7 @@ var grafik := 1              # 0 pil dostu, 1 dengeli, 2 akıcı
 var esya := {}               # dedenin eşyaları
 var kozmetik := {}           # alınan görünümler
 var gorunum := {}            # kategori -> seçili
+var subeler := {}            # id -> {raf, kisi, dekor, son}
 var en_ciro := 0
 var gece := false
 var hikaye := false
@@ -67,6 +68,7 @@ func sifirla() -> void:
 	esya = {}
 	kozmetik = {}
 	gorunum = {}
+	subeler = {}
 	gece = false
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
@@ -82,7 +84,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler"]
 
 
 func kaydet() -> void:

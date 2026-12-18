@@ -314,7 +314,7 @@ func rozet_kontrol() -> void:
 	var k := {"siftah": c.get("musteri", 0) >= 1, "m100": c.get("musteri", 0) >= 100, "m500": c.get("musteri", 0) >= 500, "m1000": c.get("musteri", 0) >= 1000,
 		"e100": c.get("ekmek", 0) >= 100, "e500": c.get("ekmek", 0) >= 500, "k25": c.get("kart", 0) >= 25, "v10": c.get("veresiye", 0) >= 10, "o5": c.get("odenen", 0) >= 5,
 		"a5": c.get("acil", 0) >= 5, "s10": c.get("siparis", 0) >= 10, "h3": c.get("hatasiz", 0) >= 3, "y3": c.get("uc_yildiz", 0) >= 1, "y10": c.get("uc_yildiz", 0) >= 10,
-		"c20": Durum.urunler.size() >= 20, "ekip": Durum.personel.size() >= 3}
+		"c20": Durum.urunler.size() >= 20, "ekip": Durum.personel.size() >= 3, "sube1": Durum.subeler.size() >= 1, "sube5": Durum.subeler.size() >= 5}
 	for r: String in k:
 		if k[r]:
 			rozet_ver(r)

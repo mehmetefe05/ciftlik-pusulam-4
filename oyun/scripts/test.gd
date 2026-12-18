@@ -515,6 +515,14 @@ func test() -> void:
 		await dugme(bul("hikaye_devam"))
 		await bekle(.15)
 	ol(Durum.hikaye_bitti and Durum.zincir() == "kapali" and Durum.esya.has("saat"), "final: zincir kapandı, saat verildi")
+	# şubeler
+	Durum.para = 50000000
+	await tab("sube")
+	ol(await tdugme("sube_al_cami") and Durum.subeler.has("cami"), "şube satın alındı")
+	ol(await tdugme("sube_raf_cami") and int(Durum.subeler["cami"]["raf"]) == 3, "şubeye raf eklendi")
+	ol(await tdugme("sube_kisi_cami") and int(Durum.subeler["cami"]["kisi"]) == 1, "şubeye personel alındı")
+	await tkapat()
+	ol(main.sube_gelir() > 0 and Durum.rozet.has("sube1"), "şube kâr getiriyor")
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -741,4 +749,13 @@ func ekranlar() -> void:
 	main.sahne("kasa")
 	await bekle(.6)
 	await cek("19_saat_tezgahta")
+	Durum.para = 30000000
+	main.sube_al("cami")
+	main.sube_al("carsi")
+	main.sube_gelistir("cami", "raf")
+	main.sube_gelistir("cami", "kisi")
+	main.sube_gelir()
+	main.tablet.ac("sube")
+	await bekle(.4)
+	await cek("20_subeler")
 	get_tree().quit()

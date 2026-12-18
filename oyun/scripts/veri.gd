@@ -269,5 +269,19 @@ const ROZET := [
 	["dugun", "Düğün bizden", "Düğün siparişini yetiştirdin"],
 	["ekip", "Ekip kuruldu", "Üç çalışanın da işe başladı"],
 	["pay70", "Mahallenin gözdesi", "Mahalle payın %70'i geçti"],
+	["sube1", "İlk şube", "Başka mahallede ilk dükkânını açtın"],
+	["sube5", "Bakkal zinciri", "Beş şubenin hepsi senin (ironik, değil mi?)"],
 ]
 const ROZET_ODUL := 5000
+
+
+## Hikâye bitince başka mahallelerde şube (kuruş). gelir: raf başına günlük ciro katkısı
+const SUBE := {
+	"cami": {"ad": "Cami Yanı Bakkalı", "yer": "Yeşilova Mahallesi", "fiyat": 1500000, "kira": 20000, "gelir": 18000, "raf": 2, "max": 6, "acik": "Küçük, samimi bir köşe bakkalı. Sabah ekmeği çok satar."},
+	"carsi": {"ad": "Çarşı Şarküteri", "yer": "Eski Çarşı", "fiyat": 4000000, "kira": 45000, "gelir": 26000, "raf": 3, "max": 8, "acik": "Esnafın uğrak yeri. Peynir, zeytin, sucuk."},
+	"sahil": {"ad": "Sahil Büfesi", "yer": "Irmak Kenarı", "fiyat": 6000000, "kira": 60000, "gelir": 30000, "raf": 3, "max": 8, "acik": "Yürüyüş yolunda. Dondurma ve içecek kapışılır."},
+	"kampus": {"ad": "Kampüs Market", "yer": "Üniversite Yolu", "fiyat": 9000000, "kira": 90000, "gelir": 34000, "raf": 4, "max": 10, "acik": "Öğrenciler hiç eksik olmaz. Makarna, cips, enerji."},
+	"merkez": {"ad": "Merkez Süpermarket", "yer": "Şehir Merkezi", "fiyat": 25000000, "kira": 250000, "gelir": 42000, "raf": 8, "max": 20, "acik": "Eski Ucuz Zincir binası. Büyük ciro, büyük masraf."},
+}
+const SUBE_KISI := 4
+const SUBE_DEKOR := 3

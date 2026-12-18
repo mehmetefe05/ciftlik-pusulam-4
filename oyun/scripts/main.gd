@@ -210,6 +210,10 @@ func gun_sonu() -> void:
 	s["gun"] = Durum.gun
 	s["yildiz"] = y
 	s["olay"] = olay.gun_sonu(s)
+	var sg := sube_gelir()
+	if not Durum.subeler.is_empty():
+		Durum.para += sg
+		s["olay"].append("Şubelerden bugün: %s" % Veri.tl(sg))
 	s["kira"] = kira
 	s["maas"] = maaslar
 	s["zarar"] = int(gunluk["zarar"]) + bayat
@@ -916,3 +920,56 @@ func grafik() -> void:
 	Engine.max_fps = [30, 30, 60][g]
 	if OS.has_feature("mobile"):
 		get_viewport().scaling_3d_scale = [.7, .85, 1.0][g]
+
+
+# ---------- şubeler (hikâye sonrası tycoon)
+func sube_ciro(id: String) -> int:
+	var v: Dictionary = Veri.SUBE[id]
+	var d: Dictionary = Durum.subeler[id]
+	return int(int(v["gelir"]) * int(d["raf"]) * (1.0 + .2 * int(d["kisi"])) * (1.0 + .12 * int(d["dekor"])))
+
+
+func sube_masraf(id: String) -> int:
+	var v: Dictionary = Veri.SUBE[id]
+	return int(v["kira"]) + int(Durum.subeler[id]["kisi"]) * int(v["gelir"]) * 9 / 10
+
+
+func sube_maliyet(id: String, ne: String) -> int:
+	var f: int = Veri.SUBE[id]["fiyat"]
+	return {"raf": f * 12 / 100, "kisi": f * 15 / 100, "dekor": f * 20 / 100}[ne]
+
+
+## Günün şube kârı: biraz şans payı
+func sube_gelir() -> int:
+	var t := 0
+	for id: String in Durum.subeler:
+		var n := int((sube_ciro(id) * rng.randf_range(.85, 1.15)) - sube_masraf(id))
+		Durum.subeler[id]["son"] = n
+		t += n
+	return t
+
+
+func sube_al(id: String) -> bool:
+	var f: int = Veri.SUBE[id]["fiyat"]
+	if not Durum.hikaye_bitti or Durum.subeler.has(id) or Durum.para < f:
+		return false
+	Durum.para -= f
+	Durum.subeler[id] = {"raf": int(Veri.SUBE[id]["raf"]), "kisi": 0, "dekor": 0, "son": 0}
+	olay.rozet_kontrol()
+	Ses.cal("mutlu")
+	arayuz.bildir("%s artık senin! Kârı her akşam kasaya girer." % Veri.SUBE[id]["ad"], Color("2c8a55"), 6.0)
+	Durum.kaydet()
+	return true
+
+
+func sube_gelistir(id: String, ne: String) -> bool:
+	var d: Dictionary = Durum.subeler[id]
+	var ust: int = {"raf": Veri.SUBE[id]["max"], "kisi": Veri.SUBE_KISI, "dekor": Veri.SUBE_DEKOR}[ne]
+	var f := sube_maliyet(id, ne)
+	if int(d[ne]) >= ust or Durum.para < f:
+		return false
+	Durum.para -= f
+	d[ne] = int(d[ne]) + 1
+	Ses.cal("mutlu")
+	Durum.kaydet()
+	return true
