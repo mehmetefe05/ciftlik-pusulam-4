@@ -423,7 +423,7 @@ func test() -> void:
 	for u: String in Veri.URUN:
 		if not Durum.urunler.has(u) and await tdugme("urun_" + u):
 			n += 1
-	ol(Durum.urunler.size() == Veri.URUN.size() - 4, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
+	ol(Durum.urunler.size() == Veri.URUN.size() - 7, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
 	await tab("gorev")
 	var gs := 0
 	while await tdugme("odul"):
@@ -458,7 +458,7 @@ func test() -> void:
 	main.zaman = minf(main.zaman, Veri.GUN_SURE * .35)
 	Durum.para = 50000000
 	await tab("gelistir")
-	for k: String in ["isik", "araba", "bant", "klima", "dondurucu", "jenerator", "neon", "ekkasa"]:
+	for k: String in ["isik", "araba", "bant", "klima", "dondurucu", "jenerator", "neon", "ekkasa", "manav2"]:
 		main.tablet._doldur()
 		await kare(2)
 		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)
@@ -466,6 +466,10 @@ func test() -> void:
 	ol(not main.kasiyer_aktif(), "ana kasa yine oyuncunun")
 	await tab("urun")
 	ol(await tdugme("urun_kiyma") and Durum.urunler.has("kiyma"), "dondurucuya kıyma geldi")
+	for u: String in ["salatalik", "biber", "limon"]:
+		main.tablet._doldur()
+		await kare(2)
+		ol(await tdugme("urun_" + u) and Durum.yuva_bul(u) >= Veri.birim_bas("manav2"), "manavın ön basamağına geldi: " + u)
 	await tkapat()
 	for u: String in Durum.urunler:
 		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = Veri.kapasite(u)
@@ -486,7 +490,11 @@ func test() -> void:
 			break
 		await bekle(.1)
 	ol(int(main.gunluk["musteri"]) == ms2 + 1, "ek kasada Elif satış yaptı")
-	ol(not is_instance_valid(m2) or not m2.arabali, "araba kasada bırakıldı")
+	for w in 200:
+		if not is_instance_valid(m2) or not m2.arabali:
+			break
+		await bekle(.1)
+	ol(not is_instance_valid(m2) or not m2.arabali, "müşteri çıkarken arabayı girişe bıraktı")
 	await musteriyi_bitir()
 	for w in 200:
 		if main.dukkan.park_kullan == 0:
@@ -509,6 +517,8 @@ func test() -> void:
 	ol(main.olay.elektrik_yok(), "jeneratör yokken elektrik kesildi")
 	ol(await kasaya_gelsin(["cay"]), "kesintide müşteri kasada")
 	ol(main.olay.elektrik_yok(), "kesinti sürüyor")
+	await kare(2)
+	ol(not main.kasa.ekran_l.visible, "kesintide kasa ekranı söndü")
 	main.sahne("kasa")
 	await bekle(1.1)
 	var ec: Dictionary = main.kasa.esya[0]
@@ -533,10 +543,12 @@ func test() -> void:
 	ol(main.kasa.hal == "nakit", "kesintide kart yerine nakit")
 	await musteriyi_bitir()
 	main.olay._kes_bitir()
+	await kare(2)
+	ol(main.kasa.ekran_l.visible, "elektrik gelince kasa ekranı yandı")
 	ol(int(Durum.yuvalar[Durum.yuva_bul("kiyma")]["adet"]) == kyy, "kesintide ürün bozulmadı")
 	Durum.gel["jenerator"] = true
 	# dikey dondurucuya ve manava koli dizme
-	for u: String in ["kiyma", "domates"]:
+	for u: String in ["kiyma", "domates", "salatalik"]:
 		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
 		Durum.depo[u] = 12
 		main.dukkan.yuva_say(Durum.yuva_bul(u))
@@ -647,6 +659,26 @@ func test() -> void:
 	ol(await tdugme("sube_kisi_cami") and int(Durum.subeler["cami"]["kisi"]) == 1, "şubeye personel alındı")
 	await tkapat()
 	ol(main.sube_gelir() > 0 and Durum.rozet.has("sube1"), "şube kâr getiriyor")
+	# gün atlama: hikâye bitti, senaryosuz gün
+	Durum.gun = 53
+	main.sabah()
+	await kare(3)
+	ol(main.arayuz.atla_b.visible, "hikâye sonrası sabah: günü atla düğmesi var")
+	_doldur()
+	var yz := Durum.yildiz
+	var rz := Durum.rozet.size()
+	var pa := Durum.para
+	await dugme(bul("gunu_atla"))
+	await bekle(.5)
+	ol(main.hal == "bitti" and int(main.gunluk["musteri"]) > 3 and Durum.gun == 53, "gün atlandı (%d müşteri, ciro %s)" % [int(main.gunluk["musteri"]), Veri.tl(int(main.gunluk["ciro"]))])
+	ol(Durum.yildiz == yz and Durum.rozet.size() == rz, "atlanan günde yıldız/rozet yok")
+	ol(Durum.para != pa, "atlanan günün geliri ve giderleri işlendi")
+	await dugme(bul("devam"))
+	await bekle(.5)
+	Durum.gun = 55
+	main.sabah()
+	await kare(3)
+	ol(not main.arayuz.atla_b.visible, "senaryo gününde atlama yok")
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -920,13 +952,14 @@ func kus() -> void:
 	await bekle(.5)
 	await cek("kus_tablet")
 	main.tablet.kapat()
-	for i in 7:
+	for i in 9:
 		main.musteri_gelsin({"tip": Veri.TIPLER[i % Veri.TIPLER.size()], "liste": ["kiyma", "domates", "sut", "cips"], "kart": false, "poset": false, "veresiye": false, "telefon": false})
 		await bekle(1.3)
+	await bekle(6.0)
 	main.calisan_gelsin("dede")
 	main.calisan["dede"].position = Personel.TABURE
 	main.calisan["dede"]._yol.clear()
-	for u: String in ["domates", "kiyma", "sut", "makarna"]:
+	for u: String in ["domates", "salatalik", "kiyma", "sut", "makarna"]:
 		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
 		Durum.depo[u] = 12
 		main.dukkan.yuva_say(Durum.yuva_bul(u))

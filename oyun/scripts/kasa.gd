@@ -51,6 +51,8 @@ var ekran_vp: SubViewport
 var ekran_l: Label
 var ekran_t: Label
 var lazer: StandardMaterial3D
+var ekran_bg: ColorRect
+var _karanlik := false
 var bant: StandardMaterial3D
 var musteri_para: Array[Node3D] = []
 var _bant_hiz := 0.0
@@ -74,6 +76,7 @@ func kur(mn: Node) -> void:
 	bg.color = Color("0d2b22")
 	bg.size = Vector2(400, 240)
 	ekran_vp.add_child(bg)
+	ekran_bg = bg
 	ekran_t = _yazi(bg, Rect2(14, 14, 372, 60), 34, Color("7fd6ae"))
 	ekran_l = _yazi(bg, Rect2(14, 80, 372, 140), 74, Color("b8ffd9"))
 	var em := StandardMaterial3D.new()
@@ -233,6 +236,11 @@ func _bant_doku() -> ImageTexture:
 
 
 func ekran_yaz(ust_yazi: String = "") -> void:
+	# elektrik yokken müşteri ekranı söner
+	_karanlik = main.olay != null and main.olay.elektrik_yok()
+	ekran_bg.color = Color(.015, .02, .02) if _karanlik else Color("0d2b22")
+	ekran_t.visible = not _karanlik
+	ekran_l.visible = not _karanlik
 	ekran_t.text = ust_yazi if ust_yazi != "" else ("TOPLAM" if hal != "bos" else "HOŞ GELDİNİZ")
 	ekran_l.text = Veri.tl(toplam)
 	ekran_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -260,8 +268,12 @@ func _process(delta: float) -> void:
 		elif temas > 0.0:
 			temas = 0.0
 			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
+	if main.olay.elektrik_yok() != _karanlik:
+		ekran_yaz()
+		if not _karanlik:
+			lazer.albedo_color = Color(1, .12, .08)
 	if main.olay.elektrik_yok():
-		lazer.albedo_color = Color(.12, .05, .05)
+		lazer.albedo_color = Color(.04, .02, .02)
 	elif not elle.is_empty():
 		# elektrik geldi (ya da jeneratör alındı): bekleyen ürün okunur
 		var e := elle
@@ -334,8 +346,9 @@ func _okut(e: Dictionary) -> void:
 		terazi_l.text = "%.3f kg" % e["kg"]
 		terazi_l.text = terazi_l.text.replace(".", ",")
 	Ses.cal("bip")
-	lazer.albedo_color = Color(2.2, 1.2, .9)
-	create_tween().tween_property(lazer, "albedo_color", Color(1, .12, .08), .25)
+	if not main.olay.elektrik_yok():
+		lazer.albedo_color = Color(2.2, 1.2, .9)
+		create_tween().tween_property(lazer, "albedo_color", Color(1, .12, .08), .25)
 	main.arayuz.ucan(Veri.tl(f), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
 	ekran_yaz()
 	main.okutuldu(e["u"])

@@ -531,6 +531,9 @@ func yuva_yeri(i: int) -> Transform3D:
 	if b["yer"] == "dolap":
 		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.36 if k < 4 else 3.30, [1.29, .82, .33][k / 2], zc + (-.525 if k % 2 == 0 else .525)))
 	if b["yer"] == "manav":
+		if b["ad"] == "manav2":
+			# öndeki alçak basamak
+			return Transform3D(Basis.IDENTITY, Vector3(-1.45 + k * .70, .43, Durum.on_z() + 1.15))
 		return Transform3D(Basis.IDENTITY, Vector3(-1.45 + k * .70, .60, Durum.on_z() + .62))
 	if b["yer"] == "dondurucu":
 		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.53, [1.22, .60][k / 2], DONDUR.z + (-.28 if k % 2 == 0 else .28)))
@@ -644,7 +647,11 @@ func yerleri_yenile() -> void:
 			etiket_q[i].transform = Transform3D(t.basis, Vector3(3.20, t.origin.y - .035, t.origin.z))
 		else:
 			etiket_q[i].transform = Transform3D(t.basis, t.origin + t.basis.z * on + Vector3(0, -.028, 0))
-	var mi := Veri.BIRIM.size() - 2
+	var mi := 0
+	while mi < Veri.BIRIM.size() and Veri.BIRIM[mi]["ad"] != "manav":
+		mi += 1
+	if tabela.size() > Veri.BIRIM.size() - 1:
+		tabela[Veri.BIRIM.size() - 1].visible = false   # manav2 aynı tabelayı kullanır
 	if tabela.size() > mi:
 		tabela[mi].position = Vector3(-.75, .92, Durum.on_z() + .30)
 	if araba.has("manav"):
@@ -709,6 +716,19 @@ func yerleri_yenile() -> void:
 		g.scale = Vector3(1.3, 1, .45)
 		g.position = Vector3(-.75, .008, z)
 		manav_n.add_child(g)
+		if Durum.birim_acik("manav2"):
+			# önde alçak basamak ve üç kasa
+			var oz := Durum.on_z() + 1.15
+			Gorsel.kutu(Vector3(2.25, .04, .44), Vector3(-.75, .39, oz), ah, manav_n)
+			Gorsel.kutu(Vector3(2.25, .37, .03), Vector3(-.75, .19, oz + .205), ah, manav_n)
+			for sx: int in [-1, 1]:
+				Gorsel.kutu(Vector3(.04, .37, .40), Vector3(-.75 + sx * 1.1, .19, oz), ah, manav_n)
+			for k in 3:
+				var x := -1.45 + k * .70
+				Gorsel.kutu(Vector3(.62, .015, .40), Vector3(x, .415, oz), sa, manav_n)
+				for s: int in [-1, 1]:
+					Gorsel.kutu(Vector3(.02, .11, .40), Vector3(x + s * .30, .465, oz), sa, manav_n)
+					Gorsel.kutu(Vector3(.62, .11, .02), Vector3(x, .465, oz + s * .19), sa, manav_n)
 
 
 func yuva_say(i: int, zipla: bool = false) -> void:
@@ -913,31 +933,4 @@ func park_degis(d: int) -> void:
 
 func park_sifirla() -> void:
 	park_kullan = 0
-	for c in get_children():
-		if c.has_meta("donen_araba"):
-			c.queue_free()
 	_park_goster()
-
-
-## Bırakılan araba bir an bekler, sonra boş koridordan yerine döner
-func araba_don(a: Node3D, g: Transform3D, yan: Vector3) -> void:
-	a.set_meta("donen_araba", true)
-	add_child(a)
-	a.global_transform = g
-	var son := Vector3(3.42 - (PARK_N - park_kullan) * .15, 0, Durum.on_z() + 1.0)
-	var yol: Array[Vector3] = [Vector3(yan.x, 0, yan.z), Vector3(1.25, 0, -2.0), Vector3(2.3, 0, Durum.on_z() + 1.6), Vector3(2.4, 0, son.z), son]
-	var tw := create_tween()
-	tw.tween_property(a, "position", yol[0], .3)
-	tw.tween_interval(1.6)
-	var onceki := yol[0]
-	for i in range(1, yol.size()):
-		var p := yol[i]
-		var yon := p - onceki
-		if yon.length() > .01:
-			tw.tween_property(a, "rotation:y", atan2(yon.x, yon.z), .2)
-		tw.tween_property(a, "position", p, yon.length() / 1.6)
-		onceki = p
-	tw.tween_property(a, "rotation:y", PI / 2, .2)
-	tw.tween_callback(func() -> void:
-		a.queue_free()
-		park_degis(-1))

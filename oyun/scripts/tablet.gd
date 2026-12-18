@@ -385,7 +385,7 @@ func _urunler() -> void:
 	for u: String in l:
 		var v: Dictionary = Veri.URUN[u]
 		var yer := Durum.bos_goz(u) >= 0
-		var h := _kart(g, Gorsel.kucuk(u), v["ad"], "Alış %s · Satış %s%s" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), "" if yer else "\nBoş göz yok: " + {"raf": "yeni raf al", "dolap": "dolap al", "manav": "manav tezgâhı al"}.get(v["yer"], "")], not yer)
+		var h := _kart(g, Gorsel.kucuk(u), v["ad"], "Alış %s · Satış %s%s" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), "" if yer else "\nBoş göz yok: " + {"raf": "yeni raf al", "dolap": "dolap al", "manav": "manav genişletme al" if Durum.var_mi("manav") else "manav tezgâhı al"}.get(v["yer"], "")], not yer)
 		var b := _dgm(Veri.tl(v["lisans"]), 25, Arayuz.YESIL, func() -> void:
 			if main.urun_al(u):
 				_doldur(), "urun_" + u, 150)

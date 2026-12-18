@@ -204,6 +204,18 @@ func _ust() -> void:
 	ipucu_p.visible = false
 
 
+var atla_b: Button
+
+
+## Hikâye sonrası sabah: "Kepengi kaldır"ın altında
+func atla_goster(g: bool) -> void:
+	atla_b.visible = g
+	if g:
+		atla_b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE)
+		atla_b.offset_top += 140
+		atla_b.offset_bottom += 140
+
+
 ## Sabah sağ kenarda, kasada sağ altta
 func ana_yer(t: String, altta: bool) -> void:
 	ana.text = t
@@ -276,6 +288,12 @@ func _gezinme() -> void:
 	_bildir_v.add_theme_constant_override("separation", 8)
 	_bildir_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(_bildir_v)
+	atla_b = dugme("Günü atla", 28, Color("3c4a5c"), func() -> void: main.gunu_atla())
+	atla_b.name = "gunu_atla"
+	atla_b.custom_minimum_size = Vector2(225, 84)
+	atla_b.visible = false
+	kok.add_child(atla_b)
+	_paneller.append(atla_b)
 	ana = dugme("", 40, YESIL, func() -> void: main.ana_dugme())
 	ana.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	ana.grow_horizontal = Control.GROW_DIRECTION_BEGIN

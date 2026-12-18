@@ -4,6 +4,14 @@ extends Node3D
 
 const KASA_YER := Vector3(-.05, 0, -1.02)
 const SIRA := [Vector3(-1.05, 0, -1.55), Vector3(-1.95, 0, -2.0), Vector3(-1.5, 0, -3.0), Vector3(-.6, 0, -3.5)]
+## Arabalı sırada araba boyu kadar ara
+const SIRA_A := [Vector3(-1.25, 0, -1.75), Vector3(-2.25, 0, -2.55), Vector3(-1.75, 0, -3.8), Vector3(-.55, 0, -4.3)]
+
+
+static func sira_yeri(i: int) -> Vector3:
+	var a := Durum.var_mi("araba")
+	var l: Array = SIRA_A if a else SIRA
+	return l[mini(i, 3)] + Vector3(.25 * maxi(0, i - 3), 0, -(1.2 if a else .8) * maxi(0, i - 3))
 
 var tip: Dictionary
 var ad := ""
@@ -109,21 +117,28 @@ func _araba_al() -> void:
 	arabali = true
 	_araba_n = araba_model()
 	_araba_n.position = Vector3(0, 0, .46)
+	_araba_n.visible = not _soluk
 	add_child(_araba_n)
 	_sepet_n.position = Vector3(0, .52, .50)
 	_sepet_n.scale = Vector3.ONE * 1.2
 	_sepet_n.get_child(0).visible = false
 
 
-## Arabayı bırakır; araba kendi kendine girişteki yerine döner
+## Kasada araba yana çekilir; çıkarken girişteki yerine bırakılır
+func araba_yana(yan: bool) -> void:
+	if not arabali:
+		return
+	_araba_n.position = Vector3(.66, 0, .05) if yan else Vector3(0, 0, .46)
+	_araba_n.rotation.y = 0.0
+
+
 func araba_birak() -> void:
 	if not arabali:
 		return
 	arabali = false
-	var g := _araba_n.global_transform
-	remove_child(_araba_n)
-	main.dukkan.araba_don(_araba_n, g, global_position - global_basis.x * .62)
+	_araba_n.queue_free()
 	_araba_n = null
+	main.dukkan.park_degis(-1)
 	_sepet_n.position = Vector3(0, .86, .31)
 	_sepet_n.scale = Vector3.ONE
 	_sepet_n.get_child(0).visible = true
@@ -169,6 +184,41 @@ func git(yol: Array[Vector3]) -> void:
 	_yol = yol
 
 
+## Çarpışma: gövde ve (varsa) araba noktaları başkalarınınkine çok yaklaşmasın
+var _takili := 0.0
+var _gec := 0.0
+
+
+func noktalar(yon: Vector3 = Vector3.INF) -> Array:
+	var l := [position]
+	if arabali:
+		var f := yon if yon != Vector3.INF else Vector3(sin(rotation.y), 0, cos(rotation.y))
+		l.append(position + f * .72)
+	return l
+
+
+func _engel(yon: Vector3, adim: float) -> bool:
+	if main == null or _gec > 0.0:
+		return false
+	var ben := noktalar(yon)
+	var sonra: Array = ben.map(func(p: Vector3) -> Vector3: return p + yon * adim * 4.0)
+	var kisiler: Array = main.musteriler.duplicate()
+	kisiler.append_array(main.calisan.values())
+	for o in kisiler:
+		if o == self or not is_instance_valid(o):
+			continue
+		var on: Array = (o as Musteri).noktalar()
+		if (on[0] as Vector3).distance_to(position) > 2.5:
+			continue
+		for i in ben.size():
+			var b: Vector3 = sonra[i]
+			for c: Vector3 in on:
+				var r := .5 if i == 0 else .42
+				if b.distance_to(c) < r and b.distance_to(c) < (ben[i] as Vector3).distance_to(c) - .001:
+					return true
+	return false
+
+
 func vardi() -> bool:
 	return _yol.is_empty()
 
@@ -208,6 +258,8 @@ func _siradaki() -> void:
 	p.y = 0
 	p.z += randf_range(-.12, .12)
 	p.x = clampf(p.x, -2.85, 2.65)
+	if Veri.birim(_hedef)["yer"] == "manav":
+		p.z = Durum.on_z() + 1.8   # iki basamaklı tezgâhın önünde durur
 	if _yol.is_empty() and absf(position.x - p.x) > 2.5:
 		_yol.append(Vector3(0, 0, clampf((position.z + p.z) / 2, Durum.on_z() + 1.0, -2.6)))
 	_yol.append(p)
@@ -241,14 +293,17 @@ func _al() -> void:
 
 func sepeti_bosalt() -> void:
 	_sepet_n.visible = false
-	araba_birak()
+	araba_yana(true)
 
 
 func cik(mutlu: bool) -> void:
-	araba_birak()
+	araba_yana(false)
 	hal = "cik"
 	kizgin = not mutlu
-	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, Durum.on_z() + 1.4), kapi(), dis(), Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)]
+	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, Durum.on_z() + 1.6)]
+	if arabali:
+		y.append(Dukkan.park_yeri())
+	y.append_array([kapi(), dis(), Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)])
 	git(y)
 
 
@@ -260,11 +315,38 @@ func ilerle(delta: float) -> void:
 		var d := _yol[0] - position
 		d.y = 0
 		var adim := hiz * delta
+		# önü kapalıysa bekle; uzun sürerse yana kay, en sonunda geç (kilitlenmesin)
+		_gec = maxf(0.0, _gec - delta)
+		var engel := _engel(d.normalized(), adim) if d.length() > adim else false
+		if engel:
+			_takili += delta
+			if _takili >= 2.6:
+				_gec = 1.2
+				_takili = 0.0
+			if d.length() < (.55 if hal == "gez" else .8) and _yol.size() == 1 and hal in ["gez", "sira"]:
+				# hedefin dibindeyken komşu doluysa olduğu yerde durur
+				_yol.clear()
+				_takili = 0.0
+				_poz(delta, false, hiz)
+				return
+			if _takili > .9:
+				var yan := Vector3(-d.z, 0, d.x).normalized() * (1.0 if get_instance_id() % 2 == 0 else -1.0)
+				var q := position + yan * adim * .7
+				if absf(q.x) < 3.0:
+					position = q
+			_bak = d.normalized()
+			_poz(delta, _takili > .9, hiz)
+			return
+		elif _takili > 0.0:
+			_takili = maxf(0.0, _takili - delta * 2.0)
 		if d.length() <= adim:
 			position = Vector3(_yol[0].x, 0, _yol[0].z)
 			_yol.pop_front()
-			if _park_bekle and position.distance_to(Dukkan.park_yeri()) < .05:
-				_araba_al()
+			if position.distance_to(Dukkan.park_yeri()) < .05:
+				if _park_bekle:
+					_araba_al()
+				elif hal == "cik" and arabali:
+					araba_birak()
 		else:
 			position += d.normalized() * adim
 			_bak = d.normalized()
@@ -329,7 +411,14 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 
 
 ## Raf ekranında önümüzdeki müşteri saydamlaşır (dokunmayı ve görüşü kapatmaz)
+var _soluk := false
+
+
 func soluk(acik: bool) -> void:
+	_soluk = acik
+	# raf ekranlarında araba görüşü kapatmasın
+	if _araba_n:
+		_araba_n.visible = not acik
 	# piksel titreştirme (dither) Mali'de renkleri bozuyordu: düz saydamlık
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if acik else BaseMaterial3D.TRANSPARENCY_DISABLED
 	mat.albedo_color.a = .38 if acik else 1.0

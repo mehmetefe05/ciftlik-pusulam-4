@@ -65,6 +65,14 @@ static func kg(u: String) -> bool:
 ## Manav ürünü tanesi (küre, biraz basık)
 static func manav_mesh(u: String) -> Mesh:
 	var k := "manav" + u
+	if not _mesh.has(k) and u in ["salatalik", "biber"]:
+		var c := CapsuleMesh.new()
+		var cb: Vector3 = Veri.URUN[u]["b"]
+		c.radius = cb.x / 2
+		c.height = cb.y
+		c.radial_segments = 10
+		c.rings = 3
+		_mesh[k] = c
 	if not _mesh.has(k):
 		var s := SphereMesh.new()
 		var b: Vector3 = Veri.URUN[u]["b"]
@@ -77,7 +85,7 @@ static func manav_mesh(u: String) -> Mesh:
 
 
 static func manav_mat(u: String) -> StandardMaterial3D:
-	return duz({"domates": Color(.82, .14, .08), "patates": Color(.72, .54, .30), "sogan": Color(.70, .36, .14)}[u], .45 if u == "domates" else .8)
+	return duz({"domates": Color(.82, .14, .08), "patates": Color(.72, .54, .30), "sogan": Color(.70, .36, .14), "salatalik": Color(.16, .38, .10), "biber": Color(.42, .68, .16), "limon": Color(.95, .80, .12)}[u], .45 if u in ["domates", "biber", "limon"] else .8)
 
 
 static func urun(u: String) -> MeshInstance3D:

@@ -157,6 +157,7 @@ func sabah() -> void:
 	sahne("raf")
 	arayuz.ana_yer("Kepengi\nkaldır", false)
 	arayuz.ana.disabled = false
+	arayuz.atla_goster(gun_atlanabilir())
 
 
 func _plan_yap() -> void:
@@ -171,6 +172,7 @@ func _plan_yap() -> void:
 
 func ana_dugme() -> void:
 	if hal == "hazirlik":
+		arayuz.atla_goster(false)
 		hal = "acik"
 		Durum.gorulen["ac"] = true
 		Ses.cal("kepenk")
@@ -182,6 +184,65 @@ func ana_dugme() -> void:
 		gunu_bitir()
 	elif kasa.hal == "okut":
 		kasa.odeme_al()
+
+
+# ---------- gün atlama (hikâye bittikten sonra, senaryosuz günlerde)
+var atla := {}
+
+
+func gun_atlanabilir() -> bool:
+	return Durum.hikaye_bitti and olay.senaryo(Durum.gun).is_empty()
+
+
+## Gün oynanmadan hesaplanır: raftaki mal kadar satılır, kasiyer yoksa daha az
+func gunu_atla() -> void:
+	if hal != "hazirlik" or not gun_atlanabilir():
+		return
+	arayuz.atla_goster(false)
+	arayuz.ana.visible = false
+	tablet.kapat()
+	hal = "acik"
+	zaman = Veri.GUN_SURE * .5
+	var a := ara() / maxf(.05, olay.ara_carpan(saat()))
+	var n := int(Veri.GUN_SURE / a * (.8 if kasiyer_aktif() else .5))
+	var satilan := 0
+	var yok := 0
+	var tipler: Array = Veri.TIPLER.filter(func(t: Dictionary) -> bool: return not t.has("is"))
+	for c in n:
+		var t: Dictionary = tipler[rng.randi() % tipler.size()]
+		var l: Array = []
+		for k in rng.randi_range(1, sepet_boyu()):
+			l.append(_urun_sec(t, l))
+		var aldi := false
+		for u: String in l:
+			var i := Durum.yuva_bul(u)
+			if i < 0:
+				continue
+			# çırak varsa depodan rafa taşır
+			if int(Durum.yuvalar[i]["adet"]) <= 0 and Durum.personel.has("cirak") and int(Durum.depo.get(u, 0)) > 0:
+				var e := mini(int(Durum.depo[u]), Veri.kapasite(u))
+				Durum.depo[u] = int(Durum.depo[u]) - e
+				Durum.yuvalar[i]["adet"] = e
+			if int(Durum.yuvalar[i]["adet"]) <= 0:
+				yok += 1
+				continue
+			Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) - 1
+			var f := Durum.satis(u)
+			Durum.para += f
+			gunluk["ciro"] += f
+			gunluk["maliyet"] += Durum.alis(u)
+			satilan += 1
+			aldi = true
+		if aldi:
+			gunluk["musteri"] += 1
+		else:
+			gunluk["kacan"] += 1
+	for i in Veri.GOZ:
+		dukkan.yuva_say(i)
+	atla = {"satilan": satilan, "yok": yok}
+	zaman = Veri.GUN_SURE
+	dukkan.saat(20.0)
+	gun_sonu()
 
 
 func gun_sonu() -> void:
@@ -219,6 +280,9 @@ func gun_sonu() -> void:
 	Durum.para -= kira + maaslar
 	var hd := hedef()
 	var y := [int(gunluk["ciro"]) >= hd, int(gunluk["kacan"]) == 0, int(gunluk["hata"]) == 0 and bos == 0]
+	# atlanan günde yıldız, rozet ve görev ilerlemesi yok
+	if not atla.is_empty():
+		y = [false, false, false]
 	for k: bool in y:
 		if k:
 			Durum.yildiz += 1
@@ -226,7 +290,13 @@ func gun_sonu() -> void:
 	var s := gunluk.duplicate()
 	s["gun"] = Durum.gun
 	s["yildiz"] = y
-	s["olay"] = olay.gun_sonu(s)
+	if atla.is_empty():
+		s["olay"] = olay.gun_sonu(s)
+	else:
+		s["olay"] = ["Gün atlandı: %d müşteri geldi, %d ürün satıldı." % [int(gunluk["musteri"]), int(atla["satilan"])]]
+		if int(atla["yok"]) > 0:
+			s["olay"].append("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla." % int(atla["yok"]))
+		atla = {}
 	var sg := sube_gelir()
 	if not Durum.subeler.is_empty():
 		Durum.para += sg
@@ -787,7 +857,7 @@ func siraya_gir(m: Musteri) -> void:
 
 func _sira_diz() -> void:
 	for i in sira.size():
-		var y: Array[Vector3] = [Musteri.SIRA[mini(i, 3)]]
+		var y: Array[Vector3] = [Musteri.sira_yeri(i)]
 		sira[i].git(y)
 
 

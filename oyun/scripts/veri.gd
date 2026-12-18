@@ -47,6 +47,9 @@ const URUN := {
 	"domates": {"ad": "Domates", "alis": 1600, "satis": 3000, "yer": "manav", "b": Vector3(.085, .075, .085), "w": 10, "lisans": 6000, "kg": true},
 	"patates": {"ad": "Patates", "alis": 1100, "satis": 2100, "yer": "manav", "b": Vector3(.10, .07, .08), "w": 9, "lisans": 6000, "kg": true},
 	"sogan": {"ad": "Soğan", "alis": 900, "satis": 1750, "yer": "manav", "b": Vector3(.08, .08, .08), "w": 8, "lisans": 6000, "kg": true},
+	"salatalik": {"ad": "Salatalık", "alis": 1400, "satis": 2650, "yer": "manav", "b": Vector3(.05, .19, .05), "w": 7, "lisans": 9000, "kg": true},
+	"biber": {"ad": "Sivri biber", "alis": 2200, "satis": 4150, "yer": "manav", "b": Vector3(.045, .13, .045), "w": 7, "lisans": 10000, "kg": true},
+	"limon": {"ad": "Limon", "alis": 2600, "satis": 4900, "yer": "manav", "b": Vector3(.065, .075, .065), "w": 6, "lisans": 12000, "kg": true},
 }
 const BASLANGIC := ["makarna", "cay", "seker", "biskuvi", "ekmek"]
 ## Dükkândaki raf birimleri; gözler bu sırayla numaralanır
@@ -60,8 +63,9 @@ const BIRIM := [
 	{"ad": "dolap2", "yer": "dolap", "n": 6, "zc": -6.0, "gor": "dolap2", "tabela": "SOĞUK REYON"},
 	{"ad": "manav", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
 	{"ad": "dondurucu", "yer": "dondurucu", "n": 4, "zc": -3.6, "gor": "dondurucu", "tabela": "DONDURUCU"},
+	{"ad": "manav2", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
 ]
-const GOZ := 45
+const GOZ := 48
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
 const GELISTIRME := {
 	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 30000, "ik": "para"},
@@ -75,6 +79,7 @@ const GELISTIRME := {
 	"temassiz": {"ad": "Temassız ödeme", "acik": "Kartı yaklaştırman yeter, telefonla da ödenir.", "fiyat": 80000, "ik": "kasa", "sart": "pos"},
 	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 150000, "ik": "kasa"},
 	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 70000, "ik": "urun"},
+	"manav2": {"ad": "Manav genişletme", "acik": "Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.", "fiyat": 250000, "ik": "urun", "sart": "manav"},
 	"araba": {"ad": "Market arabası", "acik": "Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.", "fiyat": 120000, "ik": "kamyon", "sart": "raf2"},
 	"bant": {"ad": "Motorlu bant", "acik": "Okuttuğun ürünün yerine bant bir sonrakini okuyucunun dibine getirir.", "fiyat": 100000, "ik": "kasa", "sart": "pos"},
 	"klima": {"ad": "Klima", "acik": "Serin dükkânda müşterinin sabrı %20 artar.", "fiyat": 180000, "ik": "yukselt", "sart": "boya"},

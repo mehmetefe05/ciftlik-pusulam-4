@@ -4,6 +4,7 @@ extends Node3D
 
 const SERVIS := Vector3(-3.0, 0, -1.02)
 const SIRA := [Vector3(-2.72, 0, -1.72), Vector3(-2.6, 0, -2.5)]
+const SIRA_A := [Vector3(-2.6, 0, -2.1), Vector3(-2.3, 0, -3.35)]
 const MASA_Y := .935
 
 var main: Node
@@ -27,7 +28,8 @@ func ekle(mu: Musteri) -> void:
 
 func _diz() -> void:
 	for i in sira.size():
-		var y: Array[Vector3] = [SIRA[mini(i, SIRA.size() - 1)] + Vector3(0, 0, -.5 * maxi(0, i - 1))]
+		var a := Durum.var_mi("araba")
+		var y: Array[Vector3] = [(SIRA_A if a else SIRA)[mini(i, 1)] + Vector3(0, 0, -(1.2 if a else .5) * maxi(0, i - 1))]
 		sira[i].git(y)
 
 
