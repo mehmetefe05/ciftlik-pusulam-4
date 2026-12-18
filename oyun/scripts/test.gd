@@ -7,6 +7,9 @@ var hatalar := 0
 var adim := 0
 
 
+var _kisayol := false
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	await get_tree().create_timer(.5).timeout
@@ -14,6 +17,7 @@ func _ready() -> void:
 		var d: Dictionary = Engine.get_meta("test_devam")
 		Engine.remove_meta("test_devam")
 		adim = int(d.get("adim", 0))
+		_kisayol = d.has("kisayol")
 		hatalar = int(d.get("hata", 0))
 		if mod == "market_test":
 			await market_test()
@@ -829,6 +833,9 @@ func _okut() -> void:
 
 
 func ekranlar() -> void:
+	if OS.get_environment("KISAYOL") != "":
+		await kisayol()
+		return
 	await cek("00_menu")
 	await dugme(bul("oyna"))
 	await bekle(.3)
@@ -1241,12 +1248,15 @@ func market_test() -> void:
 	# market geliştirmeleri, yeni kasalar ve kasiyerler, yeni ürünler
 	Durum.para = 50000000
 	await tab("gelistir")
-	for k: String in ["koridor_a2", "koridor_b", "sol3", "soguk2", "kasa_onu", "kasa3", "kasa4", "kasa5", "kasa6"]:
+	for k: String in ["koridor_a2", "koridor_b", "sol3", "soguk2", "sag_duvar", "kasa_onu", "kasa3", "kasa4", "kasa5", "kasa6"]:
 		main.tablet._doldur()
 		await kare(2)
 		ol(await tdugme("al_" + k) and Durum.var_mi(k), "markette alındı: " + k)
 	ol(main.tablet.find_child("al_genislet", true, false) == null, "bakkala ait geliştirmeler markette yok")
 	await tab("personel")
+	main.tablet._doldur()
+	await kare(2)
+	ol(await tdugme("ise_cirak2") and Durum.personel.has("cirak2") and main.calisan.has("cirak2"), "ikinci çırak işe alındı")
 	for k in range(3, 7):
 		main.tablet._doldur()
 		await kare(2)
@@ -1259,11 +1269,11 @@ func market_test() -> void:
 			await kare(2)
 			if await tdugme("urun_" + u) and Durum.yuva_bul(u) >= 0:
 				yeni += 1
-	ol(yeni >= 14, "markete özel ürünler raflarda (%d)" % yeni)
+	ol(yeni >= 40, "markete özel ürünler raflarda (%d)" % yeni)
 	await tkapat()
 	ol(main.oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size() == 5, "6 kasa açık (ana + 5)")
 	ol(main.dukkan.gor_acik("b2") and main.dukkan.gor_acik("soguk2") and main.dukkan.gor_acik("sol3"), "yeni reyonlar açıldı")
-	for v: String in ["a2", "b1", "b2", "sol3", "soguk2"]:
+	for v: String in ["a2", "b1", "b2", "sol3", "soguk2", "sag1", "sag2"]:
 		main.sahne(v)
 		await bekle(.3)
 		var nk2 := []
@@ -1305,23 +1315,78 @@ func market_test() -> void:
 	print("OLCUM işlem ort %.2f ms, en çok %.2f ms, düğüm %d, nesne %d, bellek %.1f MB" % [_olc_t / maxf(1, _olc_n), _olc_m, Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	ol(int(main.gunluk["musteri"]) >= ms + 6, "markette müşteriler alışveriş yaptı (%d)" % (int(main.gunluk["musteri"]) - ms))
 	ol(icinde == 0, "müşteriler raf adalarının içinden geçmedi")
+	var un0 := Durum.un()
+	Durum.un_kar = Durum.UN_ESIK[0] - 1
+	main.gunluk["ciro"] = int(main.gunluk["ciro"]) + 5000000
 	main.gun_sonu()
 	await bekle(1.0)
 	ol(main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "bakkalı" in x), "eski bakkal gelir getiriyor")
+	ol(Durum.un() >= 1 and main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "ünü" in x), "kâr edince market ünü yükseldi (%d → %d)" % [un0, Durum.un()])
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
 
+# oyuncunun yolu: ilk gün mola menüsünden "Test: Halil Market'e geç"
+func kisayol() -> void:
+	await dugme(bul("oyna"))
+	await bekle(.3)
+	for i in 5:
+		if bul("hikaye_devam"):
+			await dugme(bul("hikaye_devam"))
+			await bekle(.5)
+	await bekle(1.0)
+	main.arayuz.ayar_ac()
+	await kare(3)
+	Engine.set_meta("test_devam", {"kisayol": true})
+	await dugme(bul("test_market"))
+
+
+func kisayol_ekran() -> void:
+	await bekle(1.0)
+	await cek("k1_acilis")
+	await sahne_gec()
+	await bekle(1.5)
+	await cek("k2_hazirlik")
+	main.sahne("kasa")
+	await bekle(1.5)
+	await cek("k3_kasa")
+	main.ana_dugme()
+	await bekle(6.0)
+	await cek("k4_kasa_acik")
+	Durum.para = 50000000
+	for k: String in ["koridor_a2", "soguk2", "manav", "manav2", "dondurucu"]:
+		main.gelistirme_al(k)
+	for u: String in ["kasar", "salam", "sosis", "kefir", "labne", "domates", "patates", "dondurma"]:
+		main.urun_al(u)
+	for u: String in Durum.urunler:
+		Durum.depo[u] = 10
+	main.raf.yenile()
+	for v: String in ["sol1", "a1", "soguk1", "soguk2", "manav", "dondurucu"]:
+		main.sahne(v)
+		await bekle(1.0)
+		await cek("k5_" + v)
+	main.sahne("kasa")
+	await bekle(1.0)
+	await cek("k6_kasa_son")
+	print("KISAYOL paused=%s" % get_tree().paused)
+	get_tree().quit()
+
+
 func market_ekran() -> void:
+	if _kisayol:
+		await kisayol_ekran()
+		return
 	await bekle(.6)
 	await cek("21_market_acilis")
 	await sahne_gec()
 	await bekle(.4)
 	Durum.para = 50000000
-	for k: String in ["koridor_a2", "koridor_b", "sol3", "soguk2", "kasa_onu", "kasa3", "kasa4", "kasa5", "kasa6"]:
+	for k: String in ["koridor_a2", "koridor_b", "sol3", "soguk2", "sag_duvar", "kasa_onu", "kasa3", "kasa4", "kasa5", "kasa6"]:
 		main.gelistirme_al(k)
 	for k in range(3, 7):
 		main.ise_al("kasiyer%d" % k)
+	main.ise_al("cirak")
+	main.ise_al("cirak2")
 	for u: String in Veri.URUN:
 		main.urun_al(u)
 	_doldur()
@@ -1347,6 +1412,12 @@ func market_ekran() -> void:
 	main.sahne("b1")
 	await bekle(.6)
 	await cek("24c_market_koridor_b")
+	main.sahne("sag1")
+	await bekle(.6)
+	await cek("24d_market_sag_duvar")
+	main.sahne("soguk2")
+	await bekle(.6)
+	await cek("24e_market_sarkuteri")
 	await dugme(main.arayuz.gez["reyonlar"])
 	await bekle(.4)
 	await cek("25_market_reyonlar")

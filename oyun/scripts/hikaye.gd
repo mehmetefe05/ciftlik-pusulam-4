@@ -146,7 +146,7 @@ const AKSAM := {
 ## Hikâye cümlesi: günü gelmiş, henüz söylenmemiş en yeni cümle
 static func ark_soz(model: String) -> String:
 	var l: Array = MUDUR_ARK if model == "mudur" else ARK.get(model, [])
-	if l.is_empty() or Durum.hikaye_bitti:
+	if l.is_empty() or Durum.hikaye_bitti or Durum.mekan == "market":
 		return ""
 	var son := int(Durum.olay.get("ark_" + model, 0))
 	var bul := ""
@@ -171,7 +171,7 @@ static func ark_soz(model: String) -> String:
 
 ## Akşam sahnesi bugün gösterilecek mi?
 static func aksam(g: int) -> Dictionary:
-	if Durum.hikaye_bitti or not AKSAM.has(g) or int(Durum.olay.get("aksam", 0)) >= g:
+	if Durum.hikaye_bitti or Durum.mekan == "market" or not AKSAM.has(g) or int(Durum.olay.get("aksam", 0)) >= g:
 		return {}
 	if g == 25 and int(Durum.olay.get("kerem", 0)) < 0:
 		return {}

@@ -131,6 +131,8 @@ const MLZ := {"zemin": ["zemin", Vector3(1, 1, 1), .38, 0.0], "siva": ["siva", V
 
 
 func _koz(kat: String) -> Vector3:
+	if market():
+		return Vector3.ONE
 	for x: Array in Veri.KOZMETIK:
 		if x[0] == kat and x[1] == Durum.sec(kat):
 			return x[3]
@@ -151,10 +153,16 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 	for i in m.mesh.get_surface_count():
 		var k := m.mesh.surface_get_material(i).resource_name
 		if k == "isik":
-			m.set_surface_override_material(i, Gorsel.isiksiz("", Color(2.2, 1.9, 1.35) if Durum.var_mi("isik") else Color(.9, .7, .42)))
+			m.set_surface_override_material(i, Gorsel.isiksiz("", Color(2.2, 1.9, 1.35) if Durum.var_mi("isik") or market() else Color(.9, .7, .42)))
 			continue
 		var t: Array = (MLZ.get(k, ["", Vector3.ONE, .6, 0.0]) as Array).duplicate()
-		if oda:
+		if oda and market():
+			# Halil Market'in kendi bakımlı görünümü: bakkalın boya/zemin seçimleri taşınmaz
+			if k == "zemin":
+				t[0] = "zemin"
+			elif k == "fayans":
+				t[0] = "fayans"
+		elif oda:
 			# dededen kalma hâl: dökük sıva, çatlak beton
 			if k == "siva" and Durum.var_mi("boya"):
 				t[1] = _koz("duvar")
@@ -203,7 +211,7 @@ func oda_kur() -> void:
 		kabuk.add_child(tl)
 	else:
 		_sabit_model("oda_b" if b else "oda_a", "isik_oda_b" if b else "isik_oda_a", kabuk, true)
-	_lamba = 1.0 if Durum.var_mi("isik") else .74
+	_lamba = 1.0 if Durum.var_mi("isik") or market() else .74
 	var z := Durum.on_z()
 	if Durum.var_mi("cicek"):
 		Gorsel.yuzey(Vector2(.62, .83), Vector3(3.62, 1.62, z + .015), Gorsel.resim("afis1", .7), kabuk)
@@ -1037,8 +1045,8 @@ func park_sifirla() -> void:
 ## Bakkaldaki birimin yeri ve baktığı yön: markette bunlar taşınıp döndürülür
 const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.83), "manav": Vector3(-.75, 0, 0)}
 const KANON_YUZ := {"raf": Vector3(1, 0, 0), "dolap": Vector3(-1, 0, 0), "ekmek": Vector3(-1, 0, 0), "dondurucu": Vector3(-1, 0, 0), "manav": Vector3(0, 0, 1)}
-const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "soguk1", "soguk2", "firin", "dondurucu"]
-const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Ev", "b2": "Kırtasiye", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
+const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "sag1", "sag2", "soguk1", "soguk2", "firin", "dondurucu"]
+const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Ev", "b2": "Kırtasiye", "sag1": "Baklagil · Baharat", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
 
 
 static func market() -> bool:

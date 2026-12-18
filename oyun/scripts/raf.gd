@@ -260,6 +260,7 @@ func birakildi(p: Vector2) -> void:
 		var t: Dictionary = Durum.yuvalar[y]
 		Durum.yuvalar[y] = Durum.yuvalar[kendi]
 		Durum.yuvalar[kendi] = t
+		Durum.yb_sifirla()
 		main.dukkan.yuva_kur(y)
 		main.dukkan.yuva_kur(kendi)
 		main.dukkan.etiket_yaz()

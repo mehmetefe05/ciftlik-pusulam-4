@@ -109,10 +109,18 @@ func ara() -> float:
 		t -= .4
 	if Durum.var_mi("neon"):
 		t -= .8
-	return clampf(t, 6.5 if kasiyer_aktif() else 8.5, 17.0) * (olay.ara_carpan(saat()) if olay else 1.0)
+	var alt := 6.5 if kasiyer_aktif() else 8.5
+	if Durum.mekan == "market":
+		# büyük market: açık kasa ve ün arttıkça kapı boş kalmaz
+		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
+		t = t / (1.0 + .14 * Durum.un()) - .5 * ks
+		alt = maxf(2.2, 5.0 - .45 * ks - .3 * Durum.un())
+	return clampf(t, alt, 17.0) * (olay.ara_carpan(saat()) if olay else 1.0)
 
 
 func sepet_boyu() -> int:
+	if Durum.mekan == "market":
+		return clampi(1 + int(ceil(Durum.urunler.size() / 6.0)), 2, 7) + 1 + Durum.un() / 2
 	return clampi(1 + int(ceil(Durum.urunler.size() / 5.0)), 2, 6) + (1 if Durum.var_mi("araba") else 0)
 
 
@@ -183,6 +191,7 @@ func markete_tasin() -> void:
 		for j in int(b["n"]):
 			if Durum.yuvalar[bas + j]["urun"] == "":
 				Durum.yuvalar[bas + j] = {"urun": u, "adet": 0}
+				Durum.yb_sifirla()
 				break
 	for u: String in Durum.urunler:
 		var n := int(eski.get(u, 0))
@@ -378,6 +387,13 @@ func gun_sonu() -> void:
 	s["maas"] = maaslar
 	s["zarar"] = int(gunluk["zarar"]) + bayat
 	s["kar"] = int(gunluk["ciro"]) - int(gunluk["maliyet"]) - kira - maaslar - int(s["zarar"])
+	if Durum.mekan == "market" and atla.is_empty():
+		var u0 := Durum.un()
+		Durum.un_kar += maxi(0, int(s["kar"]))
+		if Durum.un() > u0:
+			s["olay"].append("Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu." % Durum.un())
+		elif Durum.un() < Durum.UN_ESIK.size():
+			s["olay"].append("Market ünü %d. seviye · sonraki seviyeye %s kâr kaldı." % [Durum.un(), Veri.tl(int(Durum.UN_ESIK[Durum.un()]) - Durum.un_kar)])
 	# dükkân batmasın: para ve mal tükenirse dede destek olur
 	if Durum.para + Durum.mal_degeri() < 25000:
 		Durum.para += 40000
@@ -735,6 +751,8 @@ func _process(delta: float) -> void:
 				_telas = true
 				arayuz.bildir("Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var." % (Durum.rafta("ekmek") + int(Durum.depo.get("ekmek", 0))), Color("b3261e"), 6.0)
 			var yer := _musteri_sayisi() < 7 and sira.size() < 4
+			if Durum.mekan == "market":
+				yer = _musteri_sayisi() < mini(9 + 2 * Durum.un(), 18) and sira.size() < 6
 			if not plan.is_empty() and yer:
 				for x: Dictionary in plan:
 					if h >= float(x["saat"]):
@@ -1131,7 +1149,7 @@ func _birak_hepsi() -> void:
 func grafik() -> void:
 	var g := Durum.grafik
 	Engine.max_fps = [24, 30, 60][g]
-	if OS.has_feature("mobile"):
+	if OS.has_feature("mobile") or OS.get_environment("MOBIL_DENE") != "":
 		# ısınmayı azaltmak için düşük çözünürlükte çizip büyütür
 		get_viewport().scaling_3d_scale = [.6, .75, .9][g]
 

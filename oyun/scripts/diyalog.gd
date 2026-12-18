@@ -48,7 +48,42 @@ const POSET_UNUT := ["Poşet istemiştim ama… neyse, birini alıyorum.", "Poş
 const POSET_FAZLA := ["Poşet istememiştim ki!", "Poşeti geri al, çantam var."]
 
 
+## Halil Market'e taşınınca bakkala özgü sözlerin yerine bunlar söylenir
+const MARKET := {
+	"tesekkur": ["Teşekkürler, hayırlı işler!", "Sağ ol, bereketli olsun.", "Eline sağlık!", "Yine gelirim.", "Allah kazancını artırsın.", "Market çok yakışmış size.", "Hızlıymışsın, bravo!", "Komşulara da söyleyeceğim.", "Halil Market'e bayıldım.", "Her şeyi tek yerde buldum, sağ ol."],
+	"pahali": ["%s pahalanmış biraz.", "%s pazarda daha ucuzdu ama neyse.", "Bu %s fiyatı ne böyle?", "%s geçen hafta daha ucuzdu sanki."],
+	"dedikodu": ["Osman Abi eski bakkalı güzel çeviriyor, uğradım.", "Muhtar yine kaldırım derdinde.", "Eczacı kızın nişanı varmış.", "Köşedeki kedi markete taşınmış galiba!", "Mahallede herkes Halil Market'i konuşuyor.", "Yan sokağa bir fırın açılıyormuş."],
+	"sabah": ["Günaydın! Erkencisin.", "Günaydın, ekmek sıcak mı?", "Hayırlı sabahlar.", "Sabah sabah market pırıl pırıl."],
+	"aksam": ["İyi akşamlar, kapatmadan yetiştim.", "Akşam sofrasına eksik kalmasın.", "Bütün gün ayaktaydım, sen de öylesin.", "İyi akşamlar, kasalar hâlâ kalabalık."],
+	"hep": ["Her zamankinden aldım, bilirsin.", "Market büyüdü ama ben aynı şeyi alırım.", "Aynı saat, aynı sipariş.", "Koridorlar değişti ama yerimi buldum."],
+	"veresiye": ["Bunu deftere yazsan olur mu?", "Cüzdanı evde unutmuşum, yazar mısın?", "Ay başında öderim, deftere yaz.", "Market oldunuz ama defter duruyor, değil mi?", "Maaş yatınca getiririm, olur mu?"],
+	"ver_ok": ["Allah razı olsun, unutmam.", "Sağ ol, ay başı gelmeden getiririm.", "Büyüdünüz ama değişmediniz, eksik olma."],
+	"dede": ["Bu kadar kasa! Benim zamanımda bir tezgâh vardı.", "Müşteriye önce selam, sonra hesap. Burada da öyle.", "Raflar dolu, yüzüm güldü evlat.", "Osman eski dükkâna iyi bakıyor, merak etme.", "Halil Market… adımı yaşattın evlat.", "Çırakların hızlı, ama sen başlarında ol."],
+	"ayse": ["Merhaba, kolay gelsin.", "Hayırlı işler!", "İşten çıktım, haftalık alışverişi burada yapıyorum.", "Market ne güzel olmuş!", "Sepeti doldurdum, kasaya geliyorum."],
+	"hasan": ["Hayırlı işler komşu.", "Evden liste verdiler gene.", "Bu kadar rafı kim dizdi, helal olsun.", "Bütün gün boya yaptım, belim koptu.", "Market büyüdü, duvar boyası lazımsa numaram sende."],
+	"zeynep": ["İyi günler.", "Merhaba, bunları alacağım.", "Kırtasiye reyonu çok işime yaradı.", "Etiketler hâlâ çok düzenli, bravo.", "Veli toplantısı vardı, yoruldum."],
+	"kemal": ["Selam, kolay gelsin.", "Eyvallah usta.", "Taksi durağından geliyorum, çocuklara alacağım.", "Otoparkı da yapsanız tam olur.", "Akşam maç var, hazırlıksız olmaz."],
+	"selin": ["Selam! Kütüphaneden kaçtım.", "Bir kahve molası, hemen döneceğim.", "Kahve reyonu efsane olmuş.", "Kartla oluyor, değil mi?", "Proje teslimi gece, atıştırmalık şart."],
+	"derya": ["Merhaba, biraz acelem var.", "Toplantıya beş dakikam var.", "Kasa çok olunca hızlı oluyor, sağ olun.", "Telefonum susmuyor, kusura bakmayın.", "Ofise atıştırmalık alıyorum."],
+	"burak": ["Antrenmandan çıktım, açım.", "Selam hocam!", "Bugün on kilometre koştum.", "Bir protein reyonu da açsanız…", "Akşama hazırlık yapıyorum."],
+	"fatma": ["Kolay gelsin evladım.", "Deden görse gururlanırdı, koca market!", "Sabahın bereketi üstüne olsun.", "Torunlar geliyor, ev şenlenecek.", "Arabayı ben iteyim, dizlerim tutmuyor ama.", "Komşulara hep seni söylüyorum."],
+	"riza": ["Selamünaleyküm, nasıl işler?", "Mahallenin en büyük marketi oldu burası.", "Kaldırımı belediyeye yazdım, yapacaklar.", "Muhtarlığa bir kutu çay lazım.", "Mahallede asayiş berkemal, çok şükür."],
+	"bekci": ["Mahalle sakin, bir sizin ışıklar yanıyor.", "Gece uzun, çay lazım bana.", "Kepengi iyi kilitle, ben de bakarım.", "Bu kadar camı ben nasıl kollayayım?", "Bir simit bir çay, nöbetin yakıtı."],
+	"mert": ["Abi acelem var, ders başlıyor.", "Selam abi, öğrenci usulü alışveriş.", "Vizeler bitti sonunda!", "Abi en ucuzundan ver, ay sonu.", "Noodle reyonu kurtardı bizi abi."],
+	"can": ["Amca bunlar kaç lira?", "Annem gönderdi, listeyi unuttum.", "Maçta üç gol attım!", "Amca market arabasını ben iteyim mi?", "Amca kedin markete de geldi mi?"],
+	"kiz": ["Bunu kendi paramla alıyorum!", "Kardeşime de bir tane aldım.", "Annem arabayla bekliyor, çabuk olalım.", "Doğum günüm yarın!", "Benim en sevdiğim market burası."],
+	"nine": ["Gözlüğüm yanımda, etiketleri okuyorum artık.", "Sen Halil'in torunusun, bildim.", "Bu kocaman markette kayboldum yavrum.", "Eskiden bakkalda her şey tartıyla satılırdı.", "Yavrum fiyatları yüksek sesle söyle, duymuyorum."],
+	"ismail": ["Selamünaleyküm evlat.", "Deden benim kırk yıllık dostumdu, gurur duyardı.", "Camiden çıktım, ekmeği alıp gideyim.", "Allah bereket versin, ne büyük yer.", "Allah işini rast getirsin evlat."],
+	"cemal": ["Ooo, market açılmış, maşallah.", "Emekli maaşı yattı, uğrayayım dedim.", "Kahvede seni konuştuk, iyi gidiyorsun.", "Hanım görmeden şu bisküviyi alayım.", "Gençken ben de esnaftım, bu kadarını görmedim."],
+	"osman": ["Komşu, eski dükkân emin ellerde, merak etme.", "Esnaf esnaftan alır, kural bu.", "Bakkalda bugün ekmek erken bitti, buraya geldim.", "Hayırlı işler patron!", "Dededen kalan tezgâhı her sabah siliyorum."],
+	"turist": ["Hello! Merhaba!", "Very big market! Çok büyük!", "Turkish tea, please? Çay!", "Teşekkür ederim!", "Simit! I love simit!"],
+}
+
+
 static func sec(k: String, l: Array) -> String:
+	if Durum.mekan == "market" and MARKET.has(k):
+		l = MARKET[k]
+		k = "m_" + k
 	if not _torba.has(k) or (_torba[k] as Array).is_empty():
 		var t := l.duplicate()
 		t.shuffle()

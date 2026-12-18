@@ -46,6 +46,7 @@ func _ready() -> void:
 
 func sifirla() -> void:
 	mekan = "bakkal"
+	un_kar = 0
 	gun = 1
 	para = 60000
 	yildiz = 0
@@ -75,6 +76,7 @@ func sifirla() -> void:
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
 	yuvalar = []
+	yb_sifirla()
 	for i in Veri.goz():
 		yuvalar.append({"urun": "", "adet": 0})
 	for u: String in urunler:
@@ -86,7 +88,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan", "un_kar"]
 
 
 func kaydet() -> void:
@@ -127,11 +129,21 @@ func yukle() -> bool:
 				set(a, t)
 	urunler = (d["urunler"] as Array).filter(func(u: Variant) -> bool: return Veri.URUN.has(u))
 	yuvalar = []
+	yb_sifirla()
 	for i in Veri.goz():
 		yuvalar.append({"urun": "", "adet": 0})
+	var eski_y: Array = d["yuvalar"]
+	if mekan == "market" and eski_y.size() == yuvalar.size() - 12:
+		# sağ duvar rafları eklenmeden önceki kayıt: 12 boş göz araya girer
+		var ix := Veri.birim_bas("m_raf15")
+		eski_y = eski_y.duplicate()
+		for k in 12:
+			eski_y.insert(ix, {"urun": "", "adet": 0})
+		d["yuvalar"] = eski_y
 	for i in mini((d["yuvalar"] as Array).size(), yuvalar.size()):
 		var y: Dictionary = d["yuvalar"][i]
 		yuvalar[i] = {"urun": str(y["urun"]) if Veri.URUN.has(y["urun"]) else "", "adet": int(y["adet"])}
+	yb_sifirla()
 	kayit_var = true
 	return true
 
@@ -167,13 +179,26 @@ func say(k: String, n: int = 1) -> void:
 
 
 func zincir() -> String:
-	if hikaye_bitti or gun > Veri.FINAL_GUN:
+	if hikaye_bitti or gun > Veri.FINAL_GUN or mekan == "market":
 		return "kapali"
 	return "insaat" if gun < 3 else "acik"
 
 
 func var_mi(g: String) -> bool:
 	return gel.has(g)
+
+
+## Halil Market'in ünü: biriken kârla yükselir; daha çok müşteri, daha dolu sepet
+const UN_ESIK := [500000, 1500000, 4000000, 8000000, 15000000, 30000000]
+var un_kar := 0
+
+
+func un() -> int:
+	var n := 0
+	for e: int in UN_ESIK:
+		if un_kar >= e:
+			n += 1
+	return n
 
 
 func seviye(p: String) -> int:
@@ -184,6 +209,7 @@ func seviye(p: String) -> int:
 func mekan_ayarla(m: String) -> void:
 	mekan = m
 	yuvalar = []
+	yb_sifirla()
 	for i in Veri.goz():
 		yuvalar.append({"urun": "", "adet": 0})
 
@@ -207,10 +233,31 @@ func on_z() -> float:
 	return -8.6 if gel.has("genislet") else -6.0
 
 
+# ürün -> göz önbelleği: her karede yüzlerce kez soruluyor. İsabet doğrulanır;
+# ıska olursa tablo karede en fazla bir kez baştan kurulur.
+var _yb := {}
+var _yb_kare := -1
+
+
+## Göz düzeni elle değiştiğinde önbellek tazelensin
+func yb_sifirla() -> void:
+	_yb_kare = -1
+	_yb.clear()
+
+
 func yuva_bul(u: String) -> int:
-	for i in yuvalar.size():
-		if yuvalar[i]["urun"] == u:
-			return i
+	var i: int = _yb.get(u, -1)
+	if i >= 0 and i < yuvalar.size() and yuvalar[i]["urun"] == u:
+		return i
+	var k := Engine.get_process_frames()
+	if k != _yb_kare or i >= 0:
+		_yb_kare = k
+		_yb.clear()
+		for j in yuvalar.size():
+			var x: String = yuvalar[j]["urun"]
+			if x != "" and not _yb.has(x):
+				_yb[x] = j
+		return _yb.get(u, -1)
 	return -1
 
 
@@ -238,6 +285,7 @@ func yerlestir(u: String) -> bool:
 	if i < 0:
 		return false
 	yuvalar[i] = {"urun": u, "adet": 0}
+	yb_sifirla()
 	return true
 
 

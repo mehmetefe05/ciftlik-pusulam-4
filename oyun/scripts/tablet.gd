@@ -613,6 +613,8 @@ func _personel() -> void:
 		var v: Dictionary = Veri.PERSONEL[k]
 		if k.begins_with("kasiyer") and k.length() == 8 and int(k.substr(7)) >= 3 and not Dukkan.market():
 			continue
+		if k == "cirak2" and not Dukkan.market():
+			continue
 		var s := Durum.seviye(k)
 		var sart: String = v["sart"]
 		var tamam := Durum.var_mi(sart) or Durum.personel.has(sart)
