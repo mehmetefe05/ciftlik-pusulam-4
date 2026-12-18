@@ -1197,6 +1197,11 @@ func portre() -> void:
 
 
 # ---------- Halil Market
+var _olc_t := 0.0
+var _olc_m := 0.0
+var _olc_n := 0
+
+
 func market_test() -> void:
 	await bekle(.6)
 	ol(main.arayuz.find_children("hikaye_devam", "Button", true, false).size() > 0, "market açılış sahnesi")
@@ -1293,7 +1298,11 @@ func market_test() -> void:
 			break
 		if main.kasa.hal == "okut" and not main.kasiyer_aktif():
 			await musteriyi_bitir()
+		_olc_t += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		_olc_m = maxf(_olc_m, Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+		_olc_n += 1
 		await bekle(.1)
+	print("OLCUM işlem ort %.2f ms, en çok %.2f ms, düğüm %d, nesne %d, bellek %.1f MB" % [_olc_t / maxf(1, _olc_n), _olc_m, Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	ol(int(main.gunluk["musteri"]) >= ms + 6, "markette müşteriler alışveriş yaptı (%d)" % (int(main.gunluk["musteri"]) - ms))
 	ol(icinde == 0, "müşteriler raf adalarının içinden geçmedi")
 	main.gun_sonu()

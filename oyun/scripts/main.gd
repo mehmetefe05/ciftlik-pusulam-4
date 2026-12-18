@@ -771,12 +771,26 @@ func _musteri_sayisi() -> int:
 	return n
 
 
+var _rozet_t := 0.0
+var _hedef_t := 0.0
+var _hedef_c := 0
+
+
 func _arayuz_isle() -> void:
-	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], hedef(), hal in ["acik", "kapaniyor"])
+	_hedef_t -= get_process_delta_time()
+	if _hedef_t <= 0.0:
+		_hedef_t = 1.0
+		_hedef_c = hedef()
+	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], _hedef_c, hal in ["acik", "kapaniyor"])
 	var v := dukkan.gorunum
 	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in Dukkan.raflar() else 0)
-	for x: String in Dukkan.raflar():
-		arayuz.rozet_yaz(x, raf.bekleyen(x))
+	# reyon rozetleri saniyede 4 kez yeter
+	_rozet_t -= get_process_delta_time()
+	if _rozet_t <= 0.0:
+		_rozet_t = .25
+		var bk := raf.bekleyen_hepsi()
+		for x: String in Dukkan.raflar():
+			arayuz.rozet_yaz(x, int(bk.get(x, 0)))
 	arayuz.gorev_yaz()
 	arayuz.rozet_yaz("tablet", 1 if Durum.gorev < Veri.GOREV.size() and Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]) else 0)
 	arayuz.kasiyer_b.visible = Durum.personel.has(ana_kasiyer()) and v == "kasa"

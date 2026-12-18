@@ -572,7 +572,14 @@ func odeme_kapat() -> void:
 
 
 # ---------- bilgi
+var _bilgi_son := []
+
+
 func bilgi(gun: int, h: float, para: int, ciro: int, hedef: int, acik: bool) -> void:
+	var anahtar := [gun, int(h * 60) if acik else -1, para, ciro, hedef, acik, Durum.gece]
+	if anahtar == _bilgi_son:
+		return
+	_bilgi_son = anahtar
 	l_gun.text = "Gün %d   %02d:%02d" % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else "Gün %d   %s" % [gun, "Akşam" if Durum.gece else "Hazırlık"]
 	l_para.text = Veri.tl(para)
 	l_hedef.text = "%s / %s" % [Veri.tl(ciro - ciro % 100).trim_suffix(" TL"), Veri.tl(hedef)]

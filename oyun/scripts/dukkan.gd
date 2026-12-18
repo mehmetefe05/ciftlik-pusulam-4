@@ -79,6 +79,8 @@ func kur() -> void:
 
 
 func _isik() -> void:
+	if RenderingServer.get_rendering_device() == null and DisplayServer.get_name() != "headless":
+		_gl = 1.4
 	ortam = Environment.new()
 	ortam.background_mode = Environment.BG_COLOR
 	ortam.background_color = Color(.6, .78, .95)
@@ -553,8 +555,18 @@ func rozet_kur() -> void:
 		i += 1
 
 
+# OpenGL (Compatibility) görüntü motoru aynı ışıkta daha koyu çiziyor: telafi
+var _gl := 1.0
+var _saat_anahtar := []
+
+
 func saat(h: float) -> void:
 	_saat = h
+	# her karede değil, oyun dakikası ya da ışık değişince güncelle
+	var an := [int(h * 60.0), _lamba, _kes, _koz("isik")]
+	if an == _saat_anahtar:
+		return
+	_saat_anahtar = an
 	var ak := smoothstep(17.0, 20.5, h)
 	var sab := 1.0 - smoothstep(8.0, 9.5, h)
 	var dis := Color(1, 1, 1).lerp(Color(1.0, .86, .70), sab * .6).lerp(Color(1.0, .62, .38), clampf(ak * 2.0, 0, 1) * .55).lerp(Color(.16, .19, .34), clampf(ak * 2.0 - .8, 0, 1))
@@ -566,10 +578,10 @@ func saat(h: float) -> void:
 		(o[0] as StandardMaterial3D).albedo_color = (o[1] as Color) * dis
 	yer_mat[1].albedo_color = Color(.72, .70, .68) * dis
 	var g := Vector3(.40, .41, .42).lerp(Vector3(.42, .345, .27), ak)
-	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba * _kes * _koz("isik"))
+	RenderingServer.global_shader_parameter_set("gun_isik", g * _lamba * _kes * _koz("isik") * _gl)
 	ortam.ambient_light_color = Color(1, .94, .86).lerp(Color(1, .84, .66), ak)
-	ortam.ambient_light_energy = lerpf(.56, .46, ak) * lerpf(.6, 1.0, _lamba) * lerpf(.55, 1.0, _kes)
-	gunes.light_energy = lerpf(.52, .36, ak)
+	ortam.ambient_light_energy = lerpf(.56, .46, ak) * lerpf(.6, 1.0, _lamba) * lerpf(.55, 1.0, _kes) * _gl
+	gunes.light_energy = lerpf(.52, .36, ak) * _gl
 	gunes.light_color = Color(1, .94, .85).lerp(Color(1, .80, .58), ak)
 
 

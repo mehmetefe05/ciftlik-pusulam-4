@@ -264,15 +264,22 @@ func _engel(yon: Vector3, adim: float) -> bool:
 	if main == null or _gec > 0.0:
 		return false
 	var ben := noktalar(yon)
-	var sonra: Array = ben.map(func(p: Vector3) -> Vector3: return p + yon * adim * 4.0)
-	var kisiler: Array = main.musteriler.duplicate()
-	kisiler.append_array(main.calisan.values())
+	var sonra := []
+	for p: Vector3 in ben:
+		sonra.append(p + yon * adim * 4.0)
+	for liste: Array in [main.musteriler, main.calisan.values()]:
+		if _engel_ic(liste, ben, sonra):
+			return true
+	return false
+
+
+func _engel_ic(kisiler: Array, ben: Array, sonra: Array) -> bool:
 	for o in kisiler:
 		if o == self or not is_instance_valid(o):
 			continue
-		var on: Array = (o as Musteri).noktalar()
-		if (on[0] as Vector3).distance_to(position) > 2.5:
+		if (o as Node3D).position.distance_squared_to(position) > 6.25:
 			continue
+		var on: Array = (o as Musteri).noktalar()
 		for i in ben.size():
 			var b: Vector3 = sonra[i]
 			for c: Vector3 in on:
@@ -455,12 +462,38 @@ func ilerle(delta: float) -> void:
 	_poz(delta, yuruyor, hiz)
 
 
+# kemik dinlenme dönüşleri önbellekte: her karede yeniden hesaplanmaz
+var _don_c := {}
+
+
 func _don(k: String, e: Vector3) -> void:
-	var i: int = _kem[k]
-	var g := _isk.get_bone_global_rest(i).basis.orthonormalized()
-	var q := Basis.from_euler(e)
-	var yer := _isk.get_bone_rest(i).basis.orthonormalized()
-	_isk.set_bone_pose_rotation(i, (yer * g.inverse() * q * g).get_rotation_quaternion())
+	var c: Array = _don_c.get(k, [])
+	if c.is_empty():
+		var i: int = _kem[k]
+		var g := _isk.get_bone_global_rest(i).basis.orthonormalized()
+		var yer := _isk.get_bone_rest(i).basis.orthonormalized()
+		c = [i, yer * g.inverse(), g]
+		_don_c[k] = c
+	_isk.set_bone_pose_rotation(c[0], ((c[1] as Basis) * Basis.from_euler(e) * (c[2] as Basis)).get_rotation_quaternion())
+
+
+# kamera görüş alanı düzlemleri karede bir kez alınır
+static var _fr_kare := -1
+static var _fr: Array[Plane] = []
+
+
+func ekranda() -> bool:
+	if main == null or main.dukkan == null or main.dukkan.cam == null:
+		return true
+	var k := Engine.get_process_frames()
+	if k != _fr_kare:
+		_fr_kare = k
+		_fr = main.dukkan.cam.get_frustum()
+	var m := global_position + Vector3(0, .85 * scale.y, 0)
+	for pl: Plane in _fr:
+		if pl.distance_to(m) > 1.1:
+			return false
+	return true
 
 
 func _tasir() -> bool:
@@ -478,6 +511,9 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	var uz_h := 1.0 if _uzanir(yuruyor) else 0.0
 	_uzan = move_toward(_uzan, uz_h, delta * 4)
 	rotation.y = lerp_angle(rotation.y, atan2(_bak.x, _bak.z), clampf(delta * 8, 0, 1))
+	# ekranda olmayanın kemikleri oynatılmaz (işlemciyi ve ısınmayı azaltır)
+	if not ekranda():
+		return
 	var s := sin(_faz) * _yuru
 	var nefes := sin(sure * 1.8) * .018
 	var etek := .55 if tip["model"] in ["fatma", "zeynep", "nine"] else 1.0

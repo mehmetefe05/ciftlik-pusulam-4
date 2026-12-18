@@ -65,14 +65,14 @@ jobs:
       - name: Yazılımsal ekran kartı
         run: |
           apt-get update -qq
-          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 mesa-vulkan-drivers libvulkan1 libasound2 libpulse0 > /dev/null
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 libasound2 libpulse0 > /dev/null
       - name: Ekran görüntüleri
         run: |
           mkdir -p ekranlar logs
           export EKRAN_KLASOR="$PWD/ekranlar"
           cd oyun
           timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
-          timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
+          timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
           grep -E "EKRAN|ERROR|Vulkan" ../logs/ekran.log | head -40
           ls ../ekranlar/*.png
       - uses: actions/upload-artifact@v4

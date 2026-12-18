@@ -58,6 +58,17 @@ func yenile() -> void:
 				_koy(k, aday.pop_front())
 
 
+func bekleyen_hepsi() -> Dictionary:
+	# tüm reyonların boş göz sayısı tek geçişte
+	var d := {}
+	for i in Durum.yuvalar.size():
+		var y: Dictionary = Durum.yuvalar[i]
+		if y["urun"] != "" and int(y["adet"]) == 0:
+			var g: String = Veri.birim(i)["gor"]
+			d[g] = int(d.get(g, 0)) + 1
+	return d
+
+
 func bekleyen(v: String) -> int:
 	var n := 0
 	for i in Durum.yuvalar.size():

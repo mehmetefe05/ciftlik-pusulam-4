@@ -112,11 +112,24 @@ static func birimler() -> Array:
 	return BIRIM_M if Durum.mekan == "market" else BIRIM
 
 
-static func goz() -> int:
-	var n := 0
+# göz -> birim tablosu önbelleği (her karede yüzlerce kez soruluyor)
+static var _bc_mekan := "-"
+static var _bc: Array = []
+
+
+static func _bc_yap() -> void:
+	if _bc_mekan == Durum.mekan:
+		return
+	_bc_mekan = Durum.mekan
+	_bc = []
 	for b: Dictionary in birimler():
-		n += int(b["n"])
-	return n
+		for k in int(b["n"]):
+			_bc.append(b)
+
+
+static func goz() -> int:
+	_bc_yap()
+	return _bc.size()
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
 const GELISTIRME := {
 	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 20000, "ik": "para"},
@@ -283,11 +296,8 @@ static func koli_fiyat(u: String, acil: bool) -> int:
 
 ## Gözün bağlı olduğu raf birimi
 static func birim(i: int) -> Dictionary:
-	for b: Dictionary in birimler():
-		if i < int(b["n"]):
-			return b
-		i -= int(b["n"])
-	return birimler()[0]
+	_bc_yap()
+	return _bc[i] if i >= 0 and i < _bc.size() else birimler()[0]
 
 
 static func birim_bas(ad: String) -> int:
