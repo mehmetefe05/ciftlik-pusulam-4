@@ -266,6 +266,9 @@ var atla := {}
 
 
 func gun_atlanabilir() -> bool:
+	# Halil Market'te her gün atlanabilir; bakkalda hikâye bitince, olaysız günlerde
+	if Durum.mekan == "market":
+		return true
 	return Durum.hikaye_bitti and olay.senaryo(Durum.gun).is_empty()
 
 
@@ -280,6 +283,9 @@ func gunu_atla() -> void:
 	zaman = Veri.GUN_SURE * .5
 	var a := ara() / maxf(.05, olay.ara_carpan(saat()))
 	var n := int(Veri.GUN_SURE / a * (.8 if kasiyer_aktif() else .5))
+	if Durum.mekan == "market":
+		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
+		n = int(Veri.GUN_SURE / a * minf(.95, .6 + .07 * ks + (.15 if kasiyer_aktif() else 0.0)))
 	var satilan := 0
 	var yok := 0
 	var tipler: Array = Veri.TIPLER.filter(func(t: Dictionary) -> bool: return not t.has("is"))
@@ -294,7 +300,7 @@ func gunu_atla() -> void:
 			if i < 0:
 				continue
 			# çırak varsa depodan rafa taşır
-			if int(Durum.yuvalar[i]["adet"]) <= 0 and Durum.personel.has("cirak") and int(Durum.depo.get(u, 0)) > 0:
+			if int(Durum.yuvalar[i]["adet"]) <= 0 and (Durum.personel.has("cirak") or Durum.personel.has("cirak2")) and int(Durum.depo.get(u, 0)) > 0:
 				var e := mini(int(Durum.depo[u]), Veri.kapasite(u))
 				Durum.depo[u] = int(Durum.depo[u]) - e
 				Durum.yuvalar[i]["adet"] = e

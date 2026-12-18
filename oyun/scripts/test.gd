@@ -1315,6 +1315,7 @@ func market_test() -> void:
 	print("OLCUM işlem ort %.2f ms, en çok %.2f ms, düğüm %d, nesne %d, bellek %.1f MB" % [_olc_t / maxf(1, _olc_n), _olc_m, Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	ol(int(main.gunluk["musteri"]) >= ms + 6, "markette müşteriler alışveriş yaptı (%d)" % (int(main.gunluk["musteri"]) - ms))
 	ol(icinde == 0, "müşteriler raf adalarının içinden geçmedi")
+	ol(main.gun_atlanabilir(), "markette her gün atlanabilir")
 	var un0 := Durum.un()
 	Durum.un_kar = Durum.UN_ESIK[0] - 1
 	main.gunluk["ciro"] = int(main.gunluk["ciro"]) + 5000000
