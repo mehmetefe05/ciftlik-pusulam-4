@@ -38,6 +38,10 @@ U = {
  "kola":    dict(tip="loft",  b=(.13,.36,.13), c1="#3a1410", c2="#ffffff", marka="Fıs", ad="KOLA", alt="1 L", res="kopuk", prof="sise", bant=(.28,.62), kap="#c81e1e", gov="#34130f", l1="#c81e1e", l2="#ffffff"),
  "sucuk":   dict(tip="poset", b=(.24,.22,.07), c1="#8c1b16", c2="#f7d9a0", marka="Yayla Usta", ad="SUCUK", alt="Kangal · 400 g", res="sucuk"),
  "dondurma":dict(tip="loft",  b=(.18,.16,.18), c1="#ffffff", c2="#ffffff", marka="Karbeyaz", ad="DONDURMA", alt="Kaymaklı · 1 L", res="dondurma", prof="kutukap", bant=(.05,.78), kap="#8a4b2a", gov="#fff7ea", l1="#2b8fc4", l2="#ffe3ee"),
+ "kiyma":   dict(tip="kutu",  b=(.20,.05,.14), c1="#b3161c", c2="#ffe9d6", marka="Yayla Usta", ad="KIYMA", alt="Dana · 500 g", res="kiyma"),
+ "tavuk":   dict(tip="poset", b=(.24,.18,.07), c1="#f2a623", c2="#fff6e0", marka="Kümes", ad="TAVUK BUT", alt="Dondurulmuş · 1 kg", res="tavuk"),
+ "kofte":   dict(tip="kutu",  b=(.22,.06,.15), c1="#7a2a14", c2="#ffd9a0", marka="Yayla Usta", ad="KÖFTE", alt="İnegöl · 400 g", res="kofte"),
+ "balik":   dict(tip="kutu",  b=(.24,.05,.15), c1="#1b5f9e", c2="#d8f0ff", marka="Karadeniz", ad="BALIK", alt="Fileto · 500 g", res="balik"),
  "ekmek":   dict(tip="ekmek", b=(.36,.13,.16)),
  "simit":   dict(tip="simit", b=(.24,.05,.24)),
 }

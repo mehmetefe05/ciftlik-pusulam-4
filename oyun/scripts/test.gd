@@ -421,7 +421,7 @@ func test() -> void:
 	for u: String in Veri.URUN:
 		if not Durum.urunler.has(u) and await tdugme("urun_" + u):
 			n += 1
-	ol(Durum.urunler.size() == Veri.URUN.size(), "bütün çeşitler alındı (%d)" % Durum.urunler.size())
+	ol(Durum.urunler.size() == Veri.URUN.size() - 4, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
 	await tab("gorev")
 	var gs := 0
 	while await tdugme("odul"):
@@ -452,6 +452,45 @@ func test() -> void:
 			break
 		await bekle(.1)
 	ol(int(main.gunluk["musteri"]) == ms + 1, "kasiyer kendi başına satış yaptı")
+	# 6. aşama geliştirmeleri
+	main.zaman = minf(main.zaman, Veri.GUN_SURE * .35)
+	Durum.para = 50000000
+	await tab("gelistir")
+	for k: String in ["isik", "araba", "bant", "klima", "dondurucu", "jenerator", "neon", "ekkasa"]:
+		main.tablet._doldur()
+		await kare(2)
+		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)
+	ol(main.calisan["kasiyer"].position.distance_to(Personel.KASA2_YANI) < .1, "Elif ek kasaya geçti")
+	ol(not main.kasiyer_aktif(), "ana kasa yine oyuncunun")
+	await tab("urun")
+	ol(await tdugme("urun_kiyma") and Durum.urunler.has("kiyma"), "dondurucuya kıyma geldi")
+	await tkapat()
+	for u: String in Durum.urunler:
+		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = Veri.kapasite(u)
+		Durum.depo[u] = 6
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+	# ana kasa doluyken müşteri ek kasaya gider
+	main._dogum = 9999
+	await kasaya_gelsin(["ekmek"])
+	var m2: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[9], "liste": ["kiyma", "cay"], "kart": false, "poset": false, "veresiye": false, "telefon": false})
+	ol(m2.araba, "müşteri market arabasıyla geldi")
+	var ms2 := int(main.gunluk["musteri"])
+	for w in 500:
+		if int(main.gunluk["musteri"]) > ms2:
+			break
+		await bekle(.1)
+	ol(int(main.gunluk["musteri"]) == ms2 + 1, "ek kasada Elif satış yaptı")
+	await musteriyi_bitir()
+	# jeneratörlü kesinti
+	main.olay.kes_plan = Vector2(main.saat() - .1, main.saat() + .3)
+	main.olay._yapildi.erase("kes")
+	main.olay._yapildi.erase("gel")
+	await bekle(.5)
+	ol(main.olay.kesinti_var() and not main.olay.elektrik_yok(), "kesintide jeneratör devrede")
+	main.olay._kes_bitir()
+	await tab("personel")
+	ol(await tdugme("ise_kasiyer2") and main.kasiyer_aktif(), "Sinan ana kasayı devraldı")
+	await tkapat()
 	# dar ekran
 	main.zaman = minf(main.zaman, Veri.GUN_SURE * .35)
 	var eski: Vector2i = get_window().size
@@ -679,6 +718,9 @@ func ekranlar() -> void:
 	main.sahne("manav")
 	await bekle(.6)
 	await cek("13b_manav")
+	main.sahne("dondurucu")
+	await bekle(.6)
+	await cek("13c_dondurucu")
 	main.tablet.ac("personel")
 	await bekle(.4)
 	await cek("14_tablet_personel")

@@ -330,9 +330,10 @@ func _okut(e: Dictionary) -> void:
 	_bant_hiz = .7
 	# bant ilerler
 	var i := 0
+	var mot := .2 if Durum.var_mi("bant") else 0.0
 	for o in esya:
 		if not o["okundu"]:
-			o["ev"].x = -.50 - .33 * i if esya.size() <= 4 else -.50 - .34 * (i / 2) - .06 * (i % 2)
+			o["ev"].x = (-.50 - .33 * i if esya.size() <= 4 else -.50 - .34 * (i / 2) - .06 * (i % 2)) + mot
 			if o != tut:
 				_git(o, o["ev"])
 			i += 1
@@ -715,7 +716,7 @@ func _oto(d: float) -> void:
 	oto_t -= d
 	if oto_t > 0.0:
 		return
-	var s := Durum.seviye("kasiyer")
+	var s := Durum.seviye(main.ana_kasiyer())
 	var ara := 2.3 - .36 * s
 	if hal == "oto":
 		Ses.cal("cekmece", 1.1)

@@ -4,7 +4,7 @@ extends Node3D
 
 const KOLI_N := 6
 var main: Node
-var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": [], "manav": []}   # her biri {kok, u, acik, kapak, ic}
+var koli := {"raf": [], "dolap": [], "raf2": [], "dolap2": [], "manav": [], "dondurucu": []}   # her biri {kok, u, acik, kapak, ic}
 var tut := {}
 var parlak: MeshInstance3D
 var _pm: StandardMaterial3D
@@ -211,7 +211,7 @@ func surukle(p: Vector2) -> void:
 	if not tut.has("n"):
 		return
 	var sol: bool = main.dukkan.gorunum.begins_with("raf")
-	var dz := Plane(Vector3.BACK, Durum.on_z() + 1.15) if main.dukkan.gorunum == "manav" else Plane(Vector3.RIGHT, -2.35 if sol else 2.30)
+	var dz := Plane(Vector3.BACK, Durum.on_z() + 1.15) if main.dukkan.gorunum == "manav" else Plane(Vector3.RIGHT, -2.35 if sol else (1.0 if main.dukkan.gorunum == "dondurucu" else 2.30))
 	(tut["n"] as Node3D).position = (main.dukkan as Dukkan).duzlem(p, dz)
 	var y := yuva_bul(p)
 	var ok: bool = y >= 0 and uygun(tut["u"], y) and not (tut["yuva"] == y)

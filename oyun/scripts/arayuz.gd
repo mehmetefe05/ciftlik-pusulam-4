@@ -227,12 +227,12 @@ func _gezinme() -> void:
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(v)
-	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["tablet", "Tablet", "tablet"]]:
+	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["dondurucu", "Dondurucu", "dolap"], ["tablet", "Tablet", "tablet"]]:
 		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: main.sahne(x[0]) if x[0] != "tablet" else main.tablet.ac(""), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.add_theme_constant_override("icon_max_width", 44)
-		b.custom_minimum_size = Vector2(136, 100)
+		b.add_theme_constant_override("icon_max_width", 38)
+		b.custom_minimum_size = Vector2(136, 92)
 		v.add_child(b)
 		gez[x[0]] = b
 		_paneller.append(b)
@@ -288,8 +288,9 @@ func gezinme_yenile() -> void:
 	gez["raf2"].visible = Durum.var_mi("genislet")
 	gez["dolap2"].visible = Durum.var_mi("genislet")
 	gez["manav"].visible = Durum.var_mi("manav")
+	gez["dondurucu"].visible = Durum.var_mi("dondurucu")
 	(gez["dolap"] as Button).text = "Dolap" if Durum.var_mi("dolap1") else "Ekmek"
-	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı Elif'e bırak"
+	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
 
 
 func gorev_yaz() -> void:

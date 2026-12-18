@@ -34,6 +34,10 @@ R = {
 "portakal": '<circle cx="44" cy="56" r="30" fill="#ff8c1a"/><circle cx="68" cy="66" r="21" fill="#fff0d0" stroke="#ff8c1a" stroke-width="5"/>'+''.join(f'<path d="M68 66L{68+16*__import__("math").cos(a*.785):.1f} {66+16*__import__("math").sin(a*.785):.1f}" stroke="#ff8c1a" stroke-width="4"/>' for a in range(8))+'<path d="M44 28Q50 10 70 14Q66 30 44 28z" fill="#4c9a35"/>',
 "sucuk": '<path d="M22 60A28 28 0 1 1 50 84" fill="none" stroke="#7d1b12" stroke-width="20" stroke-linecap="round"/><path d="M22 60A28 28 0 1 1 50 84" fill="none" stroke="#a8321f" stroke-width="12" stroke-linecap="round"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="#f2c9a0"/>' for x,y in((26,46),(40,34),(58,32),(72,42),(77,58),(68,76))),
 "dondurma": '<path d="M32 54L50 96L68 54Z" fill="#e0a052" stroke="#b5772e" stroke-width="3"/><circle cx="37" cy="42" r="17" fill="#fff3dc"/><circle cx="63" cy="42" r="17" fill="#f49ab6"/><circle cx="50" cy="26" r="17" fill="#8a4b2a"/>',
+"kiyma": '<ellipse cx="50" cy="60" rx="40" ry="26" fill="#c23a2e"/>'+''.join(f'<path d="M{20+i*9} {48+(i%3)*8}q6-8 12 0" stroke="#f08a78" stroke-width="4" fill="none"/>' for i in range(7)),
+"tavuk": '<path d="M30 70Q16 40 40 26Q66 14 76 40Q84 62 58 68L44 86Q38 94 32 88Q26 82 34 76Z" fill="#e8a24a" stroke="#b8721a" stroke-width="3"/><circle cx="30" cy="88" r="7" fill="#f7efe0"/><circle cx="38" cy="94" r="6" fill="#f7efe0"/>',
+"kofte": ''.join(f'<ellipse cx="{x}" cy="{y}" rx="16" ry="11" fill="#8a4220" stroke="#5a2a10" stroke-width="3"/><path d="M{x-8} {y-2}l4 2M{x+4} {y-4}l3 3" stroke="#c88a5a" stroke-width="2"/>' for x,y in((30,44),(64,40),(44,66),(76,66))),
+"balik": '<path d="M12 50Q40 18 72 42L90 28V72L72 58Q40 82 12 50Z" fill="#8fc4e8" stroke="#3a7ab0" stroke-width="3"/><circle cx="26" cy="46" r="4" fill="#123"/><path d="M44 36q6 14 0 28M56 38q6 12 0 24" stroke="#3a7ab0" stroke-width="2" fill="none"/>',
 "yumurta": '<ellipse cx="38" cy="54" rx="20" ry="26" fill="#f0cda4"/><ellipse cx="64" cy="58" rx="19" ry="24" fill="#fbe7cf"/>',
 }
 def barkod(seed, w=120, h=70):

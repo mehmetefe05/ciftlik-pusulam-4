@@ -9,6 +9,7 @@ var _kesinti := false
 var dugun := {}              # {liste: {u: adet}, bitti, iptal}
 var final_bekliyor := false
 var son_mudur := ""
+var kes_plan := Vector2.ZERO   # bu günün kesintisi (başlangıç, bitiş saati)
 
 
 func senaryo(g: int) -> Dictionary:
@@ -38,6 +39,15 @@ func gun_basi() -> void:
 	dugun = {}
 	var s := senaryo(Durum.gun)
 	bugun = s.get("id", "")
+	# 3-4 günde bir birkaç saatlik kesinti
+	kes_plan = Vector2.ZERO
+	var r := RandomNumberGenerator.new()
+	r.seed = Durum.gun * 2711 + 5
+	if bugun == "elektrik":
+		kes_plan = Vector2(15.0, 16.5)
+	elif bugun not in ["final", "dede"] and Durum.gun >= 4 and Durum.gun - int(Durum.olay.get("son_kes", 0)) >= r.randi_range(3, 4):
+		var b := r.randf_range(10.5, 16.0)
+		kes_plan = Vector2(b, b + r.randf_range(1.2, 2.4))
 	main.dukkan.zincir_kur()
 	if bugun == "":
 		return
@@ -117,6 +127,8 @@ func ara_carpan(h: float) -> float:
 	var c := 1.0
 	if zincir_acik():
 		c *= lerpf(1.3, .85, Durum.pay / 100.0)
+	if elektrik_yok():
+		c *= 1.15
 	match bugun:
 		"acilis", "indirim":
 			c *= 1.2
@@ -146,8 +158,9 @@ func talep(u: String, h: float) -> float:
 			if u in ["ekmek", "sut", "cay", "yumurta"]:
 				return 2.2
 		"elektrik":
-			if _kesinti and Veri.URUN[u]["yer"] == "dolap":
-				return .3
+			pass
+	if elektrik_yok() and Veri.URUN[u]["yer"] in ["dolap", "dondurucu"]:
+		return .3
 	return 1.0
 
 
@@ -159,12 +172,47 @@ func acil_sure() -> float:
 	return 25.0 if bugun == "kar" else Veri.ACIL_SURE
 
 
+## Jeneratör varsa kesinti hissedilmez
 func elektrik_yok() -> bool:
+	return _kesinti and not Durum.var_mi("jenerator")
+
+
+func kesinti_var() -> bool:
 	return _kesinti
+
+
+func _kes_basla() -> void:
+	_kesinti = true
+	Durum.olay["son_kes"] = Durum.gun
+	Durum.say("kesinti")
+	if Durum.var_mi("jenerator"):
+		Ses.cal("kepenk", 1.6)
+		main.dukkan.kesinti(false)
+		main.arayuz.bildir("Mahallede elektrik kesildi ama jeneratör devrede, işler yürüyor!", Color("2c5f8a"), 6.0)
+		return
+	main.dukkan.kesinti(true)
+	Ses.cal("hata")
+	main.arayuz.bildir("Elektrik kesildi! POS çalışmıyor, dolaplar ısınıyor. Soğukları çabuk sat.", Color("3a3a44"), 6.0)
+
+
+func _kes_bitir() -> void:
+	_kesinti = false
+	main.dukkan.kesinti(false)
+	if Durum.var_mi("jenerator"):
+		main.arayuz.bildir("Elektrik geldi, jeneratör sustu.", Color("2c5f8a"))
+	else:
+		_bozulma()
 
 
 # ---------- gün içi tetikler
 func isle(_d: float, h: float) -> void:
+	if kes_plan != Vector2.ZERO:
+		if not _yapildi.has("kes") and h > kes_plan.x:
+			_yapildi["kes"] = true
+			_kes_basla()
+		if _kesinti and not _yapildi.has("gel") and h > kes_plan.y:
+			_yapildi["gel"] = true
+			_kes_bitir()
 	if Durum.gun in Veri.MUDUR_GUN and not _yapildi.has("mudur") and h > (10.5 if Durum.gun == 5 else 13.0):
 		_yapildi["mudur"] = true
 		main.ozel_musteri("mudur", ["gofret" if Durum.urunler.has("gofret") else "ekmek"])
@@ -183,18 +231,6 @@ func isle(_d: float, h: float) -> void:
 			if not _yapildi.has("zabita") and h > 13.0:
 				_yapildi["zabita"] = true
 				main.calisan_gelsin("zabita")
-		"elektrik":
-			if not _yapildi.has("kes") and h > 15.0:
-				_yapildi["kes"] = true
-				_kesinti = true
-				main.dukkan.kesinti(true)
-				Ses.cal("hata")
-				main.arayuz.bildir("Elektrik kesildi! POS çalışmıyor, dolaplar ısınıyor. Soğukları çabuk sat.", Color("3a3a44"), 6.0)
-			if _kesinti and not _yapildi.has("gel") and h > 16.5:
-				_yapildi["gel"] = true
-				_kesinti = false
-				main.dukkan.kesinti(false)
-				_bozulma()
 		"dugun":
 			if not dugun.is_empty() and not dugun["bitti"] and not dugun["iptal"] and h > 19.0:
 				dugun["iptal"] = true
@@ -208,12 +244,12 @@ func isle(_d: float, h: float) -> void:
 ## Kesinti bitince dolapta kalan hassas ürünlerin bir kısmı bozulur
 func _bozulma() -> void:
 	var z := 0
-	for u: String in ["dondurma", "sut", "yogurt", "peynir", "tereyagi", "ayran", "sucuk"]:
+	for u: String in ["dondurma", "sut", "yogurt", "peynir", "tereyagi", "ayran", "sucuk", "kiyma", "tavuk", "kofte", "balik"]:
 		var i := Durum.yuva_bul(u)
 		if i < 0:
 			continue
 		var n := int(Durum.yuvalar[i]["adet"])
-		var b := n if u == "dondurma" else n / 3
+		var b := n if u == "dondurma" else (n / 2 if Veri.URUN[u]["yer"] == "dondurucu" else n / 3)
 		if b <= 0:
 			continue
 		Durum.yuvalar[i]["adet"] = n - b

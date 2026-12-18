@@ -12,6 +12,7 @@ var _kutu: Node3D
 const DEPO := Vector3(3.45, 0, 1.3)
 const KOSE := Vector3(2.85, 0, -.95)
 const KASA_YANI := Vector3(1.02, 0, .98)
+const KASA2_YANI := Vector3(-3.0, 0, .98)
 const TABURE := Vector3(2.42, 0, -.98)
 const OZEL := {"dede": {"ad": "Halil Dede", "model": "dede"}, "zabita": {"ad": "Zabıta Memuru", "model": "zabita"}, "kurye": {"ad": "Kurye", "model": "kurye"}}
 var oturur := 0.0
@@ -21,7 +22,7 @@ var _konus := 12.0
 func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 	gorevi = g
 	var p: Dictionary = Veri.PERSONEL.get(g, OZEL.get(g, OZEL["kurye"]))
-	kur({"model": p["model"], "adlar": [p["ad"]], "sabir": 1.0, "hiz": 1.0, "olcek": 1.02, "is": true}, r)
+	kur({"model": p["model"], "glb": p.get("glb", p["model"]), "adlar": [p["ad"]], "sabir": 1.0, "hiz": 1.0, "olcek": 1.02, "is": true}, r)
 	_kutu = Node3D.new()
 	var k := Gorsel.esya("koli")
 	_kutu.add_child(k)
@@ -35,6 +36,8 @@ func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 		"tedarikci":
 			position = Vector3(3.15, 0, 1.95)
 		"kasiyer":
+			position = KASA2_YANI if Durum.var_mi("ekkasa") else KASA_YANI
+		"kasiyer2":
 			position = KASA_YANI
 		"dede":
 			git([kapi(), Vector3(2.6, 0, -2.2), TABURE])
@@ -71,7 +74,7 @@ func ilerle(delta: float) -> void:
 		match gorevi:
 			"cirak":
 				_cirak()
-			"kasiyer":
+			"kasiyer", "kasiyer2":
 				_bak = Vector3(-.25, 0, -1).normalized()
 			"tedarikci":
 				_bak = Vector3(-1, 0, -.3).normalized()
@@ -115,7 +118,7 @@ func ilerle(delta: float) -> void:
 		_don("onkol_L", Vector3(-.9 * o, 0, -.2))
 		_don("kol_R", Vector3(-.5 * o, 0, .1))
 		_don("onkol_R", Vector3(-.9 * o, 0, .2))
-	if gorevi in ["kasiyer", "tedarikci"]:
+	if gorevi in ["kasiyer", "kasiyer2", "tedarikci"]:
 		_don("kol_L", Vector3(-.45 - .5 * _uzan, 0, -.1))
 		_don("onkol_L", Vector3(-.95, 0, -.2))
 		_don("kol_R", Vector3(-.45 - .8 * _uzan, 0, .1))
@@ -128,6 +131,8 @@ func _tasir() -> bool:
 
 func _uzanir(yuruyor: bool) -> bool:
 	if gorevi == "kasiyer":
+		return (main.kasa2.kol if Durum.var_mi("ekkasa") else main.kasa.oto_kol) > 0.0
+	if gorevi == "kasiyer2":
 		return main.kasa.oto_kol > 0.0
 	return gorevi == "cirak" and _adim == "koy" and not yuruyor
 

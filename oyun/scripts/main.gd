@@ -7,6 +7,7 @@ var raf: Raf
 var arayuz: Arayuz
 var tablet: Tablet
 var olay: Olay
+var kasa2: OtoKasa
 var hal := "menu"          # menu, hazirlik, acik, kapaniyor, bitti, gece
 var hiz := 1.0             # tablet açıkken dünya yavaşlar
 var calisan := {}          # ad -> Personel düğümü
@@ -55,6 +56,9 @@ func _ready() -> void:
 	olay = Olay.new()
 	olay.main = self
 	add_child(olay)
+	kasa2 = OtoKasa.new()
+	kasa2.main = self
+	add_child(kasa2)
 	grafik()
 	_gunluk_sifir()
 	arayuz.menu_ac()
@@ -81,11 +85,13 @@ func ara() -> float:
 		t -= .7
 	if Durum.var_mi("temassiz"):
 		t -= .4
+	if Durum.var_mi("neon"):
+		t -= .8
 	return clampf(t, 6.5 if kasiyer_aktif() else 8.5, 17.0) * (olay.ara_carpan(saat()) if olay else 1.0)
 
 
 func sepet_boyu() -> int:
-	return clampi(1 + int(ceil(Durum.urunler.size() / 5.0)), 2, 6)
+	return clampi(1 + int(ceil(Durum.urunler.size() / 5.0)), 2, 6) + (1 if Durum.var_mi("araba") else 0)
 
 
 func hedef() -> int:
@@ -102,8 +108,17 @@ func saat() -> float:
 	return minf(Veri.SAAT_KAPA, Veri.SAAT_AC + (Veri.SAAT_KAPA - Veri.SAAT_AC) * zaman / Veri.GUN_SURE)
 
 
+## Ana kasada otomatik kasiyer: ek kasa yoksa Elif, varsa Sinan
 func kasiyer_aktif() -> bool:
-	return Durum.personel.has("kasiyer") and Durum.kasiyer_acik
+	if not Durum.kasiyer_acik:
+		return false
+	if Durum.var_mi("ekkasa"):
+		return Durum.personel.has("kasiyer2")
+	return Durum.personel.has("kasiyer")
+
+
+func ana_kasiyer() -> String:
+	return "kasiyer2" if Durum.var_mi("ekkasa") else "kasiyer"
 
 
 # ---------- gün akışı
@@ -177,6 +192,7 @@ func gun_sonu() -> void:
 	for m: Musteri in musteriler.duplicate():
 		if m is Personel:
 			musteri_gitti(m)
+	kasa2.sifirla()
 	# yoldaki acil sipariş kapanışta teslim edilir
 	for a: Dictionary in acil:
 		_mal_gir(a["mal"])
@@ -397,6 +413,10 @@ func gelistirme_al(k: String) -> bool:
 	Ses.cal("mutlu")
 	dukkan.yenile()
 	_personel_diz()
+	if k == "ekkasa" and calisan.has("kasiyer"):
+		calisan["kasiyer"].position = Personel.KASA2_YANI
+		if dukkan.gorunum == "kasa":
+			dukkan._kamera_koy("kasa")
 	raf.yenile()
 	arayuz.gezinme_yenile()
 	arayuz.bildir(str(g["ad"]) + " hazır!", Color("2c8a55"))
@@ -582,6 +602,7 @@ func _process(delta: float) -> void:
 		for m: Musteri in musteriler.duplicate():
 			m.ilerle(d)
 		_sira_isle(d)
+		kasa2.isle(d)
 		olay.isle(d, saat())
 		if hal == "kapaniyor" and _musteri_sayisi() == 0 and kasa.hal == "bos":
 			gun_sonu()
@@ -605,7 +626,7 @@ func _arayuz_isle() -> void:
 		arayuz.rozet_yaz(x, raf.bekleyen(x))
 	arayuz.gorev_yaz()
 	arayuz.rozet_yaz("tablet", 1 if Durum.gorev < Veri.GOREV.size() and Durum.gorev_bitti(Veri.GOREV[Durum.gorev]["id"]) else 0)
-	arayuz.kasiyer_b.visible = Durum.personel.has("kasiyer") and v == "kasa"
+	arayuz.kasiyer_b.visible = Durum.personel.has(ana_kasiyer()) and v == "kasa"
 	if hal in ["acik", "kapaniyor"]:
 		var g := kasa.hal == "okut" and kasa.kalan() == 0 and v == "kasa" and not kasiyer_aktif()
 		if g and not arayuz.ana.visible:
@@ -755,6 +776,10 @@ func _urun_sec(t: Dictionary, var_olan: Array) -> String:
 
 
 func siraya_gir(m: Musteri) -> void:
+	# iki kasa varsa kısa sıraya geçer
+	if kasa2.aktif() and kasa2.sira.size() + (1 if kasa2.m else 0) < sira.size() + (1 if kasadaki else 0):
+		kasa2.ekle(m)
+		return
 	sira.append(m)
 	_sira_diz()
 
@@ -846,9 +871,10 @@ func zarar(k: int, _neden: String) -> void:
 	gunluk["zarar"] += k
 
 
-func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = false) -> void:
-	kasadaki = null
-	if not kasiyer_aktif():
+func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = false, oto: bool = false) -> void:
+	if kasadaki == m:
+		kasadaki = null
+	if not kasiyer_aktif() and not oto:
 		if m.kartla:
 			Durum.gorulen["temas" if Durum.var_mi("temassiz") else "kart"] = true
 		elif not veresiye and kasa.ustu > 0:

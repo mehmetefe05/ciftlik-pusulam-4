@@ -40,6 +40,10 @@ const URUN := {
 	"kola": {"ad": "Kola", "alis": 2450, "satis": 4600, "yer": "dolap", "b": Vector3(0.13, 0.36, 0.13), "w": 11, "lisans": 42000},
 	"sucuk": {"ad": "Sucuk", "alis": 12650, "satis": 23900, "yer": "dolap", "b": Vector3(0.24, 0.22, 0.08), "w": 6, "lisans": 90000},
 	"dondurma": {"ad": "Dondurma", "alis": 6300, "satis": 11900, "yer": "dolap", "b": Vector3(0.18, 0.16, 0.18), "w": 8, "lisans": 67000},
+	"kiyma": {"ad": "Kıyma", "alis": 13250, "satis": 25000, "yer": "dondurucu", "b": Vector3(.20, .05, .14), "w": 7, "lisans": 90000},
+	"tavuk": {"ad": "Tavuk but", "alis": 9800, "satis": 18500, "yer": "dondurucu", "b": Vector3(.24, .18, .08), "w": 8, "lisans": 80000},
+	"kofte": {"ad": "Köfte", "alis": 11150, "satis": 21000, "yer": "dondurucu", "b": Vector3(.22, .06, .15), "w": 6, "lisans": 85000},
+	"balik": {"ad": "Balık fileto", "alis": 11650, "satis": 22000, "yer": "dondurucu", "b": Vector3(.24, .05, .15), "w": 5, "lisans": 95000},
 	"domates": {"ad": "Domates", "alis": 1600, "satis": 3000, "yer": "manav", "b": Vector3(.085, .075, .085), "w": 10, "lisans": 6000, "kg": true},
 	"patates": {"ad": "Patates", "alis": 1100, "satis": 2100, "yer": "manav", "b": Vector3(.10, .07, .08), "w": 9, "lisans": 6000, "kg": true},
 	"sogan": {"ad": "Soğan", "alis": 900, "satis": 1750, "yer": "manav", "b": Vector3(.08, .08, .08), "w": 8, "lisans": 6000, "kg": true},
@@ -55,8 +59,9 @@ const BIRIM := [
 	{"ad": "ekmek", "yer": "ekmek", "n": 2, "zc": -4.1, "gor": "dolap", "tabela": "TAZE EKMEK"},
 	{"ad": "dolap2", "yer": "dolap", "n": 6, "zc": -6.0, "gor": "dolap2", "tabela": "SOĞUK REYON"},
 	{"ad": "manav", "yer": "manav", "n": 3, "zc": 0.0, "gor": "manav", "tabela": "MANAV"},
+	{"ad": "dondurucu", "yer": "dondurucu", "n": 4, "zc": -3.6, "gor": "dondurucu", "tabela": "DONDURUCU"},
 ]
-const GOZ := 41
+const GOZ := 45
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
 const GELISTIRME := {
 	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 30000, "ik": "para"},
@@ -70,6 +75,13 @@ const GELISTIRME := {
 	"temassiz": {"ad": "Temassız ödeme", "acik": "Kartı yaklaştırman yeter, telefonla da ödenir.", "fiyat": 80000, "ik": "kasa", "sart": "pos"},
 	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 150000, "ik": "kasa"},
 	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 70000, "ik": "urun"},
+	"araba": {"ad": "Market arabası", "acik": "Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.", "fiyat": 120000, "ik": "kamyon", "sart": "raf2"},
+	"bant": {"ad": "Motorlu bant", "acik": "Okuttuğun ürünün yerine bant bir sonrakini okuyucunun dibine getirir.", "fiyat": 100000, "ik": "kasa", "sart": "pos"},
+	"klima": {"ad": "Klima", "acik": "Serin dükkânda müşterinin sabrı %20 artar.", "fiyat": 180000, "ik": "yukselt", "sart": "boya"},
+	"dondurucu": {"ad": "Dondurucu", "acik": "Ortaya sandık dondurucu: kıyma, tavuk, köfte, balık satabilirsin.", "fiyat": 200000, "ik": "dolap", "sart": "dolap1"},
+	"jenerator": {"ad": "Jeneratör", "acik": "Elektrik kesilince devreye girer: ışık yanar, POS çalışır, hiçbir şey bozulmaz.", "fiyat": 220000, "ik": "yukselt", "sart": "dolap1"},
+	"neon": {"ad": "Neon tabela", "acik": "Işıl ışıl bir tabela: sokaktan daha çok müşteri girer.", "fiyat": 500000, "ik": "yukselt", "sart": "isik"},
+	"ekkasa": {"ad": "Ek kasa", "acik": "Tezgâhın soluna ikinci kasa. Elif oraya geçer, ana kasa yine senin olur.", "fiyat": 450000, "ik": "kasa", "sart": "kasiyer"},
 	"genislet": {"ad": "Dükkânı genişlet", "acik": "Ön duvar ileri taşınır: yeni raf ve dolap yerleri.", "fiyat": 300000, "ik": "yukselt", "yildiz": 12},
 	"raf3": {"ad": "Kahvaltılık rafı", "acik": "Büyük salonda 6 yeni göz.", "fiyat": 130000, "ik": "raf", "sart": "genislet"},
 	"dolap2": {"ad": "Soğuk reyon", "acik": "İkinci büyük dolap: peynir, sucuk, dondurma.", "fiyat": 180000, "ik": "dolap", "sart": "genislet"},
@@ -80,9 +92,10 @@ const PERSONEL := {
 	"cirak": {"ad": "Çırak Yusuf", "is": "Boşalan gözleri depodan doldurur.", "fiyat": 100000, "maas": 6000, "model": "cirak", "sart": "raf2"},
 	"tedarikci": {"ad": "Nuri Abi", "is": "Akşam eksiklere bakıp siparişi kendi verir.", "fiyat": 160000, "maas": 8000, "model": "osman", "sart": "cirak"},
 	"kasiyer": {"ad": "Kasiyer Elif", "is": "Kasaya bakar; istersen kasayı sen devralırsın.", "fiyat": 220000, "maas": 10000, "model": "kasiyer", "sart": "pos"},
+	"kasiyer2": {"ad": "Kasiyer Sinan", "is": "Ana kasaya geçer; böylece iki kasa da kendi çalışır.", "fiyat": 250000, "maas": 12000, "model": "kasiyer2", "glb": "cirak", "sart": "ekkasa"},
 }
 const MAX_SEVIYE := 5
-const KOLI := {"raf": 6, "dolap": 6, "ekmek": 10, "manav": 10}
+const KOLI := {"raf": 6, "dolap": 6, "ekmek": 10, "manav": 10, "dondurucu": 6}
 const ACIL_ORAN := 120       # yüzde: acil siparişte koli fiyatı
 const ACIL_SURE := 10.0
 const GOREV := [
@@ -156,6 +169,8 @@ static func dizilim(u: String) -> Vector3i:
 	var yer: String = URUN[u]["yer"]
 	if yer == "manav":
 		return Vector3i(4, 3, 1)
+	if yer == "dondurucu":
+		return Vector3i(2, 2, 3)
 	var en: float = {"raf": .72, "dolap": .98, "ekmek": 1.18}[yer]
 	var der: float = {"raf": .43, "dolap": .52, "ekmek": .50}[yer]
 	var yuk: float = {"raf": .42, "dolap": .40, "ekmek": .40}[yer]

@@ -6,6 +6,7 @@ G={m[0]:(int(m[1]),m[2]) for m in re.findall(r'"(\w+)": \{"ad": "[^"]+", "acik":
 P={'cirak':(100000,6000,'raf2'),'tedarikci':(160000,8000,'cirak'),'kasiyer':(220000,10000,'pos')}
 Q=[(m[0],int(m[1])) for m in re.findall(r'\{"id": "(\w+)", "ad": "[^"]+", "odul": (\d+)\}',src)]
 def kap(u):
+    if U[u]['yer'] in('manav','dondurucu'): return 12
     x,h,d=U[u]['b']; y=U[u]['yer']; en={'raf':.72,'dolap':.98,'ekmek':1.18}[y]; de={'raf':.43,'dolap':.52,'ekmek':.5}[y]; yu={'raf':.42,'dolap':.40,'ekmek':.40}[y]
     c=lambda v,a,b:max(a,min(b,int(v))); return min(12,c(en/(x+.008),1,6)*c(yu/h,1,3 if y=='ekmek' else 2)*c(de/(d+.008),1,2))
 def oyna(seed,ustalik=.92,yaz=False):
@@ -36,17 +37,17 @@ def oyna(seed,ustalik=.92,yaz=False):
         def sip():
             nonlocal para
             for u in sorted(ur,key=lambda u:stok.get(u,0)/kap(u)):
-                k=10 if U[u]['yer']=='ekmek' else 6; hd=int(kap(u)*(1.3 if k==10 else 1.25))
+                k={'ekmek':10,'manav':10}.get(U[u]['yer'],6); hd=int(kap(u)*(1.3 if k==10 else 1.25))
                 while stok.get(u,0)<hd-1 and para>=U[u]['alis']*k: para-=U[u]['alis']*k; stok[u]=stok.get(u,0)+k
         sip()
         while True:
             while q<len(Q) and gorev(Q[q][0]): para+=Q[q][1]; q+=1
-            goz={'raf':6*(1+('raf2'in gel)+('raf3'in gel)+('raf4'in gel)),'dolap':6*(('dolap1'in gel)+('dolap2'in gel)),'ekmek':2}
+            goz={'raf':6*(1+('raf2'in gel)+('raf3'in gel)+('raf4'in gel)),'dolap':6*(('dolap1'in gel)+('dolap2'in gel)),'ekmek':2,'manav':3*('manav'in gel),'dondurucu':4*('dondurucu'in gel)}
             say={y:sum(U[u]['yer']==y for u in ur) for y in goz}
             ad=[('u',u,U[u]['lis']) for u in U if u not in ur and say[U[u]['yer']]<goz[U[u]['yer']]]
             for k,(f,ek) in G.items():
                 s=re.search(r'"sart": "(\w+)"',ek); y=re.search(r'"yildiz": (\d+)',ek)
-                if k not in gel and (not s or s[1] in gel) and (not y or int(y[1])<=yil): ad.append(('g',k,f))
+                if k not in gel and (not s or s[1] in gel or s[1] in per) and (not y or int(y[1])<=yil): ad.append(('g',k,f))
             for k,(f,m,s) in P.items():
                 if k not in per and (s in gel or s in per): ad.append(('p',k,f))
                 elif k in per and per[k]<5 and k=='kasiyer': ad.append(('e',k,f*(30+25*per[k])//100))

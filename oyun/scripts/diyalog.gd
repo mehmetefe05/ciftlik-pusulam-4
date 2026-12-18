@@ -68,6 +68,8 @@ static func selam(m: Musteri, h: float) -> String:
 	if m.ozel_soz != "":
 		return m.ozel_soz
 	var o: Olay = m.main.olay
+	if o.kesinti_var() and r < (.7 if not Durum.var_mi("jenerator") else .35):
+		return sec("jen", JENERATOR) if Durum.var_mi("jenerator") else sec("elektrik", ELEKTRIK)
 	if o.bugun == "bayram" and m.tip.get("cocuk", false):
 		return sec("bayram", BAYRAM)
 	for u: String in m.sepet:
@@ -127,6 +129,8 @@ const YARIN := {
 	"dugun": ["Düğün hazırlıkları başladı, büyük sipariş gelecek."],
 	"dede": ["Halil Dede yarın uğrayacakmış!"],
 }
+const ELEKTRIK := ["Yine mi elektrik yok! Belediye ne iş yapar?", "Bu kesintiler bitmeyecek mi, kaçıncı oldu bu ay?", "Muhtara söyledim, o da belediyeye yazmış. Sonuç yok.", "Evde de yok, burada da yok. Pes yani.", "Dolaptaki şeyler bozulmasın da…", "Kartım geçmez şimdi, nakit vereyim bari.", "Belediye başkanı bir gün buradan geçse anlar!"]
+const JENERATOR := ["Mahallede ışık yok, sende var. Helal olsun!", "Jeneratör almışsın, akıllıca.", "Her yer karanlık, bir tek senin dükkân aydınlık."]
 const BAYRAM := ["Bayramınız mübarek olsun!", "İyi bayramlar amca!", "Harçlığımı aldım, şeker alacağım!"]
 const PAHALI := ["%s pahalanmış biraz.", "%s karşıda daha ucuz ama neyse.", "Bu %s fiyatı ne böyle?"]
 const ZABITA_IYI := "Raflar dolu, dükkân temiz. Tebrikler, böyle devam."

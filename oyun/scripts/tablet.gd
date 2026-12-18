@@ -328,8 +328,12 @@ func _ver(hizli: bool) -> void:
 # ---------- geliştirme
 func _durum(k: String) -> String:
 	var g: Dictionary = Veri.GELISTIRME[k]
-	if g.has("sart") and not Durum.var_mi(g["sart"]):
-		return "Önce: " + str(Veri.GELISTIRME[g["sart"]]["ad"])
+	if g.has("sart"):
+		var sa: String = g["sart"]
+		if Veri.PERSONEL.has(sa) and not Durum.personel.has(sa):
+			return "Önce: %s'i işe al" % Veri.PERSONEL[sa]["ad"]
+		if Veri.GELISTIRME.has(sa) and not Durum.var_mi(sa):
+			return "Önce: " + str(Veri.GELISTIRME[sa]["ad"])
 	if int(g.get("yildiz", 0)) > Durum.yildiz:
 		return "%d yıldız gerek (sende %d)" % [g["yildiz"], Durum.yildiz]
 	return ""

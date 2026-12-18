@@ -41,7 +41,7 @@ var mat: StandardMaterial3D
 
 func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 	tip = t
-	var s := (load("res://models/karakter/%s.glb" % t["model"]) as PackedScene).instantiate()
+	var s := (load("res://models/karakter/%s.glb" % t.get("glb", t["model"])) as PackedScene).instantiate()
 	add_child(s)
 	scale = Vector3.ONE * float(t["olcek"])
 	boy = 1.58 * float(t["olcek"])
@@ -65,8 +65,36 @@ func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 	_sepet_n.visible = false
 	add_child(_sepet_n)
 	position = dis()
-	sabir_sure = 58.0 * float(t["sabir"])
+	sabir_sure = 58.0 * float(t["sabir"]) * (1.2 if Durum.var_mi("klima") else 1.0)
+	if Durum.var_mi("araba") and not t.has("is"):
+		_araba_kur()
 	ad = t["adlar"][r.randi() % t["adlar"].size()]
+
+
+## Market arabası: sepetin yerine önde itilen araba
+var araba := false
+
+
+func _araba_kur() -> void:
+	araba = true
+	var a := Node3D.new()
+	a.position = Vector3(0, 0, .46)
+	var tel := Gorsel.duz(Color(.75, .78, .8), .3, .7)
+	var kir := Gorsel.duz(Color(.75, .14, .1), .5)
+	Gorsel.kutu(Vector3(.40, .02, .50), Vector3(0, .50, .05), tel, a)
+	for s: int in [-1, 1]:
+		Gorsel.kutu(Vector3(.015, .26, .52), Vector3(s * .2, .63, .05), tel, a)
+		Gorsel.kutu(Vector3(.015, .5, .015), Vector3(s * .17, .25, -.17), tel, a)
+		Gorsel.kutu(Vector3(.015, .5, .015), Vector3(s * .17, .25, .26), tel, a)
+	Gorsel.kutu(Vector3(.40, .26, .015), Vector3(0, .63, .31), tel, a)
+	Gorsel.kutu(Vector3(.40, .22, .015), Vector3(0, .62, -.2), tel, a)
+	Gorsel.kutu(Vector3(.46, .035, .035), Vector3(0, .86, -.26), kir, a)
+	for q: Vector2 in [Vector2(-.17, -.17), Vector2(.17, -.17), Vector2(-.17, .26), Vector2(.17, .26)]:
+		Gorsel.kutu(Vector3(.03, .07, .07), Vector3(q.x, .035, q.y), Gorsel.duz(Color(.1, .1, .1), .6), a)
+	add_child(a)
+	_sepet_n.position = Vector3(0, .52, .50)
+	_sepet_n.scale = Vector3.ONE * 1.2
+	_sepet_n.get_child(0).visible = false
 
 
 func _palet(md: String, r: RandomNumberGenerator) -> ImageTexture:
@@ -188,7 +216,7 @@ func cik(mutlu: bool) -> void:
 
 func ilerle(delta: float) -> void:
 	sure += delta
-	var hiz := 1.45 * float(tip["hiz"])
+	var hiz := 1.45 * float(tip["hiz"]) * (1.15 if araba else 1.0)
 	var yuruyor := false
 	if not _yol.is_empty():
 		var d := _yol[0] - position
@@ -205,7 +233,7 @@ func ilerle(delta: float) -> void:
 		var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
 		_bak = -t.basis.z
 		_bekle += delta
-		if _bekle > .95:
+		if _bekle > (.55 if araba else .95):
 			_bekle = 0
 			_uzan = 0.0
 			_al()
@@ -228,11 +256,11 @@ func _don(k: String, e: Vector3) -> void:
 
 
 func _tasir() -> bool:
-	return _sepet_n.visible
+	return _sepet_n.visible or araba
 
 
 func _uzanir(yuruyor: bool) -> bool:
-	return hal == "gez" and not yuruyor and _bekle > .15 and _bekle < .9
+	return hal == "gez" and not yuruyor and _bekle > .1 and _bekle < (.5 if araba else .9)
 
 
 func _poz(delta: float, yuruyor: bool, hiz: float) -> void:

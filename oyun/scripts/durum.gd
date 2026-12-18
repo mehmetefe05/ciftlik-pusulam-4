@@ -266,7 +266,7 @@ func gorev_bitti(id: String) -> bool:
 		return urunler.size() >= int(id.trim_prefix("cesit"))
 	if id.begins_with("sat"):
 		return en_ciro >= int(id.trim_prefix("sat")) * 100
-	if Veri.PERSONEL.has(id):
+	if Veri.PERSONEL.has(id) or id == "kasiyer2":
 		return personel.has(id)
 	if Veri.GELISTIRME.has(id):
 		return gel.has(id)
