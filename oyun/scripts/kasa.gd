@@ -55,6 +55,8 @@ var bant: StandardMaterial3D
 var musteri_para: Array[Node3D] = []
 var _bant_hiz := 0.0
 var rng := RandomNumberGenerator.new()
+var elle := {}                   # elektrik yokken fiyatı elle girilecek eşya
+const ELLE_YER := Vector3(.10, Y + .003, .14)
 
 
 func kur(mn: Node) -> void:
@@ -258,6 +260,16 @@ func _process(delta: float) -> void:
 		elif temas > 0.0:
 			temas = 0.0
 			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
+	if main.olay.elektrik_yok():
+		lazer.albedo_color = Color(.12, .05, .05)
+	elif not elle.is_empty():
+		# elektrik geldi (ya da jeneratör alındı): bekleyen ürün okunur
+		var e := elle
+		elle = {}
+		main.arayuz.elle_kapat()
+		if not e["okundu"] and is_instance_valid(e["n"]):
+			_okut(e)
+			_torbaya(e)
 	if _bant_hiz > 0.0:
 		bant.uv1_offset.x -= delta * _bant_hiz
 		_bant_hiz = maxf(0, _bant_hiz - delta * 1.6)
@@ -273,7 +285,7 @@ func _process(delta: float) -> void:
 			if Vector2(n.position.x - TERAZI.x, n.position.z - TERAZI.z).length() < .16:
 				_okut(tut)
 		elif not tut["okundu"] and n.position.x > -.14 and absf(n.position.z) < .75:
-			_okut(tut)
+			_tara(tut)
 
 
 # ---------- müşteri geldi
@@ -709,6 +721,42 @@ func _kart_topla() -> void:
 	pos_b.visible = false
 
 
+# ---------- elektrik kesintisi: barkod okumaz, fiyat elle girilir
+func _tara(e: Dictionary) -> void:
+	if e["okundu"]:
+		return
+	if not main.olay.elektrik_yok() or Gorsel.kg(e["u"]):
+		if elle.is_empty():
+			_okut(e)
+		return
+	if not elle.is_empty():
+		return
+	elle = e
+	Ses.cal("hata", 1.3)
+	main.arayuz.elle_ac(e["u"], Durum.satis(e["u"]))
+
+
+## Tuş takımından gelen fiyat (kuruş)
+func elle_gir(k: int) -> void:
+	if elle.is_empty() or m == null:
+		return
+	var e := elle
+	var g := Durum.satis(e["u"])
+	if k > g:
+		hata = true
+		main.arayuz.soyle(m, "Etikette %s yazıyor, fazla yazdın!" % Veri.tl(g), true)
+		main.arayuz.elle_temizle()
+		return
+	if k < g:
+		hata = true
+		main.arayuz.ucan("%s eksik!" % Veri.tl(g - k), Arayuz.KIRMIZI, (e["n"] as Node3D).global_position + Vector3(0, .45, 0))
+	elle = {}
+	main.arayuz.elle_kapat()
+	e["fiyat"] = k
+	_okut(e)
+	_torbaya(e)
+
+
 # ---------- kasiyer (otomasyon)
 func _oto(d: float) -> void:
 	if hal not in ["okut", "oto"] or tut.has("n") or m == null:
@@ -717,7 +765,8 @@ func _oto(d: float) -> void:
 	if oto_t > 0.0:
 		return
 	var s := Durum.seviye(main.ana_kasiyer())
-	var ara := 2.3 - .36 * s
+	# elektrik yokken barkodlar elle girilir: kasiyer iki kat yavaş
+	var ara := (2.3 - .36 * s) * (2.0 if main.olay.elektrik_yok() else 1.0)
 	if hal == "oto":
 		Ses.cal("cekmece", 1.1)
 		_bitir(0)
@@ -742,6 +791,8 @@ func _oto(d: float) -> void:
 
 ## Müşteri sabrı bitince kasadan ayrılır: ürünler rafa döner
 func birak() -> void:
+	elle = {}
+	main.arayuz.elle_kapat()
 	for e in esya:
 		if e.has("tw") and e["tw"]:
 			e["tw"].kill()
@@ -875,9 +926,11 @@ func birakildi(p: Vector2) -> void:
 	if not e["okundu"] and Gorsel.kg(e["u"]):
 		pass
 	elif not e["okundu"] and ((e["h"] as Vector3).x > -.10 or (Durum.var_mi("okuyucu") and p.distance_to(_bas) < 40)):
-		_okut(e)
+		_tara(e)
 	if e["okundu"]:
 		_torbaya(e)
+	elif elle == e:
+		_git(e, ELLE_YER)
 	else:
 		_git(e, e["ev"])
 		Ses.cal("birak")

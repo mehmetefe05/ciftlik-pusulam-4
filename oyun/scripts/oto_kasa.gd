@@ -69,7 +69,7 @@ func isle(d: float) -> void:
 	t -= d
 	if t > 0.0:
 		return
-	var ara := 2.3 - .36 * Durum.seviye("kasiyer")
+	var ara := (2.3 - .36 * Durum.seviye("kasiyer")) * (2.0 if main.olay.elektrik_yok() else 1.0)
 	if hal == "okut":
 		for i in esya.size():
 			var g := esya[i]

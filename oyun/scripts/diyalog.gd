@@ -135,3 +135,5 @@ const BAYRAM := ["Bayramınız mübarek olsun!", "İyi bayramlar amca!", "Harçl
 const PAHALI := ["%s pahalanmış biraz.", "%s karşıda daha ucuz ama neyse.", "Bu %s fiyatı ne böyle?"]
 const ZABITA_IYI := "Raflar dolu, dükkân temiz. Tebrikler, böyle devam."
 const ZABITA_KOTU := "Boş raflar var, etiketsiz gözler var. Ceza yazmak zorundayım."
+const ZABITA_FIYAT := "Bu fiyatlar fahiş! Tutanak tutuyorum, cezası kesilecek."
+const ZABITA_SELAM := "Belediye zabıtası. Raflara ve etiket fiyatlarına bakacağım."

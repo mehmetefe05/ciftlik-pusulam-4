@@ -12,10 +12,14 @@ const KAMERA := {
 	"raf2": {"p": Vector3(.45, 1.95, -6.2), "b": Vector3(-3.7, .80, -6.2), "f": 37.5},
 	"dolap2": {"p": Vector3(-.45, 1.95, -6.0), "b": Vector3(3.7, .80, -6.0), "f": 37.5},
 	"manav": {"p": Vector3.ZERO, "b": Vector3.ZERO, "f": 44.0},
-	"dondurucu": {"p": Vector3.ZERO, "b": Vector3.ZERO, "f": 44.0},
+	"dondurucu": {"p": Vector3.ZERO, "b": Vector3.ZERO, "f": 58.0},
 	"menu": {"p": Vector3(2.9, 1.75, 1.6), "b": Vector3(-1.0, 1.15, -3.4), "f": 46.0},
 }
-const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0), "manav": Vector3(-.75, 0, -4.4), "dondurucu": Vector3(.42, 0, -3.6)}
+const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0), "manav": Vector3(-.75, 0, -4.4), "dondurucu": Vector3(2.5, 0, -.02)}
+## Dikey dondurucu: sağ duvarda, tezgâhın sağ ucunun önünde
+const DONDUR := Vector3(3.55, 0, -.83)
+## Market arabalarının durduğu yer (girişte, kapının sağı)
+const PARK_N := 4
 const RAFLAR := ["raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]
 
 var cam: Camera3D
@@ -53,7 +57,7 @@ func kur() -> void:
 		a.position = ARABA[v]
 		a.rotation_degrees.y = 90.0 if v.begins_with("raf") else (0.0 if v == "manav" else -90.0)
 		if v == "dondurucu":
-			a.scale = Vector3(.62, 1, 1)
+			a.scale = Vector3(.7, 1, .7)
 		a.add_child(Gorsel.esya("araba"))
 		a.visible = false
 		add_child(a)
@@ -183,7 +187,8 @@ func oda_kur() -> void:
 	if Durum.var_mi("cicek"):
 		Gorsel.yuzey(Vector2(.62, .83), Vector3(3.62, 1.62, z + .015), Gorsel.resim("afis1", .7), kabuk)
 		Gorsel.yuzey(Vector2(.54, .72), Vector3(1.52, 1.50, z + .015), Gorsel.resim("afis2", .7), kabuk)
-		for p: Vector3 in [Vector3(-3.62, 0, z + 1.25 if b else z + .95), Vector3(3.55, 0, z + .5)]:
+		# köşelerde: raflara ve araba yerine değmez
+		for p: Vector3 in [Vector3(-3.6, 0, z + .36), Vector3(3.6, 0, z + .42)]:
 			var f := Gorsel.esya("bitki")
 			f.position = p
 			f.scale = Vector3.ONE * (1.0 if p.x < 0 else .8)
@@ -370,9 +375,11 @@ func esya_kur() -> void:
 		k.rotation.y = i * .3
 		sabit_n.add_child(k)
 	# tabure (dede oturur)
-	Gorsel.kutu(Vector3(.36, .04, .36), Vector3(2.42, .45, -.98), ah, sabit_n)
+	var tb := Personel.TABURE
+	Gorsel.kutu(Vector3(.36, .04, .36), Vector3(tb.x, .45, tb.z), ah, sabit_n)
 	for q: Vector2 in [Vector2(-.14, -.14), Vector2(.14, -.14), Vector2(-.14, .14), Vector2(.14, .14)]:
-		Gorsel.kutu(Vector3(.04, .45, .04), Vector3(2.42 + q.x, .225, -.98 + q.y), koyu, sabit_n)
+		Gorsel.kutu(Vector3(.04, .45, .04), Vector3(tb.x + q.x, .225, tb.z + q.y), koyu, sabit_n)
+	park_kur()
 	rozet_kur()
 	# ek kasa: tezgâhın sol ucunda küçük tezgâh
 	if Durum.var_mi("ekkasa"):
@@ -405,7 +412,9 @@ func esya_kur() -> void:
 		sabit_n.add_child(k)
 	if Durum.var_mi("jenerator"):
 		var j := Node3D.new()
-		j.position = Vector3(3.5, 0, .45)
+		# dışarıda, vitrinin sağında (gürültü içeri girmesin)
+		j.position = Vector3(3.3, 0, Durum.on_z() - .6)
+		j.rotation_degrees.y = 90
 		Gorsel.kutu(Vector3(.55, .5, .8), Vector3(0, .25, 0), Gorsel.duz(Color(.95, .72, .12), .4), j)
 		Gorsel.kutu(Vector3(.5, .1, .5), Vector3(0, .55, 0), Gorsel.duz(Color(.2, .2, .22), .5), j)
 		Gorsel.kutu(Vector3(.04, .22, .04), Vector3(.15, .7, -.25), Gorsel.duz(Color(.3, .3, .32), .3, .6), j)
@@ -524,12 +533,12 @@ func yuva_yeri(i: int) -> Transform3D:
 	if b["yer"] == "manav":
 		return Transform3D(Basis.IDENTITY, Vector3(-1.45 + k * .70, .60, Durum.on_z() + .62))
 	if b["yer"] == "dondurucu":
-		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(1.55, .56, -4.2 + k * .4))
+		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.53, [1.22, .60][k / 2], DONDUR.z + (-.28 if k % 2 == 0 else .28)))
 	return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.43, [1.02, .46][k], zc))
 
 
 func yuva_boyut(i: int) -> Vector2:
-	return {"raf": Vector2(.74, .46), "dolap": Vector2(1.02, .44), "ekmek": Vector2(1.2, .50), "manav": Vector2(.62, .30), "dondurucu": Vector2(.38, .25)}[Veri.birim(i)["yer"]]
+	return {"raf": Vector2(.74, .46), "dolap": Vector2(1.02, .44), "ekmek": Vector2(1.2, .50), "manav": Vector2(.62, .30), "dondurucu": Vector2(.50, .42)}[Veri.birim(i)["yer"]]
 
 
 func _yuvalar() -> void:
@@ -615,7 +624,7 @@ func _dondur_kur(i: int, u: String) -> void:
 		if yat:
 			bas = bas * Basis(Vector3.RIGHT, -PI / 2)
 		var h := (b.z if yat else b.y) + .004
-		mm.set_instance_transform(k, Transform3D(bas, Vector3((j % 2 - .5) * .17, kat * h, (j / 2 - .5) * .26)))
+		mm.set_instance_transform(k, Transform3D(bas, Vector3((j % 2 - .5) * .22, kat * h, (j / 2 - .5) * .25)))
 	yuva_mm[i].multimesh = mm
 	yuva_mm[i].material_override = Gorsel.urun_mat(u)
 	yuva_say(i)
@@ -632,14 +641,16 @@ func yerleri_yenile() -> void:
 		if bb["yer"] == "manav":
 			etiket_q[i].transform = Transform3D(Basis.IDENTITY, t.origin + Vector3(0, -.12, .245))
 		elif bb["yer"] == "dondurucu":
-			etiket_q[i].transform = Transform3D(t.basis, Vector3(1.155, .62, t.origin.z))
+			etiket_q[i].transform = Transform3D(t.basis, Vector3(3.20, t.origin.y - .035, t.origin.z))
 		else:
 			etiket_q[i].transform = Transform3D(t.basis, t.origin + t.basis.z * on + Vector3(0, -.028, 0))
 	var mi := Veri.BIRIM.size() - 2
 	if tabela.size() > mi:
 		tabela[mi].position = Vector3(-.75, .92, Durum.on_z() + .30)
 	if araba.has("manav"):
-		araba["manav"].position = Vector3(-.75, 0, Durum.on_z() + 1.75)
+		# sol düğmelerin altında kalmasın: görüşün ortasında, biraz küçük
+		araba["manav"].position = Vector3(-.52, 0, Durum.on_z() + 1.55)
+		araba["manav"].scale = Vector3.ONE * .78
 	if manav_n:
 		manav_n.queue_free()
 		manav_n = null
@@ -647,24 +658,35 @@ func yerleri_yenile() -> void:
 		dondur_n.queue_free()
 		dondur_n = null
 	if Durum.birim_acik("dondurucu"):
-		# ortada sandık dondurucu (camlı kapak)
+		# dikey camlı dondurucu: iki raf, dört göz
 		dondur_n = Node3D.new()
+		dondur_n.position = DONDUR
 		add_child(dondur_n)
-		var bz := Gorsel.duz(Color(.92, .94, .96), .3)
-		Gorsel.kutu(Vector3(.78, .52, 1.70), Vector3(1.55, .26, -3.6), bz, dondur_n)
-		Gorsel.kutu(Vector3(.70, .02, 1.62), Vector3(1.55, .53, -3.6), Gorsel.duz(Color(.62, .78, .9), .2), dondur_n)
+		var bz := Gorsel.duz(Color(.93, .95, .97), .3)
+		var ic := Gorsel.duz(Color(.70, .84, .94), .25)
+		Gorsel.kutu(Vector3(.66, .16, 1.16), Vector3(0, .08, 0), Gorsel.duz(Color(.25, .27, .3), .5), dondur_n)
+		Gorsel.kutu(Vector3(.66, .14, 1.16), Vector3(0, 1.93, 0), bz, dondur_n)
+		Gorsel.kutu(Vector3(.05, 1.72, 1.16), Vector3(.31, 1.02, 0), bz, dondur_n)
+		for s2: int in [-1, 1]:
+			Gorsel.kutu(Vector3(.66, 1.72, .05), Vector3(0, 1.02, s2 * .555), bz, dondur_n)
+		Gorsel.kutu(Vector3(.02, 1.66, 1.06), Vector3(.28, 1.02, 0), ic, dondur_n)
+		for y: float in [.16, .58, 1.20]:
+			Gorsel.kutu(Vector3(.56, .025, 1.06), Vector3(-.03, y + .005, 0), ic, dondur_n)
+		# kapı çerçeveleri ve kollar
+		for s2: int in [-1, 1]:
+			Gorsel.kutu(Vector3(.03, 1.72, .04), Vector3(-.33, 1.02, s2 * .55), bz, dondur_n)
+			Gorsel.kutu(Vector3(.035, .30, .025), Vector3(-.355, 1.15, s2 * .06), Gorsel.duz(Color(.6, .62, .66), .3, .7), dondur_n)
+		Gorsel.kutu(Vector3(.03, 1.72, .03), Vector3(-.33, 1.02, 0), bz, dondur_n)
 		var cm := StandardMaterial3D.new()
-		cm.albedo_color = Color(.8, .93, 1, .22)
+		cm.albedo_color = Color(.82, .94, 1, .16)
 		cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		cm.roughness = .05
-		Gorsel.kutu(Vector3(.74, .015, 1.66), Vector3(1.55, .90, -3.6), cm, dondur_n)
-		for s: int in [-1, 1]:
-			Gorsel.kutu(Vector3(.80, .36, .04), Vector3(1.55, .72, -3.6 + s * .85), bz, dondur_n)
-			Gorsel.kutu(Vector3(.04, .36, 1.74), Vector3(1.55 + s * .39, .72, -3.6), bz, dondur_n)
-		Gorsel.kutu(Vector3(.02, .06, 1.66), Vector3(1.155, .45, -3.6), Gorsel.duz(Color(.12, .4, .7), .3), dondur_n)
+		Gorsel.kutu(Vector3(.01, 1.66, 1.08), Vector3(-.335, 1.02, 0), cm, dondur_n)
+		var lm := Gorsel.isiksiz("", Color(.9, 1.0, 1.15))
+		Gorsel.kutu(Vector3(.02, .02, .9), Vector3(-.28, 1.83, 0), lm, dondur_n)
 		var g := Gorsel.golge(1.0)
-		g.scale = Vector3(.55, 1, 1.1)
-		g.position = Vector3(1.55, .008, -3.6)
+		g.scale = Vector3(.5, 1, .8)
+		g.position = Vector3(-.05, .008, 0)
 		dondur_n.add_child(g)
 	if Durum.birim_acik("manav"):
 		# tezgâh ve üç sandık
@@ -753,9 +775,9 @@ func _etiketler() -> void:
 		l.add_theme_font_size_override("font_size", 54)
 		l.add_theme_color_override("font_color", Color("ffe9b0"))
 		c.add_child(l)
-		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, b["zc"]), "dolap": Vector3(3.255, 1.835, b["zc"]), "ekmek": Vector3(3.355, 1.87, b["zc"]), "manav": Vector3(-.75, .92, -5.7), "dondurucu": Vector3(1.55, 1.55, -3.6)}[b["yer"]]
-		var by: Vector2 = {"raf": Vector2(1.36, .205), "dolap": Vector2(2.06, .205), "ekmek": Vector2(1.10, .20), "manav": Vector2(1.3, .2), "dondurucu": Vector2(1.4, .2)}[b["yer"]]
-		tabela.append(Gorsel.yuzey(by, yer, _atlas(r), self, Vector3(0, 90 if b["yer"] in ["raf", "dondurucu"] else (0 if b["yer"] == "manav" else -90), 0)))
+		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, b["zc"]), "dolap": Vector3(3.255, 1.835, b["zc"]), "ekmek": Vector3(3.355, 1.87, b["zc"]), "manav": Vector3(-.75, .92, -5.7), "dondurucu": Vector3(3.205, 2.07, DONDUR.z)}[b["yer"]]
+		var by: Vector2 = {"raf": Vector2(1.36, .205), "dolap": Vector2(2.06, .205), "ekmek": Vector2(1.10, .20), "manav": Vector2(1.3, .2), "dondurucu": Vector2(1.08, .2)}[b["yer"]]
+		tabela.append(Gorsel.yuzey(by, yer, _atlas(r), self, Vector3(0, 90 if b["yer"] == "raf" else (0 if b["yer"] == "manav" else -90), 0)))
 	for i in Veri.GOZ:
 		var t := yuva_yeri(i)
 		var q := Gorsel.yuzey(Vector2(.25, .09), Vector3.ZERO, _atlas(Rect2((i % 4) * 256, (i / 4) * 92, 256, 92)), self)
@@ -808,7 +830,7 @@ func _kamera_t(ad: String) -> Transform3D:
 		var z := Durum.on_z()
 		return Transform3D(Basis.IDENTITY, Vector3(-1.05, 1.85, z + 3.1)).looking_at(Vector3(-.62, .52, z + .45))
 	if ad == "dondurucu":
-		return Transform3D(Basis.IDENTITY, Vector3(-.85, 2.15, -3.6)).looking_at(Vector3(1.55, .5, -3.6))
+		return Transform3D(Basis.IDENTITY, Vector3(1.72, 1.52, DONDUR.z)).looking_at(Vector3(3.6, .95, DONDUR.z))
 	return Transform3D(Basis.IDENTITY, KAMERA[ad]["p"]).looking_at(KAMERA[ad]["b"])
 
 
@@ -844,3 +866,78 @@ func gec(ad: String, sure: float = .38) -> void:
 func duzlem(p: Vector2, d: Plane) -> Vector3:
 	var h: Variant = d.intersects_ray(cam.project_ray_origin(p), cam.project_ray_normal(p))
 	return h if h != null else cam.project_position(p, 3.0)
+
+
+# ---------- market arabaları
+var park_n: Node3D
+var park_kullan := 0
+
+
+static func park_yeri() -> Vector3:
+	return Vector3(2.32, 0, Durum.on_z() + 1.0)
+
+
+## Kapının sağında iç içe dizilmiş arabalar
+func park_kur() -> void:
+	park_n = null
+	if not Durum.var_mi("araba"):
+		return
+	park_n = Node3D.new()
+	sabit_n.add_child(park_n)
+	for i in PARK_N:
+		var a := Musteri.araba_model()
+		a.position = Vector3(3.42 - i * .15, 0, Durum.on_z() + 1.0)
+		a.rotation_degrees.y = 90
+		park_n.add_child(a)
+	_park_goster()
+
+
+func _park_goster() -> void:
+	if park_n == null or not is_instance_valid(park_n):
+		return
+	for i in park_n.get_child_count():
+		(park_n.get_child(i) as Node3D).visible = i < PARK_N - park_kullan
+
+
+func park_al() -> bool:
+	if park_kullan >= PARK_N:
+		return false
+	park_degis(1)
+	return true
+
+
+func park_degis(d: int) -> void:
+	park_kullan = clampi(park_kullan + d, 0, PARK_N)
+	_park_goster()
+
+
+func park_sifirla() -> void:
+	park_kullan = 0
+	for c in get_children():
+		if c.has_meta("donen_araba"):
+			c.queue_free()
+	_park_goster()
+
+
+## Bırakılan araba bir an bekler, sonra boş koridordan yerine döner
+func araba_don(a: Node3D, g: Transform3D, yan: Vector3) -> void:
+	a.set_meta("donen_araba", true)
+	add_child(a)
+	a.global_transform = g
+	var son := Vector3(3.42 - (PARK_N - park_kullan) * .15, 0, Durum.on_z() + 1.0)
+	var yol: Array[Vector3] = [Vector3(yan.x, 0, yan.z), Vector3(1.25, 0, -2.0), Vector3(2.3, 0, Durum.on_z() + 1.6), Vector3(2.4, 0, son.z), son]
+	var tw := create_tween()
+	tw.tween_property(a, "position", yol[0], .3)
+	tw.tween_interval(1.6)
+	var onceki := yol[0]
+	for i in range(1, yol.size()):
+		var p := yol[i]
+		var yon := p - onceki
+		if yon.length() > .01:
+			tw.tween_property(a, "rotation:y", atan2(yon.x, yon.z), .2)
+		tw.tween_property(a, "position", p, yon.length() / 1.6)
+		onceki = p
+	tw.tween_property(a, "rotation:y", PI / 2, .2)
+	tw.tween_callback(func() -> void:
+		a.queue_free()
+		park_degis(-1))

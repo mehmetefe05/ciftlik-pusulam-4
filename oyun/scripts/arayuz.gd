@@ -119,6 +119,7 @@ func kur(mn: Node) -> void:
 	_gezinme()
 	_nakit()
 	_defter()
+	_elle()
 	el = TextureRect.new()
 	el.texture = load("res://tex/ik_el.png")
 	el.size = Vector2(118, 118)
@@ -402,6 +403,89 @@ func _defter() -> void:
 	b.name = "defter_hayir"
 	b.custom_minimum_size.y = 80
 	v.add_child(b)
+
+
+# ---------- elektrik yokken fiyatı elle girme
+var ellep: PanelContainer
+var elle_u: Label
+var elle_g: Label
+var elle_s := ""
+
+
+func _elle() -> void:
+	ellep = _panel_sag(400)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	ellep.add_child(v)
+	v.add_child(yazi("Barkod okumuyor!", 30, KIRMIZI, 900))
+	elle_u = yazi("", 24, KOYU, 700)
+	elle_u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	elle_u.custom_minimum_size.x = 340
+	v.add_child(elle_u)
+	var ek := PanelContainer.new()
+	ek.add_theme_stylebox_override("panel", stil(Color("1d2a22"), 14, Color.TRANSPARENT, 0, 10))
+	elle_g = yazi("", 44, Color("bfe3b4"), 900)
+	elle_g.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ek.add_child(elle_g)
+	v.add_child(ek)
+	var g := GridContainer.new()
+	g.columns = 3
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	v.add_child(g)
+	for t: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"]:
+		var ad: String = {",": "virgul", "⌫": "sil"}.get(t, t)
+		var b := dugme(t, 36, Color("6b4a34") if t in [",", "⌫"] else Color("3c4a5c"), func() -> void: _elle_tus(t))
+		b.name = "elle_" + ad
+		b.custom_minimum_size = Vector2(110, 74)
+		g.add_child(b)
+	var gb := dugme("Gir", 36, YESIL, func() -> void: _elle_gir())
+	gb.name = "elle_gir"
+	gb.custom_minimum_size.y = 80
+	v.add_child(gb)
+
+
+func elle_ac(u: String, f: int) -> void:
+	elle_u.text = "%s\nEtiket: %s" % [Veri.URUN[u]["ad"], Veri.tl(f)]
+	elle_temizle()
+	ellep.visible = true
+
+
+func elle_temizle() -> void:
+	elle_s = ""
+	elle_g.text = "0 TL"
+
+
+func elle_kapat() -> void:
+	if ellep:
+		ellep.visible = false
+
+
+func _elle_tus(t: String) -> void:
+	if t == "⌫":
+		elle_s = elle_s.left(-1)
+	elif t == ",":
+		if not "," in elle_s:
+			elle_s += "," if elle_s != "" else "0,"
+	elif elle_s.length() < 7 and not ("," in elle_s and elle_s.get_slice(",", 1).length() >= 2):
+		elle_s += t
+	elle_g.text = (elle_s if elle_s != "" else "0") + " TL"
+
+
+## "23,9" -> 2390 kuruş
+static func elle_kurus(t: String) -> int:
+	if t == "":
+		return 0
+	var a := t.get_slice(",", 0)
+	var b := t.get_slice(",", 1) if "," in t else ""
+	b = (b + "00").left(2)
+	return int(a) * 100 + int(b)
+
+
+func _elle_gir() -> void:
+	if elle_s == "":
+		return
+	main.kasa.elle_gir(elle_kurus(elle_s))
 
 
 func defter_sor(m: Musteri, t: int) -> void:

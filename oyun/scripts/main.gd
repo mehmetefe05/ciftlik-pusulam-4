@@ -29,7 +29,7 @@ var bot := false
 
 func _ready() -> void:
 	var arg := OS.get_cmdline_user_args()
-	if "selftest" in arg or "ekran" in arg:
+	if "selftest" in arg or "ekran" in arg or "kus" in arg:
 		Durum.yol = "user://test_kayit.json"
 		Durum.sifirla()
 		Durum.efekt = false
@@ -62,10 +62,10 @@ func _ready() -> void:
 	grafik()
 	_gunluk_sifir()
 	arayuz.menu_ac()
-	if "selftest" in arg or "ekran" in arg:
+	if "selftest" in arg or "ekran" in arg or "kus" in arg:
 		var t: Node = load("res://scripts/test.gd").new()
 		t.main = self
-		t.mod = "ekran" if "ekran" in arg else "test"
+		t.mod = "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
 		add_child(t)
 
 
@@ -193,6 +193,7 @@ func gun_sonu() -> void:
 		if m is Personel:
 			musteri_gitti(m)
 	kasa2.sifirla()
+	dukkan.park_sifirla()
 	# yoldaki acil sipariş kapanışta teslim edilir
 	for a: Dictionary in acil:
 		_mal_gir(a["mal"])
@@ -264,7 +265,7 @@ func gece_basla() -> void:
 	arayuz.ana.disabled = false
 	var yr := olay.yarin()
 	if not yr.is_empty():
-		arayuz.bildir("Yarın: %s. %s" % [yr["ad"], yr["haber"]], Color("8c1812"), 9.0)
+		arayuz.bildir(str(yr.get("yarin", yr["haber"])), Color("8c1812"), 9.0)
 	if Durum.para < 0:
 		arayuz.bildir("Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak.", Arayuz.KIRMIZI, 6.0)
 
@@ -840,6 +841,8 @@ func musteri_kacti(m: Musteri, soz: String = "", _bos: bool = false) -> void:
 
 
 func musteri_gitti(m: Musteri) -> void:
+	if m.arabali:
+		dukkan.park_degis(-1)
 	arayuz.balon_sil(m)
 	musteriler.erase(m)
 	m.queue_free()

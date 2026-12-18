@@ -75,10 +75,14 @@ func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 var araba := false
 
 
-func _araba_kur() -> void:
-	araba = true
+## Markete girince kapının yanındaki arabalardan birini alır, kasada bırakır
+var arabali := false
+var _araba_n: Node3D
+var _park_bekle := false
+
+
+static func araba_model() -> Node3D:
 	var a := Node3D.new()
-	a.position = Vector3(0, 0, .46)
 	var tel := Gorsel.duz(Color(.75, .78, .8), .3, .7)
 	var kir := Gorsel.duz(Color(.75, .14, .1), .5)
 	Gorsel.kutu(Vector3(.40, .02, .50), Vector3(0, .50, .05), tel, a)
@@ -91,10 +95,38 @@ func _araba_kur() -> void:
 	Gorsel.kutu(Vector3(.46, .035, .035), Vector3(0, .86, -.26), kir, a)
 	for q: Vector2 in [Vector2(-.17, -.17), Vector2(.17, -.17), Vector2(-.17, .26), Vector2(.17, .26)]:
 		Gorsel.kutu(Vector3(.03, .07, .07), Vector3(q.x, .035, q.y), Gorsel.duz(Color(.1, .1, .1), .6), a)
-	add_child(a)
+	return a
+
+
+func _araba_kur() -> void:
+	araba = true
+
+
+func _araba_al() -> void:
+	_park_bekle = false
+	if not main.dukkan.park_al():
+		return
+	arabali = true
+	_araba_n = araba_model()
+	_araba_n.position = Vector3(0, 0, .46)
+	add_child(_araba_n)
 	_sepet_n.position = Vector3(0, .52, .50)
 	_sepet_n.scale = Vector3.ONE * 1.2
 	_sepet_n.get_child(0).visible = false
+
+
+## Arabayı bırakır; araba kendi kendine girişteki yerine döner
+func araba_birak() -> void:
+	if not arabali:
+		return
+	arabali = false
+	var g := _araba_n.global_transform
+	remove_child(_araba_n)
+	main.dukkan.araba_don(_araba_n, g, global_position - global_basis.x * .62)
+	_araba_n = null
+	_sepet_n.position = Vector3(0, .86, .31)
+	_sepet_n.scale = Vector3.ONE
+	_sepet_n.get_child(0).visible = true
 
 
 func _palet(md: String, r: RandomNumberGenerator) -> ImageTexture:
@@ -146,7 +178,11 @@ func kafa() -> Vector3:
 
 
 func basla() -> void:
-	git([kapi()])
+	if araba:
+		_park_bekle = true
+		git([kapi(), Dukkan.park_yeri()])
+	else:
+		git([kapi()])
 	hal = "gez"
 	_siradaki()
 
@@ -205,9 +241,11 @@ func _al() -> void:
 
 func sepeti_bosalt() -> void:
 	_sepet_n.visible = false
+	araba_birak()
 
 
 func cik(mutlu: bool) -> void:
+	araba_birak()
 	hal = "cik"
 	kizgin = not mutlu
 	var y: Array[Vector3] = [Vector3(.9, 0, -2.2), Vector3(2.3, 0, Durum.on_z() + 1.4), kapi(), dis(), Vector3(-6 if randf() < .5 else 8, 0, Durum.on_z() - 1.4)]
@@ -216,7 +254,7 @@ func cik(mutlu: bool) -> void:
 
 func ilerle(delta: float) -> void:
 	sure += delta
-	var hiz := 1.45 * float(tip["hiz"]) * (1.15 if araba else 1.0)
+	var hiz := 1.45 * float(tip["hiz"]) * (1.15 if arabali else 1.0)
 	var yuruyor := false
 	if not _yol.is_empty():
 		var d := _yol[0] - position
@@ -225,6 +263,8 @@ func ilerle(delta: float) -> void:
 		if d.length() <= adim:
 			position = Vector3(_yol[0].x, 0, _yol[0].z)
 			_yol.pop_front()
+			if _park_bekle and position.distance_to(Dukkan.park_yeri()) < .05:
+				_araba_al()
 		else:
 			position += d.normalized() * adim
 			_bak = d.normalized()
@@ -233,7 +273,7 @@ func ilerle(delta: float) -> void:
 		var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
 		_bak = -t.basis.z
 		_bekle += delta
-		if _bekle > (.55 if araba else .95):
+		if _bekle > (.55 if arabali else .95):
 			_bekle = 0
 			_uzan = 0.0
 			_al()
@@ -256,11 +296,11 @@ func _don(k: String, e: Vector3) -> void:
 
 
 func _tasir() -> bool:
-	return _sepet_n.visible or araba
+	return _sepet_n.visible or arabali
 
 
 func _uzanir(yuruyor: bool) -> bool:
-	return hal == "gez" and not yuruyor and _bekle > .1 and _bekle < (.5 if araba else .9)
+	return hal == "gez" and not yuruyor and _bekle > .1 and _bekle < (.5 if arabali else .9)
 
 
 func _poz(delta: float, yuruyor: bool, hiz: float) -> void:

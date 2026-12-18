@@ -12,6 +12,8 @@ func _ready() -> void:
 	await get_tree().create_timer(.5).timeout
 	if mod == "test":
 		await test()
+	elif mod == "kus":
+		await kus()
 	else:
 		await ekranlar()
 
@@ -473,14 +475,24 @@ func test() -> void:
 	main._dogum = 9999
 	await kasaya_gelsin(["ekmek"])
 	var m2: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[9], "liste": ["kiyma", "cay"], "kart": false, "poset": false, "veresiye": false, "telefon": false})
-	ol(m2.araba, "müşteri market arabasıyla geldi")
+	for w in 80:
+		if m2.arabali:
+			break
+		await bekle(.1)
+	ol(m2.arabali and main.dukkan.park_kullan >= 1, "müşteri girişte market arabası aldı")
 	var ms2 := int(main.gunluk["musteri"])
 	for w in 500:
 		if int(main.gunluk["musteri"]) > ms2:
 			break
 		await bekle(.1)
 	ol(int(main.gunluk["musteri"]) == ms2 + 1, "ek kasada Elif satış yaptı")
+	ol(not is_instance_valid(m2) or not m2.arabali, "araba kasada bırakıldı")
 	await musteriyi_bitir()
+	for w in 200:
+		if main.dukkan.park_kullan == 0:
+			break
+		await bekle(.1)
+	ol(main.dukkan.park_kullan == 0, "boş arabalar girişteki yerine döndü")
 	# jeneratörlü kesinti
 	main.olay.kes_plan = Vector2(main.saat() - .1, main.saat() + .3)
 	main.olay._yapildi.erase("kes")
@@ -488,6 +500,79 @@ func test() -> void:
 	await bekle(.5)
 	ol(main.olay.kesinti_var() and not main.olay.elektrik_yok(), "kesintide jeneratör devrede")
 	main.olay._kes_bitir()
+	# jeneratörsüz kesinti: barkod okumaz, fiyat elle girilir, ürün bozulmaz
+	Durum.gel.erase("jenerator")
+	main._dogum = 9999
+	var kyy := int(Durum.yuvalar[Durum.yuva_bul("kiyma")]["adet"])
+	main.olay.kes_plan = Vector2.ZERO
+	main.olay._kes_basla()
+	ol(main.olay.elektrik_yok(), "jeneratör yokken elektrik kesildi")
+	ol(await kasaya_gelsin(["cay"]), "kesintide müşteri kasada")
+	ol(main.olay.elektrik_yok(), "kesinti sürüyor")
+	main.sahne("kasa")
+	await bekle(1.1)
+	var ec: Dictionary = main.kasa.esya[0]
+	var pc := ekr((ec["n"] as Node3D).position + Vector3(0, .1, 0))
+	await kaydir(pc, pc + Vector2(ekr(Vector3(.7, 1, 0)).x - pc.x, 0), 7)
+	await kare(3)
+	ol(not ec["okundu"] and main.arayuz.ellep.visible, "barkod okumadı, tuş takımı açıldı")
+	var fc := Durum.satis("cay")
+	for c: String in str(fc / 100 + 1):
+		await dugme(bul("elle_" + c))
+	await dugme(bul("elle_gir"))
+	ol(not ec["okundu"] and main.arayuz.ellep.visible, "fazla fiyat girilince müşteri itiraz etti")
+	for c: String in str(fc / 100):
+		await dugme(bul("elle_" + c))
+	if fc % 100 != 0:
+		await dugme(bul("elle_virgul"))
+		for c: String in ("%02d" % (fc % 100)):
+			await dugme(bul("elle_" + c))
+	await dugme(bul("elle_gir"))
+	ol(ec["okundu"] and main.kasa.toplam == fc and not main.arayuz.ellep.visible, "elle girilen fiyat doğru okundu (%s)" % Veri.tl(main.kasa.toplam))
+	main.kasa.odeme_al()
+	ol(main.kasa.hal == "nakit", "kesintide kart yerine nakit")
+	await musteriyi_bitir()
+	main.olay._kes_bitir()
+	ol(int(Durum.yuvalar[Durum.yuva_bul("kiyma")]["adet"]) == kyy, "kesintide ürün bozulmadı")
+	Durum.gel["jenerator"] = true
+	# dikey dondurucuya ve manava koli dizme
+	for u: String in ["kiyma", "domates"]:
+		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
+		Durum.depo[u] = 12
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+	main.raf.yenile()
+	await raf_diz("dondurucu", true)
+	await raf_diz("manav", true)
+	for v: String in ["manav", "dondurucu"]:
+		main.sahne(v)
+		await bekle(.3)
+		for k: Dictionary in main.raf.koli[v]:
+			if (k["kok"] as Node3D).is_visible_in_tree():
+				var kp := ekr((k["kok"] as Node3D).global_position + Vector3(0, .1, 0))
+				ol(not main.arayuz.ustunde(kp) and Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).has_point(kp), "koli düğmelerin altında değil: " + v)
+				break
+	# toplu fiyat ve fahiş fiyat cezası
+	await tab("urun")
+	await tdugme("toplu_normal")
+	for i in 5:
+		await tdugme("toplu_pahali")
+	ol(Durum.urunler.all(func(u: String) -> bool: return Durum.fiyat_yuzde(u) == 125), "toplu zam: hepsi %125")
+	ol(Olay.fahisler().size() == Durum.urunler.size(), "fahiş fiyatlar işaretlendi")
+	await tkapat()
+	_doldur()
+	var pz := Durum.para
+	main.calisan_gelsin("zabita")
+	main.olay.zabita_karar()
+	ol(Durum.para == pz - 5 * 7500, "zabıta fahiş fiyata ceza yazdı (%s)" % Veri.tl(pz - Durum.para))
+	main.calisan_gitti(main.calisan["zabita"])
+	await tab("urun")
+	await tdugme("toplu_normal")
+	ol(Durum.fiyat.is_empty(), "toplu fiyat normale döndü")
+	await tdugme("toplu_dondurucu")
+	await tdugme("toplu_ucuz")
+	ol(Durum.fiyat_yuzde("kiyma") == 95 and Durum.fiyat_yuzde("cay") == 100, "yalnız dondurucu reyonu indirildi")
+	await tdugme("toplu_normal")
+	await tkapat()
 	await tab("personel")
 	ol(await tdugme("ise_kasiyer2") and main.kasiyer_aktif(), "Sinan ana kasayı devraldı")
 	await tkapat()
@@ -497,7 +582,7 @@ func test() -> void:
 	get_window().size = Vector2i(1600, 1200)
 	await kare(4)
 	var s: Vector2 = get_viewport().get_visible_rect().size
-	for v: String in ["kasa", "raf", "dolap", "raf2", "dolap2"]:
+	for v: String in ["kasa", "raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]:
 		main.sahne(v)
 		await bekle(.5)
 		var nk: Array = [Vector3(-1.9, .95, 0), Vector3(1.9, .95, 0)] if v == "kasa" else []
@@ -800,4 +885,92 @@ func ekranlar() -> void:
 	main.tablet.ac("sube")
 	await bekle(.4)
 	await cek("20_subeler")
+	get_tree().quit()
+
+
+## Geliştirme aracı: her şey alınmış dükkânı yukarıdan ve önemli açılardan çeker (yerleşim kontrolü)
+func kus() -> void:
+	await dugme(bul("oyna"))
+	for i in 5:
+		await dugme(bul("hikaye_devam"))
+	await bekle(.5)
+	Durum.para = 60000000
+	Durum.yildiz = 30
+	for k: String in Veri.GELISTIRME:
+		main.gelistirme_al(k)
+	for u: String in Veri.URUN:
+		main.urun_al(u)
+	main.ise_al("cirak")
+	_doldur()
+	main.ana_dugme()
+	main._dogum = 9999
+	main.plan = []
+	var on := Camera3D.new()
+	main.add_child(on)
+	on.fov = 62
+	on.position = Vector3(.2, 2.4, Durum.on_z() + 3.6)
+	on.look_at(Vector3(2.8, .5, Durum.on_z() + .8))
+	on.make_current()
+	for c in main.arayuz._bildir_v.get_children():
+		c.queue_free()
+	await bekle(.5)
+	await cek("kus_on")
+	main.dukkan.cam.make_current()
+	for i in 7:
+		main.musteri_gelsin({"tip": Veri.TIPLER[i % Veri.TIPLER.size()], "liste": ["kiyma", "domates", "sut", "cips"], "kart": false, "poset": false, "veresiye": false, "telefon": false})
+		await bekle(1.3)
+	main.calisan_gelsin("dede")
+	main.calisan["dede"].position = Personel.TABURE
+	main.calisan["dede"]._yol.clear()
+	for u: String in ["domates", "kiyma", "sut", "makarna"]:
+		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
+		Durum.depo[u] = 12
+		main.dukkan.yuva_say(Durum.yuva_bul(u))
+	main.raf.yenile()
+	for v: String in ["manav", "dondurucu", "dolap"]:
+		main.sahne(v)
+		await bekle(.8)
+		await cek("kus_" + v)
+	main.sahne("kasa")
+	await bekle(.8)
+	# elektrik kesintisi: barkod okumaz, tuş takımı açılır
+	Durum.gel.erase("jenerator")
+	main.olay._kesinti = true
+	for w in 300:
+		if main.kasa.hal == "okut":
+			break
+		await bekle(.1)
+	await bekle(1.0)
+	for it in main.kasa.esya:
+		if not Gorsel.kg(it["u"]):
+			main.kasa._tara(it)
+			it["n"].position = Kasa.ELLE_YER
+			break
+	await kare(3)
+	for t: String in ["2", "4", "virgul", "5"]:
+		await dugme(bul("elle_" + t))
+	await cek("kus_kasa")
+
+	var gizli := []
+	for a: String in ["ust", "yan"]:
+		var c := Camera3D.new()
+		main.add_child(c)
+		if a == "ust":
+			c.projection = Camera3D.PROJECTION_ORTHOGONAL
+			c.size = 11.5
+			c.position = Vector3(0, 12, -3.4)
+			c.rotation_degrees = Vector3(-90, 0, 0)
+		else:
+			c.fov = 70
+			c.position = Vector3(-1.2, 3.4, -4.6)
+			c.look_at(Vector3(2.4, .6, -1.2))
+		c.make_current()
+		for d in main.dukkan.find_children("*", "MeshInstance3D", true, false):
+			if a == "ust" and (d as Node3D).global_position.y > 2.6 and (d as Node3D).visible:
+				(d as Node3D).visible = false
+				gizli.append(d)
+		await cek("kus_" + a)
+		for d: Node3D in gizli:
+			d.visible = true
+		gizli.clear()
 	get_tree().quit()

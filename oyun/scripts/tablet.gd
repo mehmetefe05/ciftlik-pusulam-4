@@ -365,11 +365,12 @@ func _al(k: String) -> void:
 
 # ---------- ürünler
 func _urunler() -> void:
-	_ic.add_child(Arayuz.yazi("Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar.", 23, Arayuz.GRI.darkened(.3), 600))
+	_ic.add_child(Arayuz.yazi("Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar. %%%d üstü fahiş sayılır, zabıta ceza yazar." % Veri.FAHIS, 23, Arayuz.GRI.darkened(.3), 600))
+	_toplu()
 	var fg := _izgara()
 	for u: String in Durum.urunler:
 		var f := Durum.fiyat_yuzde(u)
-		var h := _kart(fg, Gorsel.kucuk(u), Veri.URUN[u]["ad"], "Alış %s · Satış %s (%%%d)" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), f])
+		var h := _kart(fg, Gorsel.kucuk(u), Veri.URUN[u]["ad"], "Alış %s · Satış %s (%%%d)%s" % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), f, " · FAHİŞ" if f > Veri.FAHIS else ""])
 		(h.find_child("alt", true, false) as Label).add_theme_color_override("font_color", Arayuz.YESIL if f < 100 else (Arayuz.KIRMIZI if f > 100 else Arayuz.GRI.darkened(.25)))
 		h.add_child(_dgm("–", 32, Color("6b4a34"), func() -> void: _fiyat(u, -5), "ucuz_" + u, 62))
 		h.add_child(_dgm("+", 32, Arayuz.YESIL, func() -> void: _fiyat(u, 5), "pahali_" + u, 62))
@@ -389,16 +390,85 @@ func _urunler() -> void:
 		h.add_child(b)
 
 
-func _fiyat(u: String, d: int) -> void:
-	Durum.fiyat[u] = clampi(Durum.fiyat_yuzde(u) + d, 80, 140)
-	if Durum.fiyat[u] == 100:
-		Durum.fiyat.erase(u)
-	main.dukkan.etiket_yaz()
+## Toplu fiyat: bir reyonu ya da bütün ürünleri birden değiştir
+var toplu_yer := "hepsi"
+const TOPLU_AD := {"hepsi": "Hepsi", "raf": "Raflar", "dolap": "Dolaplar", "ekmek": "Ekmek", "manav": "Manav", "dondurucu": "Dondurucu"}
+
+
+func _toplu_liste() -> Array:
+	return Durum.urunler.filter(func(u: String) -> bool: return toplu_yer == "hepsi" or Veri.URUN[u]["yer"] == toplu_yer)
+
+
+func _toplu() -> void:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Arayuz.stil(Color("f3e9d4"), 20, Color("e0cfa8"), 2, 14))
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	_ic.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(Arayuz.yazi("Toplu fiyat değişikliği", 26, Arayuz.KOYU, 800))
+	var yerler := ["hepsi"]
+	for u: String in Durum.urunler:
+		var y: String = Veri.URUN[u]["yer"]
+		if not y in yerler:
+			yerler.append(y)
+	if not toplu_yer in yerler:
+		toplu_yer = "hepsi"
+	var h := HFlowContainer.new()
+	h.add_theme_constant_override("h_separation", 8)
+	h.add_theme_constant_override("v_separation", 8)
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	v.add_child(h)
+	for y: String in yerler:
+		var b := _dgm(TOPLU_AD[y], 22, Arayuz.KIRMIZI if y == toplu_yer else Color("9b8f84"), func() -> void:
+			toplu_yer = y
+			_yenile_kal(), "toplu_" + y, 0)
+		b.custom_minimum_size.y = 58
+		h.add_child(b)
+	var a := HBoxContainer.new()
+	a.add_theme_constant_override("separation", 10)
+	a.mouse_filter = Control.MOUSE_FILTER_PASS
+	v.add_child(a)
+	var l := _toplu_liste()
+	var ort := 0
+	for u: String in l:
+		ort += Durum.fiyat_yuzde(u)
+	var bl := Arayuz.yazi("%d ürün · ortalama %%%d" % [l.size(), ort / maxi(1, l.size())], 22, Arayuz.GRI.darkened(.3), 700)
+	bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	a.add_child(bl)
+	a.add_child(_dgm("–%5", 26, Color("6b4a34"), func() -> void: _fiyat_ayarla(_toplu_liste(), -5), "toplu_ucuz", 120))
+	a.add_child(_dgm("+%5", 26, Arayuz.YESIL, func() -> void: _fiyat_ayarla(_toplu_liste(), 5), "toplu_pahali", 120))
+	a.add_child(_dgm("Normal", 24, Color("3c4a5c"), func() -> void: _fiyat_ayarla(_toplu_liste(), 0), "toplu_normal", 140))
+
+
+func _yenile_kal() -> void:
 	var k := _kay.scroll_vertical
 	_doldur()
 	await get_tree().process_frame
 	if acik:
 		_kay.scroll_vertical = k
+
+
+func _fiyat(u: String, d: int) -> void:
+	_fiyat_ayarla([u], d)
+
+
+## Fiyatı değiştirir; fahiş sınırını geçen olursa uyarır
+func _fiyat_ayarla(l: Array, d: int) -> void:
+	var asan := []
+	for u: String in l:
+		var o := Durum.fiyat_yuzde(u)
+		var y := 100 if d == 0 else clampi(o + d, 80, 140)
+		Durum.fiyat[u] = y
+		if y == 100:
+			Durum.fiyat.erase(u)
+		if y > Veri.FAHIS and o <= Veri.FAHIS:
+			asan.append(Veri.URUN[u]["ad"])
+	if not asan.is_empty():
+		main.arayuz.bildir("Dikkat: %s artık fahiş fiyat (%%%d üstü). Zabıta denetiminde ceza yazar!" % [", ".join(asan.slice(0, 3)) + (" …" if asan.size() > 3 else ""), Veri.FAHIS], Arayuz.KIRMIZI, 6.0)
+	main.dukkan.etiket_yaz()
+	_yenile_kal()
 
 
 # ---------- mahalle
@@ -433,13 +503,12 @@ func _mahalle() -> void:
 		_ic.add_child(Arayuz.yazi("Unvanın: " + Durum.unvan, 28, Color("b8860b"), 900))
 	var o: Olay = main.olay
 	var bg := o.senaryo(Durum.gun)
-	if not bg.is_empty():
+	# zabıta ve müdür dükkâna kendileri gelir; tablette ayrıca duyurulmaz
+	if not bg.is_empty() and bg["id"] != "zabita":
 		_kart(_ic, load("res://tex/ik_olay.png"), "Bugün: " + str(bg["ad"]), bg["haber"], false, Arayuz.KIRMIZI)
 	var yr := o.yarin()
 	if not yr.is_empty():
-		_kart(_ic, load("res://tex/ik_olay.png"), "Yarın: " + str(yr["ad"]), yr["haber"], false, Color("e0701a"))
-	if o.son_mudur != "":
-		_kart(_ic, load("res://tex/ik_kisi.png"), "Müdür Kerem Bey dedi ki:", "“%s”" % o.son_mudur, false, Color("262b38"))
+		_kart(_ic, load("res://tex/ik_olay.png"), "Yarın: " + str(yr["ad"]), str(yr.get("yarin", yr["haber"])), false, Color("e0701a"))
 	if not o.dugun.is_empty():
 		var t := ""
 		for u: String in o.dugun["liste"]:

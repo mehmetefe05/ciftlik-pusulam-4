@@ -242,21 +242,23 @@ static func bozdur(tutar: int, en_buyuk: int = 20000) -> Array[int]:
 
 ## Hikâye: her 5 günde bir senaryo. 50'den sonra tekrar eden olaylar karışık gelir.
 const SENARYO := {
-	1: {"id": "insaat", "ad": "Karşıda inşaat", "haber": "Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor."},
-	5: {"id": "acilis", "ad": "Ucuz Zincir açıldı", "haber": "Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir."},
-	10: {"id": "mac", "ad": "Derbi günü", "haber": "Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır."},
-	13: {"id": "brosur", "ad": "Zincirin broşürü", "haber": "Ucuz Zincir bütün mahalleye indirim broşürü dağıttı."},
-	15: {"id": "zabita", "ad": "Zabıta denetimi", "haber": "Belediye bugün dükkânları denetleyecek. Rafların dolu olsun!"},
-	20: {"id": "dede", "ad": "Dede ziyareti", "haber": "Halil Dede bugün dükkâna uğrayacak! Onu mahcup etme."},
-	25: {"id": "bayram", "ad": "Bayram", "haber": "Bayram geldi! Şeker, çikolata ve kolonya çok satılır, çocuklar harçlıkla gelir."},
-	27: {"id": "indirim", "ad": "Zincirin indirim haftası", "haber": "Ucuz Zincir üç günlük indirim haftası başlattı."},
-	30: {"id": "elektrik", "ad": "Elektrik kesintisi", "haber": "Bugün öğleden sonra mahallede planlı elektrik kesintisi var."},
-	35: {"id": "kar", "ad": "Kar yağdı", "haber": "Gece lapa lapa kar yağdı. Kimse çarşıya inemez, herkes sana gelecek!"},
-	40: {"id": "zam", "ad": "Zam haberi", "haber": "Toptancı yarından itibaren her şeye %10 zam yapıyor. Bugün stok yapmanın tam zamanı."},
-	42: {"id": "kart", "ad": "Zincirin müşteri kartı", "haber": "Ucuz Zincir puan kartı çıkardı, mahalleli kart kapmaya gidiyor."},
-	45: {"id": "dugun", "ad": "Mahalle düğünü", "haber": "Fatma Teyze'nin torunu evleniyor! Düğün için büyük bir sipariş gelecek."},
-	50: {"id": "final", "ad": "Son gün", "haber": "Ucuz Zincir'in önüne kamyonlar yanaşmış. Bir şeyler oluyor…"},
+	1: {"id": "insaat", "ad": "Karşıda inşaat", "haber": "Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor.", "yarin": "Karşı köşede yarın inşaat başlıyor. Bir zincir market açılacağı konuşuluyor."},
+	5: {"id": "acilis", "ad": "Ucuz Zincir açıldı", "haber": "Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir.", "yarin": "Ucuz Zincir yarın açılıyor! Açılış indirimi olacak, müşteri azalabilir."},
+	10: {"id": "mac", "ad": "Derbi günü", "haber": "Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır.", "yarin": "Yarın akşam derbi var! Çekirdek, cips ve gazozu stokla."},
+	13: {"id": "brosur", "ad": "Zincirin broşürü", "haber": "Ucuz Zincir bütün mahalleye indirim broşürü dağıttı.", "yarin": "Ucuz Zincir yarın bütün mahalleye indirim broşürü dağıtacak."},
+	15: {"id": "zabita", "ad": "Zabıta denetimi", "haber": "Belediye bugün dükkânları denetleyecek. Rafların dolu olsun!", "yarin": "Belediye yarın dükkânları denetleyecek. Raflar dolu, fiyatlar makul olsun!"},
+	20: {"id": "dede", "ad": "Dede ziyareti", "haber": "Halil Dede bugün dükkâna uğrayacak! Onu mahcup etme.", "yarin": "Halil Dede yarın dükkâna uğrayacak! Onu mahcup etme."},
+	25: {"id": "bayram", "ad": "Bayram", "haber": "Bayram geldi! Şeker, çikolata ve kolonya çok satılır, çocuklar harçlıkla gelir.", "yarin": "Yarın bayram! Şeker, çikolata ve kolonyayı hazırla, çocuklar harçlıkla gelir."},
+	27: {"id": "indirim", "ad": "Zincirin indirim haftası", "haber": "Ucuz Zincir üç günlük indirim haftası başlattı.", "yarin": "Ucuz Zincir yarın üç günlük indirim haftası başlatıyor."},
+	30: {"id": "elektrik", "ad": "Elektrik kesintisi", "haber": "Bugün öğleden sonra mahallede planlı elektrik kesintisi var.", "yarin": "Yarın öğleden sonra mahallede planlı elektrik kesintisi var."},
+	35: {"id": "kar", "ad": "Kar yağdı", "haber": "Gece lapa lapa kar yağdı. Kimse çarşıya inemez, herkes sana gelecek!", "yarin": "Yarın kar bekleniyor. Kimse çarşıya inemez, herkes sana gelecek!"},
+	40: {"id": "zam", "ad": "Zam haberi", "haber": "Toptancı yarından itibaren her şeye %10 zam yapıyor. Bugün stok yapmanın tam zamanı.", "yarin": "Toptancıda zam söylentisi var. Yarın stok yapmayı düşün."},
+	42: {"id": "kart", "ad": "Zincirin müşteri kartı", "haber": "Ucuz Zincir puan kartı çıkardı, mahalleli kart kapmaya gidiyor.", "yarin": "Ucuz Zincir yarın puan kartı çıkarıyor."},
+	45: {"id": "dugun", "ad": "Mahalle düğünü", "haber": "Fatma Teyze'nin torunu evleniyor! Düğün için büyük bir sipariş gelecek.", "yarin": "Yarın Fatma Teyze'nin torununun düğünü var! Büyük bir sipariş gelecek."},
+	50: {"id": "final", "ad": "Son gün", "haber": "Ucuz Zincir'in önüne kamyonlar yanaşmış. Bir şeyler oluyor…", "yarin": "Ucuz Zincir'in önünde yarın bir hareketlilik olacakmış…"},
 }
+## Bu yüzdenin üstündeki satış fiyatı fahiş sayılır, zabıta ceza yazar
+const FAHIS := 120
 const TEKRAR := ["mac", "zabita", "bayram", "elektrik", "kar", "dugun"]
 const MUDUR_GUN := [5, 8, 12, 17, 22, 28, 33, 38, 43, 48]
 const ROZET := [

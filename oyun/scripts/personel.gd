@@ -13,7 +13,7 @@ const DEPO := Vector3(3.45, 0, 1.3)
 const KOSE := Vector3(2.85, 0, -.95)
 const KASA_YANI := Vector3(1.02, 0, .98)
 const KASA2_YANI := Vector3(-3.0, 0, .98)
-const TABURE := Vector3(2.42, 0, -.98)
+const TABURE := Vector3(1.3, 0, -.78)
 const OZEL := {"dede": {"ad": "Halil Dede", "model": "dede"}, "zabita": {"ad": "Zabıta Memuru", "model": "zabita"}, "kurye": {"ad": "Kurye", "model": "kurye"}}
 var oturur := 0.0
 var _konus := 12.0
@@ -86,6 +86,9 @@ func ilerle(delta: float) -> void:
 					_konus = randf_range(18, 30)
 					main.arayuz.soyle(self, Diyalog.sec("dede", Diyalog.DEDE))
 			"zabita":
+				if not _is.has("selam"):
+					_is["selam"] = true
+					main.arayuz.soyle(self, Diyalog.ZABITA_SELAM)
 				if _sayac < -6.0 and not _is.has("karar"):
 					_is["karar"] = true
 					main.olay.zabita_karar()

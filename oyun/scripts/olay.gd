@@ -10,6 +10,7 @@ var dugun := {}              # {liste: {u: adet}, bitti, iptal}
 var final_bekliyor := false
 var son_mudur := ""
 var kes_plan := Vector2.ZERO   # bu günün kesintisi (başlangıç, bitiş saati)
+var zabita_saat := -1.0        # bugün zabıta gelecekse saati (habersiz denetim de olur)
 
 
 func senaryo(g: int) -> Dictionary:
@@ -48,6 +49,14 @@ func gun_basi() -> void:
 	elif bugun not in ["final", "dede"] and Durum.gun >= 4 and Durum.gun - int(Durum.olay.get("son_kes", 0)) >= r.randi_range(3, 4):
 		var b := r.randf_range(10.5, 16.0)
 		kes_plan = Vector2(b, b + r.randf_range(1.2, 2.4))
+	# 8. günden sonra ara sıra habersiz zabıta denetimi
+	zabita_saat = -1.0
+	var zr := RandomNumberGenerator.new()
+	zr.seed = Durum.gun * 4421 + 9
+	if bugun == "zabita":
+		zabita_saat = 13.0
+	elif bugun == "" and Durum.gun >= 8 and zr.randf() < .14:
+		zabita_saat = zr.randf_range(11.0, 17.0)
 	main.dukkan.zincir_kur()
 	if bugun == "":
 		return
@@ -192,7 +201,7 @@ func _kes_basla() -> void:
 		return
 	main.dukkan.kesinti(true)
 	Ses.cal("hata")
-	main.arayuz.bildir("Elektrik kesildi! POS çalışmıyor, dolaplar ısınıyor. Soğukları çabuk sat.", Color("3a3a44"), 6.0)
+	main.arayuz.bildir("Elektrik kesildi! Barkod okuyucu ve POS çalışmıyor: fiyatları elle gir, kart geçmez.", Color("3a3a44"), 7.0)
 
 
 func _kes_bitir() -> void:
@@ -201,7 +210,8 @@ func _kes_bitir() -> void:
 	if Durum.var_mi("jenerator"):
 		main.arayuz.bildir("Elektrik geldi, jeneratör sustu.", Color("2c5f8a"))
 	else:
-		_bozulma()
+		main.arayuz.elle_kapat()
+		main.arayuz.bildir("Elektrik geldi! Okuyucu yeniden çalışıyor.", Color("2c5f8a"), 5.0)
 
 
 # ---------- gün içi tetikler
@@ -216,6 +226,11 @@ func isle(_d: float, h: float) -> void:
 	if Durum.gun in Veri.MUDUR_GUN and not _yapildi.has("mudur") and h > (10.5 if Durum.gun == 5 else 13.0):
 		_yapildi["mudur"] = true
 		main.ozel_musteri("mudur", ["gofret" if Durum.urunler.has("gofret") else "ekmek"])
+		main.arayuz.bildir("Ucuz Zincir'in müdürü Kerem Bey dükkâna geliyor…", Color("262b38"), 5.0)
+	if zabita_saat > 0.0 and not _yapildi.has("zabita") and h > zabita_saat:
+		_yapildi["zabita"] = true
+		main.calisan_gelsin("zabita")
+		main.arayuz.bildir("Zabıta memuru dükkâna girdi: raflar ve fiyatlar denetlenecek!", Color("8c1812"), 6.0)
 	match bugun:
 		"dede":
 			if not _yapildi.has("dede") and h > 9.0:
@@ -227,10 +242,6 @@ func isle(_d: float, h: float) -> void:
 			if not _yapildi.has("dost2") and h > 15.0:
 				_yapildi["dost2"] = true
 				main.ozel_musteri("riza", ["seker"], Diyalog.DOSTLAR[1])
-		"zabita":
-			if not _yapildi.has("zabita") and h > 13.0:
-				_yapildi["zabita"] = true
-				main.calisan_gelsin("zabita")
 		"dugun":
 			if not dugun.is_empty() and not dugun["bitti"] and not dugun["iptal"] and h > 19.0:
 				dugun["iptal"] = true
@@ -241,44 +252,37 @@ func isle(_d: float, h: float) -> void:
 				main.arayuz.bildir("Düğün siparişi tablette (Mahalle sekmesi). 19:00'a kadar hazırla!", Color("8c1812"), 7.0)
 
 
-## Kesinti bitince dolapta kalan hassas ürünlerin bir kısmı bozulur
-func _bozulma() -> void:
-	var z := 0
-	for u: String in ["dondurma", "sut", "yogurt", "peynir", "tereyagi", "ayran", "sucuk", "kiyma", "tavuk", "kofte", "balik"]:
-		var i := Durum.yuva_bul(u)
-		if i < 0:
-			continue
-		var n := int(Durum.yuvalar[i]["adet"])
-		var b := n if u == "dondurma" else (n / 2 if Veri.URUN[u]["yer"] == "dondurucu" else n / 3)
-		if b <= 0:
-			continue
-		Durum.yuvalar[i]["adet"] = n - b
-		main.dukkan.yuva_say(i)
-		z += b * Durum.alis(u)
-	main.gunluk["zarar"] += z
-	main.raf.yenile()
-	main.arayuz.bildir("Elektrik geldi. %s" % ("Bozulan ürünler: %s zarar." % Veri.tl(z) if z > 0 else "Hiçbir şey bozulmadı, aferin!"), Color("2c5f8a"), 6.0)
+## Fahiş fiyatlı ürünler (zabıta bunlara ceza yazar)
+static func fahisler() -> Array:
+	return Durum.urunler.filter(func(u: String) -> bool: return Durum.fiyat_yuzde(u) > Veri.FAHIS)
 
 
 func zabita_karar() -> void:
 	var bos := 0
 	for v: String in Dukkan.RAFLAR:
 		bos += main.raf.bekleyen(v)
+	var fh := fahisler()
 	var z: Personel = main.calisan.get("zabita")
-	if bos == 0:
+	if bos == 0 and fh.is_empty():
 		Durum.itibar = mini(100, Durum.itibar + 5)
 		Durum.pay = mini(95, Durum.pay + 3)
 		rozet_ver("zabita")
 		if z:
 			main.arayuz.soyle(z, Diyalog.ZABITA_IYI)
 		main.arayuz.bildir("Zabıta denetimi geçildi! İtibar arttı.", Color("2c8a55"))
-	else:
-		var c := mini(bos, 4) * 10000
-		Durum.para -= c
-		main.gunluk["zarar"] += c
-		if z:
-			main.arayuz.soyle(z, Diyalog.ZABITA_KOTU, true)
-		main.arayuz.bildir("Zabıta %d boş göz buldu: %s ceza." % [bos, Veri.tl(c)], Arayuz.KIRMIZI, 6.0)
+		return
+	var c := mini(bos, 4) * 10000 + mini(fh.size(), 5) * 7500
+	Durum.para -= c
+	main.gunluk["zarar"] += c
+	var neden := []
+	if bos > 0:
+		neden.append("%d boş göz" % bos)
+	if not fh.is_empty():
+		neden.append("%d fahiş fiyat (%s)" % [fh.size(), ", ".join(fh.slice(0, 3).map(func(u: String) -> String: return Veri.URUN[u]["ad"]))])
+		Durum.itibar = maxi(0, Durum.itibar - 3)
+	if z:
+		main.arayuz.soyle(z, Diyalog.ZABITA_FIYAT if not fh.is_empty() else Diyalog.ZABITA_KOTU, true)
+	main.arayuz.bildir("Zabıta cezası %s: %s." % [Veri.tl(c), " ve ".join(neden)], Arayuz.KIRMIZI, 7.0)
 
 
 func mudur_sozu() -> String:
