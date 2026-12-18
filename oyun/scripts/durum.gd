@@ -162,9 +162,9 @@ func say(k: String, n: int = 1) -> void:
 
 
 func zincir() -> String:
-	if hikaye_bitti or gun > 50:
+	if hikaye_bitti or gun > Veri.FINAL_GUN:
 		return "kapali"
-	return "insaat" if gun < 5 else "acik"
+	return "insaat" if gun < 3 else "acik"
 
 
 func var_mi(g: String) -> bool:

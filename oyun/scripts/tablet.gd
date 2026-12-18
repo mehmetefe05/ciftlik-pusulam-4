@@ -477,7 +477,7 @@ func _fiyat_ayarla(l: Array, d: int) -> void:
 # ---------- mahalle
 func _mahalle() -> void:
 	var z := Durum.zincir()
-	var bas: String = {"insaat": "Karşıdaki inşaat sürüyor. Ucuz Zincir 5. gün açılacak.", "acik": "Ucuz Zincir açık. Mahalle payını yüksek tut!", "kapali": "Ucuz Zincir kapandı. Mahalle senin!"}[z]
+	var bas: String = {"insaat": "Karşıdaki inşaat sürüyor. Ucuz Zincir 3. gün açılacak.", "acik": "Ucuz Zincir açık. Mahalle payını yüksek tut!", "kapali": "Ucuz Zincir kapandı. Mahalle senin!"}[z]
 	_ic.add_child(Arayuz.yazi(bas, 28, Arayuz.KIRMIZI, 800))
 	if z == "acik":
 		var h := HBoxContainer.new()
@@ -569,7 +569,7 @@ func _gorunum() -> void:
 # ---------- şubeler
 func _sube() -> void:
 	if not Durum.hikaye_bitti:
-		_ic.add_child(Arayuz.yazi("Şubeler hikâye bitince açılır: önce Ucuz Zincir'le 50 günlük kapışmayı kazan.", 28, Arayuz.KIRMIZI, 800))
+		_ic.add_child(Arayuz.yazi("Şubeler hikâye bitince açılır: önce Ucuz Zincir'le 30 günlük kapışmayı bitir.", 28, Arayuz.KIRMIZI, 800))
 		return
 	var top := 0
 	for id: String in Durum.subeler:

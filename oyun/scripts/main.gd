@@ -297,6 +297,9 @@ func gun_sonu() -> void:
 		if int(atla["yok"]) > 0:
 			s["olay"].append("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla." % int(atla["yok"]))
 		atla = {}
+	var tk := Hikaye.taksit_ode()
+	if tk > 0:
+		s["olay"].append("Market taksiti ödendi: %s" % Veri.tl(tk))
 	var sg := sube_gelir()
 	if not Durum.subeler.is_empty():
 		Durum.para += sg
@@ -318,9 +321,16 @@ func gun_sonu() -> void:
 ## Akşam: dükkân kapalı, raflara bakılır, yarının siparişi verilir
 func gece_basla() -> void:
 	if olay.final_bekliyor:
-		arayuz.hikaye(olay.final_sayfalar(), func() -> void:
+		arayuz.hikaye(Hikaye.final_sayfalar(), func() -> void:
 			olay.final_bitir()
-			gece_basla())
+			gece_basla(), [["Ucuz Zincir'i devral", "", func() -> void:
+				arayuz.bildir(Hikaye.devral(), Color("2c8a55"), 9.0)]])
+		return
+	var ak := Hikaye.aksam(Durum.gun)
+	if not ak.is_empty():
+		Durum.olay["aksam"] = Durum.gun
+		var se := Hikaye.secenekler(str(ak.get("secim", "")), self)
+		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se)
 		return
 	hal = "gece"
 	zaman = Veri.GUN_SURE

@@ -4,24 +4,24 @@ class_name Diyalog
 static var _torba := {}
 
 const SELAM := {
-	"fatma": ["Kolay gelsin evladım.", "Hayırlı işler yavrum, deden görse gururlanırdı.", "Sabahın bereketi üstüne olsun.", "Torunlar geliyor, ev şenlenecek.", "Dizlerim tutmuyor ama ekmeği senden alırım.", "Dün akşam börek yaptım, sana da getireceğim.", "Halil Dede'nin tezgâhı gene açık, çok şükür."],
-	"riza": ["Selamünaleyküm, nasıl işler?", "Deden de böyle çalışkandı.", "Mahallenin nabzı bu dükkânda atar.", "Kaldırımı belediyeye yazdım, yapacaklar.", "Bir çayını içerdim ama toplantı var.", "Halil Dede'yle bu tezgâhta çok dertleştik.", "Muhtarlıkta şeker bitmiş gene."],
-	"bekci": ["Mahalle sakin, bir sizin ışık yanıyor.", "Gece uzun, çay lazım bana.", "Kepengi iyi kilitle, ben de bakarım.", "Nöbet başlıyor, hadi hayırlısı.", "Köşedeki kedi gene kapında bekliyor.", "Bu saatte açık tek dükkân sensin."],
-	"mert": ["Abi acelem var, ders başlıyor.", "Selam abi, öğrenci usulü alışveriş.", "Vizeler bitti sonunda!", "Ev arkadaşım makarna yapacakmış, inanmadım.", "Burs yatınca hepsini ödeyeceğim abi.", "Kahvaltı mı? Cips kahvaltı sayılır bence.", "Abi en ucuzundan ver, ay sonu."],
-	"can": ["Amca bunlar kaç lira?", "Annem gönderdi, listeyi unuttum.", "Maçta üç gol attım!", "Paramı kumbaradan çıkardım.", "Sınıftakilere de alacağım.", "Amca sende taso var mı?", "Karnem çok iyi geldi!"],
-	"kiz": ["Bunu kendi paramla alıyorum!", "Kardeşime de bir tane aldım.", "Öğretmenim çok iyi okuyor dedi.", "Amca kediniz var mı?", "Doğum günüm yarın!", "Annem dışarıda bekliyor, çabuk olalım."],
-	"ayse": ["Merhaba, kolay gelsin.", "Hayırlı işler!", "İşten çıktım, eve bir şey lazım mı diye uğradım.", "Dükkân gün geçtikçe güzelleşiyor.", "Arkadaşlar gelecek, eli boş olmaz.", "Tam kapanmadan yetiştim.", "Bugün hava ne güzel, değil mi?"],
-	"hasan": ["Hayırlı işler komşu.", "Evden liste verdiler gene.", "Usta adam ekmeksiz oturmaz sofraya.", "Bütün gün boya yaptım, belim koptu.", "Duvarların boya istiyorsa numaram sende.", "Hanım unutma dedi, unuttum gene."],
-	"zeynep": ["İyi günler.", "Merhaba, bunları alacağım.", "Okuldan çıktım, kâğıt okuyacağım bütün gece.", "Fiyat etiketlerin çok düzenli, bravo.", "Veli toplantısı vardı, yorulmuşum.", "Misafir gelecek, son anda hatırladım."],
-	"kemal": ["Selam, kolay gelsin.", "Eyvallah usta.", "Taksi durağından geliyorum, çocuklara alacağım.", "Trafik felaketti, sorma.", "Akşam maç var, hazırlıksız olmaz.", "Bir solukta alıp çıkayım.", "Siftah benden olsun mu?"],
-	"nine": ["Gözlüğüm yanımda, etiketleri okuyorum artık.", "Sen Halil'in torunusun, bildim.", "Ağır ağır gelirim, acelem yok yavrum.", "Gençken bu dükkândan akide şekeri alırdım.", "Eskiden bakkalda her şey tartıyla satılırdı.", "Komşunun torunu evleniyormuş, duydun mu?"],
-	"ismail": ["Selamünaleyküm evlat.", "Deden benim kırk yıllık dostumdu.", "Camiden çıktım, ekmeği alıp gideyim.", "Halil bu tezgâhı kendi eliyle yaptı.", "Allah bereket versin.", "Yaşlılık işte, her gün aynı yol."],
-	"selin": ["Selam! Kütüphaneden kaçtım.", "Bir kahve molası, hemen döneceğim.", "Kartla oluyor mu, nakit taşımıyorum.", "Proje teslimi gece yarısı, enerji lazım.", "Yurtta herkes bana sipariş verdi.", "Dükkânın fotoğrafını çektim, çok tatlı."],
-	"derya": ["Merhaba, biraz acelem var.", "Toplantıya beş dakikam var.", "Hızlı olabilir miyiz?", "Telefonum susmuyor, kusura bakmayın.", "Ofise bir şeyler alacağım.", "Adliyeden geliyorum, uzun gündü."],
-	"burak": ["Antrenmandan çıktım, açım.", "Selam hocam!", "Bugün on kilometre koştum.", "Protein var mı diye soracaktım da neyse.", "Akşama halı saha var, gelir misin?", "Su, bol bol su lazım."],
-	"cemal": ["Ooo, dükkân açılmış, maşallah.", "Emekli maaşı yattı, uğrayayım dedim.", "Kahvede seni konuştuk, iyi gidiyorsun.", "Doktor şeker yeme dedi ama…", "Tavla oynar mısın sen?", "Hanım görmeden şu bisküviyi alayım."],
-	"osman": ["Komşu, kasada bozuk para var mı?", "Bizim dükkândan da beklerim.", "Esnaf esnaftan alacak, kural bu.", "Bugün et geldi, ondan geciktim.", "Çırak kaçtı, tek kaldım gene.", "Hayırlı işler komşum."],
-	"turist": ["Hello! Merhaba!", "Very nice shop! Çok güzel!", "Bu ne demek, 'bakkal'?", "Turkish tea, please? Çay!", "Teşekkur… teşekkür ederim!", "Wow, real neighbourhood shop!"],
+	"fatma": ["Kolay gelsin evladım.", "Hayırlı işler yavrum, deden görse gururlanırdı.", "Sabahın bereketi üstüne olsun.", "Torunlar geliyor, ev şenlenecek.", "Dizlerim tutmuyor ama ekmeği senden alırım.", "Dün akşam börek yaptım, sana da getireceğim.", "Halil Dede'nin tezgâhı gene açık, çok şükür.", "Ekmeğin kokusu sokağa kadar geliyor.", "Sen yorulma diye erken geldim yavrum.", "Komşulara hep seni söylüyorum.", "Dedene selamımı söyle, unutma."],
+	"riza": ["Selamünaleyküm, nasıl işler?", "Deden de böyle çalışkandı.", "Mahallenin nabzı bu dükkânda atar.", "Kaldırımı belediyeye yazdım, yapacaklar.", "Bir çayını içerdim ama toplantı var.", "Halil Dede'yle bu tezgâhta çok dertleştik.", "Muhtarlıkta şeker bitmiş gene.", "Muhtarlığa bir kutu çay lazım, sen bilirsin.", "Bu sokağın en eski esnafı sizsiniz.", "Mahallede asayiş berkemal, çok şükür.", "Akşam derneğe uğra, çay ocağı açık."],
+	"bekci": ["Mahalle sakin, bir sizin ışık yanıyor.", "Gece uzun, çay lazım bana.", "Kepengi iyi kilitle, ben de bakarım.", "Nöbet başlıyor, hadi hayırlısı.", "Köşedeki kedi gene kapında bekliyor.", "Bu saatte açık tek dükkân sensin.", "Soğuk bastırdı, sobayı yaktın mı?", "Sokak lambası gene yanmıyor, yazdım belediyeye.", "Bir simit bir çay, nöbetin yakıtı.", "Gece kuşları senden alışveriş yapar."],
+	"mert": ["Abi acelem var, ders başlıyor.", "Selam abi, öğrenci usulü alışveriş.", "Vizeler bitti sonunda!", "Ev arkadaşım makarna yapacakmış, inanmadım.", "Burs yatınca hepsini ödeyeceğim abi.", "Kahvaltı mı? Cips kahvaltı sayılır bence.", "Abi en ucuzundan ver, ay sonu.", "Abi kantinden ucuzsun, kantinci duymasın.", "Ders çalışırken çekirdek şart abi.", "Yurtta herkes seni soruyor.", "Hocamız derste bakkal örneği verdi, seni anlattım."],
+	"can": ["Amca bunlar kaç lira?", "Annem gönderdi, listeyi unuttum.", "Maçta üç gol attım!", "Paramı kumbaradan çıkardım.", "Sınıftakilere de alacağım.", "Amca sende taso var mı?", "Karnem çok iyi geldi!", "Amca bunlarla ne kadar şeker alırım?", "Bugün okulda resim yaptık, dükkânı çizdim.", "Babam 'bakkal amcaya selam söyle' dedi.", "Amca senin kedin var mı?"],
+	"kiz": ["Bunu kendi paramla alıyorum!", "Kardeşime de bir tane aldım.", "Öğretmenim çok iyi okuyor dedi.", "Amca kediniz var mı?", "Doğum günüm yarın!", "Annem dışarıda bekliyor, çabuk olalım.", "Annem iki tane al dedi ama ben üç aldım.", "Bugün dişim sallanıyor, bak!", "Benim en sevdiğim dükkân burası.", "Amca bu çikolata pahalı mı?"],
+	"ayse": ["Merhaba, kolay gelsin.", "Hayırlı işler!", "İşten çıktım, eve bir şey lazım mı diye uğradım.", "Dükkân gün geçtikçe güzelleşiyor.", "Arkadaşlar gelecek, eli boş olmaz.", "Tam kapanmadan yetiştim.", "Bugün hava ne güzel, değil mi?", "Eczaneden çıktım, ayaklarım koptu.", "Annem akşam yemeğine bekliyor, bir şey alayım.", "Dükkânın kokusu çocukluğumu hatırlatıyor.", "Hafta sonu misafir var, şimdiden bakayım."],
+	"hasan": ["Hayırlı işler komşu.", "Evden liste verdiler gene.", "Usta adam ekmeksiz oturmaz sofraya.", "Bütün gün boya yaptım, belim koptu.", "Duvarların boya istiyorsa numaram sende.", "Hanım unutma dedi, unuttum gene.", "Fırçalar elimden düşmüyor, bir çay alayım.", "Bu duvarlar iyi tutmuş, ustasına selam.", "Hanım 'eli boş gelme' dedi, geldim.", "Bugün üç ev boyadım, ödül ayran."],
+	"zeynep": ["İyi günler.", "Merhaba, bunları alacağım.", "Okuldan çıktım, kâğıt okuyacağım bütün gece.", "Fiyat etiketlerin çok düzenli, bravo.", "Veli toplantısı vardı, yorulmuşum.", "Misafir gelecek, son anda hatırladım.", "Öğrencilerim seni çok seviyor.", "Yarın sınav var, kâğıtlar beni bekliyor.", "Okul aile birliği toplantısı uzadı.", "Etiketlerin bile düzgün, belli öğretmen torunusun."],
+	"kemal": ["Selam, kolay gelsin.", "Eyvallah usta.", "Taksi durağından geliyorum, çocuklara alacağım.", "Trafik felaketti, sorma.", "Akşam maç var, hazırlıksız olmaz.", "Bir solukta alıp çıkayım.", "Siftah benden olsun mu?", "Durakta sıra bende, çabuk olayım.", "Müşteri havalimanına gidecek, yolda yemek lazım.", "Taksi sallanıyor, ayranı iyi kapat.", "Gece vardiyası, çay termosu doldu mu?"],
+	"nine": ["Gözlüğüm yanımda, etiketleri okuyorum artık.", "Sen Halil'in torunusun, bildim.", "Ağır ağır gelirim, acelem yok yavrum.", "Gençken bu dükkândan akide şekeri alırdım.", "Eskiden bakkalda her şey tartıyla satılırdı.", "Komşunun torunu evleniyormuş, duydun mu?", "Bacaklarım ağrıyor ama sana gelmeden olmaz.", "Eskiden bu raflar tahta sandıktı.", "Torunum seni sordu, çok beğenmiş.", "Yavrum fiyatları yüksek sesle söyle, duymuyorum."],
+	"ismail": ["Selamünaleyküm evlat.", "Deden benim kırk yıllık dostumdu.", "Camiden çıktım, ekmeği alıp gideyim.", "Halil bu tezgâhı kendi eliyle yaptı.", "Allah bereket versin.", "Yaşlılık işte, her gün aynı yol.", "Namazdan çıktım, ekmek almadan olmaz.", "Halil'le bu köşede kırk yıl çay içtik.", "Torunlar gelecek, şeker alayım.", "Allah işini rast getirsin evlat."],
+	"selin": ["Selam! Kütüphaneden kaçtım.", "Bir kahve molası, hemen döneceğim.", "Kartla oluyor mu, nakit taşımıyorum.", "Proje teslimi gece yarısı, enerji lazım.", "Yurtta herkes bana sipariş verdi.", "Dükkânın fotoğrafını çektim, çok tatlı.", "Kampüste kahve çok pahalı, burası kurtarıcı.", "Bugün sunumum var, şans dile!", "Arkadaşlarımı da getireceğim.", "Bir enerji lazım ama sağlıklısından."],
+	"derya": ["Merhaba, biraz acelem var.", "Toplantıya beş dakikam var.", "Hızlı olabilir miyiz?", "Telefonum susmuyor, kusura bakmayın.", "Ofise bir şeyler alacağım.", "Adliyeden geliyorum, uzun gündü.", "Bugün üç duruşma vardı, kafam dolu.", "Kartımı unuttum sandım, buldum neyse ki.", "Hızlı olduğun için buraya geliyorum.", "Akşam yemeğine bir şey yetiştireyim."],
+	"burak": ["Antrenmandan çıktım, açım.", "Selam hocam!", "Bugün on kilometre koştum.", "Protein var mı diye soracaktım da neyse.", "Akşama halı saha var, gelir misin?", "Su, bol bol su lazım.", "Halı saha bu akşam, takım su istiyor.", "Bugün kas günü, yorgunum.", "Sporcu beslenmesi: muz, su, bir de çikolata.", "Maçta gol attım, kutlama zamanı."],
+	"cemal": ["Ooo, dükkân açılmış, maşallah.", "Emekli maaşı yattı, uğrayayım dedim.", "Kahvede seni konuştuk, iyi gidiyorsun.", "Doktor şeker yeme dedi ama…", "Tavla oynar mısın sen?", "Hanım görmeden şu bisküviyi alayım.", "Emekli olunca zaman bitmiyor evlat.", "Kahvede seni konuşuyoruz, hep iyi şeyler.", "Hanım listeyi verdi, gözlüğü unuttum.", "Gençken ben de esnaftım, bilirim bu işi."],
+	"osman": ["Komşu, kasada bozuk para var mı?", "Bizim dükkândan da beklerim.", "Esnaf esnaftan alacak, kural bu.", "Bugün et geldi, ondan geciktim.", "Çırak kaçtı, tek kaldım gene.", "Hayırlı işler komşum.", "Komşu, bugün işler nasıl?", "Esnaf dayanışması, senden alırım.", "Dükkânı çırağa bıraktım, beş dakika.", "Zincire inat, mahalle esnafı ayakta."],
+	"turist": ["Hello! Merhaba!", "Very nice shop! Çok güzel!", "Bu ne demek, 'bakkal'?", "Turkish tea, please? Çay!", "Teşekkur… teşekkür ederim!", "Wow, real neighbourhood shop!", "Bugün… güneş… çok güzel!", "Simit! I love simit!", "Teşekkürler, arkadaşım!", "Bakkal is my favourite Turkish word."],
 }
 const HEP := ["Her zamankinden aldım, bilirsin.", "Her günkü gibi, şaşmam ben.", "Aynı saat, aynı sipariş.", "Beni görünce ne alacağımı bilirsin sen.", "Alışkanlık işte, her gün buradayım."]
 const SABAH := ["Günaydın! Erkencisin.", "Günaydın, ekmek sıcak mı?", "Hayırlı sabahlar.", "Sabah sabah iyi ki açıksın."]
@@ -64,9 +64,18 @@ static func sec(k: String, l: Array) -> String:
 static func selam(m: Musteri, h: float) -> String:
 	var r := randf()
 	if m.ozel == "mudur":
+		var mk := Hikaye.ark_soz("mudur")
+		if mk != "":
+			m.main.olay.son_mudur = mk
+			return mk
 		return m.main.olay.mudur_sozu()
 	if m.ozel_soz != "":
 		return m.ozel_soz
+	# müdavimin kendi hikâyesinden yeni bir gelişme varsa önce onu anlatır
+	if m.hergunku or Hikaye.ARK.has(m.tip["model"]):
+		var ak := Hikaye.ark_soz(m.tip["model"])
+		if ak != "":
+			return ak
 	var o: Olay = m.main.olay
 	if o.kesinti_var() and r < (.7 if not Durum.var_mi("jenerator") else .35):
 		return sec("jen", JENERATOR) if Durum.var_mi("jenerator") else sec("elektrik", ELEKTRIK)

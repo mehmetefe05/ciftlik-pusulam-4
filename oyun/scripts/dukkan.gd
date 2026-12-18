@@ -375,6 +375,33 @@ func esya_kur() -> void:
 		k.rotation.y = i * .3
 		sabit_n.add_child(k)
 	# tabure (dede oturur)
+	# Pamuk: kapının yanında kıvrılmış beyaz kedi (akşam seçimiyle gelir)
+	if Durum.olay.get("kedi", false):
+		var k := Node3D.new()
+		k.position = Vector3(1.75, 0, Durum.on_z() + .55)
+		k.rotation_degrees.y = 35
+		var km := Gorsel.duz(Color(.95, .94, .9), .8)
+		for x: Array in [[Vector3(0, .09, 0), Vector3(.30, .17, .19)], [Vector3(.15, .15, .04), Vector3(.13, .12, .12)]]:
+			var sp := SphereMesh.new()
+			sp.radius = .5
+			sp.height = 1.0
+			sp.radial_segments = 12
+			sp.rings = 6
+			var mi := MeshInstance3D.new()
+			mi.mesh = sp
+			mi.material_override = km
+			mi.position = x[0]
+			mi.scale = x[1]
+			k.add_child(mi)
+		for e: int in [-1, 1]:
+			var ku := Gorsel.kutu(Vector3(.035, .035, .03), Vector3(.17, .215, .04 + e * .035), Gorsel.duz(Color(.95, .8, .78), .8), k)
+			ku.rotation_degrees.x = e * 15
+		var ku2 := Gorsel.kutu(Vector3(.2, .03, .03), Vector3(-.12, .03, .11), km, k)
+		ku2.rotation_degrees.y = 30
+		var g := Gorsel.golge(.25)
+		g.position.y = .008
+		k.add_child(g)
+		sabit_n.add_child(k)
 	var tb := Personel.TABURE
 	Gorsel.kutu(Vector3(.36, .04, .36), Vector3(tb.x, .45, tb.z), ah, sabit_n)
 	for q: Vector2 in [Vector2(-.14, -.14), Vector2(.14, -.14), Vector2(-.14, .14), Vector2(.14, .14)]:

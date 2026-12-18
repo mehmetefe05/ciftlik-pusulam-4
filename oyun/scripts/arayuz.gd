@@ -850,7 +850,8 @@ func ayar_ac() -> void:
 
 
 # ---------- hikâye
-func hikaye(sayfalar: Array, bitince: Callable) -> void:
+## secenekler: [[etiket, sonuç yazısı, iş], ...] verilirse son sayfada "Devam" yerine seçim düğmeleri çıkar
+func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = []) -> void:
 	son = _karart(.62)
 	kok.visible = false
 	var k := son
@@ -881,11 +882,34 @@ func hikaye(sayfalar: Array, bitince: Callable) -> void:
 	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(l)
 	var no := [0]
+	var sec := VBoxContainer.new()
+	sec.add_theme_constant_override("separation", 12)
+	sec.visible = false
+	var kapat := func() -> void:
+		son.queue_free()
+		son = null
+		kok.visible = true
+	for i in secenekler.size():
+		var x: Array = secenekler[i]
+		var sb := dugme(x[0], 32, YESIL if i == 0 else Color("6b4a34"), func() -> void:
+			kapat.call()
+			(x[2] as Callable).call()
+			if str(x[1]) != "":
+				bildir(x[1], Color("2b1d15"), 6.0)
+			Durum.kaydet()
+			bitince.call())
+		sb.name = "secim_%d" % i
+		sb.custom_minimum_size.y = 78
+		sec.add_child(sb)
+	var dh: Array = [null]
 	var yaz := func() -> void:
 		b.text = sayfalar[no[0]][0]
 		l.text = sayfalar[no[0]][1]
 		l.visible_ratio = 0.0
 		l.create_tween().tween_property(l, "visible_ratio", 1.0, 1.4)
+		var sonda: bool = no[0] == sayfalar.size() - 1 and not secenekler.is_empty()
+		sec.visible = sonda
+		(dh[0] as Button).visible = not sonda
 	var d := dugme("Devam", 38, YESIL, func() -> void:
 		no[0] += 1
 		if no[0] >= sayfalar.size():
@@ -897,5 +921,7 @@ func hikaye(sayfalar: Array, bitince: Callable) -> void:
 			yaz.call())
 	d.name = "hikaye_devam"
 	d.custom_minimum_size.y = 92
+	dh[0] = d
 	v.add_child(d)
+	v.add_child(sec)
 	yaz.call()

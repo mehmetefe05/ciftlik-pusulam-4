@@ -72,6 +72,20 @@ func dugme(b: Control) -> void:
 	await tikla(b.get_global_rect().get_center())
 
 
+## Akşam hikâye sahnesi açıldıysa sayfaları geçer (seçimde ilk seçeneği alır)
+func sahne_gec() -> void:
+	for i in 10:
+		var sb: Array = main.arayuz.find_children("secim_0", "Button", true, false)
+		var hd: Array = main.arayuz.find_children("hikaye_devam", "Button", true, false)
+		if not sb.is_empty() and (sb.back() as Button).is_visible_in_tree():
+			await dugme(sb.back())
+		elif not hd.is_empty() and (hd.back() as Button).is_visible_in_tree():
+			await dugme(hd.back())
+		else:
+			return
+		await bekle(.2)
+
+
 func bul(ad: String) -> Button:
 	return main.arayuz.find_children(ad, "Button", true, false).back()
 
@@ -634,6 +648,7 @@ func test() -> void:
 	await bekle(1.5)
 	await dugme(bul("devam"))
 	await bekle(.4)
+	await sahne_gec()
 	ol(main.hal == "gece", "akşam sipariş ekranı")
 	Durum.personel.erase("tedarikci")
 	await tab("siparis")
@@ -649,19 +664,51 @@ func test() -> void:
 	await dugme(main.arayuz.ana)
 	await bekle(.5)
 	ol(main.hal == "hazirlik" and Durum.gun == 2 and int(Durum.depo.get("ekmek", 0)) == ek and ek > 0, "sipariş ertesi sabah geldi")
-	# final: 50. gün
+	# hikâye cümleleri ve akşam seçimi
+	var og := Durum.gun
+	Durum.gun = 6
+	Durum.olay.erase("ark_bekci")
+	var a1 := Hikaye.ark_soz("bekci")
+	ol(a1.begins_with("Yirmi beş") and Hikaye.ark_soz("bekci") == "", "bekçinin hikâyesi sırayla ve bir kez")
+	Durum.gun = 8
+	Durum.olay["aksam"] = 0
+	Durum.olay.erase("cuzdan")
+	main.hal = "bitti"
+	main.gece_basla()
+	await bekle(.4)
+	ol(bul("secim_0") != null and not bul("hikaye_devam").is_visible_in_tree(), "akşam sahnesinde seçim düğmeleri")
+	var ita := Durum.itibar
+	await dugme(bul("secim_0"))
+	await bekle(.3)
+	ol(Durum.olay.get("cuzdan", "") == "verdi" and Durum.itibar > ita and main.hal == "gece", "cüzdan sahibine verildi, itibar arttı")
+	Durum.gun = 4
+	Durum.olay["aksam"] = 0
+	main.hal = "bitti"
+	main.gece_basla()
+	await bekle(.4)
+	await dugme(bul("secim_0"))
+	await bekle(.3)
+	ol(Durum.olay.get("kedi", false) and main.dukkan.sabit_n.get_child_count() > 0, "Pamuk dükkânın kedisi oldu")
+	Durum.gun = og
+	# final: 30. gün
+	Durum.olay["kerem"] = 1
 	main.olay.final_bekliyor = true
 	await dugme(main.arayuz.ana)
 	await bekle(.6)
 	main.hal = "bitti"
 	main.gece_basla()
 	await bekle(.4)
-	for i in 6:
-		if main.arayuz.find_children("hikaye_devam", "Button", true, false).is_empty():
+	for i in 8:
+		var sb: Array = main.arayuz.find_children("secim_0", "Button", true, false)
+		if not sb.is_empty() and (sb.back() as Button).is_visible_in_tree():
 			break
 		await dugme(bul("hikaye_devam"))
 		await bekle(.15)
+	var pm := Durum.para
+	await dugme(bul("secim_0"))
+	await bekle(.3)
 	ol(Durum.hikaye_bitti and Durum.zincir() == "kapali" and Durum.esya.has("saat"), "final: zincir kapandı, saat verildi")
+	ol(Durum.olay.has("market") and Durum.olay.get("kerem_yardimci", false) and Durum.para <= pm, "Ucuz Zincir devralındı, Kerem yardımcı oldu")
 	# şubeler
 	Durum.para = 50000000
 	await tab("sube")
@@ -903,18 +950,25 @@ func ekranlar() -> void:
 	main.gun_sonu()
 	await bekle(1.5)
 	await cek("16_gun_sonu")
+	Durum.gun = 21
+	Durum.olay["aksam"] = 0
 	await dugme(bul("devam"))
+	await bekle(1.8)
+	await cek("17a_aksam_sahne")
+	await dugme(bul("secim_0"))
 	await bekle(.6)
 	await cek("17_aksam")
-	Durum.olay["final"] = 50
+	Durum.olay["final"] = 30
 	main.olay.final_bekliyor = true
 	main.hal = "bitti"
 	main.gece_basla()
-	for i in 3:
+	for i in 6:
+		if bul("secim_0").is_visible_in_tree():
+			break
 		await dugme(bul("hikaye_devam"))
 	await bekle(1.6)
 	await cek("18_final_saat")
-	await dugme(bul("hikaye_devam"))
+	await dugme(bul("secim_0"))
 	await bekle(.6)
 	main.sahne("kasa")
 	await bekle(.6)
@@ -944,6 +998,8 @@ func kus() -> void:
 	for u: String in Veri.URUN:
 		main.urun_al(u)
 	main.ise_al("cirak")
+	Durum.olay["kedi"] = true
+	main.dukkan.esya_kur()
 	_doldur()
 	main.ana_dugme()
 	main._dogum = 9999

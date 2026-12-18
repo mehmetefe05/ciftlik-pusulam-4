@@ -14,9 +14,9 @@ var zabita_saat := -1.0        # bugün zabıta gelecekse saati (habersiz deneti
 
 
 func senaryo(g: int) -> Dictionary:
-	if Veri.SENARYO.has(g) and not (g == 50 and Durum.hikaye_bitti):
+	if Veri.SENARYO.has(g) and not (g == Veri.FINAL_GUN and Durum.hikaye_bitti):
 		return Veri.SENARYO[g]
-	if g > 50 and g % 5 == 0:
+	if g > Veri.FINAL_GUN and g % 5 == 0:
 		var r := RandomNumberGenerator.new()
 		r.seed = g * 7919
 		var id: String = Veri.TEKRAR[r.randi() % Veri.TEKRAR.size()]
@@ -24,7 +24,7 @@ func senaryo(g: int) -> Dictionary:
 			if Veri.SENARYO[k]["id"] == id:
 				return Veri.SENARYO[k]
 	# dede sınavını geçemediysen 10 gün sonra tekrar gelir
-	if g in [30, 40] and Durum.olay.get("dede", "") == "tekrar":
+	if g in [25, 27] and Durum.olay.get("dede", "") == "tekrar":
 		return Veri.SENARYO[20]
 	return {}
 
@@ -150,7 +150,7 @@ func ara_carpan(h: float) -> float:
 			c *= .8
 		"dede", "final":
 			c *= .9
-	if Durum.gun in [28, 29] and Durum.gun < 50:
+	if Durum.gun in [13, 14]:
 		c *= 1.15
 	return c
 
@@ -223,7 +223,7 @@ func isle(_d: float, h: float) -> void:
 		if _kesinti and not _yapildi.has("gel") and h > kes_plan.y:
 			_yapildi["gel"] = true
 			_kes_bitir()
-	if Durum.gun in Veri.MUDUR_GUN and not _yapildi.has("mudur") and h > (10.5 if Durum.gun == 5 else 13.0):
+	if Durum.gun in Veri.MUDUR_GUN and not _yapildi.has("mudur") and h > (10.5 if Durum.gun == 3 else 13.0):
 		_yapildi["mudur"] = true
 		main.ozel_musteri("mudur", ["gofret" if Durum.urunler.has("gofret") else "ekmek"])
 		main.arayuz.bildir("Ucuz Zincir'in müdürü Kerem Bey dükkâna geliyor…", Color("262b38"), 5.0)
@@ -316,7 +316,7 @@ func gun_sonu(s: Dictionary) -> Array:
 				if d:
 					main.arayuz.soyle(d, Diyalog.DEDE_USTA[1])
 			else:
-				Durum.olay["dede"] = "tekrar" if Durum.gun < 40 else "bitti"
+				Durum.olay["dede"] = "tekrar" if Durum.gun < 27 else "bitti"
 				l.append("Halil Dede: \"%s\"" % Diyalog.sec("dede_t", Diyalog.DEDE_TEKRAR))
 		"mac":
 			if hedef:
@@ -374,16 +374,6 @@ func rozet_ver(r: String) -> void:
 
 
 # ---------- final
-func final_sayfalar() -> Array:
-	var iyi := Durum.pay >= 50
-	return [
-		["Elli günün sonunda", "Sabah karşı köşede kamyonlar raf söküyordu. Ucuz Zincir'in kepengi indi, camına KİRALIK yazısı asıldı." if iyi else "Sabah karşı köşede kamyonlar raf söküyordu. Ucuz Zincir zarar edince mahalleden çekildi, kepengi indi."],
-		["Kerem Bey'in vedası", "Müdür Kerem son kez dükkâna uğradı. \"Ben genel müdürlüğe 'bu mahallede tutunamayız' dedim. Mahalle size bağlıymış. Helal olsun.\""],
-		["Halil Dede", "Akşamüstü kapı açıldı, Halil Dede bastonuyla içeri girdi. Uzun uzun raflara, tezgâha, mahalleliye baktı. Sonra cebinden köstekli saatini çıkardı."],
-		["Köstekli saat", "\"Bu saat elli yıl bu tezgâhın üstünde durdu evlat. Artık zamanı senin. Dükkân emin ellerde.\"\n\nSaat artık kasanın yanında. Hikâye bitti ama dükkân açık: artık başka mahallelerde de bakkal açabilirsin."],
-	]
-
-
 func final_bitir() -> void:
 	final_bekliyor = false
 	Durum.hikaye_bitti = true
