@@ -92,3 +92,6 @@ func saat_ayarla(saat: float) -> void:
 	gok.sky_horizon_color = Color(0.66, 0.78, 0.9).lerp(Color(0.95, 0.68, 0.5), aksam)
 	gok.sky_top_color = Color(0.33, 0.55, 0.85).lerp(Color(0.3, 0.38, 0.62), aksam)
 	cevre.environment.fog_light_color = Color(0.66, 0.76, 0.88).lerp(Color(0.92, 0.7, 0.55), aksam)
+	# araç boyası ve camındaki çevre yansımasının rengi (akşam turuncuya döner, biraz kararır)
+	var yr := Color(1, 1, 1).lerp(Color(1.0, 0.72, 0.55), aksam) * lerpf(1.0, 0.8, sicak)
+	RenderingServer.global_shader_parameter_set("cevre_renk", yr)

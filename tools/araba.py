@@ -92,6 +92,13 @@ class Govde:
         zb = self.alt(u)
         zt = self.ust(u)
         W = self.gen(u)
+        # plan köşeleri: tampon köşeleri gerçek arabalardaki gibi geniş yayla döner (kutu burun yerine)
+        d_on, d_arka = (1.0 - u) * self.L, u * self.L
+        for d, rc, k0 in ((d_on, self.s.get("kose_on", 0.0), self.s.get("kose_on_k", 0.7)),
+                          (d_arka, self.s.get("kose_arka", 0.0), self.s.get("kose_arka_k", 0.74))):
+            if rc > 0 and d < rc:
+                uc = (self.L - rc) / self.L if d is d_on else rc / self.L
+                W = self.gen(uc) * (k0 + (1 - k0) * math.sqrt(max(0.0, 1 - (1 - d / rc) ** 2)))
         Wr = min(self.tavan(u), W * 0.97)
         zk = self.kemer(u) if self.camurluk else min(self.kemer(u), zt - 0.05)
         zk = max(zk, zb + 0.12)
@@ -110,13 +117,16 @@ class Govde:
             P.append((W * 0.97 - rb + math.sin(a) * rb, zb + rb - math.cos(a) * rb, "alt"))
         # yan (hafif karınlı)
         z0, z1 = zb + rb, zk
-        for k in range(n_yan):
-            t = k / (n_yan - 1)
+        # yan yüzey noktaları; omuz çizgisinin (kırım) tam yerine bir nokta eklenir, orada kenar keskin bırakılır
+        ts = [k / (n_yan - 1) for k in range(n_yan)]
+        if self.egim > 0 and 0.05 < self.kirisim < 0.95:
+            ts = sorted([t for t in ts if abs(t - self.kirisim) > 0.04] + [self.kirisim])
+        for t in ts:
             z = z0 + (z1 - z0) * t
             x = W * (0.97 + 0.03 * math.sin(min(1, t * 1.25) * math.pi / 2)) + self.sis * math.sin(t * math.pi)
             x -= max(0.0, t - self.kirisim) * self.egim   # omuz çizgisi: üstü içe yatık, belirgin kırım
             x += kb * math.sin(min(1.0, t * 1.4) * math.pi / 2)
-            P.append((x - (0.012 if t > 0.92 else 0), z, "yan"))
+            P.append((x - (0.012 if t > 0.92 else 0), z, "kirisim" if t == self.kirisim else "yan"))
         # omuz yuvarlaması
         W = W + kb
         Wg = W - rs * 0.9
@@ -182,6 +192,13 @@ class Govde:
                     elif sp.get("tavan_renk") and sp["on_cam"][1] > um > sp["arka_cam"][1]:
                         sinif = sp["tavan_renk"]
                 siniflar.append((f, sinif))
+        # omuz kırımı: boyunca keskin kenar (yansıma bu çizgide birden değişir, gerçek sac gövde hissi)
+        for jk in [j for j, e in enumerate(etk) if e == "kirisim"]:
+            for i in range(len(halkalar) - 1):
+                if 0.035 < us[i] < 0.965:
+                    kn = bm.edges.get([halkalar[i][jk], halkalar[i + 1][jk]])
+                    if kn:
+                        kn.smooth = False
         # uç kapakları
         for h, ters in ((halkalar[0], False), (halkalar[-1], True)):
             f = bm.faces.new(list(reversed(h)) if not ters else h)
@@ -599,7 +616,19 @@ def yuz_kur(ad, s, yz, g, detay, detay0):
                     sek = [(sg * a_, b_) for a_, b_ in sek]
                 # köşeye saran parçalar: ışın dışarıdan içeri ve geriye doğru gelir, köşe yüzeyini her zaman bulur
                 yon = (-sg * c.get("yan", 0.0) if tt else 0.0, -taraf, -c.get("dusey", 0.0))
-                o = yama(ad + "_y%d" % k, yz, (sg * c.get("x", 0.0) if tt else c.get("x", 0.0), taraf * L / 2, c["z"]), yon, c["e"],
+                merkez = (sg * c.get("x", 0.0) if tt else c.get("x", 0.0), taraf * L / 2, c["z"])
+                if c.get("m") == "far_ic" and c.get("bicim") == 2.0 and c.get("lod0"):
+                    # projektör: düz, koyu halka içinde parlak mercek (eski tek parça çıkıntılı "göz" yerine)
+                    e1, e2 = c["e"]
+                    for ek, (oran, malz, kal, kab, bic) in enumerate(((1.0, "siyah_parlak", 0.0125, 0.0004, 2.0),
+                                                                     (0.78, "far_ic", 0.0129, 0.0006, 2.0),
+                                                                     (0.42, "far", 0.0133, 0.0012, 2.0))):
+                        o = yama(ad + "_y%d_%d" % (k, ek), yz, merkez, yon, (e1 * oran, e2 * oran), malz, kalinlik=kal, kabarik=kab,
+                                 bicim=bic, nu=c.get("nu", 8), nv=c.get("nv", 6), kenar_malz=None)
+                        if o:
+                            hedef.append(o)
+                    continue
+                o = yama(ad + "_y%d" % k, yz, merkez, yon, c["e"],
                          c.get("m", "far_cam"), kalinlik=c.get("kal", 0.008), kabarik=c.get("kab", 0.003), bicim=c.get("bicim", 4.0),
                          nu=c.get("nu", 8), nv=c.get("nv", 6), kenar_malz=c.get("k"), sekil=sek)
                 if o:
@@ -884,9 +913,17 @@ def araba_kur(ad, s):
                 tk.location = (t * (w - s["teker_gen"] / 2 - 0.035), yy, zaks)
                 liste.append(tk)
 
+    # ortam gölgesi için engeller: yalnız gövde kabuğu, tekerler ve zemin (ince yamalar altlarını karartmasın)
+    ag0 = A.ao_agaci([g0] + tekerler)
+    ag1 = A.ao_agaci([g1] + sade1)
+    ag2 = A.ao_agaci([g2] + sade)
     G0 = A.birlestir([g0] + detay + detay0 + ic, "govde0")
     G1 = A.birlestir([g1] + detay + sade1, "govde1")
     G2 = A.birlestir([g2] + sade, "govde2")
+    for G, ag in ((G0, ag0), (G1, ag1), (G2, ag2)):
+        A.ao_hesapla(G, ag)
+    for tk in tekerler:
+        A.ao_hesapla(tk, A.ao_agaci([tk], zemin=False), yerel=True)
     for o in [g0, g1, g2] + detay + detay0 + ic + sade + sade1:
         A.sil(o)
     son = [son_hal3(G0, "govde0", cam_saydam=True), son_hal3(G1, "govde1"), son_hal3(G2, "govde2")]
@@ -927,7 +964,7 @@ def son_hal3(o, ad, cam_saydam=False, yumusak_aci=38.0):
     for e in bm.edges:
         if len(e.link_faces) == 2:
             a, b = e.link_faces
-            e.smooth = not (a.material_index != b.material_index or a.normal.angle(b.normal, 0) > math.radians(yumusak_aci))
+            e.smooth = e.smooth and not (a.material_index != b.material_index or a.normal.angle(b.normal, 0) > math.radians(yumusak_aci))
     for f in bm.faces:
         f.smooth = True
     me.materials.clear()

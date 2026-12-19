@@ -11,7 +11,10 @@ var toprak: StandardMaterial3D
 var kaldirim: StandardMaterial3D
 var golge: StandardMaterial3D
 var cizgi: StandardMaterial3D
-var cam: StandardMaterial3D
+var cam: ShaderMaterial
+var arac_parca: ShaderMaterial
+var yansima: Texture2D
+var yansima_bulanik: Texture2D
 var _boya_onbellek := {}
 
 
@@ -39,6 +42,14 @@ func _ready() -> void:
 	palet.metallic_specular = 0.5
 
 	boya_shader = load("res://shader/boya.gdshader")
+	yansima = load("res://tex/yansima.png")
+	yansima_bulanik = load("res://tex/yansima_bulanik.png")
+	# araç parçaları: palet dokusu + çevre yansıması + fırınlanmış gölgelenme
+	arac_parca = ShaderMaterial.new()
+	arac_parca.shader = load("res://shader/parca.gdshader")
+	arac_parca.set_shader_parameter("palet", palet.albedo_texture)
+	arac_parca.set_shader_parameter("palet_orm", palet.orm_texture)
+	_yansima_ver(arac_parca)
 
 	asfalt = _dokulu("res://tex/asfalt.png", 0.12, Color(0.78, 0.78, 0.8))
 	asfalt.roughness = 0.88
@@ -53,14 +64,10 @@ func _ready() -> void:
 	cizgi.albedo_color = Color(0.93, 0.92, 0.88)
 	cizgi.roughness = 0.75
 
-	# araç camı: koyu, yansıtıcı, yarı saydam (içerisi görünsün)
-	cam = StandardMaterial3D.new()
-	cam.albedo_color = Color(0.1, 0.13, 0.16, 0.5)
-	cam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cam.metallic = 0.85
-	cam.roughness = 0.06
-	cam.metallic_specular = 0.9
-	cam.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# araç camı: koyu, yarı saydam; yandan bakınca gökyüzünü yansıtır
+	cam = ShaderMaterial.new()
+	cam.shader = load("res://shader/cam.gdshader")
+	_yansima_ver(cam)
 
 	golge = StandardMaterial3D.new()
 	golge.albedo_texture = _golge_dokusu()
@@ -69,6 +76,11 @@ func _ready() -> void:
 	golge.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	golge.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	golge.render_priority = -1
+
+
+func _yansima_ver(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("yansima", yansima)
+	m.set_shader_parameter("yansima_bulanik", yansima_bulanik)
 
 
 func _dokulu(yol: String, olcek: float, renk: Color) -> StandardMaterial3D:
@@ -108,6 +120,7 @@ func boya(renk: Color, kir := 0.0, pas := 0.0, parlaklik := 0.8) -> ShaderMateri
 	m.set_shader_parameter("pas", pas)
 	m.set_shader_parameter("parlaklik", parlaklik)
 	m.set_shader_parameter("gurultu", gurultu)
+	_yansima_ver(m)
 	_boya_onbellek[anahtar] = m
 	return m
 

@@ -14,6 +14,7 @@ import sys
 
 import bpy  # noqa: I001  (bpy önce yüklenmeli)
 import bmesh
+import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
@@ -1023,6 +1024,65 @@ def pikap_kur(ad, s):
     return disari_aktar_arac(ad, son)
 
 
+def ao_agaci(nesneler, zemin=True):
+    """Ortam gölgesi ışınları için BVH ağacı (dünya koordinatında)."""
+    bpy.context.view_layer.update()
+    vs, ps = [], []
+    for o in nesneler:
+        me = o.data
+        mw = o.matrix_world
+        n0 = len(vs)
+        vs.extend([mw @ v.co for v in me.vertices])
+        ps.extend([[n0 + i for i in p.vertices] for p in me.polygons])
+    if zemin:
+        n0 = len(vs)
+        vs.extend([Vector((-8, -8, 0)), Vector((8, -8, 0)), Vector((8, 8, 0)), Vector((-8, 8, 0))])
+        ps.append([n0, n0 + 1, n0 + 2, n0 + 3])
+    return BVHTree.FromPolygons(vs, ps, all_triangles=False)
+
+
+def ao_hesapla(o, agac, mesafe=0.42, n=56, yerel=False, ofset=0.003):
+    """Köşe başına ortam gölgesi: yarım küreye kosinüs ağırlıklı ışınlar. Sonuç 'Color' köşe rengine yazılır
+    (0 tam kapalı, 1 açık). Oyunda boya ve parça malzemesi bunu çarpan olarak kullanır."""
+    bpy.context.view_layer.update()
+    me = o.data
+    mw = o.matrix_world
+    mn = mw.to_3x3().inverted_safe().transposed()
+    rng = np.random.default_rng(3)
+    # sabit bir yön kümesi (Fibonacci küre üst yarısı, kosinüs ağırlıklı)
+    i = np.arange(n) + 0.5
+    r = np.sqrt(i / n)
+    th = i * math.pi * (3 - math.sqrt(5))
+    yerel_yon = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - r * r)], 1)
+    sonuc = np.ones(len(me.vertices))
+    for vi, v in enumerate(me.vertices):
+        p = mw @ v.co
+        nn = (mn @ v.normal).normalized()
+        if nn.length < 0.5:
+            continue
+        # normal etrafında döndürülmüş taban
+        a = Vector((1, 0, 0)) if abs(nn.x) < 0.9 else Vector((0, 1, 0))
+        t1 = nn.cross(a).normalized()
+        t2 = nn.cross(t1)
+        don = rng.random() * 2 * math.pi
+        c, s_ = math.cos(don), math.sin(don)
+        b1 = t1 * c + t2 * s_
+        b2 = -t1 * s_ + t2 * c
+        bas = p + nn * ofset
+        isabet = 0.0
+        for dx, dy, dz in yerel_yon:
+            d = b1 * dx + b2 * dy + nn * dz
+            h = agac.ray_cast(bas, d, mesafe)
+            if h[0] is not None:
+                isabet += 1.0 - (h[3] / mesafe) ** 2 * 0.6
+        sonuc[vi] = 1.0 - isabet / n
+    ca = me.color_attributes.get("Color") or me.color_attributes.new("Color", "BYTE_COLOR", "POINT")
+    renk = np.repeat(np.clip(sonuc, 0, 1), 4).reshape(-1, 4)
+    renk[:, 3] = 1.0
+    ca.data.foreach_set("color", renk.astype(np.float32).ravel())
+    me.color_attributes.active_color = ca
+
+
 def disari_aktar_arac(ad, son):
     kok = bpy.data.objects.new(ad, None)
     bpy.context.scene.collection.objects.link(kok)
@@ -1031,6 +1091,13 @@ def disari_aktar_arac(ad, son):
         o.data.update()
     ucgen = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in son}
     print(ad, "üçgen:", ucgen)
+    # araba.py araçları gölgeyi kendisi (yalnız kabuktan) hesaplar; diğerlerinde bütün gövde engeldir,
+    # ışınlar yüzeyin 1.5 cm üstünden başlar ki üstteki ince parçalar (far, şerit) alttakini karartmasın
+    govdeler = [o for o in son if o.type == "MESH" and not o.data.color_attributes.get("Color")]
+    tek = [o for o in son if o.name.startswith("teker")]
+    for o in govdeler:
+        engel = [o] + ([t for t in tek] if o.name == "govde0" else [])
+        ao_hesapla(o, ao_agaci(engel, zemin=not o.name.startswith("teker")), ofset=0.015)
     os.makedirs(CIKTI, exist_ok=True)
     yol = os.path.join(CIKTI, f"arac_{ad}.glb")
     for o in bpy.data.objects:
@@ -1041,7 +1108,7 @@ def disari_aktar_arac(ad, son):
         o.hide_set(False)
     bpy.ops.export_scene.gltf(filepath=yol, export_format="GLB", use_selection=True, export_apply=True, export_yup=True,
                               export_materials="EXPORT", export_normals=True, export_texcoords=True,
-                              export_animations=False, export_extras=False)
+                              export_vertex_color="ACTIVE", export_animations=False, export_extras=False)
     return yol
 
 

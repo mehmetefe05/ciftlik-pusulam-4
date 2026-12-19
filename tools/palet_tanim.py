@@ -19,7 +19,7 @@ RENKLER = [
     ("siyah", "16171a", 0.62, 0.0),
     ("siyah_parlak", "0c0d0f", 0.2, 0.2),
     ("far", "eef3f7", 0.08, 0.4),
-    ("far_ic", "9aa6b1", 0.15, 0.9),
+    ("far_ic", "c4ccd4", 0.1, 1.0),
     ("stop", "b0151a", 0.15, 0.1),
     ("stop_koyu", "5c0a0d", 0.2, 0.1),
     ("sinyal", "e88a1a", 0.2, 0.1),
@@ -99,7 +99,7 @@ RENKLER = [
     ("bayrak_kirmizi", "e5483b", 0.7, 0.0),
     ("far_cam", "2a333d", 0.04, 0.85),
     ("krom_koyu", "7a8088", 0.18, 1.0),
-    ("far_lens", "c3ccd5", 0.05, 0.75),
+    ("far_lens", "8a949e", 0.04, 0.95),
 ]
 
 SIRA = {ad: i for i, (ad, *_rest) in enumerate(RENKLER)}

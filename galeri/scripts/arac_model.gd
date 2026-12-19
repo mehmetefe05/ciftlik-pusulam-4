@@ -44,7 +44,7 @@ func _hazirla(n: Node) -> void:
 		for i in me.get_surface_count():
 			var m := me.surface_get_material(i)
 			var mad := m.resource_name if m else ""
-			var yeni: Material = Malzeme.palet
+			var yeni: Material = Malzeme.arac_parca
 			if mad.begins_with("Boya"):
 				yeni = _boya
 			elif mad.begins_with("Cam"):
