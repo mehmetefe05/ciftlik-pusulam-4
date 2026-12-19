@@ -1,0 +1,31 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+CIZIM 01_surus_ana_cadde çağrı=94 üçgen=107601
+EKRAN 01_surus_ana_cadde
+CIZIM 02_galeri_onu çağrı=91 üçgen=106454
+EKRAN 02_galeri_onu
+CIZIM 03_galeri_saha çağrı=77 üçgen=96559
+EKRAN 03_galeri_saha
+CIZIM 04_galeri_giris çağrı=68 üçgen=90200
+EKRAN 04_galeri_giris
+CIZIM 05_galeri_ofis çağrı=85 üçgen=134749
+EKRAN 05_galeri_ofis
+CIZIM 06_meydan çağrı=102 üçgen=166008
+EKRAN 06_meydan
+CIZIM 07_oto_pazari çağrı=159 üçgen=129369
+EKRAN 07_oto_pazari
+CIZIM 08_villa_yolu_aksam çağrı=67 üçgen=77134
+EKRAN 08_villa_yolu_aksam
+CIZIM 09_direksiyon_kontrolu çağrı=92 üçgen=107346
+EKRAN 09_direksiyon_kontrolu
+CIZIM 10_ayarlar çağrı=125 üçgen=135169
+EKRAN 10_ayarlar
+CIZIM 11_dusuk_kalite çağrı=73 üçgen=56462
+EKRAN 11_dusuk_kalite
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)
