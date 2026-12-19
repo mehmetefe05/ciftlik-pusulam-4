@@ -187,10 +187,29 @@ func _masaya_gec() -> void:
 	oyun.ozel_gorunum(v["p"], v["b"], v["fov"], true)
 
 
+const KADIN_MODELLER := ["fatma", "ayse", "zeynep", "nine", "selin", "derya"]
+const KADIN_ISIMLER := ["Ayşe", "Fatma", "Zeynep", "Emine", "Hatice", "Elif", "Selin", "Merve", "Sevgi", "Gül"]
+var _secilen_model := ""
+
+
+## Görüşmedeki kişiyi seçer: karakter modeli ve ona uyan (kadın/erkek) isim.
+func _kisi_sec() -> String:
+	_secilen_model = Kisi.MODELLER[rng.randi_range(0, Kisi.MODELLER.size() - 1)]
+	var kadin := KADIN_MODELLER.has(_secilen_model)
+	var uygun: Array = []
+	for i: String in AracVeri.ISIMLER:
+		if KADIN_ISIMLER.has(i) == kadin:
+			uygun.append(i)
+	return uygun[rng.randi_range(0, uygun.size() - 1)]
+
+
 func _kisi_yap() -> Kisi:
 	if is_instance_valid(_kisi):
 		_kisi.queue_free()
-	_kisi = Kisi.yap(Kisi.MODELLER[rng.randi_range(0, Kisi.MODELLER.size() - 1)], rng)
+	if _secilen_model == "":
+		_kisi_sec()
+	_kisi = Kisi.yap(_secilen_model, rng)
+	_secilen_model = ""
 	oyun.add_child(_kisi)
 	return _kisi
 
@@ -348,7 +367,7 @@ func satici_gorusmesi(zorla: Dictionary = {}) -> void:
 		return
 	_gorusme_basla()
 	var tip: Dictionary = zorla.get("tip", AracVeri.SATICILAR[rng.randi_range(0, AracVeri.SATICILAR.size() - 1)])
-	var isim: String = AracVeri.ISIMLER[rng.randi_range(0, AracVeri.ISIMLER.size() - 1)]
+	var isim := _kisi_sec()
 	var a: Dictionary = zorla.get("arac", AracVeri.uret(rng, maxi(oyun.para, 3000), tip))
 	var gercek := AracVeri.deger(a)
 	var iste := AracVeri.yuvarla(gercek * rng.randf_range(tip["iste"][0], tip["iste"][1]), 100)
@@ -500,7 +519,7 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 	_gorusme_basla()
 	son_sonuc = ""
 	var tip: Dictionary = zorla.get("tip", AracVeri.tip_sec(rng, AracVeri.ALICILAR))
-	var isim: String = AracVeri.ISIMLER[rng.randi_range(0, AracVeri.ISIMLER.size() - 1)]
+	var isim := _kisi_sec()
 	# en cazip aracı seç
 	var a: Dictionary = araclar[0]
 	var en_iyi := -1.0
