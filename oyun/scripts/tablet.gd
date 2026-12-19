@@ -330,6 +330,8 @@ func _ver(hizli: bool) -> void:
 # ---------- geliştirme
 func _durum(k: String) -> String:
 	var g: Dictionary = Veri.GELISTIRME[k]
+	if Durum.gun_kilidi and Durum.gun < int(g.get("gun", 0)) and Durum.mekan != "market":
+		return "%d. günde açılır" % int(g["gun"])
 	if g.has("sart"):
 		var sa: String = g["sart"]
 		if Veri.PERSONEL.has(sa) and not Durum.personel.has(sa):
@@ -387,7 +389,7 @@ func _urunler() -> void:
 	_ic.add_child(HSeparator.new())
 	_ic.add_child(Arayuz.yazi("%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir." % Durum.urunler.size(), 24, Arayuz.GRI.darkened(.3), 600))
 	var g := _izgara()
-	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u) and (Dukkan.market() or Veri.URUN[u].get("mekan", "") != "market"))
+	var l := Veri.URUN.keys().filter(func(u: String) -> bool: return not Durum.urunler.has(u) and not Veri.URUN[u].get("ozel", false) and (Dukkan.market() or Veri.URUN[u].get("mekan", "") != "market"))
 	l.sort_custom(func(a: String, b: String) -> bool: return (0 if Durum.bos_goz(a) >= 0 else 10000000) + int(Veri.URUN[a]["lisans"]) < (0 if Durum.bos_goz(b) >= 0 else 10000000) + int(Veri.URUN[b]["lisans"]))
 	for u: String in l:
 		var v: Dictionary = Veri.URUN[u]
@@ -792,10 +794,13 @@ func _personel() -> void:
 			continue
 		var s := Durum.seviye(k)
 		var sart: String = v["sart"]
-		var tamam := Durum.sart_tamam(sart)
+		var gun_kilit := Durum.gun_kilidi and Durum.gun < int(v.get("gun", 0)) and Durum.mekan != "market" and s == 0
+		var tamam := Durum.sart_tamam(sart) and not gun_kilit
 		var sad: String = Veri.GELISTIRME[sart]["ad"] if Veri.GELISTIRME.has(sart) else Veri.PERSONEL[sart]["ad"]
 		var t := str(v["is"]) + "\nGünlük maaş %s" % Veri.tl(main.maas(k, maxi(1, s)))
-		if not tamam:
+		if gun_kilit:
+			t += " · %d. günde açılır" % int(v["gun"])
+		elif not tamam:
 			t += " · Önce: " + sad
 		elif s > 0:
 			t += " · Seviye %d / %d" % [s, Veri.MAX_SEVIYE]

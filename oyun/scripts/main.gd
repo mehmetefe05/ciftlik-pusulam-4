@@ -198,6 +198,8 @@ func _tasin_diz(ad: Dictionary) -> void:
 
 
 func sabah() -> void:
+	# gazeteci her sabah stanta taze gazete bırakır; satılmayan iade edilir
+	Durum.olay["gazete"] = 8 if Durum.gun < 10 else 12
 	if Durum.olay.has("market") and Durum.mekan == "bakkal":
 		markete_tasin()
 		return
@@ -901,7 +903,7 @@ func _ipucu() -> void:
 		elif kasa.hal == "okut":
 			if kasa.kalan() > 0:
 				if not g.has("okut") and kasa.tut.is_empty():
-					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır."
+					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır." if Durum.var_mi("barkod") or Durum.mekan == "market" else "Ürünü kırmızı ışıktan geçir, etiketteki fiyatı tuşlarla yaz."
 					for e in kasa.esya:
 						if not e["okundu"]:
 							a = (e["n"] as Node3D).global_position + Vector3(0, .12, 0)
@@ -983,6 +985,8 @@ func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
 	m.kartla = zorla.get("kart", rng.randf() < float(t["kart"]) * .85)
 	m.telefonla = zorla.get("telefon", m.kartla and t["model"] in ["mert", "selin", "derya", "burak", "kemal", "ayse"] and rng.randf() < .5)
 	m.poset_ister = zorla.get("poset", rng.randf() < float(t["poset"]) * (.35 if Durum.gun < 3 else 1.0))
+	m.set_meta("dogal", zorla.is_empty() or zorla.has("gazete"))
+	m.set_meta("gazete", zorla.get("gazete", false))
 	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and Durum.mekan != "market" and rng.randf() < float(t["defter"]) * .55)
 	m.soluk(dukkan.gorunum in Dukkan.raflar())
 	musteriler.append(m)
@@ -1030,6 +1034,10 @@ func siraya_gir(m: Musteri) -> void:
 			Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) - 1
 			dukkan.yuva_say(i)
 			m.sepet.append(u)
+	# gazete standı: sabah gelen gazeteden kapıdan geçerken bir tane alır (bakkalda)
+	if Durum.mekan == "bakkal" and m.get_meta("dogal", false) and not m.tip.get("cocuk", false) and int(Durum.olay.get("gazete", 0)) > 0 and (rng.randf() < .28 or m.get_meta("gazete", false)):
+		Durum.olay["gazete"] = int(Durum.olay["gazete"]) - 1
+		m.sepet.append("gazete")
 	# birden çok kasa varsa en kısa sıraya geçer
 	var en: OtoKasa = null
 	var eb := sira.size() + (1 if kasadaki else 0)
@@ -1079,7 +1087,13 @@ func _sira_isle(delta: float) -> void:
 
 
 func m_sure(m: Musteri) -> float:
-	return m.sabir_sure * 1.6
+	# elle fiyat yazmak ve para üstünü kafadan hesaplamak zaman alır: müşteri daha sabırlı
+	var c := 1.6
+	if not (Durum.var_mi("barkod") or Durum.mekan == "market"):
+		c *= 1.6
+	if not Durum.var_mi("ustu"):
+		c *= 1.15
+	return m.sabir_sure * c
 
 
 func musteri_kacti(m: Musteri, soz: String = "", _bos: bool = false) -> void:

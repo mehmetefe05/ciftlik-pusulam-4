@@ -160,6 +160,18 @@ func _torba_yer() -> void:
 	if arabali:
 		_torba_n.position = Vector3(0, .82, .05)
 		_araba_n.add_child(_torba_n)
+	elif _isk and _kem.has("onkol_R") and is_inside_tree():
+		# poşet ön kol kemiğine bağlı: el nereye giderse poşet de oraya
+		var ba := _isk.get_node_or_null("torba_el") as BoneAttachment3D
+		if ba == null:
+			ba = BoneAttachment3D.new()
+			ba.name = "torba_el"
+			_isk.add_child(ba)
+			ba.bone_name = "onkol_R"
+		var hedef := _isk.global_transform.affine_inverse() * global_transform * Transform3D(Basis.IDENTITY, Vector3(.24, .62, .02))
+		var tr := _isk.get_bone_global_rest(_kem["onkol_R"]).affine_inverse() * hedef
+		_torba_n.transform = tr
+		ba.add_child(_torba_n)
 	else:
 		_torba_n.position = Vector3(.24, .62, .02)
 		add_child(_torba_n)
@@ -525,7 +537,7 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	_don("govde", Vector3(nefes + (.10 if kizgin else 0.0), s * .10, 0))
 	_don("kafa", Vector3(-nefes + (.12 if _tasi > .5 and hal == "gez" else 0.0), -s * .08 + sin(sure * .7) * .12 * (1 - _yuru), sin(sure * 1.1) * .03))
 	var kol := s * .5 * (1 - _tasi)
-	var torba_el := _torba_n != null and _torba_n.get_parent() == self
+	var torba_el := _torba_n != null and _torba_n.get_parent() != null and _torba_n.get_parent() != _araba_n
 	var t := _tasi
 	_don("kol_L", Vector3(kol - .55 * t, 0, -.02 - .10 * t))
 	_don("onkol_L", Vector3(-.18 * (1 - t) - 1.0 * t, 0, -.25 * t))

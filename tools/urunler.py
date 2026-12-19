@@ -89,6 +89,7 @@ U = {
  "soda":    dict(tip="loft",  b=(.07,.18,.07), c1="#9fd4f2", c2="#ffffff", marka="Dağpınar", ad="MADEN SUYU", alt="200 ml", res="dag", prof="sise", bant=(.22,.62), kap="#c81e1e", gov="#bfe6f6", l1="#0c5aa6", l2="#ffffff"),
  "labne":   dict(tip="loft",  b=(.14,.09,.14), c1="#ffffff", c2="#ffffff", marka="Yeşil Mera", ad="LABNE", alt="Krem peynir · 400 g", res="peynir", prof="kutukap", bant=(.06,.78), kap="#2a7fd0", gov="#fdfdfb", l1="#2a7fd0", l2="#e3f1ff"),
  "kakaolusut":dict(tip="karton",b=(.08,.16,.05),c1="#7a3b12", c2="#ffffff", marka="Yeşil Mera", ad="KAKAOLU SÜT", alt="200 ml", res="inek"),
+ "gazete":  dict(tip="kutu",  b=(.30,.38,.02), c1="#f4f1ea", c2="#1d1d24", marka="Mahalle", ad="POSTASI", alt="Günlük gazete · 15 TL", res="kalem"),
  "ekmek":   dict(tip="ekmek", b=(.36,.13,.16)),
  "simit":   dict(tip="simit", b=(.24,.05,.24)),
 }

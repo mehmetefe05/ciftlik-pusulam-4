@@ -166,6 +166,12 @@ func okut_hepsi() -> void:
 					await kaydir(p, ekr(Kasa.TERAZI + Vector3(0, .1, 0)), 9)
 				else:
 					await kaydir(p, p + Vector2(ekr(Vector3(.7, 1, 0)).x - p.x, 0), 7)
+				# barkod okuyucu yoksa fiyat tuşlarla yazılır
+				if not ks.elle.is_empty() and not main.olay.elektrik_yok():
+					await bekle(.2)
+					for ch: String in Veri.tl(Durum.satis(e["u"])).trim_suffix(" TL").replace(".", ""):
+						await dugme(bul("elle_" + ({",": "virgul"}.get(ch, ch) as String)))
+					await dugme(bul("elle_gir"))
 				break
 		await bekle(.42)
 
@@ -428,9 +434,9 @@ func test() -> void:
 	print("SELFTEST başladı")
 	Engine.time_scale = 2.0
 	for u: String in Veri.URUN:
-		if Veri.kapasite(u) < 3:
+		if Veri.kapasite(u) < 3 and not Veri.URUN[u].get("ozel", false):
 			ol(false, "%s kapasite %d" % [u, Veri.kapasite(u)])
-	ol(Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market").size() == Veri.goz(), "her ürüne bir göz")
+	ol(Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market" and not Veri.URUN[u].get("ozel", false)).size() == Veri.goz(), "her ürüne bir göz")
 	ol(Veri.tl(123450) == "1.234,50 TL" and Veri.tl(-5000) == "-50 TL", "para yazımı")
 	var gm := {}
 	for i in 60:
@@ -485,7 +491,14 @@ func test() -> void:
 	main.plan = []
 	# nakit, gösterge kapalıyken
 	ol(await kasaya_gelsin(["makarna", "cay"], {"poset": true}), "müşteri kasaya geldi")
+	await kare(3)
+	ol(main.kasa.poset_uyari.visible, "poşet isteyen müşteri gelince poşet uyarısı çıktı")
+	ol(not Durum.var_mi("barkod") and main.tablet._durum("barkod") == "3. günde açılır", "barkod okuyucu 3. günde açılır")
 	await musteriyi_bitir(true)
+	ol(Durum.gorulen.has("okut"), "barkod okuyucusuz: fiyatlar elle yazıldı")
+	# ilk müşteriden sonra okuyucu verilir (testi hızlandırmak için) ve gün kilitleri kalkar
+	Durum.gel["barkod"] = true
+	Durum.gun_kilidi = false
 	ol(main.arayuz.n_l["u"].text == "Sen hesapla" or main.kasa.ustu == 0, "para üstü göstergesi baştan kapalı")
 	# kartı olan ama POS yok
 	await kasaya_gelsin(["seker"], {"kart": true})
@@ -536,6 +549,11 @@ func test() -> void:
 	for q in 3:
 		await kasaya_gelsin(["ekmek"], {"kart": true, "telefon": q == 0})
 		await musteriyi_bitir()
+	# gazete standından alan müşteri
+	Durum.olay["gazete"] = 3
+	await kasaya_gelsin(["cay"], {"gazete": true})
+	ol(main.kasa.esya.any(func(e: Dictionary) -> bool: return e["u"] == "gazete") and int(Durum.olay["gazete"]) == 2, "müşteri standdan gazete aldı")
+	await musteriyi_bitir()
 	# fazla para üstü
 	await kasaya_gelsin(["cay"])
 	await okut_hepsi()
@@ -616,7 +634,7 @@ func test() -> void:
 	for u: String in Veri.URUN:
 		if not Durum.urunler.has(u) and await tdugme("urun_" + u):
 			n += 1
-	ol(Durum.urunler.size() == Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market").size() - 7, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
+	ol(Durum.urunler.size() == Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market" and not Veri.URUN[u].get("ozel", false)).size() - 7, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
 	await tab("gorev")
 	var gs := 0
 	while await tdugme("odul"):

@@ -47,6 +47,9 @@ var _on := Vector2.ZERO
 var _bas := Vector2.ZERO
 var cekmece: Node3D
 var cek_acik := false
+var posetlik_n: Node3D
+var poset_uyari: Label3D
+var _uyari_t := 0.0
 var _oto_ok := 1.0          # kapalıyken de görünür: tezgâhta çekmece yüzü durur
 var tabak: Node3D
 var ekran_vp: SubViewport
@@ -123,6 +126,22 @@ func kur(mn: Node) -> void:
 	pl.position = POSETLIK
 	pl.scale = Vector3.ONE * 1.35
 	add_child(pl)
+	posetlik_n = pl
+	# poşet isteyen müşteri gelince poşetliğin üstünde hemen beliren uyarı
+	poset_uyari = Label3D.new()
+	poset_uyari.text = "POŞET!"
+	poset_uyari.font = Arayuz.font(900)
+	poset_uyari.font_size = 72
+	poset_uyari.pixel_size = .0016
+	poset_uyari.modulate = Color("ffe27a")
+	poset_uyari.outline_modulate = Color("b3261e")
+	poset_uyari.outline_size = 22
+	poset_uyari.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	poset_uyari.no_depth_test = true
+	poset_uyari.shaded = false
+	poset_uyari.position = POSETLIK + Vector3(0, .30, 0)
+	poset_uyari.visible = false
+	add_child(poset_uyari)
 	var im := StandardMaterial3D.new()
 	im.albedo_texture = load("res://tex/ik_poset.png")
 	im.albedo_color = Color("c62a1f")
@@ -328,6 +347,16 @@ func _process(delta: float) -> void:
 			_torbaya(e)
 	if _bantli != Durum.var_mi("okuyucu"):
 		_bant_ayarla()
+	# poşet uyarısı: kasiyer yokken, poşet isteyen müşteri için poşet verilene kadar zıplar
+	var uy: bool = m != null and hal in ["okut", "nakit", "kart", "defter"] and m.poset_ister and not poset and not main.kasiyer_aktif()
+	if uy != poset_uyari.visible:
+		poset_uyari.visible = uy
+		posetlik_n.scale = Vector3.ONE * 1.35
+	if uy:
+		_uyari_t += delta
+		var z := absf(sin(_uyari_t * 6.0))
+		poset_uyari.position = POSETLIK + Vector3(0, .28 + .05 * z, 0)
+		posetlik_n.scale = Vector3.ONE * (1.35 + .12 * z)
 	if _bant_hiz > 0.0 and _bantli:
 		bant.uv1_offset.x -= delta * _bant_hiz
 		_bant_hiz = maxf(0, _bant_hiz - delta * 1.6)
@@ -787,15 +816,17 @@ func _kart_topla() -> void:
 func _tara(e: Dictionary) -> void:
 	if e["okundu"]:
 		return
-	if not main.olay.elektrik_yok() or Gorsel.kg(e["u"]):
+	var barkodlu := Durum.var_mi("barkod") or Durum.mekan == "market"
+	if (not main.olay.elektrik_yok() and barkodlu) or Gorsel.kg(e["u"]):
 		if elle.is_empty():
 			_okut(e)
 		return
 	if not elle.is_empty():
 		return
 	elle = e
-	Ses.cal("hata", 1.3)
-	main.arayuz.elle_ac(e["u"], Durum.satis(e["u"]))
+	if main.olay.elektrik_yok():
+		Ses.cal("hata", 1.3)
+	main.arayuz.elle_ac(e["u"], Durum.satis(e["u"]), not barkodlu and not main.olay.elektrik_yok())
 
 
 ## Tuş takımından gelen fiyat (kuruş)

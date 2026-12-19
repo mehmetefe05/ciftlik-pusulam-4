@@ -62,10 +62,11 @@ def oda(Z0):
     kutu(-2.05,2.05,0,.88,-.48,.50,'fayans',0); kutu(-2.12,2.12,.87,.93,-.56,.62,'mermer',.015); kutu(-2.05,2.05,0,.10,.50,.515,'ahsap_koyu',0)
     kutu(-2.04,-1.12,.12,.84,.50,.53,'ahsap'); kutu(1.12,2.04,.12,.84,.50,.53,'ahsap'); kutu(-1.10,1.10,.12,.60,.50,.53,'ahsap')
     kutu(-1.97,-.36,.925,.955,-.38,.34,'metal'); kutu(-.28,.28,.925,.950,-.38,.34,'metal'); kutu(.40,1.16,.925,.94,-.38,.34,'metal')
-    for cx,cz,ic in((-3.15,z+.55,'patates'),(-2.45,z+.50,'sogan')):
-        kure(cx,.24,cz,.29,'cuval',1,1.0,.95,18); sil(cx,.36,.56,cz,.25,.27,'cuval')
+    # satılık sanılmasın: patates/soğan çuvalları yerine saksı çiçekleri
+    for cx,cz in((-3.15,z+.55),(-2.45,z+.50)):
+        sil(cx,0,.34,cz,.15,.15,'toprak',18); sil(cx,.31,.37,cz,.18,.18,'toprak',18)
         import random; random.seed(int(cx*10))
-        for i in range(16): a=random.random()*6.28; r=random.random()**.5*.20; kure(cx+r*math.cos(a),.555+random.random()*.05-r*.1,cz+r*math.sin(a),.062,ic,1.15,.85,1,8)
+        for i in range(14): a=random.random()*6.28; r=random.random()**.5*.17; kure(cx+r*math.cos(a),.50+random.random()*.42,cz+r*math.sin(a),.10,'bitki',1.1,.9,1,8)
     kutu(.35,1.05,0,.05,z+.25,z+.6,'koyu')
     for s in(.37,1.03): kutu(s-.012,s+.012,0,1.0,z+.28,z+.31,'koyu'); kutu(s-.012,s+.012,0,.5,z+.55,z+.58,'koyu')
     for y,zz in((.30,z+.5),(.62,z+.38)): kutu(.38,1.02,y-.015,y,zz-.10,zz+.10,'koyu')

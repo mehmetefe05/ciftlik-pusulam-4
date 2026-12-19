@@ -544,7 +544,8 @@ func _elle() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	ellep.add_child(v)
-	v.add_child(yazi("Barkod okumuyor!", 30, KIRMIZI, 900))
+	elle_b = yazi("Barkod okumuyor!", 30, KIRMIZI, 900)
+	v.add_child(elle_b)
 	elle_u = yazi("", 24, KOYU, 700)
 	elle_u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	elle_u.custom_minimum_size.x = 340
@@ -572,7 +573,11 @@ func _elle() -> void:
 	v.add_child(gb)
 
 
-func elle_ac(u: String, f: int) -> void:
+var elle_b: Label
+
+
+func elle_ac(u: String, f: int, okuyucusuz: bool = false) -> void:
+	elle_b.text = "Fiyatı kasaya yaz" if okuyucusuz else "Barkod okumuyor!"
 	elle_u.text = "%s\nEtiket: %s" % [Veri.URUN[u]["ad"], Veri.tl(f)]
 	elle_temizle()
 	ellep.visible = true

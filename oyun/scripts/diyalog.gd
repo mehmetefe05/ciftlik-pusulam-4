@@ -137,7 +137,7 @@ static func selam(m: Musteri, h: float) -> String:
 	if r < .58:
 		var eksik := []
 		for u: String in Veri.URUN:
-			if Veri.URUN[u].get("mekan", "") == "market" and Durum.mekan != "market":
+			if (Veri.URUN[u].get("mekan", "") == "market" and Durum.mekan != "market") or Veri.URUN[u].get("ozel", false):
 				continue
 			if not Durum.urunler.has(u) and (Durum.bos_goz(u) >= 0 or r < .5):
 				eksik.append(u)

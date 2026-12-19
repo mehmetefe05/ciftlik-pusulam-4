@@ -61,6 +61,7 @@ const URUN := {
 	"kasar": {"ad": "Kaşar", "alis": 9800, "satis": 18500, "yer": "dolap", "b": Vector3(0.18, 0.07, 0.12), "w": 7, "lisans": 40000, "mekan": "market"},
 	"salam": {"ad": "Salam", "alis": 4600, "satis": 8700, "yer": "dolap", "b": Vector3(0.2, 0.05, 0.13), "w": 6, "lisans": 32000, "mekan": "market"},
 	"sosis": {"ad": "Sosis", "alis": 5200, "satis": 9800, "yer": "dolap", "b": Vector3(0.22, 0.06, 0.1), "w": 6, "lisans": 32000, "mekan": "market"},
+	"gazete": {"ad": "Gazete", "alis": 1000, "satis": 1500, "yer": "gazete", "b": Vector3(.30, .38, .02), "w": 0, "lisans": 0, "ozel": true},
 	"meyveyogurt": {"ad": "Meyveli yoğurt", "alis": 3000, "satis": 5650, "yer": "dolap", "b": Vector3(0.09, 0.09, 0.09), "w": 7, "lisans": 26000, "mekan": "market"},
 	"bulgur": {"ad": "Bulgur", "alis": 3800, "satis": 6200, "yer": "raf", "b": Vector3(0.21, 0.29, 0.1), "w": 6, "lisans": 25000, "mekan": "market"},
 	"nohut": {"ad": "Nohut", "alis": 5200, "satis": 8500, "yer": "raf", "b": Vector3(0.21, 0.29, 0.1), "w": 5, "lisans": 25000, "mekan": "market"},
@@ -198,18 +199,19 @@ static func goz() -> int:
 	return _bc.size()
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
 const GELISTIRME := {
-	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 20000, "ik": "para"},
+	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 20000, "ik": "para", "gun": 4},
 	"dolap1": {"ad": "Buzdolabı", "acik": "6 gözlü soğuk dolap. Süt, gazoz, ayran satabilirsin.", "fiyat": 20000, "ik": "dolap"},
 	"cicek": {"ad": "Çiçek ve afişler", "acik": "Dükkân şenlenir, biraz daha müşteri gelir.", "fiyat": 10000, "ik": "yukselt"},
 	"boya": {"ad": "Duvarları boyat", "acik": "Dökülen sıvalar gider, müşteri artar.", "fiyat": 20000, "ik": "yukselt"},
-	"pos": {"ad": "POS cihazı", "acik": "Kartlı müşteriler de gelmeye başlar.", "fiyat": 30000, "ik": "kasa"},
+	"pos": {"ad": "POS cihazı", "acik": "Kartlı müşteriler de gelmeye başlar.", "fiyat": 30000, "ik": "kasa", "gun": 5},
 	"raf2": {"ad": "İkinci raf", "acik": "6 yeni göz, 6 yeni ürün çeşidi için yer.", "fiyat": 40000, "ik": "raf"},
 	"isik": {"ad": "Yeni lambalar", "acik": "Loş dükkân aydınlanır, müşteri artar.", "fiyat": 25000, "ik": "yukselt"},
 	"zemin": {"ad": "Karo zemin", "acik": "Çatlak beton yerine kareli karo.", "fiyat": 35000, "ik": "yukselt"},
 	"temassiz": {"ad": "Temassız ödeme", "acik": "Kartı yaklaştırman yeter, telefonla da ödenir.", "fiyat": 50000, "ik": "kasa", "sart": "pos"},
-	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Tezgâha kayan bant ve okuyucu: ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 90000, "ik": "kasa"},
-	"otookuyucu": {"ad": "Otomatik etiket okuyucu", "acik": "Banttaki ürünleri sen dokunmadan sırayla okutur; sen poşet ve paraya bakarsın.", "fiyat": 120000, "ik": "kasa", "sart": "okuyucu"},
-	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 40000, "ik": "urun"},
+	"barkod": {"ad": "Barkod okuyucu", "acik": "Ürünü kırmızı ışıktan geçirince fiyat kendiliğinden okunur; elle yazmaktan kurtulursun.", "fiyat": 25000, "ik": "kasa", "gun": 3},
+	"okuyucu": {"ad": "Akıllı okuyucu", "acik": "Tezgâha kayan bant ve okuyucu: ürünü kaydırmana gerek yok, dokununca okunur.", "fiyat": 90000, "ik": "kasa", "gun": 9, "sart": "barkod"},
+	"otookuyucu": {"ad": "Otomatik etiket okuyucu", "acik": "Banttaki ürünleri sen dokunmadan sırayla okutur; sen poşet ve paraya bakarsın.", "fiyat": 120000, "ik": "kasa", "sart": "okuyucu", "gun": 12},
+	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 40000, "ik": "urun", "gun": 2},
 	"manav2": {"ad": "Manav genişletme", "acik": "Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.", "fiyat": 150000, "ik": "urun", "sart": "manav"},
 	"araba": {"ad": "Market arabası", "acik": "Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.", "fiyat": 70000, "ik": "kamyon", "sart": "raf2"},
 	"klima": {"ad": "Klima", "acik": "Serin dükkânda müşterinin sabrı %20 artar.", "fiyat": 110000, "ik": "yukselt", "sart": "boya"},
@@ -240,7 +242,7 @@ const PERSONEL := {
 	"cirak2": {"ad": "Çırak Emre", "is": "Markette ikinci çırak: Yusuf'la birlikte rafları doldurur.", "fiyat": 100000, "maas": 9000, "model": "kurye", "glb": "cirak", "sart": "cirak"},
 	"cirak": {"ad": "Çırak Yusuf", "is": "Boşalan gözleri depodan doldurur.", "fiyat": 60000, "maas": 6000, "model": "cirak", "sart": "raf2"},
 	"tedarikci": {"ad": "Nuri Abi", "is": "Akşam eksiklere bakıp siparişi kendi verir.", "fiyat": 95000, "maas": 8000, "model": "osman", "sart": "cirak"},
-	"kasiyer": {"ad": "Kasiyer Elif", "is": "Kasaya bakar; istersen kasayı sen devralırsın.", "fiyat": 130000, "maas": 10000, "model": "kasiyer", "sart": "pos"},
+	"kasiyer": {"ad": "Kasiyer Elif", "is": "Kasaya bakar; istersen kasayı sen devralırsın.", "fiyat": 130000, "maas": 10000, "model": "kasiyer", "sart": "pos", "gun": 7},
 	"kasiyer2": {"ad": "Kasiyer Sinan", "is": "Ana kasaya geçer; böylece iki kasa da kendi çalışır.", "fiyat": 150000, "maas": 12000, "model": "kasiyer2", "glb": "cirak", "sart": "ekkasa"},
 	"kasiyer3": {"ad": "Kasiyer Zehra", "is": "3. kasaya bakar.", "fiyat": 150000, "maas": 12000, "model": "kasiyer", "sart": "kasa3"},
 	"kasiyer4": {"ad": "Kasiyer Murat", "is": "4. kasaya bakar.", "fiyat": 150000, "maas": 12000, "model": "kasiyer2", "glb": "cirak", "sart": "kasa4"},
@@ -255,6 +257,8 @@ const GOREV := [
 	{"id": "ac", "ad": "Rafları doldur, kepengi kaldır", "odul": 5000},
 	{"id": "gun1", "ad": "Dedenin dükkânında ilk günü bitir", "odul": 15000},
 	{"id": "siparis", "ad": "Tabletten ilk siparişini ver", "odul": 15000},
+	{"id": "manav", "ad": "Manav tezgâhını kur, teraziyle sat", "odul": 20000},
+	{"id": "barkod", "ad": "Barkod okuyucu al", "odul": 15000},
 	{"id": "cesit7", "ad": "7 çeşit ürüne ulaş", "odul": 20000},
 	{"id": "dolap1", "ad": "Buzdolabı al", "odul": 25000},
 	{"id": "gun10", "ad": "10. güne ulaş", "odul": 20000, "esya": "radyo"},
@@ -265,7 +269,6 @@ const GOREV := [
 	{"id": "cirak", "ad": "Çırak Yusuf'u işe al", "odul": 50000},
 	{"id": "cesit15", "ad": "15 çeşit ürüne ulaş", "odul": 60000},
 	{"id": "kasiyer", "ad": "Kasiyer Elif'i işe al", "odul": 80000},
-	{"id": "manav", "ad": "Manav tezgâhını kur", "odul": 30000},
 	{"id": "usta", "ad": "Usta Bakkal unvanını al", "odul": 30000, "esya": "tabela"},
 	{"id": "genislet", "ad": "Dükkânı genişlet", "odul": 120000},
 	{"id": "cesit25", "ad": "25 çeşit ürüne ulaş", "odul": 150000},
@@ -324,6 +327,8 @@ static func dizilim(u: String) -> Vector3i:
 		return Vector3i(4, 3, 1)
 	if yer == "dondurucu":
 		return Vector3i(2, 2, 3)
+	if yer == "gazete":
+		return Vector3i(1, 6, 1)
 	var en: float = {"raf": .72, "dolap": .98, "ekmek": 1.18}[yer]
 	var der: float = {"raf": .43, "dolap": .52, "ekmek": .50}[yer]
 	var yuk: float = {"raf": .42, "dolap": .40, "ekmek": .40}[yer]

@@ -29,7 +29,8 @@ var esya := {}               # dedenin eşyaları
 var kozmetik := {}           # alınan görünümler
 var gorunum := {}            # kategori -> seçili
 var subeler := {}            # id -> {raf, kisi, dekor, son, mudur, yelpaze, fiyat}
-var holding := {}            # Halil Holding: zincir, depo, kamyon, pay, MegaMart…
+var holding := {}
+var gun_kilidi := true       # geliştirmelerin günü gelmeden açılmaması (testler kapatabilir)            # Halil Holding: zincir, depo, kamyon, pay, MegaMart…
 var en_ciro := 0
 var gece := false
 var hikaye := false
@@ -146,6 +147,10 @@ func yukle() -> bool:
 		var y: Dictionary = d["yuvalar"][i]
 		yuvalar[i] = {"urun": str(y["urun"]) if Veri.URUN.has(y["urun"]) else "", "adet": int(y["adet"])}
 	yb_sifirla()
+	if not olay.has("barkod_gecis"):
+		olay["barkod_gecis"] = true
+		if gun >= 2 and not gel.has("barkod"):
+			gel["barkod"] = true
 	if mekan == "market" and not olay.has("kat_diz"):
 		kategoriye_diz()
 	kayit_var = true
