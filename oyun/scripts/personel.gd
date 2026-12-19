@@ -20,7 +20,7 @@ func _serit_x() -> float:
 
 
 static func depo() -> Vector3:
-	return Vector3(-9.2, 0, 1.4) if Durum.mekan == "market" else DEPO
+	return Vector3(-9.2, 0, 1.4) if Durum.mekan == "market" else DEPO + Vector3(Dukkan.SAG, 0, 0)
 const KOSE := Vector3(2.85, 0, -.95)
 const KASA_YANI := Vector3(1.02, 0, .98)
 const KASA2_YANI := Vector3(-3.0, 0, .98)
@@ -45,7 +45,7 @@ func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 		"cirak", "cirak2", "cirak3", "cirak4":
 			position = depo() + Vector3(0, 0, -.7 * ["cirak", "cirak2", "cirak3", "cirak4"].find(g))
 		"tedarikci":
-			position = Vector3(3.15, 0, 1.95)
+			position = Vector3(3.15 + Dukkan.sag(), 0, 1.95)
 		"kasiyer":
 			position = KASA2_YANI if Durum.var_mi("ekkasa") else KASA_YANI
 		"kasiyer2":
@@ -195,7 +195,7 @@ func _cirak() -> void:
 			var p := t.origin + t.basis.z * .62
 			p.y = 0
 			if Durum.mekan != "market":
-				p.x = clampf(p.x, -2.85, 2.65)
+				p.x = clampf(p.x, -2.85, 2.65 + Dukkan.sag())
 			if Durum.mekan == "market":
 				git([Vector3(-9.0, 0, -1.4), p])
 			else:

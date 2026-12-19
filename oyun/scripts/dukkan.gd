@@ -20,6 +20,17 @@ const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0),
 const DONDUR := Vector3(3.55, 0, -.55)
 ## Market arabalarının durduğu yer (girişte, kapının sağı)
 const PARK_N := 6
+## Bakkal sağa doğru genişletildi: sağ duvar ve sağdaki dolaplar bu kadar sağda (markette 0)
+const SAG := .9
+
+
+static func sag() -> float:
+	return 0.0 if market() else SAG
+
+
+## Sağ taraftaki birimin bakkaldaki kayması
+static func sag_v(yer: String) -> Vector3:
+	return Vector3(sag(), 0, 0) if yer in ["dolap", "ekmek", "dondurucu"] else Vector3.ZERO
 const RAFLAR := ["raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]
 
 var cam: Camera3D
@@ -59,7 +70,7 @@ func kur() -> void:
 		if market() and v not in ["manav"]:
 			a.transform = _market_araba(v)
 		else:
-			a.position = ARABA[v]
+			a.position = ARABA[v] + (Vector3(sag(), 0, 0) if v in ["dolap", "dolap2", "dondurucu"] else Vector3.ZERO)
 			a.rotation_degrees.y = 90.0 if v.begins_with("raf") else (0.0 if v == "manav" else -90.0)
 		if v == "dondurucu":
 			a.scale = Vector3(.7, 1, .7)
@@ -142,6 +153,8 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 	ust.add_child(d)
 	var m: MeshInstance3D = d.find_children("*", "MeshInstance3D", true, false)[0]
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if oda and not market():
+		m.mesh = _genis(ad, m.mesh)
 	var sh: Shader = load("res://scripts/sabit.gdshader")
 	var lm: Texture2D = load("res://tex/%s.png" % lm_ad)
 	var beyaz := GradientTexture1D.new()
@@ -189,6 +202,28 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 		m.set_surface_override_material(i, s)
 
 
+## Bakkal odası sağa genişler: sağ duvarın (x > 3.5) köşeleri SAG kadar kayar; zemin, tavan
+## ve ön duvar esner. Bir kez hesaplanır, önbellekte kalır.
+static var _genis_c := {}
+
+
+static func _genis(ad: String, ms: Mesh) -> Mesh:
+	if _genis_c.has(ad):
+		return _genis_c[ad]
+	var am := ArrayMesh.new()
+	for i in ms.get_surface_count():
+		var ar: Array = ms.surface_get_arrays(i)
+		var v: PackedVector3Array = ar[Mesh.ARRAY_VERTEX]
+		for k in v.size():
+			if v[k].x > 3.5:
+				v[k].x += SAG
+		ar[Mesh.ARRAY_VERTEX] = v
+		am.add_surface_from_arrays(ms.surface_get_primitive_type(i), ar)
+		am.surface_set_material(i, ms.surface_get_material(i))
+	_genis_c[ad] = am
+	return am
+
+
 ## Odayı ve süsleri alınan geliştirmelere göre yeniden kurar
 func oda_kur() -> void:
 	if kabuk:
@@ -203,10 +238,10 @@ func oda_kur() -> void:
 	_lamba = 1.0 if Durum.var_mi("isik") or market() else .74
 	var z := Durum.on_z()
 	if Durum.var_mi("cicek"):
-		Gorsel.yuzey(Vector2(.62, .83), Vector3(3.62, 1.62, z + .015), Gorsel.resim("afis1", .7), kabuk)
+		Gorsel.yuzey(Vector2(.62, .83), Vector3(3.62 + sag(), 1.62, z + .015), Gorsel.resim("afis1", .7), kabuk)
 		Gorsel.yuzey(Vector2(.54, .72), Vector3(1.52, 1.50, z + .015), Gorsel.resim("afis2", .7), kabuk)
 		# köşelerde: raflara ve araba yerine değmez
-		var kl := [Vector3(-3.6, 0, z + .36), Vector3(3.6, 0, z + .42)]
+		var kl := [Vector3(-3.6, 0, z + .36), Vector3(3.6 + sag(), 0, z + .42)]
 		if market():
 			kl = [Vector3(7.1, 0, 1.95), Vector3(-9.35, 0, -14.6), Vector3(9.35, 0, -14.6)]
 		for p: Vector3 in kl:
@@ -282,6 +317,8 @@ func birimleri_kur() -> void:
 					pm.albedo_color = Color(.70, .66, .60)
 					Gorsel.yuzey(Vector2(1.42, 1.70), Vector3(KANON["raf"].x - .33, .95, KANON["raf"].z), pm, n, Vector3(0, 90, 0))
 			n.add_child(g)
+			if not b.has("x"):
+				n.position = sag_v(b["yer"])
 			birim_n[ad] = n
 			if bos_yer.has(ad):
 				bos_yer[ad].queue_free()
@@ -293,7 +330,7 @@ func birimleri_kur() -> void:
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.albedo_color = Color(1, .95, .8, .16)
 			var en := 1.4 if b["yer"] == "raf" else 2.0
-			var q := Gorsel.yuzey(Vector2(en, 1.75), Vector3(-3.9 if sol else 3.9, .95, b["zc"]), m, self, Vector3(0, 90 if sol else -90, 0))
+			var q := Gorsel.yuzey(Vector2(en, 1.75), Vector3(-3.9 if sol else 3.9 + sag(), .95, b["zc"]), m, self, Vector3(0, 90 if sol else -90, 0))
 			var a := StandardMaterial3D.new()
 			a.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			a.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -416,11 +453,11 @@ func esya_kur() -> void:
 	koyu.albedo_color = Color(.45, .33, .25)
 	if not market():
 		# depo kapısı (sağ duvar, tezgâhın arkası)
-		Gorsel.kutu(Vector3(.06, 2.2, 1.12), Vector3(3.96, 1.1, 1.3), koyu, sabit_n)
-		Gorsel.kutu(Vector3(.05, 2.06, .96), Vector3(3.94, 1.05, 1.3), ah, sabit_n)
-		Gorsel.kutu(Vector3(.03, .5, .5), Vector3(3.915, 1.55, 1.3), Gorsel.duz(Color(.55, .7, .78), .1), sabit_n)
-		Gorsel.kutu(Vector3(.05, .05, .14), Vector3(3.9, 1.0, .95), Gorsel.duz(Color(.8, .7, .3), .3, .6), sabit_n)
-		var lv := Gorsel.yuzey(Vector2(.42, .14), Vector3(3.905, 2.0, 1.3), Gorsel.duz(Color("8c1812"), .5), sabit_n, Vector3(0, -90, 0))
+		Gorsel.kutu(Vector3(.06, 2.2, 1.12), Vector3(3.96 + sag(), 1.1, 1.3), koyu, sabit_n)
+		Gorsel.kutu(Vector3(.05, 2.06, .96), Vector3(3.94 + sag(), 1.05, 1.3), ah, sabit_n)
+		Gorsel.kutu(Vector3(.03, .5, .5), Vector3(3.915 + sag(), 1.55, 1.3), Gorsel.duz(Color(.55, .7, .78), .1), sabit_n)
+		Gorsel.kutu(Vector3(.05, .05, .14), Vector3(3.9 + sag(), 1.0, .95), Gorsel.duz(Color(.8, .7, .3), .3, .6), sabit_n)
+		var lv := Gorsel.yuzey(Vector2(.42, .14), Vector3(3.905 + sag(), 2.0, 1.3), Gorsel.duz(Color("8c1812"), .5), sabit_n, Vector3(0, -90, 0))
 		var l := Label3D.new()
 		l.text = "DEPO"
 		l.font = Arayuz.font(900)
@@ -432,7 +469,7 @@ func esya_kur() -> void:
 		lv.add_child(l)
 	for i in 2:
 		var k := Gorsel.esya("koli")
-		k.position = Vector3(3.55, i * .23, 2.05)
+		k.position = Vector3(3.55 + sag(), i * .23, 2.05)
 		k.rotation.y = i * .3
 		sabit_n.add_child(k)
 	# tabure (dede oturur)
@@ -626,15 +663,15 @@ func _yuva_kanon(b: Dictionary, k: int) -> Transform3D:
 	if b["yer"] == "raf":
 		return Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-3.50, [1.16, .66, .16][k / 2], zc + (.375 if k % 2 == 0 else -.375)))
 	if b["yer"] == "dolap":
-		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.36 if k < 4 else 3.30, [1.29, .82, .33][k / 2], zc + (-.525 if k % 2 == 0 else .525)))
+		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3((3.36 if k < 4 else 3.30) + sag(), [1.29, .82, .33][k / 2], zc + (-.525 if k % 2 == 0 else .525)))
 	if b["yer"] == "manav":
 		if b["ad"] == "manav2":
 			# öndeki alçak basamak
 			return Transform3D(Basis.IDENTITY, Vector3(-1.45 + k * .70, .43, Durum.on_z() + 1.15))
 		return Transform3D(Basis.IDENTITY, Vector3(-1.45 + k * .70, .60, Durum.on_z() + .62))
 	if b["yer"] == "dondurucu":
-		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.53, [1.22, .60][k / 2], DONDUR.z + (-.28 if k % 2 == 0 else .28)))
-	return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.43, [1.02, .46][k], zc))
+		return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.53 + sag(), [1.22, .60][k / 2], DONDUR.z + (-.28 if k % 2 == 0 else .28)))
+	return Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(3.43 + sag(), [1.02, .46][k], zc))
 
 
 func yuva_boyut(i: int) -> Vector2:
@@ -768,7 +805,7 @@ func yerleri_yenile() -> void:
 	if Durum.birim_acik("dondurucu"):
 		# dikey camlı dondurucu: iki raf, dört göz
 		dondur_n = Node3D.new()
-		dondur_n.position = DONDUR
+		dondur_n.position = DONDUR + Vector3(sag(), 0, 0)
 		if market():
 			dondur_n.transform = birim_t(_birim_bul("dondurucu")) * Transform3D(Basis.IDENTITY, DONDUR)
 		add_child(dondur_n)
@@ -907,7 +944,7 @@ func _etiketler() -> void:
 		l.add_theme_color_override("font_color", Color("ffe9b0"))
 		c.add_child(l)
 		var zk: float = KANON[b["yer"]].z if b.has("x") else b["zc"]
-		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, zk), "dolap": Vector3(3.255, 1.835, zk), "ekmek": Vector3(3.355, 1.87, zk), "manav": Vector3(-.75, .92, -5.7), "dondurucu": Vector3(3.205, 2.07, DONDUR.z)}[b["yer"]]
+		var yer: Vector3 = {"raf": Vector3(-3.455, 1.865, zk), "dolap": Vector3(3.255, 1.835, zk), "ekmek": Vector3(3.355, 1.87, zk), "manav": Vector3(-.75, .92, -5.7), "dondurucu": Vector3(3.205, 2.07, DONDUR.z)}[b["yer"]] + sag_v(b["yer"])
 		var by: Vector2 = {"raf": Vector2(1.36, .205), "dolap": Vector2(2.06, .205), "ekmek": Vector2(1.10, .20), "manav": Vector2(1.3, .2), "dondurucu": Vector2(1.08, .2)}[b["yer"]]
 		var ry := 90.0 if b["yer"] == "raf" else (0.0 if b["yer"] == "manav" else -90.0)
 		var tq := Gorsel.yuzey(by, yer, _atlas(r), self, Vector3(0, ry, 0))
@@ -968,8 +1005,9 @@ func _kamera_t(ad: String) -> Transform3D:
 		var z := Durum.on_z()
 		return Transform3D(Basis.IDENTITY, Vector3(-1.05, 1.85, z + 3.1)).looking_at(Vector3(-.62, .52, z + .45))
 	if ad == "dondurucu":
-		return Transform3D(Basis.IDENTITY, Vector3(1.72, 1.52, DONDUR.z)).looking_at(Vector3(3.6, .95, DONDUR.z))
-	return Transform3D(Basis.IDENTITY, KAMERA[ad]["p"]).looking_at(KAMERA[ad]["b"])
+		return Transform3D(Basis.IDENTITY, Vector3(1.72 + sag(), 1.52, DONDUR.z)).looking_at(Vector3(3.6 + sag(), .95, DONDUR.z))
+	var kk := Vector3(sag(), 0, 0) if ad in ["dolap", "dolap2"] else Vector3.ZERO
+	return Transform3D(Basis.IDENTITY, KAMERA[ad]["p"] + kk).looking_at(KAMERA[ad]["b"] + kk)
 
 
 func _kamera_koy(ad: String) -> void:
@@ -1014,7 +1052,7 @@ var park_kullan := 0
 static func park_yeri() -> Vector3:
 	if Durum.mekan == "market":
 		return Vector3(8.6, 0, -.1)
-	return Vector3(3.15, 0, Durum.on_z() + 1.55)
+	return Vector3(3.42 + SAG - (PARK_N - 1) * .15 - .62, 0, Durum.on_z() + 1.0)
 
 
 ## Kapının sağında iç içe dizilmiş arabalar
@@ -1026,9 +1064,9 @@ func park_kur() -> void:
 	sabit_n.add_child(park_n)
 	for i in PARK_N:
 		var a := Musteri.araba_model()
-		# sağ duvar boyunca iç içe: kapının önünü kapatmaz
-		a.position = Vector3(3.50, 0, Durum.on_z() + .32 + i * .10)
-		a.rotation_degrees.y = 180
+		# kapının sağında ön duvar boyunca iç içe; dükkân sağa genişledi, kapının önüne taşmaz
+		a.position = Vector3(3.42 + sag() - i * .15, 0, Durum.on_z() + 1.0)
+		a.rotation_degrees.y = 90
 		if market():
 			a.position = Vector3(9.3, 0, 1.25 - i * .15)
 			a.rotation_degrees.y = 180
@@ -1172,7 +1210,7 @@ func dizme_duzlem(g: String) -> Plane:
 	if not market():
 		if g == "manav":
 			return Plane(Vector3.BACK, Durum.on_z() + 1.15)
-		return Plane(Vector3.RIGHT, -2.35 if g.begins_with("raf") else (2.85 if g == "dondurucu" else 2.30))
+		return Plane(Vector3.RIGHT, -2.35 if g.begins_with("raf") else (2.85 if g == "dondurucu" else 2.30) + sag())
 	if g == "manav":
 		var tm := birim_t(_birim_bul("manav"))
 		return tm * Plane(Vector3.BACK, Durum.on_z() + 1.15)

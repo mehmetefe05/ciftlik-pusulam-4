@@ -349,7 +349,7 @@ func _siradaki() -> void:
 	p.y = 0
 	p.z += randf_range(-.12, .12)
 	if not Dukkan.market():
-		p.x = clampf(p.x, -2.85, 2.65)
+		p.x = clampf(p.x, -2.85, 2.65 + Dukkan.sag())
 	if Veri.birim(_hedef)["yer"] == "manav":
 		# iki basamaklı tezgâhın önünde durur
 		var on: bool = Veri.birim(_hedef)["ad"] == "manav2"
@@ -437,7 +437,7 @@ func ilerle(delta: float) -> void:
 				var yn := (dn + sag * k).normalized()
 				if not _engel(yn, adim):
 					var q := position + yn * adim * .9
-					if (Dukkan.market() and not Dukkan._kesiyor(position, q)) or (not Dukkan.market() and absf(q.x) < 2.95):
+					if (Dukkan.market() and not Dukkan._kesiyor(position, q)) or (not Dukkan.market() and q.x > -2.95 and q.x < 2.95 + Dukkan.SAG):
 						position = q
 						if Dukkan.market() and Dukkan._kesiyor(position, _yol[0]):
 							# yana kayınca yol bir rafa çarpıyorsa yeniden dolan
