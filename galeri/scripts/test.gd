@@ -9,6 +9,8 @@ var hatalar: Array[String] = []
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
+	if OS.get_environment("KALITE") != "":
+		Ayar.kalite = int(OS.get_environment("KALITE"))
 	oyun = Oyun.new()
 	oyun.kayit_kullan = false
 	oyun.olaylar_acik = false
@@ -17,6 +19,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	if args.has("ekran"):
 		await _ekran()
+	elif args.has("surus_olc"):
+		await _surus_olc()
 	else:
 		await _selftest()
 	get_tree().quit()
@@ -159,6 +163,101 @@ func _ticaret_testi(ekran: bool) -> void:
 	_kontrol(oyun.para == para1 + int(gi.get_meta("son_anlasma", 0)), "eksik para fark edildi, kasaya tam girdi (₺ %d)" % (oyun.para - para1))
 
 
+## Sürüş fiziğinin ölçümleri (geliştirme için): ivmelenme, fren, viraj, el freni.
+func _surus_olc() -> void:
+	var a := oyun.arac
+	oyun.hud.kontroller.set_process(false)
+	var bos := Vector3(2000, 0, 0)
+	# 0-100
+	a.konumla(bos, 0.0)
+	a.gaz = 1.0
+	var t := 0.0
+	var t60 := -1.0
+	while a.km_saat() < 100.0 and t < 40.0:
+		await get_tree().physics_frame
+		t += 1.0 / 30.0
+		if t60 < 0 and a.km_saat() >= 60.0:
+			t60 = t
+	print("OLC 0-60: %.1f sn  0-100: %.1f sn  vites=%d devir=%d" % [t60, t, a.vites, a.devir])
+	# fren 100-0
+	a.gaz = 0.0
+	a.fren = 1.0
+	var p0 := a.global_position
+	t = 0.0
+	while a.hiz > 0.3 and t < 20.0:
+		await get_tree().physics_frame
+		t += 1.0 / 30.0
+	print("OLC 100-0 fren mesafesi: %.1f m (%.1f sn)" % [(a.global_position - p0).length(), t])
+	a.fren = 0.0
+	# sabit hızda tam direksiyon: 30, 60, 90 km/s
+	for hedef_kmh in [30.0, 60.0, 90.0]:
+		a.konumla(bos + Vector3(0, 0, 400), 0.0)
+		a.hiz = hedef_kmh / 3.6
+		a.direksiyon_girdi = 0.0
+		for i in 20:
+			await get_tree().physics_frame
+		a.direksiyon_girdi = 1.0
+		var en_yatis := 0.0
+		for i in 120:
+			# hızı sabit tut
+			a.gaz = 1.0 if a.km_saat() < hedef_kmh else 0.0
+			await get_tree().physics_frame
+			en_yatis = maxf(en_yatis, absf(a.model.rotation.z))
+		var beta := rad_to_deg(atan2(a.yanal, maxf(absf(a.hiz), 0.1)))
+		print("OLC %d km/s tam sağ: teker açısı %.1f°, yanal ivme %.2f g, dönüş yarıçapı %.1f m, kayma %.1f°, gövde yatışı %.2f°" % [
+			int(hedef_kmh), rad_to_deg(absf(a.direksiyon)), absf(a._ay) / 9.81, absf(a.hiz / a.yaw_hiz) if absf(a.yaw_hiz) > 0.01 else 0.0, beta,
+			rad_to_deg(en_yatis)])
+		a.direksiyon_girdi = 0.0
+		a.gaz = 0.0
+	# yüksek hızda ani direksiyon ve bırakma: kararlılık
+	a.konumla(bos + Vector3(0, 0, 800), 0.0)
+	a.hiz = 100.0 / 3.6
+	a.direksiyon_girdi = 1.0
+	for i in 15:
+		await get_tree().physics_frame
+	a.direksiyon_girdi = 0.0
+	for i in 60:
+		await get_tree().physics_frame
+	print("OLC 100 km/s ani direksiyon sonrası: yaw hızı %.3f rad/s, kayma %.1f° (sıfıra yakın olmalı)" % [a.yaw_hiz, rad_to_deg(atan2(a.yanal, a.hiz))])
+	# el freni ile kaydırma
+	a.konumla(bos + Vector3(0, 0, 1200), 0.0)
+	a.hiz = 50.0 / 3.6
+	a.direksiyon_girdi = 1.0
+	a.el_freni = true
+	var en_beta := 0.0
+	for i in 30:
+		await get_tree().physics_frame
+		en_beta = maxf(en_beta, absf(rad_to_deg(atan2(a.yanal, maxf(absf(a.hiz), 0.5)))))
+	a.el_freni = false
+	a.direksiyon_girdi = 0.0
+	print("OLC 50 km/s el freni + direksiyon: en büyük kayma açısı %.1f°, hız %.0f km/s" % [en_beta, a.km_saat()])
+	# geri vites
+	a.konumla(bos + Vector3(0, 0, 1600), 0.0)
+	a.fren = 1.0
+	for i in 90:
+		await get_tree().physics_frame
+	print("OLC frene basılı 3 sn: hız %.1f km/s, vites %d" % [a.hiz * 3.6, a.vites])
+	a.fren = 0.0
+
+
+## Tabletteki gibi bir parmak dokunuşu gönderir (fare değil, ekran dokunuşu).
+func _dokun(c: Control) -> void:
+	# arayüz koordinatını pencere (dokunma) koordinatına çevir
+	var orta := c.get_viewport().get_screen_transform() * c.get_global_rect().get_center()
+	var t := InputEventScreenTouch.new()
+	t.index = 0
+	t.position = orta
+	t.pressed = true
+	Input.parse_input_event(t)
+	await _bekle(0.1)
+	var t2 := InputEventScreenTouch.new()
+	t2.index = 0
+	t2.position = orta
+	t2.pressed = false
+	Input.parse_input_event(t2)
+	await _bekle(0.2)
+
+
 func _git(noktalar: Array, sure: float) -> bool:
 	var op := OtoPilot.new(oyun.arac, noktalar, sure, false)
 	op.bitis_yaricap = 3.0
@@ -197,6 +296,13 @@ func _selftest() -> void:
 		oyun.gorunume_gec(k)
 		await _bekle(0.2)
 	_kontrol(oyun.ofis_isigi.visible, "ofis görünümünde ışık açık")
+	# gerçek parmak dokunuşu: tablet gibi ekrana dokunup arayüz düğmesine basılabilmeli
+	oyun.gorunume_gec(0)
+	await _bekle(0.2)
+	await _dokun(oyun.hud.gorunum_dugmeleri[2])
+	_kontrol(oyun.gorunum_i == 2, "dokunmatik ekranda 'Ofis' düğmesi çalıştı")
+	await _dokun(oyun.hud.gorunum_dugmeleri[0])
+	_kontrol(oyun.gorunum_i == 0, "dokunmatik ekranda 'Saha' düğmesi çalıştı")
 	await _ticaret_testi(false)
 	oyun.arabaya_bin()
 	await _bekle(1.2)

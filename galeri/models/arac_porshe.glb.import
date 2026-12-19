@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bxwud4eb0kct8"
-path="res://.godot/imported/arac_van.glb-662cf90c17e8327ac576ac2931ec2429.scn"
+uid="uid://eyaeduesvn6o"
+path="res://.godot/imported/arac_porshe.glb-3a771b614c02be3c3d0b318f8b9cd739.scn"
 
 [deps]
 
-source_file="res://models/arac_van.glb"
-dest_files=["res://.godot/imported/arac_van.glb-662cf90c17e8327ac576ac2931ec2429.scn"]
+source_file="res://models/arac_porshe.glb"
+dest_files=["res://.godot/imported/arac_porshe.glb-3a771b614c02be3c3d0b318f8b9cd739.scn"]
 
 [params]
 

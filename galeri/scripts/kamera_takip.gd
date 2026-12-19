@@ -32,7 +32,7 @@ func kaydir(fark: Vector2) -> void:
 func _process(dt: float) -> void:
 	if hedef == null:
 		return
-	var arac_yon := hedef.yon
+	var arac_yon := hedef.gorsel_yon()
 	# geri giderken kamera dönmesin
 	_yon = lerp_angle(_yon, arac_yon, minf(1.0, dt * (3.0 if hedef.hiz >= -0.5 else 0.6)))
 	if _ilk:
@@ -42,7 +42,7 @@ func _process(dt: float) -> void:
 	var a := _yon + bakis_aci
 	var hiz_ek := clampf(absf(hedef.hiz) / 20.0, 0.0, 1.0)
 	var m := mesafe + hiz_ek * 1.5
-	var merkez := hedef.global_position + Vector3(0, 1.2, 0)
+	var merkez := hedef.gorsel_konum() + Vector3(0, 1.2, 0)
 	var istenen := merkez + Vector3(sin(a) * m, yukseklik + bakis_dikey * 4.0, cos(a) * m)
 	# yere göre en az yükseklik
 	var zemin := hedef.kasaba.zemin_y(istenen.x, istenen.z) + 0.8

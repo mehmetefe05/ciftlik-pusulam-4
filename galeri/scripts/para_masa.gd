@@ -273,6 +273,9 @@ func hepsini_besle() -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if mod != "sayma" or kamera == null or not kamera.current:
 		return
+	# taklit olaylar (dokunmadan fare ya da fareden dokunma) ikinci kez işlenmesin
+	if e.device == -1:
+		return
 	var bas := false
 	var birak := false
 	var konum := Vector2.ZERO

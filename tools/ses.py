@@ -60,21 +60,6 @@ x = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 18) + gurultu(n, 4) * np.exp(-t * 3
     np.sin(2 * np.pi * 820 * t) * np.exp(-t * 40) * 0.2
 kaydet("kapi.wav", x / np.abs(x).max() * 0.8)
 
-# kuş cıvıltılı kasaba ortamı (döngü, 6 sn)
-n = SR * 6
-t = np.arange(n) / SR
-ruzgar = gurultu(n, 200)
-ruzgar = ruzgar / np.abs(ruzgar).max() * 0.12
-x = ruzgar.copy()
-for _ in range(9):
-    bas = rng.uniform(0.2, 5.4)
-    f0 = rng.uniform(2600, 4200)
-    for k in range(rng.integers(2, 5)):
-        b = bas + k * 0.11
-        m = (t > b) & (t < b + 0.07)
-        tt = t[m] - b
-        x[m] += np.sin(2 * np.pi * (f0 + 1800 * tt / 0.07) * tt) * np.sin(np.pi * tt / 0.07) * 0.1
-kaydet("ortam.wav", x)
 
 # para sayma makinesi: "trrrr" (motor vınlaması + saniyede ~24 kâğıt şıkırtısı), 0,8 sn
 n = int(SR * 0.8)

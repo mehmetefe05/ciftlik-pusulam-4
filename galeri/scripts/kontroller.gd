@@ -4,6 +4,7 @@ extends Control
 ##   "oklar": solda ◀ ▶ düğmeleri, sağda gaz ve fren pedalları
 ##   "direksiyon": solda döndürülen direksiyon, sağda pedallar
 ## Çoklu dokunma desteklenir. Boş yerde kaydırmak kamerayı döndürür.
+## Frenin üstünde el freni düğmesi vardır (basılı tutunca arka tekerler kayar).
 ## Klavye: ok tuşları / WASD, boşluk el freni.
 
 signal kamera_kaydir(fark: Vector2)
@@ -38,6 +39,7 @@ func _bolgeler() -> Dictionary:
 		b["sag"] = Rect2(310, s.y - 300, 230, 240)
 	b["gaz"] = Rect2(s.x - 250, s.y - 380, 190, 330)
 	b["fren"] = Rect2(s.x - 470, s.y - 270, 190, 220)
+	b["el"] = Rect2(s.x - 470, s.y - 410, 190, 118)
 	return b
 
 
@@ -71,7 +73,7 @@ func _input(e: InputEvent) -> void:
 			aci = wrapf(aci, -PI, PI)
 			_teker_aci = clampf(aci, -PI * 0.8, PI * 0.8)
 			queue_redraw()
-		elif hangi in ["sol", "sag", "gaz", "fren"]:
+		elif hangi in ["sol", "sag", "gaz", "fren", "el"]:
 			# parmak kayarsa başka düğmeye geçebilsin
 			var b := _bolgeler()
 			for ad: String in b:
@@ -109,13 +111,14 @@ func _process(dt: float) -> void:
 			hedef -= 1.0
 		if _sag_basili or k_sag:
 			hedef += 1.0
-	direksiyon = move_toward(direksiyon, hedef, dt * (4.0 if Ayar.kontrol == "oklar" else 12.0))
+	# yumuşatmanın asıl kısmı araçta (hıza göre); burada yalnız dokunuşu hemen iletir
+	direksiyon = move_toward(direksiyon, hedef, dt * (9.0 if Ayar.kontrol == "oklar" else 14.0))
 	gaz = 1.0 if (degerler.has("gaz") or k_gaz) else 0.0
 	fren = 1.0 if (degerler.has("fren") or k_fren) else 0.0
 	arac.direksiyon_girdi = direksiyon
 	arac.gaz = gaz
 	arac.fren = fren
-	arac.el_freni = Input.is_key_pressed(KEY_SPACE)
+	arac.el_freni = degerler.has("el") or Input.is_key_pressed(KEY_SPACE)
 
 
 func birak_hepsini() -> void:
@@ -151,6 +154,15 @@ func _draw() -> void:
 			var s := 1.0 if ad == "sag" else -1.0
 			var ok := PackedVector2Array([c + Vector2(55 * s, 0), c + Vector2(-35 * s, -70), c + Vector2(-35 * s, 70)])
 			draw_colored_polygon(ok, acik)
+	# el freni
+	var re: Rect2 = b["el"]
+	draw_style_box(Arayuz.kutu(basili if degerler.has("el") else zemin, 26), re)
+	var fe := Arayuz.font()
+	var me := "EL FRENİ"
+	var we := fe.get_string_size(me, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+	draw_string_outline(fe, Vector2(re.get_center().x - we / 2, re.get_center().y + 10), me, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, 6,
+		Color(0, 0, 0, 0.6))
+	draw_string(fe, Vector2(re.get_center().x - we / 2, re.get_center().y + 10), me, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, acik)
 	# pedallar
 	for ad in ["fren", "gaz"]:
 		var r: Rect2 = b[ad]

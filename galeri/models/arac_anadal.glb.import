@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dtnpd8bx6e0x8"
-path="res://.godot/imported/arac_bocek.glb-0eff77fdf481c4214e5c675de5459710.scn"
+uid="uid://co7cidhwq0tu2"
+path="res://.godot/imported/arac_anadal.glb-fb6c05a483b03542447a1790d1de93ee.scn"
 
 [deps]
 
-source_file="res://models/arac_bocek.glb"
-dest_files=["res://.godot/imported/arac_bocek.glb-0eff77fdf481c4214e5c675de5459710.scn"]
+source_file="res://models/arac_anadal.glb"
+dest_files=["res://.godot/imported/arac_anadal.glb-fb6c05a483b03542447a1790d1de93ee.scn"]
 
 [params]
 

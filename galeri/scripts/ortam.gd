@@ -66,7 +66,7 @@ func kalite_uygula() -> void:
 		1:
 			gunes.shadow_enabled = true
 			gunes.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-			gunes.directional_shadow_max_distance = 35.0
+			gunes.directional_shadow_max_distance = 28.0
 			cevre.environment.fog_density = 0.0019
 		_:
 			gunes.shadow_enabled = true

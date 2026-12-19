@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ceqvgd3fq5hx8"
-path="res://.godot/imported/arac_luks.glb-b3b0cd2473768ba7f07ceb06e6e2af3f.scn"
+uid="uid://dco5o0yhis5c0"
+path="res://.godot/imported/arac_pasat.glb-8d9ce0de41dff7dc3955ca379bb09cd8.scn"
 
 [deps]
 
-source_file="res://models/arac_luks.glb"
-dest_files=["res://.godot/imported/arac_luks.glb-b3b0cd2473768ba7f07ceb06e6e2af3f.scn"]
+source_file="res://models/arac_pasat.glb"
+dest_files=["res://.godot/imported/arac_pasat.glb-8d9ce0de41dff7dc3955ca379bb09cd8.scn"]
 
 [params]
 

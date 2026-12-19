@@ -8,12 +8,17 @@ const ARACLAR := [
 	["gulf", Color(0.15, 0.3, 0.6), 0.1, 0.0],
 	["korolla", Color(0.88, 0.88, 0.86), 0.0, 0.0],
 	["sahan", Color(0.85, 0.72, 0.4), 0.3, 0.1],
-	["luks", Color(0.1, 0.1, 0.12), 0.0, 0.0],
+	["dobla", Color(0.95, 0.95, 0.95), 0.1, 0.0],
+	["toros", Color(0.75, 0.25, 0.15), 0.2, 0.05],
+	["anadal", Color(0.35, 0.5, 0.35), 0.2, 0.05],
+	["vosvos", Color(0.3, 0.6, 0.75), 0.1, 0.0],
+	["pasat", Color(0.3, 0.32, 0.36), 0.0, 0.0],
+	["bavyera", Color(0.1, 0.1, 0.12), 0.0, 0.0],
+	["mersedez", Color(0.7, 0.72, 0.75), 0.0, 0.0],
+	["oudi", Color(0.15, 0.2, 0.35), 0.0, 0.0],
 	["suv", Color(0.45, 0.47, 0.5), 0.0, 0.0],
-	["spor", Color(0.9, 0.75, 0.1), 0.0, 0.0],
-	["van", Color(0.95, 0.95, 0.95), 0.1, 0.0],
-	["bocek", Color(0.3, 0.6, 0.75), 0.1, 0.0],
-]
+	["rober", Color(0.12, 0.2, 0.15), 0.0, 0.0],
+	["porshe", Color(0.9, 0.75, 0.1), 0.0, 0.0]
 
 
 func _ready() -> void:
@@ -31,6 +36,8 @@ func _ready() -> void:
 	var tek := OS.get_environment("ARAC")
 	if tek != "":
 		secili = ARACLAR.filter(func(a): return a[0] == tek)
+		if secili.is_empty():
+			secili = [[tek, Color(0.32, 0.46, 0.68), 0.0, 0.0]]
 	for a in secili:
 		var m := AracModel.yap(a[0], a[1], a[2], a[3])
 		add_child(m)

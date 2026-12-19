@@ -51,22 +51,29 @@ func _hazirla(n: Node) -> void:
 				yeni = Malzeme.cam
 			mi.set_surface_override_material(i, yeni)
 		var ad := String(mi.name)
+		# düşük kalitede ayrıntılı modelden daha erken sade modele geçilir
+		var lc: float = [0.6, 0.8, 1.0][clampi(Ayar.kalite, 0, 2)]
+		var lod0 := LOD0 * lc
+		var lod1 := LOD1 * lc
 		if ad.begins_with("govde"):
 			_govdeler.append(mi)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if ad == "govde0":
-				mi.visibility_range_end = LOD0
+				mi.visibility_range_end = lod0
 				mi.visibility_range_end_margin = 2.0
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			elif ad == "govde1":
-				mi.visibility_range_begin = LOD0
-				mi.visibility_range_end = LOD1
+				mi.visibility_range_begin = lod0
+				mi.visibility_range_end = lod1
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			else:
-				mi.visibility_range_begin = LOD1
+				mi.visibility_range_begin = lod1
 				mi.visibility_range_end = LOD2
 		elif ad.begins_with("teker"):
-			mi.visibility_range_end = LOD1
+			# dönen ayrıntılı tekerler yalnız yakında; ortada ve uzakta gövdeye gömülü sade tekerler çizilir
+			# (eski pikap modelinin orta gövdesinde teker yok, onda tekerler orta mesafeye kadar kalır)
+			mi.visibility_range_end = lod1 if model_adi == "pikap" else lod0
+			mi.visibility_range_end_margin = 2.0
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			tekerler.append(mi)
 			if ad.begins_with("teker_on"):

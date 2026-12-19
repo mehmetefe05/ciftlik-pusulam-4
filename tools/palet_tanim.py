@@ -99,6 +99,7 @@ RENKLER = [
     ("bayrak_kirmizi", "e5483b", 0.7, 0.0),
     ("far_cam", "2a333d", 0.04, 0.85),
     ("krom_koyu", "7a8088", 0.18, 1.0),
+    ("far_lens", "c3ccd5", 0.05, 0.75),
 ]
 
 SIRA = {ad: i for i, (ad, *_rest) in enumerate(RENKLER)}

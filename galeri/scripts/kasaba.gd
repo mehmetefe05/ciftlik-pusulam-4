@@ -94,11 +94,23 @@ func kalite_uygula() -> void:
 	var carpan: float = [0.7, 0.85, 1.0][clampi(Ayar.kalite, 0, 2)]
 	for mi in find_children("*", "MeshInstance3D", true, false):
 		var m := mi as MeshInstance3D
+		# araç modellerinin LOD aralıkları kendi içinde ayarlı; ölçeklenirse araç ara mesafede kaybolur
+		if m.visibility_range_begin > 0.0 or _arac_parcasi(m):
+			continue
 		if not m.has_meta("menzil"):
 			m.set_meta("menzil", m.visibility_range_end)
 		var asil: float = m.get_meta("menzil")
 		if asil > 0.0:
 			m.visibility_range_end = asil * carpan
+
+
+func _arac_parcasi(n: Node) -> bool:
+	var p := n.get_parent()
+	while p != null and p != self:
+		if p is AracModel:
+			return true
+		p = p.get_parent()
+	return false
 
 
 func _carpismalari_kur() -> void:

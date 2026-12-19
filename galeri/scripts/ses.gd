@@ -1,8 +1,7 @@
 extends Node
-## Sesler: motor (hıza göre perde), çarpma, arayüz tıkı, kapı, kasaba ortamı.
+## Sesler: motor (hıza göre perde), çarpma, arayüz tıkı, kapı.
 
 var _motor: AudioStreamPlayer
-var _ortam: AudioStreamPlayer
 var _kisa: Array[AudioStreamPlayer] = []
 var _sesler := {}
 
@@ -18,13 +17,6 @@ func _ready() -> void:
 	_motor.stream = m
 	_motor.volume_db = -14.0
 	add_child(_motor)
-	_ortam = AudioStreamPlayer.new()
-	var o: AudioStreamWAV = load("res://ses/ortam.wav")
-	o.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	o.loop_end = o.get_length() * o.mix_rate
-	_ortam.stream = o
-	_ortam.volume_db = -12.0
-	add_child(_ortam)
 	for i in 6:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
@@ -62,8 +54,6 @@ func motor_ayarla(oran: float, gaz: float) -> void:
 	_motor.volume_db = lerpf(-17.0, -9.0, clampf(oran * 0.7 + gaz * 0.4, 0.0, 1.0))
 
 
-func ortam_calis(acik: bool) -> void:
-	if acik and not _ortam.playing:
-		_ortam.play()
-	elif not acik:
-		_ortam.stop()
+## Kasaba ortam sesi (kuş cıvıltısı) oyuncunun isteğiyle kaldırıldı.
+func ortam_calis(_acik: bool) -> void:
+	pass

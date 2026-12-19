@@ -78,6 +78,10 @@ class Govde:
         self.sis = s.get("sis", 0.012)      # yan karın şişkinliği
         self.alt_r = s.get("alt_r", 0.08)
         self.kirisim = s.get("kirisim", 0.7)
+        self.kabarik = s.get("kabarik", 0.0)          # teker üstü çamurluk şişkinliği (m)
+        self.akslar = (s["L"] / 2 - s["on_aks"], -s["L"] / 2 + s["arka_aks"])
+        self.kab_sig = s["R"] * s.get("kabarik_gen", 1.35)
+        self.camurluk = s.get("camurluk", False)      # çamurluk tepesi kaputtan yüksek olabilir (vosvos, 911)
         self.egim = s.get("egim", 0.06)
 
     def y(self, u):
@@ -89,10 +93,12 @@ class Govde:
         zt = self.ust(u)
         W = self.gen(u)
         Wr = min(self.tavan(u), W * 0.97)
-        zk = min(self.kemer(u), zt - 0.05)
+        zk = self.kemer(u) if self.camurluk else min(self.kemer(u), zt - 0.05)
         zk = max(zk, zb + 0.12)
-        rs = min(self.omuz_r, (zt - zk) * 0.35)
-        rr = min(self.tavan_r, (zt - zk - rs) * 0.6, Wr * 0.5)
+        yy = self.y(u)
+        kb = self.kabarik * max(math.exp(-((yy - ya) / self.kab_sig) ** 2) for ya in self.akslar) if self.kabarik else 0.0
+        rs = min(self.omuz_r, max(0.008, (zt - zk) * 0.35))
+        rr = min(self.tavan_r, max(0.006, (zt - zk - rs) * 0.6), Wr * 0.5)
         rb = min(self.alt_r, (zk - zb) * 0.3)
         P = []
         # alt
@@ -109,8 +115,10 @@ class Govde:
             z = z0 + (z1 - z0) * t
             x = W * (0.97 + 0.03 * math.sin(min(1, t * 1.25) * math.pi / 2)) + self.sis * math.sin(t * math.pi)
             x -= max(0.0, t - self.kirisim) * self.egim   # omuz çizgisi: üstü içe yatık, belirgin kırım
+            x += kb * math.sin(min(1.0, t * 1.4) * math.pi / 2)
             P.append((x - (0.012 if t > 0.92 else 0), z, "yan"))
         # omuz yuvarlaması
+        W = W + kb
         Wg = W - rs * 0.9
         for k in range(1, 3):
             a = k / 3 * math.pi / 2
@@ -205,7 +213,41 @@ class Yuzey:
         return hit[0], hit[1]
 
 
-def yama(ad, yz, merkez, yon, ebat, malzeme, kalinlik=0.006, kabarik=0.004, bicim=3.0, nu=8, nv=6, kenar_malz=None, eksenler=None):
+# Far, stop ve ızgara biçimleri: sağ taraf (+x) için, [-1,1] karesinde, merkeze göre yıldız biçimli çokgenler.
+SEKILLER = {
+    "kare": [(-1, -1), (1, -1), (1, 1), (-1, 1)],
+    "yamuk": [(-1, -1), (1, -0.55), (1, 0.75), (-1, 1)],               # dış kenarı daha ince
+    "yamuk_ters": [(-1, -0.6), (1, -1), (1, 1), (-1, 0.7)],            # iç kenarı ince
+    "damla": [(-1, -0.2), (-0.7, -0.85), (0.2, -1), (0.8, -0.7), (1, 0.15), (0.85, 1), (0.2, 0.75), (-0.6, 0.45)],
+    "ok": [(-1, -0.35), (-0.2, -1), (1, -0.3), (1, 1), (0.1, 0.55), (-1, 0.3)],    # dışa ve yukarı kalkan çekik far
+    "ince_cekik": [(-1, -0.6), (0.3, -1), (1, -0.2), (1, 1), (0.4, 0.6), (-1, 0.75)],
+    "altigen": [(-0.7, -1), (0.7, -1), (1, -0.2), (0.85, 1), (-0.85, 1), (-1, -0.2)],
+    "kalkan": [(-0.65, -1), (0.65, -1), (1, 0.1), (0.9, 1), (-0.9, 1), (-1, 0.1)],
+    "dikdortgen_yuvarlak": None,   # süperelips ile çizilir
+}
+
+
+def _sinir(poly, ang):
+    """Çokgenin merkezden 'ang' yönünde kenara uzaklığı."""
+    dx, dy = math.cos(ang), math.sin(ang)
+    en = 1e9
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        ex, ey = x2 - x1, y2 - y1
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-9:
+            continue
+        tt = (x1 * ey - y1 * ex) / den
+        ss = (x1 * dy - y1 * dx) / den
+        if tt > 0 and -1e-6 <= ss <= 1 + 1e-6:
+            en = min(en, tt)
+    return en if en < 1e8 else 1.0
+
+
+def yama(ad, yz, merkez, yon, ebat, malzeme, kalinlik=0.006, kabarik=0.004, bicim=3.0, nu=8, nv=6, kenar_malz=None, eksenler=None,
+         sekil=None):
     """Yüzeyi izleyen kabuk parça (far, stop, ızgara...). merkez: yüzeye bakılan noktanın (a,b) koordinatı,
     yon: ışın yönü (ör. (0,-1,0) önden), ebat: (genişlik, yükseklik), bicim: süperelips üssü (2 oval, 8 köşeli).
     eksenler: ışının başladığı düzlemin iki ekseni (Vector, Vector); verilmezse yona göre seçilir."""
@@ -234,7 +276,10 @@ def yama(ad, yz, merkez, yon, ebat, malzeme, kalinlik=0.006, kabarik=0.004, bici
             if r > 1e-6:
                 ang = math.atan2(b, a)
                 ca, sa = math.cos(ang), math.sin(ang)
-                ex = (abs(ca) ** bicim + abs(sa) ** bicim) ** (-1 / bicim)
+                if sekil:
+                    ex = _sinir(sekil, ang)
+                else:
+                    ex = (abs(ca) ** bicim + abs(sa) ** bicim) ** (-1 / bicim)
                 a2, b2 = ca * ex * r, sa * ex * r
             else:
                 a2, b2 = 0.0, 0.0
@@ -334,7 +379,7 @@ def disk(ad, merkez, r, kalin, eksen, malzeme, seg=20, r2=None):
 
 
 # ---------------------------------------------------------------- teker (lastik + jant + fren)
-def teker2(ad, R, gen, sol=True, jant="bes", jant_oran=0.64, seg=40, sade=False):
+def teker2(ad, R, gen, sol=True, jant="bes", jant_oran=0.64, seg=32, sade=False):
     """X ekseni boyunca duran teker, merkez orijinde. sol: jant yüzü -X'e bakar."""
     w = gen / 2
     j = R * jant_oran
@@ -366,7 +411,8 @@ def teker2(ad, R, gen, sol=True, jant="bes", jant_oran=0.64, seg=40, sade=False)
     # fren diski ve kaliper (jantın arkasında)
     dx = yuz * w * 0.05
     parcalar.append(disk(ad + "_disk", (dx - yuz * 0.02, 0, 0), j * 0.78, 0.025, "x", "metal", seg=24))
-    parcalar.append(yuvarlak_kutu(ad + "_kal", (dx + yuz * 0.012, -j * 0.35, j * 0.55), (0.06, j * 0.5, j * 0.28), "stop", r=0.012))
+    parcalar.append(yuvarlak_kutu(ad + "_kal", (dx + yuz * 0.012, -j * 0.35, j * 0.55), (0.06, j * 0.5, j * 0.28),
+                                  "jant_koyu" if jant == "celik" else "stop", r=0.012))
     # jant yüzü
     dis = yuz * w * 0.82  # dudak düzlemi
     if jant == "celik":
@@ -459,6 +505,109 @@ def ic_mekan(ad, s, y_on_koltuk, z_taban, g=None):
     return p
 
 
+# ---------------------------------------------------------------- modele özel ön ve arka yüz
+def tampon_bandi(ad, yz, s, taraf, z, h, malz, kalkik=0.02, sar=0.35, n_on=14, n_yan=5, gen_oran=0.97):
+    """Gövdeyi ön (taraf=1) ya da arkadan saran yatay bant: tampon, koruma şeridi."""
+    L, w = s["L"], s["W"] / 2
+    yf = taraf * L / 2
+    ray = []   # (başlangıç, yön)
+    for k in range(n_yan):
+        yy = yf - taraf * sar * (1 - k / n_yan)
+        ray.append(((-3.0, yy), (1, 0)))
+    for x in np.linspace(-w * gen_oran, w * gen_oran, n_on):
+        ray.append(((x, yf + taraf * 3.0), (0, -taraf)))
+    for k in range(n_yan):
+        yy = yf - taraf * sar * (k + 1) / n_yan
+        ray.append(((3.0, yy), (-1, 0)))
+    if taraf < 0:
+        ray = ray[::-1]
+    bm = bmesh.new()
+    satirlar = []
+    for (bx, by), (dx, dy) in ray:
+        sat = []
+        for zz in (z - h / 2, z + h / 2):
+            p, n = yz.vur((bx, by, zz), (dx, dy, 0))
+            if p is None:
+                sat = None
+                break
+            nn = Vector((n.x, n.y, 0)).normalized() if abs(n.z) < 0.95 else Vector((-dx, -dy, 0))
+            sat.append((p, nn))
+        if sat:
+            (p0, n0), (p1, n1) = sat
+            satirlar.append([bm.verts.new(p0 - n0 * 0.003), bm.verts.new(p0 + n0 * kalkik), bm.verts.new(p1 + n1 * kalkik),
+                             bm.verts.new(p1 - n1 * 0.003)])
+    if len(satirlar) < 2:
+        bm.free()
+        return None
+    for i in range(len(satirlar) - 1):
+        a_, b_ = satirlar[i], satirlar[i + 1]
+        for j in range(3):
+            bm.faces.new([a_[j], b_[j], b_[j + 1], a_[j + 1]])
+    for sat in (satirlar[0], satirlar[-1]):
+        bm.faces.new(sat)
+    bm.normal_update()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = A.obj_yap(ad, bm)
+    i = A.slot(o, malz)
+    for pp in o.data.polygons:
+        pp.material_index = i
+    return o
+
+
+def yuz_kur(ad, s, yz, g, detay, detay0):
+    """s['on_yuz'] ve s['arka_yuz'] listelerindeki parçaları kurar (far, stop, ızgara, tampon, plaka...)."""
+    L = s["L"]
+    for liste, taraf in ((s.get("on_yuz", []), 1), (s.get("arka_yuz", []), -1)):
+        for k, c in enumerate(liste):
+            tur = c.get("tur", "yama")
+            hedef = detay0 if c.get("lod0") else detay
+            if tur == "tampon":
+                o = tampon_bandi(ad + "_tb%d" % k, yz, s, taraf, c["z"], c["h"], c.get("m", "siyah"), kalkik=c.get("kalkik", 0.02),
+                                 sar=c.get("sar", 0.35), gen_oran=c.get("gen_oran", 0.97))
+                if o:
+                    hedef.append(o)
+                continue
+            if tur == "cubuk":
+                for zz in c["z"]:
+                    nok = [(x, taraf * (L / 2 + 3.0), zz) for x in np.linspace(c["x0"], c["x1"], 10)]
+                    o = serit(ad + "_cb%d" % k, yz, nok, (0, -taraf, 0), c.get("kal", 0.012), c.get("m", "krom"), kalkik=c.get("kalkik", 0.012))
+                    if o:
+                        hedef.append(o)
+                continue
+            if tur == "kutu":
+                for tt in ((-1, 1) if c.get("cift") else (0,)):
+                    xx = (tt or 1) * c.get("x", 0.0) if tt else c.get("x", 0.0)
+                    o = yuvarlak_kutu(ad + "_kt%d" % k, (xx, taraf * (L / 2 + c.get("y_ek", 0.0)), c["z"]), c["b"], c.get("m", "krom"),
+                                      r=c.get("r", 0.02), seg=2)
+                    hedef.append(o)
+                continue
+            if tur == "dikey_cubuk":
+                for xx in c["x"]:
+                    nok = [(xx, taraf * (L / 2 + 3.0), z) for z in np.linspace(c["z0"], c["z1"], 6)]
+                    o = serit(ad + "_dc%d" % k, yz, nok, (0, -taraf, 0), c.get("kal", 0.012), c.get("m", "krom"), kalkik=c.get("kalkik", 0.012))
+                    if o:
+                        hedef.append(o)
+                continue
+            taraflar = (-1, 1) if c.get("cift", True) else (0,)
+            for tt in taraflar:
+                sg = 1 if tt == 0 else tt
+                sek = c.get("sekil")
+                if isinstance(sek, str):
+                    sek = SEKILLER[sek]
+                if sek is not None:
+                    # şekil sağ taraf (+x) için tanımlı; sol taraf aynalanır
+                    sek = [(sg * a_, b_) for a_, b_ in sek]
+                # köşeye saran parçalar: ışın dışarıdan içeri ve geriye doğru gelir, köşe yüzeyini her zaman bulur
+                yon = (-sg * c.get("yan", 0.0) if tt else 0.0, -taraf, -c.get("dusey", 0.0))
+                o = yama(ad + "_y%d" % k, yz, (sg * c.get("x", 0.0) if tt else c.get("x", 0.0), taraf * L / 2, c["z"]), yon, c["e"],
+                         c.get("m", "far_cam"), kalinlik=c.get("kal", 0.008), kabarik=c.get("kab", 0.003), bicim=c.get("bicim", 4.0),
+                         nu=c.get("nu", 8), nv=c.get("nv", 6), kenar_malz=c.get("k"), sekil=sek)
+                if o:
+                    hedef.append(o)
+                else:
+                    print("UYARI yama tutmadı:", ad, "ön" if taraf == 1 else "arka", k, c.get("m"))
+
+
 # ---------------------------------------------------------------- araç kurulumu
 def araba_kur(ad, s):
     A.temizle()
@@ -547,105 +696,108 @@ def araba_kur(ad, s):
             if o:
                 detay0.append(o)
 
-    # ---- farlar (ön yüz kabuk + projektörler + gündüz farı)
-    fz = s["far_z"]
-    fx = s["far_x"]
-    for t in (-1, 1):
-        fyon = (t * s.get("far_yan", 0.0), -1, 0)
-        o = yama(ad + "_far", yz, (t * fx, L / 2, fz), fyon, s["far_ebat"], s.get("far_malz", "far_cam"), kalinlik=0.008, kabarik=0.004,
-                 bicim=s.get("far_bicim", 3.0), kenar_malz="siyah")
-        if o:
-            detay.append(o)
-        # iç: krom yansıtıcı ve projektör
-        for k, dx in enumerate(s.get("projektor", [0.0])):
-            o = yama(ad + "_prj", yz, (t * (fx + dx), L / 2, fz + s.get("prj_dz", 0.0)), fyon, s.get("prj_ebat", (0.07, 0.07)), "far_ic",
-                     kalinlik=0.011, kabarik=0.002,
-                     bicim=2.0, nu=6, nv=6)
-            if o:
-                detay0.append(o)
-        if s.get("drl"):
-            o = yama(ad + "_drl", yz, (t * (fx - 0.02), L / 2, fz - s["far_ebat"][1] * 0.32), fyon, (s["far_ebat"][0] * 0.82, 0.016),
-                     "lamba", kalinlik=0.012, kabarik=0.0, bicim=6.0, nu=8, nv=2)
-            if o:
-                detay0.append(o)
-        # sinyal / sis farı (tampon altında)
-        o = yama(ad + "_sis", yz, (t * w * 0.72, 0, s["sis_z"]), (0, -1, 0), (0.12, 0.05), "far_ic", kalinlik=0.006, bicim=2.5,
-                 nu=6, nv=4, kenar_malz="siyah")
-        if o:
-            detay0.append(o)
-    # ızgara: krom çerçeve + koyu ızgara + çubuklar + amblem
-    iz = s["izgara"]
-    o = yama(ad + "_izc", yz, (0, 0, iz["z"]), (0, -1, 0), (iz["en"] + 0.03, iz["boy"] + 0.03), iz.get("cerceve", "krom"),
-             kalinlik=0.006, bicim=iz.get("bicim", 4.0), nu=10, nv=6)
-    if o:
-        detay.append(o)
-    o = yama(ad + "_izg", yz, (0, 0, iz["z"]), (0, -1, 0), (iz["en"], iz["boy"]), "izgara", kalinlik=0.009, bicim=iz.get("bicim", 4.0),
-             nu=10, nv=6)
-    if o:
-        detay.append(o)
-    for k in range(iz.get("cubuk", 0)):
-        zz = iz["z"] - iz["boy"] / 2 + iz["boy"] * (k + 1) / (iz["cubuk"] + 1)
-        nok = [(x, -5.0, zz) for x in np.linspace(-iz["en"] * 0.46, iz["en"] * 0.46, 10)]
-        # ön yüzde, ızgaranın biraz önünde
-        o = serit(ad + "_izb", yz, [(x, L, zz) for x in np.linspace(-iz["en"] * 0.46, iz["en"] * 0.46, 10)], (0, -1, 0),
-                  iz.get("cubuk_kalin", 0.012), iz.get("cubuk_malz", "krom"), kalkik=0.014)
-        if o:
-            detay0.append(o)
-        _ = nok
-    o = yama(ad + "_amb", yz, (0, 0, iz["z"] + iz.get("amb_dz", 0.0)), (0, -1, 0), (0.08, 0.06), "krom", kalinlik=0.018, bicim=2.0,
-             nu=6, nv=6)
-    if o:
-        detay0.append(o)
-    # alt hava girişi
-    if s.get("alt_giris"):
-        ag = s["alt_giris"]
-        o = yama(ad + "_ag", yz, (0, 0, ag[0]), (0, -1, 0), (ag[1], ag[2]), "izgara", kalinlik=0.006, bicim=5.0, nu=10, nv=4)
-        if o:
-            detay.append(o)
-    # tamponlar (klasik araçta krom)
-    if s.get("krom_tampon"):
-        for yon in (1, -1):
-            zt = s["tampon_z"]
-            yy = yon * (L / 2 + 0.03)
-            o = yuvarlak_kutu(ad + "_tmp", (0, yy, zt), (W * 0.98, 0.1, 0.12), "krom", r=0.04, seg=3)
-            detay.append(o)
-            for t in (-1, 1):
-                o = yuvarlak_kutu(ad + "_tmpk", (t * w * 0.55, yy + yon * 0.04, zt), (0.06, 0.08, 0.16), "siyah", r=0.02)
-                detay0.append(o)
+    if "on_yuz" in s:
+        yuz_kur(ad, s, yz, g, detay, detay0)
     else:
-        # plastik alt tampon şeridi ve arka difüzör
-        for yon in (1, -1):
-            zz = s["tampon_z"]
-            o = yama(ad + "_tms", yz, (0, 0, zz), (0, -yon, 0), (W * 0.82, 0.05), "siyah", kalinlik=0.008, bicim=8.0, nu=12, nv=2)
+        # ---- farlar (ön yüz kabuk + projektörler + gündüz farı)
+        fz = s["far_z"]
+        fx = s["far_x"]
+        for t in (-1, 1):
+            fyon = (t * s.get("far_yan", 0.0), -1, 0)
+            o = yama(ad + "_far", yz, (t * fx, L / 2, fz), fyon, s["far_ebat"], s.get("far_malz", "far_cam"), kalinlik=0.008, kabarik=0.004,
+                     bicim=s.get("far_bicim", 3.0), kenar_malz="siyah")
             if o:
                 detay.append(o)
-    # plakalar
-    for yon in (1, -1):
-        zp = s["plaka_z"][0 if yon == 1 else 1]
-        o = yama(ad + "_plk", yz, (0, 0, zp), (0, -yon, 0), (0.52, 0.11), "plaka", kalinlik=0.008, bicim=10.0, nu=4, nv=2,
-                 kenar_malz="siyah")
+            # iç: krom yansıtıcı ve projektör
+            for k, dx in enumerate(s.get("projektor", [0.0])):
+                o = yama(ad + "_prj", yz, (t * (fx + dx), L / 2, fz + s.get("prj_dz", 0.0)), fyon, s.get("prj_ebat", (0.07, 0.07)), "far_ic",
+                         kalinlik=0.011, kabarik=0.002,
+                         bicim=2.0, nu=6, nv=6)
+                if o:
+                    detay0.append(o)
+            if s.get("drl"):
+                o = yama(ad + "_drl", yz, (t * (fx - 0.02), L / 2, fz - s["far_ebat"][1] * 0.32), fyon, (s["far_ebat"][0] * 0.82, 0.016),
+                         "lamba", kalinlik=0.012, kabarik=0.0, bicim=6.0, nu=8, nv=2)
+                if o:
+                    detay0.append(o)
+            # sinyal / sis farı (tampon altında)
+            o = yama(ad + "_sis", yz, (t * w * 0.72, 0, s["sis_z"]), (0, -1, 0), (0.12, 0.05), "far_ic", kalinlik=0.006, bicim=2.5,
+                     nu=6, nv=4, kenar_malz="siyah")
+            if o:
+                detay0.append(o)
+        # ızgara: krom çerçeve + koyu ızgara + çubuklar + amblem
+        iz = s["izgara"]
+        o = yama(ad + "_izc", yz, (0, 0, iz["z"]), (0, -1, 0), (iz["en"] + 0.03, iz["boy"] + 0.03), iz.get("cerceve", "krom"),
+                 kalinlik=0.006, bicim=iz.get("bicim", 4.0), nu=10, nv=6)
         if o:
             detay.append(o)
-        o = yama(ad + "_plkm", yz, (-0.215 * yon, 0, zp), (0, -yon, 0), (0.045, 0.1), "plaka_mavi", kalinlik=0.0095, bicim=10.0, nu=2, nv=2)
-        if o:
-            detay0.append(o)
-    # stoplar
-    sz = s["stop_z"]
-    sx = s["stop_x"]
-    for t in (-1, 1):
-        o = yama(ad + "_stp", yz, (t * sx, 0, sz), (0, 1, 0), s["stop_ebat"], "stop", kalinlik=0.008, kabarik=0.003,
-                 bicim=s.get("stop_bicim", 4.0), kenar_malz="stop_koyu")
+        o = yama(ad + "_izg", yz, (0, 0, iz["z"]), (0, -1, 0), (iz["en"], iz["boy"]), "izgara", kalinlik=0.009, bicim=iz.get("bicim", 4.0),
+                 nu=10, nv=6)
         if o:
             detay.append(o)
-        o = yama(ad + "_stpi", yz, (t * (sx - s["stop_ebat"][0] * 0.15), 0, sz), (0, 1, 0), (s["stop_ebat"][0] * 0.45, s["stop_ebat"][1] * 0.35),
-                 "far_ic", kalinlik=0.011, bicim=4.0, nu=4, nv=2)
+        for k in range(iz.get("cubuk", 0)):
+            zz = iz["z"] - iz["boy"] / 2 + iz["boy"] * (k + 1) / (iz["cubuk"] + 1)
+            nok = [(x, -5.0, zz) for x in np.linspace(-iz["en"] * 0.46, iz["en"] * 0.46, 10)]
+            # ön yüzde, ızgaranın biraz önünde
+            o = serit(ad + "_izb", yz, [(x, L, zz) for x in np.linspace(-iz["en"] * 0.46, iz["en"] * 0.46, 10)], (0, -1, 0),
+                      iz.get("cubuk_kalin", 0.012), iz.get("cubuk_malz", "krom"), kalkik=0.014)
+            if o:
+                detay0.append(o)
+            _ = nok
+        o = yama(ad + "_amb", yz, (0, 0, iz["z"] + iz.get("amb_dz", 0.0)), (0, -1, 0), (0.08, 0.06), "krom", kalinlik=0.018, bicim=2.0,
+                 nu=6, nv=6)
         if o:
             detay0.append(o)
-    if s.get("stop_serit"):
-        o = yama(ad + "_sts", yz, (0, 0, sz + 0.02), (0, 1, 0), (sx * 2 - s["stop_ebat"][0] * 0.6, 0.025), "stop_koyu", kalinlik=0.008,
-                 bicim=8.0, nu=10, nv=2)
-        if o:
-            detay0.append(o)
+        # alt hava girişi
+        if s.get("alt_giris"):
+            ag = s["alt_giris"]
+            o = yama(ad + "_ag", yz, (0, 0, ag[0]), (0, -1, 0), (ag[1], ag[2]), "izgara", kalinlik=0.006, bicim=5.0, nu=10, nv=4)
+            if o:
+                detay.append(o)
+        # tamponlar (klasik araçta krom)
+        if s.get("krom_tampon"):
+            for yon in (1, -1):
+                zt = s["tampon_z"]
+                yy = yon * (L / 2 + 0.03)
+                o = yuvarlak_kutu(ad + "_tmp", (0, yy, zt), (W * 0.98, 0.1, 0.12), "krom", r=0.04, seg=3)
+                detay.append(o)
+                for t in (-1, 1):
+                    o = yuvarlak_kutu(ad + "_tmpk", (t * w * 0.55, yy + yon * 0.04, zt), (0.06, 0.08, 0.16), "siyah", r=0.02)
+                    detay0.append(o)
+        else:
+            # plastik alt tampon şeridi ve arka difüzör
+            for yon in (1, -1):
+                zz = s["tampon_z"]
+                o = yama(ad + "_tms", yz, (0, 0, zz), (0, -yon, 0), (W * 0.82, 0.05), "siyah", kalinlik=0.008, bicim=8.0, nu=12, nv=2)
+                if o:
+                    detay.append(o)
+        # plakalar
+        for yon in (1, -1):
+            zp = s["plaka_z"][0 if yon == 1 else 1]
+            o = yama(ad + "_plk", yz, (0, 0, zp), (0, -yon, 0), (0.52, 0.11), "plaka", kalinlik=0.008, bicim=10.0, nu=4, nv=2,
+                     kenar_malz="siyah")
+            if o:
+                detay.append(o)
+            o = yama(ad + "_plkm", yz, (-0.215 * yon, 0, zp), (0, -yon, 0), (0.045, 0.1), "plaka_mavi", kalinlik=0.0095, bicim=10.0, nu=2, nv=2)
+            if o:
+                detay0.append(o)
+        # stoplar
+        sz = s["stop_z"]
+        sx = s["stop_x"]
+        for t in (-1, 1):
+            o = yama(ad + "_stp", yz, (t * sx, 0, sz), (0, 1, 0), s["stop_ebat"], "stop", kalinlik=0.008, kabarik=0.003,
+                     bicim=s.get("stop_bicim", 4.0), kenar_malz="stop_koyu")
+            if o:
+                detay.append(o)
+            o = yama(ad + "_stpi", yz, (t * (sx - s["stop_ebat"][0] * 0.15), 0, sz), (0, 1, 0), (s["stop_ebat"][0] * 0.45, s["stop_ebat"][1] * 0.35),
+                     "far_ic", kalinlik=0.011, bicim=4.0, nu=4, nv=2)
+            if o:
+                detay0.append(o)
+        if s.get("stop_serit"):
+            o = yama(ad + "_sts", yz, (0, 0, sz + 0.02), (0, 1, 0), (sx * 2 - s["stop_ebat"][0] * 0.6, 0.025), "stop_koyu", kalinlik=0.008,
+                     bicim=8.0, nu=10, nv=2)
+            if o:
+                detay0.append(o)
     # aynalar: kol + kabuk + cam
     ua = s["ayna_u"]
     za = s["kemer_y"] + 0.06
@@ -682,7 +834,7 @@ def araba_kur(ad, s):
     # yan marşpiyel (koyu)
     for t in (-1, 1):
         nok = [(t * 3.0, g.y(u), s["alt"][3][1] + 0.035) for u in np.linspace(g_u(g, y_arka + R * 1.3), g_u(g, y_on - R * 1.3), 14)]
-        o = serit(ad + "_mrs", yz, nok, (-t, 0, 0), 0.06, s.get("mars_malz", "siyah"), kalkik=0.004)
+        o = serit(ad + "_mrs", yz, nok, (-t, 0, 0), s.get("mars_gen", 0.06), s.get("mars_malz", "siyah"), kalkik=s.get("mars_kalkik", 0.004))
         if o:
             detay.append(o)
     # silecekler, anten, egzoz
@@ -723,17 +875,19 @@ def araba_kur(ad, s):
         tk = teker2(isim, R, s["teker_gen"], sol=(t < 0), jant=s.get("jant", "bes"), jant_oran=s.get("jant_oran", 0.64))
         tk.location = (t * (w - s["teker_gen"] / 2 - 0.035), yy, zaks)
         tekerler.append(tk)
-    sade = []
+    # sade tekerler: orta (LOD1) ve uzak (LOD2) gövdeye gömülür; ayrıntılı dönen tekerler yalnız yakında çizilir
+    sade, sade1 = [], []
     for yy in (y_on, y_arka):
         for t in (-1, 1):
-            tk = teker2("sade", R, s["teker_gen"], sol=(t < 0), sade=True)
-            tk.location = (t * (w - s["teker_gen"] / 2 - 0.035), yy, zaks)
-            sade.append(tk)
+            for liste, seg in ((sade, 12), (sade1, 20)):
+                tk = teker2("sade", R, s["teker_gen"], sol=(t < 0), sade=True, seg=seg)
+                tk.location = (t * (w - s["teker_gen"] / 2 - 0.035), yy, zaks)
+                liste.append(tk)
 
     G0 = A.birlestir([g0] + detay + detay0 + ic, "govde0")
-    G1 = A.birlestir([g1] + detay, "govde1")
+    G1 = A.birlestir([g1] + detay + sade1, "govde1")
     G2 = A.birlestir([g2] + sade, "govde2")
-    for o in [g0, g1, g2] + detay + detay0 + ic + sade:
+    for o in [g0, g1, g2] + detay + detay0 + ic + sade + sade1:
         A.sil(o)
     son = [son_hal3(G0, "govde0", cam_saydam=True), son_hal3(G1, "govde1"), son_hal3(G2, "govde2")]
     for tk in tekerler:
@@ -960,6 +1114,8 @@ ARABALAR = {
 
 
 if __name__ == "__main__":
-    adlar = sys.argv[1:] or list(ARABALAR)
+    # Oyundaki binek araçlar artık tools/modeller.py ile üretilir (gerçek araçlardan esinlenen tarifler).
+    # Buradaki ARABALAR yalnız eski genel tarifler; adı verilirse yine üretilir.
+    adlar = sys.argv[1:]
     for a in adlar:
         araba_kur(a, ARABALAR[a])

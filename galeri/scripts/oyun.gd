@@ -79,13 +79,47 @@ func _ready() -> void:
 	Ses.motor_calis(true)
 	Ses.ortam_calis(true)
 	hud.mesaj("Günaydın! Galerin kasaba girişinde, haritada G harfi.", 5.0)
+	_isit.call_deferred()
+
+
+## Isınma: bütün araç ve karakter modellerini açılışta yükler ve kara ekranın arkasında bir kez
+## çizdirir. Böylece gölgelendiriciler (shader) ve modeller oyun sırasında, ilk müşteri ya da araç
+## geldiğinde değil, açılışta hazırlanır; o anlardaki takılma ortadan kalkar.
+func _isit() -> void:
+	hud.karartma.color = Color(0, 0, 0, 1)
+	var kok := Node3D.new()
+	kok.name = "Isinma"
+	add_child(kok)
+	var kt := kamera.global_transform
+	kok.global_transform = Transform3D(kt.basis, kt.origin + kt.basis * Vector3(0, -1.0, -7.0))
+	var modeller := {"pikap": true}
+	for k: Dictionary in AracVeri.KATALOG:
+		modeller[k["model"]] = true
+	var x := -3.0
+	for ad: String in modeller:
+		var m := AracModel.yap(ad, Color(0.6, 0.6, 0.6), 0.2, 0.1)
+		kok.add_child(m)
+		m.position = Vector3(x, 0, 0)
+		x += 0.4
+	var rng := RandomNumberGenerator.new()
+	for ad: String in Kisi.MODELLER:
+		var kisi := Kisi.yap(ad, rng)
+		kok.add_child(kisi)
+		kisi.position = Vector3(rng.randf_range(-2, 2), 0, 1.5)
+	for i in 3:
+		await get_tree().process_frame
+	kok.queue_free()
+	hud.karart(0.0, 0.6)
 
 
 func _kalite() -> void:
 	ortam.kalite_uygula()
 	kasaba.kalite_uygula()
-	# düşük kalitede 3B çözünürlüğü biraz düşür (dokunmatik arayüz net kalır)
-	get_viewport().scaling_3d_scale = [0.8, 0.9, 1.0][clampi(Ayar.kalite, 0, 2)]
+	var k := clampi(Ayar.kalite, 0, 2)
+	# 3B çözünürlüğü kaliteye göre düşür (dokunmatik arayüz tam çözünürlükte, net kalır)
+	get_viewport().scaling_3d_scale = [0.7, 0.85, 1.0][k]
+	# düşük kalitede 30 FPS sabit: dalgalanan 40-50 FPS yerine düzenli kare akışı takılma hissini giderir
+	Engine.max_fps = 30 if k == 0 else 60
 
 
 func _gorunumleri_kur() -> void:
@@ -112,7 +146,7 @@ func _process(dt: float) -> void:
 		_saat_isik = 0.0
 		ortam.saat_ayarla(dakika / 60.0)
 	if mod == "surus":
-		Ses.motor_ayarla(absf(arac.hiz) / arac.max_hiz, arac.gaz)
+		Ses.motor_ayarla(arac.motor_oran(), arac.gaz)
 		hud.hiz_etiket.text = str(int(round(arac.km_saat())))
 		_bolge_kontrol()
 	if _oto_pilot:

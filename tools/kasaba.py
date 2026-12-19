@@ -817,7 +817,7 @@ def oto_pazari():
     VERI["yerler"]["oto_pazari"] = dict(merkez=[cx, cz], bolge=[x0 + 6, cz, 7.0], boyut=[W, D])
     YASAK.append((x0, z0, x1, z1))
     # park etmiş satılık araçlar
-    modeller = ["klio", "gulf", "korolla", "sahan", "klio", "gulf", "korolla", "sahan"]
+    modeller = ["klio", "toros", "korolla", "sahan", "dobla", "gulf", "pasat", "anadal"]
     renkler = ["c62828", "1e5aa8", "e8e8e4", "d4b36a", "2e7d32", "37474f", "8d1b1b", "f0f0f0"]
     i = 0
     for r in range(2):

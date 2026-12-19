@@ -30,6 +30,9 @@ func tamam() -> bool:
 
 
 func _gui_input(e: InputEvent) -> void:
+	# dokunmatikte fare olayları, masaüstünde dokunma olayları taklittir (aygıt -1): ikisini birden işleme
+	if e.device == -1:
+		return
 	if e is InputEventScreenTouch:
 		var t := e as InputEventScreenTouch
 		if t.pressed and _parmak < 0:
