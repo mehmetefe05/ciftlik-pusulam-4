@@ -23,6 +23,7 @@ var galeri_kok: Control
 var galeri_baslik: Label
 var gorunum_etiket: Label
 var ayar_panel: PanelContainer
+var _gezinme: Array[Control] = []
 var _mesaj_sure := 0.0
 var _fps_zaman := 0.0
 
@@ -126,10 +127,12 @@ func _ready() -> void:
 	Arayuz.yerlestir(bilgi, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -150))
 	bilgi.custom_minimum_size = Vector2(860, 0)
 	galeri_kok.add_child(bilgi)
-	var bl := Arayuz.etiket("Burası senin ilk galerin. Araç alıp satma bir sonraki aşamada geliyor.", 26)
+	var bl := Arayuz.etiket("Satıcı ve alıcılar gelince haber veririm. Beklemek için ⏩ Müşteri bekle.", 26)
 	bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bilgi.add_child(bl)
+	Arayuz.yerlestir(bilgi, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -260))
+	_gezinme = [onceki, sonraki, bin, bilgi, gorunum_etiket]
 
 	_ayar_paneli_kur(kok)
 
@@ -219,6 +222,12 @@ static func binlik(n: int) -> String:
 func saat_yaz(gun: int, dakika: float) -> void:
 	var dk := int(dakika)
 	saat_etiket.text = "Gün %d • %02d:%02d" % [gun, dk / 60, dk % 60]
+
+
+## Görüşme sırasında galeri gezinme düğmelerini gizler.
+func gezinme_goster(goster: bool) -> void:
+	for c in _gezinme:
+		c.visible = goster
 
 
 func mod(galeri: bool) -> void:

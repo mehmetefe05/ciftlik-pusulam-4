@@ -5,6 +5,8 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.has("onizle"):
 		add_child(load("res://scripts/onizleme.gd").new())
+	elif args.has("karakter_onizle"):
+		add_child(load("res://scripts/karakter_onizle.gd").new())
 	elif args.has("kasaba_onizle"):
 		add_child(load("res://scripts/kasaba_onizle.gd").new())
 	elif args.has("selftest") or args.has("ekran"):

@@ -10,6 +10,8 @@ var hatalar: Array[String] = []
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	oyun = Oyun.new()
+	oyun.kayit_kullan = false
+	oyun.olaylar_acik = false
 	get_parent().add_child.call_deferred(oyun)
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -30,6 +32,127 @@ func _kontrol(kosul: bool, metin: String) -> void:
 	else:
 		print("TEST HATA: ", metin)
 		hatalar.append(metin)
+
+
+# ------------------------------------------------------------------ Aşama 2: alım satım
+## Arayüz bir cevap bekleyene kadar bekler; beklenen türü döner ("" = görüşme bitti).
+func _ui_bekle(sure := 20.0) -> String:
+	var gi := oyun.galeri_is
+	var t := 0.0
+	while t < sure:
+		if gi.ui.bekleyen != "":
+			await _bekle(0.15)
+			return gi.ui.bekleyen
+		if not gi.mesgul:
+			return ""
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	return "zaman_asimi"
+
+
+## Görüşmeyi otomatik yürütür. ekran: adım adım ekran görüntüsü alır (ad önekiyle).
+func _gorusmeyi_yurut(onek: String, ekran: bool) -> Array:
+	var gi := oyun.galeri_is
+	var ui := gi.ui
+	var adimlar := []
+	var parcalar := ["kaporta", "lastik", "ic", "bitti"]
+	var teklif_verildi := false
+	var cekilen := {}
+	while true:
+		var tur := await _ui_bekle()
+		if tur == "" or tur == "zaman_asimi":
+			adimlar.append(tur)
+			break
+		adimlar.append(tur)
+		if ekran and not cekilen.has(tur):
+			cekilen[tur] = true
+			await _bekle(0.6)
+			await _cek("%s_%s" % [onek, tur])
+		match tur:
+			"bildirim":
+				ui.cevapla("Görüş")
+			"soru":
+				var sec: Variant = ui.son_secenekler[0]
+				for tercih in ["incele", "soyle", "tamam"]:
+					if ui.son_secenekler.has(tercih):
+						sec = tercih
+						break
+				ui.cevapla(sec)
+			"incele":
+				var p: String = parcalar.pop_front() if not parcalar.is_empty() else "bitti"
+				ui.cevapla(p)
+				if p == "lastik" and ekran:
+					await _bekle(0.8)
+					await _cek("%s_inceleme_lastik" % onek)
+			"pazarlik":
+				if adimlar.count("pazarlik") > 6:
+					ui.cevapla("vazgec")
+				elif not teklif_verildi:
+					teklif_verildi = true
+					ui.cevapla("teklif")
+				else:
+					ui.cevapla("kabul")
+			"odeme":
+				var tutar: int = ui.get_meta("odeme_tutar")
+				while ui.masadaki + 1000 <= tutar:
+					ui.para_koy(1000)
+				while ui.masadaki + 100 <= tutar:
+					ui.para_koy(100)
+				if ekran:
+					await _cek("%s_odeme_sayildi" % onek)
+				ui.cevapla("ver" if ui.masadaki == tutar else "vazgec")
+			"sayma":
+				ui.hepsini_say()
+				await _bekle(0.2)
+				if ekran:
+					await _cek("%s_sayma_bitti" % onek)
+				var anlasilan: int = gi.get_meta("son_anlasma", 0)
+				ui.cevapla("eksik" if ui.makine < anlasilan else "tamam")
+			"imza":
+				ui.imza_alani.otomatik_imza()
+				await _bekle(0.1)
+				if ekran:
+					await _cek("%s_imza_atildi" % onek)
+				ui.cevapla("imzala")
+			"fiyat":
+				ui.cevapla("tamam")
+			"liste":
+				ui.cevapla("kapat")
+	return adimlar
+
+
+func _ticaret_testi(ekran: bool) -> void:
+	var gi := oyun.galeri_is
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	# satıcı: ucuz bir araç, acil paraya ihtiyacı olan
+	var a := AracVeri.uret(rng, 2700, AracVeri.SATICILAR[0])
+	var para0 := oyun.para
+	gi.satici_gorusmesi({"tip": AracVeri.SATICILAR[0], "arac": a})
+	var adimlar := await _gorusmeyi_yurut("12_alis", ekran)
+	print("satıcı adımları: ", adimlar, " sonuç: ", gi.son_sonuc)
+	_kontrol(gi.son_sonuc == "alindi", "satıcıdan araç alındı (%s)" % gi.son_sonuc)
+	if gi.son_sonuc != "alindi":
+		return
+	_kontrol(adimlar.has("incele") and adimlar.has("pazarlik") and adimlar.has("odeme") and adimlar.has("imza"),
+		"göz kontrolü, pazarlık, ödeme ve imza adımları geçildi")
+	var b: Dictionary = gi.araclar[0]
+	_kontrol(oyun.para == para0 - int(b["alis"]), "kasadan ödendi (₺ %d)" % int(b["alis"]))
+	_kontrol(gi.kartlar.has(int(b["yer"])) and int(b["ilan"]) > 0, "araç sahada, fiyat kartı asılı (₺ %d)" % int(b["ilan"]))
+	_kontrol((b["incelenen"] as Array).has("lastik"), "lastikler incelendi")
+	if ekran:
+		oyun.gorunume_gec(0)
+		await _bekle(0.8)
+		await _cek("13_saha_fiyat_karti")
+	# alıcı: dolandırıcı (para sayma makinesinde eksik ya da sahte çıkmalı)
+	var para1 := oyun.para
+	gi.alici_gorusmesi({"tip": AracVeri.ALICILAR[7]})
+	adimlar = await _gorusmeyi_yurut("14_satis", ekran)
+	print("alıcı adımları: ", adimlar, " sonuç: ", gi.son_sonuc, " anlaşma: ", gi.get_meta("son_anlasma", 0))
+	_kontrol(gi.son_sonuc == "satildi", "araç alıcıya satıldı (%s)" % gi.son_sonuc)
+	_kontrol(adimlar.has("sayma") and adimlar.has("imza"), "para sayma ve imza adımları geçildi")
+	_kontrol(gi.araclar.is_empty(), "satılan araç sahadan kalktı")
+	_kontrol(oyun.para == para1 + int(gi.get_meta("son_anlasma", 0)), "eksik para fark edildi, kasaya tam girdi (₺ %d)" % (oyun.para - para1))
 
 
 func _git(noktalar: Array, sure: float) -> bool:
@@ -56,7 +179,7 @@ func _selftest() -> void:
 	# 1) galerinin önüne sür
 	var g: Dictionary = oyun.kasaba.yer("galeri1")
 	var pk := Vector2(g["park"][0], g["park"][1])
-	var vardi := await _git([Vector2(-176, -2.0), Vector2(-184, 4.0), pk], 25.0)
+	var vardi := await _git([Vector2(-176, -2.0), Vector2(g["kapi"][0], 4.0), pk], 25.0)
 	_kontrol(vardi, "araç galerinin önüne sürüldü")
 	await _bekle(0.3)
 	_kontrol(oyun._bolge == "galeri1", "galeri bölgesi algılandı")
@@ -66,10 +189,11 @@ func _selftest() -> void:
 	await _bekle(1.2)
 	_kontrol(oyun.mod == "galeri", "galeri görünümüne geçildi")
 	_kontrol(oyun.sabit_kamera.current, "sabit kamera etkin")
-	for k in 3:
+	for k in oyun.gorunumler.size():
 		oyun.gorunume_gec(k)
 		await _bekle(0.2)
 	_kontrol(oyun.ofis_isigi.visible, "ofis görünümünde ışık açık")
+	await _ticaret_testi(false)
 	oyun.arabaya_bin()
 	await _bekle(1.2)
 	_kontrol(oyun.mod == "surus" and oyun.kamera.current, "arabaya binildi")
@@ -132,15 +256,20 @@ func _ekran() -> void:
 	oyun._oto_pilot = null
 	# 2) galerinin önü
 	var g: Dictionary = oyun.kasaba.yer("galeri1")
-	await _git([Vector2(-184, 4.0), Vector2(g["park"][0], g["park"][1])], 20.0)
+	await _git([Vector2(g["kapi"][0], 4.0), Vector2(g["park"][0], g["park"][1])], 20.0)
 	await _bekle(1.0)
 	await _cek("02_galeri_onu")
 	# 3) galeri görünümleri
 	oyun.galeriye_gir()
 	await _bekle(1.2)
-	for k in 3:
+	var adlar := ["03_galeri_saha", "04_galeri_giris", "05_galeri_ofis", "05b_galeri_masa"]
+	for k in oyun.gorunumler.size():
 		oyun.gorunume_gec(k)
-		await _cek("0%d_galeri_%s" % [3 + k, ["saha", "giris", "ofis"][k]])
+		await _cek(adlar[k] if k < adlar.size() else "05_galeri_%d" % k)
+	if OS.get_environment("GALERI_SADECE") != "":
+		await _ticaret_testi(true)
+		return
+	await _ticaret_testi(true)
 	oyun.arabaya_bin()
 	await _bekle(1.0)
 	# 4) meydan

@@ -16,6 +16,7 @@ func _ready() -> void:
 	var sahne: Node3D = (load("res://models/kasaba.glb") as PackedScene).instantiate()
 	add_child(sahne)
 	_malzemeleri_tak(sahne)
+	_galeri_yukle()
 	_carpismalari_kur()
 	_park_araclari()
 	kalite_uygula()
@@ -62,6 +63,31 @@ func _malzemeleri_tak(n: Node) -> void:
 		mi.visibility_range_end = 300.0
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	mi.visibility_range_end_margin = 10.0
+
+
+## Galeri 1 ayrı, dokulu bir model (tools/galeri.py). z_ zemin, d_ dış yapı, i_ ofisin içi.
+func _galeri_yukle() -> void:
+	var g: Dictionary = yer("galeri1")
+	var sahne: Node3D = (load("res://models/galeri1.glb") as PackedScene).instantiate()
+	sahne.name = "Galeri1"
+	sahne.position = Vector3(g["merkez"][0], 0.0, g["merkez"][1])
+	add_child(sahne)
+	for mi: MeshInstance3D in sahne.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i)
+			mi.set_surface_override_material(i, Malzeme.galeri_malzeme(m.resource_name if m else "Palet"))
+		var isim := String(mi.name)
+		mi.visibility_range_end_margin = 10.0
+		if isim.begins_with("z_"):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.visibility_range_end = 430.0
+		elif isim.begins_with("i_"):
+			# ofisin içi: yalnızca yakından (ofis görünümü ve sahadan bakınca)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.visibility_range_end = 45.0
+		else:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			mi.visibility_range_end = 300.0
 
 
 func kalite_uygula() -> void:

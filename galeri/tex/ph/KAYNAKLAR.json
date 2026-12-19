@@ -1,0 +1,42 @@
+{
+ "ahsap": {
+  "id": "kitchen_wood",
+  "adres": "https://polyhaven.com/a/kitchen_wood",
+  "dosyalar": {
+   "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_diff_1k.jpg",
+   "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_nor_gl_1k.jpg"
+  }
+ },
+ "karo": {
+  "id": "floor_tiles_08",
+  "adres": "https://polyhaven.com/a/floor_tiles_08",
+  "dosyalar": {
+   "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_diff_1k.jpg",
+   "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_08/floor_tiles_08_nor_gl_1k.jpg"
+  }
+ },
+ "fayans": {
+  "id": "interior_tiles",
+  "adres": "https://polyhaven.com/a/interior_tiles",
+  "dosyalar": {
+   "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_diff_1k.jpg",
+   "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/interior_tiles/interior_tiles_nor_gl_1k.jpg"
+  }
+ },
+ "mermer": {
+  "id": "marble_01",
+  "adres": "https://polyhaven.com/a/marble_01",
+  "dosyalar": {
+   "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg",
+   "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_nor_gl_1k.jpg"
+  }
+ },
+ "kumas": {
+  "id": "fabric_pattern_05",
+  "adres": "https://polyhaven.com/a/fabric_pattern_05",
+  "dosyalar": {
+   "diff": "yok: 'Diffuse'",
+   "nor": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_05/fabric_pattern_05_nor_gl_1k.jpg"
+  }
+ }
+}

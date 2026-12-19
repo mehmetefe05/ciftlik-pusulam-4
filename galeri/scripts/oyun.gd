@@ -25,6 +25,11 @@ var _bolge := ""
 var _saat_isik := 0.0
 var _oto_pilot: OtoPilot
 var _perf: Dictionary = {}
+var hiz_carpani := 1.0      # "Müşteri bekle" ile zaman hızlanır
+var kayit_kullan := true    # testlerde kapalı
+var olaylar_acik := true    # testlerde müşteriler elle çağrılır
+var galeri_is: GaleriIs
+var _kamera_tw: Tween
 
 
 func _ready() -> void:
@@ -51,11 +56,10 @@ func _ready() -> void:
 	ofis_isigi = OmniLight3D.new()
 	ofis_isigi.light_color = Color(1.0, 0.9, 0.75)
 	ofis_isigi.light_energy = 1.4
-	ofis_isigi.omni_range = 5.5
+	ofis_isigi.omni_range = 6.5
 	ofis_isigi.visible = false
 	add_child(ofis_isigi)
 	_gorunumleri_kur()
-	_tabela_yazisi()
 
 	hud = Hud.new()
 	add_child(hud)
@@ -67,6 +71,9 @@ func _ready() -> void:
 	hud.galeri_onceki.connect(func() -> void: gorunume_gec(gorunum_i - 1))
 	hud.galeri_sonraki.connect(func() -> void: gorunume_gec(gorunum_i + 1))
 	hud.perf_testi.connect(performans_testi)
+	galeri_is = GaleriIs.new(self)
+	add_child(galeri_is)
+	galeri_is.yukle()
 	hud.para_yaz(para)
 	Ayar.degisti.connect(_kalite)
 	_kalite()
@@ -82,43 +89,22 @@ func _kalite() -> void:
 	get_viewport().scaling_3d_scale = [0.8, 0.9, 1.0][clampi(Ayar.kalite, 0, 2)]
 
 
-func _tabela_yazisi() -> void:
-	var t: Dictionary = kasaba.yer("tabela")
-	if t.is_empty():
-		return
-	var l := Label3D.new()
-	l.text = "OTO GALERİ"
-	l.font = Arayuz.font()
-	l.font_size = 120
-	l.pixel_size = 0.0045
-	l.modulate = Color("1d2733")
-	l.outline_size = 0
-	l.position = Vector3(t["p"][0], t["p"][1] + 0.1, t["p"][2] - 0.02)
-	l.rotation.y = PI  # yola (kuzeye) baksın
-	l.visibility_range_end = 120.0
-	add_child(l)
-	var l2 := l.duplicate() as Label3D
-	l2.text = "Güvenilir alım satım"
-	l2.font_size = 52
-	l2.position.y -= 0.42
-	add_child(l2)
-
-
 func _gorunumleri_kur() -> void:
 	var g: Dictionary = kasaba.yer("galeri1")
 	var o: Dictionary = kasaba.yer("ofis")
 	var c := Vector3(g["merkez"][0], 0, g["merkez"][1])
 	var op := Vector3(o["p"][0], 0, o["p"][2])
 	gorunumler = [
-		{"ad": "Saha", "p": c + Vector3(13.5, 4.3, 11.5), "b": c + Vector3(-2.0, 0.4, -2.5), "fov": 62.0},
-		{"ad": "Giriş ve tabela", "p": c + Vector3(13.0, 2.4, -17.5), "b": c + Vector3(-2.0, 1.5, 5.0), "fov": 60.0},
-		{"ad": "Ofis", "p": op + Vector3(-2.7, 2.05, -0.95), "b": op + Vector3(1.2, 1.0, 0.7), "fov": 72.0, "ic": true},
+		{"ad": "Saha", "p": c + Vector3(-11.0, 3.4, -11.5), "b": c + Vector3(3.0, 0.4, 2.5), "fov": 62.0},
+		{"ad": "Giriş ve tabela", "p": c + Vector3(9.0, 1.7, -23.0), "b": c + Vector3(0.0, 2.6, -8.0), "fov": 58.0},
+		{"ad": "Ofis", "p": op + Vector3(-3.55, 2.1, -1.4), "b": op + Vector3(1.4, 0.75, 0.9), "fov": 74.0, "ic": true},
+		{"ad": "Masa", "p": op + Vector3(0.15, 1.72, 1.58), "b": op + Vector3(-0.5, 0.92, -0.7), "fov": 68.0, "ic": true},
 	]
 
 
 func _process(dt: float) -> void:
 	# saat
-	dakika += dt / DAKIKA_SANIYE
+	dakika += dt / DAKIKA_SANIYE * hiz_carpani
 	if dakika >= KAPANIS + 120.0:
 		dakika = KAPANIS + 120.0
 	hud.saat_yaz(gun, dakika)
@@ -197,6 +183,8 @@ func galeriye_gir() -> void:
 
 
 func gorunume_gec(i: int) -> void:
+	if _kamera_tw:
+		_kamera_tw.kill()
 	gorunum_i = wrapi(i, 0, gorunumler.size())
 	var v: Dictionary = gorunumler[gorunum_i]
 	sabit_kamera.position = v["p"]
@@ -206,9 +194,27 @@ func gorunume_gec(i: int) -> void:
 	ofis_isigi.visible = ic
 	if ic:
 		var o: Dictionary = kasaba.yer("ofis")
-		ofis_isigi.position = Vector3(o["p"][0], 2.55, o["p"][2])
+		ofis_isigi.position = Vector3(o["p"][0], 2.6, o["p"][2])
 	hud.gorunum_etiket.text = "%s  (%d/%d)" % [v["ad"], gorunum_i + 1, gorunumler.size()]
 	Ses.cal("tik", -10.0)
+
+
+## Görüşmelerde kullanılan serbest kamera konumu (yumuşak geçişle).
+func ozel_gorunum(p: Vector3, b: Vector3, fov: float, ic: bool) -> void:
+	var hedef := Transform3D(Basis(), p).looking_at(b, Vector3.UP)
+	var bas := sabit_kamera.global_transform
+	var bas_fov := sabit_kamera.fov
+	ofis_isigi.visible = ic
+	if ic:
+		var o: Dictionary = kasaba.yer("ofis")
+		ofis_isigi.position = Vector3(o["p"][0], 2.6, o["p"][2])
+	if _kamera_tw:
+		_kamera_tw.kill()
+	_kamera_tw = create_tween()
+	_kamera_tw.tween_method(func(t: float) -> void:
+		var s := smoothstep(0.0, 1.0, t)
+		sabit_kamera.global_transform = bas.interpolate_with(hedef, s)
+		sabit_kamera.fov = lerpf(bas_fov, fov, s), 0.0, 1.0, 0.45)
 
 
 func arabaya_bin() -> void:

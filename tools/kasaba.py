@@ -691,171 +691,47 @@ def cay_ocagi(x, z):
 
 # ------------------------------------------------------------------ özel yerler
 def galeri1():
-    """Kasaba girişindeki toprak sahalı ilk galeri. Sabit kamera görünümleri buraya bakar."""
+    """Kasaba girişindeki ilk galeri. Görüntüsü ayrı modeldir (tools/galeri.py -> models/galeri1.glb);
+    burada yalnızca yerleşim verisi ve çarpışmalar var. Ölçüler galeri.py ile ortak."""
+    import galeri as G
     cx, cz = -196.0, 24.0  # saha merkezi (ana caddenin güneyi)
-    W, D = 30.0, 26.0
-    g = "galeri1"
+    W, D = G.W, G.D
     x0, x1, z0, z1 = cx - W / 2, cx + W / 2, cz - D / 2, cz + D / 2
-    # toprak saha (hafif yüksek)
-    dyuz(g, "Toprak", [(x0, 0.05, z0), (x0, 0.05, z1), (x1, 0.05, z1), (x1, 0.05, z0)], (0, 1, 0))
-    # saha kenarları: taş bordür
-    for (a, b, n) in [((x0, z1), (x1, z1), (0, 1)), ((x1, z0), (x1, z1), (1, 0)), ((x0, z0), (x0, z1), (-1, 0))]:
-        pyuz(g, [(a[0], 0.0, a[1]), (b[0], 0.0, b[1]), (b[0], 0.18, b[1]), (a[0], 0.18, a[1])], "tas", (n[0], 0, n[1]))
-    # arka ve yan tel çit (direkler + tel şeridi)
-    for (a, b) in [((x0, z1), (x1, z1)), ((x1, z0 + 2), (x1, z1)), ((x0, z0 + 2), (x0, z1))]:
+    # duvarlar (arka, yanlar, ön iki parça)
+    for (a, b) in [((x0, z1), (x1, z1)), ((x1, z0), (x1, z1)), ((x0, z0), (x0, z1)),
+                   ((x0, z0), (cx - 5.5, z0)), ((cx + 9.5, z0), (x1, z0))]:
         L = math.hypot(b[0] - a[0], b[1] - a[1])
         yw = math.atan2(-(b[1] - a[1]), b[0] - a[0])
-        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        adet = int(L / 3)
-        for i in range(adet + 1):
-            t = i / adet
-            prizma(g, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.06, 0.0, 1.6, 6, "metal_koyu")
-        kutu(g, mx, mz, L, 0.03, 1.45, 0.06, yw, "metal")
-        kutu(g, mx, mz, L, 0.03, 0.75, 0.04, yw, "metal")
-        carpisma_kutu(mx, mz, L, 0.3, yw, 0.0, 1.6)
-    # ofis konteyneri (arka sol köşe)
-    ox, oz = x0 + 5.5, z1 - 3.0
-    OW, OD, OH = 7.0, 2.8, 2.7
-    VERI["yerler"]["ofis"] = dict(p=[ox, 0.25, oz], s=[OW, OH, OD])
-    konteyner(g, ox, oz, OW, OD, OH)
-    carpisma_kutu(ox, oz, OW + 0.2, OD + 0.2, 0.0, 0.0, 3.0)
-    # galeri tabelası (sahanın önünde iki direkli ahşap tabela)
-    tx, tz = cx + 4.0, z0 + 0.6
-    for s in (-3.2, 3.2):
-        prizma(g, tx + s, tz, 0.12, 0.0, 4.2, 6, "ahsap_koyu")
-        carpisma_silindir(tx + s, tz, 0.2, 4.0)
-    kutu(g, tx, tz, 7.2, 0.15, 2.8, 1.3, 0.0, "ahsap", ust="ahsap_koyu")
-    kutu(g, tx, tz - 0.09, 6.8, 0.04, 2.9, 1.1, 0.0, "tabela_sari")
-    VERI["yerler"]["tabela"] = dict(p=[tx, 3.45, tz - 0.12])
-    # bayrak ipi (renkli üçgen bayraklar) sahanın önünde
-    direkler = [(x0 + 0.5, z0 + 1.0), (cx - 3.0, z0 + 1.0), (x1 - 0.5, z0 + 1.0)]
-    for d in direkler[:1] + direkler[2:]:
-        prizma(g, d[0], d[1], 0.08, 0.0, 6.6, 6, "metal")
-    renkler = ["bayrak_kirmizi", "bayrak_sari", "bayrak_mavi", "bayrak_yesil"]
-    a, b = direkler[0], direkler[2]
-    adet = 26
-    for i in range(adet):
-        t0, t1 = i / adet, (i + 0.8) / adet
-        sark = lambda t: 6.5 - math.sin(t * math.pi) * 0.7  # noqa: E731
-        p0 = (a[0] + (b[0] - a[0]) * t0, sark(t0), a[1])
-        p1 = (a[0] + (b[0] - a[0]) * t1, sark(t1), a[1])
-        alt = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 0.36, a[1])
-        pyuz(g, [p0, p1, alt], renkler[i % 4], (0, 0, -1))
-        pyuz(g, [p1, p0, alt], renkler[i % 4], (0, 0, 1))
-    # satılık araç park yerleri (2 adet, beyaz taş sınırlı) - sahanın ortası
-    yerler = []
-    for i, px in enumerate([cx - 3.5, cx + 3.5]):
-        pz = cz + 1.5
-        yerler.append([px, pz, 0.0])
-        for s in (-1.6, 1.6):
-            kutu(g, px + s, pz, 0.12, 5.2, 0.05, 0.05, 0.0, "cizgi_beyaz")
-        kutu(g, px, pz - 2.6, 3.32, 0.12, 0.05, 0.05, 0.0, "cizgi_beyaz")
-        # tekerlek takozları
-        kutu(g, px, pz + 2.9, 1.6, 0.3, 0.05, 0.15, 0.0, "tas")
-    # ilerideki 3. ve 4. park yeri (kapalı: taşla işaretli boş alan)
-    for px in [cx + 10.5]:
-        for k in range(4):
-            prizma(g, px - 1.2 + k * 0.8, cz + 4.5, 0.2, 0.05, 0.18, 6, "tas", "tas")
-    # yedek lastik yığını, varil, saksı
-    for i in range(4):
-        prizma(g, x1 - 2.0, z1 - 2.0, 0.42, 0.05 + i * 0.22, 0.2, 10, "lastik_yigin", "lastik_yigin")
-    prizma(g, x1 - 3.4, z1 - 1.6, 0.35, 0.05, 0.9, 10, "konteyner_mavi", "metal_koyu")
-    prizma(g, x1 - 3.4, z1 - 2.5, 0.35, 0.05, 0.9, 10, "turuncu", "metal_koyu")
-    carpisma_kutu(x1 - 2.7, z1 - 2.0, 2.4, 2.0, 0.0, 0.0, 1.2)
-    saksı(ox + 4.2, oz - 1.4, 0.8)
-    saksı(ox - 4.0, oz - 1.4, 0.8)
-    # yıkama köşesi: hortum makarası duvar
-    kutu(g, x1 - 1.0, cz - 2.0, 0.3, 1.4, 0.05, 1.2, 0.0, "duvar_gri")
+        carpisma_kutu((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, L, 0.35, yw, 0.0, 1.8)
+    # ofis
+    ox, oz = cx + G.OX, cz + G.OZ
+    VERI["yerler"]["ofis"] = dict(p=[ox, G.OY, oz], s=[G.OW, G.OH, G.OD])
+    VERI["yerler"]["ofis_masa"] = dict(p=[ox, G.OY + 0.77, oz + 0.45])
+    carpisma_kutu(ox, oz, G.OW + 0.3, G.OD + 0.3, 0.0, 0.0, 3.2)
+    carpisma_kutu(ox + 3.65, oz - G.OD / 2 - 0.6, 1.6, 1.0, 0.0, 0.0, 0.4)  # basamak
+    # tabela direkleri, ışık direkleri, bayrak direkleri, gölgelik dikmeleri
+    tx, tz = cx + G.TABELA[0], cz + G.TABELA[1]
+    for s in (-2.9, 2.9):
+        carpisma_kutu(tx + s, tz, 0.6, 0.6, 0.0, 0.0, 3.6)
+    VERI["yerler"]["tabela"] = dict(p=[tx, 4.4, tz])
+    for (px, pz) in [(-14.4, -12.4), (14.4, -12.4), (14.4, 12.4), (-1.0, 12.4), (-4.8, G.Z0 + 0.8), (8.8, G.Z0 + 0.8),
+                     (-14.2, -3.0), (14.2, -3.0), (-14.6, G.Z0 + 0.4), (-5.4, G.Z0 + 0.4), (9.4, G.Z0 + 0.4), (14.6, G.Z0 + 0.4),
+                     (-6.0, 7.0), (12.0, 7.0)]:
+        carpisma_silindir(cx + px, cz + pz, 0.3, 4.0)
+    gx0, gx1 = G.SERGI[0] - 2.4, G.SERGI[-1] + 2.4
+    for px in (gx0, gx1):
+        for pz in (-1.6, 4.6):
+            carpisma_silindir(cx + px, cz + pz, 0.2, 3.0)
+    # lastik ve variller, bank, çöp kutusu
+    carpisma_kutu(cx + 11.9, cz + 11.6, 3.0, 2.0, 0.0, 0.0, 1.2)
+    carpisma_kutu(cx - 3.0, cz + 8.4, 1.8, 0.7, 0.0, 0.0, 1.0)
+    yerler = [[cx + px, cz + 1.5, 0.0] for px in G.SERGI]
     VERI["yerler"]["galeri1"] = dict(
         merkez=[cx, cz], boyut=[W, D], park_yerleri=yerler,
-        # oyuncunun aracını bırakacağı yer (sahanın girişinde, sağda)
-        park=[cx + 10.0, cz - 7.5, 0.0], bolge=[cx + 10.0, cz - 7.5, 6.0],
-        kapi=[cx + 0.0, z0],
+        park=[cx + G.PARK[0], cz + G.PARK[1], 0.0], bolge=[cx + G.PARK[0], cz + G.PARK[1], 6.0],
+        kapi=[cx + 2.0, z0],
     )
     YASAK.append((x0 - 2, z0 - 2, x1 + 2, z1 + 2))
-
-
-def konteyner(g, cx, cz, W, D, H):
-    """Galeri ofisi: içi de modellenmiş konteyner (ön yüz -z, sahaya bakar)."""
-    y0 = 0.25
-    kalin = 0.08
-    # dış kabuk (oluklu görünüm için şeritler)
-    kutu(g, cx, cz, W + 0.2, D + 0.2, 0.0, y0, 0.0, "tas_koyu")
-    on_z = cz - D / 2
-    arka_z = cz + D / 2
-    # dış duvarlar (tek tek; ön duvarda kapı ve pencere boşluğu)
-    def dis(pts, n, renk="konteyner"):
-        pyuz(g, pts, renk, n)
-
-    def ic(pts, n, renk="duvar_beyaz"):
-        pyuz(g, pts, renk, n)
-    x0, x1 = cx - W / 2, cx + W / 2
-    y1 = y0 + H
-    # arka duvar
-    dis([(x0, y0, arka_z), (x1, y0, arka_z), (x1, y1, arka_z), (x0, y1, arka_z)], (0, 0, 1))
-    ic([(x0, y0, arka_z - kalin), (x1, y0, arka_z - kalin), (x1, y1, arka_z - kalin), (x0, y1, arka_z - kalin)], (0, 0, -1))
-    # yan duvarlar
-    for xx, s in ((x0, -1), (x1, 1)):
-        dis([(xx, y0, on_z), (xx, y0, arka_z), (xx, y1, arka_z), (xx, y1, on_z)], (s, 0, 0))
-        ic([(xx - s * kalin, y0, on_z), (xx - s * kalin, y0, arka_z), (xx - s * kalin, y1, arka_z), (xx - s * kalin, y1, on_z)], (-s, 0, 0))
-    # tavan ve zemin
-    dis([(x0 - 0.1, y1, on_z - 0.1), (x1 + 0.1, y1, on_z - 0.1), (x1 + 0.1, y1, arka_z + 0.1), (x0 - 0.1, y1, arka_z + 0.1)], (0, 1, 0), "konteyner")
-    ic([(x0, y1 - 0.02, on_z), (x1, y1 - 0.02, on_z), (x1, y1 - 0.02, arka_z), (x0, y1 - 0.02, arka_z)], (0, -1, 0), "duvar_beyaz")
-    pyuz(g, [(x0, y0 + 0.01, on_z), (x1, y0 + 0.01, on_z), (x1, y0 + 0.01, arka_z), (x0, y0 + 0.01, arka_z)], "ahsap_acik", (0, 1, 0))
-    # ön duvar: kapı (x0+1.0..x0+2.0), pencere (x0+3..x0+6, y0+0.9..y0+2.1)
-    kx0, kx1 = x0 + 1.0, x0 + 2.0
-    px0, px1, py0, py1 = x0 + 3.0, x0 + 6.0, y0 + 0.9, y0 + 2.1
-    parcalar = [
-        (x0, kx0, y0, y1), (kx0, kx1, y0 + 2.1, y1), (kx1, px0, y0, y1), (px0, px1, y0, py0), (px0, px1, py1, y1), (px1, x1, y0, y1),
-    ]
-    for a, b, ya, yb in parcalar:
-        dis([(a, ya, on_z), (b, ya, on_z), (b, yb, on_z), (a, yb, on_z)], (0, 0, -1))
-        ic([(a, ya, on_z + kalin), (b, ya, on_z + kalin), (b, yb, on_z + kalin), (a, yb, on_z + kalin)], (0, 0, 1))
-    # pencere camı yok (açık), çerçeve
-    kutu(g, (px0 + px1) / 2, on_z, px1 - px0 + 0.1, 0.14, py0 - 0.05, 0.05, 0.0, "cerceve")
-    kutu(g, (px0 + px1) / 2, on_z, px1 - px0 + 0.1, 0.14, py1, 0.05, 0.0, "cerceve")
-    kutu(g, (px0 + px1) / 2, on_z, 0.05, 0.14, py0, py1 - py0, 0.0, "cerceve")
-    # kapı (açık duran kanat)
-    kutu(g, kx0 - 0.0, on_z - 0.45, 0.05, 0.9, y0, 2.05, 0.0, "konteyner_mavi")
-    # oluk şeritleri dış yüzde
-    for i in range(int(W / 0.5)):
-        xx = x0 + 0.25 + i * 0.5
-        if kx0 - 0.1 < xx < kx1 + 0.1 or px0 - 0.1 < xx < px1 + 0.1:
-            continue
-        kutu(g, xx, on_z - 0.02, 0.08, 0.04, y0 + 0.05, H - 0.1, 0.0, "konteyner")
-        kutu(g, xx, arka_z + 0.02, 0.08, 0.04, y0 + 0.05, H - 0.1, 0.0, "konteyner")
-    # kapı basamağı ve sundurma
-    kutu(g, (kx0 + kx1) / 2, on_z - 0.5, 1.4, 0.8, 0.0, y0, 0.0, "tas")
-    kutu(g, cx, on_z - 0.7, W + 0.2, 1.4, y1 + 0.05, 0.08, 0.0, "konteyner_mavi")
-    for s in (x0 + 0.1, x1 - 0.1):
-        prizma(g, s, on_z - 1.35, 0.05, 0.0, H + 0.3, 6, "metal")
-    # klima dış ünitesi
-    kutu(g, x1 + 0.35, cz + 0.5, 0.5, 0.9, 0.6, 0.6, 0.0, "duvar_beyaz")
-    # --- iç düzen: masa, sandalye, dolap, takvim, saksı
-    mx, mz = x0 + 4.5, cz + 0.35
-    kutu(g, mx, mz, 1.8, 0.8, y0 + 0.72, 0.05, 0.0, "ahsap", ust="ahsap")
-    for sx in (-0.8, 0.8):
-        kutu(g, mx + sx, mz, 0.08, 0.7, y0, 0.72, 0.0, "ahsap_koyu")
-    kutu(g, mx, mz + 0.3, 1.6, 0.05, y0 + 0.2, 0.5, 0.0, "ahsap_koyu")
-    # sandalye (masanın arkasında, galericinin)
-    kutu(g, mx, mz + 0.85, 0.55, 0.55, y0 + 0.42, 0.08, 0.0, "siyah")
-    kutu(g, mx, mz + 1.1, 0.55, 0.06, y0 + 0.5, 0.7, 0.0, "siyah")
-    prizma(g, mx, mz + 0.85, 0.04, y0, 0.42, 5, "metal_koyu")
-    # müşteri sandalyesi
-    kutu(g, mx - 0.3, mz - 0.9, 0.5, 0.5, y0 + 0.42, 0.06, 0.0, "konteyner_mavi")
-    kutu(g, mx - 0.3, mz - 1.13, 0.5, 0.05, y0 + 0.46, 0.5, 0.0, "konteyner_mavi")
-    # dolap
-    kutu(g, x1 - 0.5, arka_z - 0.45, 0.8, 0.6, y0, 1.9, 0.0, "metal", ust="metal")
-    for k in range(3):
-        kutu(g, x1 - 0.5, arka_z - 0.76, 0.6, 0.02, y0 + 0.3 + k * 0.6, 0.02, 0.0, "metal_koyu")
-    # duvar takvimi ve pano
-    kutu(g, x0 + 4.5, arka_z - kalin - 0.01, 1.2, 0.02, y0 + 1.3, 0.8, 0.0, "ahsap_acik")
-    kutu(g, x0 + 4.5, arka_z - kalin - 0.02, 1.05, 0.02, y0 + 1.38, 0.64, 0.0, "duvar_beyaz")
-    # masa üstü: eski telefon, kalemlik
-    kutu(g, mx + 0.6, mz + 0.1, 0.22, 0.18, y0 + 0.77, 0.08, 0.0, "siyah_parlak")
-    prizma(g, mx - 0.6, mz + 0.1, 0.05, y0 + 0.77, 0.12, 6, "cay_kirmizi")
-    saksı(x0 + 0.5, arka_z - 0.5, 0.7)
-    VERI["yerler"]["ofis_masa"] = dict(p=[mx, y0 + 0.77, mz])
 
 
 def benzinlik():

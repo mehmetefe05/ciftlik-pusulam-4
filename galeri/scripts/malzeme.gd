@@ -100,3 +100,97 @@ func boya(renk: Color, kir := 0.0, pas := 0.0, parlaklik := 0.8) -> ShaderMateri
 	m.set_shader_parameter("gurultu", gurultu)
 	_boya_onbellek[anahtar] = m
 	return m
+
+
+## Galeri modelinin (tools/galeri.py) dokulu malzemeleri. Ada göre bir kez kurulur.
+var _galeri := {}
+
+
+func galeri_malzeme(ad: String) -> Material:
+	if ad.begins_with("Palet"):
+		return palet
+	for k in _galeri:
+		if ad.begins_with(k):
+			return _galeri[k]
+	var m := StandardMaterial3D.new()
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var anahtar := ad
+	match ad.substr(0, ad.find(".") if ad.find(".") > 0 else ad.length()):
+		"G_Cakil":
+			_doku(m, "res://tex/g_cakil.jpg", "res://tex/g_cakil_nor.jpg", 0.4, 0.95)
+			m.albedo_color = Color(0.92, 0.9, 0.86)
+		"G_Beton":
+			_doku(m, "res://tex/g_beton.jpg", "res://tex/g_beton_nor.jpg", 1.0, 0.9)
+			m.albedo_color = Color(0.82, 0.81, 0.78)
+		"G_Oluklu":
+			_doku(m, "res://tex/g_oluklu.jpg", "res://tex/g_oluklu_nor.png", 0.0, 0.55)
+			m.uv1_scale = Vector3(0.9, -0.36, 1)
+			m.albedo_color = Color(0.93, 0.92, 0.89)
+			m.metallic = 0.35
+		"G_OlukluMavi":
+			_doku(m, "res://tex/g_oluklu.jpg", "res://tex/g_oluklu_nor.png", 0.0, 0.5)
+			m.uv1_scale = Vector3(1.6, -0.36, 1)
+			m.albedo_color = Color(0.2, 0.4, 0.62)
+			m.metallic = 0.35
+		"G_Siva":
+			_doku(m, "res://tex/g_siva.jpg", "res://tex/g_siva_nor.jpg", 1.0, 0.92)
+			m.albedo_color = Color(0.96, 0.93, 0.86)
+		"G_Karo":
+			_doku(m, "res://tex/ph/karo_diff.jpg", "res://tex/ph/karo_nor.jpg", 0.5, 0.55)
+		"G_AhsapKoyu":
+			_doku(m, "res://tex/ph/ahsap_diff.jpg", "res://tex/ph/ahsap_nor.jpg", 1.0, 0.6)
+			m.albedo_color = Color(0.5, 0.38, 0.3)
+		"G_Ahsap":
+			_doku(m, "res://tex/ph/ahsap_diff.jpg", "res://tex/ph/ahsap_nor.jpg", 1.0, 0.45)
+		"G_Mermer":
+			_doku(m, "res://tex/ph/mermer_diff.jpg", "", 1.0, 0.25)
+		"G_Deri":
+			_doku(m, "res://tex/g_deri.jpg", "res://tex/g_deri_nor.jpg", 2.0, 0.42)
+			m.albedo_color = Color(0.13, 0.12, 0.12)
+		"G_Kumas":
+			_doku(m, "", "res://tex/ph/kumas_nor.jpg", 1.0, 0.95)
+			m.albedo_color = Color(0.22, 0.32, 0.5)
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"G_Tugla":
+			_doku(m, "res://tex/g_tugla.jpg", "res://tex/g_tugla_nor.jpg", 1.6, 0.9)
+		"G_Tabela":
+			_doku(m, "res://tex/g_tabela.png", "", 1.0, 0.4)
+			m.emission_enabled = true
+			m.emission_texture = m.albedo_texture
+			m.emission_energy_multiplier = 0.25
+		"G_Atlas":
+			_doku(m, "res://tex/g_ofis_atlas.png", "", 1.0, 0.6)
+		"G_Cam":
+			m.albedo_color = Color(0.55, 0.68, 0.75, 0.28)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.roughness = 0.05
+			m.metallic = 0.6
+			m.metallic_specular = 0.9
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"G_Isik":
+			m.albedo_color = Color(1, 0.97, 0.88)
+			m.emission_enabled = true
+			m.emission = Color(1, 0.96, 0.86)
+			m.emission_energy_multiplier = 1.4
+		"G_Tel":
+			_doku(m, "res://tex/g_tel.png", "", 1.0, 0.4)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			m.alpha_scissor_threshold = 0.5
+			m.metallic = 0.7
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_:
+			return palet
+	anahtar = ad.substr(0, ad.find(".") if ad.find(".") > 0 else ad.length())
+	_galeri[anahtar] = m
+	return m
+
+
+func _doku(m: StandardMaterial3D, renk: String, normal: String, olcek: float, puruz: float) -> void:
+	if renk != "":
+		m.albedo_texture = load(renk)
+	if normal != "":
+		m.normal_enabled = true
+		m.normal_texture = load(normal)
+		m.normal_scale = 1.0
+	m.roughness = puruz
+	m.uv1_scale = Vector3(olcek, olcek, olcek)
