@@ -1,0 +1,47 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+EKRAN 00_menu
+EKRAN 01_hikaye
+EKRAN 02_dede_dukkani
+EKRAN 03_kasa_ilk_gun
+EKRAN 04_para_ustu_gizli
+EKRAN 05_kart_cekme
+EKRAN 06_sifre
+EKRAN 07_veresiye
+EKRAN 08_tablet_siparis
+EKRAN 09_tablet_gelistir
+EKRAN 10_tablet_urun
+EKRAN 11_buyuk_dukkan_kasiyer
+EKRAN 12_raflar2_cirak
+EKRAN 13_soguk_reyon
+EKRAN 13b_manav
+EKRAN 13c_dondurucu
+EKRAN 14_tablet_personel
+EKRAN 15_tablet_mahalle
+EKRAN 15b_tablet_fiyat
+EKRAN 15c_tablet_gorunum
+EKRAN 15d_terazi
+WARNING: Target object freed before starting, aborting Tweener.
+     at: start (scene/animation/tween.cpp:550)
+EKRAN 16_gun_sonu
+EKRAN 17a_aksam_sahne
+EKRAN 17_aksam
+EKRAN 18_final_saat
+EKRAN 19_saat_tezgahta
+EKRAN 20_subeler
+EKRAN 21_market_acilis
+EKRAN 22_market_kasa
+EKRAN 23_market_reyon
+EKRAN 24_market_soguk
+EKRAN 24b_market_manav
+EKRAN 24c_market_koridor_b
+EKRAN 24d_market_sag_duvar
+EKRAN 24e_market_sarkuteri
+EKRAN 25_market_reyonlar
+EKRAN 26_market_genel
+EKRAN 27_holding_harita
+EKRAN 28_holding_sube
+EKRAN 29_holding_olay

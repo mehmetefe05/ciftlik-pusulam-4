@@ -1,0 +1,373 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+SELFTEST başladı
+  tamam  her ürüne bir göz
+  tamam  para yazımı
+  tamam  sözler bitmeden tekrar etmiyor
+  tamam  hikâyeden sonra hazırlık başladı
+  tamam  dededen kalma küçük dükkân
+  tamam  koli dokunuşu doğru ürünü tutuyor: seker
+  tamam  raf gözü dokunuşu doğru: seker
+  tamam  rafa dizildi: seker +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: seker
+  tamam  raf gözü dokunuşu doğru: seker
+  tamam  rafa dizildi: seker +2
+  tamam  koli dokunuşu doğru ürünü tutuyor: biskuvi
+  tamam  raf gözü dokunuşu doğru: biskuvi
+  tamam  rafa dizildi: biskuvi +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: biskuvi
+  tamam  raf gözü dokunuşu doğru: biskuvi
+  tamam  rafa dizildi: biskuvi +2
+  tamam  koli dokunuşu doğru ürünü tutuyor: makarna
+  tamam  raf gözü dokunuşu doğru: makarna
+  tamam  rafa dizildi: makarna +4
+  tamam  koli dokunuşu doğru ürünü tutuyor: cay
+  tamam  raf gözü dokunuşu doğru: cay
+  tamam  rafa dizildi: cay +3
+  tamam  koli dokunuşu doğru ürünü tutuyor: ekmek
+  tamam  raf gözü dokunuşu doğru: ekmek
+  tamam  rafa dizildi: ekmek +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: ekmek
+  tamam  raf gözü dokunuşu doğru: ekmek
+  tamam  rafa dizildi: ekmek +6
+  tamam  bütün gözler dolu
+  tamam  ürün boş göze taşındı
+  tamam  kaydet/yükle aynı
+  tamam  kepenk kalktı
+  tamam  mola menüsü düğmeleri çalışıyor
+  tamam  mola menüsünde ana menüye dön var
+  tamam  mola menüsünden devam edildi
+  tamam  müşteri kasaya geldi
+  tamam  poşet isteyen müşteri gelince poşet uyarısı çıktı
+  tamam  barkod okuyucu 3. günde açılır
+  tamam  fiyat girme ekranı açık kalıyor
+  tamam  fiyat girme ekranı açık kalıyor
+  tamam  eksik para üstü kabul edilmedi
+  tamam  satış yazıldı: 142,75 TL
+  tamam  barkod okuyucusuz: fiyatlar elle yazıldı (2)
+  tamam  para üstü göstergesi baştan kapalı
+  tamam  satış yazıldı: 46,75 TL
+  tamam  deftere yazıldı: 118 TL
+  tamam  satış yazıldı: 17,25 TL
+  tamam  koli eklendi
+  tamam  acil sipariş verildi
+  tamam  acil ücreti: 93,60 TL
+  tamam  kurye hâlâ yolda
+  tamam  10 saniyede geldi
+  tamam  alındı: ustu
+  tamam  alındı: pos
+  tamam  alındı: dolap1
+  tamam  alındı: boya
+  tamam  alındı: manav
+  tamam  yeni çeşit: sut
+  tamam  yeni çeşit: gazoz
+  tamam  yeni çeşit: domates
+  tamam  manav sandığı doldu
+  tamam  duvar mavi boyandı
+  tamam  domates kesekâğıdında geldi
+  tamam  satış yazıldı: 146 TL
+  tamam  kart yuvadan çekildi, şifre soruldu
+  tamam  satış yazıldı: 61,50 TL
+  tamam  satış yazıldı: 15 TL
+  tamam  kart yuvadan çekildi, şifre soruldu
+  tamam  satış yazıldı: 15 TL
+  tamam  kart yuvadan çekildi, şifre soruldu
+  tamam  satış yazıldı: 15 TL
+  tamam  müşteri standdan gazete aldı
+  tamam  satış yazıldı: 133 TL
+  tamam  fazla para üstü: ya geri geldi ya zarar
+  tamam  sabrı biten gitti, ürün rafa döndü
+  tamam  çay fiyatı %10 artırıldı
+  tamam  satış yazıldı: 129,75 TL
+  tamam  satış yazıldı: 15 TL
+  tamam  müdür geldi ve laf attı: Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin.
+  tamam  kart yuvadan çekildi, şifre soruldu
+  tamam  satış yazıldı: 15 TL
+  tamam  zabıta denetledi
+  tamam  Halil Dede tabureye oturdu
+  tamam  düğün siparişi gönderildi
+  tamam  alındı: raf2
+  tamam  alındı: genislet
+  tamam  alındı: raf3
+  tamam  alındı: dolap2
+  tamam  alındı: raf4
+  tamam  işe alındı: cirak
+  tamam  işe alındı: tedarikci
+  tamam  işe alındı: kasiyer
+  tamam  kasiyer eğitildi
+  tamam  bütün çeşitler alındı (41)
+  tamam  görev ödülleri alındı: 1
+  tamam  çırak rafı doldurdu
+  tamam  kasiyer kendi başına satış yaptı
+  tamam  alındı: isik
+  tamam  alındı: araba
+  tamam  alındı: klima
+  tamam  alındı: dondurucu
+  tamam  alındı: jenerator
+  tamam  alındı: neon
+  tamam  alındı: ekkasa
+  tamam  alındı: manav2
+  tamam  Elif ek kasaya geçti
+  tamam  ana kasa yine oyuncunun
+  tamam  dondurucuya kıyma geldi
+  tamam  manavın ön basamağına geldi: salatalik
+  tamam  manavın ön basamağına geldi: biber
+  tamam  manavın ön basamağına geldi: limon
+  tamam  müşteri girişte market arabası aldı
+  tamam  ek kasada Elif satış yaptı
+  tamam  müşteri çıkarken arabayı girişe bıraktı
+  tamam  satış yazıldı: 15 TL
+  tamam  boş arabalar girişteki yerine döndü
+  tamam  kesintide jeneratör devrede
+  tamam  jeneratör yokken elektrik kesildi
+  tamam  kesintide müşteri kasada
+  tamam  kesinti sürüyor
+  tamam  kesintide kasa ekranı söndü
+  tamam  barkod okumadı, tuş takımı açıldı
+  tamam  fazla fiyat girilince müşteri itiraz etti
+  tamam  elle girilen fiyat doğru okundu (129,75 TL)
+  tamam  kesintide kart yerine nakit
+  tamam  müşteri elinde torbayla çıktı (bez)
+  tamam  elektrik gelince kasa ekranı yandı
+  tamam  kesintide ürün bozulmadı
+  tamam  koli dokunuşu doğru ürünü tutuyor: kiyma
+  tamam  raf gözü dokunuşu doğru: kiyma
+  tamam  rafa dizildi: kiyma +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: kiyma
+  tamam  raf gözü dokunuşu doğru: kiyma
+  tamam  rafa dizildi: kiyma +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: domates
+  tamam  raf gözü dokunuşu doğru: domates
+  tamam  rafa dizildi: domates +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: domates
+  tamam  raf gözü dokunuşu doğru: domates
+  tamam  rafa dizildi: domates +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: salatalik
+  tamam  raf gözü dokunuşu doğru: salatalik
+  tamam  rafa dizildi: salatalik +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: salatalik
+  tamam  raf gözü dokunuşu doğru: salatalik
+  tamam  rafa dizildi: salatalik +6
+  tamam  koli düğmelerin altında değil: manav
+  tamam  koli düğmelerin altında değil: dondurucu
+  tamam  toplu zam: hepsi %125
+  tamam  fahiş fiyatlar işaretlendi
+  tamam  zabıta fahiş fiyata ceza yazdı (375 TL)
+  tamam  toplu fiyat normale döndü
+  tamam  yalnız dondurucu reyonu indirildi
+  tamam  Sinan ana kasayı devraldı
+  tamam  tablet ekranında sığıyor: kasa
+  tamam  tablet ekranında sığıyor: raf
+  tamam  tablet ekranında sığıyor: dolap
+  tamam  tablet ekranında sığıyor: raf2
+  tamam  tablet ekranında sığıyor: dolap2
+  tamam  tablet ekranında sığıyor: manav
+  tamam  tablet ekranında sığıyor: dondurucu
+  tamam  gün bitti
+  tamam  balonlar ekran içinde
+  gün özeti: { "ciro": 701650, "maliyet": 371000, "musteri": 36, "kacan": 1, "hata": 3, "zarar": 47500 } hedef 515000 ara 6.5
+  tamam  akşam sipariş ekranı
+  tamam  akşam acil sipariş yok
+  tamam  yarına sipariş verildi
+  tamam  mal yolda, henüz gelmedi
+  tamam  akşam kaydı doğru yüklendi
+  tamam  sipariş ertesi sabah geldi
+  tamam  bekçinin hikâyesi sırayla ve bir kez
+  tamam  akşam sahnesinde seçim düğmeleri
+  tamam  cüzdan sahibine verildi, itibar arttı
+  tamam  Pamuk dükkânın kedisi oldu
+  tamam  final: zincir kapandı, saat verildi
+  tamam  Ucuz Zincir devralındı, Kerem yardımcı oldu
+  tamam  şubeler Halil Zinciri kurulmadan kilitli
+  tamam  hikâye sonrası sabah: günü atla düğmesi var
+  tamam  gün atlandı (25 müşteri, ciro 7.035,50 TL)
+  tamam  atlanan günde yıldız/rozet yok
+  tamam  atlanan günün geliri ve giderleri işlendi
+  tamam  senaryo gününde atlama yok
+  tamam  market açılış sahnesi
+  tamam  Halil Market'e taşınıldı
+  tamam  bütün ürünler market raflarında (132 göz)
+  tamam  markette Reyonlar düğmesi
+  tamam  reyon seçicide 7 reyon
+  tamam  koridora geçildi
+  tamam  reyon ekrana sığıyor: sol1
+  tamam  reyon ekrana sığıyor: sol2
+  tamam  reyon ekrana sığıyor: a1
+  tamam  reyon ekrana sığıyor: soguk1
+  tamam  reyon ekrana sığıyor: firin
+  tamam  reyon ekrana sığıyor: dondurucu
+  tamam  reyon ekrana sığıyor: manav
+  tamam  reyon seçiciyle geçildi: a1
+  tamam  koli dokunuşu doğru ürünü tutuyor: seker
+  tamam  raf gözü dokunuşu doğru: seker
+  tamam  rafa dizildi: seker +3
+  tamam  koli dokunuşu doğru ürünü tutuyor: yag
+  tamam  raf gözü dokunuşu doğru: yag
+  tamam  rafa dizildi: yag +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: yag
+  tamam  raf gözü dokunuşu doğru: yag
+  tamam  rafa dizildi: yag +2
+  tamam  koli dokunuşu doğru ürünü tutuyor: gofret
+  tamam  raf gözü dokunuşu doğru: gofret
+  tamam  rafa dizildi: gofret +2
+  tamam  koli dokunuşu doğru ürünü tutuyor: tuvalet
+  tamam  raf gözü dokunuşu doğru: tuvalet
+  tamam  rafa dizildi: tuvalet +3
+  tamam  koli dokunuşu doğru ürünü tutuyor: cekirdek
+  tamam  raf gözü dokunuşu doğru: cekirdek
+  tamam  rafa dizildi: cekirdek +4
+  tamam  koli dokunuşu doğru ürünü tutuyor: cay
+  tamam  raf gözü dokunuşu doğru: cay
+  tamam  rafa dizildi: cay +3
+  tamam  koli dokunuşu doğru ürünü tutuyor: biskuvi
+  tamam  raf gözü dokunuşu doğru: biskuvi
+  tamam  rafa dizildi: biskuvi +4
+  tamam  koli dokunuşu doğru ürünü tutuyor: cikolata
+  tamam  raf gözü dokunuşu doğru: cikolata
+  tamam  rafa dizildi: cikolata +4
+  tamam  reyon seçiciyle geçildi: soguk1
+  tamam  koli dokunuşu doğru ürünü tutuyor: sut
+  tamam  raf gözü dokunuşu doğru: sut
+  tamam  rafa dizildi: sut +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: tereyagi
+  tamam  raf gözü dokunuşu doğru: tereyagi
+  tamam  rafa dizildi: tereyagi +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: tereyagi
+  tamam  raf gözü dokunuşu doğru: tereyagi
+  tamam  rafa dizildi: tereyagi +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: peynir
+  tamam  raf gözü dokunuşu doğru: peynir
+  tamam  rafa dizildi: peynir +1
+  tamam  koli dokunuşu doğru ürünü tutuyor: meyvesuyu
+  tamam  raf gözü dokunuşu doğru: meyvesuyu
+  tamam  rafa dizildi: meyvesuyu +1
+  tamam  koli dokunuşu doğru ürünü tutuyor: dondurma
+  tamam  raf gözü dokunuşu doğru: dondurma
+  tamam  rafa dizildi: dondurma +1
+  tamam  koli dokunuşu doğru ürünü tutuyor: gazoz
+  tamam  raf gözü dokunuşu doğru: gazoz
+  tamam  rafa dizildi: gazoz +5
+  tamam  koli dokunuşu doğru ürünü tutuyor: yumurta
+  tamam  raf gözü dokunuşu doğru: yumurta
+  tamam  rafa dizildi: yumurta +3
+  tamam  koli dokunuşu doğru ürünü tutuyor: sucuk
+  tamam  raf gözü dokunuşu doğru: sucuk
+  tamam  rafa dizildi: sucuk +1
+  tamam  koli dokunuşu doğru ürünü tutuyor: su
+  tamam  raf gözü dokunuşu doğru: su
+  tamam  rafa dizildi: su +1
+  tamam  koli dokunuşu doğru ürünü tutuyor: yogurt
+  tamam  raf gözü dokunuşu doğru: yogurt
+  tamam  rafa dizildi: yogurt +1
+  tamam  markette alındı: koridor_a2
+  tamam  markette alındı: koridor_b
+  tamam  markette alındı: sol3
+  tamam  markette alındı: soguk2
+  tamam  markette alındı: sag_duvar
+  tamam  markette alındı: kasa_onu
+  tamam  markette alındı: kasa3
+  tamam  markette alındı: kasa4
+  tamam  markette alındı: kasa5
+  tamam  markette alındı: kasa6
+  tamam  bakkala ait geliştirmeler markette yok
+  tamam  ikinci çırak işe alındı
+  tamam  kasiyer işe alındı: 3. kasa
+  tamam  kasiyer işe alındı: 4. kasa
+  tamam  kasiyer işe alındı: 5. kasa
+  tamam  kasiyer işe alındı: 6. kasa
+  tamam  markete özel ürünler raflarda (45)
+  tamam  6 kasa açık (ana + 5)
+  tamam  yeni reyonlar açıldı
+  tamam  yeni reyon ekrana sığıyor: a2
+  tamam  yeni reyon ekrana sığıyor: b1
+  tamam  yeni reyon ekrana sığıyor: b2
+  tamam  yeni reyon ekrana sığıyor: sol3
+  tamam  yeni reyon ekrana sığıyor: soguk2
+  tamam  yeni reyon ekrana sığıyor: sag1
+  tamam  yeni reyon ekrana sığıyor: sag2
+  tamam  reyon seçiciyle geçildi: b2
+  tamam  koli dokunuşu doğru ürünü tutuyor: defter
+  tamam  raf gözü dokunuşu doğru: defter
+  tamam  rafa dizildi: defter +6
+  tamam  reyon seçiciyle geçildi: soguk2
+  tamam  koli dokunuşu doğru ürünü tutuyor: kasar
+  tamam  raf gözü dokunuşu doğru: kasar
+  tamam  rafa dizildi: kasar +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: kasar
+  tamam  raf gözü dokunuşu doğru: kasar
+  tamam  rafa dizildi: kasar +6
+  tamam  reyon seçiciyle geçildi: manav
+  tamam  koli dokunuşu doğru ürünü tutuyor: salatalik
+  tamam  raf gözü dokunuşu doğru: salatalik
+  tamam  rafa dizildi: salatalik +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: salatalik
+  tamam  raf gözü dokunuşu doğru: salatalik
+  tamam  rafa dizildi: salatalik +6
+  tamam  reyon seçiciyle geçildi: sag1
+  tamam  koli dokunuşu doğru ürünü tutuyor: trasbicagi
+  tamam  raf gözü dokunuşu doğru: trasbicagi
+  tamam  rafa dizildi: trasbicagi +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: trasbicagi
+  tamam  raf gözü dokunuşu doğru: trasbicagi
+  tamam  rafa dizildi: trasbicagi +6
+  tamam  reyon seçiciyle geçildi: b1
+  tamam  koli dokunuşu doğru ürünü tutuyor: ketcap
+  tamam  raf gözü dokunuşu doğru: ketcap
+  tamam  rafa dizildi: ketcap +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: ketcap
+  tamam  raf gözü dokunuşu doğru: ketcap
+  tamam  rafa dizildi: ketcap +6
+  tamam  reyon seçiciyle geçildi: sol3
+  tamam  koli dokunuşu doğru ürünü tutuyor: disfircasi
+  tamam  raf gözü dokunuşu doğru: disfircasi
+  tamam  rafa dizildi: disfircasi +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: disfircasi
+  tamam  raf gözü dokunuşu doğru: disfircasi
+  tamam  rafa dizildi: disfircasi +6
+  tamam  reyon seçiciyle geçildi: dondurucu
+  tamam  koli dokunuşu doğru ürünü tutuyor: kiyma
+  tamam  raf gözü dokunuşu doğru: kiyma
+  tamam  rafa dizildi: kiyma +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: kiyma
+  tamam  raf gözü dokunuşu doğru: kiyma
+  tamam  rafa dizildi: kiyma +6
+  tamam  reyon seçiciyle geçildi: firin
+  tamam  koli dokunuşu doğru ürünü tutuyor: ekmek
+  tamam  raf gözü dokunuşu doğru: ekmek
+  tamam  rafa dizildi: ekmek +6
+  tamam  koli dokunuşu doğru ürünü tutuyor: ekmek
+  tamam  raf gözü dokunuşu doğru: ekmek
+  tamam  rafa dizildi: ekmek +6
+OLCUM işlem ort 4.74 ms, en çok 7.22 ms, düğüm 1929, nesne 6309, bellek 138.7 MB
+  tamam  markette müşteriler alışveriş yaptı (8)
+  tamam  müşteriler raf adalarının içinden geçmedi
+  tamam  markette her gün atlanabilir
+  tamam  eski bakkal gelir getiriyor
+  tamam  kâr edince market ünü yükseldi (0 → 3)
+  tamam  zincir şartı denetleniyor
+  tamam  zincirsiz 2 şube açılır, üçüncüsü açılmaz
+  tamam  zincir kuruldu, MegaMart merkezde
+  tamam  unvan: Zincir Sahibi
+  tamam  zincirle şube sayısı sınırı kalktı
+  tamam  mahalleye uyan ürün yelpazesi daha çok kazandırır
+  tamam  ucuz fiyat payı artırdı (55 → 68)
+  tamam  kamyon yetmeyince uyarı
+  tamam  MegaMart yeni mahalleye açıldı
+  tamam  şehir payı hesaplanıyor (%38)
+  tamam  haftalık olay hazır
+  tamam  olaylar sayfa ve iki seçenek veriyor
+  tamam  MegaMart mağazası satın alındı
+  tamam  tablette şehir haritası
+  tamam  haritadan mahalle seçilip şube kartı açıldı
+  tamam  kamyon alındı
+  tamam  merkez depo alındı
+  tamam  şehir payı %70'i geçince kral unvanı
+SELFTEST OK: 359 adım, 0 hata
+WARNING: 2 RIDs of type "CanvasItem" were leaked.
+     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2485)
+ERROR: 52 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 20 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 6 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)
