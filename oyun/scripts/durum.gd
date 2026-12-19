@@ -68,7 +68,7 @@ func sifirla() -> void:
 	rozet = {}
 	sayac = {}
 	unvan = ""
-	olay = {}
+	olay = {"barkod_gecis": true}   # yeni oyunda okuyucu hediye edilmez, 3. gün alınır
 	hikaye_bitti = false
 	esya = {}
 	kozmetik = {}
