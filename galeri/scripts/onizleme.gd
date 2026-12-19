@@ -1,0 +1,59 @@
+extends Node3D
+## Geliştirme için: araç modellerini stüdyo zemininde gösterip ekran görüntüsü alır.
+## godot -- onizle   (EKRAN_KLASOR ortam değişkenine png yazar)
+
+const ARACLAR := [
+	["pikap", Color(0.55, 0.62, 0.52), 0.55, 0.25],
+	["klio", Color(0.82, 0.1, 0.1), 0.0, 0.0],
+	["gulf", Color(0.15, 0.3, 0.6), 0.1, 0.0],
+	["korolla", Color(0.88, 0.88, 0.86), 0.0, 0.0],
+	["sahan", Color(0.85, 0.72, 0.4), 0.3, 0.1],
+]
+
+
+func _ready() -> void:
+	var o := Ortam.new()
+	add_child(o)
+	o.saat_ayarla(10.5)
+	var zemin := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(80, 80)
+	zemin.mesh = pm
+	zemin.material_override = Malzeme.asfalt
+	add_child(zemin)
+	var x := -8.0
+	var secili: Array = ARACLAR
+	var tek := OS.get_environment("ARAC")
+	if tek != "":
+		secili = ARACLAR.filter(func(a): return a[0] == tek)
+	for a in secili:
+		var m := AracModel.yap(a[0], a[1], a[2], a[3])
+		add_child(m)
+		m.position = Vector3(x, 0, 0)
+		m.rotation_degrees.y = 35
+		x += 4.0
+	var kam := Camera3D.new()
+	add_child(kam)
+	kam.fov = 50
+	await get_tree().process_frame
+	var klasor := OS.get_environment("EKRAN_KLASOR")
+	if klasor == "":
+		klasor = "/tmp"
+	var goruntuler := [
+		["onizle_genel", Vector3(0, 4.5, 13), Vector3(0, 0.6, 0)],
+		["onizle_yakin", Vector3(x - 4 + 3.8, 1.6, 4.2), Vector3(x - 4.0, 0.7, 0)],
+		["onizle_arka", Vector3(x - 4 - 3.5, 1.7, -4.0), Vector3(x - 4.0, 0.7, 0)],
+	]
+	if secili.size() == 1:
+		goruntuler[0] = ["onizle_genel", Vector3(-8 + 5, 2.2, 5.5), Vector3(-8, 0.7, 0)]
+		goruntuler[1] = ["onizle_yakin", Vector3(-8 - 4.5, 1.4, 2.0), Vector3(-8, 0.7, 0)]
+		goruntuler[2] = ["onizle_arka", Vector3(-8 - 3.0, 2.0, -4.5), Vector3(-8, 0.7, 0)]
+	for g in goruntuler:
+		kam.position = g[1]
+		kam.look_at(g[2])
+		for i in 4:
+			await get_tree().process_frame
+		var img := get_viewport().get_texture().get_image()
+		img.save_png(klasor.path_join(g[0] + ".png"))
+		print("EKRAN ", g[0])
+	get_tree().quit()
