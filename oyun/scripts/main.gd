@@ -664,6 +664,17 @@ func urun_al(u: String) -> bool:
 	return true
 
 
+## Tablette her seviyenin ne kazandırdığı
+func seviye_acik(p: String, s: int) -> String:
+	if p == "tedarikci":
+		return ["", "eksik ürünlerin yaklaşık %75'ini ısmarlar", "eksiklerin %95'ini ısmarlar", "eksiklerin hepsini ısmarlar", "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %5 indirim yapar", "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %10 indirim yapar"][clampi(s, 0, 5)]
+	if p.begins_with("kasiyer"):
+		return "ürün başına %s sn okutur" % String.num(2.3 - .36 * s, 1).replace(".", ",")
+	if p.begins_with("cirak"):
+		return "%%%d daha hızlı raf doldurur" % int(round(((1.15 + .22 * s) / 1.37 - 1.0) * 100)) if s > 1 else "başlangıç hızında raf doldurur"
+	return ""
+
+
 func maas(p: String, s: int) -> int:
 	return int(Veri.PERSONEL[p]["maas"]) * (100 + 15 * (s - 1)) / 100
 

@@ -792,6 +792,7 @@ func test() -> void:
 	await bant_testi()
 	await torba_testi()
 	soz_testi()
+	await nuri_testi()
 	ol(Dukkan.DONDUR.z - .58 > -1.17, "dondurucu içecek dolabının içine girmiyor")
 	# dikey dondurucuya ve manava koli dizme
 	for u: String in ["kiyma", "domates", "salatalik"]:
@@ -1038,6 +1039,9 @@ func torba_testi() -> void:
 			m.araba_birak()
 		ol(m._torba_n.get_parent() is BoneAttachment3D, "poşet elde (%s)" % ("arabayı bıraktıktan sonra" if arabali else "sepetle"))
 		m._yol = [Vector3(1.6, 0, -1.9)]
+		await kare(2)
+		var yer: Vector3 = m.global_transform.affine_inverse() * m._torba_n.global_position
+		ol(yer.x < -.15 and yer.x > -.32 and yer.y > .45 and yer.y < .7, "poşet sağ elde, sapı elin içinde (%.2f, %.2f)" % [yer.x, yer.y])
 		var zs: Array[float] = []
 		for f in 45:
 			await kare(1)
@@ -1048,6 +1052,20 @@ func torba_testi() -> void:
 		ol(zs.size() > 10 and zs.max() - zs.min() > .06, "yürürken poşet sallanıyor (%.2f m)" % ((zs.max() - zs.min()) if zs.size() > 0 else 0.0))
 		if is_instance_valid(m):
 			main.musteri_gitti(m)
+
+
+## Nuri Abi'nin seviyeleri: 4. seviyede %5, 5. seviyede %10 toptancı indirimi
+func nuri_testi() -> void:
+	var sv := Durum.seviye("tedarikci")
+	var u := "cay"
+	Durum.personel["tedarikci"] = 3
+	var f3: int = Veri.koli_fiyat(u, false)
+	Durum.personel["tedarikci"] = 4
+	ol(Veri.koli_fiyat(u, false) == Durum.alis(u) * Veri.koli(u) * 95 / 100, "Nuri Abi 4. seviyede toptancı %5 indirim yapıyor")
+	Durum.personel["tedarikci"] = 5
+	ol(Veri.koli_fiyat(u, false) == Durum.alis(u) * Veri.koli(u) * 90 / 100 and Veri.koli_fiyat(u, false) < f3, "Nuri Abi 5. seviyede toptancı %10 indirim yapıyor")
+	ol(main.seviye_acik("tedarikci", 5).contains("%10"), "tablette 5. seviyenin faydası yazıyor")
+	Durum.personel["tedarikci"] = sv
 
 
 ## Çocuk ve turist kendi ağızlarından konuşur

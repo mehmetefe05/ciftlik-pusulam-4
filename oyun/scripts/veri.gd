@@ -365,8 +365,15 @@ static func koli(u: String) -> int:
 	return KOLI[URUN[u]["yer"]]
 
 
+## Nuri Abi eğitildikçe toptancıyla pazarlık eder: 4. seviyede %5, 5. seviyede %10 indirim
+static func toptanci_indirim() -> int:
+	if not Durum.personel.has("tedarikci"):
+		return 0
+	return [0, 0, 0, 0, 5, 10][clampi(Durum.seviye("tedarikci"), 0, 5)]
+
+
 static func koli_fiyat(u: String, acil: bool) -> int:
-	var f: int = Durum.alis(u) * koli(u)
+	var f: int = Durum.alis(u) * koli(u) * (100 - toptanci_indirim()) / 100
 	# kurye filosu varsa acil sipariş farkı yok
 	return f * ACIL_ORAN / 100 if acil and not (not Durum.holding.is_empty() and bool(Durum.holding.get("kurye", false))) else f
 

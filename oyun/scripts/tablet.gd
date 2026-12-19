@@ -804,6 +804,12 @@ func _personel() -> void:
 			t += " · Önce: " + sad
 		elif s > 0:
 			t += " · Seviye %d / %d" % [s, Veri.MAX_SEVIYE]
+		# her seviyenin ne kazandırdığı: şimdiki ve bir sonraki
+		var sa: String = main.seviye_acik(k, maxi(1, s))
+		if sa != "":
+			t += "\nSeviye %d: %s" % [maxi(1, s), sa]
+			if s > 0 and s < Veri.MAX_SEVIYE:
+				t += "\nEğitince (%d): %s" % [s + 1, main.seviye_acik(k, s + 1)]
 		var h := _kart(_ic, load("res://tex/ik_%s.png" % ("kisi" if tamam else "kilit")), v["ad"], t, not tamam, Arayuz.YESIL if s > 0 else Arayuz.KIRMIZI)
 		if s == 0:
 			var b := _dgm("İşe al · " + Veri.tl(v["fiyat"]), 25, Arayuz.YESIL, func() -> void:
