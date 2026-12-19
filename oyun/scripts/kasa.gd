@@ -152,14 +152,17 @@ func kur(mn: Node) -> void:
 	# başta düz tezgâh; "Akıllı okuyucu" alınınca kayan bant olur
 	_bant_ayarla()
 	Gorsel.yuzey(Vector2(1.55, .62), Vector3(-1.165, Y + .002, -.02), bant, self, Vector3(-90, 0, 0))
-	# okuyucu camı
-	Gorsel.yuzey(Vector2(.46, .60), Vector3(0, Y - .003, -.02), Gorsel.duz(Color(.05, .06, .08), .08), self, Vector3(-90, 0, 0))
+	# okuyucu camı (barkod okuyucu alınana kadar yerinde düz tezgâh)
+	_cam_mat = Gorsel.duz(Color(.05, .06, .08), .08)
+	_cam_n = Gorsel.yuzey(Vector2(.46, .60), Vector3(0, Y - .003, -.02), _cam_mat, self, Vector3(-90, 0, 0))
 	lazer = StandardMaterial3D.new()
 	lazer.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	lazer.albedo_color = Color(1, .12, .08)
 	for i in 3:
 		var k := Gorsel.kutu(Vector3(.36, .002, .010), Vector3(0, Y, -.02), lazer, self)
 		k.rotation_degrees.y = -35 + i * 35
+		_lazer_n.append(k)
+	_okuyucu_ayarla()
 	# tezgâh süsleri
 	var v := Gorsel.kutu(Vector3(.24, .03, .30), Vector3(2.0, .945, .12), Gorsel.duz(Color("1f3d2d"), .7), self)
 	v.rotation_degrees.y = 14
@@ -245,6 +248,22 @@ func _yazi(u: Control, r: Rect2, b: int, c: Color) -> Label:
 
 
 var _bantli := false
+var _cam_n: Node3D
+var _cam_mat: Material
+var _lazer_n: Array[Node3D] = []
+var _okuyuculu := true
+
+
+func okuyuculu() -> bool:
+	return Durum.var_mi("barkod") or Durum.mekan == "market"
+
+
+func _okuyucu_ayarla() -> void:
+	_okuyuculu = okuyuculu()
+	for k in _lazer_n:
+		k.visible = _okuyuculu
+	if _cam_n is MeshInstance3D:
+		(_cam_n as MeshInstance3D).material_override = _cam_mat if _okuyuculu else bant
 
 
 func _bant_ayarla() -> void:
@@ -348,6 +367,8 @@ func _process(delta: float) -> void:
 			_torbaya(e)
 	if _bantli != Durum.var_mi("okuyucu"):
 		_bant_ayarla()
+	if _okuyuculu != okuyuculu():
+		_okuyucu_ayarla()
 	# poşet uyarısı: kasiyer yokken, poşet isteyen müşteri için poşet verilene kadar zıplar
 	var uy: bool = m != null and hal in ["okut", "nakit", "kart", "defter"] and m.poset_ister and not poset and not main.kasiyer_aktif()
 	if uy != poset_uyari.visible:

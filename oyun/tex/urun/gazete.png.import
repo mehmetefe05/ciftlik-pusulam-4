@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfpbilhdih47u"
-path="res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.ctex"
+path.s3tc="res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.s3tc.ctex"
+path.etc2="res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/gazete.png"
-dest_files=["res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.ctex"]
+dest_files=["res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.s3tc.ctex", "res://.godot/imported/gazete.png-ebe82eaca9424713909b5a85a02e66cd.etc2.ctex"]
 
 [params]
 

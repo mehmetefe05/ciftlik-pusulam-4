@@ -903,7 +903,7 @@ func _ipucu() -> void:
 		elif kasa.hal == "okut":
 			if kasa.kalan() > 0:
 				if not g.has("okut") and kasa.tut.is_empty():
-					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır." if Durum.var_mi("barkod") or Durum.mekan == "market" else "Ürünü kırmızı ışıktan geçir, etiketteki fiyatı tuşlarla yaz."
+					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır." if Durum.var_mi("barkod") or Durum.mekan == "market" else "Ürünü tutup sağa kaydır, etiketteki fiyatı tuşlarla yaz."
 					for e in kasa.esya:
 						if not e["okundu"]:
 							a = (e["n"] as Node3D).global_position + Vector3(0, .12, 0)
