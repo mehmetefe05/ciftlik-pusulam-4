@@ -398,6 +398,9 @@ func _okut(e: Dictionary) -> void:
 	main.arayuz.ucan(Veri.tl(f), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
 	ekran_yaz()
 	main.okutuldu(e["u"])
+	# kayan bant yoksa (Akıllı okuyucu alınmadı) tezgâhtaki ürünler yerinde kalır
+	if not Durum.var_mi("okuyucu") and not main.kasiyer_aktif():
+		return
 	_bant_hiz = .7
 	# bant ilerler
 	var i := 0

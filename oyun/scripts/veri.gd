@@ -132,7 +132,7 @@ const BIRIM_M := [
 	{"ad": "m_dolap2", "yer": "dolap", "n": 6, "x": -4.0, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk1", "tabela": "SOĞUK İÇECEK", "acik": true},
 	{"ad": "m_dolap3", "yer": "dolap", "n": 6, "x": -1.5, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk2", "tabela": "ŞARKÜTERİ", "gel": "soguk2"},
 	{"ad": "m_dolap4", "yer": "dolap", "n": 6, "x": .8, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk2", "tabela": "PEYNİR · TATLI", "gel": "soguk2"},
-	{"ad": "m_ekmek", "yer": "ekmek", "n": 2, "x": -8.55, "zc": -14.43, "yz": 1, "model": "ekmek", "gor": "firin", "tabela": "TAZE EKMEK", "acik": true},
+	{"ad": "m_ekmek", "yer": "ekmek", "n": 2, "x": -7.95, "zc": -14.43, "yz": 1, "model": "ekmek", "gor": "firin", "tabela": "TAZE EKMEK", "acik": true},
 	{"ad": "m_raf15", "yer": "raf", "n": 6, "x": 9.35, "zc": -4.2, "yon": -1, "model": "raf1", "gor": "sag1", "tabela": "TIRAŞ · BAKIM", "gel": "sag_duvar"},
 	{"ad": "m_raf16", "yer": "raf", "n": 6, "x": 9.35, "zc": -10.3, "yon": -1, "model": "raf1", "gor": "sag2", "tabela": "EVCİL HAYVAN", "gel": "sag_duvar"},
 	{"ad": "dondurucu", "yer": "dondurucu", "n": 4, "x": 9.3, "zc": -12.6, "yon": -1, "gor": "dondurucu", "tabela": "DONDURUCU"},

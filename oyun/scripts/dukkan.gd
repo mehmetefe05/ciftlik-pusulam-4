@@ -131,8 +131,6 @@ const MLZ := {"zemin": ["zemin", Vector3(1, 1, 1), .38, 0.0], "siva": ["siva", V
 
 
 func _koz(kat: String) -> Vector3:
-	if market():
-		return Vector3.ONE
 	for x: Array in Veri.KOZMETIK:
 		if x[0] == kat and x[1] == Durum.sec(kat):
 			return x[3]
@@ -157,11 +155,13 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 			continue
 		var t: Array = (MLZ.get(k, ["", Vector3.ONE, .6, 0.0]) as Array).duplicate()
 		if oda and market():
-			# Halil Market'in kendi bakımlı görünümü: bakkalın boya/zemin seçimleri taşınmaz
-			if k == "zemin":
-				t[0] = "zemin"
+			# Halil Market bakımlı: eski sıva/beton yok, tabletteki görünüm seçimleri geçerli
+			if k == "siva":
+				t[1] = _koz("duvar")
+			elif k == "zemin":
+				t[0] = Durum.sec("zemin")
 			elif k == "fayans":
-				t[0] = "fayans"
+				t[0] = Durum.sec("fayans")
 		elif oda:
 			# dededen kalma hâl: dökük sıva, çatlak beton
 			if k == "siva" and Durum.var_mi("boya"):
@@ -198,17 +198,6 @@ func oda_kur() -> void:
 	var b := Durum.var_mi("genislet")
 	if market():
 		_sabit_model("oda_m", "isik_oda_m", kabuk, true)
-		var tl := Label3D.new()
-		tl.text = "HALİL MARKET"
-		tl.font = Arayuz.font(900)
-		tl.font_size = 120
-		tl.pixel_size = .0042
-		tl.modulate = Color("8c1812")
-		tl.outline_size = 0
-		tl.position = Vector3(0, 2.95, 2.36)
-		tl.rotation_degrees.y = 180
-		tl.shaded = false
-		kabuk.add_child(tl)
 	else:
 		_sabit_model("oda_b" if b else "oda_a", "isik_oda_b" if b else "isik_oda_a", kabuk, true)
 	_lamba = 1.0 if Durum.var_mi("isik") or market() else .74

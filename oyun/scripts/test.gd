@@ -347,7 +347,7 @@ func ekonomi() -> void:
 		if Durum.mekan == "market" and not Holding.zincir() and Holding.zincir_kurulabilir() == "" and Durum.para > Holding.ZINCIR_FIYAT * 1.3:
 			if Holding.zincir_kur(main):
 				print("     ZİNCİR KURULDU")
-		if Holding.zincir():
+		if Holding.sube_alinabilir():
 			for sid: String in Veri.SUBE:
 				if not Durum.subeler.has(sid) and Durum.para > int(Veri.SUBE[sid]["fiyat"]) * 2:
 					if main.sube_al(sid):
@@ -360,6 +360,7 @@ func ekonomi() -> void:
 						sd["yelpaze"] = (Holding.MAHALLE[Holding.mahalle_of(sid)]["talep"] as Array).duplicate()
 						print("     ŞUBE: ", sid)
 					break
+		if Holding.zincir():
 			for sid: String in Durum.subeler:
 				Holding.sube(sid)["fiyat"] = "ucuz" if Holding.mega_var(Holding.mahalle_of(sid)) else "normal"
 				for ne: String in ["raf", "kisi", "dekor"]:
@@ -1417,7 +1418,7 @@ func market_test() -> void:
 		ol(nk2.all(func(p: Vector3) -> bool: return Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).has_point(ekr(p)) and main.dukkan.cam.is_position_in_frustum(p)), "yeni reyon ekrana sığıyor: " + v)
 	_doldur()
 	# her reyonda koli dizilebiliyor (şarküteri, kırtasiye, manav dahil)
-	for v: String in ["b2", "soguk2", "manav", "sag1", "b1", "sol3", "dondurucu"]:
+	for v: String in ["b2", "soguk2", "manav", "sag1", "b1", "sol3", "dondurucu", "firin"]:
 		var bos_u := ""
 		for i in Veri.goz():
 			if Veri.birim(i)["gor"] == v and Durum.yuvalar[i]["urun"] != "":
@@ -1507,14 +1508,14 @@ func kisayol_ekran() -> void:
 	await bekle(6.0)
 	await cek("k4_kasa_acik")
 	Durum.para = 50000000
-	for k: String in ["koridor_a2", "soguk2", "manav", "manav2", "dondurucu"]:
+	for k: String in ["koridor_a2", "soguk2", "manav", "manav2", "dondurucu", "sol3"]:
 		main.gelistirme_al(k)
 	for u: String in ["kasar", "salam", "sosis", "kefir", "labne", "domates", "patates", "dondurma"]:
 		main.urun_al(u)
 	for u: String in Durum.urunler:
 		Durum.depo[u] = 10
 	main.raf.yenile()
-	for v: String in ["sol1", "a1", "soguk1", "soguk2", "manav", "dondurucu"]:
+	for v: String in ["sol1", "a1", "soguk1", "soguk2", "manav", "dondurucu", "firin", "sol3"]:
 		main.sahne(v)
 		await bekle(1.0)
 		await cek("k5_" + v)
@@ -1529,7 +1530,7 @@ func kisayol_ekran() -> void:
 func holding_test() -> void:
 	await bekle(.6)
 	await sahne_gec()
-	ol(Holding.zincir_kurulabilir() != "" or Durum.un() >= Holding.ZINCIR_UN, "zincir şartı denetleniyor")
+	ol(Holding.zincir_kurulabilir() != "" or Durum.subeler.size() >= Holding.ZINCIR_SUBE, "zincir şartı denetleniyor")
 	Durum.un_kar = Durum.UN_ESIK[3]
 	Durum.para = 200000000
 	ol(main.sube_al("cami") and main.sube_al("sanayi") and not main.sube_al("carsi"), "zincirsiz 2 şube açılır, üçüncüsü açılmaz")
@@ -1654,9 +1655,10 @@ func market_ekran() -> void:
 	# Halil Holding ekranları
 	Durum.un_kar = Durum.UN_ESIK[3]
 	Durum.para = 300000000
+	main.sube_al("cami")
+	main.sube_al("kampus")
 	Holding.zincir_kur(main)
-	for sid: String in ["cami", "kampus", "carsi"]:
-		main.sube_al(sid)
+	main.sube_al("carsi")
 	Holding.sube("cami")["mudur"] = (Holding.sube("cami")["adaylar"] as Array)[0].duplicate()
 	Holding.sube("cami")["yelpaze"] = ["gida", "kahvalti"]
 	var hl: Array = []

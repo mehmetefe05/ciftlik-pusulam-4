@@ -665,7 +665,7 @@ func _harita_ekle() -> void:
 func _zincir_kilit() -> void:
 	_ic.add_child(Arayuz.yazi("Halil Zinciri: başka mahallelere şube aç, rakip MegaMart'la şehri kapış.", 28, Arayuz.KIRMIZI, 800))
 	var neden := Holding.zincir_kurulabilir()
-	var h := _kart(_ic, load("res://tex/ik_sube.png"), "Halil Zinciri'ni kur", "Şube açmanın, merkez deponun ve kamyonların kapısı. Gerekenler: Halil Market, market ünü %d. seviye, %s.\n%s" % [Holding.ZINCIR_UN, Veri.tl(Holding.ZINCIR_FIYAT), neden if neden != "" else "Hazırsın!"], neden != "", Arayuz.YESIL if neden == "" else Arayuz.GRI)
+	var h := _kart(_ic, load("res://tex/ik_sube.png"), "Halil Zinciri'ni kur", "Sınırsız şube, merkez depo, kamyonlar ve MegaMart kapışması. Gerekenler: Halil Market, açık %d şube, %s.\n%s" % [Holding.ZINCIR_SUBE, Veri.tl(Holding.ZINCIR_FIYAT), neden if neden != "" else "Hazırsın!"], neden != "", Arayuz.YESIL if neden == "" else Arayuz.GRI)
 	var b := _dgm("Kur · " + Veri.tl(Holding.ZINCIR_FIYAT), 24, Arayuz.YESIL, func() -> void:
 		if Holding.zincir_kur(main):
 			main.arayuz.bildir("Halil Zinciri kuruldu! MegaMart da şehre geldi: ilk mağazası Merkez'de.", Color("2c8a55"), 8.0)

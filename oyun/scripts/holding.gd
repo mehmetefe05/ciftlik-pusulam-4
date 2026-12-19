@@ -4,8 +4,8 @@ class_name Holding
 ## rakip MegaMart ile pazar payı kapışması, haftalık olaylar ve unvanlar.
 ## Bütün hesap gün sonunda bir kez yapılır: oyun sırasında işlemciye yük yok.
 
-const ZINCIR_FIYAT := 25000000      # 250.000 TL
-const ZINCIR_UN := 3                 # market ünü en az 3. seviye
+const ZINCIR_FIYAT := 5000000       # 50.000 TL
+const ZINCIR_SUBE := 2               # önce zincirsiz 2 şube açılmış olmalı
 const KRAL_PAY := 70                 # şehir payı hedefi (%)
 
 ## Mahalleler: harita üstündeki yer (0-1), nüfus, gelir düzeyi, ne çok satar
@@ -55,8 +55,8 @@ static func sube_alinabilir() -> bool:
 static func zincir_kurulabilir() -> String:
 	if Durum.mekan != "market":
 		return "Önce Halil Market'e taşınmalısın."
-	if Durum.un() < ZINCIR_UN:
-		return "Market ünü en az %d. seviye olmalı (şu an %d)." % [ZINCIR_UN, Durum.un()]
+	if Durum.subeler.size() < ZINCIR_SUBE:
+		return "Önce %d şube aç (şu an %d)." % [ZINCIR_SUBE, Durum.subeler.size()]
 	if Durum.para < ZINCIR_FIYAT:
 		return "Kasada %s gerek." % Veri.tl(ZINCIR_FIYAT)
 	return ""
