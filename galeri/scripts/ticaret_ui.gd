@@ -365,7 +365,7 @@ func _odeme_yaz(tutar: int) -> void:
 func say(ogeler: Array, anlasilan: int, kimden: String) -> String:
 	_temizle(alt_kutu)
 	yan.visible = false
-	alt_kutu.add_child(Arayuz.etiket("%s parayı masaya koydu. Desteleri ve banknotları parmağınla makineye doğru sürükle, yaklaşınca makine kendisi alıp sayar." % kimden,
+	alt_kutu.add_child(Arayuz.etiket("%s parayı masaya koydu. Parayı makineye doğru sürükle, yaklaşınca makine kendisi alıp sayar." % kimden,
 		26, Color(0.85, 0.88, 0.92)))
 	_makine_etiket = Arayuz.etiket("", 38, Color.WHITE)
 	alt_kutu.add_child(_makine_etiket)

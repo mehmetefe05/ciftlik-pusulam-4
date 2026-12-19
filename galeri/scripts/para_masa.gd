@@ -216,7 +216,7 @@ func ekle(deger: int) -> void:
 	var n := _para_yap(tur)
 	var k := ogeler.size()
 	# satıcının önüne (müşteri tarafı, kâğıtların sağında) yan yana iki sıra; aynı yere düşen üst üste biner
-	var hedef := masa + Vector3(0.22 + float(k % 3) * 0.17, 0.0, -0.3 + float((k / 3) % 2) * 0.1)
+	var hedef := masa + Vector3(0.14 + float(k % 2) * 0.17, 0.0, -0.36 + float((k / 2) % 2) * 0.1)
 	hedef.y = zemin(hedef) + _yigin_yuksekligi(hedef)
 	n.global_position = kasa_yeri + Vector3(0, 0.1, 0)
 	n.rotation.y = randf_range(-0.12, 0.12)
@@ -270,11 +270,11 @@ func sayma_kur(liste: Array) -> void:
 	for o: Dictionary in liste:
 		var tur: String = o["tur"]
 		var n := _para_yap(tur, o.get("sahte", false))
-		# masanın müşteri tarafına, kâğıtlardan ve makineden uzak, 6x3 yuvaya dağınık yerleşim;
+		# masanın müşteri tarafına, kâğıtlardan, makineden ve ekran ayağından uzak 5x3 yuvaya dağınık yerleşim;
 		# yuva dolarsa aynı yuvaya üst üste konur
-		var yuva := i % 18
-		var p := masa + Vector3(-0.25 + (yuva % 6) * 0.17 + randf_range(-0.012, 0.012), 0,
-			-0.41 + (yuva / 6) * 0.1 + randf_range(-0.008, 0.008))
+		var yuva := i % 15
+		var p := masa + Vector3(-0.27 + (yuva % 5) * 0.15 + randf_range(-0.01, 0.01), 0,
+			-0.43 + (yuva / 5) * 0.1 + randf_range(-0.008, 0.008))
 		p.y = zemin(p) + _yigin_yuksekligi(p)
 		n.global_position = p + Vector3(0, 0.3, -0.3)
 		n.rotation.y = randf_range(-0.3, 0.3)
