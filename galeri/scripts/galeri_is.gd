@@ -6,9 +6,6 @@ extends Node
 
 const KAYIT := "user://kayit.json"
 const SATICI_YERI := Vector3(3.0, 0.0, -8.0)    # galeri merkezine göre (sahanın girişi)
-const KARAKTERLER := ["character-male-a", "character-male-b", "character-male-c", "character-male-d", "character-male-e",
-	"character-male-f", "character-female-a", "character-female-b", "character-female-c", "character-female-d",
-	"character-female-e", "character-female-f"]
 
 var oyun: Oyun
 var ui: TicaretUI
@@ -20,11 +17,11 @@ var kartlar := {}                # yer -> Node3D (fiyat kartı)
 var mesgul := false              # bir görüşme sürüyor
 var sonraki_olay := 0.0          # oyun dakikası
 var son_sonuc := ""              # testler için: son görüşmenin sonucu
-var _kisi: Node3D
+var _kisi: Kisi
 var _gecici_arac: AracModel
 var _merkez := Vector3.ZERO
 var _park_yerleri: Array = []
-var _karakter_onbellek := {}
+var para_masa: ParaMasa
 
 
 func _init(o: Oyun) -> void:
@@ -39,6 +36,15 @@ func _ready() -> void:
 	_park_yerleri = g["park_yerleri"]
 	ui = TicaretUI.new()
 	oyun.hud.galeri_kok.add_child(ui)
+	para_masa = ParaMasa.new()
+	oyun.add_child(para_masa)
+	var om: Dictionary = oyun.kasaba.yer("ofis_masa")
+	var of: Dictionary = oyun.kasaba.yer("ofis")
+	para_masa.kur(Vector3(om["p"][0], float(of["p"][1]) + 0.765, om["p"][2]),
+		Vector3(of["p"][0] + 1.35, float(of["p"][1]) + 0.74, of["p"][2] + 1.05))
+	para_masa.kamera = oyun.sabit_kamera
+	ui.para_masa = para_masa
+	ui.konustu.connect(func() -> void: _konus(2.6))
 	ui.araclarim_dugme.pressed.connect(araclarim)
 	ui.hizli_dugme.toggled.connect(func(b: bool) -> void: oyun.hiz_carpani = 8.0 if b else 1.0)
 	ui.gun_dugme.pressed.connect(gunu_bitir)
@@ -148,6 +154,7 @@ func _gorusme_bitir() -> void:
 	if is_instance_valid(_gecici_arac):
 		_gecici_arac.queue_free()
 	_gecici_arac = null
+	para_masa.temizle()
 	oyun.hud.gezinme_goster(true)
 	oyun.gorunume_gec(oyun.gorunum_i)
 	mesgul = false
@@ -180,57 +187,38 @@ func _masaya_gec() -> void:
 	oyun.ozel_gorunum(v["p"], v["b"], v["fov"], true)
 
 
-func karakter(ad: String) -> Node3D:
-	if not _karakter_onbellek.has(ad):
-		_karakter_onbellek[ad] = load("res://models/karakter/%s.glb" % ad)
-	var m: Node3D = (_karakter_onbellek[ad] as PackedScene).instantiate()
-	m.scale = Vector3.ONE * 2.3
-	var ap := _anim_bul(m)
-	if ap:
-		for a in ["idle", "walk", "sit"]:
-			if ap.has_animation(a):
-				ap.get_animation(a).loop_mode = Animation.LOOP_LINEAR
-	return m
-
-
-static func _anim_bul(n: Node) -> AnimationPlayer:
-	if n is AnimationPlayer:
-		return n
-	for c in n.get_children():
-		var a := _anim_bul(c)
-		if a:
-			return a
-	return null
-
-
-func _kisi_yap(ad: String) -> Node3D:
+func _kisi_yap() -> Kisi:
 	if is_instance_valid(_kisi):
 		_kisi.queue_free()
-	_kisi = karakter(ad)
+	_kisi = Kisi.yap(Kisi.MODELLER[rng.randi_range(0, Kisi.MODELLER.size() - 1)], rng)
 	oyun.add_child(_kisi)
 	return _kisi
 
 
-func _oynat(anim: String) -> void:
-	if not is_instance_valid(_kisi):
-		return
-	var ap := _anim_bul(_kisi)
-	if ap and ap.has_animation(anim):
-		ap.play(anim, 0.2)
+func _oynat(jest: String) -> void:
+	if is_instance_valid(_kisi):
+		_kisi.jest(jest)
+
+
+func _konus(sure := 2.5) -> void:
+	if is_instance_valid(_kisi):
+		_kisi.konusuyor = sure
 
 
 ## Müşteriyi ofisteki sandalyeye oturtur (galericiye bakar).
 func _kisiyi_oturt() -> void:
 	var o: Dictionary = oyun.kasaba.yer("ofis")
-	_kisi.global_position = Vector3(o["p"][0] - 0.45, o["p"][1] + 0.47, o["p"][2] - 0.47)
-	_kisi.rotation = Vector3(0, 0, 0)
-	_oynat("sit")
+	_kisi.otur(Vector3(o["p"][0] - 0.45, 0, o["p"][2] - 0.5), float(o["p"][1]) + 0.46, 0.0)
+	var v: Dictionary = oyun.gorunumler[3]
+	_kisi.bakis = v["p"]
 
 
 func _kisiyi_araca_koy(arac: Node3D) -> void:
-	_kisi.global_position = arac.global_transform * Vector3(-1.45, 0.05, -0.6)
-	_kisi.look_at(arac.global_position + Vector3(0, _kisi.global_position.y, 0), Vector3.UP, true)
-	_oynat("idle")
+	var p := arac.global_transform * Vector3(-1.5, 0, -0.7)
+	_kisi.ayakta(Vector3(p.x, 0.05, p.z), 0.0)
+	var d := arac.global_position - _kisi.global_position
+	_kisi.rotation.y = atan2(d.x, d.z)
+	_kisi.bakis = oyun.sabit_kamera.global_position
 
 
 # ------------------------------------------------------------------ sahadaki araçlar ve fiyat kartı
@@ -380,7 +368,7 @@ func satici_gorusmesi(zorla: Dictionary = {}) -> void:
 	_gecici_arac.global_position = _merkez + SATICI_YERI + Vector3(0, 0.06, 0)
 	_gecici_arac.rotation.y = -PI / 2
 	_gecici_arac.add_child(Kasaba.golge_yap(_gecici_arac.sinir()))
-	_kisi_yap(KARAKTERLER[rng.randi_range(0, KARAKTERLER.size() - 1)])
+	_kisi_yap()
 	_kisiyi_araca_koy(_gecici_arac)
 	_araca_bak(_gecici_arac, Vector3(-3.6, 1.7, -4.2), Vector3(0, 0.7, 0), 52.0)
 	var soz: String = tip["giris"][rng.randi_range(0, tip["giris"].size() - 1)]
@@ -439,11 +427,11 @@ func satici_gorusmesi(zorla: Dictionary = {}) -> void:
 			onlarin = maxi(en_az, AracVeri.yuvarla(onlarin - (onlarin - o) * 0.45, 100))
 			sabir -= 1.0
 			konusma = "Olmaz öyle. Son ₺ %s, daha inemem." % Hud.binlik(onlarin) if sabir <= 1.0 else "₺ %s olur, orta yolu bulalım." % Hud.binlik(onlarin)
-			_oynat("emote-no")
+			_oynat("hayir")
 		else:
 			sabir -= 2.0 if o < en_az * 0.8 else 1.0
 			konusma = "Dalga mı geçiyorsun? Bu fiyata vermem." if o < en_az * 0.8 else "Yok, o fiyata olmaz."
-			_oynat("emote-no")
+			_oynat("hayir")
 		if sabir <= 0.0:
 			konusma = "Biz anlaşamayacağız, kolay gelsin."
 			await ui.soru("%s gidiyor" % isim, "“%s”" % konusma, [["Tamam", "tamam"]])
@@ -452,18 +440,15 @@ func satici_gorusmesi(zorla: Dictionary = {}) -> void:
 	if anlasma <= 0:
 		_gorusme_bitir()
 		return
-	_oynat("emote-yes")
+	_oynat("evet")
+	_paraya_bak()
 	var odendi := await ui.odeme(anlasma, oyun.para, isim + "'e")
 	if not odendi:
 		son_sonuc = "vazgecildi"
 		_gorusme_bitir()
 		return
-	var satirlar: Array[String] = [
-		"ARAÇ SATIŞ SÖZLEŞMESİ", "Araç: %s (%d), %s km" % [a["ad"], a["yil"], Hud.binlik(a["km"])],
-		"Satan: %s       Alan: Galerici" % isim, "Bedel: ₺ %s peşin olarak ödenmiştir." % Hud.binlik(anlasma),
-		"Araç göründüğü haliyle teslim edilmiştir.",
-	]
-	var imzalandi := await ui.imza("Sözleşmeyi imzala", satirlar)
+	_masaya_gec()
+	var imzalandi := await ui.imza(_sozlesme(a, isim, "Galerici (sen)", anlasma, false))
 	if not imzalandi:
 		son_sonuc = "vazgecildi"
 		_gorusme_bitir()
@@ -538,7 +523,7 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 		_gorusme_bitir()
 		return
 	var model: Node3D = modeller[a["yer"]]
-	_kisi_yap(KARAKTERLER[rng.randi_range(0, KARAKTERLER.size() - 1)])
+	_kisi_yap()
 	_kisiyi_araca_koy(model)
 	_araca_bak(model, Vector3(-3.4, 1.6, -4.4), Vector3(0, 0.7, 0), 50.0)
 	var soz: String = tip["giris"][rng.randi_range(0, tip["giris"].size() - 1)]
@@ -600,11 +585,11 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 			b = mini(ust, AracVeri.yuvarla(b + (o - b) * 0.45, 100))
 			sabir -= 1.0
 			konusma = "₺ %s diyorum, son sözüm." % Hud.binlik(b) if sabir <= 1.0 else "Biraz daha in. ₺ %s olsun." % Hud.binlik(b)
-			_oynat("emote-no")
+			_oynat("hayir")
 		else:
 			sabir -= 2.0 if o > ust * 1.15 else 1.0
 			konusma = "O kadar etmez bu araba." if o > ust * 1.15 else "Bütçemi aşıyor, olmaz."
-			_oynat("emote-no")
+			_oynat("hayir")
 		if sabir <= 0.0:
 			await ui.soru("%s gidiyor" % isim, "“Anlaşamadık, kolay gelsin.”", [["Tamam", "tamam"]])
 			son_sonuc = "kacti"
@@ -612,7 +597,7 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 	if anlasma <= 0:
 		_gorusme_bitir()
 		return
-	_oynat("emote-yes")
+	_oynat("evet")
 	set_meta("son_anlasma", anlasma)
 	# para: desteler ve tek banknotlar; dolandırıcı eksik verir ya da sahte banknot koyar
 	var ogeler := _odeme_ogeleri(anlasma, tip)
@@ -622,7 +607,9 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 		var t: int = int(o["deger"]) * (10 if o["tur"] == "deste" else 1)
 		if not o.get("sahte", false):
 			gercek_gelen += t
+	_paraya_bak()
 	var sonuc := await ui.say(ogeler, anlasma, isim)
+	_masaya_gec()
 	var eksik := anlasma - gercek_gelen
 	if sonuc == "eksik":
 		if eksik > 0:
@@ -637,12 +624,7 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 		gelen = gercek_gelen
 		if eksik > 0:
 			oyun.hud.mesaj("Sonra kasayı saydın: ₺ %s eksik çıktı!" % Hud.binlik(eksik), 4.0)
-	var satirlar: Array[String] = [
-		"ARAÇ SATIŞ SÖZLEŞMESİ", "Araç: %s (%d), %s km" % [a["ad"], a["yil"], Hud.binlik(a["km"])],
-		"Satan: Galerici       Alan: %s" % isim, "Bedel: ₺ %s peşin olarak alınmıştır." % Hud.binlik(anlasma),
-		"Araç göründüğü haliyle teslim edilmiştir.",
-	]
-	var imzalandi := await ui.imza("Satış sözleşmesini imzala", satirlar)
+	var imzalandi := await ui.imza(_sozlesme(a, "Galerici (sen)", isim, anlasma, true))
 	if not imzalandi:
 		# imzadan vazgeçilirse para iade edilir
 		son_sonuc = "vazgecildi"
@@ -660,6 +642,25 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 	await ui.soru("Satış tamam", "%s satıldı." % a["ad"], [["Harika", "tamam", Arayuz.YESIL]], "",
 		"Alış ₺ %s • Satış ₺ %s • %s ₺ %s" % [Hud.binlik(a["alis"]), Hud.binlik(gelen), "Kâr" if kar >= 0 else "Zarar", Hud.binlik(absi(kar))])
 	_gorusme_bitir()
+
+
+var _sozlesme_no := 0
+
+
+func _sozlesme(a: Dictionary, satici: String, alici: String, bedel: int, galeri_satici: bool) -> Dictionary:
+	_sozlesme_no += 1
+	if not a.has("plaka"):
+		var harf := "ABCDEFGHJKLMNPRSTUVYZ"
+		a["plaka"] = "05 %s%s %d" % [harf[rng.randi() % harf.length()], harf[rng.randi() % harf.length()], rng.randi_range(100, 999)]
+		a["sasi"] = "%s%d" % ["VF1KA" if rng.randf() < 0.5 else "WVWZZ", rng.randi_range(10000000, 99999999)]
+	return {"no": "%d/%03d" % [oyun.gun, _sozlesme_no], "tarih": "Gün %d, %s" % [oyun.gun, oyun.hud.saat_etiket.text.get_slice("•", 1).strip_edges()],
+		"satici": satici.replace(" (sen)", ""), "alici": alici.replace(" (sen)", ""), "arac": a, "plaka": a["plaka"], "sasi": a["sasi"],
+		"bedel": bedel, "galeri_satici": galeri_satici}
+
+
+func _paraya_bak() -> void:
+	var m := para_masa.masa
+	oyun.ozel_gorunum(m + Vector3(-0.12, 0.68, 0.74), m + Vector3(-0.22, 0.0, -0.06), 60.0, true)
 
 
 func _bilinen_listesi(a: Dictionary) -> Array:

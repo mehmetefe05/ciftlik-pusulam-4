@@ -68,8 +68,7 @@ func _ready() -> void:
 	hud.harita.hazirla(kasaba, arac)
 	hud.eylem.connect(_eylem)
 	hud.arabaya_bin.connect(arabaya_bin)
-	hud.galeri_onceki.connect(func() -> void: gorunume_gec(gorunum_i - 1))
-	hud.galeri_sonraki.connect(func() -> void: gorunume_gec(gorunum_i + 1))
+	hud.galeri_gorunum.connect(gorunume_gec)
 	hud.perf_testi.connect(performans_testi)
 	galeri_is = GaleriIs.new(self)
 	add_child(galeri_is)
@@ -195,7 +194,8 @@ func gorunume_gec(i: int) -> void:
 	if ic:
 		var o: Dictionary = kasaba.yer("ofis")
 		ofis_isigi.position = Vector3(o["p"][0], 2.6, o["p"][2])
-	hud.gorunum_etiket.text = "%s  (%d/%d)" % [v["ad"], gorunum_i + 1, gorunumler.size()]
+	hud.gorunum_etiket.text = v["ad"]
+	hud.aktif_gorunum(gorunum_i)
 	Ses.cal("tik", -10.0)
 
 

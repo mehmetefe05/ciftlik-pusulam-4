@@ -4,8 +4,7 @@ extends CanvasLayer
 ## çıkan eylem düğmesi, ayarlar paneli, FPS ve geçiş karartması.
 
 signal eylem
-signal galeri_onceki
-signal galeri_sonraki
+signal galeri_gorunum(i: int)
 signal arabaya_bin
 signal perf_testi
 
@@ -24,6 +23,7 @@ var galeri_baslik: Label
 var gorunum_etiket: Label
 var ayar_panel: PanelContainer
 var _gezinme: Array[Control] = []
+var gorunum_dugmeleri: Array[Button] = []
 var _mesaj_sure := 0.0
 var _fps_zaman := 0.0
 
@@ -107,32 +107,32 @@ func _ready() -> void:
 	gorunum_etiket.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Arayuz.yerlestir(gorunum_etiket, Control.PRESET_CENTER_TOP, Vector2(-500, 84), Vector2(1000, 40))
 	galeri_kok.add_child(gorunum_etiket)
-	var onceki := Arayuz.dugme("◀", 56)
-	onceki.custom_minimum_size = Vector2(120, 160)
-	Arayuz.yerlestir(onceki, Control.PRESET_CENTER_LEFT, Vector2(30, -80))
-	onceki.pressed.connect(func() -> void: galeri_onceki.emit())
-	galeri_kok.add_child(onceki)
-	var sonraki := Arayuz.dugme("▶", 56)
-	sonraki.custom_minimum_size = Vector2(120, 160)
-	Arayuz.yerlestir(sonraki, Control.PRESET_CENTER_RIGHT, Vector2(-150, -80))
-	sonraki.pressed.connect(func() -> void: galeri_sonraki.emit())
-	galeri_kok.add_child(sonraki)
-	var bin := Arayuz.dugme("Arabaya bin", 34)
-	bin.add_theme_stylebox_override("normal", Arayuz.kutu(Color(0.18, 0.62, 0.36, 0.95), 24))
-	bin.custom_minimum_size = Vector2(360, 96)
-	Arayuz.yerlestir(bin, Control.PRESET_BOTTOM_RIGHT, Vector2(-400, -130))
+	# görünüm düğmeleri: Mahalle Bakkalı'daki yan düğmeler gibi, ama ekranın altında
+	var nav := HBoxContainer.new()
+	nav.add_theme_constant_override("separation", 12)
+	nav.alignment = BoxContainer.ALIGNMENT_CENTER
+	Arayuz.yerlestir(nav, Control.PRESET_CENTER_BOTTOM, Vector2(-282, -150), Vector2(564, 124))
+	galeri_kok.add_child(nav)
+	for k in 4:
+		var b := Arayuz.kart_dugme(["saha", "giris", "ofis", "masa"][k], ["Saha", "Giriş", "Ofis", "Masa"][k])
+		var idx := k
+		b.pressed.connect(func() -> void: galeri_gorunum.emit(idx))
+		nav.add_child(b)
+		gorunum_dugmeleri.append(b)
+	var bin := Arayuz.kart_dugme("bin", "Arabaya bin", Vector2(170, 124))
+	Arayuz.kart_sec(bin, true, Color(0.18, 0.62, 0.36, 0.95))
+	Arayuz.yerlestir(bin, Control.PRESET_BOTTOM_RIGHT, Vector2(-196, -150), Vector2(170, 124))
 	bin.pressed.connect(func() -> void: arabaya_bin.emit())
 	galeri_kok.add_child(bin)
 	var bilgi := PanelContainer.new()
-	Arayuz.yerlestir(bilgi, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -150))
 	bilgi.custom_minimum_size = Vector2(860, 0)
 	galeri_kok.add_child(bilgi)
-	var bl := Arayuz.etiket("Satıcı ve alıcılar gelince haber veririm. Beklemek için ⏩ Müşteri bekle.", 26)
+	var bl := Arayuz.etiket("Satıcı ve alıcılar gelince haber veririm. Beklemek için Müşteri bekle.", 26)
 	bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bilgi.add_child(bl)
-	Arayuz.yerlestir(bilgi, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -260))
-	_gezinme = [onceki, sonraki, bin, bilgi, gorunum_etiket]
+	Arayuz.yerlestir(bilgi, Control.PRESET_CENTER_BOTTOM, Vector2(-430, -230))
+	_gezinme = [nav, bin, bilgi, gorunum_etiket]
 
 	_ayar_paneli_kur(kok)
 
@@ -225,6 +225,11 @@ func saat_yaz(gun: int, dakika: float) -> void:
 
 
 ## Görüşme sırasında galeri gezinme düğmelerini gizler.
+func aktif_gorunum(i: int) -> void:
+	for k in gorunum_dugmeleri.size():
+		Arayuz.kart_sec(gorunum_dugmeleri[k], k == i)
+
+
 func gezinme_goster(goster: bool) -> void:
 	for c in _gezinme:
 		c.visible = goster

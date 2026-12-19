@@ -75,3 +75,38 @@ for _ in range(9):
         tt = t[m] - b
         x[m] += np.sin(2 * np.pi * (f0 + 1800 * tt / 0.07) * tt) * np.sin(np.pi * tt / 0.07) * 0.1
 kaydet("ortam.wav", x)
+
+# para sayma makinesi: "trrrr" (motor vınlaması + saniyede ~24 kâğıt şıkırtısı), 0,8 sn
+n = int(SR * 0.8)
+t = np.arange(n) / SR
+zarf = np.clip(t / 0.05, 0, 1) * np.clip((0.8 - t) / 0.08, 0, 1)
+vin = sum(a * np.sin(2 * np.pi * f * t * (1 + 0.04 * np.clip(t / 0.15, 0, 1))) for f, a in [(170, 0.5), (340, 0.3), (510, 0.15), (1020, 0.06)])
+fis = np.zeros(n)
+yuksek = gurultu(n, 1) - gurultu(n, 6)  # yüksek geçiren basit süzgeç
+aralik = SR / 24.0
+k = 0.0
+while k < n:
+    i = int(k)
+    m = min(n - i, int(SR * 0.018))
+    fis[i:i + m] += yuksek[i:i + m] * np.exp(-np.arange(m) / (SR * 0.004)) * rng.uniform(0.7, 1.0)
+    k += aralik * rng.uniform(0.85, 1.15)
+x = (vin * 0.35 + fis / np.abs(fis).max() * 0.75) * zarf
+kaydet("makine_tr.wav", x / np.abs(x).max() * 0.85)
+
+# makine uyarısı: sahte banknot (iki kısa bip)
+n = int(SR * 0.42)
+t = np.arange(n) / SR
+x = np.sin(2 * np.pi * 2300 * t) * (((t > 0.0) & (t < 0.14)) | ((t > 0.22) & (t < 0.36)))
+kaydet("makine_bip.wav", x * 0.5)
+
+# kâğıt para masaya: hafif hışırtı ve şap
+n = int(SR * 0.22)
+t = np.arange(n) / SR
+x = (gurultu(n, 2) - gurultu(n, 9)) * np.exp(-t * 22) + np.sin(2 * np.pi * 160 * t) * np.exp(-t * 45) * 0.3
+kaydet("para_kagit.wav", x / np.abs(x).max() * 0.7)
+
+# deste masaya: tok bir pat
+n = int(SR * 0.25)
+t = np.arange(n) / SR
+x = np.sin(2 * np.pi * 110 * t) * np.exp(-t * 35) + (gurultu(n, 3) - gurultu(n, 12)) * np.exp(-t * 40) * 0.8
+kaydet("para_deste.wav", x / np.abs(x).max() * 0.8)

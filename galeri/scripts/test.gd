@@ -98,12 +98,16 @@ func _gorusmeyi_yurut(onek: String, ekran: bool) -> Array:
 					ui.para_koy(1000)
 				while ui.masadaki + 100 <= tutar:
 					ui.para_koy(100)
+				await _bekle(0.5)
 				if ekran:
 					await _cek("%s_odeme_sayildi" % onek)
 				ui.cevapla("ver" if ui.masadaki == tutar else "vazgec")
 			"sayma":
 				ui.hepsini_say()
-				await _bekle(0.2)
+				var bek := 0.0
+				while not gi.para_masa.bitti_mi() and bek < 15.0:
+					await _bekle(0.1)
+					bek += 0.1
 				if ekran:
 					await _cek("%s_sayma_bitti" % onek)
 				var anlasilan: int = gi.get_meta("son_anlasma", 0)

@@ -6,6 +6,7 @@ extends Control
 ## düğmeler ve testler cevapla() ile cevap verir.
 
 signal cevap(deger: Variant)
+signal konustu
 
 const PARA_DOKU := {100: "res://tex/ui/para_100.png", 500: "res://tex/ui/para_500.png"}
 
@@ -15,6 +16,9 @@ var yan: PanelContainer
 var yan_kutu: VBoxContainer
 var orta: PanelContainer
 var orta_kutu: VBoxContainer
+var alt_panel: PanelContainer
+var alt_kutu: VBoxContainer
+var para_masa: ParaMasa
 var bildirim: PanelContainer
 var bildirim_kutu: VBoxContainer
 var alt_dugmeler: HBoxContainer
@@ -24,10 +28,7 @@ var gun_dugme: Button
 var itibar_etiket: Label
 # adım içi durum (testler okuyabilsin)
 var teklif := 0
-var masadaki := 0
-var makine := 0
 var imza_alani: ImzaAlani
-var _sayma_ogeleri: Array = []
 var _makine_etiket: Label
 var _odeme_etiket: Label
 var _ver_dugme: Button
@@ -73,21 +74,27 @@ func _ready() -> void:
 	bildirim.add_child(bildirim_kutu)
 
 	alt_dugmeler = HBoxContainer.new()
-	alt_dugmeler.add_theme_constant_override("separation", 16)
-	Arayuz.yerlestir(alt_dugmeler, Control.PRESET_BOTTOM_LEFT, Vector2(30, -130), Vector2(1000, 96))
+	alt_dugmeler.add_theme_constant_override("separation", 12)
+	Arayuz.yerlestir(alt_dugmeler, Control.PRESET_BOTTOM_LEFT, Vector2(26, -150), Vector2(420, 124))
 	add_child(alt_dugmeler)
-	araclarim_dugme = Arayuz.dugme("Araçlarım", 32)
-	araclarim_dugme.custom_minimum_size = Vector2(240, 96)
+	araclarim_dugme = Arayuz.kart_dugme("araclar", "Araçlarım")
 	alt_dugmeler.add_child(araclarim_dugme)
-	hizli_dugme = Arayuz.dugme("⏩ Müşteri bekle", 32)
+	hizli_dugme = Arayuz.kart_dugme("bekle", "Müşteri bekle", Vector2(160, 124))
 	hizli_dugme.toggle_mode = true
-	hizli_dugme.custom_minimum_size = Vector2(320, 96)
-	hizli_dugme.add_theme_color_override("font_pressed_color", Arayuz.KOYU)
 	alt_dugmeler.add_child(hizli_dugme)
-	gun_dugme = Arayuz.dugme("Günü bitir", 32)
-	gun_dugme.custom_minimum_size = Vector2(260, 96)
+	gun_dugme = Arayuz.kart_dugme("gun", "Günü bitir")
 	gun_dugme.visible = false
 	alt_dugmeler.add_child(gun_dugme)
+
+	# masa üstü para işlemleri için alt panel (3B para masada, bu panel yalnız bilgi ve düğmeler)
+	alt_panel = PanelContainer.new()
+	alt_panel.add_theme_stylebox_override("panel", Arayuz.kutu(Color(0.08, 0.1, 0.14, 0.9), 24))
+	Arayuz.yerlestir(alt_panel, Control.PRESET_CENTER_BOTTOM, Vector2(-640, -250), Vector2(1280, 224))
+	alt_panel.visible = false
+	add_child(alt_panel)
+	alt_kutu = VBoxContainer.new()
+	alt_kutu.add_theme_constant_override("separation", 10)
+	alt_panel.add_child(alt_kutu)
 
 	itibar_etiket = Arayuz.etiket("İtibar: 50", 28)
 	Arayuz.yerlestir(itibar_etiket, Control.PRESET_TOP_LEFT, Vector2(130, 196), Vector2(400, 40))
@@ -106,6 +113,7 @@ func cevapla(deger: Variant) -> void:
 func kapat() -> void:
 	yan.visible = false
 	orta.visible = false
+	alt_panel.visible = false
 	bildirim.visible = false
 	bekleyen = ""
 
@@ -177,6 +185,7 @@ func soru(baslik: String, metin: String, secenekler: Array, alt := "", ek := "")
 		else:
 			_dugme(yan_kutu, str(s), s)
 	yan.visible = true
+	konustu.emit()
 	bekleyen = "soru"
 	var c: Variant = await cevap
 	return c
@@ -252,6 +261,7 @@ func pazarlik(baslik: String, konusma: String, onlarin: int, bizim: int, sinir: 
 		_dugme(yan_kutu, ek_secenek, "ek")
 	_dugme(yan_kutu, "Vazgeç", "vazgec")
 	yan.visible = true
+	konustu.emit()
 	bekleyen = "pazarlik"
 	var c: Variant = await cevap
 	return {"eylem": c, "fiyat": teklif}
@@ -262,216 +272,306 @@ func _teklif_yaz() -> void:
 		_teklif_etiket.text = "₺ " + Hud.binlik(teklif)
 
 
-# ------------------------------------------------------------------ kasadan ödeme
+# ------------------------------------------------------------------ kasadan ödeme (3B para masaya)
 func odeme(tutar: int, kasadaki: int, kime: String) -> bool:
-	_temizle(orta_kutu)
-	_baslik(orta_kutu, "Kasadan ödeme", "%s ₺ %s ödeyeceksin. Para üstü yok: tam tutarı masaya koy." % [kime, Hud.binlik(tutar)])
-	masadaki = 0
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 30)
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	orta_kutu.add_child(h)
-	for d in [[1000, "1.000'lik deste\n(10 x 100)"], [500, "500'lük"], [100, "100'lük"]]:
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 6)
-		h.add_child(v)
-		var b := TextureButton.new()
-		b.texture_normal = load(PARA_DOKU[100 if d[0] == 1000 else d[0]])
-		b.ignore_texture_size = true
-		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		b.custom_minimum_size = Vector2(300, 150)
-		var deger: int = d[0]
-		b.pressed.connect(func() -> void: para_koy(deger))
-		if d[0] == 1000:
-			# deste: üst üste birkaç banknot görünümü
-			for k in 3:
-				var g := TextureRect.new()
-				g.texture = b.texture_normal
-				g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-				g.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-				g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				g.position = Vector2(-6 * k, 6 * k)
-				g.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				b.add_child(g)
-		v.add_child(b)
-		var l := Arayuz.etiket(d[1], 24)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(l)
-	_odeme_etiket = Arayuz.etiket("", 44, Color.WHITE)
-	_odeme_etiket.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	orta_kutu.add_child(_odeme_etiket)
-	var kasa := Arayuz.etiket("Kasadaki para: ₺ %s" % Hud.binlik(kasadaki), 26, Color(0.75, 0.8, 0.86))
-	kasa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	orta_kutu.add_child(kasa)
-	var h2 := HBoxContainer.new()
-	h2.add_theme_constant_override("separation", 16)
-	orta_kutu.add_child(h2)
-	var geri := _dugme(h2, "Masadakini geri al", "geri")
-	geri.pressed.connect(func() -> void:
-		masadaki = 0
-		_odeme_yaz(tutar))
-	_ver_dugme = _dugme(h2, "Parayı ver", "ver", Arayuz.YESIL)
-	_dugme(h2, "Vazgeç", "vazgec")
+	_temizle(alt_kutu)
 	yan.visible = false
+	para_masa.odeme_kur()
 	set_meta("odeme_tutar", tutar)
 	set_meta("odeme_kasa", kasadaki)
+	alt_kutu.add_child(Arayuz.etiket("%s ₺ %s ödeyeceksin. Kasadan al, masaya koy. Para üstü yok." % [kime, Hud.binlik(tutar)], 26,
+		Color(0.85, 0.88, 0.92)))
+	_odeme_etiket = Arayuz.etiket("", 38, Color.WHITE)
+	alt_kutu.add_child(_odeme_etiket)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	alt_kutu.add_child(h)
+	for d in [[1000, "+ 1.000'lik deste"], [100, "+ 100'lük"]]:
+		var b := Arayuz.dugme(d[1], 28)
+		b.custom_minimum_size = Vector2(0, 84)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var deger: int = d[0]
+		b.pressed.connect(func() -> void: para_koy(deger))
+		h.add_child(b)
+	var geri := _dugme(h, "Geri al", "geri")
+	geri.pressed.connect(func() -> void:
+		para_masa.geri_al()
+		_odeme_yaz(tutar))
+	_ver_dugme = _dugme(h, "Parayı ver", "ver", Arayuz.YESIL)
+	_dugme(h, "Vazgeç", "vazgec")
 	_odeme_yaz(tutar)
-	orta.visible = true
+	alt_panel.visible = true
 	while true:
 		bekleyen = "odeme"
 		var c: Variant = await cevap
 		if c == "geri":
 			continue
 		if c == "vazgec":
-			orta.visible = false
+			para_masa.geri_al()
+			alt_panel.visible = false
 			return false
-		if c == "ver" and masadaki == tutar:
-			orta.visible = false
+		if c == "ver" and para_masa.masadaki == tutar:
+			para_masa.it()
+			alt_panel.visible = false
 			return true
 	return false
+
+
+var masadaki: int:
+	get:
+		return para_masa.masadaki if para_masa else 0
 
 
 func para_koy(deger: int) -> void:
 	var tutar: int = get_meta("odeme_tutar", 0)
 	var kasa: int = get_meta("odeme_kasa", 0)
-	if masadaki + deger > kasa:
+	if para_masa.masadaki + deger > kasa:
 		_odeme_etiket.text = "Kasada o kadar para yok!"
 		return
-	masadaki += deger
-	Ses.cal("tik", -12.0, 1.3)
+	para_masa.ekle(deger)
 	_odeme_yaz(tutar)
 
 
 func _odeme_yaz(tutar: int) -> void:
 	if _odeme_etiket == null:
 		return
-	var renk := Arayuz.YESIL if masadaki == tutar else (Arayuz.KIRMIZI if masadaki > tutar else Color.WHITE)
+	var m := para_masa.masadaki
+	var renk := Arayuz.YESIL if m == tutar else (Arayuz.KIRMIZI if m > tutar else Color.WHITE)
 	_odeme_etiket.add_theme_color_override("font_color", renk)
-	_odeme_etiket.text = "Masada: ₺ %s  /  Anlaşılan: ₺ %s" % [Hud.binlik(masadaki), Hud.binlik(tutar)]
+	_odeme_etiket.text = "Masada: ₺ %s   /   Anlaşılan: ₺ %s" % [Hud.binlik(m), Hud.binlik(tutar)]
 	if _ver_dugme:
-		_ver_dugme.disabled = masadaki != tutar
+		_ver_dugme.disabled = m != tutar
 
 
-# ------------------------------------------------------------------ para sayma makinesi
-## ogeler: [{"tur": "deste"/"tek", "deger": int, "sahte": bool}] — her birine dokunup makineye koy.
+# ------------------------------------------------------------------ para sayma makinesi (3B)
+## ogeler: [{"tur": "deste"/"tek", "deger": int, "sahte": bool}] — her birini sürükleyip makineye koy.
 ## Dönüş: "tamam" ya da "eksik"
 func say(ogeler: Array, anlasilan: int, kimden: String) -> String:
-	_temizle(orta_kutu)
-	_baslik(orta_kutu, "Para sayma", "%s parayı masaya bıraktı. Her desteye ya da banknota dokun, makine saysın." % kimden)
-	makine = 0
-	_sayma_ogeleri = ogeler.duplicate(true)
-	var akis := HFlowContainer.new()
-	akis.add_theme_constant_override("h_separation", 10)
-	akis.add_theme_constant_override("v_separation", 10)
-	akis.custom_minimum_size = Vector2(1200, 330)
-	orta_kutu.add_child(akis)
-	for i in _sayma_ogeleri.size():
-		var o: Dictionary = _sayma_ogeleri[i]
-		var b := TextureButton.new()
-		b.texture_normal = load(PARA_DOKU[500 if int(o["deger"]) == 500 else 100])
-		b.ignore_texture_size = true
-		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		b.custom_minimum_size = Vector2(170, 85) if o["tur"] == "tek" else Vector2(210, 105)
-		if o["tur"] == "deste":
-			var l := Arayuz.etiket("x10", 28, Arayuz.KOYU)
-			l.add_theme_constant_override("outline_size", 0)
-			l.position = Vector2(120, 60)
-			b.add_child(l)
-		var idx := i
-		b.pressed.connect(func() -> void: makineye_koy(idx, b))
-		akis.add_child(b)
-	var mk := PanelContainer.new()
-	mk.add_theme_stylebox_override("panel", Arayuz.kutu(Color(0.06, 0.14, 0.1), 14, 4, Color(0.6, 0.62, 0.6)))
-	orta_kutu.add_child(mk)
-	_makine_etiket = Arayuz.etiket("0", 64, Color(0.45, 1.0, 0.6))
-	_makine_etiket.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mk.add_child(_makine_etiket)
-	_yazi(orta_kutu, "Anlaşılan tutar: ₺ %s" % Hud.binlik(anlasilan), 30, Arayuz.VURGU).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_temizle(alt_kutu)
+	yan.visible = false
+	alt_kutu.add_child(Arayuz.etiket("%s parayı masaya koydu. Her desteyi ve banknotu parmağınla sürükleyip para sayma makinesine koy." % kimden,
+		26, Color(0.85, 0.88, 0.92)))
+	_makine_etiket = Arayuz.etiket("", 38, Color.WHITE)
+	alt_kutu.add_child(_makine_etiket)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 16)
-	orta_kutu.add_child(h)
+	h.add_theme_constant_override("separation", 12)
+	alt_kutu.add_child(h)
 	var t := _dugme(h, "Tamam, eksiksiz", "tamam", Arayuz.YESIL)
 	var e := _dugme(h, "Eksik var!", "eksik", Arayuz.KIRMIZI)
 	t.disabled = true
 	e.disabled = true
-	yan.visible = false
-	set_meta("sayma_dugmeler", [t, e])
-	orta.visible = true
+	var yaz := func(top: int, bitti: bool) -> void:
+		_makine_etiket.text = "Makine: ₺ %s   /   Anlaşılan: ₺ %s" % [Hud.binlik(top), Hud.binlik(anlasilan)]
+		t.disabled = not bitti
+		e.disabled = not bitti
+	para_masa.sayac_degisti.connect(yaz)
+	para_masa.sayma_kur(ogeler)
+	yaz.call(0, false)
+	alt_panel.visible = true
 	bekleyen = "sayma"
 	var c: Variant = await cevap
-	orta.visible = false
+	para_masa.sayac_degisti.disconnect(yaz)
+	alt_panel.visible = false
 	return str(c)
 
 
-func makineye_koy(i: int, b: Control = null) -> void:
-	if i < 0 or i >= _sayma_ogeleri.size():
-		return
-	var o: Dictionary = _sayma_ogeleri[i]
-	if o.get("sayildi", false):
-		return
-	o["sayildi"] = true
-	if b:
-		b.modulate.a = 0.25
-		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if o.get("sahte", false):
-		Ses.cal("carpma", -14.0, 2.0)
-		_makine_etiket.text = "SAHTE! %s" % Hud.binlik(makine)
-		_makine_etiket.add_theme_color_override("font_color", Color(1, 0.4, 0.35))
-	else:
-		makine += int(o["deger"]) * (10 if o["tur"] == "deste" else 1)
-		Ses.cal("tik", -14.0, 1.6)
-		_makine_etiket.text = Hud.binlik(makine)
-		_makine_etiket.add_theme_color_override("font_color", Color(0.45, 1.0, 0.6))
-	var hepsi := true
-	for x: Dictionary in _sayma_ogeleri:
-		if not x.get("sayildi", false):
-			hepsi = false
-	if hepsi:
-		for d: Button in get_meta("sayma_dugmeler", []):
-			d.disabled = false
+var makine: int:
+	get:
+		return para_masa.toplam if para_masa else 0
 
 
 func hepsini_say() -> void:
-	for i in _sayma_ogeleri.size():
-		makineye_koy(i)
+	para_masa.hepsini_besle()
 
 
-# ------------------------------------------------------------------ sözleşme ve imza
-func imza(baslik: String, satirlar: Array[String]) -> bool:
+# ------------------------------------------------------------------ sözleşme ve imza (A4 kâğıt)
+## s: {"no", "tarih", "satici", "alici", "arac": araç sözlüğü, "plaka", "sasi", "bedel", "galeri_satici": bool}
+func imza(s: Dictionary) -> bool:
 	_temizle(orta_kutu)
-	_baslik(orta_kutu, baslik)
+	yan.visible = false
+	orta.visible = false
+	var kok := Control.new()
+	kok.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	kok.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(kok)
+	var perde := ColorRect.new()
+	perde.color = Color(0, 0, 0, 0.55)
+	perde.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	kok.add_child(perde)
+	# A4 oranı (1 : 1,414): 1030 piksel yükseklik
+	var H := 1030.0
+	var W := H / 1.414
 	var kagit := PanelContainer.new()
-	kagit.add_theme_stylebox_override("panel", Arayuz.kutu(Color(0.98, 0.97, 0.93), 10))
-	orta_kutu.add_child(kagit)
-	var kv := VBoxContainer.new()
-	kv.add_theme_constant_override("separation", 6)
-	kagit.add_child(kv)
-	for s in satirlar:
-		var l := Arayuz.etiket(s, 28, Color(0.12, 0.14, 0.2))
+	var ks := StyleBoxFlat.new()
+	ks.bg_color = Color(0.99, 0.985, 0.97)
+	ks.shadow_color = Color(0, 0, 0, 0.45)
+	ks.shadow_size = 18
+	ks.content_margin_left = 44
+	ks.content_margin_right = 44
+	ks.content_margin_top = 34
+	ks.content_margin_bottom = 28
+	kagit.add_theme_stylebox_override("panel", ks)
+	Arayuz.yerlestir(kagit, Control.PRESET_CENTER, Vector2(-W / 2 - 150, -H / 2), Vector2(W, H))
+	kok.add_child(kagit)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 5)
+	kagit.add_child(v)
+	var KOY := Color(0.1, 0.11, 0.15)
+	var GRI := Color(0.38, 0.4, 0.45)
+	var yaz := func(metin: String, boy: int, renk: Color, orta_hiza := false) -> Label:
+		var l := Label.new()
+		l.text = metin
+		l.add_theme_font_size_override("font_size", boy)
+		l.add_theme_color_override("font_color", renk)
 		l.add_theme_constant_override("outline_size", 0)
-		kv.add_child(l)
-	imza_alani = ImzaAlani.new()
-	imza_alani.custom_minimum_size = Vector2(1200, 230)
-	orta_kutu.add_child(imza_alani)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if orta_hiza:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+		return l
+	var cizgi := func() -> void:
+		var c := ColorRect.new()
+		c.color = Color(0.2, 0.22, 0.28)
+		c.custom_minimum_size = Vector2(0, 2)
+		v.add_child(c)
+	var a: Dictionary = s["arac"]
+	yaz.call("KASABA OTO GALERİ", 20, GRI, true)
+	yaz.call("ARAÇ SATIŞ SÖZLEŞMESİ", 40, KOY, true)
+	yaz.call("No: %s     Tarih: %s     Yer: Kasaba" % [s["no"], s["tarih"]], 19, GRI, true)
+	cizgi.call()
+	yaz.call("1. TARAFLAR", 23, KOY)
+	yaz.call("Satıcı: %s        Alıcı: %s" % [s["satici"], s["alici"]], 21, KOY)
+	yaz.call("2. ARACIN BİLGİLERİ", 23, KOY)
+	var tablo := GridContainer.new()
+	tablo.columns = 4
+	tablo.add_theme_constant_override("h_separation", 18)
+	tablo.add_theme_constant_override("v_separation", 2)
+	v.add_child(tablo)
+	for kv in [["Marka / Model", a["ad"]], ["Model yılı", str(a["yil"])], ["Plaka", s["plaka"]], ["Kilometre", Hud.binlik(a["km"]) + " km"],
+			["Renk", TicaretUI.renk_adi(a["renk"])], ["Şasi no", s["sasi"]]]:
+		for k2 in 2:
+			var l := Label.new()
+			l.text = kv[k2]
+			l.add_theme_font_size_override("font_size", 20)
+			l.add_theme_color_override("font_color", GRI if k2 == 0 else KOY)
+			l.add_theme_constant_override("outline_size", 0)
+			tablo.add_child(l)
+	yaz.call("3. SATIŞ BEDELİ", 23, KOY)
+	yaz.call("Satış bedeli ₺ %s (%s Türk lirası) olup imza anında peşin ödenmiş ve sayılarak teslim alınmıştır." %
+		[Hud.binlik(s["bedel"]), TicaretUI.yaziyla(s["bedel"])], 20, KOY)
+	yaz.call("4. ŞARTLAR", 23, KOY)
+	yaz.call("a) Araç, alıcı tarafından görülmüş, beğenilmiş ve bulunduğu haliyle teslim edilmiştir.\n" +
+		"b) Satıcı, araç üzerinde haciz, rehin ve benzeri bir kısıtlama olmadığını beyan eder.\n" +
+		"c) Teslim tarihine kadarki trafik cezaları ve vergiler satıcıya, sonrakiler alıcıya aittir.\n" +
+		"d) Ruhsat ve anahtarlar bu sözleşmeyle birlikte alıcıya teslim edilmiştir.\n" +
+		"e) Taraflar sözleşmeyi okuyup kendi istekleriyle imzalamıştır.", 18, KOY)
+	cizgi.call()
+	# imza kutuları: karşı tarafın imzası hazır, galericinin kutusuna parmakla imza atılır
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 16)
-	orta_kutu.add_child(h)
-	var sil := _dugme(h, "Sil", "sil")
-	sil.pressed.connect(func() -> void: imza_alani.temizle())
-	var tamam := _dugme(h, "İmzala", "imzala", Arayuz.YESIL)
+	h.add_theme_constant_override("separation", 20)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(h)
+	var galeri_sol: bool = s["galeri_satici"]
+	imza_alani = ImzaAlani.new()
+	imza_alani.kagit = true
+	var karsi := ImzaAlani.new()
+	karsi.kagit = true
+	karsi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for k2 in 2:
+		var kv2 := VBoxContainer.new()
+		kv2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		kv2.add_theme_constant_override("separation", 2)
+		h.add_child(kv2)
+		var sol := k2 == 0
+		var galerici := sol == galeri_sol
+		var l := Label.new()
+		l.text = ("SATICI" if sol else "ALICI") + "\n" + (s["satici"] if sol else s["alici"]) + ("  (sen)" if galerici else "")
+		l.add_theme_font_size_override("font_size", 20)
+		l.add_theme_color_override("font_color", KOY)
+		l.add_theme_constant_override("outline_size", 0)
+		kv2.add_child(l)
+		var alan := imza_alani if galerici else karsi
+		alan.custom_minimum_size = Vector2(0, 130)
+		alan.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		kv2.add_child(alan)
+	# yan düğmeler
+	var dv := VBoxContainer.new()
+	dv.add_theme_constant_override("separation", 14)
+	Arayuz.yerlestir(dv, Control.PRESET_CENTER, Vector2(W / 2 - 110, -200), Vector2(330, 400))
+	kok.add_child(dv)
+	dv.add_child(Arayuz.etiket("Kendi kutuna\nparmağınla imza at", 26, Arayuz.VURGU))
+	var tamam := _dugme(dv, "İmzala", "imzala", Arayuz.YESIL)
 	tamam.disabled = true
 	imza_alani.degisti.connect(func() -> void: tamam.disabled = not imza_alani.tamam())
-	_dugme(h, "Vazgeç", "vazgec")
-	yan.visible = false
-	orta.visible = true
+	var sil := _dugme(dv, "Sil", "sil")
+	sil.pressed.connect(func() -> void: imza_alani.temizle())
+	_dugme(dv, "Vazgeç", "vazgec")
+	await get_tree().process_frame
+	karsi.otomatik_imza(randi())
+	var sonuc := false
 	while true:
 		bekleyen = "imza"
 		var c: Variant = await cevap
 		if c == "sil":
 			continue
-		orta.visible = false
-		return c == "imzala" and imza_alani.tamam()
-	return false
+		sonuc = c == "imzala" and imza_alani.tamam()
+		break
+	if sonuc:
+		# galerinin kaşesi basılır
+		imza_alani.kase = true
+		imza_alani.queue_redraw()
+		Ses.cal("para_deste", -2.0, 0.8)
+		await get_tree().create_timer(0.7).timeout
+	kok.queue_free()
+	return sonuc
+
+
+static func renk_adi(hex: String) -> String:
+	var c := Color(hex)
+	if c.s < 0.18:
+		return "Beyaz" if c.v > 0.85 else ("Gümüş gri" if c.v > 0.55 else ("Füme" if c.v > 0.3 else "Siyah"))
+	var h := c.h * 360.0
+	if h < 18 or h > 340:
+		return "Kırmızı" if c.v > 0.6 else "Bordo"
+	if h < 45:
+		return "Turuncu" if c.s > 0.6 else "Kahverengi"
+	if h < 70:
+		return "Bej" if c.s < 0.5 else "Sarı"
+	if h < 170:
+		return "Yeşil"
+	if h < 250:
+		return "Mavi" if c.v > 0.45 else "Lacivert"
+	return "Mor"
+
+
+## Sayıyı yazıyla yazar (sözleşme için): 4700 -> "dört bin yedi yüz"
+static func yaziyla(n: int) -> String:
+	if n == 0:
+		return "sıfır"
+	var birler := ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+	var onlar := ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+	var uc := func(x: int) -> String:
+		var p: Array[String] = []
+		var y := x / 100
+		if y > 0:
+			p.append(("" if y == 1 else birler[y] + " ") + "yüz")
+		var o := (x / 10) % 10
+		if o > 0:
+			p.append(onlar[o])
+		if x % 10 > 0:
+			p.append(birler[x % 10])
+		return " ".join(p)
+	var parca: Array[String] = []
+	var milyon := n / 1000000
+	var bin := (n / 1000) % 1000
+	var kalan := n % 1000
+	if milyon > 0:
+		parca.append(uc.call(milyon) + " milyon")
+	if bin > 0:
+		parca.append(("" if bin == 1 else uc.call(bin) + " ") + "bin")
+	if kalan > 0:
+		parca.append(uc.call(kalan))
+	return " ".join(parca)
 
 
 # ------------------------------------------------------------------ fiyat kartı ve araç listesi

@@ -649,11 +649,11 @@ def sandalye(cx, cz):
     y0 = OY
     for dx in (-0.2, 0.2):
         for dz in (-0.2, 0.2):
-            silindir("i_ic", "Palet", (cx + dx, y0, cz + dz), 0.013, 0.44, 6, renk="metal_koyu")
-    kutu("i_ic", "G_Kumas", (cx, y0 + 0.44, cz), (0.46, 0.07, 0.46), pah=0.03, olcek=2.0)
+            silindir("i_ic", "Palet", (cx + dx, y0, cz + dz), 0.013, 0.39, 6, renk="metal_koyu")
+    kutu("i_ic", "G_Kumas", (cx, y0 + 0.39, cz), (0.46, 0.07, 0.46), pah=0.03, olcek=2.0)
     for dx in (-0.2, 0.2):
-        silindir("i_ic", "Palet", (cx + dx, y0 + 0.44, cz - 0.21), 0.012, 0.45, 6, renk="metal_koyu")
-    kutu("i_ic", "G_Kumas", (cx, y0 + 0.62, cz - 0.23), (0.44, 0.3, 0.05), pah=0.02, olcek=2.0, rx=0.1)
+        silindir("i_ic", "Palet", (cx + dx, y0 + 0.39, cz - 0.21), 0.012, 0.5, 6, renk="metal_koyu")
+    kutu("i_ic", "G_Kumas", (cx, y0 + 0.58, cz - 0.23), (0.44, 0.3, 0.05), pah=0.02, olcek=2.0, rx=0.1)
 
 
 def kanepe(cx, cz):

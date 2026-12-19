@@ -397,8 +397,7 @@ def ofis_atlas():
         d.rectangle((kx - 10, ky + 30, kx + 10, ky + 48), fill=[(200, 40, 40), (40, 90, 200), (250, 200, 40), (40, 160, 80)][k % 4])
     # 8 para sayma makinesi ekranı
     x, y = hucre(8)
-    d.rectangle((x, y, x + S, y + S), fill=(20, 40, 30))
-    ortala(d, (x, y, x + S, y + S), "0000", font(90, b"Bold"), (110, 255, 150))
+    d.rectangle((x, y, x + S, y + S), fill=(16, 34, 26))  # boş ekran: sayıyı oyun yazar
     # 9 fiyat kartı (sahne yazısı Label3D ile ayrıca basılır; bu kartın zemini)
     x, y = hucre(9)
     d.rectangle((x, y, x + S, y + S), fill=(255, 255, 255))
@@ -466,6 +465,83 @@ def tel():
     kaydet(im, "g_tel.png", kayipsiz=False)
 
 
+def simgeler():
+    """Alt menü simgeleri (beyaz, saydam zemin, 128 px), Mahalle Bakkalı'daki simgelerin tarzında."""
+    S = 128
+    B = (255, 255, 255, 255)
+
+    def yeni():
+        im = Image.new("RGBA", (S * 4, S * 4), (0, 0, 0, 0))
+        return im, ImageDraw.Draw(im)
+
+    def bitir(im, ad):
+        im = im.resize((S, S), Image.LANCZOS)
+        kaydet(im, f"ui/ik_{ad}.png", mipmap=False, kayipsiz=True)
+
+    k = 4
+    # saha: araba
+    im, d = yeni()
+    d.rounded_rectangle((40, 250, 472, 380), 40, fill=B)
+    d.polygon([(110, 260), (170, 150), (340, 150), (410, 260)], fill=B)
+    d.polygon([(150, 250), (190, 180), (250, 180), (250, 250)], fill=(0, 0, 0, 0))
+    d.polygon([(270, 250), (270, 180), (325, 180), (370, 250)], fill=(0, 0, 0, 0))
+    for x in (140, 372):
+        d.ellipse((x - 58, 320, x + 58, 436), fill=(0, 0, 0, 0))
+        d.ellipse((x - 44, 334, x + 44, 422), fill=B)
+    bitir(im, "saha")
+    # giriş: tabela
+    im, d = yeni()
+    d.rounded_rectangle((40, 70, 472, 270), 30, fill=B)
+    d.rectangle((110, 270, 150, 470), fill=B)
+    d.rectangle((362, 270, 402, 470), fill=B)
+    d.rounded_rectangle((90, 130, 420, 210), 20, fill=(0, 0, 0, 0))
+    bitir(im, "giris")
+    # ofis: prefabrik ofis
+    im, d = yeni()
+    d.rectangle((40, 140, 472, 440), fill=B)
+    d.rectangle((20, 110, 492, 160), fill=B)
+    d.rectangle((90, 220, 230, 330), fill=(0, 0, 0, 0))
+    d.rectangle((300, 230, 400, 440), fill=(0, 0, 0, 0))
+    bitir(im, "ofis")
+    # masa: masa ve karşıda kişi
+    im, d = yeni()
+    d.ellipse((196, 40, 316, 160), fill=B)
+    d.pieslice((140, 160, 372, 400), 180, 360, fill=B)
+    d.rectangle((30, 290, 482, 340), fill=B)
+    d.rectangle((60, 340, 100, 480), fill=B)
+    d.rectangle((412, 340, 452, 480), fill=B)
+    bitir(im, "masa")
+    # araçlarım: anahtar
+    im, d = yeni()
+    d.ellipse((40, 150, 240, 350), fill=B)
+    d.ellipse((95, 205, 185, 295), fill=(0, 0, 0, 0))
+    d.rectangle((220, 225, 470, 275), fill=B)
+    d.rectangle((380, 275, 420, 340), fill=B)
+    d.rectangle((310, 275, 345, 320), fill=B)
+    bitir(im, "araclar")
+    # bekle: saat ve ileri oku
+    im, d = yeni()
+    d.ellipse((30, 60, 410, 440), outline=B, width=44)
+    d.line((220, 250, 220, 140), fill=B, width=40)
+    d.line((220, 250, 300, 300), fill=B, width=40)
+    d.polygon([(380, 330), (500, 400), (380, 470)], fill=B)
+    bitir(im, "bekle")
+    # gün sonu: ay
+    im, d = yeni()
+    d.ellipse((70, 60, 450, 440), fill=B)
+    d.ellipse((170, 20, 520, 370), fill=(0, 0, 0, 0))
+    bitir(im, "gun")
+    # arabaya bin: direksiyon
+    im, d = yeni()
+    d.ellipse((40, 40, 472, 472), outline=B, width=48)
+    d.ellipse((206, 206, 306, 306), fill=B)
+    d.line((70, 230, 220, 256), fill=B, width=46)
+    d.line((442, 230, 292, 256), fill=B, width=46)
+    d.line((256, 300, 256, 450), fill=B, width=46)
+    bitir(im, "bin")
+    _ = k
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         poly_haven(sys.argv[1])
@@ -479,3 +555,4 @@ if __name__ == "__main__":
     tel()
     ofis_atlas()
     banknotlar()
+    simgeler()

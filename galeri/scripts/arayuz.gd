@@ -81,3 +81,38 @@ static func yerlestir(c: Control, preset: int, konum: Vector2, boyut := Vector2.
 	c.offset_top = konum.y
 	c.offset_right = konum.x + boyut.x
 	c.offset_bottom = konum.y + boyut.y
+
+
+## Mahalle Bakkalı'daki gibi kart düğme: üstte simge, altta yazı. Seçili olan kırmızı.
+static func kart_dugme(ikon: String, metin: String, boyut := Vector2(132, 124)) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = boyut
+	b.toggle_mode = false
+	b.add_theme_stylebox_override("normal", kutu(Color(0.12, 0.14, 0.18, 0.86), 22))
+	b.add_theme_stylebox_override("hover", kutu(Color(0.18, 0.2, 0.26, 0.9), 22))
+	b.add_theme_stylebox_override("pressed", kutu(Color(0.85, 0.22, 0.22, 0.95), 22))
+	var v := VBoxContainer.new()
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 4)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var t := TextureRect.new()
+	t.texture = load("res://tex/ui/ik_%s.png" % ikon)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.custom_minimum_size = Vector2(0, boyut.y * 0.42)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(t)
+	var l := etiket(metin, 24)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	b.set_meta("etiket", l)
+	return b
+
+
+static func kart_sec(b: Button, secili: bool, renk := Color(0.85, 0.22, 0.22, 0.95)) -> void:
+	b.add_theme_stylebox_override("normal", kutu(renk if secili else Color(0.12, 0.14, 0.18, 0.86), 22))
+	b.add_theme_stylebox_override("hover", kutu(renk.lightened(0.08) if secili else Color(0.18, 0.2, 0.26, 0.9), 22))

@@ -9,7 +9,7 @@ var _sesler := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for ad in ["carpma", "tik", "kapi"]:
+	for ad in ["carpma", "tik", "kapi", "makine_tr", "makine_bip", "para_kagit", "para_deste"]:
 		_sesler[ad] = load("res://ses/%s.wav" % ad)
 	_motor = AudioStreamPlayer.new()
 	var m: AudioStreamWAV = load("res://ses/motor.wav")
@@ -25,7 +25,7 @@ func _ready() -> void:
 	_ortam.stream = o
 	_ortam.volume_db = -12.0
 	add_child(_ortam)
-	for i in 3:
+	for i in 6:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_kisa.append(p)
