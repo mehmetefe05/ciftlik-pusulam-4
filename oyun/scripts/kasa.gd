@@ -337,8 +337,9 @@ func _process(delta: float) -> void:
 			lazer.albedo_color = Color(1, .12, .08)
 	if main.olay.elektrik_yok():
 		lazer.albedo_color = Color(.04, .02, .02)
-	elif not elle.is_empty():
+	elif not elle.is_empty() and (Durum.var_mi("barkod") or Durum.mekan == "market"):
 		# elektrik geldi (ya da jeneratör alındı): bekleyen ürün okunur
+		# (okuyucu hiç yoksa fiyatı oyuncu yazar, panel kendiliğinden kapanmaz)
 		var e := elle
 		elle = {}
 		main.arayuz.elle_kapat()

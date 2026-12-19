@@ -149,6 +149,9 @@ func raf_diz(v: String, dene: bool = false) -> void:
 			break
 
 
+var _elle_sayac := 0
+
+
 func okut_hepsi() -> void:
 	var ks: Kasa = main.kasa
 	await bekle(1.05)
@@ -169,6 +172,8 @@ func okut_hepsi() -> void:
 				# barkod okuyucu yoksa fiyat tuşlarla yazılır
 				if not ks.elle.is_empty() and not main.olay.elektrik_yok():
 					await bekle(.2)
+					ol(not ks.elle.is_empty() and main.arayuz.ellep.visible, "fiyat girme ekranı açık kalıyor")
+					_elle_sayac += 1
 					for ch: String in Veri.tl(Durum.satis(e["u"])).trim_suffix(" TL").replace(".", ""):
 						await dugme(bul("elle_" + ({",": "virgul"}.get(ch, ch) as String)))
 					await dugme(bul("elle_gir"))
@@ -494,8 +499,9 @@ func test() -> void:
 	await kare(3)
 	ol(main.kasa.poset_uyari.visible, "poşet isteyen müşteri gelince poşet uyarısı çıktı")
 	ol(not Durum.var_mi("barkod") and main.tablet._durum("barkod") == "3. günde açılır", "barkod okuyucu 3. günde açılır")
+	_elle_sayac = 0
 	await musteriyi_bitir(true)
-	ol(Durum.gorulen.has("okut"), "barkod okuyucusuz: fiyatlar elle yazıldı")
+	ol(Durum.gorulen.has("okut") and _elle_sayac >= 2, "barkod okuyucusuz: fiyatlar elle yazıldı (%d)" % _elle_sayac)
 	# ilk müşteriden sonra okuyucu verilir (testi hızlandırmak için) ve gün kilitleri kalkar
 	Durum.gel["barkod"] = true
 	Durum.gun_kilidi = false
