@@ -44,7 +44,7 @@ func _bolgeler() -> Dictionary:
 
 
 func _input(e: InputEvent) -> void:
-	if not visible:
+	if not is_visible_in_tree():
 		return
 	if e is InputEventScreenTouch:
 		var t := e as InputEventScreenTouch

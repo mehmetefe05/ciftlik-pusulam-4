@@ -5,6 +5,7 @@ extends Node
 
 var oyun: Oyun
 var hatalar: Array[String] = []
+var inceleme_bulunan := 0
 
 
 func _ready() -> void:
@@ -83,11 +84,26 @@ func _gorusmeyi_yurut(onek: String, ekran: bool) -> Array:
 						break
 				ui.cevapla(sec)
 			"incele":
-				var p: String = parcalar.pop_front() if not parcalar.is_empty() else "bitti"
-				ui.cevapla(p)
-				if p == "lastik" and ekran:
-					await _bekle(0.8)
-					await _cek("%s_inceleme_lastik" % onek)
+				# kamerayla arabanın etrafında dön: sol ön, sol yan, sol teker, arka, sağ, ön, tavan
+				var ins: AracInceleme = gi.inceleme
+				var bulunan := [0]
+				ins.bulundu.connect(func(_s: String) -> void: bulunan[0] += 1)
+				# [açı, eğim, gövdeden uzaklık]: açı -PI/2 sol yan, PI ön, 0 arka, PI/2 sağ yan
+				var bakislar := [[-2.3, 0.3, 2.6], [-1.57, 0.15, 1.6], [-1.95, 0.0, 0.8], [-1.57, 0.25, 0.7], [0.0, 0.3, 2.0],
+					[1.57, 0.15, 1.6], [1.15, 0.0, 0.8], [1.57, 0.25, 0.7], [3.14, 0.15, 0.8], [2.8, 0.1, 1.0], [0.4, 1.1, 1.6]]
+				for k in bakislar.size():
+					ins.bak(bakislar[k][0], bakislar[k][1], bakislar[k][2])
+					await _bekle(1.1)
+					if ekran and k == 2:
+						await _cek("%s_inceleme_lastik" % onek)
+				if ekran:
+					# önden yakından bakış: kaputtaki ve tampondaki kusurlar parlar
+					ins.bak(3.0, 0.15, 0.8)
+					await _bekle(1.0)
+					await _cek("%s_inceleme_on" % onek)
+				parcalar.clear()
+				inceleme_bulunan = bulunan[0]
+				ui.cevapla("bitti")
 			"pazarlik":
 				if adimlar.count("pazarlik") > 6:
 					ui.cevapla("vazgec")
@@ -109,7 +125,7 @@ func _gorusmeyi_yurut(onek: String, ekran: bool) -> Array:
 			"sayma":
 				ui.hepsini_say()
 				var bek := 0.0
-				while not gi.para_masa.bitti_mi() and bek < 15.0:
+				while not gi.para_masa.bitti_mi() and bek < 40.0:
 					await _bekle(0.1)
 					bek += 0.1
 				if ekran:
@@ -147,7 +163,13 @@ func _ticaret_testi(ekran: bool) -> void:
 	var b: Dictionary = gi.araclar[0]
 	_kontrol(oyun.para == para0 - int(b["alis"]), "kasadan ödendi (₺ %d)" % int(b["alis"]))
 	_kontrol(gi.kartlar.has(int(b["yer"])) and int(b["ilan"]) > 0, "araç sahada, fiyat kartı asılı (₺ %d)" % int(b["ilan"]))
-	_kontrol((b["incelenen"] as Array).has("lastik"), "lastikler incelendi")
+	_kontrol((b["incelenen"] as Array).has("lastik") and (b["incelenen"] as Array).has("kaporta"),
+		"kamerayla dönülünce lastik ve kaporta incelendi (%s)" % str(b["incelenen"]))
+	var gorulen := 0
+	for kus: Dictionary in b["kusurlar"]:
+		if kus["gorulur"]:
+			gorulen += 1
+	print("inceleme: bulunan satır %d, görülebilir kusur %d, bilinen %s" % [inceleme_bulunan, gorulen, str(b["bilinen"])])
 	if ekran:
 		oyun.gorunume_gec(0)
 		await _bekle(0.8)
@@ -292,6 +314,8 @@ func _selftest() -> void:
 	await _bekle(1.2)
 	_kontrol(oyun.mod == "galeri", "galeri görünümüne geçildi")
 	_kontrol(oyun.sabit_kamera.current, "sabit kamera etkin")
+	_kontrol(not oyun.hud.kontroller.is_processing_input() and not oyun.arac.is_physics_processing(),
+		"galeride araba tuşları ve sürüş fiziği kapalı")
 	for k in oyun.gorunumler.size():
 		oyun.gorunume_gec(k)
 		await _bekle(0.2)
@@ -307,6 +331,8 @@ func _selftest() -> void:
 	oyun.arabaya_bin()
 	await _bekle(1.2)
 	_kontrol(oyun.mod == "surus" and oyun.kamera.current, "arabaya binildi")
+	_kontrol(oyun.hud.kontroller.is_processing_input() and oyun.arac.is_physics_processing(), "binince tuşlar ve fizik açıldı")
+	oyun.hud.kontroller.set_process(false)  # girdileri yine test verir
 	# 3) çarpma testi: binaya doğru hızlan
 	var carpma := [0]
 	oyun.arac.carpti.connect(func(_s: float) -> void: carpma[0] += 1)
@@ -382,6 +408,7 @@ func _ekran() -> void:
 	await _ticaret_testi(true)
 	oyun.arabaya_bin()
 	await _bekle(1.0)
+	oyun.hud.kontroller.set_process(false)
 	# 4) meydan
 	oyun.arac.konumla(Vector3(-75, 0, 2.5), -PI / 2)
 	var tur := OtoPilot.new(oyun.arac, OtoPilot.TUR, 30.0)

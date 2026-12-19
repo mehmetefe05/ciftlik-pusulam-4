@@ -22,6 +22,7 @@ var _gecici_arac: AracModel
 var _merkez := Vector3.ZERO
 var _park_yerleri: Array = []
 var para_masa: ParaMasa
+var inceleme: AracInceleme      # kamerayla göz kontrolü sürerken dolu
 
 
 func _init(o: Oyun) -> void:
@@ -402,14 +403,18 @@ func satici_gorusmesi(zorla: Dictionary = {}) -> void:
 		_gorusme_bitir()
 		return
 	if c == "incele":
-		var bulunan: Array[String] = []
-		while true:
-			c = await ui.incele_paneli("Göz kontrolü: " + a["ad"], bulunan, AracVeri.tahmin(a), iste, a["incelenen"])
-			if c == "bitti" or c == "vazgec":
-				break
-			_parcaya_bak(c)
-			bulunan.append_array(AracVeri.incele(a, c))
-			oyun.dakika += 3.0
+		# kamerayla göz kontrolü: oyuncu arabanın etrafında döner, gördüğü kusurlar parlar ve listeye düşer
+		inceleme = AracInceleme.new()
+		oyun.add_child(inceleme)
+		inceleme.kur(_gecici_arac, a, oyun.sabit_kamera)
+		inceleme.bulundu.connect(func(satir: String) -> void:
+			ui.incele_ekle(satir)
+			ui.incele_tahmin(AracVeri.tahmin(a))
+			oyun.dakika += 1.5)
+		c = await ui.incele_paneli("Göz kontrolü: " + a["ad"], [], AracVeri.tahmin(a), iste)
+		inceleme.bitir()
+		inceleme.queue_free()
+		inceleme = null
 		if c == "vazgec":
 			son_sonuc = "vazgecildi"
 			_gorusme_bitir()

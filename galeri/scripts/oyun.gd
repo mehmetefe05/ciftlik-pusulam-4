@@ -211,6 +211,7 @@ func galeriye_gir() -> void:
 	sabit_kamera.current = true
 	gorunume_gec(0)
 	hud.mod(true)
+	surus_etkin(false)
 	mod = "galeri"
 	await hud.karart(0.0)
 
@@ -257,6 +258,7 @@ func arabaya_bin() -> void:
 	mod = "gecis"
 	await hud.karart(1.0)
 	Ses.cal("kapi", -4.0)
+	surus_etkin(true)
 	kamera.current = true
 	ofis_isigi.visible = false
 	hud.mod(false)
@@ -264,6 +266,24 @@ func arabaya_bin() -> void:
 	Ses.motor_calis(true)
 	mod = "surus"
 	await hud.karart(0.0)
+
+
+## Galerideyken sürüşle ilgili her şey durur: dokunmatik araba tuşları, araç fiziği, takip kamerası
+## ve mini harita. Hem arka planda tuşa basılmasını önler hem de boşuna işlemci harcamaz.
+func surus_etkin(acik: bool) -> void:
+	var k := hud.kontroller
+	k.birak_hepsini()
+	k.set_process(acik)
+	k.set_process_input(acik)
+	arac.gaz = 0.0
+	arac.fren = 0.0
+	arac.el_freni = false
+	arac.direksiyon_girdi = 0.0
+	arac.set_physics_process(acik)
+	arac.set_process(acik)
+	kamera.set_process(acik)
+	if hud.harita:
+		hud.harita.set_process(acik)
 
 
 func _carpti(siddet: float) -> void:

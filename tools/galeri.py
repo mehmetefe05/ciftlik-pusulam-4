@@ -652,8 +652,8 @@ def masa(mx, mz):
     # para sayma makinesi (masanın solunda; ekranı galericiye bakar)
     px, pz = mx - 0.5, mz + 0.08
     kutu("i_ic", "Palet", (px, ust, pz), (0.3, 0.16, 0.28), pah=0.03, renk="duvar_beyaz")
-    kutu("i_ic", "Palet", (px, ust + 0.16, pz - 0.05), (0.28, 0.05, 0.16), pah=0.02, renk="duvar_gri", rx=0.35)
-    kutu("i_ic", "Palet", (px, ust + 0.03, pz + 0.15), (0.22, 0.03, 0.06), renk="siyah")
+    # üstü açık besleme haznesi ve çıkış tepsisinin kenarları oyunda kurulur (scripts/para_masa.gd)
+    kutu("i_ic", "Palet", (px, ust, pz + 0.168), (0.2, 0.03, 0.075), renk="siyah")
     levha("i_ic", "G_Atlas", (px, ust + 0.105, pz + 0.141), 0.15, 0.06, "+z", atlas(8))
     # sözleşme kâğıtları, kalem, telefon, çay bardağı
     for k in range(3):

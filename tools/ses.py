@@ -78,11 +78,16 @@ while k < n:
 x = (vin * 0.35 + fis / np.abs(fis).max() * 0.75) * zarf
 kaydet("makine_tr.wav", x / np.abs(x).max() * 0.85)
 
-# makine uyarısı: sahte banknot (iki kısa bip)
-n = int(SR * 0.42)
+# makine uyarısı: sahte banknot. Eski sert, kare kesik 2300 Hz bip yerine yumuşak başlayıp sönen
+# iki kısa, alçak ton (gerçek sayma makinelerinin "dıt-dıt" uyarısına yakın, kulağı tırmalamaz)
+n = int(SR * 0.46)
 t = np.arange(n) / SR
-x = np.sin(2 * np.pi * 2300 * t) * (((t > 0.0) & (t < 0.14)) | ((t > 0.22) & (t < 0.36)))
-kaydet("makine_bip.wav", x * 0.5)
+x = np.zeros(n)
+for bas, f in ((0.0, 1320.0), (0.2, 1100.0)):
+    tt = t - bas
+    zarf = np.where(tt > 0, np.clip(tt / 0.008, 0, 1) * np.exp(-np.clip(tt, 0, None) * 16), 0.0) * (tt < 0.18)
+    x += (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 2 * f * tt)) * zarf
+kaydet("makine_bip.wav", x / np.abs(x).max() * 0.32)
 
 # kâğıt para masaya: hafif hışırtı ve şap
 n = int(SR * 0.22)

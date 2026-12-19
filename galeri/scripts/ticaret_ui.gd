@@ -191,28 +191,41 @@ func soru(baslik: String, metin: String, secenekler: Array, alt := "", ek := "")
 	return c
 
 
-## Göz kontrolü: parça düğmeleri ve bulunanlar listesi. Her basışta "parca" adı döner, "bitti" ile biter.
-func incele_paneli(baslik: String, bulunanlar: Array[String], tahmin: Vector2i, istenen: int, incelenen: Array) -> Variant:
+## Göz kontrolü (kamerayla): oyuncu arabanın etrafında döner; bulunanlar bu panele eklenir
+## (incele_ekle). "bitti" ya da "vazgec" ile biter.
+var _incele_liste: VBoxContainer
+var _incele_tahmin: Label
+var _incele_istenen := 0
+
+
+func incele_paneli(baslik: String, bulunanlar: Array[String], tahmin: Vector2i, istenen: int) -> Variant:
 	_temizle(yan_kutu)
-	_baslik(yan_kutu, baslik, "Parçaya dokun, yakından bak. Motorun içini ve gizli kusurları göz kontrolü göstermez.")
-	var g := GridContainer.new()
-	g.columns = 2
-	g.add_theme_constant_override("h_separation", 12)
-	g.add_theme_constant_override("v_separation", 12)
-	yan_kutu.add_child(g)
-	for p in AracVeri.PARCALAR:
-		var b := _dugme(g, ("✓ " if incelenen.has(p) else "") + AracVeri.PARCA_ADI[p], p, Color(0, 0, 0, 0), 28)
-		b.custom_minimum_size = Vector2(300, 78)
+	_baslik(yan_kutu, baslik, "Parmağını kaydırarak arabanın etrafında dön, iki parmakla yaklaş. Kusurları görünce parlar. " +
+		"Motorun içini ve gizli kusurları göz kontrolü göstermez.")
+	_incele_liste = VBoxContainer.new()
+	yan_kutu.add_child(_incele_liste)
 	for s in bulunanlar:
-		_yazi(yan_kutu, s, 26, Color(1, 0.85, 0.6) if s.begins_with("•") else Arayuz.ACIK)
-	_yazi(yan_kutu, "Satıcının istediği: ₺ %s\nTahminin: ₺ %s – %s" % [Hud.binlik(istenen), Hud.binlik(tahmin.x), Hud.binlik(tahmin.y)], 30,
-		Arayuz.VURGU)
+		incele_ekle(s)
+	_incele_istenen = istenen
+	_incele_tahmin = _yazi(yan_kutu, "", 30, Arayuz.VURGU)
+	incele_tahmin(tahmin)
 	_dugme(yan_kutu, "Kontrol bitti, pazarlığa geç", "bitti", Arayuz.YESIL)
 	_dugme(yan_kutu, "İlgilenmiyorum", "vazgec")
 	yan.visible = true
 	bekleyen = "incele"
 	var c: Variant = await cevap
 	return c
+
+
+func incele_ekle(satir: String) -> void:
+	if is_instance_valid(_incele_liste):
+		_yazi(_incele_liste, satir, 26, Color(1, 0.85, 0.6) if satir.begins_with("•") else Arayuz.ACIK)
+
+
+func incele_tahmin(tahmin: Vector2i) -> void:
+	if is_instance_valid(_incele_tahmin):
+		_incele_tahmin.text = "Satıcının istediği: ₺ %s\nTahminin: ₺ %s – %s" % [Hud.binlik(_incele_istenen), Hud.binlik(tahmin.x),
+			Hud.binlik(tahmin.y)]
 
 
 ## Pazarlık: karşı tarafın fiyatı ve bizim teklifimiz (adımlarla). sonuç: {"eylem": "teklif"/"kabul"/"vazgec", "fiyat": int}
@@ -349,7 +362,7 @@ func _odeme_yaz(tutar: int) -> void:
 func say(ogeler: Array, anlasilan: int, kimden: String) -> String:
 	_temizle(alt_kutu)
 	yan.visible = false
-	alt_kutu.add_child(Arayuz.etiket("%s parayı masaya koydu. Her desteyi ve banknotu parmağınla sürükleyip para sayma makinesine koy." % kimden,
+	alt_kutu.add_child(Arayuz.etiket("%s parayı masaya koydu. Desteleri ve banknotları parmağınla makineye doğru sürükle, yaklaşınca makine kendisi alıp sayar." % kimden,
 		26, Color(0.85, 0.88, 0.92)))
 	_makine_etiket = Arayuz.etiket("", 38, Color.WHITE)
 	alt_kutu.add_child(_makine_etiket)
