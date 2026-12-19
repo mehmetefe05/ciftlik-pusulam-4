@@ -130,7 +130,11 @@ func _araba_al() -> void:
 ## Çıkarken elinde alışveriş: poşet ya da bez torba
 var torba := ""
 var _torba_n: Node3D
+## Torbanın sapı sağ elin içinde (karakter +z'ye bakar, sağ eli -x'te; el ucu ~(-.235, .61, .04)).
+## Geniş yüzü yürüme yönüne paralel: bacağa girmez
+const TORBA_EL := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-.235, .585, .04))
 var _torba_t0 := Transform3D.IDENTITY   # eldeki torbanın duruş yeri (sallanma buna göre)
+var _isk_kok := Basis.IDENTITY           # karakterin yönü iskelet uzayında
 var _torba_sal := 0.0
 
 
@@ -171,13 +175,14 @@ func _torba_yer() -> void:
 			ba.name = "torba_el"
 			_isk.add_child(ba)
 			ba.bone_name = "onkol_R"
-		var hedef := _isk.global_transform.affine_inverse() * global_transform * Transform3D(Basis.IDENTITY, Vector3(.24, .62, .02))
+		var hedef := _isk.global_transform.affine_inverse() * global_transform * TORBA_EL
 		var tr := _isk.get_bone_global_rest(_kem["onkol_R"]).affine_inverse() * hedef
 		_torba_n.transform = tr
 		_torba_t0 = tr
+		_isk_kok = hedef.basis.orthonormalized() * TORBA_EL.basis.inverse()
 		ba.add_child(_torba_n)
 	else:
-		_torba_n.position = Vector3(.24, .62, .02)
+		_torba_n.transform = TORBA_EL
 		add_child(_torba_n)
 
 
@@ -549,9 +554,13 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	_don("kol_R", Vector3((-kol * .6 if torba_el else -kol) - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t + (.08 if torba_el else 0.0)))
 	_don("onkol_R", Vector3(-.18 * (1 - t) - 1.0 * t * (1 - _uzan), 0, .25 * t))
 	if torba_el and _torba_n.get_parent() is BoneAttachment3D:
-		var hedef := -cos(_faz) * .30 * _yuru + sin(sure * 1.3) * .03
-		_torba_sal = lerpf(_torba_sal, hedef, clampf(delta * 9.0, 0, 1))
-		_torba_n.transform = _torba_t0 * Transform3D(Basis.from_euler(Vector3(_torba_sal, 0, _torba_sal * .25)), Vector3.ZERO)
+		# torba elle birlikte gider (kemiğe bağlı); kolun açısının bir kısmını biraz geriden izler,
+		# kalanında yerçekimiyle dik sarkar: kolla aynı anda sallanır
+		var kol_aci := -kol * .6 - .55 * t - 1.0 * _uzan
+		_torba_sal = lerpf(_torba_sal, kol_aci * .45, clampf(delta * 8.0, 0, 1))
+		var bp := _isk.get_bone_global_pose(_kem["onkol_R"])
+		var dik := _isk_kok * Basis.from_euler(Vector3(_torba_sal, 0, 0)) * TORBA_EL.basis
+		_torba_n.transform = Transform3D(bp.basis.orthonormalized().inverse() * dik, _torba_t0.origin)
 
 
 ## Raf ekranında önümüzdeki müşteri saydamlaşır (dokunmayı ve görüşü kapatmaz)

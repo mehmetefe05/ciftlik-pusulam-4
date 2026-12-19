@@ -19,7 +19,7 @@ const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0),
 ## Dikey dondurucu: sağ duvarda, tezgâhın sağ ucunun önünde (içecek dolabına girmesin diye arası açık)
 const DONDUR := Vector3(3.55, 0, -.55)
 ## Market arabalarının durduğu yer (girişte, kapının sağı)
-const PARK_N := 7
+const PARK_N := 6
 const RAFLAR := ["raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]
 
 var cam: Camera3D
@@ -1014,7 +1014,7 @@ var park_kullan := 0
 static func park_yeri() -> Vector3:
 	if Durum.mekan == "market":
 		return Vector3(8.6, 0, -.1)
-	return Vector3(2.32, 0, Durum.on_z() + 1.0)
+	return Vector3(3.15, 0, Durum.on_z() + 1.55)
 
 
 ## Kapının sağında iç içe dizilmiş arabalar
@@ -1026,8 +1026,9 @@ func park_kur() -> void:
 	sabit_n.add_child(park_n)
 	for i in PARK_N:
 		var a := Musteri.araba_model()
-		a.position = Vector3(3.42 - i * .15, 0, Durum.on_z() + 1.0)
-		a.rotation_degrees.y = 90
+		# sağ duvar boyunca iç içe: kapının önünü kapatmaz
+		a.position = Vector3(3.50, 0, Durum.on_z() + .32 + i * .10)
+		a.rotation_degrees.y = 180
 		if market():
 			a.position = Vector3(9.3, 0, 1.25 - i * .15)
 			a.rotation_degrees.y = 180
