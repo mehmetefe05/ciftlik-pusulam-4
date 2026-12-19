@@ -1532,9 +1532,10 @@ func holding_test() -> void:
 	ol(Holding.zincir_kurulabilir() != "" or Durum.un() >= Holding.ZINCIR_UN, "zincir şartı denetleniyor")
 	Durum.un_kar = Durum.UN_ESIK[3]
 	Durum.para = 200000000
+	ol(main.sube_al("cami") and main.sube_al("sanayi") and not main.sube_al("carsi"), "zincirsiz 2 şube açılır, üçüncüsü açılmaz")
 	ol(Holding.zincir_kur(main) and Holding.zincir() and Holding.mega_var("merkez"), "zincir kuruldu, MegaMart merkezde")
 	ol(Durum.unvan == "Zincir Sahibi", "unvan: Zincir Sahibi")
-	ol(main.sube_al("cami") and main.sube_al("kampus") and main.sube_al("merkez"), "üç şube alındı")
+	ol(main.sube_al("kampus") and main.sube_al("merkez") and Durum.subeler.size() == 4, "zincirle şube sayısı sınırı kalktı")
 	var d := Holding.sube("cami")
 	d["mudur"] = (d["adaylar"] as Array)[0].duplicate()
 	d["yelpaze"] = ["gida", "kahvalti"]

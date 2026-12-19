@@ -58,9 +58,12 @@ func _draw() -> void:
 		var w := _font.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string_outline(_font, c + Vector2(-w / 2, yr + 26), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color("2b1d15"))
 		draw_string(_font, c + Vector2(-w / 2, yr + 26), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("fff6e3"))
-		var ust := ("%%%d" % p) if p > 0 else ("MegaMart" if mega else "boş")
-		var w2 := _font.get_string_size(ust, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
-		draw_string(_font, c + Vector2(-w2 / 2, 9), ust, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+		var ust := ("%%%d" % p) if p > 0 else ("Mega" if mega else "boş")
+		var fu := 24
+		while fu > 14 and _font.get_string_size(ust, HORIZONTAL_ALIGNMENT_LEFT, -1, fu).x > yr * 1.7:
+			fu -= 2
+		var w2 := _font.get_string_size(ust, HORIZONTAL_ALIGNMENT_LEFT, -1, fu).x
+		draw_string(_font, c + Vector2(-w2 / 2, fu * .38), ust, HORIZONTAL_ALIGNMENT_LEFT, -1, fu, Color.WHITE)
 	# lejant
 	var y := size.y - 14
 	var lx := 14.0

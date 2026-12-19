@@ -44,6 +44,14 @@ static func zincir() -> bool:
 	return bool(h().get("zincir", false))
 
 
+## Zincir kurmadan markette en fazla 2 şube açılabilir
+const ZINCIRSIZ_SUBE := 2
+
+
+static func sube_alinabilir() -> bool:
+	return zincir() or (Durum.mekan == "market" and Durum.subeler.size() < ZINCIRSIZ_SUBE)
+
+
 static func zincir_kurulabilir() -> String:
 	if Durum.mekan != "market":
 		return "Önce Halil Market'e taşınmalısın."
@@ -161,7 +169,7 @@ static func sube_brut(main: Node, id: String) -> int:
 	var fc := fiyat_carpan(id)
 	b *= float(fc[0]) * float(fc[1])
 	# çarpanlar üst üste binip patlamasın: pay ve nüfus yumuşak etkiler
-	b *= clampf(pay(m) / 80.0, .25, 1.15) * (.7 + .3 * nufus(m))
+	b *= clampf(pay(m) / 70.0, .45, 1.2) * (.7 + .3 * nufus(m))
 	var md: Dictionary = d["mudur"]
 	b *= float(md.get("hiz", .8)) if not md.is_empty() else .8
 	b *= 1.0 + indirim() * .5

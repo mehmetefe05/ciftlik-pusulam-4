@@ -587,6 +587,9 @@ func _yenile_kayarak() -> void:
 func _sube() -> void:
 	if not Holding.zincir():
 		_zincir_kilit()
+		if Durum.mekan == "market":
+			_ic.add_child(Arayuz.yazi("Zincir kurmadan %d şube açabilirsin (%d/%d). Merkez depo, kamyon ve MegaMart zincirle gelir." % [Holding.ZINCIRSIZ_SUBE, mini(Durum.subeler.size(), Holding.ZINCIRSIZ_SUBE), Holding.ZINCIRSIZ_SUBE], 25, Arayuz.KOYU, 800))
+			_harita_ekle()
 		return
 	var sp := Holding.sehir_payi()
 	_ic.add_child(Arayuz.yazi("Halil Holding · Şehir payı %%%d (hedef %%%d) · %d şube" % [sp, Holding.KRAL_PAY, Durum.subeler.size()], 28, Arayuz.KIRMIZI, 900))
@@ -643,6 +646,10 @@ func _sube() -> void:
 				_yenile_kayarak(), "hol_marka", 200)
 		mb.disabled = Durum.para < Holding.MARKA_FIYAT or dp < 2
 		mk.add_child(mb)
+	_harita_ekle()
+
+
+func _harita_ekle() -> void:
 	# şehir haritası
 	var hr := SehirHarita.new()
 	hr.custom_minimum_size = Vector2(0, 440)
@@ -680,10 +687,11 @@ func _mahalle_karti(m: String) -> void:
 	var sv: Dictionary = Veri.SUBE[sid]
 	if not Durum.subeler.has(sid):
 		var h := _kart(_ic, load("res://tex/ik_sube.png"), "%s · %s" % [v["ad"], sv["ad"]], "%s\n%s\n%d raf ile başlar, günlük kira %s" % [bilgi, sv["acik"], sv["raf"], Veri.tl(sv["kira"])], false, Arayuz.GRI)
-		var b := _dgm("Satın al · " + Veri.tl(sv["fiyat"]), 24, Arayuz.YESIL, func() -> void:
+		var izin := Holding.sube_alinabilir()
+		var b := _dgm("Satın al · " + Veri.tl(sv["fiyat"]) if izin else "Önce Halil Zinciri", 24, Arayuz.YESIL, func() -> void:
 			if main.sube_al(sid):
 				_yenile_kayarak(), "sube_al_" + sid, 300)
-		b.disabled = Durum.para < int(sv["fiyat"])
+		b.disabled = Durum.para < int(sv["fiyat"]) or not izin
 		h.add_child(b)
 		return
 	var d := Holding.sube(sid)

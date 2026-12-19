@@ -1242,7 +1242,7 @@ func sube_gelir() -> int:
 
 func sube_al(id: String) -> bool:
 	var f: int = Veri.SUBE[id]["fiyat"]
-	if not Holding.zincir() or Durum.subeler.has(id) or Durum.para < f:
+	if not Holding.sube_alinabilir() or Durum.subeler.has(id) or Durum.para < f:
 		return false
 	Durum.para -= f
 	Durum.subeler[id] = {"raf": int(Veri.SUBE[id]["raf"]), "kisi": 0, "dekor": 0, "son": 0, "fiyat": "normal", "yelpaze": [], "mudur": {}, "adaylar": []}
