@@ -430,7 +430,7 @@ def _teker_birlestir(ad, parcalar):
 
 
 # ---------------------------------------------------------------- iç mekân (camdan görünen)
-def ic_mekan(ad, s, y_on_koltuk, z_taban):
+def ic_mekan(ad, s, y_on_koltuk, z_taban, g=None):
     w = s["W"] / 2
     p = []
     for t in (-1, 1):
@@ -444,7 +444,13 @@ def ic_mekan(ad, s, y_on_koltuk, z_taban):
     p.append(yuvarlak_kutu(ad + "_aks", (0, y_on_koltuk - 1.2, z_taban + 0.48), (w * 1.6, 0.14, 0.56), "ic", r=0.06,
                            rot=Matrix.Rotation(-0.22, 4, "X")))
     # torpido ve direksiyon (sol direksiyon)
-    p.append(yuvarlak_kutu(ad + "_tor", (0, y_on_koltuk + 0.62, z_taban + 0.6), (w * 1.85, 0.4, 0.22), "ic", r=0.06))
+    y_tor, z_tor = y_on_koltuk + 0.62, z_taban + 0.6
+    if g is not None:
+        # torpido cam altında kalsın: alçak araçlarda kaputun üstüne taşmasın
+        y_tor = min(y_tor, g.y(s["on_cam"][1]) - 0.24)
+        u_t = (y_tor + g.L / 2) / g.L
+        z_tor = min(z_tor, g.kemer(u_t) - 0.13, g.ust(u_t) - 0.16)
+    p.append(yuvarlak_kutu(ad + "_tor", (0, y_tor, z_tor), (w * 1.85, 0.4, 0.22), "ic", r=0.06))
     dx = -w * 0.42
     p.append(A.torna(ad + "_dir", [(0.15, -0.015), (0.18, -0.02), (0.19, 0.0), (0.18, 0.02), (0.15, 0.015), (0.15, -0.015)], 20, "X",
                      lambda s_, k: "siyah"))
@@ -546,19 +552,19 @@ def araba_kur(ad, s):
     fx = s["far_x"]
     for t in (-1, 1):
         fyon = (t * s.get("far_yan", 0.0), -1, 0)
-        o = yama(ad + "_far", yz, (t * fx, 0, fz), fyon, s["far_ebat"], s.get("far_malz", "far_cam"), kalinlik=0.008, kabarik=0.004,
+        o = yama(ad + "_far", yz, (t * fx, L / 2, fz), fyon, s["far_ebat"], s.get("far_malz", "far_cam"), kalinlik=0.008, kabarik=0.004,
                  bicim=s.get("far_bicim", 3.0), kenar_malz="siyah")
         if o:
             detay.append(o)
         # iç: krom yansıtıcı ve projektör
         for k, dx in enumerate(s.get("projektor", [0.0])):
-            o = yama(ad + "_prj", yz, (t * (fx + dx), 0, fz + s.get("prj_dz", 0.0)), fyon, s.get("prj_ebat", (0.07, 0.07)), "far_ic",
+            o = yama(ad + "_prj", yz, (t * (fx + dx), L / 2, fz + s.get("prj_dz", 0.0)), fyon, s.get("prj_ebat", (0.07, 0.07)), "far_ic",
                      kalinlik=0.011, kabarik=0.002,
                      bicim=2.0, nu=6, nv=6)
             if o:
                 detay0.append(o)
         if s.get("drl"):
-            o = yama(ad + "_drl", yz, (t * (fx - 0.02), 0, fz - s["far_ebat"][1] * 0.32), fyon, (s["far_ebat"][0] * 0.82, 0.016),
+            o = yama(ad + "_drl", yz, (t * (fx - 0.02), L / 2, fz - s["far_ebat"][1] * 0.32), fyon, (s["far_ebat"][0] * 0.82, 0.016),
                      "lamba", kalinlik=0.012, kabarik=0.0, bicim=6.0, nu=8, nv=2)
             if o:
                 detay0.append(o)
@@ -701,7 +707,7 @@ def araba_kur(ad, s):
                 detay.append(o)
 
     # ---- iç mekân (yalnız yakın LOD)
-    ic = ic_mekan(ad + "_ic", s, g.y((s["b_direk"][0] + s["on_cam"][0]) / 2) - 0.1, s["alt"][3][1] + 0.12)
+    ic = ic_mekan(ad + "_ic", s, g.y((s["b_direk"][0] + s["on_cam"][0]) / 2) - 0.1, s["alt"][3][1] + 0.12, g)
 
     detay = [d for d in detay if d]
     detay0 = [d for d in detay0 if d]
@@ -799,7 +805,7 @@ def sedan(L=4.62, W=1.80, H=1.45, **kw):
         yan_cam=(0.265, 0.778), b_direk=[0.53], on_cam=(0.62, 0.795), arka_cam=(0.205, 0.37),
         kapi_cizgi=[0.3, 0.53, 0.77], kemer_y=0.96, kol_u=[0.42, 0.66], ayna_u=0.768,
         kaput=(0.805, 0.975), bagaj=(0.03, 0.195),
-        far_z=0.735, far_x=w * 0.71, far_ebat=(0.46, 0.13), far_bicim=5.0, far_yan=0.55, projektor=[-0.08, 0.06], prj_dz=0.012,
+        far_z=0.735, far_x=w * 0.6, far_ebat=(0.44, 0.13), far_bicim=5.0, far_yan=0.5, projektor=[-0.08, 0.06], prj_dz=0.012,
         drl=True, sis_z=0.36, izgara=dict(z=0.66, en=0.72, boy=0.15, cubuk=3, bicim=5.0), alt_giris=(0.42, 1.0, 0.13),
         tampon_z=0.3, plaka_z=(0.52, 0.62), stop_z=0.9, stop_x=w * 0.7, stop_ebat=(0.42, 0.12), stop_bicim=5.0,
         omuz_r=0.045, tavan_r=0.1, egzoz=[1], jant="bes", jant_oran=0.7,
@@ -863,7 +869,7 @@ def spor(L=4.5, W=1.86, H=1.3, **kw):
         yan_cam=(0.36, 0.66), b_direk=[0.5], on_cam=(0.56, 0.7), arka_cam=(0.18, 0.44),
         kapi_cizgi=[0.36, 0.64], kol_u=[0.42], ayna_u=0.64, kemer_y=0.86,
         kaput=(0.71, 0.97), bagaj=(0.03, 0.16),
-        far_z=0.64, far_ebat=(0.26, 0.15), far_bicim=2.2, projektor=[0.0], sis_z=0.3,
+        far_z=0.64, far_ebat=(0.26, 0.15), far_bicim=2.2, far_yan=0.25, projektor=[0.0], sis_z=0.3,
         izgara=dict(z=0.38, en=0.5, boy=0.09, cubuk=0, bicim=6.0, cerceve="siyah"), alt_giris=(0.28, 1.2, 0.1),
         tampon_z=0.24, plaka_z=(0.46, 0.66), stop_z=0.84, stop_x=w * 0.74, stop_ebat=(0.34, 0.06), stop_bicim=8.0, stop_serit=True,
         jant="cok", jant_oran=0.68, egzoz=[-1, 1], omuz_r=0.07, tavan_r=0.12, sis=0.02, anten=False,
