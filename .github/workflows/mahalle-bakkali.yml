@@ -36,6 +36,13 @@ jobs:
           timeout 900 godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/test.log || true
           ! grep -E "SCRIPT ERROR|Parse Error" ../logs/test.log
           grep -q "SELFTEST OK" ../logs/test.log
+      - name: Ekonomi testi (otomatik oyuncu markette 40 gün)
+        run: |
+          set -o pipefail
+          cd oyun
+          GUN=40 EKONOMI=1 timeout 900 godot --headless --resolution 1920x1080 -- selftest market 2>&1 | grep -E "EKO|SCRIPT ERROR" | tee ../logs/ekonomi.log || true
+          ! grep -E "SCRIPT ERROR|EKO HATA" ../logs/ekonomi.log
+          grep -q "EKO bitti" ../logs/ekonomi.log
       - name: APK derle
         run: |
           KS=/root/debug.keystore

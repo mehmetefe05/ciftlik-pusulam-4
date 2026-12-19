@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh4tc54wueog2"
-path="res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.ctex"
+path.s3tc="res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.s3tc.ctex"
+path.etc2="res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/kefir.png"
-dest_files=["res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.ctex"]
+dest_files=["res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.s3tc.ctex", "res://.godot/imported/kefir.png-ffdedd8e922c9b6af1a157de30aa3e7d.etc2.ctex"]
 
 [params]
 

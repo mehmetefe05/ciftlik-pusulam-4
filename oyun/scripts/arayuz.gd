@@ -231,15 +231,20 @@ func _cubuk(c: Color) -> StyleBoxFlat:
 	return s
 
 
+var _gez_g: GridContainer
+
+
 func _gezinme() -> void:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	v.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	v.offset_top = 40
-	v.offset_bottom = 40
-	v.grow_vertical = Control.GROW_DIRECTION_BOTH
+	# sol düğmeler: ekrana sığmazsa küçülür, gerekirse iki sütuna geçer
+	var v := GridContainer.new()
+	v.columns = 1
+	v.add_theme_constant_override("h_separation", 10)
+	v.add_theme_constant_override("v_separation", 10)
+	v.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(v)
+	_gez_g = v
+	kok.resized.connect(_gez_boyut)
 	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["dondurucu", "Dondurucu", "dolap"], ["reyonlar", "Reyonlar", "raf"], ["tablet", "Tablet", "tablet"]]:
 		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: _gez_bas(x[0]), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -290,7 +295,7 @@ func _gezinme() -> void:
 	kok.add_child(_bildir_v)
 	atla_b = dugme("Günü atla", 28, Color("3c4a5c"), func() -> void: main.gunu_atla())
 	atla_b.name = "gunu_atla"
-	atla_b.custom_minimum_size = Vector2(225, 84)
+	atla_b.custom_minimum_size = Vector2(240, 104)
 	atla_b.visible = false
 	kok.add_child(atla_b)
 	_paneller.append(atla_b)
@@ -353,6 +358,7 @@ func gezinme_yenile() -> void:
 	gez["reyonlar"].visible = mk
 	if mk:
 		kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
+		_gez_boyut()
 		return
 	gez["raf2"].visible = Durum.var_mi("genislet")
 	gez["dolap2"].visible = Durum.var_mi("genislet")
@@ -360,6 +366,46 @@ func gezinme_yenile() -> void:
 	gez["dondurucu"].visible = Durum.var_mi("dondurucu")
 	(gez["dolap"] as Button).text = "Dolap" if Durum.var_mi("dolap1") else "Ekmek"
 	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
+	_gez_boyut()
+
+
+## Görünen düğme sayısına ve ekran yüksekliğine göre düğme boyu ve sütun sayısı
+func _gez_boyut() -> void:
+	if _gez_g == null:
+		return
+	var bl: Array = _gez_g.get_children().filter(func(b: Control) -> bool: return b.visible)
+	var n := maxi(1, bl.size())
+	var ust := 162.0
+	var alan := maxf(200.0, kok.size.y - ust - 16.0)
+	# önce büyük boy dene; içerik (simge + yazı) sığmıyorsa küçült, yine sığmazsa iki sütun
+	for deneme in 3:
+		var sut := 1 if deneme < 2 else 2
+		var buyuk := deneme == 0
+		var w := 136.0 if sut == 1 else 118.0
+		var enaz := 0.0
+		for b: Button in bl:
+			b.add_theme_font_size_override("font_size", 23 if buyuk else 19)
+			b.add_theme_constant_override("icon_max_width", 38 if buyuk else 26)
+			b.custom_minimum_size = Vector2(w, 0)
+			enaz = maxf(enaz, b.get_combined_minimum_size().y)
+		var sira := int(ceil(float(n) / sut))
+		var h := clampf((alan - 10.0 * (sira - 1)) / sira, enaz, 100.0)
+		if h * sira + 10.0 * (sira - 1) <= alan or deneme == 2:
+			_gez_g.columns = sut
+			for b: Button in bl:
+				b.custom_minimum_size = Vector2(w, h)
+				(rozet_of(b)).position = Vector2(w - 30.0, -12)
+			_gez_g.reset_size()
+			var top := (h + 10.0) * sira - 10.0
+			_gez_g.position = Vector2(0.0, maxf(ust, (kok.size.y - top) / 2.0 + 40.0))
+			return
+
+
+func rozet_of(b: Button) -> Control:
+	for k: String in gez:
+		if gez[k] == b:
+			return rozet[k]
+	return b
 
 
 func gorev_yaz() -> void:
@@ -377,11 +423,24 @@ func gorev_yaz() -> void:
 
 ## Üst ortada birkaç saniye duran haber
 func bildir(t: String, c: Color = Color("2b1d15"), sure: float = 4.5) -> void:
+	# ekranda aynısı duruyorsa tekrar gösterme
+	for o: Node in _bildir_v.get_children():
+		if not o.is_queued_for_deletion() and o.has_meta("t") and o.get_meta("t") == t:
+			return
 	var p := PanelContainer.new()
+	p.set_meta("t", t)
 	p.add_theme_stylebox_override("panel", stil(c, 24, Color(1, 1, 1, .35), 2, 26))
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	p.add_child(yazi(t, 28, Color("fff6e3"), 700))
+	var l := yazi(t, 28, Color("fff6e3"), 700)
+	# uzun haber ekrandan taşmasın: genişliği sınırla, alt satıra geç
+	var en := kok.size.x * .62
+	if l.get_minimum_size().x > en:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = en
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sure += 3.0
+	p.add_child(l)
 	_bildir_v.add_child(p)
 	while _bildir_v.get_child_count() > 4:
 		var e := _bildir_v.get_child(0)

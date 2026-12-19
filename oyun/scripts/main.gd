@@ -177,36 +177,24 @@ func markete_tasin() -> void:
 		if y["urun"] != "":
 			eski[y["urun"]] = int(y["adet"])
 	Durum.mekan_ayarla("market")
-	# ürünler açık birimlere sırayla dağıtılır: hiçbir raf bomboş kalmasın
-	var sira := {}
-	for u: String in Durum.urunler:
-		var yer: String = Veri.URUN[u]["yer"]
-		var bl: Array = Veri.birimler().filter(func(b: Dictionary) -> bool: return b["yer"] == yer and Durum.birim_acik(b["ad"]))
-		var k := int(sira.get(yer, 0))
-		sira[yer] = k + 1
-		if bl.is_empty() or yer == "manav":
-			continue
-		var b: Dictionary = bl[k % bl.size()]
-		var bas := Veri.birim_bas(b["ad"])
-		for j in int(b["n"]):
-			if Durum.yuvalar[bas + j]["urun"] == "":
-				Durum.yuvalar[bas + j] = {"urun": u, "adet": 0}
-				Durum.yb_sifirla()
-				break
-	for u: String in Durum.urunler:
-		var n := int(eski.get(u, 0))
-		if Durum.yerlestir(u):
-			var i := Durum.yuva_bul(u)
-			var r := mini(n, Veri.kapasite(u))
-			Durum.yuvalar[i]["adet"] = r
-			n -= r
-		if n > 0:
-			Durum.depo[u] = int(Durum.depo.get(u, 0)) + n
+	# ürünler tabelalarına uygun raflara dizilir; sığmayan depoya
+	_tasin_diz(eski)
 	Durum.olay["market_acilis"] = Durum.gun
 	Durum.gece = false
 	Durum.kaydet()
 	Engine.set_meta("tasindi", true)
 	get_tree().reload_current_scene.call_deferred()
+
+
+func _tasin_diz(ad: Dictionary) -> void:
+	# kategoriye_diz eski göz listesinden okur: onu taşınan adetlerle doldur
+	var i := 0
+	for u: String in ad:
+		if i < Durum.yuvalar.size():
+			Durum.yuvalar[i] = {"urun": u, "adet": int(ad[u])}
+			i += 1
+	Durum.yb_sifirla()
+	Durum.kategoriye_diz()
 
 
 func sabah() -> void:
@@ -230,6 +218,7 @@ func sabah() -> void:
 	arayuz.ana_yer("Kepengi\nkaldır", false)
 	arayuz.ana.disabled = false
 	arayuz.atla_goster(gun_atlanabilir())
+	arayuz.atla_b.text = "Günü atla\n(~%%%d satış)" % int(atla_oran() * 100)
 
 
 func _plan_yap() -> void:
@@ -265,9 +254,24 @@ var son_rapor := {}
 var atla := {}
 
 
+func _cirak_var() -> bool:
+	for p: String in ["cirak", "cirak2", "cirak3", "cirak4"]:
+		if Durum.personel.has(p):
+			return true
+	return false
+
+
+## Atlanan günde gelen müşterinin oynanan güne oranı (düğmede yazar)
+func atla_oran() -> float:
+	if Durum.mekan == "market":
+		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
+		return minf(.75, .5 + .04 * ks + (.1 if kasiyer_aktif() else 0.0))
+	return .8 if kasiyer_aktif() else .5
+
+
 func gun_atlanabilir() -> bool:
 	# Halil Market'te her gün atlanabilir; bakkalda hikâye bitince, olaysız günlerde
-	if Durum.mekan == "market":
+	if Durum.mekan == "market" or bot:
 		return true
 	return Durum.hikaye_bitti and olay.senaryo(Durum.gun).is_empty()
 
@@ -282,10 +286,23 @@ func gunu_atla() -> void:
 	hal = "acik"
 	zaman = Veri.GUN_SURE * .5
 	var a := ara() / maxf(.05, olay.ara_carpan(saat()))
-	var n := int(Veri.GUN_SURE / a * (.8 if kasiyer_aktif() else .5))
-	if Durum.mekan == "market":
-		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
-		n = int(Veri.GUN_SURE / a * minf(.95, .6 + .07 * ks + (.15 if kasiyer_aktif() else 0.0)))
+	var n := int(Veri.GUN_SURE / a * atla_oran())
+	# çırak varsa sabah bütün raflar depodan dolmuş sayılır
+	if _cirak_var():
+		for i in Durum.yuvalar.size():
+			var uu: String = Durum.yuvalar[i]["urun"]
+			if uu == "":
+				continue
+			var e := mini(int(Durum.depo.get(uu, 0)), Veri.kapasite(uu) - int(Durum.yuvalar[i]["adet"]))
+			if e > 0:
+				Durum.depo[uu] = int(Durum.depo[uu]) - e
+				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + e
+	# günün olayı atlanınca da yaşanır: satışı etkiler, raporda yazar
+	var olay_s := ""
+	var oe: Dictionary = {"mac": [1.3, "Akşam maç vardı: mahalle doldu, satış arttı."], "kar": [.65, "Kar yağdı: müşteri az geldi."], "bayram": [1.25, "Bayramdı: çocuklar harçlıkla geldi."], "elektrik": [.8, "Elektrik kesildi: kasalar yavaşladı, satış düştü."], "dugun": [1.15, "Mahallede düğün hazırlığı: sepetler kabarık."], "zam": [.9, "Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı."]}
+	if oe.has(olay.bugun):
+		n = int(n * float(oe[olay.bugun][0]))
+		olay_s = oe[olay.bugun][1]
 	var satilan := 0
 	var yok := 0
 	var tipler: Array = Veri.TIPLER.filter(func(t: Dictionary) -> bool: return not t.has("is"))
@@ -300,7 +317,7 @@ func gunu_atla() -> void:
 			if i < 0:
 				continue
 			# çırak varsa depodan rafa taşır
-			if int(Durum.yuvalar[i]["adet"]) <= 0 and (Durum.personel.has("cirak") or Durum.personel.has("cirak2")) and int(Durum.depo.get(u, 0)) > 0:
+			if int(Durum.yuvalar[i]["adet"]) <= 0 and _cirak_var() and int(Durum.depo.get(u, 0)) > 0:
 				var e := mini(int(Durum.depo[u]), Veri.kapasite(u))
 				Durum.depo[u] = int(Durum.depo[u]) - e
 				Durum.yuvalar[i]["adet"] = e
@@ -320,7 +337,11 @@ func gunu_atla() -> void:
 			gunluk["kacan"] += 1
 	for i in Veri.goz():
 		dukkan.yuva_say(i)
-	atla = {"satilan": satilan, "yok": yok}
+	atla = {"satilan": satilan, "yok": yok, "olay": olay_s}
+	if olay.bugun == "zabita":
+		# denetim atlanmaz: fahiş fiyat ve boş göz cezası yine kesilir
+		olay.zabita_karar()
+		atla["olay"] = "Zabıta denetime geldi."
 	zaman = Veri.GUN_SURE
 	dukkan.saat(20.0)
 	gun_sonu()
@@ -356,6 +377,13 @@ func gun_sonu() -> void:
 		Durum.depo[u] = 0
 	Durum.para += bayat
 	var kira := 4000 + 200 * (mini(Durum.gun, 30) - 1) + (9000 if Durum.var_mi("genislet") else 0)
+	if Durum.mekan == "market":
+		# büyük market: kira ve elektrik açılan her reyon ve kasayla artar
+		var ek := 0
+		for k: String in Veri.GELISTIRME:
+			if Veri.GELISTIRME[k].get("mekan", "") == "market" and Durum.var_mi(k):
+				ek += 1
+		kira = 40000 + 10000 * ek
 	var maaslar := 0
 	for p: String in Durum.personel:
 		maaslar += maas(p, Durum.seviye(p))
@@ -376,6 +404,8 @@ func gun_sonu() -> void:
 		s["olay"] = olay.gun_sonu(s)
 	else:
 		s["olay"] = ["Gün atlandı: %d müşteri geldi, %d ürün satıldı." % [int(gunluk["musteri"]), int(atla["satilan"])]]
+		if str(atla.get("olay", "")) != "":
+			s["olay"].append(str(atla["olay"]))
 		if int(atla["yok"]) > 0:
 			s["olay"].append("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla." % int(atla["yok"]))
 		atla = {}
@@ -887,6 +917,14 @@ func _ipucu() -> void:
 				b = Kasa.KP + Vector3(0, .12, -.19)
 	elif kasadaki or not sira.is_empty():
 		t = "Kasada müşteri bekliyor!" if not kasiyer_aktif() else ""
+	# reyonda boş göz var ama koli yoksa nedenini söyle (depoda mal kalmamış)
+	if v in Dukkan.raflar() and hal in ["hazirlik", "acik", "kapaniyor", "gece"] and _ilk_koli(v).is_empty() and raf.tut.is_empty():
+		var bk := 0
+		for i in Veri.goz():
+			if Veri.birim(i)["gor"] == v and Durum.yuvalar[i]["urun"] != "" and int(Durum.yuvalar[i]["adet"]) < Veri.kapasite(Durum.yuvalar[i]["urun"]) and int(Durum.depo.get(Durum.yuvalar[i]["urun"], 0)) <= 0:
+				bk += 1
+		if bk > 0 and (t == "" or t.begins_with("Hazırsan") or t.begins_with("Burası tamam")):
+			t = "Bu reyonda eksik var ama depoda malı yok. Tabletten sipariş ver."
 	arayuz.ipucu(t)
 	arayuz.el_goster(a, b)
 
@@ -930,7 +968,7 @@ func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
 	m.kartla = zorla.get("kart", rng.randf() < float(t["kart"]) * .85)
 	m.telefonla = zorla.get("telefon", m.kartla and t["model"] in ["mert", "selin", "derya", "burak", "kemal", "ayse"] and rng.randf() < .5)
 	m.poset_ister = zorla.get("poset", rng.randf() < float(t["poset"]) * (.35 if Durum.gun < 3 else 1.0))
-	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and rng.randf() < float(t["defter"]) * .55)
+	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and Durum.mekan != "market" and rng.randf() < float(t["defter"]) * .55)
 	m.soluk(dukkan.gorunum in Dukkan.raflar())
 	musteriler.append(m)
 	m.basla()

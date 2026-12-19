@@ -105,7 +105,7 @@ func kur(mn: Node) -> void:
 	terazi_l.pixel_size = .0011
 	terazi_l.modulate = Color(.55, 1, .6)
 	terazi_l.shaded = false
-	terazi_l.position = Vector3(0, .07, .146)
+	terazi_l.position = Vector3(0, .07, .152)   # ekranın biraz önünde: derinlik çakışması yazıyı kesmesin
 	terazi_l.rotation_degrees.x = -20
 	terazi_n.add_child(terazi_l)
 	add_child(terazi_n)

@@ -42,8 +42,8 @@ func ise_basla(g: String, r: RandomNumberGenerator) -> void:
 	_kutu.visible = false
 	add_child(_kutu)
 	match g:
-		"cirak", "cirak2":
-			position = depo() + (Vector3(0, 0, -.7) if g == "cirak2" else Vector3.ZERO)
+		"cirak", "cirak2", "cirak3", "cirak4":
+			position = depo() + Vector3(0, 0, -.7 * ["cirak", "cirak2", "cirak3", "cirak4"].find(g))
 		"tedarikci":
 			position = Vector3(3.15, 0, 1.95)
 		"kasiyer":
@@ -66,7 +66,9 @@ func _tut(a: bool) -> void:
 
 
 func hizi() -> float:
-	return 1.15 + .22 * Durum.seviye(gorevi)
+	# markette çıraklar koşar adım: koridorlar uzun
+	var m := 1.35 if Durum.mekan == "market" and gorevi.begins_with("cirak") else 1.0
+	return (1.15 + .22 * Durum.seviye(gorevi)) * m
 
 
 func ilerle(delta: float) -> void:
@@ -85,7 +87,7 @@ func ilerle(delta: float) -> void:
 	else:
 		_sayac -= delta
 		match gorevi:
-			"cirak", "cirak2":
+			"cirak", "cirak2", "cirak3", "cirak4":
 				_cirak()
 			"kasiyer", "kasiyer2", "kasiyer3", "kasiyer4", "kasiyer5", "kasiyer6":
 				_bak = Vector3(-.25, 0, -1).normalized()
@@ -157,7 +159,7 @@ func _uzanir(yuruyor: bool) -> bool:
 		for o: OtoKasa in main.oto_kasalar:
 			if o.per == gorevi:
 				return o.kol > 0.0
-	return gorevi in ["cirak", "cirak2"] and _adim == "koy" and not yuruyor
+	return gorevi in ["cirak", "cirak2", "cirak3", "cirak4"] and _adim == "koy" and not yuruyor
 
 
 ## Çırak: en boş gözü bul, koliyi al, götür, yerleştir
@@ -172,11 +174,11 @@ func _cirak() -> void:
 			var baska := ""
 			for p: String in main.calisan:
 				var o: Personel = main.calisan[p]
-				if o != self and o.gorevi in ["cirak", "cirak2"] and o._is.has("u"):
-					baska = o._is["u"]
+				if o != self and o.gorevi in ["cirak", "cirak2", "cirak3", "cirak4"] and o._is.has("u"):
+					baska += "|" + str(o._is["u"]) + "|"
 			for u: String in Durum.urunler:
 				var i := Durum.yuva_bul(u)
-				if i < 0 or int(Durum.depo.get(u, 0)) <= 0 or u == baska:
+				if i < 0 or int(Durum.depo.get(u, 0)) <= 0 or ("|" + u + "|") in baska:
 					continue
 				var o := float(main.raf.eksik(u)) / Veri.kapasite(u)
 				if o > enk:
@@ -200,7 +202,7 @@ func _cirak() -> void:
 				git([KOSE, Vector3(clampf(p.x * .5, -1.8, 1.8), 0, clampf(p.z + .4, Durum.on_z() + 1.0, -1.6)), p])
 		"yuru":
 			_adim = "koy"
-			_sayac = 1.5 - .22 * Durum.seviye(gorevi)
+			_sayac = (1.5 - .22 * Durum.seviye(gorevi)) * (.6 if Durum.mekan == "market" else 1.0)
 			var t: Transform3D = main.dukkan.yuva_yeri(maxi(0, Durum.yuva_bul(_is["u"])))
 			_bak = -t.basis.z
 		"koy":
@@ -215,5 +217,5 @@ func _cirak() -> void:
 			git(dy)
 		"don":
 			_adim = ""
-			_sayac = 2.6 - .42 * Durum.seviye(gorevi)
+			_sayac = (2.6 - .42 * Durum.seviye(gorevi)) * (.5 if Durum.mekan == "market" else 1.0)
 			_is = {}

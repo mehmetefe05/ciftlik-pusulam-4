@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckgg2m3ekeagm"
-path="res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.ctex"
+path.s3tc="res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.s3tc.ctex"
+path.etc2="res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/disfircasi.png"
-dest_files=["res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.ctex"]
+dest_files=["res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.s3tc.ctex", "res://.godot/imported/disfircasi.png-b551aedee0651d1b2c4807abba680ccf.etc2.ctex"]
 
 [params]
 

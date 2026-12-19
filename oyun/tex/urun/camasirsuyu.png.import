@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://djbcp2g1rbxjq"
-path="res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.ctex"
+path.s3tc="res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.s3tc.ctex"
+path.etc2="res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/camasirsuyu.png"
-dest_files=["res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.ctex"]
+dest_files=["res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.s3tc.ctex", "res://.godot/imported/camasirsuyu.png-5ed53beb60f83f840c9226e4eb9f31cb.etc2.ctex"]
 
 [params]
 

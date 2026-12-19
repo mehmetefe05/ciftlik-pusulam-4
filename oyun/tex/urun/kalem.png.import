@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh4il8mltmufw"
-path="res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.ctex"
+path.s3tc="res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.s3tc.ctex"
+path.etc2="res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/kalem.png"
-dest_files=["res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.ctex"]
+dest_files=["res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.s3tc.ctex", "res://.godot/imported/kalem.png-6c6b68234e24a266da7f69959d7c3a07.etc2.ctex"]
 
 [params]
 

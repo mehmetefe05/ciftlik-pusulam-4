@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vhsiwmiqwtr4"
-path="res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.ctex"
+path.s3tc="res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.s3tc.ctex"
+path.etc2="res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/corba.png"
-dest_files=["res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.ctex"]
+dest_files=["res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.s3tc.ctex", "res://.godot/imported/corba.png-9775d62aedd9a14f499f7c5f3ad98b9f.etc2.ctex"]
 
 [params]
 

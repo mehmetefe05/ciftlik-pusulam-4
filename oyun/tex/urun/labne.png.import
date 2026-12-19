@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddus5tgxjcydn"
-path="res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.ctex"
+path.s3tc="res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.s3tc.ctex"
+path.etc2="res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/labne.png"
-dest_files=["res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.ctex"]
+dest_files=["res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.s3tc.ctex", "res://.godot/imported/labne.png-035b260d9d451a6289ed85073dc51e77.etc2.ctex"]
 
 [params]
 

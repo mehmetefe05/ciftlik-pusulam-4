@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv5k083764v5s"
-path="res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.ctex"
+path.s3tc="res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.s3tc.ctex"
+path.etc2="res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/helva.png"
-dest_files=["res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.ctex"]
+dest_files=["res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.s3tc.ctex", "res://.godot/imported/helva.png-58b2fa31c572f9617435cf7a51f501d5.etc2.ctex"]
 
 [params]
 

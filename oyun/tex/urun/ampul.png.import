@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bst2w1rsl4bpp"
-path="res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.ctex"
+path.s3tc="res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.s3tc.ctex"
+path.etc2="res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/ampul.png"
-dest_files=["res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.ctex"]
+dest_files=["res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.s3tc.ctex", "res://.godot/imported/ampul.png-8c04c8dd6e0443176938e3e34a34fe49.etc2.ctex"]
 
 [params]
 

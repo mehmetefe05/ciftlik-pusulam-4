@@ -83,6 +83,8 @@ func _kur() -> void:
 	sol.add_child(sv)
 	_sek.clear()
 	for x: Array in SEKME:
+		if x[0] == "defter" and Dukkan.market() and Durum.defter.is_empty():
+			continue
 		var b := Arayuz.dugme(x[1], 27, Color("4a3222"), func() -> void:
 			sekme = x[0]
 			_kay.scroll_vertical = 0
@@ -332,7 +334,7 @@ func _durum(k: String) -> String:
 		var sa: String = g["sart"]
 		if Veri.PERSONEL.has(sa) and not Durum.personel.has(sa):
 			return "Önce: %s'i işe al" % Veri.PERSONEL[sa]["ad"]
-		if Veri.GELISTIRME.has(sa) and not Durum.var_mi(sa):
+		if Veri.GELISTIRME.has(sa) and not Durum.sart_tamam(sa):
 			return "Önce: " + str(Veri.GELISTIRME[sa]["ad"])
 	if int(g.get("yildiz", 0)) > Durum.yildiz:
 		return "%d yıldız gerek (sende %d)" % [g["yildiz"], Durum.yildiz]
@@ -613,11 +615,11 @@ func _personel() -> void:
 		var v: Dictionary = Veri.PERSONEL[k]
 		if k.begins_with("kasiyer") and k.length() == 8 and int(k.substr(7)) >= 3 and not Dukkan.market():
 			continue
-		if k == "cirak2" and not Dukkan.market():
+		if k in ["cirak2", "cirak3", "cirak4"] and not Dukkan.market():
 			continue
 		var s := Durum.seviye(k)
 		var sart: String = v["sart"]
-		var tamam := Durum.var_mi(sart) or Durum.personel.has(sart)
+		var tamam := Durum.sart_tamam(sart)
 		var sad: String = Veri.GELISTIRME[sart]["ad"] if Veri.GELISTIRME.has(sart) else Veri.PERSONEL[sart]["ad"]
 		var t := str(v["is"]) + "\nGünlük maaş %s" % Veri.tl(main.maas(k, maxi(1, s)))
 		if not tamam:
@@ -632,11 +634,6 @@ func _personel() -> void:
 			b.disabled = not tamam or Durum.para < int(v["fiyat"])
 			h.add_child(b)
 			continue
-		if k == "kasiyer":
-			h.add_child(_dgm("Kasada" if Durum.kasiyer_acik else "Molada", 24, Color("6b4a34"), func() -> void:
-				Durum.kasiyer_acik = not Durum.kasiyer_acik
-				main.arayuz.gezinme_yenile()
-				_doldur(), "kasiyer_ac", 150))
 		if s < Veri.MAX_SEVIYE:
 			var f: int = main.egitim(k)
 			var b := _dgm("Eğit · " + Veri.tl(f), 25, Color("c98a12"), func() -> void:

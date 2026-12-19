@@ -144,6 +144,8 @@ func yukle() -> bool:
 		var y: Dictionary = d["yuvalar"][i]
 		yuvalar[i] = {"urun": str(y["urun"]) if Veri.URUN.has(y["urun"]) else "", "adet": int(y["adet"])}
 	yb_sifirla()
+	if mekan == "market" and not olay.has("kat_diz"):
+		kategoriye_diz()
 	kayit_var = true
 	return true
 
@@ -186,6 +188,16 @@ func zincir() -> String:
 
 func var_mi(g: String) -> bool:
 	return gel.has(g)
+
+
+## Şart sağlandı mı? Markette bakkala ait yapılar (ikinci raf, genişletme…) aranmaz
+const BAKKAL_YAPI := ["raf2", "raf3", "raf4", "dolap1", "dolap2", "genislet"]
+
+
+func sart_tamam(s: String) -> bool:
+	if s == "" or gel.has(s) or personel.has(s):
+		return true
+	return mekan == "market" and s in BAKKAL_YAPI
 
 
 ## Halil Market'in ünü: biriken kârla yükselir; daha çok müşteri, daha dolu sepet
@@ -268,6 +280,8 @@ func rafta(u: String) -> int:
 
 ## Ürüne uygun boş göz; yoksa -1
 func bos_goz(u: String) -> int:
+	if mekan == "market":
+		return _bos_goz_market(u)
 	var i := 0
 	for b: Dictionary in Veri.birimler():
 		if b["yer"] == Veri.URUN[u]["yer"] and birim_acik(b["ad"]):
@@ -276,6 +290,74 @@ func bos_goz(u: String) -> int:
 					return i + k
 		i += int(b["n"])
 	return -1
+
+
+## Markette ürün önce kendi tabelasının rafına gider. Orası doluysa başka rafa geçer,
+## ama o rafın kendi ürünlerine ayrılan gözleri boş bırakılır.
+func _bos_goz_market(u: String) -> int:
+	var yer: String = Veri.URUN[u]["yer"]
+	var tb := Veri.tercih(u)
+	var bl: Array = []
+	var i := 0
+	for b: Dictionary in Veri.birimler():
+		if b["yer"] == yer and birim_acik(b["ad"]):
+			bl.append([b, i])
+		i += int(b["n"])
+	for x: Array in bl:
+		if x[0]["ad"] == tb:
+			var j := _ilk_bos(x[1], int(x[0]["n"]))
+			if j >= 0:
+				return j
+	for gec in 2:
+		for xi in range(bl.size() - 1, -1, -1):
+			var x: Array = bl[xi]
+			var bas: int = x[1]
+			var n := int(x[0]["n"])
+			var bos := 0
+			for k in n:
+				if yuvalar[bas + k]["urun"] == "":
+					bos += 1
+			var ayrilan := 0
+			if gec == 0:
+				for p: String in Veri.RAF_TERCIH.get(x[0]["ad"], []):
+					if p != u and yuva_bul(p) < 0:
+						ayrilan += 1
+			if bos > ayrilan:
+				var j := _ilk_bos(bas, n)
+				if j >= 0:
+					return j
+	return -1
+
+
+func _ilk_bos(bas: int, n: int) -> int:
+	for k in n:
+		if yuvalar[bas + k]["urun"] == "":
+			return bas + k
+	return -1
+
+
+## Eski kayıtlarda ürünler sırayla dizilmişti: tabelalarına göre yeniden yerleştir
+func kategoriye_diz() -> void:
+	var eski := {}
+	for y: Dictionary in yuvalar:
+		if y["urun"] != "":
+			eski[y["urun"]] = int(y["adet"])
+	for k in yuvalar.size():
+		yuvalar[k] = {"urun": "", "adet": 0}
+	yb_sifirla()
+	# önce kendi rafı olanlar, sonra ötekiler
+	var l := urunler.duplicate()
+	l.sort_custom(func(a: String, b: String) -> bool: return (Veri.tercih(a) != "") and (Veri.tercih(b) == ""))
+	for u: String in l:
+		var n := int(eski.get(u, 0))
+		var j := bos_goz(u)
+		if j >= 0:
+			yuvalar[j] = {"urun": u, "adet": mini(n, Veri.kapasite(u))}
+			yb_sifirla()
+			n -= mini(n, Veri.kapasite(u))
+		if n > 0:
+			depo[u] = int(depo.get(u, 0)) + n
+	olay["kat_diz"] = true
 
 
 func yerlestir(u: String) -> bool:

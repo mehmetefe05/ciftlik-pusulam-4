@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dx3kuop6jsxqt"
-path="res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.ctex"
+path.s3tc="res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.s3tc.ctex"
+path.etc2="res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/kakaolusut.png"
-dest_files=["res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.ctex"]
+dest_files=["res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.s3tc.ctex", "res://.godot/imported/kakaolusut.png-6b65aea6f33e831e4f8c1cc826ca2bf5.etc2.ctex"]
 
 [params]
 

@@ -252,6 +252,23 @@ func oda_kur() -> void:
 	saat(_saat)
 
 
+## Orta raf adalarının sırtına delikli pano: rafların arkası kapkara görünmesin
+var _ada_n := {}
+
+
+func _ada_arkasi() -> void:
+	for ada: Array in [["m_raf5", -4.335], ["m_raf9", .965]]:
+		if _ada_n.has(ada[0]) or not Durum.birim_acik(ada[0]):
+			continue
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(.80, .78, .74)
+		m.roughness = .85
+		var n := Node3D.new()
+		add_child(n)
+		Gorsel.kutu(Vector3(.05, 1.80, 3.12), Vector3(float(ada[1]), .95, -7.2), m, n)
+		_ada_n[ada[0]] = n
+
+
 ## Raf ve dolapları kurar; alınmamışların yerini işaretler
 func birimleri_kur() -> void:
 	for b: Dictionary in Veri.birimler():
@@ -269,6 +286,12 @@ func birimleri_kur() -> void:
 			g.position = Vector3(-3.6 if sol else 3.45, .008, KANON[b["yer"]].z if b.has("x") else b["zc"])
 			if b.has("x"):
 				n.transform = birim_t(b)
+				if b["yer"] == "raf" and absf(float(b["x"])) < 9.0:
+					# orta adadaki rafın sırtı güneşi görmüyor, kapkara kalıyordu: açık renk pano
+					var pm := StandardMaterial3D.new()
+					pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					pm.albedo_color = Color(.70, .66, .60)
+					Gorsel.yuzey(Vector2(1.42, 1.70), Vector3(KANON["raf"].x - .33, .95, KANON["raf"].z), pm, n, Vector3(0, 90, 0))
 			n.add_child(g)
 			birim_n[ad] = n
 			if bos_yer.has(ad):
@@ -291,6 +314,8 @@ func birimleri_kur() -> void:
 			bos_yer[ad] = q
 			q.visible = false
 	_bos_goster()
+	if market():
+		_ada_arkasi()
 	for i in tabela.size():
 		tabela[i].visible = Durum.birim_acik(Veri.birimler()[i]["ad"])
 	for i in etiket_q.size():
@@ -885,7 +910,11 @@ func _etiketler() -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.add_theme_font_override("font", Arayuz.font(900))
-		l.add_theme_font_size_override("font_size", 54)
+		var fb := 54
+		var gen := Arayuz.font(900).get_string_size(str(b["tabela"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fb).x
+		if gen > 480.0:
+			fb = int(fb * 480.0 / gen)
+		l.add_theme_font_size_override("font_size", fb)
 		l.add_theme_color_override("font_color", Color("ffe9b0"))
 		c.add_child(l)
 		var zk: float = KANON[b["yer"]].z if b.has("x") else b["zc"]
@@ -1046,7 +1075,7 @@ func park_sifirla() -> void:
 const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.83), "manav": Vector3(-.75, 0, 0)}
 const KANON_YUZ := {"raf": Vector3(1, 0, 0), "dolap": Vector3(-1, 0, 0), "ekmek": Vector3(-1, 0, 0), "dondurucu": Vector3(-1, 0, 0), "manav": Vector3(0, 0, 1)}
 const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "sag1", "sag2", "soguk1", "soguk2", "firin", "dondurucu"]
-const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Ev", "b2": "Kırtasiye", "sag1": "Baklagil · Baharat", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
+const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Kağıt", "b2": "Kırtasiye", "sag1": "Tıraş · Bakım", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
 
 
 static func market() -> bool:

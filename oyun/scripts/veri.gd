@@ -119,26 +119,60 @@ const BIRIM_M := [
 	{"ad": "m_raf3", "yer": "raf", "n": 6, "x": -9.35, "zc": -7.5, "yon": 1, "model": "raf1", "gor": "sol2", "tabela": "KAHVALTILIK", "acik": true},
 	{"ad": "m_raf4", "yer": "raf", "n": 6, "x": -9.35, "zc": -9.1, "yon": 1, "model": "raf1", "gor": "sol2", "tabela": "TEMİZLİK", "acik": true},
 	{"ad": "m_raf13", "yer": "raf", "n": 6, "x": -9.35, "zc": -11.3, "yon": 1, "model": "raf1", "gor": "sol3", "tabela": "KİŞİSEL BAKIM", "gel": "sol3"},
-	{"ad": "m_raf14", "yer": "raf", "n": 6, "x": -9.35, "zc": -12.9, "yon": 1, "model": "raf1", "gor": "sol3", "tabela": "BEBEK · EV", "gel": "sol3"},
+	{"ad": "m_raf14", "yer": "raf", "n": 6, "x": -9.35, "zc": -12.9, "yon": 1, "model": "raf1", "gor": "sol3", "tabela": "BEBEK", "gel": "sol3"},
 	{"ad": "m_raf5", "yer": "raf", "n": 6, "x": -4.75, "zc": -6.4, "yon": -1, "model": "raf1", "gor": "a1", "tabela": "ATIŞTIRMALIK", "acik": true},
 	{"ad": "m_raf6", "yer": "raf", "n": 6, "x": -4.75, "zc": -8.0, "yon": -1, "model": "raf1", "gor": "a1", "tabela": "ŞEKERLEME", "acik": true},
 	{"ad": "m_raf7", "yer": "raf", "n": 6, "x": -3.92, "zc": -6.4, "yon": 1, "model": "raf1", "gor": "a2", "tabela": "KAHVE · ÇAY", "gel": "koridor_a2"},
 	{"ad": "m_raf8", "yer": "raf", "n": 6, "x": -3.92, "zc": -8.0, "yon": 1, "model": "raf1", "gor": "a2", "tabela": "KONSERVE", "gel": "koridor_a2"},
-	{"ad": "m_raf9", "yer": "raf", "n": 6, "x": .55, "zc": -6.4, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "SOSLAR", "gel": "koridor_b"},
-	{"ad": "m_raf10", "yer": "raf", "n": 6, "x": .55, "zc": -8.0, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "EV", "gel": "koridor_b"},
+	{"ad": "m_raf9", "yer": "raf", "n": 6, "x": .55, "zc": -6.4, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "SOSLAR · YAĞ", "gel": "koridor_b"},
+	{"ad": "m_raf10", "yer": "raf", "n": 6, "x": .55, "zc": -8.0, "yon": -1, "model": "raf1", "gor": "b1", "tabela": "KAĞIT", "gel": "koridor_b"},
 	{"ad": "m_raf11", "yer": "raf", "n": 6, "x": 1.38, "zc": -6.4, "yon": 1, "model": "raf1", "gor": "b2", "tabela": "KIRTASİYE", "gel": "koridor_b"},
 	{"ad": "m_raf12", "yer": "raf", "n": 6, "x": 1.38, "zc": -8.0, "yon": 1, "model": "raf1", "gor": "b2", "tabela": "PİL · AMPUL", "gel": "koridor_b"},
 	{"ad": "m_dolap1", "yer": "dolap", "n": 6, "x": -6.3, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk1", "tabela": "SÜT · KAHVALTILIK", "acik": true},
 	{"ad": "m_dolap2", "yer": "dolap", "n": 6, "x": -4.0, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk1", "tabela": "SOĞUK İÇECEK", "acik": true},
 	{"ad": "m_dolap3", "yer": "dolap", "n": 6, "x": -1.5, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk2", "tabela": "ŞARKÜTERİ", "gel": "soguk2"},
-	{"ad": "m_dolap4", "yer": "dolap", "n": 6, "x": .8, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk2", "tabela": "PEYNİR · ZEYTİN", "gel": "soguk2"},
+	{"ad": "m_dolap4", "yer": "dolap", "n": 6, "x": .8, "zc": -14.36, "yz": 1, "model": "dolap1", "gor": "soguk2", "tabela": "PEYNİR · TATLI", "gel": "soguk2"},
 	{"ad": "m_ekmek", "yer": "ekmek", "n": 2, "x": -8.55, "zc": -14.43, "yz": 1, "model": "ekmek", "gor": "firin", "tabela": "TAZE EKMEK", "acik": true},
-	{"ad": "m_raf15", "yer": "raf", "n": 6, "x": 9.35, "zc": -4.2, "yon": -1, "model": "raf1", "gor": "sag1", "tabela": "BAKLAGİL", "gel": "sag_duvar"},
-	{"ad": "m_raf16", "yer": "raf", "n": 6, "x": 9.35, "zc": -10.3, "yon": -1, "model": "raf1", "gor": "sag2", "tabela": "EV · HAYVAN", "gel": "sag_duvar"},
+	{"ad": "m_raf15", "yer": "raf", "n": 6, "x": 9.35, "zc": -4.2, "yon": -1, "model": "raf1", "gor": "sag1", "tabela": "TIRAŞ · BAKIM", "gel": "sag_duvar"},
+	{"ad": "m_raf16", "yer": "raf", "n": 6, "x": 9.35, "zc": -10.3, "yon": -1, "model": "raf1", "gor": "sag2", "tabela": "EVCİL HAYVAN", "gel": "sag_duvar"},
 	{"ad": "dondurucu", "yer": "dondurucu", "n": 4, "x": 9.3, "zc": -12.6, "yon": -1, "gor": "dondurucu", "tabela": "DONDURUCU"},
 	{"ad": "manav", "yer": "manav", "n": 3, "x": 8.55, "zc": -7.4, "yon": -1, "gor": "manav", "tabela": "MANAV"},
 	{"ad": "manav2", "yer": "manav", "n": 3, "x": 8.55, "zc": -7.4, "yon": -1, "gor": "manav", "tabela": "MANAV"},
 ]
+## Markette her ürünün tabelasına uyan rafı: önce oraya, doluysa aynı türden başka rafa
+const RAF_TERCIH := {
+	"m_raf1": ["makarna", "un", "noodle", "corba", "salca"],
+	"m_raf2": ["pirinc", "mercimek", "bulgur", "nohut", "fasulye"],
+	"m_raf3": ["bal", "recel", "zeytin", "helva"],
+	"m_raf4": ["deterjan", "bulasik", "camasirsuyu", "temizleyici", "yumusatici", "coptorbasi"],
+	"m_raf13": ["sampuan", "sabun", "dismacunu", "disfircasi", "deodorant", "kolonya"],
+	"m_raf14": ["bebekbezi", "mendil"],
+	"m_raf5": ["cips", "cekirdek", "findik", "kraker", "kek"],
+	"m_raf6": ["cikolata", "gofret", "biskuvi", "sakiz", "lokum"],
+	"m_raf7": ["cay", "kahve", "hazirkahve", "kakao", "seker"],
+	"m_raf8": ["ton", "misir"],
+	"m_raf9": ["ketcap", "sirke", "yag", "zeytinyagi", "pulbiber", "tuz"],
+	"m_raf10": ["pecete", "tuvalet"],
+	"m_raf11": ["defter", "kalem"],
+	"m_raf12": ["pil", "ampul"],
+	"m_raf15": ["trasbicagi"],
+	"m_raf16": ["mama"],
+	"m_dolap1": ["sut", "yogurt", "ayran", "yumurta", "tereyagi", "kefir"],
+	"m_dolap2": ["gazoz", "kola", "su", "meyvesuyu", "limonata", "soda"],
+	"m_dolap3": ["sucuk", "salam", "sosis", "kasar"],
+	"m_dolap4": ["peynir", "labne", "meyveyogurt", "puding", "dondurma", "kakaolusut"],
+}
+static var _tercih := {}
+
+
+static func tercih(u: String) -> String:
+	if _tercih.is_empty():
+		for b: String in RAF_TERCIH:
+			for x: String in RAF_TERCIH[b]:
+				_tercih[x] = b
+	return str(_tercih.get(u, ""))
+
+
 ## Bakkal mı market mi: birim listesi ve göz sayısı buna göre
 static func birimler() -> Array:
 	return BIRIM_M if Durum.mekan == "market" else BIRIM
@@ -201,6 +235,8 @@ const GELISTIRME := {
 }
 const DEKOR := ["cicek", "boya", "isik", "zemin"]
 const PERSONEL := {
+	"cirak3": {"ad": "Çırak Kaan", "is": "Markette üçüncü çırak: koridorlar uzadıkça raflar boş kalmasın.", "fiyat": 140000, "maas": 9000, "model": "mert", "glb": "cirak", "sart": "cirak2"},
+	"cirak4": {"ad": "Çırak Deniz", "is": "Dördüncü çırak: kalabalık saatlerde bile raflar dolu.", "fiyat": 180000, "maas": 9000, "model": "burak", "glb": "cirak", "sart": "cirak3"},
 	"cirak2": {"ad": "Çırak Emre", "is": "Markette ikinci çırak: Yusuf'la birlikte rafları doldurur.", "fiyat": 100000, "maas": 9000, "model": "kurye", "glb": "cirak", "sart": "cirak"},
 	"cirak": {"ad": "Çırak Yusuf", "is": "Boşalan gözleri depodan doldurur.", "fiyat": 60000, "maas": 6000, "model": "cirak", "sart": "raf2"},
 	"tedarikci": {"ad": "Nuri Abi", "is": "Akşam eksiklere bakıp siparişi kendi verir.", "fiyat": 95000, "maas": 8000, "model": "osman", "sart": "cirak"},

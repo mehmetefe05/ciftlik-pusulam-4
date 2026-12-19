@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu8fbpm80cu6o"
-path="res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.ctex"
+path.s3tc="res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.s3tc.ctex"
+path.etc2="res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/bulgur.png"
-dest_files=["res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.ctex"]
+dest_files=["res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.s3tc.ctex", "res://.godot/imported/bulgur.png-57e659c0f1fd585cebf2a305578b9ed7.etc2.ctex"]
 
 [params]
 

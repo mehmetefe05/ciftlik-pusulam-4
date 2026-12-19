@@ -286,7 +286,103 @@ func tkapat() -> void:
 		await kare(2)
 
 
+## Otomatik oyuncu: her sabah rafları doldurur, günü atlar, akşam eksikleri ısmarlar.
+## Arada parası yeten geliştirme ve ürünleri alır. Günlük hesap dökümü yazar.
+func ekonomi() -> void:
+	main.bot = true
+	Engine.time_scale = 4.0
+	await bekle(.8)
+	if bul("oyna"):
+		await dugme(bul("oyna"))
+		await bekle(.4)
+	for i in 9:
+		if main.arayuz.find_children("hikaye_devam", "Button", true, false).is_empty():
+			break
+		await dugme(bul("hikaye_devam"))
+		await bekle(.15)
+	await sahne_gec()
+	if Durum.mekan == "market":
+		Durum.para = 5000000
+	var gunler := int(OS.get_environment("GUN")) if OS.get_environment("GUN") != "" else 40
+	for g in gunler:
+		await sahne_gec()
+		for w in 40:
+			if main.hal == "hazirlik":
+				break
+			await sahne_gec()
+			await bekle(.25)
+		if main.hal != "hazirlik":
+			print("EKO HATA: takıldı hal=%s gün=%d" % [main.hal, Durum.gun])
+			get_tree().quit(1)
+			return
+		# raflar depodan doldurulur (oyuncu dizmiş gibi)
+		for i in Durum.yuvalar.size():
+			var u: String = Durum.yuvalar[i]["urun"]
+			if u == "":
+				continue
+			var e := mini(int(Durum.depo.get(u, 0)), Veri.kapasite(u) - int(Durum.yuvalar[i]["adet"]))
+			if e > 0:
+				Durum.depo[u] = int(Durum.depo[u]) - e
+				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + e
+		var p0 := Durum.para
+		main.gunu_atla()
+		await bekle(.4)
+		var s: Dictionary = main.son_rapor
+		print("EKO gün %d | ciro %d | kâr %d | kira %d | maaş %d | müşteri %d | kaçan %d | para %d | ürün %d | ün %d" % [s.get("gun", 0), int(s.get("ciro", 0)) / 100, int(s.get("kar", 0)) / 100, int(s.get("kira", 0)) / 100, int(s.get("maas", 0)) / 100, int(s.get("musteri", 0)), int(s.get("kacan", 0)), Durum.para / 100, Durum.urunler.size(), Durum.un()])
+		for x: String in s.get("olay", []):
+			print("     olay: ", x)
+		# büyüme: kasanın üçte birini geçmeyen en ucuz geliştirme ve ürün
+		if Durum.para < -500000:
+			print("EKO HATA: para çok eksiye düştü gün=%d" % Durum.gun)
+			get_tree().quit(1)
+			return
+		# personel: şartı tutan ve parası yeten ilk kişi
+		for pk: String in Veri.PERSONEL:
+			var pv: Dictionary = Veri.PERSONEL[pk]
+			if not Durum.personel.has(pk) and Durum.sart_tamam(pv["sart"]) and int(pv["fiyat"]) * 3 < Durum.para and not (pk == "cirak2" and Durum.mekan != "market"):
+				if main.ise_al(pk):
+					print("     işe aldı: ", pk)
+				break
+		var adaylar := []
+		for k: String in Veri.GELISTIRME:
+			var gv: Dictionary = Veri.GELISTIRME[k]
+			if Durum.var_mi(k) or (Durum.mekan == "market" and k in Durum.BAKKAL_YAPI) or (gv.get("mekan", "") == "market" and Durum.mekan != "market"):
+				continue
+			if gv.has("sart") and not Durum.sart_tamam(gv["sart"]):
+				continue
+			adaylar.append([int(gv["fiyat"]), k])
+		adaylar.sort()
+		if not adaylar.is_empty() and adaylar[0][0] * 3 < Durum.para:
+			if main.gelistirme_al(adaylar[0][1]):
+				print("     aldı: ", adaylar[0][1])
+		for u: String in Veri.URUN:
+			if Durum.urunler.has(u) or (Veri.URUN[u].get("mekan", "") == "market" and Durum.mekan != "market"):
+				continue
+			if int(Veri.URUN[u]["lisans"]) * 4 < Durum.para and main.urun_al(u):
+				print("     ürün: ", u)
+				break
+		main.gece_basla()
+		await bekle(.4)
+		await sahne_gec()
+		var sepet := {}
+		var kal := Durum.para
+		for tur in 3:
+			for u: String in Durum.urunler:
+				if int(sepet.get(u, 0)) < Durum.oneri(u, true) and Veri.koli_fiyat(u, false) <= kal:
+					sepet[u] = int(sepet.get(u, 0)) + 1
+					kal -= Veri.koli_fiyat(u, false)
+		if not sepet.is_empty():
+			main.siparis(sepet, false)
+		main.gunu_bitir()
+		await bekle(.6)
+	print("EKO bitti: para %d TL, ün %d" % [Durum.para / 100, Durum.un()])
+	get_tree().quit(0)
+
+
 func test() -> void:
+	if OS.get_environment("EKONOMI") != "":
+		await ekonomi()
+		return
 	print("SELFTEST başladı")
 	Engine.time_scale = 2.0
 	for u: String in Veri.URUN:
@@ -1281,6 +1377,23 @@ func market_test() -> void:
 			if Veri.birim(i)["gor"] == v:
 				nk2.append(main.dukkan.yuva_yeri(i).origin)
 		ol(nk2.all(func(p: Vector3) -> bool: return Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).has_point(ekr(p)) and main.dukkan.cam.is_position_in_frustum(p)), "yeni reyon ekrana sığıyor: " + v)
+	_doldur()
+	# her reyonda koli dizilebiliyor (şarküteri, kırtasiye, manav dahil)
+	for v: String in ["b2", "soguk2", "manav", "sag1", "b1", "sol3", "dondurucu"]:
+		var bos_u := ""
+		for i in Veri.goz():
+			if Veri.birim(i)["gor"] == v and Durum.yuvalar[i]["urun"] != "":
+				bos_u = Durum.yuvalar[i]["urun"]
+				break
+		if bos_u == "":
+			print("BILGI reyonda ürün yok: ", v)
+			continue
+		Durum.yuvalar[Durum.yuva_bul(bos_u)]["adet"] = 0
+		Durum.depo[bos_u] = 12
+		main.dukkan.yuva_say(Durum.yuva_bul(bos_u))
+		main.raf.yenile()
+		await raf_diz(v, true)
+	main.sahne("kasa")
 	_doldur()
 	# müşteriler koridorlarda dolanır, raf adasının içinden geçmez
 	main.sahne("kasa")

@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x2xon3p1c78f"
-path="res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.ctex"
+path.s3tc="res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.s3tc.ctex"
+path.etc2="res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://tex/urun/zeytinyagi.png"
-dest_files=["res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.ctex"]
+dest_files=["res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.s3tc.ctex", "res://.godot/imported/zeytinyagi.png-37ee39601aa88d906655ffcf621ce1ff.etc2.ctex"]
 
 [params]
 
