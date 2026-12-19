@@ -415,10 +415,13 @@ func gun_sonu() -> void:
 	var tk := Hikaye.taksit_ode()
 	if tk > 0:
 		s["olay"].append("Market taksiti ödendi: %s" % Veri.tl(tk))
-	var sg := sube_gelir()
-	if not Durum.subeler.is_empty():
+	if not Durum.subeler.is_empty() or Holding.zincir():
+		var hl: Array = []
+		var sg := Holding.gun_sonu(self, hl)
 		Durum.para += sg
-		s["olay"].append("Şubelerden bugün: %s" % Veri.tl(sg))
+		if not Durum.subeler.is_empty():
+			s["olay"].append("Şubelerden bugün: %s · Şehir payı %%%d" % [Veri.tl(sg), Holding.sehir_payi()])
+		s["olay"].append_array(hl)
 	s["kira"] = kira
 	s["maas"] = maaslar
 	s["zarar"] = int(gunluk["zarar"]) + bayat
@@ -448,6 +451,18 @@ func gece_basla() -> void:
 			olay.final_bitir()
 			gece_basla(), [["Ucuz Zincir'i devral", "", func() -> void:
 				arayuz.bildir(Hikaye.devral(), Color("2c8a55"), 9.0)]])
+		return
+	# Halil Holding: kral sahnesi, aylık rapor, haftalık olay (Kerem Bey haber getirir)
+	if bool(Holding.h().get("kral_sahne", false)):
+		Holding.h()["kral_sahne"] = false
+		arayuz.hikaye(Holding.kral_sahnesi(), func() -> void: gece_basla())
+		return
+	if Holding.ay_raporu_bekliyor():
+		arayuz.hikaye(Holding.ay_raporu(self), func() -> void: gece_basla())
+		return
+	if Holding.olay_bekliyor():
+		var ho: Array = Holding.olay_hazirla(self)
+		arayuz.hikaye(ho[0], func() -> void: gece_basla(), ho[1])
 		return
 	var ak := Hikaye.aksam(Durum.gun)
 	if not ak.is_empty():
@@ -1227,10 +1242,13 @@ func sube_gelir() -> int:
 
 func sube_al(id: String) -> bool:
 	var f: int = Veri.SUBE[id]["fiyat"]
-	if not Durum.hikaye_bitti or Durum.subeler.has(id) or Durum.para < f:
+	if not Holding.zincir() or Durum.subeler.has(id) or Durum.para < f:
 		return false
 	Durum.para -= f
-	Durum.subeler[id] = {"raf": int(Veri.SUBE[id]["raf"]), "kisi": 0, "dekor": 0, "son": 0}
+	Durum.subeler[id] = {"raf": int(Veri.SUBE[id]["raf"]), "kisi": 0, "dekor": 0, "son": 0, "fiyat": "normal", "yelpaze": [], "mudur": {}, "adaylar": []}
+	var m := Holding.mahalle_of(id)
+	Holding.h()["pay"][m] = 40 if Holding.mega_var(m) else 55
+	Holding.aday_uret(self, id)
 	olay.rozet_kontrol()
 	Ses.cal("mutlu")
 	arayuz.bildir("%s artık senin! Kârı her akşam kasaya girer." % Veri.SUBE[id]["ad"], Color("2c8a55"), 6.0)
@@ -1239,6 +1257,8 @@ func sube_al(id: String) -> bool:
 
 
 func sube_gelistir(id: String, ne: String) -> bool:
+	if not Durum.subeler.has(id):
+		return false
 	var d: Dictionary = Durum.subeler[id]
 	var ust: int = {"raf": Veri.SUBE[id]["max"], "kisi": Veri.SUBE_KISI, "dekor": Veri.SUBE_DEKOR}[ne]
 	var f := sube_maliyet(id, ne)

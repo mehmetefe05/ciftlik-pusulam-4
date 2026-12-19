@@ -361,7 +361,8 @@ static func koli(u: String) -> int:
 
 static func koli_fiyat(u: String, acil: bool) -> int:
 	var f: int = Durum.alis(u) * koli(u)
-	return f * ACIL_ORAN / 100 if acil else f
+	# kurye filosu varsa acil sipariş farkı yok
+	return f * ACIL_ORAN / 100 if acil and not (not Durum.holding.is_empty() and bool(Durum.holding.get("kurye", false))) else f
 
 
 ## Gözün bağlı olduğu raf birimi
@@ -449,6 +450,7 @@ const SUBE := {
 	"carsi": {"ad": "Çarşı Şarküteri", "yer": "Eski Çarşı", "fiyat": 4000000, "kira": 45000, "gelir": 26000, "raf": 3, "max": 8, "acik": "Esnafın uğrak yeri. Peynir, zeytin, sucuk."},
 	"sahil": {"ad": "Sahil Büfesi", "yer": "Irmak Kenarı", "fiyat": 6000000, "kira": 60000, "gelir": 30000, "raf": 3, "max": 8, "acik": "Yürüyüş yolunda. Dondurma ve içecek kapışılır."},
 	"kampus": {"ad": "Kampüs Market", "yer": "Üniversite Yolu", "fiyat": 9000000, "kira": 90000, "gelir": 34000, "raf": 4, "max": 10, "acik": "Öğrenciler hiç eksik olmaz. Makarna, cips, enerji."},
+	"sanayi": {"ad": "Sanayi Büfesi", "yer": "Sanayi", "fiyat": 3000000, "kira": 30000, "gelir": 22000, "raf": 2, "max": 6, "acik": "İşçiler sabah erkenden gelir: ekmek, çay, su. Fiyata duyarlılar."},
 	"merkez": {"ad": "Merkez Süpermarket", "yer": "Şehir Merkezi", "fiyat": 25000000, "kira": 250000, "gelir": 42000, "raf": 8, "max": 20, "acik": "Eski Ucuz Zincir binası. Büyük ciro, büyük masraf."},
 }
 const SUBE_KISI := 4

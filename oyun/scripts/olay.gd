@@ -178,7 +178,10 @@ func cocuk_ihtimal() -> float:
 
 
 func acil_sure() -> float:
-	return 25.0 if bugun == "kar" else Veri.ACIL_SURE
+	var s := 25.0 if bugun == "kar" else Veri.ACIL_SURE
+	if not Durum.holding.is_empty() and bool(Durum.holding.get("kurye", false)):
+		s *= .5
+	return s
 
 
 ## Jeneratör varsa kesinti hissedilmez

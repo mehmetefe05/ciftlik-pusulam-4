@@ -28,7 +28,8 @@ var grafik := 1              # 0 pil dostu, 1 dengeli, 2 akıcı
 var esya := {}               # dedenin eşyaları
 var kozmetik := {}           # alınan görünümler
 var gorunum := {}            # kategori -> seçili
-var subeler := {}            # id -> {raf, kisi, dekor, son}
+var subeler := {}            # id -> {raf, kisi, dekor, son, mudur, yelpaze, fiyat}
+var holding := {}            # Halil Holding: zincir, depo, kamyon, pay, MegaMart…
 var en_ciro := 0
 var gece := false
 var hikaye := false
@@ -72,6 +73,7 @@ func sifirla() -> void:
 	kozmetik = {}
 	gorunum = {}
 	subeler = {}
+	holding = {}
 	gece = false
 	hikaye = false
 	urunler = Veri.BASLANGIC.duplicate()
@@ -88,7 +90,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan", "un_kar"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan", "un_kar", "holding"]
 
 
 func kaydet() -> void:
@@ -159,7 +161,11 @@ func satis(u: String) -> int:
 
 
 func alis(u: String) -> int:
-	return int(Veri.URUN[u]["alis"]) * zam / 100
+	# merkez depo ve kendi marka toptan alışı ucuzlatır
+	var f := int(Veri.URUN[u]["alis"]) * zam / 100
+	if not holding.is_empty():
+		f = int(f * (1.0 - Holding.indirim()))
+	return f
 
 
 ## Ucuz ürün daha çok satılır

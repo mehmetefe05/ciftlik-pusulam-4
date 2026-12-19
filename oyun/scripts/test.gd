@@ -343,6 +343,47 @@ func ekonomi() -> void:
 				if main.ise_al(pk):
 					print("     işe aldı: ", pk)
 				break
+		# Halil Holding: zincir, şube, müdür, yelpaze, kamyon, depo
+		if Durum.mekan == "market" and not Holding.zincir() and Holding.zincir_kurulabilir() == "" and Durum.para > Holding.ZINCIR_FIYAT * 1.3:
+			if Holding.zincir_kur(main):
+				print("     ZİNCİR KURULDU")
+		if Holding.zincir():
+			for sid: String in Veri.SUBE:
+				if not Durum.subeler.has(sid) and Durum.para > int(Veri.SUBE[sid]["fiyat"]) * 2:
+					if main.sube_al(sid):
+						var sd := Holding.sube(sid)
+						var en := {}
+						for a: Dictionary in sd["adaylar"]:
+							if en.is_empty() or float(a["hiz"]) * float(a["durust"]) > float(en["hiz"]) * float(en["durust"]):
+								en = a
+						sd["mudur"] = en.duplicate()
+						sd["yelpaze"] = (Holding.MAHALLE[Holding.mahalle_of(sid)]["talep"] as Array).duplicate()
+						print("     ŞUBE: ", sid)
+					break
+			for sid: String in Durum.subeler:
+				Holding.sube(sid)["fiyat"] = "ucuz" if Holding.mega_var(Holding.mahalle_of(sid)) else "normal"
+				for ne: String in ["raf", "kisi", "dekor"]:
+					if Durum.para > main.sube_maliyet(sid, ne) * 4:
+						main.sube_gelistir(sid, ne)
+				var mm := Holding.mahalle_of(sid)
+				if Holding.mega_var(mm) and int(Holding.h()["kampanya"].get(mm, 0)) < Durum.gun and Durum.para > Holding.KAMPANYA_FIYAT * 6:
+					Holding.kampanya(mm)
+				if Holding.mega_var(mm) and bool(Holding.h()["guclu"].get(mm, false)) and Durum.para > Holding.mega_satin_fiyat(mm) * 2:
+					if Holding.mega_satin_al(mm):
+						print("     MEGAMART SATIN ALINDI: ", mm)
+			var hd := Holding.h()
+			if Holding.tasima_kapasitesi() < Durum.subeler.size() and Durum.para > Holding.KAMYON_FIYAT * 2:
+				Durum.para -= Holding.KAMYON_FIYAT
+				hd["kamyon"] = int(hd["kamyon"]) + 1
+			if int(hd["depo"]) < 3 and Durum.para > int(Holding.DEPO_FIYAT[int(hd["depo"])]) * 3:
+				Durum.para -= int(Holding.DEPO_FIYAT[int(hd["depo"])])
+				hd["depo"] = int(hd["depo"]) + 1
+				print("     DEPO ", hd["depo"])
+			if g % 5 == 0:
+				var pl := []
+				for m: String in Holding.MAHALLE:
+					pl.append("%s:%d%s" % [m.substr(0, 4), Holding.pay(m), "M" if Holding.mega_var(m) else ""])
+				print("     HOLDING şube %d · şehir %%%d · %s · unvan %s" % [Durum.subeler.size(), Holding.sehir_payi(), " ".join(pl), Durum.unvan])
 		var adaylar := []
 		for k: String in Veri.GELISTIRME:
 			var gv: Dictionary = Veri.GELISTIRME[k]
@@ -852,11 +893,8 @@ func test() -> void:
 	# şubeler
 	Durum.para = 50000000
 	await tab("sube")
-	ol(await tdugme("sube_al_cami") and Durum.subeler.has("cami"), "şube satın alındı")
-	ol(await tdugme("sube_raf_cami") and int(Durum.subeler["cami"]["raf"]) == 3, "şubeye raf eklendi")
-	ol(await tdugme("sube_kisi_cami") and int(Durum.subeler["cami"]["kisi"]) == 1, "şubeye personel alındı")
+	ol(main.tablet.find_child("zincir_kur", true, false) != null and not main.sube_al("cami"), "şubeler Halil Zinciri kurulmadan kilitli")
 	await tkapat()
-	ol(main.sube_gelir() > 0 and Durum.rozet.has("sube1"), "şube kâr getiriyor")
 	# gün atlama: hikâye bitti, senaryosuz gün (taşınma en sonda denenir)
 	Durum.olay.erase("market")
 	Durum.gun = 53
@@ -1436,6 +1474,7 @@ func market_test() -> void:
 	await bekle(1.0)
 	ol(main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "bakkalı" in x), "eski bakkal gelir getiriyor")
 	ol(Durum.un() >= 1 and main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "ünü" in x), "kâr edince market ünü yükseldi (%d → %d)" % [un0, Durum.un()])
+	await holding_test()
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -1484,6 +1523,73 @@ func kisayol_ekran() -> void:
 	await cek("k6_kasa_son")
 	print("KISAYOL paused=%s" % get_tree().paused)
 	get_tree().quit()
+
+
+## Halil Holding: zincir, şube, müdür, yelpaze, fiyat, MegaMart, olaylar, harita
+func holding_test() -> void:
+	await bekle(.6)
+	await sahne_gec()
+	ol(Holding.zincir_kurulabilir() != "" or Durum.un() >= Holding.ZINCIR_UN, "zincir şartı denetleniyor")
+	Durum.un_kar = Durum.UN_ESIK[3]
+	Durum.para = 200000000
+	ol(Holding.zincir_kur(main) and Holding.zincir() and Holding.mega_var("merkez"), "zincir kuruldu, MegaMart merkezde")
+	ol(Durum.unvan == "Zincir Sahibi", "unvan: Zincir Sahibi")
+	ol(main.sube_al("cami") and main.sube_al("kampus") and main.sube_al("merkez"), "üç şube alındı")
+	var d := Holding.sube("cami")
+	d["mudur"] = (d["adaylar"] as Array)[0].duplicate()
+	d["yelpaze"] = ["gida", "kahvalti"]
+	var b0 := Holding.sube_brut(main, "cami")
+	d["yelpaze"] = ["temizlik", "kisisel"]
+	ol(Holding.sube_brut(main, "cami") < b0, "mahalleye uyan ürün yelpazesi daha çok kazandırır")
+	Holding.sube("kampus")["fiyat"] = "ucuz"
+	var p0 := Holding.pay("kampus")
+	var hl: Array = []
+	for g in 8:
+		Durum.gun += 1
+		Holding.gun_sonu(main, hl)
+	ol(Holding.pay("kampus") > p0, "ucuz fiyat payı artırdı (%d → %d)" % [p0, Holding.pay("kampus")])
+	ol(hl.any(func(x: String) -> bool: return "Kamyon" in x), "kamyon yetmeyince uyarı")
+	ol(hl.any(func(x: String) -> bool: return "MegaMart" in x), "MegaMart yeni mahalleye açıldı")
+	ol(Holding.sehir_payi() > 0 and Holding.sehir_payi() <= 100, "şehir payı hesaplanıyor (%%%d)" % Holding.sehir_payi())
+	# haftalık olaylar: her biri iki seçenekle çalışıyor
+	var ok := true
+	for i in 14:
+		Holding.h()["son_olay"] = Durum.gun - 7
+		if i == 0:
+			ol(Holding.olay_bekliyor(), "haftalık olay hazır")
+		var ho: Array = Holding.olay_hazirla(main)
+		if (ho[0] as Array).is_empty() or (ho[1] as Array).size() != 2:
+			ok = false
+		((ho[1] as Array)[i % 2][2] as Callable).call()
+	ol(ok, "olaylar sayfa ve iki seçenek veriyor")
+	# MegaMart'ı satın alma
+	Holding.h()["pay"]["merkez"] = 80
+	Holding.h()["guclu"]["merkez"] = true
+	Holding.h()["mega"]["merkez"] = true
+	ol(Holding.mega_satin_al("merkez") and not Holding.mega_var("merkez"), "MegaMart mağazası satın alındı")
+	# tablette harita
+	Durum.para = 200000000
+	if bul("devam"):
+		await dugme(bul("devam"))
+	await bekle(.5)
+	await sahne_gec()
+	await bekle(.3)
+	await tab("sube")
+	await kare(3)
+	ol(main.tablet.find_child("sehir_harita", true, false) != null, "tablette şehir haritası")
+	var hr: SehirHarita = main.tablet.find_child("sehir_harita", true, false)
+	hr.sec("irmak")
+	await kare(3)
+	ol(main.tablet.find_child("sube_al_sahil", true, false) != null, "haritadan mahalle seçilip şube kartı açıldı")
+	ol(await tdugme("hol_kamyon") and int(Holding.h()["kamyon"]) == 1, "kamyon alındı")
+	ol(await tdugme("hol_depo") and int(Holding.h()["depo"]) == 1, "merkez depo alındı")
+	await tkapat()
+	# kral sahnesi
+	for m: String in Holding.MAHALLE:
+		if m != "bizim":
+			Holding.h()["pay"][m] = 90
+	Holding.unvan_kontrol(main, [])
+	ol(Durum.unvan == "Şehrin Perakende Kralı" and bool(Holding.h().get("kral_sahne", false)), "şehir payı %70'i geçince kral unvanı")
 
 
 func market_ekran() -> void:
@@ -1544,4 +1650,34 @@ func market_ekran() -> void:
 	c.make_current()
 	await bekle(.4)
 	await cek("26_market_genel")
+	# Halil Holding ekranları
+	Durum.un_kar = Durum.UN_ESIK[3]
+	Durum.para = 300000000
+	Holding.zincir_kur(main)
+	for sid: String in ["cami", "kampus", "carsi"]:
+		main.sube_al(sid)
+	Holding.sube("cami")["mudur"] = (Holding.sube("cami")["adaylar"] as Array)[0].duplicate()
+	Holding.sube("cami")["yelpaze"] = ["gida", "kahvalti"]
+	var hl: Array = []
+	for g in 7:
+		Holding.gun_sonu(main, hl)
+	main.hal = "gece"
+	main.sahne("kasa")
+	await bekle(.4)
+	await tab("sube")
+	await bekle(.6)
+	await cek("27_holding_harita")
+	var hr: SehirHarita = main.tablet.find_child("sehir_harita", true, false)
+	if hr:
+		hr.sec("yesilova")
+		await bekle(.6)
+		var kay: ScrollContainer = main.tablet._kay
+		kay.scroll_vertical = 900
+		await bekle(.4)
+		await cek("28_holding_sube")
+	await tkapat()
+	var ho: Array = Holding.olay_hazirla(main)
+	main.arayuz.hikaye(ho[0], func() -> void: pass, ho[1])
+	await bekle(2.0)
+	await cek("29_holding_olay")
 	get_tree().quit()
