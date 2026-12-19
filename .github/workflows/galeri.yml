@@ -82,6 +82,27 @@ jobs:
           path: |
             ekranlar/
             logs/
+  apk_hizli:
+    # APK, ekran görüntülerini beklemeden çıktı dalına yazılır (görüntüler yazılımsal çizimde uzun sürer)
+    needs: [apk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: gelen
+      - name: APK'yı çıktı dalına yaz
+        run: |
+          mkdir -p cikti && cd cikti
+          cp ../gelen/build/*.apk . 2>/dev/null || true
+          mkdir -p loglar && cp ../gelen/logs/*.log loglar/ 2>/dev/null || true
+          echo "Kaynak: ${{ github.sha }}  apk: hazır  ekran: bekleniyor" > DURUM.txt
+          git init -q -b galeri-oyunu-cikti
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Kasabanın Galericisi APK (ekran görüntüleri sonra)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" galeri-oyunu-cikti
   cikti:
     needs: [apk, ekran]
     if: always()
