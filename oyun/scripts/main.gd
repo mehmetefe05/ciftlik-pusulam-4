@@ -31,7 +31,7 @@ var bot := false
 func _ready() -> void:
 	var arg := OS.get_cmdline_user_args()
 	var devam := Engine.has_meta("tasindi")
-	if ("selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg) and not devam:
+	if ("selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg or "pc" in arg) and not devam:
 		Durum.yol = "user://test_kayit.json"
 		Durum.sifirla()
 		if "market" in arg:
@@ -42,6 +42,7 @@ func _ready() -> void:
 		rng.seed = 7
 	else:
 		rng.randomize()
+	PC.basla(get_window())
 	dukkan = Dukkan.new()
 	add_child(dukkan)
 	dukkan.kur()
@@ -82,10 +83,10 @@ func _ready() -> void:
 		arayuz.hikaye(Hikaye.MARKET_ACILIS, func() -> void: sabah())
 	else:
 		arayuz.menu_ac()
-	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg:
+	if "selftest" in arg or "ekran" in arg or "kus" in arg or "portre" in arg or "pc" in arg:
 		var t: Node = load("res://scripts/test.gd").new()
 		t.main = self
-		t.mod = "portre" if "portre" in arg else "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
+		t.mod = "pc" if "pc" in arg else "portre" if "portre" in arg else "kus" if "kus" in arg else ("ekran" if "ekran" in arg else "test")
 		if Engine.has_meta("test_devam"):
 			t.mod = "market_" + t.mod
 		add_child(t)
@@ -1221,6 +1222,14 @@ func _birak_hepsi() -> void:
 ## Grafik: 0 pil dostu, 1 dengeli, 2 akıcı
 func grafik() -> void:
 	var g := Durum.grafik
+	if PC.aktif():
+		# PC: tam çözünürlük, 60 FPS, kenar yumuşatma ve daha keskin gölge
+		Engine.max_fps = [30, 60, 60][g]
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+		get_viewport().scaling_3d_scale = 1.0
+		get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
+		RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096][g], true)
+		return
 	Engine.max_fps = [24, 30, 60][g]
 	if OS.has_feature("mobile") or OS.get_environment("MOBIL_DENE") != "":
 		# ısınmayı azaltmak için düşük çözünürlükte çizip büyütür

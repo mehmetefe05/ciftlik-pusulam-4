@@ -25,6 +25,9 @@ Ses="*res://scripts/ses.gd"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode.windows=3
+window/size/window_width_override.windows=1600
+window/size/window_height_override.windows=900
 window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
@@ -39,8 +42,11 @@ pointing/emulate_mouse_from_touch=true
 
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.windows="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
 textures/default_filters/anisotropic_filtering_level=2
+textures/default_filters/anisotropic_filtering_level.windows=4
 lights_and_shadows/directional_shadow/size.mobile=2048
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=2
 anti_aliasing/quality/msaa_3d=0

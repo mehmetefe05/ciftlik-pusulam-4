@@ -1,0 +1,120 @@
+name: Mahalle Bakkalı PC (Windows)
+on:
+  push:
+    branches: [mahalle-bakkali-pc]
+    paths: ['oyun/**', '.github/workflows/mahalle-bakkali-pc.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mahalle-bakkali-pc
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ayarları
+        run: |
+          mkdir -p logs build/pc ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.config/godot ~/.config/ 2>/dev/null || true
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
+      - name: İçe aktar
+        run: |
+          cd oyun
+          timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
+          tail -5 ../logs/import.log
+      - name: Mobil sürüm bozulmadı mı (otomatik test)
+        run: |
+          set -o pipefail
+          cd oyun
+          timeout 900 godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/test.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/test.log
+          grep -q "SELFTEST OK" ../logs/test.log
+      - name: PC testi (sayı tuşları, Esc, ayarlar)
+        run: |
+          set -o pipefail
+          cd oyun
+          PC_DENE=1 timeout 900 godot --headless --resolution 1920x1080 -- pc 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/pc_test.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error" ../logs/pc_test.log
+          grep -q "PC TEST OK" ../logs/pc_test.log
+      - name: Windows sürümünü derle
+        run: |
+          cd oyun
+          godot --headless --export-release "Windows" ../build/pc/MahalleBakkali.exe > ../logs/export_pc.log 2>&1 || true
+          tail -15 ../logs/export_pc.log
+          ls -la ../build/pc
+          test -f ../build/pc/MahalleBakkali.exe
+      - name: Zip
+        run: |
+          apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq zip > /dev/null
+          cd build/pc
+          printf 'Mahalle Bakkali 3D - PC surumu\r\n\r\nMahalleBakkali.exe dosyasina cift tikla.\r\nWindows "bilinmeyen yayinci" uyarisi verirse: Ek bilgi > Yine de calistir.\r\n\r\nFare: her sey fareyle oynanir (tikla, surukle).\r\n1-9 tuslari: soldaki dugmeler (dugmenin kosesindeki numara).\r\nEsc: mola menusu, acik paneli kapatir.\r\nF11 veya Alt+Enter: tam ekran / pencere.\r\n' > OKUBENI.txt
+          zip -q -9 ../MahalleBakkali_PC.zip MahalleBakkali.exe OKUBENI.txt
+          ls -la ..
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows
+          path: |
+            build/MahalleBakkali_PC.zip
+            logs/
+          retention-days: 30
+  ekran:
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yazılımsal ekran kartı
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb xauth libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 libasound2 libpulse0 > /dev/null
+      - name: PC ekran görüntüleri (1920x1080 ve 1366x768)
+        run: |
+          mkdir -p ekranlar/1080 ekranlar/768 logs
+          cd oyun
+          timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
+          EKRAN_KLASOR="$PWD/../ekranlar/1080" PC_DENE=1 timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1920x1080 --audio-driver Dummy -- pc > ../logs/ekran_1080.log 2>&1 || true
+          EKRAN_KLASOR="$PWD/../ekranlar/768" PC_DENE=1 timeout 900 xvfb-run -a -s "-screen 0 1366x768x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1366x768 --audio-driver Dummy -- pc > ../logs/ekran_768.log 2>&1 || true
+          grep -E "EKRAN|ERROR|HATA|PC TEST" ../logs/ekran_1080.log | head -40
+          ls ../ekranlar/*/*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: |
+            ekranlar/
+            logs/
+  cikti:
+    needs: [windows, ekran]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: gelen
+      - name: Çıktıları ayrı dala yaz (yalnızca son sürüm)
+        run: |
+          mkdir -p cikti && cd cikti
+          cp ../gelen/windows/build/MahalleBakkali_PC.zip . 2>/dev/null || true
+          mkdir -p ekran_1080 ekran_768 loglar
+          cp ../gelen/ekranlar/ekranlar/1080/*.png ekran_1080/ 2>/dev/null || true
+          cp ../gelen/ekranlar/ekranlar/768/*.png ekran_768/ 2>/dev/null || true
+          cp ../gelen/windows/logs/*.log loglar/ 2>/dev/null || true
+          cp ../gelen/ekranlar/logs/ekran_*.log loglar/ 2>/dev/null || true
+          echo "Kaynak: ${{ github.sha }}  windows: ${{ needs.windows.result }}  ekran: ${{ needs.ekran.result }}" > DURUM.txt
+          git init -q -b mahalle-bakkali-pc-cikti
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Mahalle Bakkalı PC çıktıları"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" mahalle-bakkali-pc-cikti

@@ -43,6 +43,18 @@ var el_a := Vector3.INF
 var el_b := Vector3.INF
 var _el_t := 0.0
 var _paneller: Array[Control] = []
+var tus := {}                  # PC: sol düğmelerin köşesindeki sayı tuşu etiketi
+var _tus_sira: Array = []      # PC: görünen sol düğmeler, 1. tuştan başlayarak
+var _reyon_sira: Array = []    # PC: reyon seçicideki düğmeler
+
+
+## PC: klavye kısayolları (oyun duraklatılmışken de çalışır)
+class _Tuslar extends Node:
+	var a: Arayuz
+
+	func _unhandled_input(e: InputEvent) -> void:
+		if e is InputEventKey and e.pressed and not e.echo and a.tus_bas(e):
+			get_viewport().set_input_as_handled()
 
 
 static func font(w: int) -> Font:
@@ -86,6 +98,8 @@ static func dugme(t: String, b: int, c: Color, f: Callable, ik: String = "") -> 
 	var d := Button.new()
 	d.text = t
 	d.focus_mode = Control.FOCUS_NONE
+	if PC.aktif():
+		d.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	d.add_theme_font_override("font", font(800))
 	d.add_theme_font_size_override("font_size", b)
 	for k: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -128,6 +142,11 @@ func kur(mn: Node) -> void:
 	kok.add_child(el)
 	get_viewport().size_changed.connect(_kenar)
 	_kenar()
+	if PC.aktif():
+		var t := _Tuslar.new()
+		t.a = self
+		t.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(t)
 
 
 ## Çentik ve yuvarlak köşelerden uzak dur
@@ -262,6 +281,10 @@ func _gezinme() -> void:
 		r.visible = false
 		b.add_child(r)
 		rozet[x[0]] = r
+		var tk := _tus_kutu()
+		tk.visible = PC.aktif()
+		b.add_child(tk)
+		tus[x[0]] = tk
 	kasiyer_b = dugme("", 27, Color("6b4a34"), func() -> void:
 		Durum.kasiyer_acik = not Durum.kasiyer_acik
 		gezinme_yenile(), "kisi")
@@ -326,6 +349,7 @@ func reyon_ac() -> void:
 	if reyon_p and is_instance_valid(reyon_p):
 		reyon_p.queue_free()
 	reyon_p = _karart(.45)
+	_reyon_sira = []
 	var v := _orta(reyon_p, 900)
 	v.add_child(yazi("Reyonlar", 40, KIRMIZI, 900))
 	var g := GridContainer.new()
@@ -344,9 +368,15 @@ func reyon_ac() -> void:
 		b.name = "reyon_" + r
 		b.custom_minimum_size = Vector2(280, 96)
 		g.add_child(b)
-	var k := dugme("Kapat", 28, Color("9b8f84"), func() -> void:
+		_reyon_sira.append(b)
+		if PC.aktif() and _reyon_sira.size() <= 10:
+			var tk := _tus_kutu()
+			(tk.get_child(0) as Label).text = str(_reyon_sira.size() % 10)
+			b.add_child(tk)
+	var k := dugme("Kapat" + ("  (Esc)" if PC.aktif() else ""), 28, Color("9b8f84"), func() -> void:
 		reyon_p.queue_free()
 		reyon_p = null)
+	k.name = "reyon_kapat"
 	k.custom_minimum_size.y = 76
 	v.add_child(k)
 
@@ -374,6 +404,7 @@ func _gez_boyut() -> void:
 	if _gez_g == null:
 		return
 	var bl: Array = _gez_g.get_children().filter(func(b: Control) -> bool: return b.visible)
+	_tus_yaz(bl)
 	var n := maxi(1, bl.size())
 	var ust := 162.0
 	var alan := maxf(200.0, kok.size.y - ust - 16.0)
@@ -936,9 +967,11 @@ func _yeni_sor() -> void:
 		Durum.sifirla()
 		Durum.kaydet()
 		get_tree().reload_current_scene()))
-	v.add_child(dugme("Vazgeç", 34, Color("6b4a34"), func() -> void:
+	var vz := dugme("Vazgeç", 34, Color("6b4a34"), func() -> void:
 		ayar_p.queue_free()
-		ayar_p = null))
+		ayar_p = null)
+	vz.name = "vazgec"
+	v.add_child(vz)
 
 
 func ayar_ac() -> void:
@@ -964,13 +997,15 @@ func ayar_ac() -> void:
 		Ses.ayar())
 	se.name = "ayar_efekt"
 	v.add_child(se)
-	var gad := ["Pil dostu", "Dengeli", "Akıcı (60 FPS)"]
+	var gad := ["Düşük (30 FPS)", "Orta (60 FPS)", "Yüksek (60 FPS, keskin kenar)"] if PC.aktif() else ["Pil dostu", "Dengeli", "Akıcı (60 FPS)"]
 	var gr := dugme("Grafik: %s" % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
 		Durum.grafik = (Durum.grafik + 1) % 3
 		(ayar_p.find_child("ayar_grafik", true, false) as Button).text = "Grafik: %s" % gad[Durum.grafik]
 		main.grafik())
 	gr.name = "ayar_grafik"
 	v.add_child(gr)
+	if PC.aktif():
+		_pc_ayarlar(v)
 	var am := dugme("Ana menüye dön", 30, Color("6b4a34"), func() -> void:
 		get_tree().paused = false
 		Durum.kaydet()
@@ -1081,3 +1116,151 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: b
 	v.add_child(d)
 	v.add_child(sec)
 	yaz.call()
+
+
+# ---------- PC: sayı tuşları, Esc, tam ekran
+## Düğmenin sol üst köşesindeki klavye tuşu görünümlü küçük etiket
+func _tus_kutu() -> PanelContainer:
+	var p := PanelContainer.new()
+	p.name = "tus"
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(1, .97, .9, .93)
+	s.set_corner_radius_all(7)
+	s.border_color = Color("2b1d15")
+	s.set_border_width_all(2)
+	s.border_width_bottom = 4
+	s.content_margin_left = 9
+	s.content_margin_right = 9
+	s.content_margin_top = 1
+	s.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", s)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := yazi("", 22, KOYU, 900)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p.add_child(l)
+	p.position = Vector2(8, 7)
+	return p
+
+
+## Görünen sol düğmelere sırayla 1, 2, 3... numarası ver
+func _tus_yaz(bl: Array) -> void:
+	_tus_sira = bl
+	if not PC.aktif():
+		return
+	for k: String in gez:
+		var tk: PanelContainer = tus[k]
+		var i := bl.find(gez[k])
+		tk.visible = i >= 0 and i < 9
+		(tk.get_child(0) as Label).text = str(i + 1)
+
+
+func tus_bas(e: InputEventKey) -> bool:
+	var k := e.keycode
+	if k == KEY_F11 or (k == KEY_ENTER and e.alt_pressed):
+		PC.tam_ekran_degistir(get_window())
+		_pc_yazilari()
+		return true
+	if e.ctrl_pressed or e.alt_pressed or e.meta_pressed:
+		return false
+	if k == KEY_ESCAPE:
+		return _esc()
+	var n := -1
+	if k >= KEY_1 and k <= KEY_9:
+		n = k - KEY_0
+	elif k >= KEY_KP_1 and k <= KEY_KP_9:
+		n = k - KEY_KP_0
+	elif k == KEY_0 or k == KEY_KP_0:
+		n = 10
+	if n < 0:
+		return false
+	return sayi_tusu(n)
+
+
+## n. sayı tuşu: reyon seçici açıksa n. reyon, değilse soldaki n. düğme
+func sayi_tusu(n: int) -> bool:
+	if reyon_p != null and is_instance_valid(reyon_p):
+		if n <= _reyon_sira.size():
+			var rb: Button = _reyon_sira[n - 1]
+			_tus_parla(rb)
+			rb.pressed.emit()
+			return true
+		return false
+	if (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible) or (ayar_p != null and is_instance_valid(ayar_p)):
+		return false
+	if main.hal in ["menu", "bitti"] or n > 9 or n > _tus_sira.size():
+		return false
+	var b: Button = _tus_sira[n - 1]
+	if main.tablet != null and main.tablet.acik:
+		main.tablet.kapat()
+		if b == gez["tablet"]:
+			# tabletin tuşu açık tableti kapatır
+			return true
+	if b.disabled or not b.is_visible_in_tree():
+		return false
+	_tus_parla(b)
+	b.pressed.emit()
+	return true
+
+
+func _esc() -> bool:
+	if reyon_p != null and is_instance_valid(reyon_p):
+		reyon_p.queue_free()
+		reyon_p = null
+		return true
+	if main.tablet != null and main.tablet.acik:
+		main.tablet.kapat()
+		return true
+	if ayar_p != null and is_instance_valid(ayar_p):
+		for ad: String in ["devam", "vazgec"]:
+			var d := ayar_p.find_child(ad, true, false) as Button
+			if d:
+				d.pressed.emit()
+				return true
+		return false
+	if (son != null and is_instance_valid(son)) or (menu != null and is_instance_valid(menu) and menu.visible):
+		return false
+	if main.hal in ["menu", "bitti"]:
+		return false
+	ayar_ac()
+	return true
+
+
+func _tus_parla(b: Control) -> void:
+	b.pivot_offset = b.size / 2
+	var t := b.create_tween()
+	t.tween_property(b, "scale", Vector2.ONE * .9, .06)
+	t.tween_property(b, "scale", Vector2.ONE, .1)
+
+
+## Mola menüsünde PC'ye özel satır: ekran modu, arayüz boyutu, kısayollar
+func _pc_ayarlar(v: VBoxContainer) -> void:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	v.add_child(h)
+	var te := dugme("", 28, Color("6b4a34"), func() -> void:
+		PC.tam_ekran_degistir(get_window())
+		_pc_yazilari())
+	te.name = "ayar_ekran"
+	te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(te)
+	var ol := dugme("", 28, Color("6b4a34"), func() -> void:
+		PC.olcek_degistir(get_window())
+		_pc_yazilari())
+	ol.name = "ayar_olcek"
+	ol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(ol)
+	var l := yazi("1-9: ekranlar   ·   Esc: mola   ·   F11: tam ekran", 22, GRI, 700)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(l)
+	_pc_yazilari()
+
+
+func _pc_yazilari() -> void:
+	if ayar_p == null or not is_instance_valid(ayar_p):
+		return
+	var te := ayar_p.find_child("ayar_ekran", true, false) as Button
+	if te:
+		te.text = "Ekran: %s" % ("Tam ekran" if PC.tam_ekran else "Pencere")
+	var ol := ayar_p.find_child("ayar_olcek", true, false) as Button
+	if ol:
+		ol.text = "Yazı boyu: %s" % PC.OLCEK_AD[PC.olcek]

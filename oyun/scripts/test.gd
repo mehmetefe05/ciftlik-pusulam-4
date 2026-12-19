@@ -21,6 +21,8 @@ func _ready() -> void:
 		hatalar = int(d.get("hata", 0))
 		if mod == "market_test":
 			await market_test()
+		elif mod == "market_pc":
+			await market_pc()
 		else:
 			await market_ekran()
 	elif mod == "test":
@@ -29,6 +31,8 @@ func _ready() -> void:
 		await kus()
 	elif mod == "portre":
 		await portre()
+	elif mod == "pc":
+		await pc_test()
 	else:
 		await ekranlar()
 
@@ -1823,3 +1827,201 @@ func market_ekran() -> void:
 	await cek("29_holding_olay")
 	get_tree().quit()
 
+
+
+# ---------- PC sürümü: sayı tuşları, köşe numaraları, Esc, ayarlar
+func tus(k: int) -> void:
+	for b in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k as Key
+		e.physical_keycode = k as Key
+		e.pressed = b
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await kare(2)
+
+
+func _pc_ekran() -> bool:
+	return DisplayServer.get_name() != "headless" and OS.get_environment("EKRAN_KLASOR") != ""
+
+
+func _numaralar_dogru(a: Node) -> bool:
+	var sira: Array = a._tus_sira
+	for i in sira.size():
+		var b: Button = sira[i]
+		var tk: Control = b.find_child("tus", false, false)
+		if tk == null or not tk.visible or (tk.get_child(0) as Label).text != str(i + 1):
+			return false
+	return not sira.is_empty()
+
+
+func pc_test() -> void:
+	print("PC TEST başladı")
+	ol(PC.aktif(), "PC modu açık")
+	ol(Durum.grafik == 2, "PC'de grafik varsayılanı Yüksek")
+	if _pc_ekran():
+		await cek("pc_00_menu")
+	await tus(KEY_1)
+	await tus(KEY_ESCAPE)
+	ol(main.hal == "menu" and main.arayuz.ayar_p == null, "ana menüde sayı tuşu ve Esc bir şey yapmaz")
+	await dugme(bul("oyna"))
+	await bekle(.4)
+	for i in 9:
+		if main.arayuz.find_children("hikaye_devam", "Button", true, false).is_empty():
+			break
+		await dugme(bul("hikaye_devam"))
+		await bekle(.15)
+	await bekle(.4)
+	ol(main.hal == "hazirlik", "hikâyeden sonra oyun başladı")
+	ol(get_viewport().msaa_3d == Viewport.MSAA_4X and Engine.max_fps == 60, "PC grafik: 4x kenar yumuşatma, 60 FPS")
+	var a: Node = main.arayuz
+	ol(_numaralar_dogru(a), "sol düğmelerin köşesinde sırayla 1, 2, 3 yazıyor (%d düğme)" % a._tus_sira.size())
+	ol((a.gez["kasa"] as Button).mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND, "düğmelerin üstünde el imleci")
+	await tus(KEY_1)
+	await bekle(.3)
+	ol(main.dukkan.gorunum == "kasa", "1 tuşu kasaya geçiyor")
+	await tus(KEY_2)
+	await bekle(.3)
+	ol(main.dukkan.gorunum == "raf", "2 tuşu raflara geçiyor")
+	await tus(KEY_KP_1)
+	await bekle(.3)
+	ol(main.dukkan.gorunum == "kasa", "sayı tuş takımındaki 1 de kasaya geçiyor")
+	await tus(KEY_3)
+	await bekle(.3)
+	ol(main.dukkan.gorunum == "dolap", "3 tuşu dolaba geçiyor")
+	# fareyle tıklama da aynı işi yapar
+	await dugme(a.gez["raf"])
+	await bekle(.3)
+	ol(main.dukkan.gorunum == "raf", "fareyle Raflar düğmesi")
+	# tablet: kendi numarası açar, aynı tuş kapatır; Esc de kapatır
+	var ti: int = a._tus_sira.find(a.gez["tablet"]) + 1
+	await tus(KEY_0 + ti)
+	await bekle(.3)
+	ol(main.tablet.acik, "%d tuşu tableti açıyor" % ti)
+	if _pc_ekran():
+		await cek("pc_02_tablet")
+	await tus(KEY_0 + ti)
+	await bekle(.2)
+	ol(not main.tablet.acik, "aynı tuş tableti kapatıyor")
+	await tus(KEY_0 + ti)
+	await bekle(.2)
+	await tus(KEY_1)
+	await bekle(.3)
+	ol(not main.tablet.acik and main.dukkan.gorunum == "kasa", "tablet açıkken 1 tuşu tableti kapatıp kasaya geçiyor")
+	await tus(KEY_0 + ti)
+	await bekle(.2)
+	await tus(KEY_ESCAPE)
+	await bekle(.2)
+	ol(not main.tablet.acik, "Esc tableti kapatıyor")
+	# Esc: mola menüsü
+	await tus(KEY_ESCAPE)
+	await bekle(.2)
+	ol(a.ayar_p != null and get_tree().paused, "Esc mola menüsünü açıyor")
+	ol(a.ayar_p.find_child("ayar_ekran", true, false) != null and a.ayar_p.find_child("ayar_olcek", true, false) != null, "molada ekran ve yazı boyu ayarı")
+	var gr := a.ayar_p.find_child("ayar_grafik", true, false) as Button
+	ol(gr.text.begins_with("Grafik: Yüksek"), "grafik ayarı PC adlarıyla: " + gr.text)
+	if _pc_ekran():
+		await cek("pc_03_mola")
+	var once: String = main.dukkan.gorunum
+	await tus(KEY_2)
+	ol(main.dukkan.gorunum == once, "molada sayı tuşu ekran değiştirmiyor")
+	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
+	await kare(3)
+	ol(PC.olcek == 1 and is_equal_approx(get_window().content_scale_factor, 1.15), "yazı boyu Büyük")
+	ol((a.ayar_p.find_child("ayar_olcek", true, false) as Button).text == "Yazı boyu: Büyük", "yazı boyu düğmesi güncellendi")
+	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
+	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
+	await kare(3)
+	ol(PC.olcek == 0 and is_equal_approx(get_window().content_scale_factor, 1.0), "yazı boyu tekrar Normal")
+	var tam := PC.tam_ekran
+	await tus(KEY_F11)
+	ol(PC.tam_ekran != tam and (a.ayar_p.find_child("ayar_ekran", true, false) as Button).text == ("Ekran: Pencere" if tam else "Ekran: Tam ekran"), "F11 tam ekran / pencere değiştiriyor")
+	await tus(KEY_F11)
+	await tus(KEY_ESCAPE)
+	await bekle(.2)
+	ol(a.ayar_p == null and not get_tree().paused, "Esc molayı kapatıp oyuna dönüyor")
+	# yeni ekranlar açılınca numaralar kayar
+	Durum.para = 50000000
+	for k: String in ["genislet", "manav", "dondurucu"]:
+		main.gelistirme_al(k)
+	await kare(3)
+	ol(a._tus_sira.size() >= 7 and _numaralar_dogru(a), "yeni düğmelerle numaralar sırayla (%d düğme)" % a._tus_sira.size())
+	var mi: int = a._tus_sira.find(a.gez["manav"]) + 1
+	await tus(KEY_0 + mi)
+	await bekle(.4)
+	ol(main.dukkan.gorunum == "manav", "%d tuşu manava geçiyor" % mi)
+	var di: int = a._tus_sira.find(a.gez["dondurucu"]) + 1
+	await tus(KEY_0 + di)
+	await bekle(.4)
+	ol(main.dukkan.gorunum == "dondurucu", "%d tuşu dondurucuya geçiyor" % di)
+	if _pc_ekran():
+		_doldur(.8)
+		main.ana_dugme()
+		main._dogum = 9999
+		main.plan = []
+		await _gelsin([[0, ["ekmek", "cay"]], [12, ["biskuvi"]], [10, ["seker"]]])
+		await tus(KEY_1)
+		await _kasa_bekle()
+		await bekle(1.5)
+		await cek("pc_01_kasa")
+		await tus(KEY_2)
+		await bekle(1.0)
+		await cek("pc_04_raflar")
+	Engine.set_meta("test_devam", {"adim": adim, "hata": hatalar})
+	Durum.olay["market"] = Durum.gun
+	Durum.hikaye_bitti = true
+	Durum.esya["saat"] = true
+	main.markete_tasin()
+
+
+func market_pc() -> void:
+	await bekle(.6)
+	await sahne_gec()
+	await bekle(.4)
+	var a: Node = main.arayuz
+	ol(Durum.mekan == "market" and main.hal == "hazirlik", "PC: Halil Market'e taşınıldı")
+	ol(_numaralar_dogru(a) and a._tus_sira.size() == 3, "markette Kasa, Reyonlar, Tablet: 1, 2, 3")
+	await tus(KEY_2)
+	await bekle(.3)
+	ol(a.reyon_p != null, "2 tuşu reyon seçiciyi açıyor")
+	var rs: Array = a._reyon_sira
+	var numarali := 0
+	for b: Button in rs:
+		if b.find_child("tus", false, false) != null:
+			numarali += 1
+	ol(numarali == mini(10, rs.size()), "reyon düğmelerinde numara var (%d / %d)" % [numarali, rs.size()])
+	if _pc_ekran():
+		await cek("pc_05_reyonlar")
+	var hedef: Button = rs[1]
+	var ad := hedef.name.substr(6)
+	await tus(KEY_2)
+	await bekle(.4)
+	ol(a.reyon_p == null and main.dukkan.gorunum == ad, "reyon seçicide 2 tuşu ikinci reyona geçiyor (%s)" % ad)
+	await tus(KEY_2)
+	await bekle(.2)
+	await tus(KEY_ESCAPE)
+	await bekle(.2)
+	ol(a.reyon_p == null and not get_tree().paused, "Esc reyon seçiciyi kapatıyor")
+	await tus(KEY_1)
+	await bekle(.4)
+	ol(main.dukkan.gorunum == "kasa", "markette 1 tuşu kasaya geçiyor")
+	if _pc_ekran():
+		Durum.para = 50000000
+		for u: String in Veri.URUN:
+			main.urun_al(u)
+		_doldur()
+		main.ana_dugme()
+		main._dogum = 9999
+		main.plan = []
+		for k in 8:
+			main.musteri_gelsin({"tip": Veri.TIPLER[3 + k % 14], "liste": [Durum.urunler[(k * 7) % Durum.urunler.size()]], "kart": false, "poset": false, "veresiye": false, "telefon": false})
+			await bekle(.8)
+		await bekle(2.0)
+		await cek("pc_06_market_kasa")
+		main.sahne("a1")
+		await bekle(1.0)
+		await cek("pc_07_market_koridor")
+	print("PC TEST bitti: %d adım, %d hata" % [adim, hatalar])
+	if hatalar == 0:
+		print("PC TEST OK")
+	get_tree().quit(1 if hatalar > 0 else 0)
