@@ -18,7 +18,8 @@ const ARACLAR := [
 	["oudi", Color(0.15, 0.2, 0.35), 0.0, 0.0],
 	["suv", Color(0.45, 0.47, 0.5), 0.0, 0.0],
 	["rober", Color(0.12, 0.2, 0.15), 0.0, 0.0],
-	["porshe", Color(0.9, 0.75, 0.1), 0.0, 0.0]
+	["porshe", Color(0.9, 0.75, 0.1), 0.0, 0.0],
+]
 
 
 func _ready() -> void:
