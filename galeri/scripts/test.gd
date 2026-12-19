@@ -114,6 +114,8 @@ func _gorusmeyi_yurut(onek: String, ekran: bool) -> Array:
 					ui.cevapla("kabul")
 			"odeme":
 				var tutar: int = ui.get_meta("odeme_tutar")
+				while ui.masadaki + 10000 <= tutar and tutar >= 10000:
+					ui.para_koy(10000)
 				while ui.masadaki + 1000 <= tutar:
 					ui.para_koy(1000)
 				while ui.masadaki + 100 <= tutar:
@@ -328,6 +330,27 @@ func _selftest() -> void:
 	await _dokun(oyun.hud.gorunum_dugmeleri[0])
 	_kontrol(oyun.gorunum_i == 0, "dokunmatik ekranda 'Saha' düğmesi çalıştı")
 	await _ticaret_testi(false)
+	# büyük tutar: 10.000'lik paket makinede sayılır, kâğıdın üstüne konan para kâğıdın altına girmez
+	var pm := oyun.galeri_is.para_masa
+	pm.sayma_kur([{"tur": "paket", "deger": 100}, {"tur": "deste", "deger": 100}, {"tur": "tek", "deger": 100}])
+	await _bekle(0.5)
+	pm.hepsini_besle()
+	var bk := 0.0
+	while not pm.bitti_mi() and bk < 20.0:
+		await _bekle(0.1)
+		bk += 0.1
+	_kontrol(pm.toplam == 11100, "paket, deste ve tek banknot sayıldı (₺ %d)" % pm.toplam)
+	_kontrol(pm.zemin(pm.masa + Vector3(-0.05, 0, 0.02)) > pm.masa.y, "kâğıdın üstü masadan yüksek")
+	pm.temizle()
+	pm.odeme_kur()
+	for k in 7:
+		pm.ekle(1000)
+	await _bekle(0.6)
+	var en_yuksek := 0.0
+	for o: Dictionary in pm.ogeler:
+		en_yuksek = maxf(en_yuksek, (o["n"] as Node3D).global_position.y - pm.masa.y)
+	_kontrol(en_yuksek < 0.05, "ödemede para masaya oturdu, havada değil (en yüksek %.3f m)" % en_yuksek)
+	pm.temizle()
 	oyun.arabaya_bin()
 	await _bekle(1.2)
 	_kontrol(oyun.mod == "surus" and oyun.kamera.current, "arabaya binildi")

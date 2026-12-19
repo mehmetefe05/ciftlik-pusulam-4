@@ -11,6 +11,24 @@ signal sayac_degisti(toplam: int, bitti: bool)
 
 const NOT_BOY := Vector3(0.152, 0.0016, 0.07)
 const DESTE_KALIN := 0.017
+const PAKET_KALIN := 0.05       # 10 deste bantlı paket (10.000)
+
+
+## Bir para öğesindeki banknot sayısı: tek 1, deste 10, paket 100.
+static func adet(tur: String) -> int:
+	return 100 if tur == "paket" else (10 if tur == "deste" else 1)
+
+
+static func kalinlik(tur: String) -> float:
+	return PAKET_KALIN if tur == "paket" else (DESTE_KALIN if tur == "deste" else NOT_BOY.y)
+
+
+## Masanın üstündeki kâğıt destesi (sözleşmeler): üstüne konan para kâğıdın üstünde durur, altına girmez.
+func zemin(p: Vector3) -> float:
+	var d := p - masa
+	if d.x > -0.2 and d.x < 0.1 and d.z > -0.17 and d.z < 0.21:
+		return masa.y + 0.012
+	return masa.y
 
 var kamera: Camera3D
 var masa := Vector3.ZERO        # masa üstünün ortası (dünya), y = tabla yüzeyi
@@ -21,7 +39,7 @@ const HAZNE_EGIM := 0.45        # besleme haznesinin eğimi (arka yüksek)
 const ALMA_MESAFE := 0.21       # para bu kadar yaklaşınca makine kendisi alır
 var cikis := Vector3.ZERO       # sayılan paraların biriktiği tepsi
 var kasa_yeri := Vector3.ZERO   # kasanın üstü (ödemede para buradan gelir)
-var ogeler: Array = []          # {"n": Node3D, "deger": 100, "tur": "deste"/"tek", "sahte": bool, "durum": "masa"/"makine"/"sayildi"/"red"}
+var ogeler: Array = []          # {"n": Node3D, "deger": 100, "tur": "paket"/"deste"/"tek", "sahte": bool, "durum": "masa"/"makine"/"sayildi"/"red"}
 var toplam := 0                 # makinenin saydığı
 var masadaki := 0               # ödemede masaya konan
 var _surukle := -1
@@ -115,10 +133,10 @@ func _makine_ustu() -> void:
 
 func _para_yap(tur: String, sahte := false) -> Node3D:
 	var n := Node3D.new()
-	var kat := DESTE_KALIN if tur == "deste" else NOT_BOY.y
+	var kat := kalinlik(tur)
 	var g := MeshInstance3D.new()
 	var bm := _not_mesh
-	if tur == "deste":
+	if tur != "tek":
 		bm = BoxMesh.new()
 		bm.size = Vector3(NOT_BOY.x, kat, NOT_BOY.z)
 	g.mesh = bm
@@ -138,6 +156,23 @@ func _para_yap(tur: String, sahte := false) -> Node3D:
 		b.material_override = _bant_mat
 		b.position.y = kat * 0.5
 		n.add_child(b)
+	elif tur == "paket":
+		# büyük paket: iki bant çapraz, kenarda deste çizgileri görünsün diye iki sıra
+		for x in [-0.04, 0.04]:
+			var b := MeshInstance3D.new()
+			var bb := BoxMesh.new()
+			bb.size = Vector3(0.022, kat + 0.002, NOT_BOY.z + 0.002)
+			b.mesh = bb
+			b.material_override = _bant_mat
+			b.position = Vector3(x, kat * 0.5, 0)
+			n.add_child(b)
+		var b2 := MeshInstance3D.new()
+		var bb2 := BoxMesh.new()
+		bb2.size = Vector3(NOT_BOY.x + 0.002, kat + 0.002, 0.016)
+		b2.mesh = bb2
+		b2.material_override = _bant_mat
+		b2.position = Vector3(0, kat * 0.5, 0)
+		n.add_child(b2)
 	if sahte:
 		# sahte banknot: rengi biraz soluk (dikkatli bakan anlar)
 		var m := _ust_mat.duplicate() as StandardMaterial3D
@@ -177,28 +212,32 @@ func odeme_kur() -> void:
 
 
 func ekle(deger: int) -> void:
-	var tur := "deste" if deger == 1000 else "tek"
+	var tur := "paket" if deger == 10000 else ("deste" if deger == 1000 else "tek")
 	var n := _para_yap(tur)
 	var k := ogeler.size()
-	# masanın önünde (müşteri tarafı) desteler yan yana, tekler üstüne
-	var hedef := masa + Vector3(0.05 + float(k % 4) * 0.035, 0.0, -0.1 + float(k % 3) * 0.02)
-	hedef.y = masa.y + _yigin_yuksekligi(hedef)
+	# satıcının önüne (müşteri tarafı, kâğıtların sağında) yan yana iki sıra; aynı yere düşen üst üste biner
+	var hedef := masa + Vector3(0.22 + float(k % 3) * 0.17, 0.0, -0.3 + float((k / 3) % 2) * 0.1)
+	hedef.y = zemin(hedef) + _yigin_yuksekligi(hedef)
 	n.global_position = kasa_yeri + Vector3(0, 0.1, 0)
-	n.rotation.y = randf_range(-0.25, 0.25)
+	n.rotation.y = randf_range(-0.12, 0.12)
 	var tw := create_tween()
 	tw.tween_property(n, "global_position", hedef + Vector3(0, 0.08, 0), 0.18)
 	tw.tween_property(n, "global_position", hedef, 0.08)
-	ogeler.append({"n": n, "deger": 100, "tur": tur, "sahte": false, "durum": "masa"})
+	ogeler.append({"n": n, "deger": 100, "tur": tur, "sahte": false, "durum": "masa", "ust": hedef.y + kalinlik(tur) - masa.y,
+		"yer": hedef})
 	masadaki += deger
-	Ses.cal("para_deste" if tur == "deste" else "para_kagit", -6.0, randf_range(0.9, 1.1))
+	Ses.cal("para_deste" if tur != "tek" else "para_kagit", -6.0, randf_range(0.9, 1.1))
 
 
+## p noktasındaki para yığınının masadan yüksekliği (havadaki paraya göre değil, varacağı yere göre).
 func _yigin_yuksekligi(p: Vector3) -> float:
 	var h := 0.0
 	for o: Dictionary in ogeler:
-		var n: Node3D = o["n"]
-		if o["durum"] == "masa" and Vector2(n.global_position.x - p.x, n.global_position.z - p.z).length() < 0.09:
-			h = maxf(h, n.global_position.y - masa.y + (DESTE_KALIN if o["tur"] == "deste" else NOT_BOY.y))
+		if o["durum"] != "masa" or not o.has("yer"):
+			continue
+		var y: Vector3 = o["yer"]
+		if Vector2(y.x - p.x, y.z - p.z).length() < 0.09:
+			h = maxf(h, float(o["ust"]) - (zemin(p) - masa.y))
 	return h
 
 
@@ -231,16 +270,19 @@ func sayma_kur(liste: Array) -> void:
 	for o: Dictionary in liste:
 		var tur: String = o["tur"]
 		var n := _para_yap(tur, o.get("sahte", false))
-		# masanın müşteri tarafına dağınık yerleşim
-		var sut := i % 5
-		var sat := i / 5
-		var p := masa + Vector3(-0.22 + sut * 0.12 + randf_range(-0.015, 0.015), 0, -0.24 + sat * 0.09 + randf_range(-0.01, 0.01))
+		# masanın müşteri tarafına, kâğıtlardan ve makineden uzak, 6x3 yuvaya dağınık yerleşim;
+		# yuva dolarsa aynı yuvaya üst üste konur
+		var yuva := i % 18
+		var p := masa + Vector3(-0.25 + (yuva % 6) * 0.17 + randf_range(-0.012, 0.012), 0,
+			-0.41 + (yuva / 6) * 0.1 + randf_range(-0.008, 0.008))
+		p.y = zemin(p) + _yigin_yuksekligi(p)
 		n.global_position = p + Vector3(0, 0.3, -0.3)
-		n.rotation.y = randf_range(-0.35, 0.35)
+		n.rotation.y = randf_range(-0.3, 0.3)
 		var tw := create_tween()
 		tw.tween_interval(0.04 * i)
 		tw.tween_property(n, "global_position", p, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		ogeler.append({"n": n, "deger": int(o["deger"]), "tur": tur, "sahte": o.get("sahte", false), "durum": "masa"})
+		ogeler.append({"n": n, "deger": int(o["deger"]), "tur": tur, "sahte": o.get("sahte", false), "durum": "masa",
+			"yer": p, "ust": p.y - masa.y + kalinlik(tur)})
 		i += 1
 	Ses.cal("para_kagit", -4.0)
 	sayac_degisti.emit(0, false)
@@ -266,7 +308,7 @@ func makineye_at(i: int) -> void:
 	o["durum"] = "makine"
 	_sayiyor += 1
 	var n: Node3D = o["n"]
-	var kat := DESTE_KALIN if o["tur"] == "deste" else NOT_BOY.y
+	var kat := kalinlik(o["tur"])
 	# hazne eğik: üst üste binen paralar eğim boyunca hafif yükselir
 	var yer := makine + Vector3(0, _hazne_h * cos(HAZNE_EGIM), _hazne_h * sin(HAZNE_EGIM)) + Vector3(0, -0.006, 0)
 	_hazne_h += kat
@@ -289,8 +331,9 @@ func _siradaki() -> void:
 	_mesgul = true
 	var o: Dictionary = _kuyruk.pop_front()
 	var n: Node3D = o["n"]
-	var adet := 10 if o["tur"] == "deste" else 1
-	var sure := 0.1 + adet * 0.06
+	var adet := ParaMasa.adet(o["tur"])
+	# gerçek makineler saniyede 15-20 banknot sayar; büyük pakette hızlanır ki oyuncu beklemesin
+	var sure := 0.1 + minf(adet, 10) * 0.06 + maxf(0.0, adet - 10) * 0.012
 	Ses.cal("makine_tr", -3.0, randf_range(0.97, 1.05))
 	var tw := create_tween()
 	if o["sahte"]:
@@ -309,9 +352,11 @@ func _siradaki() -> void:
 func _sayim_adimi(k: float, o: Dictionary, adet: int, dusen: Array) -> void:
 	_say_adim(o, k, adet)
 	var n: Node3D = o["n"]
-	if o["tur"] == "deste":
+	if o["tur"] != "tek":
 		n.scale = Vector3(1, maxf(0.02, 1.0 - k), 1)
-	var kac := mini(adet, int(k * adet + 0.999))
+	# tepside en çok 20 banknot görünür (büyük pakette her 5 banknottan biri düşer)
+	var gorunen := mini(adet, 20)
+	var kac := mini(gorunen, int(k * gorunen + 0.999))
 	while dusen[0] < kac:
 		_tepsiye_dus(dusen[0])
 		dusen[0] += 1
@@ -377,10 +422,10 @@ func _sayildi(o: Dictionary) -> void:
 			_lcd.text = Hud.binlik(toplam))
 	else:
 		o["durum"] = "sayildi"
-		toplam += int(o["deger"]) * (10 if o["tur"] == "deste" else 1)
+		toplam += int(o["deger"]) * ParaMasa.adet(o["tur"])
 		_lcd.text = Hud.binlik(toplam)
 		# sayılan para tepsiden alınıp yandaki yığına düzgünce dizilir (desteler bantlı)
-		var kat := DESTE_KALIN if o["tur"] == "deste" else NOT_BOY.y
+		var kat := kalinlik(o["tur"])
 		n.scale = Vector3.ONE
 		n.rotation = Vector3.ZERO
 		n.global_position = tepsi + Vector3(0, 0.002, 0)
@@ -395,7 +440,7 @@ func _sayildi(o: Dictionary) -> void:
 			_tepsi_bosalt(bunlar))
 		tw.tween_property(n, "global_position", hedef + Vector3(0, 0.05, 0), 0.14)
 		tw.tween_property(n, "global_position", hedef, 0.07)
-		tw.tween_callback(func() -> void: Ses.cal("para_deste" if o["tur"] == "deste" else "para_kagit", -10.0))
+		tw.tween_callback(func() -> void: Ses.cal("para_deste" if o["tur"] != "tek" else "para_kagit", -10.0))
 	sayac_degisti.emit(toplam, bitti_mi())
 
 
@@ -462,8 +507,11 @@ func _unhandled_input(e: InputEvent) -> void:
 			makineye_at(i)
 		else:
 			var p := n.global_position
-			p.y = masa.y
+			ogeler[i].erase("yer")
+			p.y = zemin(p) + _yigin_yuksekligi(p)
 			n.global_position = p
+			ogeler[i]["yer"] = p
+			ogeler[i]["ust"] = p.y - masa.y + kalinlik(ogeler[i]["tur"])
 			Ses.cal("para_kagit", -10.0)
 		get_viewport().set_input_as_handled()
 

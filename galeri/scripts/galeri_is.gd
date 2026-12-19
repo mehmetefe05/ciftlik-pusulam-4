@@ -628,7 +628,7 @@ func alici_gorusmesi(zorla: Dictionary = {}) -> void:
 	var gelen := 0
 	var gercek_gelen := 0
 	for o: Dictionary in ogeler:
-		var t: int = int(o["deger"]) * (10 if o["tur"] == "deste" else 1)
+		var t: int = int(o["deger"]) * ParaMasa.adet(o["tur"])
 		if not o.get("sahte", false):
 			gercek_gelen += t
 	_paraya_bak()
@@ -699,6 +699,11 @@ func _odeme_ogeleri(tutar: int, tip: Dictionary) -> Array:
 	var ogeler := []
 	var kalan := tutar
 	var tek_tercih: bool = tip.get("bozuk", false)
+	# büyük tutarlarda 10.000'lik bantlı paketler gelir (onlarca desteyi tek tek sürüklemek yorar)
+	if tutar >= 20000:
+		while kalan >= 10000:
+			ogeler.append({"tur": "paket", "deger": 100})
+			kalan -= 10000
 	while kalan >= 1000:
 		ogeler.append({"tur": "deste", "deger": 100})
 		kalan -= 1000

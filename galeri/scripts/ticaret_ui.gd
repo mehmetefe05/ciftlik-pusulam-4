@@ -299,7 +299,10 @@ func odeme(tutar: int, kasadaki: int, kime: String) -> bool:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	alt_kutu.add_child(h)
-	for d in [[1000, "+ 1.000'lik deste"], [100, "+ 100'lük"]]:
+	var secenek := [[1000, "+ 1.000'lik deste"], [100, "+ 100'lük"]]
+	if tutar >= 10000:
+		secenek.push_front([10000, "+ 10.000'lik paket"])
+	for d in secenek:
 		var b := Arayuz.dugme(d[1], 28)
 		b.custom_minimum_size = Vector2(0, 84)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -357,7 +360,7 @@ func _odeme_yaz(tutar: int) -> void:
 
 
 # ------------------------------------------------------------------ para sayma makinesi (3B)
-## ogeler: [{"tur": "deste"/"tek", "deger": int, "sahte": bool}] — her birini sürükleyip makineye koy.
+## ogeler: [{"tur": "paket"/"deste"/"tek", "deger": int, "sahte": bool}] — her birini sürükleyip makineye koy.
 ## Dönüş: "tamam" ya da "eksik"
 func say(ogeler: Array, anlasilan: int, kimden: String) -> String:
 	_temizle(alt_kutu)
