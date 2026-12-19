@@ -35,7 +35,7 @@ func _ready() -> void:
 
 	arac = AracSurus.new()
 	add_child(arac)
-	arac.kur(kasaba, "pikap", Color(0.56, 0.66, 0.6), 0.45, 0.2)
+	arac.kur(kasaba, "pikap", Color(0.56, 0.66, 0.6), 0.15, 0.05)
 	arac.konumla(Vector3(-150, 0, -2.5), PI / 2)
 	arac.carpti.connect(_carpti)
 

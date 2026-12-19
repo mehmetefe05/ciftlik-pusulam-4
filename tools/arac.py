@@ -232,7 +232,7 @@ def silindir(ad, r, uzunluk, seg, malzeme):
 
 
 # ---------------------------------------------------------------- teker
-def teker(ad, R, gen, seg, jant_orani=0.62, kol=5, sol=True, sade=False):
+def teker(ad, R, gen, seg, jant_orani=0.62, kol=5, sol=True, sade=False, celik=False):
     """X ekseni boyunca duran teker. sol=True ise jant yüzü -X yönüne bakar."""
     j = R * jant_orani
     w = gen / 2
@@ -263,6 +263,13 @@ def teker(ad, R, gen, seg, jant_orani=0.62, kol=5, sol=True, sade=False):
             return "jant"
         # dış yüzde kollar: açık segmentler kol, koyular boşluk
         dis = (profil[k][1] < 0) if sol else (profil[k][1] > 0)
+        if celik and dis and k < nk // 2 + 1:
+            # çelik jant: gümüş göbek kapağı, delik halkası, boyalı jant
+            if rm <= j * 0.45:
+                return "krom"
+            if j * 0.5 < rm < j * 0.82:
+                return "jant_koyu" if (s % 5) in (0, 1) else "jant"
+            return "jant"
         if dis and k < nk // 2 + 1 and rm > j * 0.27 and rm < j * 0.97:
             per = seg // kol
             return "jant" if (s % per) < max(1, per // 3 + 1) else "jant_koyu"
@@ -454,9 +461,8 @@ def tarif_pikap(L=4.9, W=1.76, H=1.62, kaput=1.3, cam=0.42, kabin=1.0, kasa=1.75
 # araç tanımları --------------------------------------------------------------
 ARACLAR = {
     # oyuncunun eski pikabı (köşeli, eski tarz)
-    "pikap": dict(tip="pikap", L=4.85, W=1.74, H=1.68, kaput=1.42, cam=0.4, kasa=1.8, yer=0.26,
-                  R=0.37, teker_gen=0.23, on_aks=0.92, arka_aks=0.98, sertlik=0.85, bolum=2,
-                  far="yuvarlak", izgara="krom_cubuk", tampon="krom"),
+    "pikap": dict(tip="pikap", L=4.95, W=1.72, H=1.66, kaput=1.5, cam=0.62, kasa=1.95, yer=0.3,
+                  R=0.36, teker_gen=0.22, on_aks=0.92, arka_aks=1.02, sertlik=0.3),
     "klio": dict(tip="hatchback", L=4.05, W=1.73, H=1.47, kaput=1.0, cam=0.8, arka_cam=0.38, yer=0.16,
                  R=0.31, teker_gen=0.2, on_aks=0.82, arka_aks=0.66, sertlik=0.35, bolum=2,
                  far="ince", izgara="petek", tampon="govde"),
@@ -530,6 +536,8 @@ def yan_parca(ad, yz, y, z, taraf, boyut, malzeme, cikinti=0.0, bevel=0.005):
 
 # ---------------------------------------------------------------- araç kurulumu
 def arac_kur(ad, s):
+    if s["tip"] == "pikap":
+        return pikap_kur(ad, s)
     temizle()
     K = tarif(s)
     L, W = s["L"], s["W"]
@@ -773,6 +781,256 @@ def arac_kur(ad, s):
     ucgen = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in son}
     print(ad, "üçgen:", ucgen)
 
+    os.makedirs(CIKTI, exist_ok=True)
+    yol = os.path.join(CIKTI, f"arac_{ad}.glb")
+    for o in bpy.data.objects:
+        o.select_set(False)
+    kok.select_set(True)
+    for o in son:
+        o.select_set(True)
+        o.hide_set(False)
+    bpy.ops.export_scene.gltf(filepath=yol, export_format="GLB", use_selection=True, export_apply=True, export_yup=True,
+                              export_materials="EXPORT", export_normals=True, export_texcoords=True,
+                              export_animations=False, export_extras=False)
+    return yol
+
+# ---------------------------------------------------------------- pikap (ayrı kurulum)
+def kemer(ad, R, y, z, x_ic, x_dis, kalin, malzeme, seg=16, bas=0.0, son=math.pi):
+    """Çamurluk dodik (kavisli plastik kemer): Y-Z düzleminde yarım halka, X yönünde kalınlıklı."""
+    bm = bmesh.new()
+    halkalar = []
+    for i in range(seg + 1):
+        t = bas + (son - bas) * i / seg
+        cy, cz = math.cos(t), math.sin(t)
+        pts = [(x_ic, y + cy * R, z + cz * R), (x_dis, y + cy * R, z + cz * R),
+               (x_dis, y + cy * (R + kalin), z + cz * (R + kalin)), (x_ic, y + cy * (R + kalin), z + cz * (R + kalin))]
+        halkalar.append([bm.verts.new(p) for p in pts])
+    for i in range(seg):
+        a, b = halkalar[i], halkalar[i + 1]
+        for j in range(4):
+            j2 = (j + 1) % 4
+            bm.faces.new([a[j], b[j], b[j2], a[j2]])
+    bm.faces.new(list(reversed(halkalar[0])))
+    bm.faces.new(halkalar[-1])
+    bm.normal_update()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = obj_yap(ad, bm)
+    i = slot(o, malzeme)
+    for p in o.data.polygons:
+        p.material_index = i
+    return o
+
+
+def yuvarlak_kutu(ad, merkez, boyut, malzeme, yaricap=0.03, seg=3):
+    o = kutu(ad, merkez, boyut, malzeme)
+    bv = o.modifiers.new("bv", "BEVEL")
+    bv.width = yaricap
+    bv.segments = seg
+    bv.limit_method = "NONE"
+    e = degerlendir(o)
+    sil(o)
+    e.name = ad
+    return e
+
+
+def tarif_pikap2(L, W, H, kaput, cam, kasa, yer):
+    """Gerçekçi oranlı tek kabin pikap: yalnız kabin + kaput kafesi (kasa ayrı kurulur)."""
+    zb = yer
+    kb = L - kasa - 0.07   # kabin arka duvarı (önden)
+    cw = kaput             # ön cam tabanı
+    rf = cw + cam          # tavan başı
+    zk = 1.06              # kaput/kemer yüksekliği
+    return onden(L, W, [
+        # burun: yuvarlatılmış köşeler, öne hafif eğimli kaput
+        (0.0, zb + 0.2, zb + 0.3, zk - 0.22, zk - 0.17, 0.86, 0.88, 0.8, dict(w5=0.62, r=0.04)),
+        (0.05, zb + 0.08, zb + 0.22, zk - 0.12, zk - 0.08, 0.96, 0.97, 0.9, dict(w5=0.62, r=0.05)),
+        (0.25, zb + 0.06, zb + 0.18, zk - 0.07, zk - 0.03, 0.995, 1.0, 0.93, dict(w5=0.62, r=0.06)),
+        (0.8, zb + 0.06, zb + 0.18, zk - 0.03, zk + 0.0, 1.0, 1.0, 0.93, dict(w5=0.62, r=0.06)),
+        (cw - 0.05, zb + 0.06, zb + 0.18, zk, zk + 0.03, 1.0, 1.0, 0.92, dict(w5=0.62, r=0.05)),
+        # ön cam (eğimli)
+        (cw + cam * 0.5, zb + 0.06, zb + 0.18, zk + 0.01, (zk + H) / 2 + 0.02, 1.0, 1.0, 0.86, dict(w5=0.84, r=0.06, ust="cam", yan="cam")),
+        (rf, zb + 0.06, zb + 0.18, zk + 0.02, H - 0.03, 1.0, 1.0, 0.8, dict(w5=0.84, r=0.09, ust="cam", yan="cam")),
+        # tavan (hafif bombeli, yuvarlak kenarlı)
+        ((rf + kb) / 2, zb + 0.06, zb + 0.18, zk + 0.03, H, 1.0, 1.0, 0.8, dict(w5=0.62, r=0.09, yan="cam", tepe=0.015)),
+        (kb - 0.1, zb + 0.06, zb + 0.18, zk + 0.03, H - 0.01, 1.0, 1.0, 0.8, dict(w5=0.62, r=0.09, yan="cam")),
+        (kb - 0.02, zb + 0.06, zb + 0.18, zk + 0.03, H - 0.06, 1.0, 1.0, 0.82, dict(w5=0.62, r=0.08)),
+        (kb, zb + 0.1, zb + 0.22, zk - 0.02, H - 0.12, 0.98, 0.98, 0.84, dict(w5=0.62, r=0.07)),
+    ])
+
+
+def pikap_kur(ad, s):
+    temizle()
+    L, W, H, R = s["L"], s["W"], s["H"], s["R"]
+    w = W / 2
+    y_on = L / 2 - s["on_aks"]
+    y_arka = -L / 2 + s["arka_aks"]
+    zaks = R
+    K = tarif_pikap2(L, W, H, s["kaput"], s["cam"], s["kasa"], s["yer"])
+    kafes = govde_kafes(ad + "_kafes", K, sertlik=s.get("sertlik", 0.3))
+    ss = kafes.modifiers.new("ss", "SUBSURF")
+    ss.levels = 2
+    kes = silindir(ad + "_kes", R * 1.2, W + 0.6, 40, "siyah")
+    kes.location = (0, y_on, zaks + 0.04)
+    b = kafes.modifiers.new("cam", "BOOLEAN")
+    b.operation = "DIFFERENCE"
+    b.object = kes
+    b.solver = "EXACT"
+    b.material_mode = "TRANSFER"
+    kes.hide_set(True)
+    kabin0 = degerlendir(kafes)
+    ss.levels = 1
+    kabin1 = degerlendir(kafes)
+    ss.levels = 0
+    kabin2 = degerlendir(kafes)
+    sil(kafes)
+
+    # ---- kasa: yuvarlatılmış kutu kabuk, iç boşluk ve çamurluk açıklığı
+    kasa_L = s["kasa"]
+    ky0 = -L / 2
+    zkb, zku = s["yer"] + 0.24, 1.02
+    kasa = yuvarlak_kutu(ad + "_kasa", (0, ky0 + kasa_L / 2, (zkb + zku) / 2), (W, kasa_L, zku - zkb), "boya", 0.05, 3)
+    ic = kutu(ad + "_kasaic", (0, ky0 + kasa_L / 2, zku), (W - 0.12, kasa_L - 0.12, (zku - 0.68) * 2), "kasa_ic")
+    kes2 = silindir(ad + "_kes2", R * 1.2, W + 0.6, 40, "siyah")
+    kes2.location = (0, y_arka, zaks + 0.04)
+    for nesne, nm in ((ic, "ic"), (kes2, "ar")):
+        bb = kasa.modifiers.new(nm, "BOOLEAN")
+        bb.operation = "DIFFERENCE"
+        bb.object = nesne
+        bb.solver = "EXACT"
+        bb.material_mode = "TRANSFER"
+        nesne.hide_set(True)
+    kasa_e = degerlendir(kasa)
+    for o in (kasa, ic, kes2, kes):
+        sil(o)
+
+    yz_tmp = birlestir([kabin0, kasa_e], "yz_tmp")
+    yz = Yuzey(yz_tmp)
+    detay, detay0 = [], []
+
+    def ekle(o, yakin=False):
+        if o:
+            (detay0 if yakin else detay).append(o)
+
+    zk = 1.06
+    # --- ön: yatay çubuklu krom çerçeveli ızgara, kare çerçeveli yuvarlak farlar
+    zf = zk - 0.3
+    ekle(yuzey_parca(ad + "_izgc", yz, 0, zf, 1, (w * 1.05, 0.05, 0.26), "krom", gom=0.004, bevel=0.03))
+    ekle(yuzey_parca(ad + "_izg", yz, 0, zf, 1, (w * 0.97, 0.06, 0.2), "izgara", gom=0.012, bevel=0.01))
+    for i in range(4):
+        ekle(yuzey_parca(ad + "_izgb", yz, 0, zf - 0.075 + i * 0.05, 1, (w * 0.97, 0.07, 0.012), "krom", gom=0.022, bevel=0.004), True)
+    for i in range(5):
+        ekle(yuzey_parca(ad + "_izgd", yz, -w * 0.4 + i * w * 0.2, zf, 1, (0.012, 0.068, 0.2), "siyah", gom=0.018, bevel=0.0), True)
+    ekle(yuzey_parca(ad + "_amb", yz, 0, zf, 1, (0.16, 0.07, 0.07), "amblem", gom=0.03, bevel=0.025), True)
+    for t in (-1, 1):
+        xf = t * w * 0.74
+        ekle(yuzey_parca(ad + "_farc", yz, xf, zf, 1, (0.29, 0.05, 0.26), "krom", gom=0.004, bevel=0.035))
+        ekle(yuzey_parca(ad + "_far", yz, xf, zf, 1, (0.21, 0.07, 0.21), "far", bicim="disk", gom=0.014))
+        ekle(yuzey_parca(ad + "_fari", yz, xf, zf, 1, (0.08, 0.072, 0.08), "far_ic", bicim="disk", gom=0.017), True)
+        ekle(yuzey_parca(ad + "_sin", yz, t * w * 0.74, zf - 0.21, 1, (0.2, 0.05, 0.06), "sinyal", bevel=0.015, yaw=0.6))
+    # ön tampon (krom, yuvarlak kenarlı) ve plaka
+    ekle(yuvarlak_kutu(ad + "_tmp", (0, L / 2 + 0.04, s["yer"] + 0.24), (W * 1.0, 0.16, 0.17), "krom", 0.05, 3))
+    ekle(yuvarlak_kutu(ad + "_tmpa", (0, L / 2 + 0.0, s["yer"] + 0.1), (W * 0.8, 0.12, 0.08), "siyah", 0.02, 2))
+    ekle(kutu(ad + "_plk", (0, L / 2 + 0.125, s["yer"] + 0.24), (0.5, 0.01, 0.11), "plaka"))
+    ekle(kutu(ad + "_plkm", (-0.22, L / 2 + 0.13, s["yer"] + 0.24), (0.05, 0.01, 0.105), "plaka_mavi"), True)
+    # --- yanlar: ayna, kol, kapı çizgisi, yan sinyal, dodikler, çamurluk paçalıkları
+    i_cam = max(i for i, k in enumerate(K) if k.get("ust") == "cam")
+    k_cam = K[i_cam]
+    kb_y = L / 2 - (L - s["kasa"] - 0.07)
+    kapi_on = y_on - R * 1.5
+    kapi_arka = kb_y + 0.12
+    for t in (-1, 1):
+        # ayna: kol + gövde
+        ekle(yan_parca(ad + "_aykol", yz, k_cam["y"] - 0.16, zk + 0.08, t, (0.16, 0.05, 0.04), "siyah", cikinti=0.0, bevel=0.01))
+        ekle(yuvarlak_kutu(ad + "_ayna", (t * (w + 0.2), k_cam["y"] - 0.16, zk + 0.2), (0.07, 0.16, 0.22), "siyah", 0.025, 2))
+        ekle(kutu(ad + "_aynac", (t * (w + 0.2), k_cam["y"] - 0.245, zk + 0.2), (0.05, 0.01, 0.18), "siyah_parlak"), True)
+        # kapı kolu, kapı çizgileri
+        ekle(yan_parca(ad + "_kol", yz, kapi_arka + 0.16, zk - 0.1, t, (0.02, 0.18, 0.04), "krom", bevel=0.008), True)
+        for yk in (kapi_on, kapi_arka):
+            for zz in (s["yer"] + 0.36, (s["yer"] + 0.36 + zk) / 2, zk - 0.06):
+                ekle(yan_parca(ad + "_kc", yz, yk, zz, t, (0.012, 0.012, (zk - s["yer"] - 0.36) / 3 + 0.02), "siyah",
+                               cikinti=-0.004, bevel=0.0), True)
+        # yan sinyal ve kasa arka işareti
+        ekle(yan_parca(ad + "_ysin", yz, L / 2 - 0.35, zk - 0.18, t, (0.02, 0.12, 0.05), "sinyal", bevel=0.01), True)
+        ekle(yan_parca(ad + "_ystop", yz, -L / 2 + 0.2, zku - 0.18, t, (0.02, 0.1, 0.05), "stop", bevel=0.01), True)
+        # depo kapağı
+        ekle(yan_parca(ad + "_depo", yz, y_arka + R * 1.6, zku - 0.3, t, (0.015, 0.16, 0.16), "siyah", bevel=0.02), True)
+        # dodikler (çamurluk kenarı plastik kemer)
+        for yy in (y_on, y_arka):
+            ekle(kemer(ad + "_dod", R * 1.2, yy, zaks + 0.04, t * (w - 0.06), t * (w + 0.035), 0.06, "siyah", 18, 0.02, math.pi - 0.02))
+            ekle(kutu(ad + "_pacal", (t * (w - 0.1), yy - R * 1.25, zaks - 0.12), (0.18, 0.02, 0.34), "siyah"), True)
+        # marşpiyel basamağı
+        ekle(yuvarlak_kutu(ad + "_bas", (t * (w + 0.04), (kapi_on + kapi_arka) / 2, s["yer"] + 0.13), (0.14, kapi_arka - kapi_on + 0.1, 0.05),
+                           "siyah", 0.015, 2))
+    # şasi, egzoz, arka diferansiyel
+    ekle(kutu(ad + "_sasi", (0, 0, s["yer"] + 0.08), (W * 0.62, L - 0.6, 0.16), "siyah"))
+    ekle(kutu(ad + "_dif", (0, y_arka, zaks), (W * 0.75, 0.16, 0.14), "siyah"), True)
+    egz = silindir(ad + "_egz", 0.035, 0.3, 8, "krom")
+    egz.rotation_euler = (0, 0, math.pi / 2)
+    egz.location = (w * 0.55, -L / 2 + 0.05, s["yer"] + 0.08)
+    ekle(egz, True)
+    # --- kabin arka camı, silecekler, anten
+    ekle(yuzey_parca(ad + "_acam", yz, 0, H - 0.32, -1, (W * 0.56, 0.04, 0.3), "cam", gom=0.01, bevel=0.03))
+    for tx in (-0.36, 0.28):
+        ekle(yuzey_parca(ad + "_sil", yz, tx, K[i_cam - 1]["zt"] + 0.04, 1, (0.5, 0.02, 0.015), "siyah", gom=0.0, bevel=0.003), True)
+    ant = silindir(ad + "_ant", 0.006, 0.8, 5, "siyah")
+    ant.rotation_euler = (0, math.radians(90), 0)
+    ant.location = (w * 0.9, k_cam["y"] - 0.05, zk + 0.42)
+    ekle(ant, True)
+    # --- arka: kasa kapağı detayları, stoplar, basamaklı tampon, plaka
+    ekle(yuzey_parca(ad + "_kpkol", yz, 0, zku - 0.14, -1, (0.24, 0.03, 0.06), "krom", gom=0.004, bevel=0.012), True)
+    ekle(yuzey_parca(ad + "_kpcz", yz, 0, zku - 0.04, -1, (W * 0.9, 0.012, 0.012), "siyah", gom=0.002, bevel=0.0), True)
+    ekle(yuzey_parca(ad + "_kpcz2", yz, 0, zkb + 0.1, -1, (W * 0.9, 0.012, 0.012), "siyah", gom=0.002, bevel=0.0), True)
+    for t in (-1, 1):
+        ekle(yuzey_parca(ad + "_stp", yz, t * (w - 0.08), zku - 0.24, -1, (0.12, 0.06, 0.3), "stop", bevel=0.02))
+        ekle(yuzey_parca(ad + "_stpb", yz, t * (w - 0.08), zku - 0.33, -1, (0.1, 0.062, 0.07), "far", bevel=0.01, gom=0.008), True)
+    ekle(yuvarlak_kutu(ad + "_atmp", (0, -L / 2 - 0.06, s["yer"] + 0.2), (W * 0.98, 0.2, 0.15), "krom", 0.04, 3))
+    ekle(kutu(ad + "_atmpb", (0, -L / 2 - 0.08, s["yer"] + 0.285), (W * 0.3, 0.14, 0.02), "siyah"), True)
+    ekle(kutu(ad + "_aplk", (0, -L / 2 + 0.0 - 0.005, zkb + 0.2), (0.5, 0.01, 0.11), "plaka"))
+    ekle(kutu(ad + "_aplkm", (-0.22, -L / 2 - 0.01, zkb + 0.2), (0.05, 0.01, 0.105), "plaka_mavi"), True)
+    # çeki demiri
+    ekle(kutu(ad + "_ceki", (0, -L / 2 - 0.2, s["yer"] + 0.12), (0.06, 0.2, 0.06), "siyah"), True)
+    sil(yz_tmp)
+
+    # --- tekerler (çelik jant)
+    tekerler, sade = [], []
+    for isim, yy, t in (("teker_on_sol", y_on, -1), ("teker_on_sag", y_on, 1), ("teker_arka_sol", y_arka, -1), ("teker_arka_sag", y_arka, 1)):
+        tk = teker(isim, R, s["teker_gen"], 32, jant_orani=0.58, sol=(t < 0), celik=True)
+        tk.location = (t * (w - s["teker_gen"] / 2 - 0.01), yy, zaks)
+        tekerler.append(tk)
+    for yy in (y_on, y_arka):
+        for t in (-1, 1):
+            tk = teker("sade", R, s["teker_gen"], 10, sol=(t < 0), sade=True)
+            tk.location = (t * (w - s["teker_gen"] / 2 - 0.01), yy, zaks)
+            sade.append(tk)
+    bpy.context.view_layer.update()
+    # kasa mesh'i her LOD'da ortak, LOD2'de sadeleşir
+    g0 = birlestir([kabin0, kasa_e] + detay + detay0, "govde0")
+    g1 = birlestir([kabin1, kasa_e] + detay, "govde1")
+    buyuk = [d for d in detay if any(k in d.name for k in ("_tmp", "_atmp", "_izg", "_farc", "_stp", "_acam", "_sasi"))]
+    g2 = birlestir([kabin2, kasa_e] + buyuk + sade, "govde2")
+    for o in [kabin0, kabin1, kabin2, kasa_e] + detay + detay0 + sade:
+        sil(o)
+    dc = g2.modifiers.new("dc", "DECIMATE")
+    dc.ratio = 0.55
+    g2b = degerlendir(g2)
+    sil(g2)
+    son = [son_hal(g0, "govde0"), son_hal(g1, "govde1"), son_hal(g2b, "govde2")]
+    for tk in tekerler:
+        loc = tk.location.copy()
+        son_hal(tk, tk.name)
+        tk.location = loc
+        son.append(tk)
+    return disari_aktar_arac(ad, son)
+
+
+def disari_aktar_arac(ad, son):
+    kok = bpy.data.objects.new(ad, None)
+    bpy.context.scene.collection.objects.link(kok)
+    for o in son:
+        o.parent = kok
+        o.data.update()
+    ucgen = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in son}
+    print(ad, "üçgen:", ucgen)
     os.makedirs(CIKTI, exist_ok=True)
     yol = os.path.join(CIKTI, f"arac_{ad}.glb")
     for o in bpy.data.objects:

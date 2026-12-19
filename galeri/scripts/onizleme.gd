@@ -3,7 +3,7 @@ extends Node3D
 ## godot -- onizle   (EKRAN_KLASOR ortam değişkenine png yazar)
 
 const ARACLAR := [
-	["pikap", Color(0.55, 0.62, 0.52), 0.55, 0.25],
+	["pikap", Color(0.56, 0.66, 0.6), 0.15, 0.05],
 	["klio", Color(0.82, 0.1, 0.1), 0.0, 0.0],
 	["gulf", Color(0.15, 0.3, 0.6), 0.1, 0.0],
 	["korolla", Color(0.88, 0.88, 0.86), 0.0, 0.0],
