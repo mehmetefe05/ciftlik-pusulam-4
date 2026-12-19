@@ -80,8 +80,63 @@ const MARKET := {
 }
 
 
-static func sec(k: String, l: Array) -> String:
-	if Durum.mekan == "market" and MARKET.has(k):
+## Çocuk ve turist herkesin ortak sözlerini değil, kendi ağızlarından konuşur
+## (çocuk "ocakta yemek var" demez, turist "helal lokma" demez)
+const GRUP := {
+	"turist": {
+		"kizgin": ["Too long… çok uzun! Bye!", "Sorry, my tour bus is leaving!", "My guide is waiting, rehber bekliyor!", "Kuyruk very long… bye bye.", "Museum closes soon, gitmeliyim!"],
+		"tesekkur": ["Thank you! Teşekkürler!", "Çok güzel! Very kind!", "Teşekkür ederim, bye bye!", "Best shop in the neighbourhood!", "Five stars! Beş yıldız!", "I will tell my friends, arkadaşlarım!", "Lovely! Hoşça kal!"],
+		"yok": ["%s… no? Yok?", "No %s? Oh, sad.", "I wanted %s… yok mu?", "%s finished? Bitti mi?"],
+		"bulamadim": ["I cannot find it… bulamadım. Bye!", "Where is it? Hmm, okay, bye."],
+		"eksik": ["Sorry… change is not correct? Eksik?", "Hmm, para üstü… some missing?", "I think this is less, eksik."],
+		"fazla": ["Too much! Fazla, take back.", "No no, this is too much. Fazla!", "You gave me extra, here, geri al."],
+		"poset": ["Bag, please? Poşet!", "One poşet, please.", "Plastic bag? Poşet lütfen."],
+		"kart_yok": ["No card? Okay, cash. Nakit!", "Card not working? No problem, lira var.", "Ah, only cash. Tamam!"],
+		"pos_unut": ["I asked a bag… poşet? Never mind.", "You forgot poşet, I take one, okay?"],
+		"pos_fazla": ["No bag, thank you! I have backpack.", "Poşet yok, çanta var. Thank you!"],
+		"elektrik": ["Electricity gone? Elektrik yok? Wow.", "Dark shop! Very adventure!", "In my country also sometimes… no light.", "No electricity… cash then, okay."],
+		"jen": ["Everywhere dark, here light! Smart!", "Generator! Very clever, akıllı!"],
+		"pahali": ["%s expensive? Pahalı!", "Hmm, %s… cheaper at my hotel.", "%s price… tourist price?"],
+		"keske": ["Do you have %s? No? Keşke!", "I look for %s… maybe tomorrow?", "%s… yok? Next time, please!"],
+	},
+	"cocuk": {
+		"kizgin": ["Çok bekledim, annem kızacak!", "Servis kaçacak, gidiyorum!", "Sıkıldım ama, gidiyorum.", "Annem 'çabuk gel' demişti, kalsın!", "Maç başlıyor, arkadaşlar bekliyor!"],
+		"tesekkur": ["Teşekkürler amca!", "Sağ ol amca, hoşça kal!", "Yaşasın! Teşekkür ederim!", "Yarın yine gelirim amca!", "Annem de selam söyledi!", "Çok sağ ol, bay bay!"],
+		"bulamadim": ["Aradığımı bulamadım, annem kızacak…", "Yokmuş, başka yere bakarım."],
+		"eksik": ["Amca para üstü eksik galiba.", "Amca annem sayar, bu eksik!", "Bir daha sayar mısın amca?"],
+		"fazla": ["Amca fazla verdin, al bunu.", "Bu fazla, annem 'geri ver' der.", "Amca yanlış saydın, fazlası burada."],
+		"poset": ["Amca poşet verir misin?", "Elime sığmıyor, poşet lazım.", "Bir poşet alabilir miyim?"],
+		"pos_unut": ["Amca poşet istemiştim ama…", "Poşeti unuttun amca, ben aldım."],
+		"pos_fazla": ["Poşet istemedim ki amca!", "Çantama koyacağım, poşet lazım değil."],
+		"elektrik": ["Amca elektrikler gitti, korkunç!", "Karanlıkta alışveriş, çok heyecanlı!", "Bizim evde de gitti, televizyon kapandı.", "Amca dondurmalar erimesin!"],
+		"jen": ["Her yer karanlık, burası aydınlık, süper!", "Amca bu ses ne? Jeneratör mü?"],
+		"dedikodu": ["Köşedeki kedi doğurmuş, beş yavru!", "Okulun önüne kasis yapacaklarmış.", "Yarın okulda gezi var!", "Bizim sınıfa yeni öğrenci geldi.", "Parka yeni salıncak yapmışlar."],
+		"pahali": ["Amca %s çok pahalı olmuş!", "%s harçlığıma yetmiyor ama…", "%s geçen sefer daha ucuzdu amca."],
+		"sabah": ["Günaydın amca!", "Okula gitmeden uğradım.", "Günaydın, servis gelmeden alayım."],
+		"aksam": ["İyi akşamlar amca!", "Annem akşam için yolladı.", "Hava kararmadan eve dönmeliyim."],
+		"hep": ["Hep aynısını alırım, biliyorsun amca.", "Okul çıkışı her gün buradayım!", "Her zamankinden amca!"],
+	},
+}
+const BULAMADIM := ["Aradığımı bulamadım…", "Bulamadım, başka zaman."]
+
+
+static func grup(m: Node) -> String:
+	if m == null or not is_instance_valid(m) or not m is Musteri:
+		return ""
+	var t: Dictionary = (m as Musteri).tip
+	if t.get("model", "") == "turist":
+		return "turist"
+	if t.get("cocuk", false):
+		return "cocuk"
+	return ""
+
+
+static func sec(k: String, l: Array, m: Node = null) -> String:
+	var g := grup(m)
+	if g != "" and (GRUP[g] as Dictionary).has(k):
+		l = GRUP[g][k]
+		k = g + "_" + k
+	elif Durum.mekan == "market" and MARKET.has(k):
 		l = MARKET[k]
 		k = "m_" + k
 	if not _torba.has(k) or (_torba[k] as Array).is_empty():
@@ -113,23 +168,25 @@ static func selam(m: Musteri, h: float) -> String:
 			return ak
 	var o: Olay = m.main.olay
 	if o.kesinti_var() and r < (.7 if not Durum.var_mi("jenerator") else .35):
-		return sec("jen", JENERATOR) if Durum.var_mi("jenerator") else sec("elektrik", ELEKTRIK)
+		return sec("jen", JENERATOR, m) if Durum.var_mi("jenerator") else sec("elektrik", ELEKTRIK, m)
 	if o.bugun == "bayram" and m.tip.get("cocuk", false):
 		return sec("bayram", BAYRAM)
 	for u: String in m.sepet:
 		if Durum.fiyat_yuzde(u) >= 115 and r < .5:
-			return sec("pahali", PAHALI) % Veri.URUN[u]["ad"]
+			return sec("pahali", PAHALI, m) % Veri.URUN[u]["ad"]
 	var yr := o.yarin()
-	if not yr.is_empty() and YARIN.has(yr["id"]) and h > 14.0 and r < .3:
+	var g := grup(m)
+	# turist mahallenin yarınını bilmez; çocuk yalnız maçı, bayramı, karı konuşur
+	if not yr.is_empty() and YARIN.has(yr["id"]) and h > 14.0 and r < .3 and g != "turist" and (g != "cocuk" or yr["id"] in ["mac", "bayram", "kar"]):
 		return sec("yarin_" + yr["id"], YARIN[yr["id"]])
-	if o.zincir_acik() and r < .16:
+	if o.zincir_acik() and r < .16 and g == "":
 		return sec("dz_iyi", DEDIKODU_ZINCIR_IYI) if Durum.pay >= 50 else sec("dz_kotu", DEDIKODU_ZINCIR_KOTU)
-	if r > .9:
-		return sec("dedikodu", DEDIKODU)
+	if r > .9 and g != "turist":
+		return sec("dedikodu", DEDIKODU, m)
 	r = randf()
 	if m.hergunku and r < .45:
-		return sec("hep", HEP)
-	if not Durum.gorulen.get("yeni", "").is_empty() and r < .8:
+		return sec("hep", HEP, m)
+	if not Durum.gorulen.get("yeni", "").is_empty() and r < .8 and g != "turist":
 		var y: String = Durum.gorulen["yeni"]
 		Durum.gorulen["yeni"] = ""
 		if YENI.has(y):
@@ -145,13 +202,13 @@ static func selam(m: Musteri, h: float) -> String:
 					break
 		if not eksik.is_empty():
 			var ad: String = Veri.URUN[eksik[randi() % eksik.size()]]["ad"]
-			var c := sec("keske", KESKE)
+			var c := sec("keske", KESKE, m)
 			return c % (ad if c.begins_with("%s") else ad.to_lower().replace("i̇", "i"))
 	if m.tip["model"] != "turist":
 		if h < 9.5 and r < .75:
-			return sec("sabah", SABAH)
+			return sec("sabah", SABAH, m)
 		if h > 18.5 and r < .75:
-			return sec("aksam", AKSAM)
+			return sec("aksam", AKSAM, m)
 	return sec(m.tip["model"], SELAM[m.tip["model"]])
 
 const MUDUR_ILK := ["Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.", "Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin."]

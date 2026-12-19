@@ -83,6 +83,7 @@ func kur(t: Dictionary, r: RandomNumberGenerator) -> void:
 
 ## Market arabası: sepetin yerine önde itilen araba
 var araba := false
+const ARABA_HIZ := 1.25
 
 
 ## Markete girince kapının yanındaki arabalardan birini alır, kasada bırakır
@@ -129,6 +130,8 @@ func _araba_al() -> void:
 ## Çıkarken elinde alışveriş: poşet ya da bez torba
 var torba := ""
 var _torba_n: Node3D
+var _torba_t0 := Transform3D.IDENTITY   # eldeki torbanın duruş yeri (sallanma buna göre)
+var _torba_sal := 0.0
 
 
 func torba_al(poset: bool) -> void:
@@ -171,6 +174,7 @@ func _torba_yer() -> void:
 		var hedef := _isk.global_transform.affine_inverse() * global_transform * Transform3D(Basis.IDENTITY, Vector3(.24, .62, .02))
 		var tr := _isk.get_bone_global_rest(_kem["onkol_R"]).affine_inverse() * hedef
 		_torba_n.transform = tr
+		_torba_t0 = tr
 		ba.add_child(_torba_n)
 	else:
 		_torba_n.position = Vector3(.24, .62, .02)
@@ -189,10 +193,9 @@ func araba_birak() -> void:
 	if not arabali:
 		return
 	arabali = false
+	# araba bırakılınca torba arabadan ele geçer (eskiden gövdeye sabitlenip havada kalıyordu)
 	if _torba_n and _torba_n.get_parent() == _araba_n:
-		_araba_n.remove_child(_torba_n)
-		_torba_n.position = Vector3(.24, .62, .02)
-		add_child(_torba_n)
+		_torba_yer()
 	_araba_n.queue_free()
 	_araba_n = null
 	main.dukkan.park_degis(-1)
@@ -310,7 +313,8 @@ func kafa() -> Vector3:
 
 
 func basla() -> void:
-	if araba:
+	# araba kalmadıysa park yerine boşuna yürümez, sepetle girer
+	if araba and main.dukkan.park_bos(main.musteriler) > 0:
 		_park_bekle = true
 		git([kapi(), Dukkan.park_yeri()])
 	else:
@@ -324,7 +328,7 @@ func _siradaki() -> void:
 		_sepet_n.visible = not sepet.is_empty()
 		if sepet.is_empty():
 			kizgin = true
-			main.musteri_kacti(self, "Aradığımı bulamadım…", true)
+			main.musteri_kacti(self, Diyalog.sec("bulamadim", Diyalog.BULAMADIM, self), true)
 			return
 		hal = "sira"
 		main.siraya_gir(self)
@@ -401,7 +405,7 @@ func cik(mutlu: bool) -> void:
 
 func ilerle(delta: float) -> void:
 	sure += delta
-	var hiz := 1.45 * float(tip["hiz"]) * (1.15 if arabali else 1.0)
+	var hiz := 1.45 * float(tip["hiz"]) * (ARABA_HIZ if arabali else 1.0)
 	var yuruyor := false
 	if not _yol.is_empty():
 		var d := _yol[0] - position
@@ -541,8 +545,13 @@ func _poz(delta: float, yuruyor: bool, hiz: float) -> void:
 	var t := _tasi
 	_don("kol_L", Vector3(kol - .55 * t, 0, -.02 - .10 * t))
 	_don("onkol_L", Vector3(-.18 * (1 - t) - 1.0 * t, 0, -.25 * t))
-	_don("kol_R", Vector3((0.0 if torba_el else -kol) - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t + (.10 if torba_el else 0.0)))
+	# torba elde: kol yürürken biraz daha az sallanır, torba da kolun ucunda sarkaç gibi gidip gelir
+	_don("kol_R", Vector3((-kol * .6 if torba_el else -kol) - .55 * t - 1.0 * _uzan, 0, .02 + .10 * t + (.08 if torba_el else 0.0)))
 	_don("onkol_R", Vector3(-.18 * (1 - t) - 1.0 * t * (1 - _uzan), 0, .25 * t))
+	if torba_el and _torba_n.get_parent() is BoneAttachment3D:
+		var hedef := -cos(_faz) * .30 * _yuru + sin(sure * 1.3) * .03
+		_torba_sal = lerpf(_torba_sal, hedef, clampf(delta * 9.0, 0, 1))
+		_torba_n.transform = _torba_t0 * Transform3D(Basis.from_euler(Vector3(_torba_sal, 0, _torba_sal * .25)), Vector3.ZERO)
 
 
 ## Raf ekranında önümüzdeki müşteri saydamlaşır (dokunmayı ve görüşü kapatmaz)

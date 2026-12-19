@@ -15,11 +15,11 @@ const KAMERA := {
 	"dondurucu": {"p": Vector3.ZERO, "b": Vector3.ZERO, "f": 58.0},
 	"menu": {"p": Vector3(2.9, 1.75, 1.6), "b": Vector3(-1.0, 1.15, -3.4), "f": 46.0},
 }
-const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0), "manav": Vector3(-.75, 0, -4.4), "dondurucu": Vector3(2.5, 0, -.02)}
-## Dikey dondurucu: sağ duvarda, tezgâhın sağ ucunun önünde
-const DONDUR := Vector3(3.55, 0, -.83)
+const ARABA := {"raf": Vector3(-1.80, 0, -3.0), "dolap": Vector3(1.80, 0, -3.0), "raf2": Vector3(-1.80, 0, -6.2), "dolap2": Vector3(1.80, 0, -6.0), "manav": Vector3(-.75, 0, -4.4), "dondurucu": Vector3(2.5, 0, .22)}
+## Dikey dondurucu: sağ duvarda, tezgâhın sağ ucunun önünde (içecek dolabına girmesin diye arası açık)
+const DONDUR := Vector3(3.55, 0, -.55)
 ## Market arabalarının durduğu yer (girişte, kapının sağı)
-const PARK_N := 4
+const PARK_N := 7
 const RAFLAR := ["raf", "dolap", "raf2", "dolap2", "manav", "dondurucu"]
 
 var cam: Camera3D
@@ -1042,6 +1042,15 @@ func _park_goster() -> void:
 		(park_n.get_child(i) as Node3D).visible = i < PARK_N - park_kullan
 
 
+## Boşta duran araba sayısı (arabaya doğru yürüyenler düşülür)
+func park_bos(musteriler: Array) -> int:
+	var yolda := 0
+	for m in musteriler:
+		if m is Musteri and (m as Musteri)._park_bekle:
+			yolda += 1
+	return PARK_N - park_kullan - yolda
+
+
 func park_al() -> bool:
 	if park_kullan >= PARK_N:
 		return false
@@ -1061,7 +1070,7 @@ func park_sifirla() -> void:
 
 # ---------- Halil Market (büyük market)
 ## Bakkaldaki birimin yeri ve baktığı yön: markette bunlar taşınıp döndürülür
-const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.83), "manav": Vector3(-.75, 0, 0)}
+const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.55), "manav": Vector3(-.75, 0, 0)}
 const KANON_YUZ := {"raf": Vector3(1, 0, 0), "dolap": Vector3(-1, 0, 0), "ekmek": Vector3(-1, 0, 0), "dondurucu": Vector3(-1, 0, 0), "manav": Vector3(0, 0, 1)}
 const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "sag1", "sag2", "soguk1", "soguk2", "firin", "dondurucu"]
 const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Kağıt", "b2": "Kırtasiye", "sag1": "Tıraş · Bakım", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}

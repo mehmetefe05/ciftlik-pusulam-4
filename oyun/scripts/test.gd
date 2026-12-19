@@ -632,8 +632,18 @@ func test() -> void:
 		await kare(2)
 		ol(await tdugme("al_" + k) and Durum.var_mi(k), "alındı: " + k)
 	await tab("personel")
+	# Kasiyer Elif ancak kayan bant, otomatik tartı ve otomatik etiket okuyucudan sonra açılır
+	ol(not Durum.sart_tamam(Veri.PERSONEL["kasiyer"]["sart"]), "Elif otomatik etiket okuyucu alınmadan açılmıyor")
+	ol(Veri.GELISTIRME["otookuyucu"]["sart"] == "ototarti" and Veri.GELISTIRME["ototarti"]["sart"] == "okuyucu", "sıra: kayan bant > otomatik tartı > etiket okuyucu > Elif")
+	for k: String in ["okuyucu", "ototarti", "otookuyucu"]:
+		Durum.gel[k] = true
+	main.tablet._doldur()
+	await kare(2)
 	for k: String in ["cirak", "tedarikci", "kasiyer"]:
 		ol(await tdugme("ise_" + k) and Durum.personel.has(k), "işe alındı: " + k)
+	# geri kalan testler bantı ayrıca sınar
+	for k: String in ["okuyucu", "ototarti", "otookuyucu"]:
+		Durum.gel.erase(k)
 	ol(await tdugme("egit_kasiyer") and Durum.seviye("kasiyer") == 2, "kasiyer eğitildi")
 	await tab("urun")
 	var n := 0
@@ -775,6 +785,10 @@ func test() -> void:
 	ol(main.kasa.ekran_l.visible, "elektrik gelince kasa ekranı yandı")
 	ol(int(Durum.yuvalar[Durum.yuva_bul("kiyma")]["adet"]) == kyy, "kesintide ürün bozulmadı")
 	Durum.gel["jenerator"] = true
+	await bant_testi()
+	await torba_testi()
+	soz_testi()
+	ol(Dukkan.DONDUR.z - .58 > -1.17, "dondurucu içecek dolabının içine girmiyor")
 	# dikey dondurucuya ve manava koli dizme
 	for u: String in ["kiyma", "domates", "salatalik"]:
 		Durum.yuvalar[Durum.yuva_bul(u)]["adet"] = 0
@@ -951,6 +965,106 @@ func test() -> void:
 
 
 # ---------- ekran görüntüleri
+## Kayan bant: dokunmak okutmaz, kaydırmak okutur; elektrik yokken bant durur
+func bant_testi() -> void:
+	Durum.gel["okuyucu"] = true
+	main._dogum = 9999
+	main.sahne("kasa")
+	ol(await kasaya_gelsin(["cay", "seker", "biskuvi"]), "bant testi: müşteri kasada")
+	await bekle(1.2)
+	var ks: Kasa = main.kasa
+	var e0: Dictionary = ks.esya[0]
+	var b: Vector3 = Veri.URUN[e0["u"]]["b"]
+	var p0 := ekr((e0["n"] as Node3D).position + Vector3(0, b.y / 2, 0))
+	await tikla(p0)
+	await bekle(.4)
+	ol(not e0["okundu"], "banttaki ürüne dokunmak okutmuyor")
+	await kaydir(p0, p0 + Vector2(ekr(Vector3(.7, 1, 0)).x - p0.x, 0), 7)
+	await bekle(.4)
+	ol(e0["okundu"], "ürün kaydırınca okundu")
+	# elektrik kesik: bant ürünleri yaklaştırmaz
+	Durum.gel.erase("jenerator")
+	main.olay.kes_plan = Vector2.ZERO
+	main.olay._kes_basla()
+	await kare(3)
+	var e1: Dictionary = ks.esya[1]
+	var e2: Dictionary = ks.esya[2]
+	var x2 := (e2["n"] as Node3D).position.x
+	ks._okut(e1)
+	ks._torbaya(e1)
+	await bekle(.6)
+	ol(absf((e2["n"] as Node3D).position.x - x2) < .01 and not ks.bant_calisir(), "elektrik yokken bant durdu, ürün yaklaşmadı")
+	main.olay._kes_bitir()
+	await bekle(.7)
+	ol((e2["n"] as Node3D).position.x > x2 + .1, "elektrik gelince bant ürünü yaklaştırdı")
+	Durum.gel["jenerator"] = true
+	await musteriyi_bitir()
+	# otomatik tartı sebze meyveyi kendisi okutur
+	Durum.gel["ototarti"] = true
+	ol(await kasaya_gelsin(["domates"]), "otomatik tartı: müşteri kasada")
+	for w in 40:
+		if ks.kalan() == 0:
+			break
+		await bekle(.1)
+	ol(ks.kalan() == 0 and ks.toplam > 0, "otomatik tartı domatesi kendisi tarttı")
+	await musteriyi_bitir()
+	Durum.gel.erase("ototarti")
+	Durum.gel.erase("okuyucu")
+
+
+## Poşet elde: yürürken el ve kolla birlikte sallanır, havada asılı kalmaz
+func torba_testi() -> void:
+	for arabali in [false, true]:
+		var m: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[6], "liste": ["cay"], "kart": false, "poset": true, "veresiye": false, "telefon": false})
+		await bekle(.3)
+		m._yol.clear()
+		m.liste.clear()
+		m._park_bekle = false
+		m.hal = "cik"
+		m.position = Vector3(-1.6, 0, -1.9)
+		if arabali and not m.arabali and Durum.var_mi("araba") and main.dukkan.park_al():
+			m.arabali = true
+			m._araba_n = Musteri.araba_model()
+			m._araba_n.position = Vector3(0, 0, .46)
+			m.add_child(m._araba_n)
+		m.sepet.append("cay")
+		m.torba_al(true)
+		if arabali:
+			ol(m._torba_n.get_parent() == m._araba_n, "arabalı müşterinin poşeti arabada")
+			m.araba_birak()
+		ol(m._torba_n.get_parent() is BoneAttachment3D, "poşet elde (%s)" % ("arabayı bıraktıktan sonra" if arabali else "sepetle"))
+		m._yol = [Vector3(1.6, 0, -1.9)]
+		var zs: Array[float] = []
+		for f in 45:
+			await kare(1)
+			if not is_instance_valid(m) or m._yol.is_empty():
+				break
+			if m.ekranda():
+				zs.append((m.global_transform.affine_inverse() * m._torba_n.global_position).z)
+		ol(zs.size() > 10 and zs.max() - zs.min() > .06, "yürürken poşet sallanıyor (%.2f m)" % ((zs.max() - zs.min()) if zs.size() > 0 else 0.0))
+		if is_instance_valid(m):
+			main.musteri_gitti(m)
+
+
+## Çocuk ve turist kendi ağızlarından konuşur
+func soz_testi() -> void:
+	var tur: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER.filter(func(t: Dictionary) -> bool: return t["model"] == "turist")[0], "liste": ["cay"]})
+	var coc: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[4], "liste": ["cips"]})
+	var kotu := ["Ocakta yemek var", "Ayaklarım", "Helal lokma", "Allah", "Dedenin", "Komşum", "Maaş", "Belediye", "Muhtar"]
+	var hata := []
+	for k: String in ["kizgin", "tesekkur", "fazla", "eksik", "elektrik", "poset", "bulamadim"]:
+		for i in 12:
+			for x: Musteri in [tur, coc]:
+				var l := Diyalog.sec(k, {"kizgin": Diyalog.KIZGIN, "tesekkur": Diyalog.TESEKKUR, "fazla": Diyalog.FAZLA_DURUST, "eksik": Diyalog.EKSIK, "elektrik": Diyalog.ELEKTRIK, "poset": Diyalog.POSET, "bulamadim": Diyalog.BULAMADIM}[k], x)
+				for kt: String in kotu:
+					if l.contains(kt):
+						hata.append(l)
+	ol(hata.is_empty(), "çocuk ve turist başkasının sözünü söylemiyor %s" % str(hata))
+	ol((Diyalog.GRUP["turist"] as Dictionary).size() >= 12, "turistin kendi sözleri var")
+	main.musteri_gitti(tur)
+	main.musteri_gitti(coc)
+
+
 func cek(ad: String) -> void:
 	await kare(6)
 	await RenderingServer.frame_post_draw
@@ -1708,3 +1822,4 @@ func market_ekran() -> void:
 	await bekle(2.0)
 	await cek("29_holding_olay")
 	get_tree().quit()
+

@@ -1069,7 +1069,7 @@ func _sira_isle(delta: float) -> void:
 		kasa.baslat(kasadaki)
 		arayuz.soyle(kasadaki, Diyalog.selam(kasadaki, saat()))
 		if kasadaki.poset_ister:
-			arayuz.balon[kasadaki]["kalici"] = Diyalog.sec("poset", Diyalog.POSET)
+			arayuz.balon[kasadaki]["kalici"] = Diyalog.sec("poset", Diyalog.POSET, kasadaki)
 	for m: Musteri in sira.duplicate():
 		arayuz._balon(m)
 		m.sabir -= delta / m.sabir_sure
@@ -1108,7 +1108,7 @@ func musteri_kacti(m: Musteri, soz: String = "", _bos: bool = false) -> void:
 			Durum.depo[u] = int(Durum.depo.get(u, 0)) + int(m.kilo.get(u, 1))
 	m.sepet.clear()
 	m.sepeti_bosalt()
-	arayuz.soyle(m, soz if soz != "" else Diyalog.sec("kizgin", Diyalog.KIZGIN), true)
+	arayuz.soyle(m, soz if soz != "" else Diyalog.sec("kizgin", Diyalog.KIZGIN, m), true)
 	Ses.cal("hata")
 	m.cik(false)
 
@@ -1122,7 +1122,7 @@ func musteri_gitti(m: Musteri) -> void:
 
 
 func urun_yok(m: Musteri, u: String) -> void:
-	arayuz.soyle(m, Diyalog.sec("yok", Diyalog.YOK) % Veri.URUN[u]["ad"], true)
+	arayuz.soyle(m, Diyalog.sec("yok", Diyalog.YOK, m) % Veri.URUN[u]["ad"], true)
 
 
 func raftan_alindi(_u: String) -> void:
@@ -1175,7 +1175,7 @@ func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = 
 		Durum.itibar = mini(100, Durum.itibar + 1)
 	arayuz.balon[m]["kalici"] = ""
 	if not veresiye:
-		arayuz.soyle(m, Diyalog.sec("tesekkur", Diyalog.TESEKKUR))
+		arayuz.soyle(m, Diyalog.sec("tesekkur", Diyalog.TESEKKUR, m))
 	arayuz.ucan(("Deftere " if veresiye else "+") + Veri.tl(net), Color("ffd27a") if veresiye else Color("9dffb0"), m.kafa() + Vector3(.5, -.1, 0))
 	# hızlı ve hatasız hizmete bahşiş: müdavimler ve turistler
 	if not hata and not veresiye and m.sabir > .55 and (m.hergunku or m.tip.get("bahsis", false)):

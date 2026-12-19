@@ -149,7 +149,7 @@ func kur(mn: Node) -> void:
 	Gorsel.yuzey(Vector2(.10, .10), Vector3(0, .115, .034), im, pl)
 	# bant
 	bant = StandardMaterial3D.new()
-	# başta düz tezgâh; "Akıllı okuyucu" alınınca kayan bant olur
+	# başta düz tezgâh; "Kayan bant" alınınca motorlu bant olur
 	_bant_ayarla()
 	Gorsel.yuzey(Vector2(1.55, .62), Vector3(-1.165, Y + .002, -.02), bant, self, Vector3(-90, 0, 0))
 	# okuyucu camı (barkod okuyucu alınana kadar yerinde düz tezgâh)
@@ -248,6 +248,7 @@ func _yazi(u: Control, r: Rect2, b: int, c: Color) -> Label:
 
 
 var _bantli := false
+var _bant_calisti := false
 var _cam_n: Node3D
 var _cam_mat: Material
 var _lazer_n: Array[Node3D] = []
@@ -340,13 +341,21 @@ func _process(delta: float) -> void:
 		elif temas > 0.0:
 			temas = 0.0
 			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
-	# otomatik etiket okuyucu: banttaki ürünleri sırayla kendisi okutur
-	if Durum.var_mi("otookuyucu") and hal == "okut" and not main.kasiyer_aktif() and elle.is_empty() and not tut.has("n") and not main.olay.elektrik_yok():
+	# otomatik etiket okuyucu paketlileri, otomatik tartı sebze meyveyi sırayla kendisi okutur
+	var oto_e := Durum.var_mi("otookuyucu")
+	var oto_t := Durum.var_mi("ototarti")
+	if (oto_e or oto_t) and hal == "okut" and not main.kasiyer_aktif() and elle.is_empty() and not tut.has("n") and not main.olay.elektrik_yok():
 		_oto_ok -= delta
 		if _oto_ok <= 0.0:
 			_oto_ok = 1.1
 			for e in esya:
-				if not e["okundu"] and not Gorsel.kg(e["u"]):
+				if e["okundu"] or e.get("tartida", false):
+					continue
+				var kg := Gorsel.kg(e["u"])
+				if kg and oto_t:
+					_oto_tart(e)
+					break
+				if not kg and oto_e:
 					_okut(e)
 					_torbaya(e)
 					break
@@ -379,8 +388,15 @@ func _process(delta: float) -> void:
 		var z := absf(sin(_uyari_t * 6.0))
 		poset_uyari.position = POSETLIK + Vector3(0, .28 + .05 * z, 0)
 		posetlik_n.scale = Vector3.ONE * (1.35 + .12 * z)
+	# elektrik gelince duran bant kaldığı yerden ürünleri yaklaştırır
+	var calisir := bant_calisir()
+	if calisir != _bant_calisti:
+		_bant_calisti = calisir
+		if calisir and hal == "okut":
+			_bant_ilerlet()
 	if _bant_hiz > 0.0 and _bantli:
-		bant.uv1_offset.x -= delta * _bant_hiz
+		if calisir:
+			bant.uv1_offset.x -= delta * _bant_hiz
 		_bant_hiz = maxf(0, _bant_hiz - delta * 1.6)
 	if tut.has("n") and tut["tur"] == "esya":
 		var n: Node3D = tut["n"]
@@ -407,16 +423,24 @@ func baslat(mu: Musteri) -> void:
 	esya.clear()
 	m.sepeti_bosalt()
 	var n := m.sepet.size()
-	_bant_hiz = 1.6
+	var calisir := bant_calisir()
+	if calisir:
+		_bant_hiz = 1.6
 	for i in n:
 		var u: String = m.sepet[i]
 		var g := Gorsel.urun(u)
 		var ev := Vector3(-.50 - .33 * i, Y + .003, -.03) if n <= 4 else Vector3(-.50 - .34 * (i / 2) - .06 * (i % 2), Y + .003, .12 if i % 2 == 0 else -.20)
-		g.position = ev + Vector3(-1.5, 0, 0)
+		var tw := create_tween()
+		if calisir or not _bantli:
+			g.position = ev + Vector3(-1.5, 0, 0)
+			tw.tween_property(g, "position", ev, .75 + i * .05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		else:
+			# elektrik yok: bant durmuş, müşteri ürünleri bandın ucuna kendisi bırakır
+			ev.x = maxf(ev.x - .30, -1.90)
+			g.position = ev + Vector3(0, .35, -.25)
+			tw.tween_property(g, "position", ev, .35 + i * .08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		g.rotation.y = rng.randf_range(-.12, .12)
 		add_child(g)
-		var tw := create_tween()
-		tw.tween_property(g, "position", ev, .75 + i * .05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		var e := {"n": g, "u": u, "okundu": false, "ev": ev, "tur": "esya", "h": ev, "i": i, "tw": tw}
 		if Gorsel.kg(u):
 			# tartıda görünen ağırlık: alınan kilonun biraz altı
@@ -449,8 +473,30 @@ func _okut(e: Dictionary) -> void:
 	main.arayuz.ucan(Veri.tl(f), Color("ffe27a"), e["n"].global_position + Vector3(0, .35, 0))
 	ekran_yaz()
 	main.okutuldu(e["u"])
-	# kayan bant yoksa (Akıllı okuyucu alınmadı) tezgâhtaki ürünler yerinde kalır
-	if not Durum.var_mi("okuyucu") and not main.kasiyer_aktif():
+	_bant_ilerlet()
+
+
+## Otomatik tartı: ürünü tartıya taşır, tartar, sonra torbaya koyar
+func _oto_tart(e: Dictionary) -> void:
+	e["tartida"] = true
+	_git(e, TERAZI + Vector3(0, .065, 0), .35)
+	var tw: Tween = e["tw"]
+	tw.chain().tween_interval(.25)
+	tw.chain().tween_callback(func() -> void:
+		if e["okundu"] or not is_instance_valid(e["n"]) or not esya.has(e):
+			return
+		_okut(e)
+		_torbaya(e))
+
+
+## Bant motorlu: elektrik varken kalan ürünleri okuyucuya yaklaştırır
+func bant_calisir() -> bool:
+	return _bantli and not main.olay.elektrik_yok()
+
+
+func _bant_ilerlet() -> void:
+	# kayan bant yoksa (Kayan bant alınmadı) ya da elektrik kesikse tezgâhtaki ürünler yerinde kalır
+	if not bant_calisir():
 		return
 	_bant_hiz = .7
 	# bant ilerler
@@ -527,16 +573,16 @@ func odeme_al() -> void:
 		return
 	if m.poset_ister and not poset:
 		hata = true
-		main.arayuz.soyle(m, Diyalog.sec("pos_unut", Diyalog.POSET_UNUT), true)
+		main.arayuz.soyle(m, Diyalog.sec("pos_unut", Diyalog.POSET_UNUT, m), true)
 		main.zarar(Veri.POSET_UCRETI, "Poşet unutuldu")
 	elif poset and not m.poset_ister:
 		hata = true
 		toplam -= Veri.POSET_UCRETI
-		main.arayuz.soyle(m, Diyalog.sec("pos_fazla", Diyalog.POSET_FAZLA), true)
+		main.arayuz.soyle(m, Diyalog.sec("pos_fazla", Diyalog.POSET_FAZLA, m), true)
 	if m.veresiye:
 		hal = "defter"
 		ekran_yaz()
-		main.arayuz.soyle(m, Diyalog.sec("veresiye", Diyalog.VERESIYE), false, true)
+		main.arayuz.soyle(m, Diyalog.sec("veresiye", Diyalog.VERESIYE, m), false, true)
 		main.arayuz.defter_sor(m, toplam)
 		return
 	_odeme_sec()
@@ -564,7 +610,7 @@ func _odeme_sec() -> void:
 		_kart_basla()
 		return
 	if m.kartla:
-		main.arayuz.soyle(m, Diyalog.sec("kart_yok", Diyalog.KART_YOK))
+		main.arayuz.soyle(m, Diyalog.sec("kart_yok", Diyalog.KART_YOK, m))
 		m.kartla = false
 	hal = "nakit"
 	verilen = Veri.verilecek(toplam, rng.randf())
@@ -655,12 +701,12 @@ func ustu_ver() -> void:
 		hata = true
 		Ses.cal("hata")
 		m.sabir = maxf(.05, m.sabir - .10)
-		main.arayuz.soyle(m, "Eksik verdin, %s daha olacak." % Veri.tl(ustu - t) if Durum.var_mi("ustu") else Diyalog.sec("eksik", Diyalog.EKSIK), true)
+		main.arayuz.soyle(m, "Eksik verdin, %s daha olacak." % Veri.tl(ustu - t) if Durum.var_mi("ustu") else Diyalog.sec("eksik", Diyalog.EKSIK, m), true)
 		return
 	if t > ustu and rng.randf() < .55:
 		# dürüst müşteri fazlayı geri verir
 		hata = true
-		main.arayuz.soyle(m, Diyalog.sec("fazla", Diyalog.FAZLA_DURUST))
+		main.arayuz.soyle(m, Diyalog.sec("fazla", Diyalog.FAZLA_DURUST, m))
 		_bitir(0)
 		return
 	_bitir(t - ustu)
@@ -1016,6 +1062,13 @@ func surukle(p: Vector2) -> void:
 		(tut["n"] as Node3D).position = dk.duzlem(p, Plane(Vector3.UP, Y + .10))
 
 
+## Parmak okuyucuya (ekranda sağa) doğru yeterince kaydı mı
+func _fiske(p: Vector2) -> bool:
+	var c: Camera3D = main.dukkan.cam
+	var yon := (c.unproject_position(Vector3(1, Y, 0)) - c.unproject_position(Vector3(0, Y, 0))).normalized()
+	return (p - _bas).dot(yon) > 90.0
+
+
 func birakildi(p: Vector2) -> void:
 	if not tut.has("n"):
 		return
@@ -1037,10 +1090,11 @@ func birakildi(p: Vector2) -> void:
 			para_koy(e["v"], n.position)
 		n.queue_free()
 		return
-	# hızlı kaydırma: parmak okuyucuyu geçtiyse okut
+	# ürün dokunarak değil kaydırarak okunur: okuyucunun üstüne taşındıysa
+	# ya da parmak okuyucuya doğru hızlıca kaydırıldıysa (fiske) okut
 	if not e["okundu"] and Gorsel.kg(e["u"]):
 		pass
-	elif not e["okundu"] and ((e["h"] as Vector3).x > -.10 or (Durum.var_mi("okuyucu") and p.distance_to(_bas) < 40)):
+	elif not e["okundu"] and ((e["h"] as Vector3).x > -.10 or _fiske(p)):
 		_tara(e)
 	if e["okundu"]:
 		_torbaya(e)

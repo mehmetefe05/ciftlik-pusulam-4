@@ -54,7 +54,7 @@ static func sube_alinabilir() -> bool:
 
 static func zincir_kurulabilir() -> String:
 	if Durum.mekan != "market":
-		return "Önce Halil Market'e taşınmalısın."
+		return "Önce 30. güne ulaşıp Halil Market'e taşınmalısın."
 	if Durum.subeler.size() < ZINCIR_SUBE:
 		return "Önce %d şube aç (şu an %d)." % [ZINCIR_SUBE, Durum.subeler.size()]
 	if Durum.para < ZINCIR_FIYAT:
