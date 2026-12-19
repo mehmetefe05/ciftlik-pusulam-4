@@ -44,7 +44,12 @@ func _hazirla(n: Node) -> void:
 		for i in me.get_surface_count():
 			var m := me.surface_get_material(i)
 			var mad := m.resource_name if m else ""
-			mi.set_surface_override_material(i, _boya if mad.begins_with("Boya") else Malzeme.palet)
+			var yeni: Material = Malzeme.palet
+			if mad.begins_with("Boya"):
+				yeni = _boya
+			elif mad.begins_with("Cam"):
+				yeni = Malzeme.cam
+			mi.set_surface_override_material(i, yeni)
 		var ad := String(mi.name)
 		if ad.begins_with("govde"):
 			_govdeler.append(mi)

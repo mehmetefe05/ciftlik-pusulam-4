@@ -11,6 +11,7 @@ var toprak: StandardMaterial3D
 var kaldirim: StandardMaterial3D
 var golge: StandardMaterial3D
 var cizgi: StandardMaterial3D
+var cam: StandardMaterial3D
 var _boya_onbellek := {}
 
 
@@ -51,6 +52,15 @@ func _ready() -> void:
 	cizgi = StandardMaterial3D.new()
 	cizgi.albedo_color = Color(0.93, 0.92, 0.88)
 	cizgi.roughness = 0.75
+
+	# araç camı: koyu, yansıtıcı, yarı saydam (içerisi görünsün)
+	cam = StandardMaterial3D.new()
+	cam.albedo_color = Color(0.1, 0.13, 0.16, 0.5)
+	cam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cam.metallic = 0.85
+	cam.roughness = 0.06
+	cam.metallic_specular = 0.9
+	cam.cull_mode = BaseMaterial3D.CULL_DISABLED
 
 	golge = StandardMaterial3D.new()
 	golge.albedo_texture = _golge_dokusu()

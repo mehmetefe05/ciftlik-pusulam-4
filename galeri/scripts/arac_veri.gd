@@ -10,30 +10,30 @@ const KATALOG := [
 	{"ad": "Renolt Klio", "sinif": "Ucuz", "model": "klio", "taban": 6500, "yil": [1999, 2008]},
 	{"ad": "Opal Korsa", "sinif": "Ucuz", "model": "klio", "taban": 6000, "yil": [1998, 2007]},
 	{"ad": "Hyunday Aksent", "sinif": "Ucuz", "model": "korolla", "taban": 6800, "yil": [2000, 2009]},
-	{"ad": "Fiyat Dobla", "sinif": "Ucuz", "model": "pikap", "taban": 7500, "yil": [2001, 2010]},
+	{"ad": "Fiyat Dobla", "sinif": "Ucuz", "model": "van", "taban": 7500, "yil": [2001, 2010]},
 	# Orta (5.000 - 12.000)
 	{"ad": "Volksvagen Gulf", "sinif": "Orta", "model": "gulf", "taban": 12300, "yil": [2005, 2013]},
 	{"ad": "Fort Fokus", "sinif": "Orta", "model": "gulf", "taban": 11100, "yil": [2005, 2013]},
 	{"ad": "Toyoda Korolla", "sinif": "Orta", "model": "korolla", "taban": 13200, "yil": [2006, 2014]},
 	{"ad": "Renolt Megan", "sinif": "Orta", "model": "klio", "taban": 10500, "yil": [2006, 2014]},
-	{"ad": "Dasia Dastir", "sinif": "Orta", "model": "pikap", "taban": 14200, "yil": [2010, 2017]},
+	{"ad": "Dasia Dastir", "sinif": "Orta", "model": "suv", "taban": 14200, "yil": [2010, 2017]},
 	# İyi (12.000 - 30.000)
 	{"ad": "Volksvagen Pasat", "sinif": "İyi", "model": "korolla", "taban": 21800, "yil": [2012, 2019]},
 	{"ad": "Handa Sivik", "sinif": "İyi", "model": "korolla", "taban": 19000, "yil": [2012, 2019]},
-	{"ad": "Skode Süperb", "sinif": "İyi", "model": "korolla", "taban": 24100, "yil": [2013, 2020]},
-	{"ad": "Toyoda RAF4", "sinif": "İyi", "model": "pikap", "taban": 27600, "yil": [2013, 2020]},
-	{"ad": "Fort Rencır", "sinif": "İyi", "model": "pikap", "taban": 25300, "yil": [2012, 2019]},
+	{"ad": "Skode Süperb", "sinif": "İyi", "model": "luks", "taban": 24100, "yil": [2013, 2020]},
+	{"ad": "Toyoda RAF4", "sinif": "İyi", "model": "suv", "taban": 27600, "yil": [2013, 2020]},
+	{"ad": "Fort Rencır", "sinif": "İyi", "model": "suv", "taban": 25300, "yil": [2012, 2019]},
 	# Lüks (30.000 - 100.000)
-	{"ad": "Bavyera 5", "sinif": "Lüks", "model": "korolla", "taban": 52000, "yil": [2015, 2022]},
-	{"ad": "Mersedez E", "sinif": "Lüks", "model": "korolla", "taban": 58000, "yil": [2015, 2022]},
-	{"ad": "Oudi A6", "sinif": "Lüks", "model": "korolla", "taban": 50000, "yil": [2015, 2022]},
-	{"ad": "Range Rober", "sinif": "Lüks", "model": "pikap", "taban": 72000, "yil": [2016, 2023]},
-	{"ad": "Porshe 911", "sinif": "Lüks", "model": "gulf", "taban": 90000, "yil": [2014, 2022]},
+	{"ad": "Bavyera 5", "sinif": "Lüks", "model": "luks", "taban": 52000, "yil": [2015, 2022]},
+	{"ad": "Mersedez E", "sinif": "Lüks", "model": "luks", "taban": 58000, "yil": [2015, 2022]},
+	{"ad": "Oudi A6", "sinif": "Lüks", "model": "luks", "taban": 50000, "yil": [2015, 2022]},
+	{"ad": "Range Rober", "sinif": "Lüks", "model": "suv", "taban": 72000, "yil": [2016, 2023]},
+	{"ad": "Porshe 911", "sinif": "Lüks", "model": "spor", "taban": 90000, "yil": [2014, 2022]},
 	# Klasik
 	{"ad": "Tofaz Şahan", "sinif": "Klasik", "model": "sahan", "taban": 6000, "yil": [1985, 2001]},
 	{"ad": "Anadal", "sinif": "Klasik", "model": "sahan", "taban": 13000, "yil": [1972, 1984]},
 	{"ad": "Renolt Torus", "sinif": "Klasik", "model": "sahan", "taban": 5200, "yil": [1980, 1997]},
-	{"ad": "Volksvagen Vosvos", "sinif": "Klasik", "model": "klio", "taban": 15000, "yil": [1968, 1985]},
+	{"ad": "Volksvagen Vosvos", "sinif": "Klasik", "model": "bocek", "taban": 15000, "yil": [1968, 1985]},
 ]
 
 const PARCALAR := ["kaporta", "boya", "lastik", "ic", "motor"]

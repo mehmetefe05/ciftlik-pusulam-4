@@ -72,7 +72,7 @@ jobs:
           export EKRAN_KLASOR="$PWD/ekranlar"
           cd galeri
           timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
-          timeout 2400 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
+          timeout 4200 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
           grep -E "EKRAN|CIZIM|ERROR" ../logs/ekran.log | head -40
           ls ../ekranlar/*.png
       - uses: actions/upload-artifact@v4

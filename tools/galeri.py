@@ -584,6 +584,45 @@ def ofis_ic():
             kutu("i_ic", "G_AhsapKoyu", (cx2 + dx, cy2 - h2 / 2, arka - 0.012), (0.04, h2, 0.02))
     # klima iç ünitesi
     kutu("i_ic", "Palet", (OX - 0.6, y0 + 2.2, arka - 0.13), (0.95, 0.3, 0.22), pah=0.03, renk="duvar_beyaz")
+    # tavan pervazı (duvar-tavan birleşimi)
+    for (a, b, z) in [(x0, x1, arka - 0.03), (x0, x1, on + 0.03)]:
+        kutu("i_ic", "Palet", ((a + b) / 2, yt - 0.07, z), (b - a, 0.07, 0.06), pah=0.01, renk="duvar_beyaz")
+    for xx in (x0 + 0.03, x1 - 0.03):
+        kutu("i_ic", "Palet", (xx, yt - 0.07, OZ), (0.06, 0.07, arka - on), pah=0.01, renk="duvar_beyaz")
+    # sağ duvarda raf: maket arabalar, kupa, klasörler
+    rx_, rz_ = x1 - 0.13, OZ - 0.55
+    ry = y0 + 1.5
+    kutu("i_ic", "G_AhsapKoyu", (rx_, ry, rz_), (0.24, 0.035, 1.2), pah=0.006)
+    for dz in (-0.45, 0.45):
+        kutu("i_ic", "Palet", (rx_ + 0.04, ry - 0.12, rz_ + dz), (0.03, 0.12, 0.03), renk="metal_koyu")
+    for k, (dz, renk) in enumerate([(-0.42, "stop"), (-0.2, "plaka_mavi"), (0.02, "tabela_sari")]):
+        cz2 = rz_ + dz
+        kutu("i_ic", "Palet", (rx_, ry + 0.05, cz2), (0.08, 0.045, 0.17), pah=0.012, renk=renk)
+        kutu("i_ic", "Palet", (rx_, ry + 0.095, cz2 - 0.01), (0.07, 0.035, 0.08), pah=0.012, renk="cam")
+        for (ex, ez) in ((-0.035, -0.055), (0.035, -0.055), (-0.035, 0.055), (0.035, 0.055)):
+            silindir("i_ic", "Palet", (rx_ + ex, ry + 0.035 + 0.017, cz2 + ez), 0.017, 0.012, 8, renk="lastik", rz=math.pi / 2)
+    # kupa
+    silindir("i_ic", "Palet", (rx_, ry + 0.035, rz_ + 0.27), 0.05, 0.04, 10, renk="mermer_koyu" if False else "metal_koyu")
+    silindir("i_ic", "Palet", (rx_, ry + 0.075, rz_ + 0.27), 0.012, 0.08, 8, renk="amblem")
+    silindir("i_ic", "Palet", (rx_, ry + 0.155, rz_ + 0.27), 0.06, 0.1, 12, r2=0.035, renk="amblem")
+    # klasörler
+    for k, renk in enumerate(["plaka_mavi", "stop", "tabela_yesil", "plaka_mavi"]):
+        kutu("i_ic", "Palet", (rx_, ry + 0.035, rz_ + 0.4 + k * 0.05), (0.2, 0.26, 0.045), renk=renk)
+    # dosya dolabının üstünde yazıcı
+    kutu("i_ic", "Palet", (x1 - 0.3, y0 + 1.32, arka - 0.32), (0.42, 0.2, 0.36), pah=0.025, renk="duvar_gri")
+    kutu("i_ic", "Palet", (x1 - 0.3, y0 + 1.52, arka - 0.36), (0.3, 0.012, 0.22), renk="plaka")
+    kutu("i_ic", "Palet", (x1 - 0.42, y0 + 1.5, arka - 0.15), (0.12, 0.025, 0.05), renk="metal_koyu")
+    # kapı yanında askılık ve ceket
+    ax, az = OX + 2.3, on + 0.28
+    silindir("i_ic", "Palet", (ax, y0, az), 0.16, 0.03, 12, renk="metal_koyu")
+    silindir("i_ic", "Palet", (ax, y0 + 0.03, az), 0.022, 1.72, 8, renk="metal_koyu")
+    silindir("i_ic", "Palet", (ax, y0 + 1.75, az), 0.035, 0.04, 8, renk="metal_koyu")
+    for k in range(4):
+        a = k * math.pi / 2 + 0.4
+        kutu("i_ic", "Palet", (ax + math.cos(a) * 0.08, y0 + 1.66, az + math.sin(a) * 0.08), (0.16, 0.02, 0.02), yaw=-a,
+             renk="metal_koyu")
+    kutu("i_ic", "G_Kumas", (ax + 0.06, y0 + 0.92, az + 0.02), (0.08, 0.72, 0.42), pah=0.03, olcek=0.6)
+    kutu("i_ic", "G_Kumas", (ax + 0.07, y0 + 1.5, az + 0.02), (0.07, 0.14, 0.26), pah=0.03, olcek=0.6)
 
 
 def masa(mx, mz):

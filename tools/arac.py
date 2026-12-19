@@ -1046,6 +1046,7 @@ def disari_aktar_arac(ad, son):
 
 
 if __name__ == "__main__":
-    adlar = sys.argv[1:] or list(ARACLAR)
+    # Binek araçlar artık tools/araba.py ile üretilir; burada yalnız oyuncunun pikabı kalır.
+    adlar = sys.argv[1:] or ["pikap"]
     for a in adlar:
         arac_kur(a, ARACLAR[a])

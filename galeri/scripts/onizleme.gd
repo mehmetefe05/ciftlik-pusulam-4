@@ -8,6 +8,11 @@ const ARACLAR := [
 	["gulf", Color(0.15, 0.3, 0.6), 0.1, 0.0],
 	["korolla", Color(0.88, 0.88, 0.86), 0.0, 0.0],
 	["sahan", Color(0.85, 0.72, 0.4), 0.3, 0.1],
+	["luks", Color(0.1, 0.1, 0.12), 0.0, 0.0],
+	["suv", Color(0.45, 0.47, 0.5), 0.0, 0.0],
+	["spor", Color(0.9, 0.75, 0.1), 0.0, 0.0],
+	["van", Color(0.95, 0.95, 0.95), 0.1, 0.0],
+	["bocek", Color(0.3, 0.6, 0.75), 0.1, 0.0],
 ]
 
 
@@ -45,9 +50,14 @@ func _ready() -> void:
 		["onizle_arka", Vector3(x - 4 - 3.5, 1.7, -4.0), Vector3(x - 4.0, 0.7, 0)],
 	]
 	if secili.size() == 1:
-		goruntuler[0] = ["onizle_genel", Vector3(-8 + 5, 2.2, 5.5), Vector3(-8, 0.7, 0)]
-		goruntuler[1] = ["onizle_yakin", Vector3(-8 - 4.5, 1.4, 2.0), Vector3(-8, 0.7, 0)]
-		goruntuler[2] = ["onizle_arka", Vector3(-8 - 3.0, 2.0, -4.5), Vector3(-8, 0.7, 0)]
+		get_child(get_child_count() - 2).rotation_degrees.y = 0
+		var c := Vector3(-8, 0, 0)
+		goruntuler = [
+			["onizle_genel", c + Vector3(-3.9, 1.45, -4.7), c + Vector3(0, 0.62, -0.2)],
+			["onizle_yakin", c + Vector3(-6.2, 0.95, 0.0), c + Vector3(0, 0.62, 0)],
+			["onizle_arka", c + Vector3(3.7, 1.7, 4.6), c + Vector3(0, 0.62, 0.2)],
+			["onizle_far", c + Vector3(-1.9, 0.95, -3.4), c + Vector3(-0.55, 0.6, -1.9)],
+		]
 	for g in goruntuler:
 		kam.position = g[1]
 		kam.look_at(g[2])
