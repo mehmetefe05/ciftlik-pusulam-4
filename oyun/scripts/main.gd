@@ -496,8 +496,6 @@ func gunu_bitir() -> void:
 	var n := 0
 	if Durum.personel.has("tedarikci"):
 		n = _oto_siparis()
-	if n > 0:
-		arayuz.bildir("Nuri Abi yarın için %d koli sipariş verdi." % n, Color("2c5f8a"))
 	var gelen := 0
 	for u: String in Durum.yolda:
 		gelen += int(Durum.yolda[u])
@@ -510,6 +508,9 @@ func gunu_bitir() -> void:
 	Durum.kaydet()
 	Ses.cal("kapi")
 	arayuz.bildir("%d. gün. %s" % [Durum.gun, "Siparişler geldi: %d parça mal." % gelen if gelen > 0 else "Bu sabah gelen sipariş yok."], Color("2c8a55") if gelen > 0 else Color("6b4a34"))
+	# Nuri Abi siparişi dün akşam verdi; mesaj yeni günün sabahında okunur
+	if n > 0:
+		arayuz.bildir("Nuri Abi bugün için %d koli sipariş vermişti." % n, Color("2c5f8a"))
 	for x: Array in h:
 		arayuz.bildir(x[0], x[1], 6.0)
 
