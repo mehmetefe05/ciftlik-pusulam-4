@@ -1,0 +1,86 @@
+makarna|Prairie Gold|PASTA|Rotini · 1 lb
+pirinc|Valley Farms|RICE|Long grain · 2 lb
+cay|Hilltop|TEA|Black tea · 1 lb
+seker|Snowcap|SUGAR CUBES|2 lb
+salca|Sunny Acres|TOMATO PASTE|Tomato · 29 oz
+biskuvi|Snappy Jack's|COOKIES|Butter · 14 oz
+cips|Crinkle|CHIPS|Classic salted
+cikolata|Cocoa Creek|CHOCOLATE|Hazelnut · 3 oz
+cekirdek|Snip Snap|SEEDS|Roasted sunflower · 6 oz
+gofret|Layer Up|WAFERS|Chocolate
+deterjan|Twinkle|DETERGENT|Laundry · 100 fl oz
+sabun|Olive Branch|SOAP|4-pack
+sut|Green Meadow|MILK|Whole · 1 qt
+ayran|Old Churn|YOGURT DRINK|10 fl oz
+gazoz|Fizzbee|SODA|Lemon-lime
+su|Pine Spring|WATER|Spring · 1.3 gal
+yogurt|Green Meadow|YOGURT|Whole milk · 32 oz
+yumurta|Country Coop|EGGS|10 count
+mercimek|Valley Farms|LENTILS|Red · 2 lb
+un|Prairie Gold|FLOUR|All-purpose · 4 lb
+yag|Sunfield|COOKING OIL|Sunflower · 64 fl oz
+bal|Busy Hive|HONEY|Wildflower · 16 oz
+recel|Aunt Rose|JAM|Strawberry · 13 oz
+zeytin|Olive Branch|OLIVES|Black · 28 oz
+sampuan|Daisy|SHAMPOO|17 fl oz
+bulasik|Twinkle|DISH SOAP|Lemon · 25 fl oz
+kolonya|Morning Breeze|COLOGNE|Lemon · 13 fl oz
+dismacunu|Pearl|TOOTHPASTE|Mint
+pecete|Cottontail|NAPKINS|150 count
+tuvalet|Cottontail|TOILET PAPER|8 rolls
+peynir|Green Meadow|CHEESE|White · 1 lb
+tereyagi|Green Meadow|BUTTER|8 oz
+meyvesuyu|Backyard|JUICE|Orange · 1 qt
+kola|Fizzbee|COLA|1 liter
+sucuk|Ranch Hand|SAUSAGE|Smoked · 14 oz
+dondurma|Snowcap|ICE CREAM|Sweet cream · 1 qt
+kiyma|Ranch Hand|GROUND BEEF|85% lean · 1 lb
+tavuk|Country Coop|CHICKEN|Frozen thighs · 2 lb
+kofte|Ranch Hand|MEATBALLS|Homestyle · 14 oz
+balik|North Bay|FISH FILLETS|Frozen · 1 lb
+kahve|Porch Cup|COFFEE|Ground · medium roast
+hazirkahve|Porch Cup|INSTANT|Coffee · 7 oz
+ton|North Bay|TUNA|In olive oil · 5 oz
+misir|Sunny Acres|CORN|Whole kernel · 8 oz
+ketcap|Sunny Acres|KETCHUP|Mild · 20 oz
+sakiz|Bubbly|GUM|Spearmint
+pil|Bolt|BATTERIES|AA · 4-pack
+defter|Schoolhouse|NOTEBOOK|Graph · 80 sheets
+mendil|Cottontail|WET WIPES|Baby · 72 count
+bebekbezi|Little Ones|DIAPERS|Size 4 · 40 count
+yumusatici|Twinkle|SOFTENER|Lavender · 64 fl oz
+kasar|Green Meadow|CHEDDAR|Mild · 14 oz
+salam|Ranch Hand|SALAMI|Sliced · 7 oz
+sosis|Ranch Hand|HOT DOGS|Chicken · 1 lb
+meyveyogurt|Green Meadow|FRUIT YOGURT|Strawberry · 4-pack
+bulgur|Valley Farms|BULGUR|Coarse · 2 lb
+nohut|Valley Farms|CHICKPEAS|Dried · 2 lb
+fasulye|Valley Farms|NAVY BEANS|Dried · 2 lb
+tuz|Snowcap|TABLE SALT|Iodized · 26 oz
+pulbiber|Sunny Acres|CHILI FLAKES|3 oz
+sirke|Farmhouse|VINEGAR|Grape · 1 qt
+zeytinyagi|Olive Branch|OLIVE OIL|Extra virgin · 1 liter
+kraker|Snappy Jack's|CRACKERS|Sesame · 7 oz
+kek|Snappy Jack's|SNACK CAKES|Cocoa · 6-pack
+lokum|Sugar Shack|FUDGE|Chocolate · 12 oz
+helva|Sugar Shack|BRITTLE|Peanut · 1 lb
+findik|Snip Snap|HAZELNUTS|Roasted · 5 oz
+kakao|Cocoa Creek|COCOA|3.5 oz
+corba|Aunt Rose|SOUP MIX|Lentil · serves 4
+noodle|Prairie Gold|NOODLES|Chicken · 3 oz
+camasirsuyu|Twinkle|BLEACH|Ultra · 64 fl oz
+temizleyici|Twinkle|CLEANER|All-purpose · lemon
+disfircasi|Pearl|TOOTHBRUSH|Medium
+trasbicagi|Keen Edge|RAZORS|3-blade · 4-pack
+deodorant|Morning Breeze|DEODORANT|Fresh · 5 oz
+coptorbasi|Cottontail|TRASH BAGS|Large · 20 count
+ampul|Bolt|LED BULB|9 W · Daylight
+kalem|Schoolhouse|PENCILS|12-pack
+mama|Purrfect|CAT FOOD|Fish · 1 lb
+kefir|Old Churn|KEFIR|Plain · 1 qt
+puding|Green Meadow|PUDDING|Chocolate · 4-pack
+limonata|Backyard|LEMONADE|1 qt
+soda|Pine Spring|SELTZER|7 fl oz
+labne|Green Meadow|CREAM CHEESE|Spread · 14 oz
+kakaolusut|Green Meadow|CHOCO MILK|8 fl oz
+gazete|The Corner|GAZETTE|Daily paper · $1

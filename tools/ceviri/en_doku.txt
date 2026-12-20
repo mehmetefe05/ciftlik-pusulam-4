@@ -1,0 +1,27 @@
+tabela_ust|The Corner Store
+tabela_alt|GROCERIES · BREAD · NEWS
+eski_tabela|Harold's Grocery
+afis1_ust|FRESH<br>BREAD
+afis1_alt|Mornings 8 AM<br>Evenings 7 PM
+afis2_ust|ICE-COLD<br>SODA
+afis2_alt|SUMMER'S HERE
+veresiye|Tab<br>Book
+gazete|The Corner Gazette
+banka_0|MAIN STREET BANK
+banka_1|SYCAMORE BANK
+banka_2|MAGNOLIA BANK
+banka_3|HEARTLAND CARD
+kart_sahibi|LOCAL RESIDENT
+sokak_berber|BARBER
+sokak_kasap|BUTCHER
+sokak_eczane|PHARMACY
+sokak_terzi|TAILOR
+sokak_cayci|DINER
+zincir_ad|CHEAPCHAIN
+zincir_kiralik|FOR RENT
+zincir_indirim|20%<br>OFF
+zincir_ucuz|EVERYTHING<br>CHEAP!
+zincir_yakinda|COMING SOON
+para_ad|NEIGHBORHOOD DOLLAR
+madeni_buyuk|DOLLAR
+madeni_kucuk|CENTS

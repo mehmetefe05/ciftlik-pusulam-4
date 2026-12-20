@@ -1,0 +1,1520 @@
+1|Kasir
+2|Rak
+3|Kulkas
+4|Rak 2
+5|Kulkas 2
+6|Sayur
+7|Freezer
+8|Lorong
+9|Tablet
+10|Lewati hari
+11|Tutup
+12|Ambil alih kasir
+13|Serahkan kasir ke %s
+14|Sandi
+15|Elisa
+16|Roti
+17|Misi selesai! Hadiah di tablet: %s
+18|Misi: 
+19|Total
+20|Dibayar
+21|Kembalian
+22|Di nampan
+23|Beri
+24|Hitung sendiri
+25|Utang
+26|Catat di buku
+27|Bayar tunai saja
+28|Barcode tak terbaca!
+29|OK
+30|Ketik harga di kasir
+31|%s\nLabel: %s
+32|%s mau mencatat utang %s di buku.%s
+33| Utangnya sudah %s.
+34|Hari %d   %02d:%02d
+35|Hari %d   %s
+36|Malam
+37|Persiapan
+38|%s / %s
+39|Hari ke-%d selesai
+40|Target penjualan
+41|Tak ada pembeli kabur
+42|Kasir tanpa salah, rak penuh
+43|Penjualan (%d pembeli)
+44|Modal barang terjual
+45|Sewa dan listrik
+46|Gaji pegawai
+47|Roti basi dan rugi
+48|Penjualan
+49|Untung hari ini
+50|Di laci ada %s%s. Sekarang cek rak dan pesan barang untuk besok.
+51|, di buku utang %s piutang
+52|Cek rak, pesan barang
+53|Lanjut: hari ke-%d
+54|Main
+55|Main baru
+56|Batal
+57|Toko yang tersimpan akan dihapus. Mulai dari awal?
+58|Mulai dari awal
+59|Jeda
+60|Musik: %s
+61|nyala
+62|mati
+63|Efek suara: %s
+64|Hemat baterai
+65|Seimbang
+66|Mulus (60 FPS)
+67|Grafis: %s
+68|Kembali ke menu
+69|Tes: pindah ke Harun Mart
+70|Lanjutkan
+71|Lanjut
+72| Rp
+73|{tl:0}
+74|Semangat ya, Nak.
+75|Semoga berkah, Nak. Kakekmu pasti bangga kalau lihat.
+76|Semoga pagimu penuh rezeki.
+77|Cucu-cucu mau datang, rumah bakal ramai.
+78|Lutut sudah nggak kuat, tapi roti tetap beli di sini.
+79|Semalam Ibu bikin kue, nanti Ibu bawakan buat kamu juga.
+80|Alhamdulillah, warung Kakek Harun buka lagi.
+81|Wangi rotinya sampai ke ujung gang.
+82|Ibu datang pagi biar kamu nggak capek, Nak.
+83|Ibu cerita ke tetangga soal kamu terus.
+84|Salam buat kakekmu ya, jangan lupa.
+85|Assalamualaikum, gimana dagangannya?
+86|Kakekmu juga rajin begini dulu.
+87|Denyut nadi kampung ini ada di warung ini.
+88|Trotoar sudah saya laporkan ke kelurahan, nanti dibenerin.
+89|Pengin ngeteh dulu, tapi ada rapat.
+90|Dulu saya sering curhat sama Pak Harun di meja ini.
+91|Gula di pos RT habis lagi.
+92|Pos RT butuh sekotak teh, kamu ngerti lah.
+93|Kalian pedagang paling lama di gang ini.
+94|Alhamdulillah, kampung aman terkendali.
+95|Mampir ke pos ronda nanti malam, kopinya ada.
+96|Kampung sepi, cuma lampu warungmu yang nyala.
+97|Malam masih panjang, butuh teh.
+98|Rolling door-nya kunci yang benar, saya ikut jaga.
+99|Mulai ronda, bismillah.
+100|Kucing di pojok nungguin di depan pintumu lagi.
+101|Jam segini cuma warungmu yang buka.
+102|Dingin banget, sudah pakai jaket?
+103|Lampu jalan mati lagi, sudah saya lapor ke kelurahan.
+104|Kopi dan gorengan, bensinnya orang ronda.
+105|Burung malam belanjanya di sini.
+106|Bang, buru-buru nih, kuliah mau mulai.
+107|Halo Bang, belanja gaya anak kos.
+108|Akhirnya UTS kelar!
+109|Teman kos katanya mau masak pasta. Gue nggak percaya.
+110|Nanti kalau beasiswa cair, gue lunasin semua, Bang.
+111|Sarapan? Keripik juga sarapan kok, menurut gue.
+112|Bang, yang paling murah aja, tanggal tua.
+113|Bang, lebih murah dari kantin. Jangan bilang ibu kantin ya.
+114|Belajar tanpa kuaci itu mustahil, Bang.
+115|Anak-anak kos pada nanyain Abang.
+116|Dosen kasih contoh warung kelontong di kelas, gue ceritain Abang.
+117|Om, ini berapa?
+118|Disuruh Ibu, tapi daftarnya lupa.
+119|Aku cetak tiga gol tadi!
+120|Uangnya dari celengan aku.
+121|Mau beliin teman sekelas juga.
+122|Om, ada kartu gambar nggak?
+123|Raporku bagus banget!
+124|Om, segini dapat permen berapa?
+125|Tadi di sekolah gambar-gambar, aku gambar warung ini.
+126|Kata Bapak, 'salam buat Om warung'.
+127|Om punya kucing nggak?
+128|Ini aku beli pakai uangku sendiri!
+129|Aku beliin adikku satu juga.
+130|Kata Bu Guru, bacaku pintar banget.
+131|Om, kucingnya ada?
+132|Besok aku ulang tahun!
+133|Mama nunggu di luar, cepat ya, Om.
+134|Mama bilang beli dua, tapi aku beli tiga.
+135|Gigiku goyang, lihat deh!
+136|Ini warung kesukaanku.
+137|Om, cokelat ini mahal nggak?
+138|Halo, semangat ya.
+139|Semoga laris!
+140|Baru pulang kerja, mampir siapa tahu ada yang perlu di rumah.
+141|Warungnya makin hari makin cantik.
+142|Teman-teman mau datang, masa tangan kosong.
+143|Untung keburu sebelum tutup.
+144|Cuacanya cerah ya hari ini?
+145|Baru pulang dari apotek, kaki rasanya mau copot.
+146|Ibu nunggu buat makan malam, beli sesuatu dulu.
+147|Wangi warung ini bikin ingat masa kecil.
+148|Akhir pekan ada tamu, lihat-lihat dulu dari sekarang.
+149|Semoga laris, Mas.
+150|Dapat daftar belanja dari rumah lagi.
+151|Tukang mana bisa makan tanpa roti.
+152|Seharian ngecat, pinggang rasanya patah.
+153|Kalau tembokmu butuh cat, nomorku ada di kamu.
+154|Istri bilang jangan lupa. Lupa lagi deh.
+155|Kuas nggak lepas dari tangan, beli teh dulu.
+156|Temboknya awet nih, salam buat tukangnya.
+157|Istri bilang 'jangan pulang tangan kosong', jadi ke sini.
+158|Hari ini tiga rumah kucat, hadiahnya yogurt minum.
+159|Selamat siang.
+160|Halo, saya ambil ini ya.
+161|Baru pulang sekolah, semalaman mau koreksi ulangan.
+162|Label harganya rapi sekali, bagus.
+163|Habis rapat wali murid, capek sekali.
+164|Mau ada tamu, baru ingat sekarang.
+165|Murid-murid saya suka sekali sama kamu.
+166|Besok ujian, kertas ulangan sudah menunggu.
+167|Rapat komite sekolah molor.
+168|Labelnya saja rapi, kelihatan cucu orang berpendidikan.
+169|Halo, semangat ya.
+170|Makasih, Bos.
+171|Dari pangkalan taksi, mau beliin anak-anak.
+172|Macetnya parah, jangan ditanya.
+173|Nanti malam ada bola, masa nggak siap camilan.
+174|Ambil cepat terus cabut.
+175|Mau saya yang buka dasar hari ini?
+176|Di pangkalan giliran saya, cepat ya.
+177|Penumpang mau ke bandara, butuh makan di jalan.
+178|Taksinya goyang, yogurtnya tutup rapat ya.
+179|Shift malam, termos teh sudah diisi?
+180|Kacamata Nenek bawa, sekarang bisa baca label.
+181|Kamu cucunya Harun, Nenek langsung tahu.
+182|Nenek jalan pelan-pelan saja, nggak buru-buru, Nak.
+183|Waktu muda Nenek beli permen gula di warung ini.
+184|Dulu di warung semua dijual pakai timbangan.
+185|Cucu tetangga katanya mau nikah, sudah dengar?
+186|Kaki pegal, tapi nggak ke sini rasanya kurang.
+187|Dulu rak ini cuma peti kayu.
+188|Cucu Nenek nanyain kamu, katanya suka.
+189|Nak, sebut harganya keras-keras, Nenek kurang dengar.
+190|Assalamualaikum, Nak.
+191|Kakekmu sahabat saya empat puluh tahun.
+192|Baru dari masjid, ambil roti terus pulang.
+193|Harun bikin meja ini pakai tangannya sendiri.
+194|Semoga Allah kasih berkah.
+195|Namanya juga tua, tiap hari jalan yang sama.
+196|Habis salat, nggak afdal kalau belum beli roti.
+197|Empat puluh tahun saya ngopi sama Harun di pojok ini.
+198|Cucu-cucu mau datang, beli permen dulu.
+199|Semoga Allah lancarkan usahamu, Nak.
+200|Hai! Aku kabur dari perpus.
+201|Rehat kopi sebentar, habis ini balik lagi.
+202|Bisa pakai kartu? Aku nggak bawa tunai.
+203|Deadline tugas tengah malam, butuh energi.
+204|Anak-anak kos pada titip ke aku.
+205|Aku foto warungnya, lucu banget.
+206|Kopi di kampus mahal banget, di sini penyelamat.
+207|Hari ini aku presentasi, doain ya!
+208|Nanti teman-temanku kuajak ke sini.
+209|Butuh energi, tapi yang sehat.
+210|Halo, saya agak buru-buru.
+211|Lima menit lagi saya rapat.
+212|Bisa cepat sedikit?
+213|Maaf, telepon saya bunyi terus.
+214|Mau beli sesuatu buat kantor.
+215|Dari pengadilan, hari yang panjang.
+216|Hari ini tiga sidang, kepala penuh.
+217|Kirain kartu ketinggalan, untung ketemu.
+218|Saya ke sini karena kamu cepat.
+219|Sempat-sempatin beli buat makan malam.
+220|Baru selesai latihan, lapar.
+221|Halo, Bang!
+222|Hari ini lari sepuluh kilo.
+223|Mau nanya ada protein nggak, tapi ya sudahlah.
+224|Nanti malam futsal, ikut nggak?
+225|Air, butuh air yang banyak.
+226|Futsal malam ini, tim minta air.
+227|Hari ini latihan otot, capek.
+228|Menu atlet: pisang, air, sama cokelat.
+229|Tadi cetak gol, waktunya merayakan.
+230|Wah, warungnya buka lagi, masya Allah.
+231|Uang pensiun cair, sekalian mampir.
+232|Di warung kopi kami ngobrolin kamu, kamu hebat.
+233|Kata dokter jangan makan manis, tapi…
+234|Kamu bisa main catur?
+235|Ambil biskuit ini dulu sebelum istri lihat.
+236|Kalau sudah pensiun, waktu nggak habis-habis, Nak.
+237|Di warung kopi kami ngomongin kamu, yang baik-baik.
+238|Istri kasih daftar, kacamata ketinggalan.
+239|Waktu muda saya juga pedagang, ngerti lah urusan ini.
+240|Dik, ada uang receh di laci?
+241|Gantian belanja di tempat saya juga ya.
+242|Sesama pedagang saling beli, itu aturannya.
+243|Daging baru datang, makanya telat.
+244|Pegawai kabur, sendirian lagi deh.
+245|Semoga laris, Dik.
+246|Dik, gimana dagangan hari ini?
+247|Solidaritas pedagang, beli di kamu.
+248|Kios saya tinggal ke anak buah, lima menit.
+249|Biar ada minimarket, pedagang kampung tetap berdiri.
+250|Hello! Selamat… siang!
+251|Very nice shop! Bagus sekali!
+252|'Kelontong'… apa artinya?
+253|Teh manis, please? Es teh!
+254|Terima… terima kasih!
+255|Wow, real kampung shop!
+256|Hari ini… matahari… bagus sekali!
+257|Roti wijen! I love it!
+258|Terima kasih, teman! Danke!
+259|Kelontong is my favourite Indonesian word.
+260|Yang biasa, kamu tahu lah.
+261|Kayak tiap hari, saya nggak pernah ganti.
+262|Jam yang sama, pesanan yang sama.
+263|Lihat saya saja kamu sudah tahu mau beli apa.
+264|Sudah kebiasaan, tiap hari saya di sini.
+265|Pagi! Rajin amat bukanya.
+266|Pagi, rotinya masih hangat?
+267|Selamat pagi.
+268|Untung pagi-pagi sudah buka.
+269|Selamat malam, untung keburu sebelum tutup.
+270|Biar makan malam nggak ada yang kurang.
+271|Seharian berdiri terus, kamu juga ya.
+272|Selamat malam, Mas.
+273|Temboknya jadi kinclong!
+274|Bau catnya saja enak.
+275|Keramik barunya cocok sekali.
+276|Lantainya jadi bagus begini.
+277|Wah, di dalam jadi terang.
+278|Sekarang labelnya kelihatan.
+279|Warungnya jadi luas!
+280|Kakek Harun bisa nangis kalau lihat ini.
+281|Ada kulkas, dingin banget!
+282|Sekarang ada yang dingin-dingin juga.
+283|Coba ada %s juga.
+284|Kalau ada %s, langsung saya beli.
+285|Saya cari %s nggak ada, nanti ada?
+286|Kalau jual %s juga, lengkap deh.
+287|Makasih, semoga laris!
+288|Makasih, semoga berkah.
+289|Makasih banyak!
+290|Saya datang lagi ya.
+291|Semoga Allah tambah rezekimu.
+292|Ayo, semangat ya.
+293|Terima kasih banyak, sampai jumpa.
+294|Warung kakekmu ada di tangan yang tepat.
+295|Cepat juga kamu, mantap!
+296|Nanti saya ceritain ke tetangga.
+297|Makasih, semoga awet.
+298|Untung ada kamu di kampung ini.
+299|Ya sudah, saya pamit.
+300|Lama banget, saya pergi saja!
+301|Antrean kok panjang terus…
+302|Nggak bisa begini, nggak jadi!
+303|Ada masakan di kompor, nggak bisa nunggu.
+304|Besok saya datang lebih pagi deh.
+305|Ya sudah, lain kali saja.
+306|Kaki pegal, nggak jadi.
+307|%s habis!
+308|%s habis, yah.
+309|Nggak ada %s? Raknya kosong…
+310|Padahal saya datang buat %s.
+311|%s kosong lagi?
+312|Kurang nih, coba hitung lagi.
+313|Kembaliannya ada yang salah.
+314|Mas, kayaknya kurang deh.
+315|Hitungannya nggak pas, bisa dicek?
+316|Kebanyakan, ini ambil lagi.
+317|Eh eh, ini kelebihan. Biar rezekinya halal.
+318|Salah hitung, lebihnya di sini.
+319|Boleh dicatat di buku utang?
+320|Dompet ketinggalan di rumah, catat dulu ya?
+321|Awal bulan saya bayar, catat saja.
+322|Kakekmu selalu mau mencatat, kamu juga kan?
+323|Nanti gajian saya bayar, boleh?
+324|Semoga Allah membalas, nggak akan lupa.
+325|Makasih, sebelum awal bulan saya bayar.
+326|Kamu kayak kakekmu, sehat selalu ya.
+327|Oke, coba saya cek kantong… nah, ada.
+328|Oke deh, saya bayar tunai.
+329|Ya sudah, mau gimana lagi, tunai.
+330|Sekalian kantong plastiknya ya.
+331|Minta kantong juga, kalau nggak repot.
+332|Ini nggak kebawa pakai tangan, butuh kantong.
+333|Tas belanja ketinggalan, minta kantong ya.
+334|Kartunya nggak bisa? Ya sudah, tunai saja.
+335|Nggak ada mesin EDC di sini? Saya cari uang kecil dulu.
+336|Oh, nggak bisa pakai kartu, oke.
+337|Tadi minta kantong sih… ya sudah, saya ambil satu.
+338|Kantongnya lupa, saya ambil sendiri.
+339|Saya kan nggak minta kantong!
+340|Kantongnya ambil lagi saja, saya bawa tas.
+341|Swalayannya cocok banget buat kalian.
+342|Aku suka banget sama Harun Mart.
+343|Semua ada di satu tempat, makasih.
+344|%s agak naik harganya.
+345|%s di pasar lebih murah sih, tapi ya sudah.
+346|Harga %s kok segini?
+347|%s minggu lalu kayaknya lebih murah.
+348|Pak Usman bagus ngurus warung lama, saya mampir tadi.
+349|Pak RT masih ribut soal trotoar.
+350|Mbak apotek katanya lamaran.
+351|Kucing pojok kayaknya pindah ke swalayan!
+352|Sekampung lagi ngomongin Harun Mart.
+353|Katanya mau buka toko roti di gang sebelah.
+354|Pagi-pagi swalayannya sudah kinclong.
+355|Selamat malam, kasirnya masih ramai.
+356|Swalayannya makin besar, tapi belanjaan saya tetap sama.
+357|Lorongnya berubah, tapi saya masih ketemu tempatnya.
+358|Sudah jadi swalayan, tapi buku utangnya masih ada kan?
+359|Makin besar tapi nggak berubah, sehat selalu ya.
+360|Kasirnya banyak sekali! Zaman saya cuma ada satu meja.
+361|Salam dulu ke pembeli, baru hitungan. Di sini juga begitu.
+362|Raknya penuh, hati saya senang, Nak.
+363|Usman merawat warung lama dengan baik, jangan khawatir.
+364|Harun Mart… namaku kamu hidupkan terus, Nak.
+365|Anak buahmu cepat, tapi kamu tetap awasi ya.
+366|Pulang kerja, belanja mingguan di sini sekarang.
+367|Swalayannya bagus banget!
+368|Keranjang sudah penuh, ke kasir sekarang.
+369|Siapa yang nyusun rak sebanyak ini, mantap.
+370|Swalayannya besar, kalau butuh cat tembok nomorku ada.
+371|Lorong alat tulis sangat membantu saya.
+372|Labelnya masih rapi sekali, bagus.
+373|Habis rapat wali murid, capek.
+374|Kalau ada parkirannya, lengkap deh.
+375|Lorong kopinya juara.
+376|Bisa pakai kartu, kan?
+377|Deadline tugas malam ini, wajib ada camilan.
+378|Kasirnya banyak jadi cepat, makasih ya.
+379|Beli camilan buat kantor.
+380|Coba buka lorong protein juga…
+381|Lagi siap-siap buat nanti malam.
+382|Kakekmu pasti bangga, swalayan segede ini!
+383|Troli biar Nenek yang dorong, walau lutut nggak kuat.
+384|Ini jadi swalayan paling besar di kampung.
+385|Pos RT butuh sekotak teh.
+386|Kampung sepi, cuma lampu kalian yang nyala.
+387|Kaca sebanyak ini gimana saya jaganya?
+388|Lorong mi instan menyelamatkan kami, Bang.
+389|Om, troli boleh aku yang dorong?
+390|Om, kucingnya ikut ke swalayan juga?
+391|Mama nunggu di mobil, cepat ya, Om.
+392|Ini swalayan kesukaanku.
+393|Nenek nyasar di swalayan segede ini, Nak.
+394|Kakekmu sahabat saya empat puluh tahun, pasti dia bangga.
+395|Semoga Allah kasih berkah, besar sekali tempatnya.
+396|Wah, swalayannya buka, masya Allah.
+397|Waktu muda saya juga pedagang, tapi belum pernah lihat yang segini.
+398|Dik, warung lama di tangan yang tepat, jangan khawatir.
+399|Sesama pedagang saling beli, itu aturannya.
+400|Roti di warung lama cepat habis hari ini, jadi ke sini.
+401|Semoga laris, Bos!
+402|Meja peninggalan kakek saya lap tiap pagi.
+403|Very big market! Besar sekali!
+404|Terima kasih!
+405|Too long… lama sekali! Bye!
+406|Sorry, bus tur saya mau berangkat!
+407|My guide is waiting, pemandu tunggu!
+408|Antre very long… bye bye.
+409|Museum closes soon, saya harus pergi!
+410|Thank you! Terima kasih!
+411|Bagus sekali! Very kind!
+412|Terima kasih, bye bye!
+413|Best shop di kampung!
+414|Five stars! Bintang lima!
+415|I will tell my friends, teman-teman saya!
+416|Lovely! Sampai jumpa!
+417|%s… no? Tidak ada?
+418|No %s? Oh, sedih.
+419|I wanted %s… tidak ada?
+420|%s finished? Habis?
+421|I cannot find it… tidak ketemu. Bye!
+422|Where is it? Hmm, okay, bye.
+423|Sorry… kembalian not correct? Kurang?
+424|Hmm, kembalian… some missing?
+425|I think this is less, kurang.
+426|Too much! Kelebihan, take back.
+427|No no, this is too much. Kebanyakan!
+428|You gave me extra, ini, ambil lagi.
+429|Bag, please? Kantong!
+430|One kantong, please.
+431|Plastic bag? Kantong, tolong.
+432|No card? Okay, cash. Tunai!
+433|Card not working? No problem, ada rupiah.
+434|Ah, only cash. Oke!
+435|I asked a bag… kantong? Never mind.
+436|You forgot kantong, I take one, okay?
+437|No bag, thank you! I have backpack.
+438|Kantong tidak, tas ada. Thank you!
+439|Electricity gone? Mati lampu? Wow.
+440|Dark shop! Very adventure!
+441|In my country also sometimes… no light.
+442|No electricity… cash then, okay.
+443|Everywhere dark, here light! Smart!
+444|Generator! Very clever, pintar!
+445|%s expensive? Mahal!
+446|Hmm, %s… cheaper at my hotel.
+447|%s price… harga turis?
+448|Do you have %s? No? Sayang!
+449|I look for %s… maybe besok?
+450|%s… tidak ada? Next time, please!
+451|Lama banget, nanti Mama marah!
+452|Jemputan sekolah mau berangkat, aku pergi!
+453|Bosan ah, aku pergi.
+454|Kata Mama 'cepat pulang', nggak jadi deh!
+455|Pertandingan mau mulai, teman-teman nunggu!
+456|Makasih, Om!
+457|Makasih, Om, dadah!
+458|Hore! Terima kasih!
+459|Besok aku datang lagi, Om!
+460|Mama juga titip salam!
+461|Makasih banyak, dadah!
+462|Yang aku cari nggak ada, nanti Mama marah…
+463|Nggak ada ya, aku cari di tempat lain.
+464|Om, kayaknya kembaliannya kurang.
+465|Om, nanti Mama hitung, ini kurang!
+466|Om, bisa hitung lagi?
+467|Om, kelebihan, ini ambil.
+468|Ini kelebihan, kata Mama harus dibalikin.
+469|Om salah hitung, lebihnya di sini.
+470|Om, boleh minta kantong?
+471|Tanganku nggak muat, butuh kantong.
+472|Boleh minta satu kantong?
+473|Om, aku tadi minta kantong…
+474|Om lupa kantongnya, aku ambil sendiri.
+475|Aku kan nggak minta kantong, Om!
+476|Mau kumasukin tas, nggak usah kantong.
+477|Om, mati lampu, serem!
+478|Belanja gelap-gelapan, seru banget!
+479|Di rumahku juga mati, TV-nya mati.
+480|Om, es krimnya jangan sampai meleleh!
+481|Di mana-mana gelap, di sini terang, keren!
+482|Om, itu suara apa? Genset ya?
+483|Kucing di pojok melahirkan, anaknya lima!
+484|Katanya mau dibikin polisi tidur di depan sekolah.
+485|Besok di sekolah ada karyawisata!
+486|Di kelasku ada murid baru.
+487|Di taman ada ayunan baru.
+488|Om, %s mahal banget sekarang!
+489|%s nggak cukup sama uang jajanku…
+490|%s kemarin lebih murah, Om.
+491|Pagi, Om!
+492|Mampir sebelum berangkat sekolah.
+493|Pagi, beli dulu sebelum jemputan datang.
+494|Selamat malam, Om!
+495|Disuruh Mama buat makan malam.
+496|Harus pulang sebelum gelap.
+497|Aku belinya itu-itu terus, Om tahu kan.
+498|Tiap pulang sekolah aku ke sini!
+499|Yang biasa, Om!
+500|Yang dicari nggak ketemu…
+501|Nggak ketemu, lain kali saja.
+502|Kevin, manajer MurahMart. Kita tetangga sekarang, selamat ya… buat Anda.
+503|Mau bersaing pakai rak berdebu begini? Ya sudah, semangat.
+504|Pembeli Anda bertambah… itu cuma untung-untungan, nanti juga lewat.
+505|Kantor pusat menanyakan Anda. Mereka agak terganggu.
+506|Urusan buku utang ini kira-kira bertahan berapa lama, ya?
+507|Harga Anda lumayan juga. Ambil barang dari mana?
+508|Kasir kami tanpa antrean, ternyata di sini juga. Menarik.
+509|Kasir kami scan dalam tiga detik. Anda?
+510|Masih pakai buku utang? Ini tahun 2026, Bro.
+511|Sudah lihat promo kami? Setengah harga!
+512|Toko ini cocoknya jadi museum. Museum.
+513|Warga sudah terbiasa belanja di kami. Jangan sedih.
+514|Persaingannya ketat, ya?
+515|Suatu hari Anda akan jual toko ini ke kami. Lihat saja.
+516|Persaingan itu bagus… buat kami.
+517|Saya ambil satu roti ini. Punya kami habis.
+518|Mejanya masih kokoh, dulu sengaja Kakek pesan yang bagus.
+519|Ke pembeli, salam dulu, baru hitungan.
+520|Lihat rak itu, zaman Kakek di situ kosong.
+521|Tehnya pas sekali seduhannya, Nak.
+522|Minimarket di seberang? Mereka nggak bisa jual hati kayak kita.
+523|Buku utang itu soal kepercayaan, jangan lupa.
+524|Ibunya Siti dulu juga beli roti di sini.
+525|Hitungan yang benar, sisanya ikut datang.
+526|Nggak capek kan? Kakek tiga puluh tahun berdiri di sini.
+527|Pak Harun! Sudah lama nggak ketemu!
+528|Wah, Pak Harun, balik jaga warung lagi?
+529|Pak Harun, cucunya masya Allah, kerjanya kayak singa.
+530|Hari ini Kakek perhatikan kamu, Nak. Sekarang kamu juga pedagang sejati.
+531|Tanganmu cepat, hitunganmu benar. Kakek bangga.
+532|Hari ini kamu agak grogi, nggak apa-apa. Kakek datang lagi nanti, kita lihat.
+533|Tergesa-gesa itu kerjaan setan. Lain kali lebih hati-hati ya.
+534|Roti di minimarket seberang basi, sudah dengar?
+535|Kasir di minimarket nggak kenal siapa-siapa, kamu beda.
+536|Tetangga ngomongin kamu terus, yang baik-baik.
+537|Manajer minimarket mondar-mandir sambil cemberut.
+538|Diskon di minimarket menggoda banget, jujur saja.
+539|Semua pada ke seberang, kamu harus bikin sesuatu.
+540|Minimarket nyebar brosur ke seluruh kampung.
+541|Harga di sini menurut saya agak tinggi.
+542|Anaknya Pak Hasan pulang dari pendidikan militer.
+543|Katanya Pak Hamdi satpam malam mau pensiun.
+544|Cucunya Bu Siti mau nikah, pestanya besar katanya.
+545|Besok malam ada laga derbi, siapin kuaci yang banyak!
+546|Besok ada bola, sekampung pasti kumpul di sini.
+547|Katanya besok Satpol PP mau razia.
+548|Katanya besok orang kelurahan keliling ke toko-toko.
+549|Lebaran sudah dekat, permen dan kue sudah siap?
+550|Besok Lebaran, anak-anak datang bawa uang THR.
+551|Katanya besok mau ada pemadaman listrik, sudah dengar?
+552|Langit gelap banget, besok bisa hujan deras dan banjir.
+553|Ada kabar harga di grosir mau naik.
+554|Persiapan nikahan sudah mulai, bakal ada pesanan besar.
+555|Katanya besok Kakek Harun mau mampir!
+556|Mati lampu lagi! PLN ngapain aja sih?
+557|Pemadaman ini nggak ada habisnya, bulan ini sudah berapa kali?
+558|Sudah lapor Pak RT, katanya diteruskan ke kelurahan. Hasilnya nol.
+559|Di rumah mati, di sini juga mati. Nyerah deh.
+560|Semoga isi kulkas nggak basi…
+561|Kartu pasti nggak bisa sekarang, tunai saja deh.
+562|Coba Pak Wali Kota lewat sini sekali, pasti ngerti!
+563|Sekampung gelap, kamu terang. Mantap!
+564|Kamu beli genset, pintar.
+565|Di mana-mana gelap, cuma warungmu yang terang.
+566|Selamat Idul Fitri, mohon maaf lahir batin!
+567|Selamat Lebaran, Om!
+568|Aku dapat THR, mau beli permen!
+569|%s di seberang lebih murah, tapi ya sudah.
+570|Rak penuh, toko bersih. Selamat, pertahankan.
+571|Ada rak kosong, ada barang tanpa label. Terpaksa saya denda.
+572|Harga ini keterlaluan! Saya buat berita acara, nanti kena denda.
+573|Satpol PP. Saya periksa rak dan label harga.
+574|KASIR 2
+575|KASIR %d
+576|Sembako
+577|Sarapan
+578|Perawatan diri
+579|Camilan
+580|Kopi · Kalengan
+581|Saus · Tisu
+582|Alat tulis
+583|Cukur · Perawatan
+584|Hewan peliharaan
+585|Susu · Minuman
+586|Daging olahan
+587|Bakeri
+588|Tiga puluh hari lagi, Nak, lalu saya pensiun. Ronda terakhir saya ditemani lampu warungmu.
+589|Dua puluh lima ronda lagi. Istri saya sudah bikin rencana kebun.
+590|Semalam dua truk nunggu di depan minimarket sampai pagi. Semoga bukan apa-apa.
+591|Tinggal lima belas hari. Entah berapa musim hujan saya lewati sama kakekmu di pojok ini.
+592|Sembilan ronda lagi. Anak yang gantiin saya baik, saya titipkan kamu ke dia.
+593|Tinggal tiga malam. Peluit saya nanti buat kamu, kenang-kenangan.
+594|Malam ini ronda terakhir saya, Nak. Jangan pernah padamkan lampu kampung ini.
+595|Cucu Ibu, Indah, sudah lamaran, nikahnya akhir bulan ini! Semuanya Ibu beli di sini.
+596|Undangan nikahan sudah dicetak. Punyamu nanti Ibu bawakan.
+597|Kami fitting kebaya pengantin, Ibu nangis, Nak, nangis.
+598|Masakan pesta mau dimasak ibu-ibu kampung, bahannya kami beli di kamu.
+599|Tinggal tiga hari! Ibu lagi siapkan daftar, jangan sampai raknya kosong.
+600|Nikahan Indah lancar sekali, semua orang nanyain permen dari kamu.
+601|Bulan ini ada pemilihan Ketua RT. Saya maju lagi, warga sudah kenal saya.
+602|Urusan trotoar beres, kelurahan sudah janji. Sebelum pemilihan dikerjakan.
+603|Calon satunya anak baik juga, tapi pengalaman itu lain. Menurutmu gimana?
+604|Tiga hari lagi pemilihan. Capek, tapi demi kampung, sepadan.
+605|Pemilihan selesai! Warga percaya saya lagi. Saya traktir kamu teh.
+606|Bang, UAS sudah mulai, sampai minggu depan gue cuma makan keripik sama teh.
+607|Ujian pertama lumayan, Bang. Beasiswa juga cair, hari ini gue lunasin semua utang.
+608|Teman kos pindah, sewa gue tanggung sendiri. Tanggal tua berat.
+609|Bang, gue dapat magang! Bukan di kantor pusat minimarket seberang kok, tenang.
+610|UAS kelar, lulus semua! Berkat teh warung ini.
+611|Skripsiku dikumpul bulan ini. Nggak tidur, kopi banyak.
+612|Di skripsi aku bahas toko: warung kelontong dan minimarket. Boleh aku tulis tentang kamu?
+613|Dosenku suka banget skripsiku, paling suka foto warungmu.
+614|Sudah dikumpul! Besok wisuda, datang ya kalau mau.
+615|Aku lulus! Gaji pertamaku buat belanja di sini.
+616|Ada perkara besar mulai di pengadilan, bulan ini saya pulang malam terus.
+617|Sidang ditunda, seminggu lagi kejar-kejaran.
+618|Perkaranya selesai, kami menang! Pertama kalinya saya pulang cepat, percaya nggak?
+619|Saya mau cuti, mampir sini dulu.
+620|Istri saya hamil, bulan ini lahiran. Taksi saya jalankan sampai malam.
+621|Kamar bayi sudah dicat, pink! Perempuan.
+622|Kata dokter bisa kapan saja, HP saya nyala terus.
+623|Anak kami kuberi nama Aisyah, nama neneknya. Dodolnya dari saya!
+624|Aisyah pertama kali senyum ke saya. Fotonya saya tempel di taksi.
+625|Di warung kopi kami ngomongin kamu: 'Cucunya Harun berani lawan minimarket.'
+626|Dompet saya jatuh entah di mana, kartu pensiun ada di dalamnya. Kalau ada yang lihat…
+627|Kata dokter berhenti makan manis. Mulai sekarang beli buah, bukan biskuit. Mungkin.
+628|Saya juara turnamen catur di warung kopi! Hadiahnya buat kamu, traktir dirimu teh.
+629|Minimarket buka konter daging, kios saya jadi sepi, Dik.
+630|Sesama pedagang harus kompak. Saya promosiin kamu ke pembeli, kamu promosiin saya.
+631|Pembeli saya balik lagi! Daging minimarket ternyata nggak bagus, semua sudah tahu.
+632|Pak Kevin mampir ke saya juga, orangnya capek. Katanya ditekan pusat.
+633|Halo! Saya Hans. Saya belajar bahasa Indonesia. Teh… tolong?
+634|Selamat pagi! Hari ini… cuaca… bagus! Betul?
+635|Saya dari Jerman. Kampung ini sangat… hangat. Hati saya hangat.
+636|Teman saya tanya: 'Belanja di mana?' Saya bilang: warung Pak Harun!
+637|Besok saya pulang ke negara saya. Terima kasih, warung ini jadi kampung saya.
+638|Harun waktu muda ganteng sekali, tahu nggak? Kami kenalan di meja ini, gara-gara setengah kilo gula.
+639|Tiap Lebaran kakekmu selalu menyisihkan permen buat Nenek. Kamu juga mau?
+640|Permen Lebaran Nenek sudah dapat, kamu kayak kakekmu, makasih ya, Nak.
+641|Saya kenal Harun waktu wajib militer. Waktu buka warung ini, saya ikut angkut batanya.
+642|Katanya kakekmu lagi kurang sehat, lututnya nggak kuat. Tapi hari kedua puluh dia pasti datang, saya tahu.
+643|Harun bangga sekali sama kamu. Ke saya dia cerita soal kamu terus.
+644|Proyek bangunan lagi sepi, Mas. Saya kerja di pembangunan minimarket, itu juga sudah selesai.
+645|Sudah dua minggu di rumah, untung istri saya jahit-jahit.
+646|Saya dapat kerja di proyek baru! Jadi mandor malah.
+647|Turnamen futsal kampung mulai, tim kami namanya 'Kelontong FC'! Bisa dibilang kamu yang kasih nama.
+648|Kami lolos perempat final! Air buat satu tim dari kamu ya.
+649|Kami masuk final! Ayo nonton, warungnya titip ke anak buah sejam.
+650|Kami juara! Pialanya boleh dipajang di etalasemu?
+651|Saya kasih tugas 'pedagang di kampung kita' ke murid. Anak-anak mau cerita tentang kamu.
+652|Murid-murid saya menggambar warungmu, lihat, ini yang paling bagus.
+653|Waktu karyawisata, boleh saya bawa anak-anak ke sini? Biar tahu warung kelontong itu apa.
+654|Aku mulai kerja baru, asisten di apotek pertama di kampung!
+655|Apoteknya ramai banget, pulang kerja langsung mampir sini.
+656|Bos bilang aku diangkat tetap! Mau beli yang manis-manis buat merayakan.
+657|Om, swalayan di seberang gede banget, tapi di sana nggak ada yang panggil aku 'jagoan'.
+658|Aku jadi kapten tim! Kata Mama, 'bilang ke Om warung'.
+659|Raporku keluar, nilainya bagus semua! Boleh dapat cokelat, kan?
+660|Aku nabung di celengan, mau beli sepeda!
+661|Celenganku sudah setengah! Tapi masih nggak bisa berhenti makan cokelat.
+662|Sepedaku sudah dibeli! Mau kutunjukin, ada di depan pintu.
+663|Kevin, manajer MurahMart. Kita tetangga sekarang. Semoga beruntung… Anda bakal butuh.
+664|Sudah lihat minggu diskon kami? Pusat bilang 'habisi warung kelontong'. Bukan urusan pribadi.
+665|Bukan kami yang panggil Satpol PP, sumpah. Tapi jujur, mereka datang ke Anda menguntungkan kami.
+666|Direktur nggak suka angka cabang ini. Gara-gara Anda… selamat.
+667|Ngobrol dengan Anda malam itu bikin lega. Saya kirim laporan ke pusat, kita lihat nanti.
+668|Pusat sedang membahas penutupan cabang ini. Harusnya saya nggak bilang ke Anda.
+669|Telepon dari Kakek
+670|Di telepon suara Kakek Harun bergetar: \"Gimana hari pertamamu, Nak? Meja kasirnya suka sama kamu?\"\n\nKamu ceritakan para pembeli, rak, dan tehnya. Kakek tertawa lama. \"Tiga puluh hari lagi Kakek datang lihat, siap-siap ya,\" katanya.
+671|Lampu di seberang
+672|Waktu menurunkan rolling door, pojok seberang terang kayak siang. Papan nama raksasa MurahMart mewarnai kampung jadi biru.\n\nPak Hamdi menghampirimu: \"Lampunya banyak, tapi hangatnya nggak ada di sana. Kamu tenang saja.\"
+673|Tamu di depan pintu
+674|Pak Hamdi menunjuk kucing putih di depan pintu: \"Sudah tiga hari dia tidur di sini. Kakekmu dulu kasih makan kucing, namanya Kapas. Ini pasti anaknya si Kapas.\"
+675|Di kolong rak
+676|Waktu bersih-bersih tutup hari, kamu menemukan dompet kulit tua di kolong rak. Isinya {tl:60000} dan kartu pensiun Pak Darto.
+677|Satu babak selesai
+678|Sepuluh hari berlalu. Rak penuh, kampung mulai kenal kamu. Tapi minimarket di seberang juga nggak diam: katanya promo baru terus datang dari pusat.\n\nDi telepon Kakek Harun cuma bilang: \"Ujian yang sebenarnya baru mulai, Nak.\"
+679|Pak Hasan
+680|Pak Hasan si tukang cat datang waktu rolling door diturunkan, matanya menghindar: \"Mas, kerjaan di proyek sudah habis. Utang di buku belum bisa saya bayar untuk sementara. Malu sebenarnya, tapi harus saya bilang.\"
+681|Poster pemilihan
+682|Pak RT Rizal datang membawa gulungan poster: \"Saya maju di pemilihan, boleh poster ini ditempel di kacamu? Sekampung lewat depan sini.\"\n\nCalon satunya juga salah satu langgananmu.
+683|Siapa yang melapor?
+684|Setelah Satpol PP pergi, Pak Usman berbisik: \"Katanya laporannya ke kelurahan datang dari seberang. Saya sih nggak lihat sendiri, tapi…\"\n\nKamu menoleh ke seberang. Pak Kevin sedang menelepon di balik kaca.
+685|Kabar gembira
+686|Pak Joko si sopir taksi masuk sambil berlari: \"Anak saya lahir! Aisyah! Saya bagi-bagi dodol ke sekampung!\"
+687|Tatapan Kakek
+688|Seharian Kakek Harun duduk di bangkunya, memperhatikanmu tanpa bilang apa-apa. Waktu pulang dia menyandarkan tongkatnya ke meja dan menaruh tangannya di bahumu.\n\n\"Warung ini sudah kenal kamu sekarang, Nak.\"
+689|Pak Kevin
+690|Waktu kamu menurunkan rolling door, Pak Kevin datang dari seberang. Dasinya dilonggarkan, wajahnya pucat.\n\n\"Pusat terus menekan saya. Angkanya nggak masuk. Boleh saya minum teh di sini? Saya nggak punya teman bicara.\"
+691|Tawaran dari seberang
+692|Kali ini Pak Kevin datang membawa daftar: \"Di gudang ada kardus yang tanggal kedaluwarsanya mepet. Pusat suruh musnahkan, sayang. Mau ambil setengah harga?\"
+693|Ronda terakhir
+694|Di ronda terakhirnya, Pak Hamdi mampir ke pintumu. Dia meletakkan peluitnya di meja.\n\n\"Tiga puluh tahun saya jaga gang-gang ini. Kalau lampu warungmu nyala, hati saya tenang. Besok hari besar, saya tahu. Semoga lancar, Nak.\"
+695|Kamu yang menemukan dompet saya! Kartu pensiun, foto cucu saya… semoga Allah membalas kebaikanmu, Nak.
+696|Dompet saya jatuh, kartu pensiun ada di dalamnya. Nggak ada yang lihat… ya sudah.
+697|Saya sudah kerja lagi, Mas! Saya nggak lupa kamu hapus utang itu, suatu hari kita impas.
+698|Saya menang pemilihan! Poster saya di kacamu, banyak yang lihat dari situ. Terima kasih.
+699|Taruh mangkuk makan
+700|Anak si Kapas sekarang kucing warung. Anak-anak pasti suka.
+701|Titip ke Pak Hamdi
+702|Pak Hamdi membawa kucing itu ke pos jaganya.
+703|Besok kasih ke Pak Darto
+704|Wajah senang Pak Darto pasti layak ditunggu.
+705|Serahkan ke pos RT
+706|Pak RT Rizal akan mengembalikan dompet itu ke pemiliknya.
+707|Nggak ada yang lihat…
+708|{tl:60000} masuk laci. Tapi ada yang terasa mengganjal di hati.
+709|Hapus utangnya
+710|Mata Pak Hasan berkaca-kaca. Kebaikan ini nggak akan dilupakan kampung.
+711|Hasan
+712|Bayar kalau dapat kerja
+713|Pak Hasan berterima kasih: \"Janji, dari gaji pertama.\"
+714|Tempel posternya
+715|Poster Pak RT Rizal ada di etalase. Pendukungnya bakal lebih sering datang.
+716|Warung milik semua, nggak usah
+717|Pak RT Rizal agak kecewa, tapi mengerti: \"Kamu benar, kakekmu juga begitu.\"
+718|Kirim kado bayi ({tl:20000})
+719|Pak Joko memelukmu waktu lihat kadonya: \"Kado pertama Aisyah dari kamu!\"
+720|Beri selamat
+721|Pak Joko menjabat tanganmu dan meninggalkan segenggam dodol di meja.
+722|Seduh teh, dengarkan
+723|Sejam Pak Kevin bercerita: pusat, target, keluarganya. Waktu pamit dia bilang, \"Kamu orang baik.\"
+724|Sudah mau tutup, maaf
+725|Pak Kevin mengangguk dan berjalan ke seberang dalam gelap.
+726|Ambil ({tl:100000})
+727|Kardusnya sudah diangkut ke gudang. Pak Kevin lega: \"Saya berutang budi.\"
+728|Nggak perlu
+729|Pak Kevin tersenyum maklum dan melipat daftarnya.
+730|Hari ketiga puluh
+731|Pagi itu truk-truk menunggu di pojok seberang. Kampung tetap setia padamu; kasir MurahMart kosong melompong.
+732|Pagi itu truk-truk menunggu di pojok seberang. Minimarket itu masih ramai, tapi pusat sudah muak dengan kerugian cabang ini.
+733|Tawaran Pak Kevin
+734|Sore itu Pak Kevin datang berjas, membawa sebuah map.\n\n\"Pusat menutup cabang ini. Rak, kasir, gudang… semuanya dijual. Karyawan bakal kehilangan kerja. Kamu yang paling kenal kampung ini. Mau ambil alih minimarketnya?\"
+735|Kakek Harun
+736|Malamnya Kakek Harun datang. Lama dia memandangi map itu, lalu mengeluarkan jam saku berantai dari kantongnya.\n\n\"Lima puluh tahun Kakek berdiri di balik meja ini. Kalau toko besar di seberang itu nanti namanya Harun Mart, tabungan Kakek juga buat kamu. Jam ini sekarang punyamu, sudah waktunya.\"
+737|Rekan tim baru
+738|Pak Kevin terdiam sejenak: \"Satu lagi… Saya tanya karena malam itu kamu menyeduhkan saya teh: boleh saya jadi wakil manajermu? Kali ini saya mau ada di pihak yang benar.\"
+739|MurahMart milikmu! Tunai %s, tabungan Kakek %s%s. Renovasi Harun Mart dimulai; sampai pembukaan, lanjut dengan warung dan cabang.
+740|, sisa %s dicicil selama sepuluh hari
+741|Harun Mart
+742|Pagi itu rolling door terangkat di depan kaca yang besar. Di papan nama tertulis huruf besar: HARUN MART.\n\nKakek Harun menggunting pita, sekampung bertepuk tangan.
+743|Tatanan baru
+744|Rak berjajar jadi lorong, rak pendingin memanjang satu dinding penuh. Pindah antarlorong pakai tombol \"Lorong\" di kiri.\n\nKasir tetap punyamu. Warung Kakek juga nggak tutup: Pak Usman yang jaga, tiap hari ada pemasukan kecil.
+745|Kampung Kita
+746|Lembah Hijau
+747|Pasar Lama
+748|Tepi Sungai
+749|Kampus
+750|Industri
+751|Pusat Kota
+752|pendapatan rendah
+753|pendapatan sedang
+754|pendapatan tinggi
+755|Minuman
+756|Kebersihan
+757|Murah
+758|Normal
+759|Mahal
+760|Slamet
+761|Gita
+762|Bambang
+763|Nur
+764|Taufik
+765|Sari
+766|Okta
+767|Heni
+768|Cahyo
+769|Astri
+770|Erwin
+771|Fitri
+772|Capai hari ke-30 dulu dan pindah ke Harun Mart.
+773|Buka %d cabang dulu (sekarang %d).
+774|Perlu %s di kas.
+775|%s: kas kurang %s. Kepercayaan pada manajer %s goyah.
+776|Truk tidak cukup: %s jalan dengan stok setengah. Beli truk.
+777|MegaMart buka toko di %s! Pangsamu di sana turun.
+778|Pemilik Swalayan
+779|Kamu membuka Harun Mart.
+780|Pemilik Jaringan
+781|Kamu mendirikan Jaringan Harun.
+782|Bos Wilayah
+783|Dengan empat cabang dan gudang pusat, separuh kota kenal kamu.
+784|Raja Ritel Kota
+785|Pangsa kota lewat 70 persen.
+786|Pedagang Sejati
+787|Gelar baru: %s!
+788|Pabrik di zona industri
+789|Pak Kevin membawa kabar: \"Ada pabrik besar dibuka di kawasan industri. Artinya ratusan buruh. MegaMart juga sudah mencium baunya.\"
+790|Investasi di industri (%s)
+791|Penduduk kawasan industri bertambah, cabang di sana makin laris.
+792|Tunggu dulu
+793|MegaMart mengincar kawasan industri.
+794|Banjir
+795|Pak Kevin di telepon: \"Gudang %s kebanjiran! Barangnya basah.\"
+796|Panggil asuransi (%s)
+797|Orang asuransi datang, cabang pulih dalam sehari.
+798|Kas tidak cukup: cabang jalan setengah selama tiga hari.
+799|Kita urus sendiri
+800|Cabang jalan setengah selama tiga hari.
+801|Kenaikan sewa
+802|Pak Kevin: \"Pemda menaikkan pajak sewa komersial lima belas persen. Pemilik gedung langsung ikut-ikutan.\"
+803|Terima
+804|Sewa cabang naik 15 persen.
+805|Tawar
+806|Tawaran berhasil: sewa tetap sama!
+807|Tawaran gagal: sewa naik 25 persen.
+808|Tuntutan gaji
+809|Karyawan cabang menulis surat: \"Harga naik, gaji kami nggak cukup.\" Pak Kevin: \"Mereka benar, tapi keputusan di tanganmu.\"
+810|Naikkan gaji
+811|Pegawai cabang senang, gaji naik 10 persen.
+812|Tolak
+813|Di %s ada mogok kerja sehari.
+814|Inspektur datang
+815|Pak Kevin: \"Inspektur kementerian keliling cabang minggu ini. Cabang tanpa manajer dan tak terurus bakal didenda.\"
+816|Siapkan cabang (%s)
+817|Cabang-cabang kinclong, pemeriksaan lancar.
+818|Untung-untungan saja
+819|Inspektur sangat puas dengan cabang. Reputasi naik!
+820|Inspektur menemukan kekurangan: denda %s.
+821|Festival
+822|Pak Kevin: \"Akhir pekan ada festival di sekitar %s. Kalau buka stan, pasti laris manis.\"
+823|Buka stan (%s)
+824|%s laku dua kali lipat selama dua hari.
+825|MegaMart diskon
+826|Pak Kevin menaruh koran di meja: \"MegaMart diskon tiga puluh persen untuk semua barang. Spanduknya di seluruh kota.\"
+827|Kita bikin promo juga (%s)
+828|Promo tandingan: pangsa kita aman.
+829|Tunggu saja, nanti lewat
+830|Pangsa turun di semua cabang.
+831|Total untung cabang 30 hari terakhir: %s\nJumlah cabang: %d · Pangsa kota: %d%%\nPaling untung: %s\nToko MegaMart: %d wilayah
+832|Laporan bulanan
+833|Raja kota
+834|Tiga perempat kota sekarang belanja di Jaringan Harun. Direktur MegaMart menyelipkan kartu ke tanganmu sambil menutup toko terakhirnya: \"Selamat. Kami meremehkan Anda.\"
+835|Malamnya Kakek Harun menunggu di depan gudang pusat. Di tangannya jam saku berantai yang lama itu.\n\n\"Kamu mulai dari satu rak, Nak. Lihat, sekarang seluruh kota jadi meja dagangmu. Tapi ingat: ke pembeli, salam dulu, baru hitungan.\"
+836|Permainan berlanjut
+837|Jaringan Harun terus tumbuh. Kembangkan cabang, ambil alih toko MegaMart yang tersisa, dan jangan lupa tetap jaga kasir!
+838|0,000 kg
+839|KANTONG!
+840|SELAMAT DATANG
+841|Dekatkan kartu
+842|%.3f kg
+843|KANTONG +{tl:25}
+844|+{tl:25} kantong
+845|Kantong terlupa
+846|Uang pas, tak ada kembalian.
+847|Uangnya kurang, masih %s lagi.
+848|Gesek kartu
+849|Menunggu HP
+850|Tidak terbaca
+851|Gesek lebih cepat
+852|PIN
+853|Disetujui
+854|Terima kasih
+855|Di label tertulis %s, kamu ketik kelebihan!
+856|Kurang %s!
+857|Tarik sampai bawah
+858|Warung Kakek Harun
+859|Kakekmu, Harun, membangun warung ini dengan tangannya sendiri tahun 1974. Lima puluh tahun roti, teh, dan keluh kesah kampung lewat di meja ini.
+860|Rolling door tertutup
+861|Waktu kakekmu pensiun, rolling door ditutup. Plesteran rontok, rak kosong, warga terbiasa ke swalayan di pasar.
+862|Surat dari Kakek
+863|“Nak, kuncinya sekarang di tanganmu. Ada satu rak, satu lemari roti, dan sedikit barang. Sisanya kerja kerasmu. Senyumlah pada pembeli, hitunglah dengan jujur.”\n\nKakekmu, Harun
+864|Proyek di pojok seberang
+865|Minggu kamu membuka warung, ada proyek bangunan di pojok seberang. Katanya minimarket besar mau masuk. Kampung bakal pilih siapa?
+866|Awal yang baru
+867|Tablet di meja satu-satunya barang baru di warung: dari situ kamu atur pesanan, upgrade, dan pegawai. Ayo, jadikan warung ini jantung kampung lagi.
+868|Buka\ntoko
+869|Lewati hari\n(~%d%% jual)
+870|Semalam ada bola: kampung ramai, penjualan naik.
+871|Hujan deras: pembeli sepi.
+872|Lebaran: anak-anak datang bawa THR.
+873|Mati lampu: kasir lambat, penjualan turun.
+874|Ada persiapan nikahan di kampung: keranjang penuh.
+875|Kabar harga grosir naik: pembeli kaget lihat harga.
+876|Satpol PP datang memeriksa.
+877|Hari dilewati: %d pembeli datang, %d barang terjual.
+878|%d barang tidak terjual karena tidak ada di rak. Isi rak dulu baru lewati.
+879|Warung Kakek (dijaga Pak Usman): +%s
+880|Cicilan swalayan dibayar: %s
+881|Dari cabang hari ini: %s · Pangsa kota %d%%
+882|Nama Harun Mart makin terkenal: level %d! Pembeli makin banyak, keranjang makin penuh.
+883|Ketenaran swalayan level %d · ke level berikutnya kurang untung %s.
+884|Ambil alih MurahMart
+885|Akhiri\nhari
+886|Kas minus. Hari ini tak bisa pesan, jual dulu stok yang ada.
+887|Hari ke-%d. %s
+888|Pesanan datang: %d barang.
+889|Pagi ini tak ada pesanan datang.
+890|Pak Nur sudah memesan %d kardus untuk hari ini.
+891|%s melunasi utangnya: +%s
+892|%s menghilang. %s melayang.
+893|Pesanan kilat di jalan, %d detik lagi sampai.
+894|Pesanan dibuat, datang besok pagi.
+895|Pesanan kilat datang! Kardusnya di area rak.
+896|Kurir %d dtk
+897| siap!
+898|%s sekarang dijual. Kardus pertama hadiah dari grosir.
+899|memesan sekitar 75 persen barang yang kurang
+900|memesan 95 persen barang yang kurang
+901|memesan semua barang yang kurang
+902|memesan semua yang kurang, grosir kasih diskon 5 persen untuk semua pesanan
+903|memesan semua yang kurang, grosir kasih diskon 10 persen untuk semua pesanan
+904|scan %s dtk per barang
+905|mengisi rak %d%% lebih cepat
+906|mengisi rak dengan kecepatan awal
+907|%s mulai bekerja!
+908|Radio Kakek sudah ada di meja!
+909|Papan nama lama Kakek sudah dipasang di dinding!
+910|Hadiah: +%s
+911|Buru-buru roti sore dimulai! Di rak dan gudang ada %d roti.
+912|Terima bayaran
+913|Cek yang kurang, pesan barang besok lewat tablet.
+914|Pesanan di jalan. Kalau siap, akhiri hari.
+915|Di sini beres. Tata rotinya juga, lalu buka toko.
+916|Kalau siap, buka toko.
+917|Ketuk kardus untuk membuka, seret barang ke slot yang menyala.
+918|Pegang barang, geser ke kanan lewat sinar merah.
+919|Pegang barang, geser ke kanan, ketik harga di label pakai tombol.
+920|Taruh sayur dan buah di timbangan, harganya dihitung sendiri.
+921|Barang berat: lebih mudah diangkat pakai dua jari.
+922|Minta kantong: ketuk tempat kantong (+{tl:25}).
+923|Kurangi uang yang dibayar dengan total, beri kembalian dari laci.
+924|Kalau beli layar dari tablet, kasir yang menghitung kembalian.
+925|Pegang kartu, gesek ke bawah lewat celah di samping.
+926|Dekatkan kartu ke layar mesin dan tahan.
+927|Ada pembeli menunggu di kasir!
+928|Kalau siap
+929|Di sini beres
+930|Lorong ini ada yang kurang, tapi stok di gudang habis. Pesan lewat tablet.
+931|Utang 
+932|Tip +
+933|%s sekarang milikmu! Untungnya masuk kas tiap malam.
+934|%s: %s
+935|Pesanan nikahan terkirim: %s + bonus %s!
+936|Kampung mati lampu, tapi genset menyala, dagang jalan terus!
+937|Mati lampu! Scanner barcode dan mesin EDC mati: ketik harga manual, kartu tak bisa.
+938|Listrik nyala, genset berhenti.
+939|Listrik nyala! Scanner jalan lagi.
+940|Pak Kevin, manajer MurahMart, datang ke warung…
+941|Petugas Satpol PP masuk: rak dan harga akan diperiksa!
+942|Pesanan nikahan tak terkejar, Bu Siti beli di tempat lain.
+943|Pesanan nikahan ada di tablet (tab Kampung). Siapkan sebelum 19:00!
+944|Lolos razia Satpol PP! Reputasi naik.
+945|%d slot kosong
+946|%d harga kemahalan (%s)
+947|Denda Satpol PP %s: %s.
+948| dan 
+949|Kakek Harun: \"%s\" Gelarmu: Pedagang Sejati!
+950|Kakek Harun: \"%s\"
+951|Mulai besok harga grosir naik 10 persen.
+952|Pangsamu di kampung: %d%% (%s%d)
+953|Lencana: %s (+%s)
+954|Petugas Satpol PP
+955|Kurir
+956|+%d %s
+957|Mega
+958|kosong
+959|Milikmu
+960|Bersaing
+961|MegaMart
+962|Kosong
+963|Kampung
+964|Pesan
+965|Upgrade
+966|Produk
+967|Pegawai
+968|Misi
+969|Tampilan
+970|Cabang
+971|Pesanan grosir
+972|Upgrade warung
+973|Jenis produk baru
+974|Buku utang
+975|Kampung dan pesaing
+976|Tampilan warung
+977|Isi yang kurang
+978|Di rak %d · Gudang %d%s\nKardus (%d isi) %s
+979| · Di jalan %d
+980|Tak ada yang kurang, rak dan gudang aman.
+981|Besok pagi · %s
+982|Kilat, 10 dtk · %s
+983|Uang tak cukup
+984|Tambah kardus
+985|Buka di hari ke-%d
+986|Dulu: rekrut %s
+987|Dulu: 
+988|Perlu %d bintang (punyamu %d)
+989|Dibeli
+990|Harga jualmu: jual murah bikin laris dan pangsamu naik, jual mahal untungnya naik tapi pembeli pindah ke seberang. Di atas %d%% dianggap kemahalan, Satpol PP akan mendenda.
+991|Beli %s · Jual %s (%d%%)%s
+992| · KEMAHALAN
+993|Kamu jual %d jenis. Jenis baru butuh slot kosong di rak atau kulkas yang cocok.
+994|Beli %s · Jual %s%s
+995|\nTak ada slot kosong: 
+996|beli rak baru
+997|beli kulkas
+998|beli perluasan lapak sayur
+999|beli lapak sayur
+1000|Semua
+1001|Kulkas
+1002|Ubah harga massal
+1003|%d produk · rata-rata %d%%
+1004|Awas: %s sekarang kemahalan (di atas %d%%). Kena denda saat razia Satpol PP!
+1005|Proyek di seberang masih jalan. MurahMart buka hari ke-3.
+1006|MurahMart sudah buka. Jaga pangsamu di kampung!
+1007|MurahMart tutup. Kampung milikmu!
+1008|Kamu %d%%
+1009|MurahMart %d%%
+1010|Penambah pangsa: hari bintang tiga, pembeli tak kabur, reputasi tinggi, harga pas. Rata-rata hargamu: %d%%
+1011|Gelarmu: 
+1012|Hari ini: 
+1013|Besok: 
+1014|%s: %d (ada %d)   
+1015|Pesanan nikahan · %s + bonus {tl:30000}
+1016|\nTerkirim!
+1017|\nTak terkejar.
+1018|\nSampai 19:00. Kalau ada yang kurang, pesan kilat.
+1019|Siapkan, kirim
+1020|Tampilan cuma hiasan: tak memengaruhi penjualan. Sekali beli, bisa diganti kapan saja.
+1021|Warna dinding
+1022|Ubin meja
+1023|Lantai keramik
+1024|Warna lampu
+1025| (cat dinding dulu)
+1026| (beli lantai keramik dulu)
+1027|Dipakai
+1028|Sudah punya
+1029|Pilih
+1030|Beli
+1031|Tanpa jaringan kamu bisa buka %d cabang (%d/%d). Gudang pusat, truk, dan MegaMart datang bersama jaringan.
+1032|Harun Grup · Pangsa kota %d%% (target %d%%) · %d cabang
+1033|Gudang pusat · %d/3
+1034|Beli grosir lebih murah: semua belanja %d%% lebih murah.
+1035|Gudang terbesar: belanja 15 persen lebih murah.
+1036|Truk · %d
+1037|Memasok cabang. Kapasitas %d cabang (sekarang %d). Kalau kurang, cabang jalan dengan stok setengah.
+1038|Armada kurir
+1039|Pesanan kilat datang dua kali lebih cepat tanpa biaya tambahan.
+1040|Kurir siap: pesanan kilat cepat tanpa biaya tambahan.
+1041|Merek Harun
+1042|Produk merek sendiri: belanja 5 persen lebih murah, cabang lebih untung.
+1043|Dulu: gudang pusat level 2
+1044|Di rak ada produk merek Harun.
+1045|Jaringan Harun: buka cabang di wilayah lain, rebut kota dari MegaMart.
+1046|Dirikan Jaringan Harun
+1047|Cabang tak terbatas, gudang pusat, truk, dan duel dengan MegaMart. Syarat: Harun Mart, %d cabang buka, %s.\n%s
+1048|Kamu siap!
+1049|Dirikan · 
+1050|Jaringan Harun berdiri! MegaMart juga masuk kota: toko pertamanya di Pusat Kota.
+1051|Cabang lamamu tetap jalan: %s
+1052|Penduduk %d ribu · %s%s · Pangsamu %d%%%s
+1053| · Terlaris: 
+1054| · MegaMart di sini!
+1055|Kampung Kita · Harun Mart
+1056|\nToko utamamu. Pangsa di sini tergantung ketenaran swalayan dan pangsa kampung.
+1057|%s · %s
+1058|%s\n%s\nMulai dengan %d rak, sewa harian %s
+1059|Beli · 
+1060|Dulu: Jaringan Harun
+1061|%s\nRak %d/%d · Pegawai %d/%d · Dekor %d/%d · Kemarin %s\nKotor harian ~%s, biaya %s
+1062|+Rak
+1063|+Pegawai
+1064|Renovasi
+1065|%s\n%s
+1066|\nselesai
+1067|Cabang tanpa manajer: hanya jalan 80 persen. Pilih satu calon:
+1068|Penjualan %s\nKejujuran %s\nGaji harian %s
+1069|Manajer %s
+1070|Penjualan %s · Kejujuran %s · Gaji %s
+1071|Ganti
+1072|Ragam produk (pilih 2; kalau cocok dengan yang laris di wilayah itu, omzet naik):
+1073|Kebijakan harga: murah laku banyak dan menambah pangsa, mahal laku sedikit tapi untung.
+1074|Promo (5 hari) · %s
+1075|Promo berjalan
+1076|Sebar brosur · %s
+1077|Beli MegaMart · %s
+1078|Untuk membeli MegaMart pangsa harus 72 persen (bikin promo)
+1079|Toko MegaMart di %s sekarang milik Jaringan Harun!
+1080|Pegawai digaji tiap hari. Makin dilatih, makin cepat.
+1081|\nGaji harian %s
+1082| · Buka di hari ke-%d
+1083| · Dulu: 
+1084| · Level %d / %d
+1085|\nLevel %d: %s
+1086|\nSetelah dilatih (%d): %s
+1087|Rekrut · 
+1088|Latih · 
+1089|Mahir
+1090|Total piutang: %s. Yang kamu percaya akan bayar, yang tidak bisa menghilang.
+1091|Buku kosong. Ada warga yang ingin belanja dengan ngutang.
+1092|Utang sejak %d hari
+1093|Tak ada utang
+1094| · Sejauh ini sudah bayar %s
+1095|Selesai
+1096|Hadiah: 
+1097| + radio Kakek
+1098| + papan nama lama Kakek
+1099|Ambil hadiah
+1100|Berjalan
+1101|Lencana (%d / %d) · masing-masing %s
+1102| · hari ke-%d
+1103|Pasta
+1104|Teh
+1105|Gula batu
+1106|Biskuit
+1107|Roti wijen
+1108|Cokelat
+1109|Keripik
+1110|Soda manis
+1111|Susu
+1112|Yogurt minum
+1113|Telur
+1114|Air (5 L)
+1115|Yogurt
+1116|Beras
+1117|Pasta tomat
+1118|Kuaci
+1119|Wafer
+1120|Deterjen
+1121|Sabun
+1122|Lentil
+1123|Tepung
+1124|Minyak goreng
+1125|Madu
+1126|Selai
+1127|Zaitun
+1128|Sampo
+1129|Sabun cuci piring
+1130|Minyak wangi
+1131|Pasta gigi
+1132|Tisu
+1133|Tisu toilet
+1134|Keju
+1135|Mentega
+1136|Jus buah
+1137|Kola
+1138|Sosis asap
+1139|Es krim
+1140|Daging giling
+1141|Paha ayam
+1142|Bakso
+1143|Fillet ikan
+1144|Tomat
+1145|Kentang
+1146|Bawang bombai
+1147|Kopi bubuk
+1148|Kopi instan
+1149|Tuna kaleng
+1150|Jagung kaleng
+1151|Saus tomat
+1152|Permen karet
+1153|Baterai
+1154|Buku tulis
+1155|Tisu basah
+1156|Popok bayi
+1157|Pelembut pakaian
+1158|Keju cheddar
+1159|Salami
+1160|Sosis
+1161|Koran
+1162|Yogurt buah
+1163|Bulgur
+1164|Kacang arab
+1165|Kacang merah
+1166|Garam dapur
+1167|Bubuk cabai
+1168|Cuka
+1169|Minyak zaitun
+1170|Krekers
+1171|Bolu
+1172|Dodol
+1173|Enting-enting
+1174|Kacang mete
+1175|Bubuk kakao
+1176|Sup instan
+1177|Mi instan
+1178|Pemutih
+1179|Pembersih lantai
+1180|Sikat gigi
+1181|Pisau cukur
+1182|Deodoran
+1183|Kantong sampah
+1184|Lampu LED
+1185|Pensil
+1186|Makanan kucing
+1187|Kefir
+1188|Puding
+1189|Limun
+1190|Air soda
+1191|Keju krim
+1192|Susu cokelat
+1193|Mentimun
+1194|Cabai hijau
+1195|Lemon
+1196|CAMILAN
+1197|KEBERSIHAN
+1198|SUSU · MINUMAN
+1199|ROTI SEGAR
+1200|PENDINGIN
+1201|KACANG-KACANGAN
+1202|PERAWATAN DIRI
+1203|MANISAN
+1204|KOPI · TEH
+1205|SAUS · MINYAK
+1206|TISU · KERTAS
+1207|ALAT TULIS
+1208|BATERAI · LAMPU
+1209|SUSU · SARAPAN
+1210|MINUMAN DINGIN
+1211|DAGING OLAHAN
+1212|KEJU · DESSERT
+1213|CUKUR · PERAWATAN
+1214|HEWAN PELIHARAAN
+1215|Layar kembalian
+1216|Kasir menampilkan kembalian yang harus kamu beri.
+1217|Kulkas minuman
+1218|Kulkas dingin 6 slot. Bisa jual susu, soda, yogurt minum.
+1219|Bunga dan poster
+1220|Warung jadi ceria, pembeli sedikit bertambah.
+1221|Cat dinding
+1222|Plesteran rontok hilang, pembeli bertambah.
+1223|Mesin EDC
+1224|Pembeli yang bawa kartu juga mulai datang.
+1225|Rak kedua
+1226|6 slot baru, tempat untuk 6 jenis produk baru.
+1227|Lampu baru
+1228|Warung yang remang jadi terang, pembeli bertambah.
+1229|Keramik kotak-kotak ganti lantai semen retak.
+1230|Bayar nirsentuh
+1231|Cukup dekatkan kartu, bisa bayar pakai HP juga.
+1232|Scanner barcode
+1233|Lewatkan barang di sinar merah, harga terbaca sendiri; tak perlu ketik manual.
+1234|Ban berjalan
+1235|Ban bermotor di meja kasir: barang mendekat ke scanner sendiri, kamu tinggal geser pakai jari untuk scan. Kalau mati lampu, ban berhenti.
+1236|Timbangan otomatis
+1237|Sayur dan buah di ban otomatis naik ke timbangan, ditimbang dan di-scan; kamu urus barang kemasan.
+1238|Pembaca label otomatis
+1239|Barang kemasan di ban di-scan berurutan tanpa kamu sentuh. Bersama timbangan otomatis, semua di kasir terbaca sendiri; kamu urus kantong dan uang.
+1240|Lapak sayur
+1241|Timbangan lama Kakek sudah diperbaiki: tomat, kentang, bawang dijual per kilo.
+1242|Perluasan lapak sayur
+1243|Undakan rendah di depan lapak dan tiga peti lagi: mentimun, cabai, lemon juga dijual.
+1244|Troli belanja
+1245|Pembeli mendorong troli: pilih lebih cepat, jalan lebih cepat, beli satu barang lebih banyak.
+1246|AC
+1247|Di warung yang sejuk, kesabaran pembeli naik 20 persen.
+1248|Freezer kaca di dinding kanan: bisa jual daging giling, ayam, bakso, ikan.
+1249|Genset
+1250|Menyala saat mati lampu: lampu tetap nyala, EDC jalan, tak ada yang rusak.
+1251|Papan neon
+1252|Papan nama yang berkilau: lebih banyak orang mampir dari jalan.
+1253|Kasir tambahan
+1254|Kasir kedua di kiri meja. Elisa pindah ke sana, kasir utama tetap punyamu.
+1255|Perluas warung
+1256|Dinding depan dimajukan: tempat rak dan kulkas baru.
+1257|Rak sarapan
+1258|6 slot baru di ruang besar.
+1259|Rak pendingin
+1260|Kulkas besar kedua: keju, sosis asap, es krim.
+1261|Rak kebersihan
+1262|6 slot baru lagi di ruang besar.
+1263|Sisi lain lorong A
+1264|Lorong kopi, teh, dan kalengan: dua rak lagi.
+1265|Rak dinding kanan
+1266|Dua rak baru di dinding kanan: 12 slot baru, ragam lebih banyak.
+1267|Lorong B
+1268|Pulau rak kedua di tengah: lorong saus, rumah tangga, alat tulis, dan baterai.
+1269|Lorong perawatan diri
+1270|Dua rak di ujung dinding kiri: perawatan diri, bayi, dan rumah tangga.
+1271|Kulkas daging olahan
+1272|Dua kulkas lagi di dinding belakang: daging olahan, keju, dan zaitun.
+1273|Rak depan kasir
+1274|Yang antre beli permen karet, cokelat, dan baterai: tiap pembeli belanja sedikit lebih banyak.
+1275|Kasir 3
+1276|Jalur baru di kiri Kasir 2. Kasirnya direkrut terpisah.
+1277|Kasir 4
+1278|Jalur paling kiri.
+1279|Kasir 5
+1280|Jalur di kanan kasir utama.
+1281|Kasir 6
+1282|Jalur paling dekat pintu masuk: penyelamat jam ramai.
+1283|Pegawai Kadek
+1284|Pegawai ketiga di swalayan: biar rak tak kosong walau lorong makin panjang.
+1285|Pegawai Deni
+1286|Pegawai keempat: rak tetap penuh bahkan di jam ramai.
+1287|Pegawai Edo
+1288|Pegawai kedua di swalayan: mengisi rak bersama Yusuf.
+1289|Pegawai Yusuf
+1290|Mengisi slot kosong dari gudang.
+1291|Pak Nur
+1292|Sore hari cek yang kurang dan memesan sendiri.
+1293|Kasir Elisa
+1294|Jaga kasir; kalau mau, kamu bisa ambil alih.
+1295|Kasir Sandi
+1296|Pindah ke kasir utama; jadi dua kasir jalan sendiri.
+1297|Kasir Zahra
+1298|Jaga kasir 3.
+1299|Kasir Made
+1300|Jaga kasir 4.
+1301|Kasir Eka
+1302|Jaga kasir 5.
+1303|Kasir Oki
+1304|Jaga kasir 6.
+1305|Isi rak, buka toko
+1306|Selesaikan hari pertama di warung Kakek
+1307|Pesan barang pertama lewat tablet
+1308|Pasang lapak sayur, jual pakai timbangan
+1309|Beli scanner barcode
+1310|Capai 7 jenis produk
+1311|Beli kulkas minuman
+1312|Capai hari ke-10
+1313|Beli mesin EDC
+1314|Jual {tl:150000} dalam sehari
+1315|Pasang rak kedua
+1316|Rekrut Yusuf
+1317|Capai 15 jenis produk
+1318|Rekrut Kasir Elisa
+1319|Raih gelar Pedagang Sejati
+1320|Capai 25 jenis produk
+1321|Jual {tl:600000} dalam sehari
+1322|Jual semua produk
+1323|Bu Siti
+1324|Pak RT Rizal
+1325|Pak Hamdi, satpam malam
+1326|Rizky
+1327|Budi
+1328|Dimas
+1329|Arif
+1330|Putri
+1331|Nabila
+1332|Salsa
+1333|Ayu
+1334|Mega
+1335|Dewi
+1336|Bu Ani
+1337|Bu Rina
+1338|Pak Joko
+1339|Pak Agus
+1340|Pak Teguh
+1341|Nek Ijah
+1342|Nek Romlah
+1343|Kakek Ismail
+1344|Nadia
+1345|Citra
+1346|Intan
+1347|Bu Diana
+1348|Pengacara Rani
+1349|Bayu
+1350|Eko
+1351|Andi
+1352|Pak Darto
+1353|Pak Oman
+1354|Pak Usman (daging)
+1355|Turis John
+1356|Turis Hans
+1357|Krem
+1358|Biru langit
+1359|Hijau mint
+1360|Persik
+1361|Lavender
+1362|Ubin toska
+1363|Bata
+1364|Biru dongker
+1365|Zamrud
+1366|Keramik merah
+1367|Hitam putih
+1368|Biru putih
+1369|Hijau krem
+1370|Cahaya hangat
+1371|Cahaya alami
+1372|Senja
+1373|Proyek di seberang
+1374|Ada proyek di pojok seberang. Katanya minimarket mau buka di kampung.
+1375|Besok ada proyek mulai di pojok seberang. Katanya minimarket mau buka.
+1376|MurahMart buka
+1377|MurahMart buka hari ini! Ada diskon pembukaan, pembeli bisa berkurang.
+1378|MurahMart buka besok! Bakal ada diskon pembukaan, pembeli bisa berkurang.
+1379|Hari derbi
+1380|Malam ini ada derbi! Sore nanti kuaci, keripik, dan soda bakal diserbu.
+1381|Besok malam ada derbi! Stok kuaci, keripik, dan soda.
+1382|Brosur minimarket
+1383|MurahMart menyebar brosur diskon ke seluruh kampung.
+1384|Besok MurahMart menyebar brosur diskon ke seluruh kampung.
+1385|Pemadaman listrik
+1386|Siang ini ada pemadaman listrik terjadwal di kampung.
+1387|Besok siang ada pemadaman listrik terjadwal di kampung.
+1388|Minggu diskon minimarket
+1389|MurahMart memulai minggu diskon tiga hari.
+1390|Besok MurahMart memulai minggu diskon tiga hari.
+1391|Razia Satpol PP
+1392|Hari ini Satpol PP memeriksa toko-toko. Pastikan rak penuh!
+1393|Besok Satpol PP memeriksa toko-toko. Rak penuh, harga wajar!
+1394|Kartu member minimarket
+1395|MurahMart meluncurkan kartu poin, warga berebut bikin kartu.
+1396|Besok MurahMart meluncurkan kartu poin.
+1397|Kunjungan Kakek
+1398|Kakek Harun mampir ke warung hari ini! Jangan bikin dia malu.
+1399|Kakek Harun mampir ke warung besok! Jangan bikin dia malu.
+1400|Lebaran
+1401|Lebaran tiba! Permen, cokelat, dan minyak wangi laris, anak-anak datang bawa THR.
+1402|Besok Lebaran! Siapkan permen, cokelat, dan minyak wangi, anak-anak datang bawa THR.
+1403|Kabar harga naik
+1404|Mulai besok grosir menaikkan harga semua barang 10 persen. Hari ini waktu yang pas buat nyetok.
+1405|Ada kabar harga di grosir mau naik. Pertimbangkan nyetok besok.
+1406|Hujan deras
+1407|Semalam hujan deras tak berhenti. Nggak ada yang mau ke mal, semua belanja di kamu!
+1408|Besok diprakirakan hujan deras. Nggak ada yang mau ke mal, semua bakal ke kamu!
+1409|Nikahan kampung
+1410|Cucu Bu Siti menikah! Bakal ada pesanan besar untuk pestanya.
+1411|Besok nikahan cucu Bu Siti! Bakal ada pesanan besar.
+1412|Hari terakhir
+1413|Truk-truk merapat di depan MurahMart. Ada sesuatu…
+1414|Katanya besok bakal ada kesibukan di depan MurahMart…
+1415|Buka dasar
+1416|Penjualan pertamamu
+1417|Warung kampung
+1418|Melayani 100 pembeli
+1419|Semua kenal kamu
+1420|Melayani 500 pembeli
+1421|Legenda kampung
+1422|Melayani 1000 pembeli
+1423|Sahabat roti
+1424|Menjual 100 roti
+1425|Lumbung roti
+1426|Menjual 500 roti
+1427|Era kartu
+1428|25 pembayaran kartu
+1429|Juru catat
+1430|10 kali mencatat utang
+1431|Piutang tertagih
+1432|5 utang dilunasi
+1433|Kurir kilat
+1434|5 kali pesan kilat
+1435|Langganan grosir
+1436|10 kali pesan barang
+1437|Kasir tanpa salah
+1438|3 hari tanpa salah
+1439|Tiga bintang
+1440|Menutup satu hari dengan tiga bintang
+1441|Master bintang
+1442|Menutup 10 hari dengan tiga bintang
+1443|Rak lengkap
+1444|20 jenis produk
+1445|Lulus ujian Kakek
+1446|Toko bersih
+1447|Lolos razia Satpol PP dengan kepala tegak
+1448|Malam derbi
+1449|Capai target di hari pertandingan
+1450|Permen Lebaran
+1451|Capai target saat Lebaran
+1452|Kasir dalam gelap
+1453|Tak ada pembeli kabur saat mati lampu
+1454|Pahlawan hujan
+1455|Tak ada pembeli kabur saat hujan deras
+1456|Nikahan beres
+1457|Pesanan nikahan terkejar
+1458|Tim terbentuk
+1459|Ketiga pegawaimu mulai kerja
+1460|Kesayangan kampung
+1461|Pangsamu di kampung lewat 70 persen
+1462|Cabang pertama
+1463|Membuka toko pertama di wilayah lain
+1464|Jaringan warung
+1465|Kelima cabang milikmu (ironis, ya?)
+1466|Warung Samping Masjid
+1467|Kampung Lembah Hijau
+1468|Warung pojok kecil yang akrab. Roti pagi laris manis.
+1469|Deli Pasar Lama
+1470|Langganan para pedagang. Keju, zaitun, sosis asap.
+1471|Kios Tepi Sungai
+1472|Di jalur jalan kaki. Es krim dan minuman diserbu.
+1473|Kampus Mart
+1474|Jalan Kampus
+1475|Mahasiswa nggak pernah sepi. Pasta, keripik, minuman energi.
+1476|Kios Industri
+1477|Buruh datang pagi-pagi: roti, teh, air. Peka harga.
+1478|Supermarket Pusat Kota
+1479|Bekas gedung MurahMart. Omzet besar, biaya besar.
+1480|GUDANG
+1481|WARUNG
+1482|TOTAL
+1483|SEMBAKO
+1484|SARAPAN
+1485|SAYUR · BUAH
+1486|FROZEN FOOD
+1487|BAYI
+1488|KALENGAN
+1489|Bahasa: %s
+1490|Bahasa & mata uang
+1491|  (Esc)
+1492|Rendah (30 FPS)
+1493|Sedang (60 FPS)
+1494|Tinggi (60 FPS, tepi tajam)
+1495|1-9: layar   ·   Esc: jeda   ·   F11: layar penuh
+1496|Layar: %s
+1497|Layar penuh
+1498|Jendela
+1499|Ukuran teks: %s
+1500|Besar
+1501|Kecil
+1502|BUKA
+1503|TUTUP
+1504|DISKON
+1505|MASUK
+1506|SEMUA
+1507|MURAH!
+1508|MURAHMART
+1509|MURAH
+1510|MART
+1511|BUKA 08.00–22.00
+1512|Rolling door bakal terus tertutup?
+1513|Laci kasir kosong, rak-rak juga kosong melompong. Pagi itu, saat kamu berdiri di depan rolling door, terdengar batuk yang kamu kenal dari belakang.
+1514|Kakek Harun datang
+1515|\"Tahun pertama Kakek dulu juga hampir bangkrut waktu musim hujan, Nak. Ambil ini, beli barang, isi raknya. Tapi catat pembukuan baik-baik, dan pasang harga yang wajar.\"\n\nKakek menyelipkan %s ke tanganmu.
+1516|Kakek di depan pintu lagi
+1517|\"Kosong melompong lagi? Waktu pesan barang, pikirkan juga kasnya. Lebih satu dus pasti kepakai besoknya.\"\n\nKali ini Kakek meninggalkan %s.
+1518|Uang pensiun Kakek
+1519|\"Separuh uang pensiun Kakek lari ke kamu lagi, Nak. Tapi cucu Kakek nggak akan Kakek biarkan kelaparan. Warung ini peninggalan ayah Kakek. Jangan sampai bangkrut.\"\n\nKakek meninggalkan %s lalu pergi diam-diam.
+1520|Kakek Harun menaruh %s di kasir. Pesan dulu barang yang kosong di rak.

@@ -1,0 +1,1520 @@
+1|arayuz.gd:267|Kasa
+2|arayuz.gd:267|Raflar
+3|arayuz.gd:267|Dolap
+4|arayuz.gd:267|Raflar 2
+5|arayuz.gd:267|Dolap 2
+6|arayuz.gd:267|Manav
+7|arayuz.gd:267|Dondurucu
+8|arayuz.gd:267|Reyonlar
+9|arayuz.gd:267|Tablet
+10|arayuz.gd:319|Günü atla
+11|arayuz.gd:376|Kapat
+1491|arayuz.gd:376|  (Esc)
+12|arayuz.gd:390|Kasayı devral
+13|arayuz.gd:390|Kasayı %s'e bırak
+14|arayuz.gd:390|Sinan
+15|arayuz.gd:390|Elif
+16|arayuz.gd:397|Ekmek
+17|arayuz.gd:448|Görev tamam! Ödül tablette: %s
+18|arayuz.gd:448|Görev: 
+19|arayuz.gd:518|Toplam
+20|arayuz.gd:519|Verilen
+21|arayuz.gd:521|Para üstü
+22|arayuz.gd:524|Tablada
+23|arayuz.gd:525|Ver
+24|arayuz.gd:533|Sen hesapla
+25|arayuz.gd:551|Veresiye
+26|arayuz.gd:556|Deftere yaz
+27|arayuz.gd:560|Peşin olsun
+28|arayuz.gd:578|Barkod okumuyor!
+29|arayuz.gd:601|Gir
+30|arayuz.gd:611|Fiyatı kasaya yaz
+31|arayuz.gd:612|%s\nEtiket: %s
+32|arayuz.gd:656|%s %s tutarı deftere yazdırmak istiyor.%s
+33|arayuz.gd:656| Zaten %s borcu var.
+34|arayuz.gd:678|Gün %d   %02d:%02d
+35|arayuz.gd:678|Gün %d   %s
+36|arayuz.gd:678|Akşam
+37|arayuz.gd:678|Hazırlık
+38|arayuz.gd:680|%s / %s
+39|arayuz.gd:878|%d. gün bitti
+40|arayuz.gd:885|Satış hedefi
+41|arayuz.gd:885|Kaçan müşteri yok
+42|arayuz.gd:885|Hatasız kasa, dolu raf
+43|arayuz.gd:905|Satış (%d müşteri)
+44|arayuz.gd:905|Satılan malın alışı
+45|arayuz.gd:905|Kira ve elektrik
+46|arayuz.gd:905|Personel maaşı
+47|arayuz.gd:905|Bayat ekmek ve kayıp
+48|arayuz.gd:906|Satış
+49|arayuz.gd:910|Günün kârı
+50|arayuz.gd:915|Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin.
+51|arayuz.gd:915|, defterde %s alacak
+52|arayuz.gd:918|Raflara bak, sipariş ver
+53|arayuz.gd:945|Devam et: %d. gün
+54|arayuz.gd:945|Oyna
+55|arayuz.gd:954|Yeni oyun
+1489|arayuz.gd:99999|Dil: %s
+1490|arayuz.gd:99999|Dil ve para birimi
+56|arayuz.gd:970|Vazgeç
+57|arayuz.gd:962|Kayıtlı dükkânın silinecek. Baştan başlansın mı?
+58|arayuz.gd:966|Baştan başla
+59|arayuz.gd:984|Mola
+60|arayuz.gd:988|Müzik: %s
+61|arayuz.gd:988|açık
+62|arayuz.gd:988|kapalı
+63|arayuz.gd:994|Ses efektleri: %s
+1492|arayuz.gd:1000|Düşük (30 FPS)
+1493|arayuz.gd:1000|Orta (60 FPS)
+1494|arayuz.gd:1000|Yüksek (60 FPS, keskin kenar)
+64|arayuz.gd:1000|Pil dostu
+65|arayuz.gd:1000|Dengeli
+66|arayuz.gd:1000|Akıcı (60 FPS)
+67|arayuz.gd:1001|Grafik: %s
+68|arayuz.gd:1009|Ana menüye dön
+69|arayuz.gd:1017|Test: Halil Market'e geç
+70|arayuz.gd:1028|Devam et
+71|arayuz.gd:1104|Devam
+1495|arayuz.gd:1252|1-9: ekranlar   ·   Esc: mola   ·   F11: tam ekran
+1496|arayuz.gd:1263|Ekran: %s
+1497|arayuz.gd:1263|Tam ekran
+1498|arayuz.gd:1263|Pencere
+1499|arayuz.gd:1266|Yazı boyu: %s
+72|arayuz.gd:635| TL
+73|arayuz.gd:619|0 TL
+74|diyalog.gd:6|Kolay gelsin evladım.
+75|diyalog.gd:6|Hayırlı işler yavrum, deden görse gururlanırdı.
+76|diyalog.gd:6|Sabahın bereketi üstüne olsun.
+77|diyalog.gd:6|Torunlar geliyor, ev şenlenecek.
+78|diyalog.gd:6|Dizlerim tutmuyor ama ekmeği senden alırım.
+79|diyalog.gd:6|Dün akşam börek yaptım, sana da getireceğim.
+80|diyalog.gd:6|Halil Dede'nin tezgâhı gene açık, çok şükür.
+81|diyalog.gd:6|Ekmeğin kokusu sokağa kadar geliyor.
+82|diyalog.gd:6|Sen yorulma diye erken geldim yavrum.
+83|diyalog.gd:6|Komşulara hep seni söylüyorum.
+84|diyalog.gd:6|Dedene selamımı söyle, unutma.
+85|diyalog.gd:6|Selamünaleyküm, nasıl işler?
+86|diyalog.gd:6|Deden de böyle çalışkandı.
+87|diyalog.gd:6|Mahallenin nabzı bu dükkânda atar.
+88|diyalog.gd:6|Kaldırımı belediyeye yazdım, yapacaklar.
+89|diyalog.gd:6|Bir çayını içerdim ama toplantı var.
+90|diyalog.gd:6|Halil Dede'yle bu tezgâhta çok dertleştik.
+91|diyalog.gd:6|Muhtarlıkta şeker bitmiş gene.
+92|diyalog.gd:6|Muhtarlığa bir kutu çay lazım, sen bilirsin.
+93|diyalog.gd:6|Bu sokağın en eski esnafı sizsiniz.
+94|diyalog.gd:6|Mahallede asayiş berkemal, çok şükür.
+95|diyalog.gd:6|Akşam derneğe uğra, çay ocağı açık.
+96|diyalog.gd:6|Mahalle sakin, bir sizin ışık yanıyor.
+97|diyalog.gd:6|Gece uzun, çay lazım bana.
+98|diyalog.gd:6|Kepengi iyi kilitle, ben de bakarım.
+99|diyalog.gd:6|Nöbet başlıyor, hadi hayırlısı.
+100|diyalog.gd:6|Köşedeki kedi gene kapında bekliyor.
+101|diyalog.gd:6|Bu saatte açık tek dükkân sensin.
+102|diyalog.gd:6|Soğuk bastırdı, sobayı yaktın mı?
+103|diyalog.gd:6|Sokak lambası gene yanmıyor, yazdım belediyeye.
+104|diyalog.gd:6|Bir simit bir çay, nöbetin yakıtı.
+105|diyalog.gd:6|Gece kuşları senden alışveriş yapar.
+106|diyalog.gd:6|Abi acelem var, ders başlıyor.
+107|diyalog.gd:6|Selam abi, öğrenci usulü alışveriş.
+108|diyalog.gd:6|Vizeler bitti sonunda!
+109|diyalog.gd:6|Ev arkadaşım makarna yapacakmış, inanmadım.
+110|diyalog.gd:6|Burs yatınca hepsini ödeyeceğim abi.
+111|diyalog.gd:6|Kahvaltı mı? Cips kahvaltı sayılır bence.
+112|diyalog.gd:6|Abi en ucuzundan ver, ay sonu.
+113|diyalog.gd:6|Abi kantinden ucuzsun, kantinci duymasın.
+114|diyalog.gd:6|Ders çalışırken çekirdek şart abi.
+115|diyalog.gd:6|Yurtta herkes seni soruyor.
+116|diyalog.gd:6|Hocamız derste bakkal örneği verdi, seni anlattım.
+117|diyalog.gd:6|Amca bunlar kaç lira?
+118|diyalog.gd:6|Annem gönderdi, listeyi unuttum.
+119|diyalog.gd:6|Maçta üç gol attım!
+120|diyalog.gd:6|Paramı kumbaradan çıkardım.
+121|diyalog.gd:6|Sınıftakilere de alacağım.
+122|diyalog.gd:6|Amca sende taso var mı?
+123|diyalog.gd:6|Karnem çok iyi geldi!
+124|diyalog.gd:6|Amca bunlarla ne kadar şeker alırım?
+125|diyalog.gd:6|Bugün okulda resim yaptık, dükkânı çizdim.
+126|diyalog.gd:6|Babam 'bakkal amcaya selam söyle' dedi.
+127|diyalog.gd:6|Amca senin kedin var mı?
+128|diyalog.gd:6|Bunu kendi paramla alıyorum!
+129|diyalog.gd:6|Kardeşime de bir tane aldım.
+130|diyalog.gd:6|Öğretmenim çok iyi okuyor dedi.
+131|diyalog.gd:6|Amca kediniz var mı?
+132|diyalog.gd:6|Doğum günüm yarın!
+133|diyalog.gd:6|Annem dışarıda bekliyor, çabuk olalım.
+134|diyalog.gd:6|Annem iki tane al dedi ama ben üç aldım.
+135|diyalog.gd:6|Bugün dişim sallanıyor, bak!
+136|diyalog.gd:6|Benim en sevdiğim dükkân burası.
+137|diyalog.gd:6|Amca bu çikolata pahalı mı?
+138|diyalog.gd:6|Merhaba, kolay gelsin.
+139|diyalog.gd:6|Hayırlı işler!
+140|diyalog.gd:6|İşten çıktım, eve bir şey lazım mı diye uğradım.
+141|diyalog.gd:6|Dükkân gün geçtikçe güzelleşiyor.
+142|diyalog.gd:6|Arkadaşlar gelecek, eli boş olmaz.
+143|diyalog.gd:6|Tam kapanmadan yetiştim.
+144|diyalog.gd:6|Bugün hava ne güzel, değil mi?
+145|diyalog.gd:6|Eczaneden çıktım, ayaklarım koptu.
+146|diyalog.gd:6|Annem akşam yemeğine bekliyor, bir şey alayım.
+147|diyalog.gd:6|Dükkânın kokusu çocukluğumu hatırlatıyor.
+148|diyalog.gd:6|Hafta sonu misafir var, şimdiden bakayım.
+149|diyalog.gd:6|Hayırlı işler komşu.
+150|diyalog.gd:6|Evden liste verdiler gene.
+151|diyalog.gd:6|Usta adam ekmeksiz oturmaz sofraya.
+152|diyalog.gd:6|Bütün gün boya yaptım, belim koptu.
+153|diyalog.gd:6|Duvarların boya istiyorsa numaram sende.
+154|diyalog.gd:6|Hanım unutma dedi, unuttum gene.
+155|diyalog.gd:6|Fırçalar elimden düşmüyor, bir çay alayım.
+156|diyalog.gd:6|Bu duvarlar iyi tutmuş, ustasına selam.
+157|diyalog.gd:6|Hanım 'eli boş gelme' dedi, geldim.
+158|diyalog.gd:6|Bugün üç ev boyadım, ödül ayran.
+159|diyalog.gd:6|İyi günler.
+160|diyalog.gd:6|Merhaba, bunları alacağım.
+161|diyalog.gd:6|Okuldan çıktım, kâğıt okuyacağım bütün gece.
+162|diyalog.gd:6|Fiyat etiketlerin çok düzenli, bravo.
+163|diyalog.gd:6|Veli toplantısı vardı, yorulmuşum.
+164|diyalog.gd:6|Misafir gelecek, son anda hatırladım.
+165|diyalog.gd:6|Öğrencilerim seni çok seviyor.
+166|diyalog.gd:6|Yarın sınav var, kâğıtlar beni bekliyor.
+167|diyalog.gd:6|Okul aile birliği toplantısı uzadı.
+168|diyalog.gd:6|Etiketlerin bile düzgün, belli öğretmen torunusun.
+169|diyalog.gd:6|Selam, kolay gelsin.
+170|diyalog.gd:6|Eyvallah usta.
+171|diyalog.gd:6|Taksi durağından geliyorum, çocuklara alacağım.
+172|diyalog.gd:6|Trafik felaketti, sorma.
+173|diyalog.gd:6|Akşam maç var, hazırlıksız olmaz.
+174|diyalog.gd:6|Bir solukta alıp çıkayım.
+175|diyalog.gd:6|Siftah benden olsun mu?
+176|diyalog.gd:6|Durakta sıra bende, çabuk olayım.
+177|diyalog.gd:6|Müşteri havalimanına gidecek, yolda yemek lazım.
+178|diyalog.gd:6|Taksi sallanıyor, ayranı iyi kapat.
+179|diyalog.gd:6|Gece vardiyası, çay termosu doldu mu?
+180|diyalog.gd:6|Gözlüğüm yanımda, etiketleri okuyorum artık.
+181|diyalog.gd:6|Sen Halil'in torunusun, bildim.
+182|diyalog.gd:6|Ağır ağır gelirim, acelem yok yavrum.
+183|diyalog.gd:6|Gençken bu dükkândan akide şekeri alırdım.
+184|diyalog.gd:6|Eskiden bakkalda her şey tartıyla satılırdı.
+185|diyalog.gd:6|Komşunun torunu evleniyormuş, duydun mu?
+186|diyalog.gd:6|Bacaklarım ağrıyor ama sana gelmeden olmaz.
+187|diyalog.gd:6|Eskiden bu raflar tahta sandıktı.
+188|diyalog.gd:6|Torunum seni sordu, çok beğenmiş.
+189|diyalog.gd:6|Yavrum fiyatları yüksek sesle söyle, duymuyorum.
+190|diyalog.gd:6|Selamünaleyküm evlat.
+191|diyalog.gd:6|Deden benim kırk yıllık dostumdu.
+192|diyalog.gd:6|Camiden çıktım, ekmeği alıp gideyim.
+193|diyalog.gd:6|Halil bu tezgâhı kendi eliyle yaptı.
+194|diyalog.gd:6|Allah bereket versin.
+195|diyalog.gd:6|Yaşlılık işte, her gün aynı yol.
+196|diyalog.gd:6|Namazdan çıktım, ekmek almadan olmaz.
+197|diyalog.gd:6|Halil'le bu köşede kırk yıl çay içtik.
+198|diyalog.gd:6|Torunlar gelecek, şeker alayım.
+199|diyalog.gd:6|Allah işini rast getirsin evlat.
+200|diyalog.gd:6|Selam! Kütüphaneden kaçtım.
+201|diyalog.gd:6|Bir kahve molası, hemen döneceğim.
+202|diyalog.gd:6|Kartla oluyor mu, nakit taşımıyorum.
+203|diyalog.gd:6|Proje teslimi gece yarısı, enerji lazım.
+204|diyalog.gd:6|Yurtta herkes bana sipariş verdi.
+205|diyalog.gd:6|Dükkânın fotoğrafını çektim, çok tatlı.
+206|diyalog.gd:6|Kampüste kahve çok pahalı, burası kurtarıcı.
+207|diyalog.gd:6|Bugün sunumum var, şans dile!
+208|diyalog.gd:6|Arkadaşlarımı da getireceğim.
+209|diyalog.gd:6|Bir enerji lazım ama sağlıklısından.
+210|diyalog.gd:6|Merhaba, biraz acelem var.
+211|diyalog.gd:6|Toplantıya beş dakikam var.
+212|diyalog.gd:6|Hızlı olabilir miyiz?
+213|diyalog.gd:6|Telefonum susmuyor, kusura bakmayın.
+214|diyalog.gd:6|Ofise bir şeyler alacağım.
+215|diyalog.gd:6|Adliyeden geliyorum, uzun gündü.
+216|diyalog.gd:6|Bugün üç duruşma vardı, kafam dolu.
+217|diyalog.gd:6|Kartımı unuttum sandım, buldum neyse ki.
+218|diyalog.gd:6|Hızlı olduğun için buraya geliyorum.
+219|diyalog.gd:6|Akşam yemeğine bir şey yetiştireyim.
+220|diyalog.gd:6|Antrenmandan çıktım, açım.
+221|diyalog.gd:6|Selam hocam!
+222|diyalog.gd:6|Bugün on kilometre koştum.
+223|diyalog.gd:6|Protein var mı diye soracaktım da neyse.
+224|diyalog.gd:6|Akşama halı saha var, gelir misin?
+225|diyalog.gd:6|Su, bol bol su lazım.
+226|diyalog.gd:6|Halı saha bu akşam, takım su istiyor.
+227|diyalog.gd:6|Bugün kas günü, yorgunum.
+228|diyalog.gd:6|Sporcu beslenmesi: muz, su, bir de çikolata.
+229|diyalog.gd:6|Maçta gol attım, kutlama zamanı.
+230|diyalog.gd:6|Ooo, dükkân açılmış, maşallah.
+231|diyalog.gd:6|Emekli maaşı yattı, uğrayayım dedim.
+232|diyalog.gd:6|Kahvede seni konuştuk, iyi gidiyorsun.
+233|diyalog.gd:6|Doktor şeker yeme dedi ama…
+234|diyalog.gd:6|Tavla oynar mısın sen?
+235|diyalog.gd:6|Hanım görmeden şu bisküviyi alayım.
+236|diyalog.gd:6|Emekli olunca zaman bitmiyor evlat.
+237|diyalog.gd:6|Kahvede seni konuşuyoruz, hep iyi şeyler.
+238|diyalog.gd:6|Hanım listeyi verdi, gözlüğü unuttum.
+239|diyalog.gd:6|Gençken ben de esnaftım, bilirim bu işi.
+240|diyalog.gd:6|Komşu, kasada bozuk para var mı?
+241|diyalog.gd:6|Bizim dükkândan da beklerim.
+242|diyalog.gd:6|Esnaf esnaftan alacak, kural bu.
+243|diyalog.gd:6|Bugün et geldi, ondan geciktim.
+244|diyalog.gd:6|Çırak kaçtı, tek kaldım gene.
+245|diyalog.gd:6|Hayırlı işler komşum.
+246|diyalog.gd:6|Komşu, bugün işler nasıl?
+247|diyalog.gd:6|Esnaf dayanışması, senden alırım.
+248|diyalog.gd:6|Dükkânı çırağa bıraktım, beş dakika.
+249|diyalog.gd:6|Zincire inat, mahalle esnafı ayakta.
+250|diyalog.gd:6|Hello! Merhaba!
+251|diyalog.gd:6|Very nice shop! Çok güzel!
+252|diyalog.gd:6|Bu ne demek, 'bakkal'?
+253|diyalog.gd:6|Turkish tea, please? Çay!
+254|diyalog.gd:6|Teşekkur… teşekkür ederim!
+255|diyalog.gd:6|Wow, real neighbourhood shop!
+256|diyalog.gd:6|Bugün… güneş… çok güzel!
+257|diyalog.gd:6|Simit! I love simit!
+258|diyalog.gd:6|Teşekkürler, arkadaşım!
+259|diyalog.gd:6|Bakkal is my favourite Turkish word.
+260|diyalog.gd:26|Her zamankinden aldım, bilirsin.
+261|diyalog.gd:26|Her günkü gibi, şaşmam ben.
+262|diyalog.gd:26|Aynı saat, aynı sipariş.
+263|diyalog.gd:26|Beni görünce ne alacağımı bilirsin sen.
+264|diyalog.gd:26|Alışkanlık işte, her gün buradayım.
+265|diyalog.gd:27|Günaydın! Erkencisin.
+266|diyalog.gd:27|Günaydın, ekmek sıcak mı?
+267|diyalog.gd:27|Hayırlı sabahlar.
+268|diyalog.gd:27|Sabah sabah iyi ki açıksın.
+269|diyalog.gd:28|İyi akşamlar, kapatmadan yetiştim.
+270|diyalog.gd:28|Akşam sofrasına eksik kalmasın.
+271|diyalog.gd:28|Bütün gün ayaktaydım, sen de öylesin.
+272|diyalog.gd:28|İyi akşamlar komşu.
+273|diyalog.gd:29|Duvarlar pırıl pırıl olmuş!
+274|diyalog.gd:29|Boya kokusu bile güzel geldi.
+275|diyalog.gd:29|Yeni karolar çok yakışmış.
+276|diyalog.gd:29|Yerler ne güzel olmuş böyle.
+277|diyalog.gd:29|Oh, içerisi aydınlanmış.
+278|diyalog.gd:29|Artık etiketleri görebiliyorum.
+279|diyalog.gd:29|Dükkân kocaman olmuş!
+280|diyalog.gd:29|Halil Dede bu hâlini görse ağlardı.
+281|diyalog.gd:29|Dolap gelmiş, buz gibi!
+282|diyalog.gd:29|Soğuk bir şeyler de var artık.
+283|diyalog.gd:36|Keşke %s de olsa.
+284|diyalog.gd:36|%s getirsen hemen alırım.
+285|diyalog.gd:36|%s bulamadım, getirecek misin?
+286|diyalog.gd:36|Bir de %s satsan tam olacak.
+287|diyalog.gd:37|Teşekkürler, hayırlı işler!
+288|diyalog.gd:37|Sağ ol, bereketli olsun.
+289|diyalog.gd:37|Eline sağlık!
+290|diyalog.gd:37|Yine gelirim.
+291|diyalog.gd:37|Allah kazancını artırsın.
+292|diyalog.gd:37|Hadi kolay gelsin.
+293|diyalog.gd:37|Çok teşekkürler, görüşürüz.
+294|diyalog.gd:37|Dedenin dükkânı emin ellerde.
+295|diyalog.gd:37|Hızlıymışsın, bravo!
+296|diyalog.gd:37|Komşulara da söyleyeceğim.
+297|diyalog.gd:37|Güle güle kullanalım, sağ ol.
+298|diyalog.gd:37|İyi ki varsın mahallede.
+299|diyalog.gd:37|Haydi bana eyvallah.
+300|diyalog.gd:38|Çok bekledim, gidiyorum!
+301|diyalog.gd:38|Bu kuyruk bitmez…
+302|diyalog.gd:38|Olmaz böyle, kalsın!
+303|diyalog.gd:38|Ocakta yemek var, bekleyemem.
+304|diyalog.gd:38|Yarın daha erken gelirim artık.
+305|diyalog.gd:38|Neyse, başka zaman.
+306|diyalog.gd:38|Ayaklarım ağrıdı, vazgeçtim.
+307|diyalog.gd:39|%s kalmamış!
+308|diyalog.gd:39|%s bitmiş, tüh.
+309|diyalog.gd:39|%s yok mu? Boş raf…
+310|diyalog.gd:39|%s için gelmiştim hâlbuki.
+311|diyalog.gd:39|Gene mi %s yok?
+312|diyalog.gd:40|Bu eksik oldu, bir daha say istersen.
+313|diyalog.gd:40|Para üstünde bir yanlışlık var.
+314|diyalog.gd:40|Komşum, eksik verdin gibi.
+315|diyalog.gd:40|Hesap tutmadı, bir bakar mısın?
+316|diyalog.gd:41|Fazla verdin, al şunu geri.
+317|diyalog.gd:41|Dur dur, bu fazla. Helal lokma yiyelim.
+318|diyalog.gd:41|Yanlış saydın, fazlası burada.
+319|diyalog.gd:42|Bunu deftere yazsan olur mu?
+320|diyalog.gd:42|Cüzdanı evde unutmuşum, yazar mısın?
+321|diyalog.gd:42|Ay başında öderim, deftere yaz.
+322|diyalog.gd:42|Deden hep yazardı, sen de yazar mısın?
+323|diyalog.gd:42|Maaş yatınca getiririm, olur mu?
+324|diyalog.gd:43|Allah razı olsun, unutmam.
+325|diyalog.gd:43|Sağ ol, ay başı gelmeden getiririm.
+326|diyalog.gd:43|Deden gibisin, eksik olma.
+327|diyalog.gd:44|Peki, ceplere bir bakayım… buldum.
+328|diyalog.gd:44|Tamam canım, nakit vereyim.
+329|diyalog.gd:44|Eh, ne yapalım, peşin olsun.
+330|diyalog.gd:45|Bir de poşet alayım.
+331|diyalog.gd:45|Poşet de ver zahmet olmazsa.
+332|diyalog.gd:45|Bunlar elde gitmez, poşet lazım.
+333|diyalog.gd:45|Torba unutmuşum, poşet alayım.
+334|diyalog.gd:46|Kart geçmiyor mu? Neyse, nakit vereyim.
+335|diyalog.gd:46|POS yok mu burada? Bozuk çıkarayım.
+336|diyalog.gd:46|Kartla olmuyor demek, peki.
+337|diyalog.gd:47|Poşet istemiştim ama… neyse, birini alıyorum.
+338|diyalog.gd:47|Poşeti unuttun, kendim aldım.
+339|diyalog.gd:48|Poşet istememiştim ki!
+340|diyalog.gd:48|Poşeti geri al, çantam var.
+341|diyalog.gd:52|Market çok yakışmış size.
+342|diyalog.gd:52|Halil Market'e bayıldım.
+343|diyalog.gd:52|Her şeyi tek yerde buldum, sağ ol.
+344|diyalog.gd:52|%s pahalanmış biraz.
+345|diyalog.gd:52|%s pazarda daha ucuzdu ama neyse.
+346|diyalog.gd:52|Bu %s fiyatı ne böyle?
+347|diyalog.gd:52|%s geçen hafta daha ucuzdu sanki.
+348|diyalog.gd:52|Osman Abi eski bakkalı güzel çeviriyor, uğradım.
+349|diyalog.gd:52|Muhtar yine kaldırım derdinde.
+350|diyalog.gd:52|Eczacı kızın nişanı varmış.
+351|diyalog.gd:52|Köşedeki kedi markete taşınmış galiba!
+352|diyalog.gd:52|Mahallede herkes Halil Market'i konuşuyor.
+353|diyalog.gd:52|Yan sokağa bir fırın açılıyormuş.
+354|diyalog.gd:52|Sabah sabah market pırıl pırıl.
+355|diyalog.gd:52|İyi akşamlar, kasalar hâlâ kalabalık.
+356|diyalog.gd:52|Market büyüdü ama ben aynı şeyi alırım.
+357|diyalog.gd:52|Koridorlar değişti ama yerimi buldum.
+358|diyalog.gd:52|Market oldunuz ama defter duruyor, değil mi?
+359|diyalog.gd:52|Büyüdünüz ama değişmediniz, eksik olma.
+360|diyalog.gd:52|Bu kadar kasa! Benim zamanımda bir tezgâh vardı.
+361|diyalog.gd:52|Müşteriye önce selam, sonra hesap. Burada da öyle.
+362|diyalog.gd:52|Raflar dolu, yüzüm güldü evlat.
+363|diyalog.gd:52|Osman eski dükkâna iyi bakıyor, merak etme.
+364|diyalog.gd:52|Halil Market… adımı yaşattın evlat.
+365|diyalog.gd:52|Çırakların hızlı, ama sen başlarında ol.
+366|diyalog.gd:52|İşten çıktım, haftalık alışverişi burada yapıyorum.
+367|diyalog.gd:52|Market ne güzel olmuş!
+368|diyalog.gd:52|Sepeti doldurdum, kasaya geliyorum.
+369|diyalog.gd:52|Bu kadar rafı kim dizdi, helal olsun.
+370|diyalog.gd:52|Market büyüdü, duvar boyası lazımsa numaram sende.
+371|diyalog.gd:52|Kırtasiye reyonu çok işime yaradı.
+372|diyalog.gd:52|Etiketler hâlâ çok düzenli, bravo.
+373|diyalog.gd:52|Veli toplantısı vardı, yoruldum.
+374|diyalog.gd:52|Otoparkı da yapsanız tam olur.
+375|diyalog.gd:52|Kahve reyonu efsane olmuş.
+376|diyalog.gd:52|Kartla oluyor, değil mi?
+377|diyalog.gd:52|Proje teslimi gece, atıştırmalık şart.
+378|diyalog.gd:52|Kasa çok olunca hızlı oluyor, sağ olun.
+379|diyalog.gd:52|Ofise atıştırmalık alıyorum.
+380|diyalog.gd:52|Bir protein reyonu da açsanız…
+381|diyalog.gd:52|Akşama hazırlık yapıyorum.
+382|diyalog.gd:52|Deden görse gururlanırdı, koca market!
+383|diyalog.gd:52|Arabayı ben iteyim, dizlerim tutmuyor ama.
+384|diyalog.gd:52|Mahallenin en büyük marketi oldu burası.
+385|diyalog.gd:52|Muhtarlığa bir kutu çay lazım.
+386|diyalog.gd:52|Mahalle sakin, bir sizin ışıklar yanıyor.
+387|diyalog.gd:52|Bu kadar camı ben nasıl kollayayım?
+388|diyalog.gd:52|Noodle reyonu kurtardı bizi abi.
+389|diyalog.gd:52|Amca market arabasını ben iteyim mi?
+390|diyalog.gd:52|Amca kedin markete de geldi mi?
+391|diyalog.gd:52|Annem arabayla bekliyor, çabuk olalım.
+392|diyalog.gd:52|Benim en sevdiğim market burası.
+393|diyalog.gd:52|Bu kocaman markette kayboldum yavrum.
+394|diyalog.gd:52|Deden benim kırk yıllık dostumdu, gurur duyardı.
+395|diyalog.gd:52|Allah bereket versin, ne büyük yer.
+396|diyalog.gd:52|Ooo, market açılmış, maşallah.
+397|diyalog.gd:52|Gençken ben de esnaftım, bu kadarını görmedim.
+398|diyalog.gd:52|Komşu, eski dükkân emin ellerde, merak etme.
+399|diyalog.gd:52|Esnaf esnaftan alır, kural bu.
+400|diyalog.gd:52|Bakkalda bugün ekmek erken bitti, buraya geldim.
+401|diyalog.gd:52|Hayırlı işler patron!
+402|diyalog.gd:52|Dededen kalan tezgâhı her sabah siliyorum.
+403|diyalog.gd:52|Very big market! Çok büyük!
+404|diyalog.gd:52|Teşekkür ederim!
+405|diyalog.gd:85|Too long… çok uzun! Bye!
+406|diyalog.gd:85|Sorry, my tour bus is leaving!
+407|diyalog.gd:85|My guide is waiting, rehber bekliyor!
+408|diyalog.gd:85|Kuyruk very long… bye bye.
+409|diyalog.gd:85|Museum closes soon, gitmeliyim!
+410|diyalog.gd:85|Thank you! Teşekkürler!
+411|diyalog.gd:85|Çok güzel! Very kind!
+412|diyalog.gd:85|Teşekkür ederim, bye bye!
+413|diyalog.gd:85|Best shop in the neighbourhood!
+414|diyalog.gd:85|Five stars! Beş yıldız!
+415|diyalog.gd:85|I will tell my friends, arkadaşlarım!
+416|diyalog.gd:85|Lovely! Hoşça kal!
+417|diyalog.gd:85|%s… no? Yok?
+418|diyalog.gd:85|No %s? Oh, sad.
+419|diyalog.gd:85|I wanted %s… yok mu?
+420|diyalog.gd:85|%s finished? Bitti mi?
+421|diyalog.gd:85|I cannot find it… bulamadım. Bye!
+422|diyalog.gd:85|Where is it? Hmm, okay, bye.
+423|diyalog.gd:85|Sorry… change is not correct? Eksik?
+424|diyalog.gd:85|Hmm, para üstü… some missing?
+425|diyalog.gd:85|I think this is less, eksik.
+426|diyalog.gd:85|Too much! Fazla, take back.
+427|diyalog.gd:85|No no, this is too much. Fazla!
+428|diyalog.gd:85|You gave me extra, here, geri al.
+429|diyalog.gd:85|Bag, please? Poşet!
+430|diyalog.gd:85|One poşet, please.
+431|diyalog.gd:85|Plastic bag? Poşet lütfen.
+432|diyalog.gd:85|No card? Okay, cash. Nakit!
+433|diyalog.gd:85|Card not working? No problem, lira var.
+434|diyalog.gd:85|Ah, only cash. Tamam!
+435|diyalog.gd:85|I asked a bag… poşet? Never mind.
+436|diyalog.gd:85|You forgot poşet, I take one, okay?
+437|diyalog.gd:85|No bag, thank you! I have backpack.
+438|diyalog.gd:85|Poşet yok, çanta var. Thank you!
+439|diyalog.gd:85|Electricity gone? Elektrik yok? Wow.
+440|diyalog.gd:85|Dark shop! Very adventure!
+441|diyalog.gd:85|In my country also sometimes… no light.
+442|diyalog.gd:85|No electricity… cash then, okay.
+443|diyalog.gd:85|Everywhere dark, here light! Smart!
+444|diyalog.gd:85|Generator! Very clever, akıllı!
+445|diyalog.gd:85|%s expensive? Pahalı!
+446|diyalog.gd:85|Hmm, %s… cheaper at my hotel.
+447|diyalog.gd:85|%s price… tourist price?
+448|diyalog.gd:85|Do you have %s? No? Keşke!
+449|diyalog.gd:85|I look for %s… maybe tomorrow?
+450|diyalog.gd:85|%s… yok? Next time, please!
+451|diyalog.gd:85|Çok bekledim, annem kızacak!
+452|diyalog.gd:85|Servis kaçacak, gidiyorum!
+453|diyalog.gd:85|Sıkıldım ama, gidiyorum.
+454|diyalog.gd:85|Annem 'çabuk gel' demişti, kalsın!
+455|diyalog.gd:85|Maç başlıyor, arkadaşlar bekliyor!
+456|diyalog.gd:85|Teşekkürler amca!
+457|diyalog.gd:85|Sağ ol amca, hoşça kal!
+458|diyalog.gd:85|Yaşasın! Teşekkür ederim!
+459|diyalog.gd:85|Yarın yine gelirim amca!
+460|diyalog.gd:85|Annem de selam söyledi!
+461|diyalog.gd:85|Çok sağ ol, bay bay!
+462|diyalog.gd:85|Aradığımı bulamadım, annem kızacak…
+463|diyalog.gd:85|Yokmuş, başka yere bakarım.
+464|diyalog.gd:85|Amca para üstü eksik galiba.
+465|diyalog.gd:85|Amca annem sayar, bu eksik!
+466|diyalog.gd:85|Bir daha sayar mısın amca?
+467|diyalog.gd:85|Amca fazla verdin, al bunu.
+468|diyalog.gd:85|Bu fazla, annem 'geri ver' der.
+469|diyalog.gd:85|Amca yanlış saydın, fazlası burada.
+470|diyalog.gd:85|Amca poşet verir misin?
+471|diyalog.gd:85|Elime sığmıyor, poşet lazım.
+472|diyalog.gd:85|Bir poşet alabilir miyim?
+473|diyalog.gd:85|Amca poşet istemiştim ama…
+474|diyalog.gd:85|Poşeti unuttun amca, ben aldım.
+475|diyalog.gd:85|Poşet istemedim ki amca!
+476|diyalog.gd:85|Çantama koyacağım, poşet lazım değil.
+477|diyalog.gd:85|Amca elektrikler gitti, korkunç!
+478|diyalog.gd:85|Karanlıkta alışveriş, çok heyecanlı!
+479|diyalog.gd:85|Bizim evde de gitti, televizyon kapandı.
+480|diyalog.gd:85|Amca dondurmalar erimesin!
+481|diyalog.gd:85|Her yer karanlık, burası aydınlık, süper!
+482|diyalog.gd:85|Amca bu ses ne? Jeneratör mü?
+483|diyalog.gd:85|Köşedeki kedi doğurmuş, beş yavru!
+484|diyalog.gd:85|Okulun önüne kasis yapacaklarmış.
+485|diyalog.gd:85|Yarın okulda gezi var!
+486|diyalog.gd:85|Bizim sınıfa yeni öğrenci geldi.
+487|diyalog.gd:85|Parka yeni salıncak yapmışlar.
+488|diyalog.gd:85|Amca %s çok pahalı olmuş!
+489|diyalog.gd:85|%s harçlığıma yetmiyor ama…
+490|diyalog.gd:85|%s geçen sefer daha ucuzdu amca.
+491|diyalog.gd:85|Günaydın amca!
+492|diyalog.gd:85|Okula gitmeden uğradım.
+493|diyalog.gd:85|Günaydın, servis gelmeden alayım.
+494|diyalog.gd:85|İyi akşamlar amca!
+495|diyalog.gd:85|Annem akşam için yolladı.
+496|diyalog.gd:85|Hava kararmadan eve dönmeliyim.
+497|diyalog.gd:85|Hep aynısını alırım, biliyorsun amca.
+498|diyalog.gd:85|Okul çıkışı her gün buradayım!
+499|diyalog.gd:85|Her zamankinden amca!
+500|diyalog.gd:120|Aradığımı bulamadım…
+501|diyalog.gd:120|Bulamadım, başka zaman.
+502|diyalog.gd:214|Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.
+503|diyalog.gd:214|Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin.
+504|diyalog.gd:215|Müşteriniz artmış… şanstır, geçer.
+505|diyalog.gd:215|Genel müdürlük sizi soruyor, rahatsız oldular.
+506|diyalog.gd:215|Bu veresiye işi ne kadar sürer acaba?
+507|diyalog.gd:215|Fiyatlarınız fena değil, kimden alıyorsunuz?
+508|diyalog.gd:215|Bizim kasada kuyruk yok, sizde de yokmuş. İlginç.
+509|diyalog.gd:216|Bizde kasiyer üç saniyede okutuyor, sizde?
+510|diyalog.gd:216|Hâlâ veresiye mi? Yıl 2026, kardeşim.
+511|diyalog.gd:216|Bizim kampanyayı gördünüz mü? Yarı fiyatına!
+512|diyalog.gd:216|Bu dükkân müze olur, müze.
+513|diyalog.gd:216|Mahalleli artık bize alıştı, üzülmeyin.
+514|diyalog.gd:217|Çekişmeli gidiyor, değil mi?
+515|diyalog.gd:217|Bir gün bize satarsınız bu dükkânı, görürsünüz.
+516|diyalog.gd:217|Rekabet iyidir… bizim için.
+517|diyalog.gd:217|Şu ekmekten bir tane alayım, bizimki bitti.
+518|diyalog.gd:218|Tezgâh hâlâ sağlam, bilerek yaptırmıştım.
+519|diyalog.gd:218|Müşteriye önce selam, sonra hesap.
+520|diyalog.gd:218|Bak şu rafa, benim zamanımda burası boştu.
+521|diyalog.gd:218|Çayın demi iyi olmuş evlat.
+522|diyalog.gd:218|Karşıdaki zincir mi? Bizim gibi gönül satamazlar.
+523|diyalog.gd:218|Defter tutmak güven işidir, unutma.
+524|diyalog.gd:218|Fatma'nın annesi de buradan alırdı ekmeği.
+525|diyalog.gd:218|Hesabı doğru tut, gerisi gelir.
+526|diyalog.gd:218|Yorulmadın ya? Ben otuz yıl ayakta durdum burada.
+527|diyalog.gd:219|Halil Abi! Ne zamandır görmedim seni!
+528|diyalog.gd:219|Ooo Halil Usta, dükkâna döndün mü yoksa?
+529|diyalog.gd:219|Halil Abi, torunun maşallah, aslan gibi çalışıyor.
+530|diyalog.gd:220|Bugün seni izledim evlat. Artık sen de bir usta bakkalsın.
+531|diyalog.gd:220|Elin hızlı, hesabın doğru. Gururlandım.
+532|diyalog.gd:221|Bugün biraz telaşlıydın, olsun. Yine gelirim, bakarız.
+533|diyalog.gd:221|Acele işe şeytan karışır. Bir dahakine daha dikkatli ol.
+534|diyalog.gd:222|Karşıdaki zincirin ekmeği bayatmış, duydun mu?
+535|diyalog.gd:222|Zincirde kasiyer kimseyi tanımıyor, sen öyle değilsin.
+536|diyalog.gd:222|Komşular hep seni konuşuyor, iyi şeyler.
+537|diyalog.gd:222|Zincirin müdürü sinirli sinirli dolaşıyor.
+538|diyalog.gd:223|Zincirin indirimleri çok cazip, ne yalan söyleyeyim.
+539|diyalog.gd:223|Herkes karşıya gidiyor, sen de bir şeyler yap.
+540|diyalog.gd:223|Zincir bütün mahalleye broşür attı.
+541|diyalog.gd:223|Senin fiyatlar biraz yüksek geldi bana.
+542|diyalog.gd:224|Hasan Usta'nın oğlu askerden döndü.
+543|diyalog.gd:224|Bekçi Hamdi emekli oluyormuş diyorlar.
+544|diyalog.gd:224|Fatma Teyze'nin torunu evlenecekmiş, düğünü büyük olacak.
+545|diyalog.gd:225|Yarın akşam derbi var, çekirdeği bol tut!
+546|diyalog.gd:225|Yarın maç var, mahalle sende toplanır.
+547|diyalog.gd:225|Zabıta yarın denetime çıkacakmış.
+548|diyalog.gd:225|Belediye yarın dükkânları gezecek diyorlar.
+549|diyalog.gd:225|Bayram yaklaştı, şekerler hazır mı?
+550|diyalog.gd:225|Yarın bayram, çocuklar harçlıkla gelir.
+551|diyalog.gd:225|Yarın elektrik kesilecekmiş, duydun mu?
+552|diyalog.gd:225|Hava kar kokuyor, yarın yollar kapanabilir.
+553|diyalog.gd:225|Toptancıda zam söylentisi var.
+554|diyalog.gd:225|Düğün hazırlıkları başladı, büyük sipariş gelecek.
+555|diyalog.gd:225|Halil Dede yarın uğrayacakmış!
+556|diyalog.gd:235|Yine mi elektrik yok! Belediye ne iş yapar?
+557|diyalog.gd:235|Bu kesintiler bitmeyecek mi, kaçıncı oldu bu ay?
+558|diyalog.gd:235|Muhtara söyledim, o da belediyeye yazmış. Sonuç yok.
+559|diyalog.gd:235|Evde de yok, burada da yok. Pes yani.
+560|diyalog.gd:235|Dolaptaki şeyler bozulmasın da…
+561|diyalog.gd:235|Kartım geçmez şimdi, nakit vereyim bari.
+562|diyalog.gd:235|Belediye başkanı bir gün buradan geçse anlar!
+563|diyalog.gd:236|Mahallede ışık yok, sende var. Helal olsun!
+564|diyalog.gd:236|Jeneratör almışsın, akıllıca.
+565|diyalog.gd:236|Her yer karanlık, bir tek senin dükkân aydınlık.
+566|diyalog.gd:237|Bayramınız mübarek olsun!
+567|diyalog.gd:237|İyi bayramlar amca!
+568|diyalog.gd:237|Harçlığımı aldım, şeker alacağım!
+569|diyalog.gd:238|%s karşıda daha ucuz ama neyse.
+570|diyalog.gd:239|Raflar dolu, dükkân temiz. Tebrikler, böyle devam.
+571|diyalog.gd:240|Boş raflar var, etiketsiz gözler var. Ceza yazmak zorundayım.
+572|diyalog.gd:241|Bu fiyatlar fahiş! Tutanak tutuyorum, cezası kesilecek.
+573|diyalog.gd:242|Belediye zabıtası. Raflara ve etiket fiyatlarına bakacağım.
+1502|dukkan.gd:493|AÇIK
+1503|dukkan.gd:493|KAPALI
+1504|dukkan.gd:749|İNDİRİM
+1505|dukkan.gd:775|GİRİŞ
+1506|dukkan.gd:788|HER ŞEY
+1507|dukkan.gd:789|UCUZ!
+1508|dukkan.gd:797|UCUZ ZİNCİR
+1509|dukkan.gd:837|UCUZ
+1510|dukkan.gd:838|ZİNCİR
+1511|dukkan.gd:839|8-22 AÇIK
+1480|dukkan.gd:902|DEPO
+574|dukkan.gd:951|KASA 2
+575|dukkan.gd:955|KASA %d
+1481|dukkan.gd:980|BAKKAL
+576|dukkan.gd:1561|Gıda
+577|dukkan.gd:1561|Kahvaltılık
+578|dukkan.gd:1561|Kişisel bakım
+579|dukkan.gd:1561|Atıştırmalık
+580|dukkan.gd:1561|Kahve · Konserve
+581|dukkan.gd:1561|Soslar · Kağıt
+582|dukkan.gd:1561|Kırtasiye
+583|dukkan.gd:1561|Tıraş · Bakım
+584|dukkan.gd:1561|Evcil hayvan
+585|dukkan.gd:1561|Süt · İçecek
+586|dukkan.gd:1561|Şarküteri
+587|dukkan.gd:1561|Fırın
+588|hikaye.gd:5|Otuz gün kaldı evlat, sonra emekliyim. Son nöbetlerim senin ışığınla geçecek.
+589|hikaye.gd:5|Yirmi beş nöbet daha. Hanım şimdiden bahçe planı yapıyor.
+590|hikaye.gd:5|Dün gece zincirin önünde iki kamyon bekledi sabaha kadar. Hayırdır inşallah.
+591|hikaye.gd:5|On beş gün kaldı. Senin dedenle bu köşede kaç kış geçirdik, bilemezsin.
+592|hikaye.gd:5|Dokuz nöbet kaldı. Yerime gelecek çocuk iyi, sana emanet.
+593|hikaye.gd:5|Üç gece kaldı. Düdüğümü sana bırakacağım, hatıra olsun.
+594|hikaye.gd:5|Bu gece son nöbetim evlat. Işığını hiç söndürme bu mahallenin.
+595|hikaye.gd:5|Torunum Elif nişanlandı, düğün bu ayın sonunda! Her şeyi senden alacağım.
+596|hikaye.gd:5|Düğün davetiyelerini bastırdık. Seninkini de getireceğim.
+597|hikaye.gd:5|Gelinlik provasına gittik, ağladım yavrum, ağladım.
+598|hikaye.gd:5|Düğün yemeğini mahalle kadınları yapacak, malzemeyi senden alacağız.
+599|hikaye.gd:5|Üç gün kaldı! Listeyi hazırlıyorum, sakın raflar boş kalmasın.
+600|hikaye.gd:5|Elif'in düğünü çok güzel geçti, herkes senin şekerlemelerini sordu.
+601|hikaye.gd:5|Bu ay muhtarlık seçimi var. Yeniden adayım, mahalle bilir beni.
+602|hikaye.gd:5|Kaldırım işi tamam, belediye söz verdi. Seçimden önce yapacaklar.
+603|hikaye.gd:5|Karşı aday da iyi çocuk ama tecrübe başka. Sen ne dersin?
+604|hikaye.gd:5|Seçime üç gün var. Yorgunum ama mahalle için değer.
+605|hikaye.gd:5|Seçim bitti! Mahalle yine bana güvendi. Bir çay ısmarlarım sana.
+606|hikaye.gd:5|Abi finaller başladı, haftaya kadar cips ve çaydan başka bir şey yemem.
+607|hikaye.gd:5|İlk sınav fena geçmedi abi. Burs da yattı, bugün bütün borcumu kapatıyorum.
+608|hikaye.gd:5|Ev arkadaşım taşındı, kira tek başıma kaldı. Ay sonu zor.
+609|hikaye.gd:5|Abi staj buldum! Karşıdaki zincirin merkezinde değil merak etme.
+610|hikaye.gd:5|Finaller bitti, hepsini geçtim! Bu dükkânın çayı sayesinde.
+611|hikaye.gd:5|Bitirme projem bu ay teslim. Uyku yok, kahve çok.
+612|hikaye.gd:5|Projede dükkânları anlatıyorum: mahalle bakkalı ve zincir market. Seni yazabilir miyim?
+613|hikaye.gd:5|Hocam projeme bayıldı, en çok senin dükkânın fotoğrafını beğendi.
+614|hikaye.gd:5|Teslim ettim! Yarın mezuniyet töreni, gel istersen.
+615|hikaye.gd:5|Mezun oldum! İlk maaşımla senden alışveriş yapacağım.
+616|hikaye.gd:5|Adliyede büyük bir dava başladı, bu ay hep geç çıkacağım.
+617|hikaye.gd:5|Duruşma ertelendi, bir hafta daha koşturma.
+618|hikaye.gd:5|Dava bitti, kazandık! İlk defa erken çıktım, inanabiliyor musun?
+619|hikaye.gd:5|İzne çıkıyorum, önce buraya uğrayayım dedim.
+620|hikaye.gd:5|Hanım hamile, bu ay doğum var. Taksiyi gece de çalıştırıyorum.
+621|hikaye.gd:5|Bebek odasını boyadık, pembe! Kız olacak.
+622|hikaye.gd:5|Doktor her an olabilir dedi, telefonum hep açık.
+623|hikaye.gd:5|Kızımın adını Halime koyduk, ninesinin adı. Lokumlar benden!
+624|hikaye.gd:5|Halime ilk defa güldü bana. Taksiye fotoğrafını astım.
+625|hikaye.gd:5|Kahvede seni konuşuyoruz: 'Halil'in torunu zincire kafa tutuyor' diye.
+626|hikaye.gd:5|Cüzdanımı bir yerde düşürdüm, emekli kartım içindeydi. Gören olursa…
+627|hikaye.gd:5|Doktor şekeri bırak dedi. Bisküvi yerine artık meyve alacağım. Belki.
+628|hikaye.gd:5|Kahvedeki tavla turnuvasını kazandım! Ödülüm sana gelsin, bir çay ısmarla kendine.
+629|hikaye.gd:5|Zincir kasap reyonu açmış, bizim dükkân da boşaldı komşu.
+630|hikaye.gd:5|Esnaf olarak birlik olmalıyız. Ben müşteriye seni, sen beni söyle.
+631|hikaye.gd:5|Müşterilerim geri geliyor! Zincirin eti iyi değilmiş, herkes anladı.
+632|hikaye.gd:5|Kerem Bey bana da uğradı, adam yorgun. Merkez sıkıştırıyormuş.
+633|hikaye.gd:5|Merhaba! Ben Hans. Türkçe öğreniyorum. Çay… lütfen?
+634|hikaye.gd:5|Günaydın! Bugün… güzel… hava! Doğru mu?
+635|hikaye.gd:5|Ben Almanya'dan geldim. Bu mahalle çok… sıcak. Kalbim sıcak.
+636|hikaye.gd:5|Arkadaşlarım sordu: 'Nerede alışveriş?' Ben dedim: Halil'in dükkânı!
+637|hikaye.gd:5|Yarın ülkeme dönüyorum. Teşekkür ederim, bu dükkân benim mahallem oldu.
+638|hikaye.gd:5|Halil gençken çok yakışıklıydı, bilir misin? Bu tezgâhta tanıştık biz, yarım kilo şekerle.
+639|hikaye.gd:5|Deden bana her bayram akide şekeri ayırırdı. Sen de ayırır mısın?
+640|hikaye.gd:5|Bayramlık şekerimi aldım, deden gibi yaptın, sağ ol yavrum.
+641|hikaye.gd:5|Halil'le askerde tanıştık. Bu dükkânı açarken ben de taşıdım tuğlaları.
+642|hikaye.gd:5|Deden bugünlerde iyi değil diyorlar, dizleri tutmuyor. Ama yirminci gün gelecekmiş, biliyorum.
+643|hikaye.gd:5|Halil seninle çok gururlanıyor. Bana hep seni anlatıyor.
+644|hikaye.gd:5|Şantiyede iş azaldı komşu. Zincirin inşaatında çalıştım, o da bitti.
+645|hikaye.gd:5|İki haftadır evdeyim, eşim terzilik yapıyor sağ olsun.
+646|hikaye.gd:5|Yeni bir inşaatta iş buldum! Ustabaşıyım hem de.
+647|hikaye.gd:5|Mahalle halı saha turnuvası başlıyor, takımımız 'Bakkal Spor'! Adını sen koydun sayılır.
+648|hikaye.gd:5|Çeyrek finale kaldık! Bütün takıma su sende.
+649|hikaye.gd:5|Finaldeyiz! Gel de izle, dükkânı bir saatliğine çırağa bırak.
+650|hikaye.gd:5|Şampiyon olduk! Kupayı vitrinine koyabilir miyiz?
+651|hikaye.gd:5|Sınıfa 'mahallemizin esnafı' ödevi verdim. Çocuklar seni anlatacak.
+652|hikaye.gd:5|Öğrencilerim dükkânının resmini yapmış, bak bu en güzeli.
+653|hikaye.gd:5|Okul gezisinde çocukları buraya getirebilir miyim? Bakkal nedir görsünler.
+654|hikaye.gd:5|Yeni işe başladım, mahallenin ilk eczanesinde kalfayım!
+655|hikaye.gd:5|Eczane çok yoğun, akşam ilk iş buraya uğruyorum.
+656|hikaye.gd:5|Patron kalıcı oldum dedi! Kutlama için tatlı almaya geldim.
+657|hikaye.gd:5|Amca, karşıdaki büyük market kocaman ama orada kimse bana 'aslanım' demiyor.
+658|hikaye.gd:5|Takımda kaptan oldum! Annem 'bakkal amcaya söyle' dedi.
+659|hikaye.gd:5|Karnem geldi, hepsi pekiyi! Bir çikolata hak ettim, değil mi?
+660|hikaye.gd:5|Kumbaramda para biriktiriyorum, bisiklet alacağım!
+661|hikaye.gd:5|Kumbaram yarıya geldi! Ama çikolata yemeyi de bırakamadım.
+662|hikaye.gd:5|Bisikletimi aldım! Sana göstermeye geldim, kapının önünde.
+663|hikaye.gd:119|Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık. Size bol şans… ihtiyacınız olacak.
+664|hikaye.gd:119|İndirim haftamızı gördünüz mü? Merkez 'mahalle bakkalını bitirin' dedi. Kişisel değil.
+665|hikaye.gd:119|Zabıtayı biz çağırmadık, yemin ederim. Ama size gelmesi bizim işimize geldi, saklamayayım.
+666|hikaye.gd:119|Genel müdür bu şubenin rakamlarını beğenmiyor. Sizin yüzünüzden… bravo.
+667|hikaye.gd:119|Sizinle o akşam konuşmak iyi geldi. Merkeze bir rapor yazdım, göreceğiz.
+668|hikaye.gd:119|Merkez bu şubeyi kapatmayı konuşuyor. Bunu size söylememem lazımdı.
+669|hikaye.gd:129|Dededen telefon
+670|hikaye.gd:129|Telefonda Halil Dede'nin sesi titriyordu: \"İlk günün nasıldı evlat? Tezgâh seni sevdi mi?\"\n\nOna müşterileri, rafları, çayı anlattın. Uzun uzun güldü. \"Otuz gün sonra gelip bakacağım, ona göre\" dedi.
+671|hikaye.gd:129|Karşıda ışıklar
+672|hikaye.gd:129|Kepengi indirirken karşı köşe gündüz gibi aydınlıktı. Ucuz Zincir'in kocaman tabelası mahalleyi maviye boyamıştı.\n\nBekçi Hamdi yanına geldi: \"Işık çok, ama sıcaklık yok orada. Sen merak etme.\"
+673|hikaye.gd:129|Kapıdaki misafir
+674|hikaye.gd:129|Bekçi Hamdi kapının önündeki beyaz kediyi gösterdi: \"Üç gündür burada yatıyor. Deden ona mama koyardı, Pamuk derdi. Bu da Pamuk'un yavrusu olmalı.\"
+675|hikaye.gd:129|Rafın dibinde
+676|hikaye.gd:129|Gün sonu temizliğinde rafın dibinde eski, deri bir cüzdan buldun. İçinde 600 TL ve Cemal Amca'nın emekli kartı var.
+677|hikaye.gd:129|Bir bölüm bitti
+678|hikaye.gd:129|On gün geçti. Raflar doldu, mahalle seni tanıdı. Ama karşıdaki zincir de boş durmuyor: merkezden yeni kampanyalar geliyormuş.\n\nHalil Dede telefonda sadece şunu dedi: \"Asıl sınav şimdi başlıyor evlat.\"
+679|hikaye.gd:129|Hasan Usta
+680|hikaye.gd:129|Boyacı Hasan Usta kepenk inerken geldi, gözlerini kaçırarak: \"Komşu, şantiyede iş bitti. Deftere yazdırdığım borcu bir süre ödeyemeyeceğim. Utanıyorum ama söylemem lazımdı.\"
+681|hikaye.gd:129|Seçim afişi
+682|hikaye.gd:129|Muhtar Rıza Bey elinde rulo bir afişle geldi: \"Seçime giriyorum, bu afişi camına asar mısın? Bütün mahalle önünden geçiyor.\"\n\nKarşı aday da senin müdavimlerinden biri.
+683|hikaye.gd:129|Kim şikâyet etti?
+684|hikaye.gd:129|Zabıta gittikten sonra Osman Abi fısıldadı: \"Şikâyet belediyeye karşıdan gitmiş diyorlar. Kendi gözümle görmedim ama…\"\n\nKarşıya baktın. Kerem Bey camın arkasında telefonla konuşuyordu.
+685|hikaye.gd:129|Müjdeli haber
+686|hikaye.gd:129|Taksici Kemal kapıdan koşarak girdi: \"Kızım oldu! Halime! Mahalleye lokum dağıtıyorum!\"
+687|hikaye.gd:129|Dedenin bakışı
+688|hikaye.gd:129|Halil Dede gün boyu taburesinde oturdu, kimseye bir şey demeden seni izledi. Giderken bastonunu tezgâha dayadı, elini omzuna koydu.\n\n\"Bu dükkân artık seni tanıyor evlat.\"
+689|hikaye.gd:129|Kerem Bey
+690|hikaye.gd:129|Kepengi indirirken karşıdan Kerem Bey geldi. Kravatını gevşetmiş, yüzü solgundu.\n\n\"Merkez beni sıkıştırıyor. Rakamlar tutmuyor. Bir çay içebilir miyim? Kimseyle konuşamıyorum.\"
+691|hikaye.gd:129|Karşıdan bir teklif
+692|hikaye.gd:129|Kerem Bey bu sefer elinde bir listeyle geldi: \"Depoda tarihi yaklaşan kolilerimiz var. Merkez imha edin diyor, yazık. Yarı fiyatına senin olsun mu?\"
+693|hikaye.gd:129|Son nöbet
+694|hikaye.gd:129|Bekçi Hamdi son nöbetinde kapına uğradı. Düdüğünü tezgâha bıraktı.\n\n\"Otuz yıl bu sokakları korudum. Senin dükkânın ışığı yanınca içim rahat ederdi. Yarın büyük gün, biliyorum. Hayırlısı olsun evlat.\"
+695|hikaye.gd:162|Cüzdanımı sen bulmuşsun! Emekli kartım, torunumun fotoğrafı… Allah razı olsun evlat.
+696|hikaye.gd:164|Cüzdanımı düşürdüm, içinde emekli kartım vardı. Kimse görmemiş… Neyse.
+697|hikaye.gd:166|Yeni işe başladım komşu! O borcu silmeni unutmadım, bir gün ödeşeceğiz.
+698|hikaye.gd:168|Seçimi kazandım! Afişim senin camındaydı, çok kişi oradan gördü. Sağ ol.
+699|hikaye.gd:185|Mama kabı koy
+700|hikaye.gd:185|Pamuk'un yavrusu artık dükkânın kedisi. Çocuklar bayılacak.
+701|hikaye.gd:189|Bekçiye bırak
+702|hikaye.gd:189|Bekçi Hamdi kediyi kulübesine götürdü.
+703|hikaye.gd:191|Yarın Cemal Amca'ya ver
+704|hikaye.gd:191|Cemal Amca'nın yüzündeki sevinci görmeye değecek.
+705|hikaye.gd:194|Muhtarlığa teslim et
+706|hikaye.gd:194|Muhtar Rıza Bey cüzdanı sahibine ulaştıracak.
+707|hikaye.gd:197|Kimse görmedi…
+708|hikaye.gd:197|600 TL kasaya girdi. Ama içinde bir şey burkuldu.
+709|hikaye.gd:202|Borcunu sil
+710|hikaye.gd:202|Hasan Usta'nın gözleri doldu. Bu iyiliği mahalle unutmaz.
+711|hikaye.gd:205|Hasan
+712|hikaye.gd:208|İş bulunca ödersin
+713|hikaye.gd:208|Hasan Usta teşekkür etti: \"Söz, ilk maaşımda.\"
+714|hikaye.gd:212|Afişi as
+715|hikaye.gd:212|Rıza Bey'in afişi vitrinde. Taraftarları sana daha çok gelecek.
+716|hikaye.gd:216|Dükkân herkesin, asmam
+717|hikaye.gd:216|Rıza Bey biraz bozuldu ama anladı: \"Haklısın, deden de öyleydi.\"
+718|hikaye.gd:220|Bebeğe hediye gönder (200 TL)
+719|hikaye.gd:220|Kemal hediyeyi görünce sarıldı: \"Halime'nin ilk hediyesi senden!\"
+720|hikaye.gd:224|Tebrik et
+721|hikaye.gd:224|Kemal elini sıktı, bir avuç lokum bıraktı tezgâha.
+722|hikaye.gd:226|Çay koy, dinle
+723|hikaye.gd:226|Kerem Bey bir saat anlattı: merkez, hedefler, ailesi. Giderken \"Sen iyi adamsın\" dedi.
+724|hikaye.gd:228|Kapanıyoruz, kusura bakma
+725|hikaye.gd:228|Kerem Bey başını salladı ve karanlıkta karşıya yürüdü.
+726|hikaye.gd:231|Al (1.000 TL)
+727|hikaye.gd:231|Kolilerin depoya taşındı. Kerem Bey rahatladı: \"Borcum olsun.\"
+728|hikaye.gd:238|Gerek yok
+729|hikaye.gd:238|Kerem Bey anlayışla gülümsedi ve listeyi katladı.
+730|hikaye.gd:251|Otuzuncu gün
+731|hikaye.gd:251|Sabah karşı köşede kamyonlar bekliyordu. Mahalle sana bağlı kalmıştı; Ucuz Zincir'in kasaları bomboştu.
+732|hikaye.gd:251|Sabah karşı köşede kamyonlar bekliyordu. Zincir hâlâ kalabalıktı ama merkez bu şubenin zararından bıkmıştı.
+733|hikaye.gd:252|Kerem Bey'in teklifi
+734|hikaye.gd:252|Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\"
+735|hikaye.gd:253|Halil Dede
+736|hikaye.gd:253|Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\"
+737|hikaye.gd:256|Yeni bir ekip arkadaşı
+738|hikaye.gd:256|Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\"
+739|hikaye.gd:272|Ucuz Zincir senin! Peşin %s, dedenin birikimi %s%s. Halil Market'in tadilatı başladı; açılışa kadar bakkal ve şubelerle devam.
+740|hikaye.gd:272|, kalan %s on günde taksitle ödenecek
+741|hikaye.gd:294|Halil Market
+742|hikaye.gd:294|Sabah kepenkler bu sefer kocaman bir camın önünde kalktı. Tabelada büyük harflerle yazıyordu: HALİL MARKET.\n\nHalil Dede kurdeleyi kesti, mahalle alkışladı.
+743|hikaye.gd:294|Yeni düzen
+744|hikaye.gd:294|Raflar koridorlara dizildi, soğuk reyon bir duvar boyu uzadı. Reyonlar arasında soldaki \"Reyonlar\" düğmesiyle gezersin.\n\nKasa yine senin. Dedenin bakkalı da kapanmadı: Osman Abi bakıyor, her gün küçük bir gelir getiriyor.
+745|holding.gd:12|Bizim Mahalle
+746|holding.gd:12|Yeşilova
+747|holding.gd:12|Eski Çarşı
+748|holding.gd:12|Irmak Kenarı
+749|holding.gd:12|Üniversite
+750|holding.gd:12|Sanayi
+751|holding.gd:12|Şehir Merkezi
+752|holding.gd:21|düşük gelir
+753|holding.gd:21|orta gelir
+754|holding.gd:21|yüksek gelir
+755|holding.gd:22|İçecek
+756|holding.gd:22|Temizlik
+757|holding.gd:23|Ucuz
+758|holding.gd:23|Normal
+759|holding.gd:23|Pahalı
+760|holding.gd:24|Selim
+761|holding.gd:24|Gülay
+762|holding.gd:24|Barış
+763|holding.gd:24|Nermin
+764|holding.gd:24|Tarık
+765|holding.gd:24|Sevgi
+766|holding.gd:24|Ozan
+767|holding.gd:24|Hülya
+768|holding.gd:24|Cengiz
+769|holding.gd:24|Aslı
+770|holding.gd:24|Erkan
+771|holding.gd:24|Filiz
+772|holding.gd:57|Önce 30. güne ulaşıp Halil Market'e taşınmalısın.
+773|holding.gd:59|Önce %d şube aç (şu an %d).
+774|holding.gd:61|Kasada %s gerek.
+775|holding.gd:223|%s: kasada %s açık çıktı. Müdür %s'e güvenin sarsıldı.
+776|holding.gd:227|Kamyonlar yetmedi: %s yarım mal ile çalıştı. Kamyon al.
+777|holding.gd:305|MegaMart %s mahallesine mağaza açtı! Oradaki payın düştü.
+778|holding.gd:348|Market Sahibi
+779|holding.gd:348|Halil Market'i açtın.
+780|holding.gd:348|Zincir Sahibi
+781|holding.gd:348|Halil Zinciri'ni kurdun.
+782|holding.gd:348|Bölge Patronu
+783|holding.gd:348|Dört şuben ve merkez deponla şehrin yarısı seni tanıyor.
+784|holding.gd:348|Şehrin Perakende Kralı
+785|holding.gd:348|Şehir payı %70'i geçti.
+786|holding.gd:361|Usta Bakkal
+787|holding.gd:364|Yeni unvan: %s!
+788|holding.gd:387|Sanayide fabrika
+789|holding.gd:387|Kerem Bey haberi getirdi: \"Sanayi bölgesine büyük bir fabrika açılıyor. Yüzlerce işçi demek. MegaMart da kokusunu aldı.\"
+790|holding.gd:388|Sanayiye yatırım yap (%s)
+791|holding.gd:388|Sanayinin nüfusu arttı, oradaki şube daha çok satacak.
+792|holding.gd:392|Şimdilik bekle
+793|holding.gd:392|MegaMart sanayiye göz dikti.
+794|holding.gd:395|Su baskını
+795|holding.gd:395|Kerem Bey telefonda: \"%s'nin deposunu su bastı! Mallar ıslandı.\"
+796|holding.gd:396|Sigortacıyı çağır (%s)
+797|holding.gd:400|Sigortacı geldi, şube bir günde toparlandı.
+798|holding.gd:403|Kasada para yetmedi: şube üç gün yarım çalışacak.
+799|holding.gd:404|Kendimiz halledelim
+800|holding.gd:404|Şube üç gün yarım çalışacak.
+801|holding.gd:407|Kira zammı
+802|holding.gd:407|Kerem Bey: \"Belediye ticari kiralara yüzde on beş zam yapıyor. Mülk sahipleri de hemen sıraya girdi.\"
+803|holding.gd:408|Kabul et
+804|holding.gd:408|Şube kiraları %15 arttı.
+805|holding.gd:410|Pazarlık et
+806|holding.gd:412|Pazarlık tuttu: kiralar aynı kaldı!
+807|holding.gd:415|Pazarlık ters tepti: kiralar %25 arttı.
+808|holding.gd:417|Zam talebi
+809|holding.gd:417|Şube çalışanları bir mektup yazmış: \"Fiyatlar arttı, maaşlarımız yetmiyor.\" Kerem Bey: \"Haklılar ama karar senin.\"
+810|holding.gd:418|Zammı ver
+811|holding.gd:418|Şube personeli mutlu, maaşlar %10 arttı.
+812|holding.gd:424|Reddet
+813|holding.gd:424|%s'de bir günlük iş bırakma oldu.
+814|holding.gd:428|Müfettiş geliyor
+815|holding.gd:428|Kerem Bey: \"Bakanlık müfettişi bu hafta şubeleri gezecek. Müdürü olmayan, bakımsız şube ceza yer.\"
+816|holding.gd:429|Hazırlık yaptır (%s)
+817|holding.gd:429|Şubeler pırıl pırıl, denetim sorunsuz geçti.
+818|holding.gd:432|Şansımıza güvenelim
+819|holding.gd:435|Müfettiş şubeleri çok beğendi. İtibar arttı!
+820|holding.gd:438|Müfettiş eksik buldu: %s ceza.
+821|holding.gd:441|Festival
+822|holding.gd:441|Kerem Bey: \"Hafta sonu %s civarında festival var. Bir stant açarsak kapış kapış gider.\"
+823|holding.gd:442|Stant aç (%s)
+824|holding.gd:442|%s iki gün iki kat sattı.
+825|holding.gd:448|MegaMart indirimde
+826|holding.gd:448|Kerem Bey gazeteyi masaya bıraktı: \"MegaMart her şeyde yüzde otuz indirim başlattı. Bütün şehre afiş asmışlar.\"
+827|holding.gd:449|Biz de kampanya yapalım (%s)
+828|holding.gd:449|Karşı kampanya: payımız korundu.
+829|holding.gd:454|Bekleyelim, geçer
+830|holding.gd:454|Bütün şubelerde pay düştü.
+831|holding.gd:473|Son 30 günde şubelerden toplam kâr: %s\nŞube sayısı: %d · Şehir payı: %%%d\nEn çok kazandıran: %s\nMegaMart'ın mağazası: %d mahalle
+832|holding.gd:476|Aylık rapor
+833|holding.gd:480|Şehrin kralı
+834|holding.gd:480|Şehrin dörtte üçü artık alışverişini Halil Zinciri'nden yapıyor. MegaMart'ın genel müdürü son mağazasını kapatırken eline bir kart tutuşturdu: \"Tebrikler. Sizi hafife aldık.\"
+835|holding.gd:481|Akşam Halil Dede merkez deponun önünde bekliyordu. Elinde o eski köstekli saat vardı.\n\n\"Bir rafla başladın evlat. Bak, bütün şehir senin tezgâhın oldu. Ama unutma: müşteriye önce selam, sonra hesap.\"
+836|holding.gd:482|Oyun bitmedi
+837|holding.gd:482|Halil Zinciri büyümeye devam ediyor. Şubeleri geliştir, MegaMart'ın kalan mağazalarını devral, kasada kalmayı da unutma!
+838|kasa.gd:105|0,000 kg
+839|kasa.gd:132|POŞET!
+1482|kasa.gd:317|TOPLAM
+840|kasa.gd:317|HOŞ GELDİNİZ
+841|kasa.gd:343|Kartı yaklaştır
+842|kasa.gd:467|%.3f kg
+843|kasa.gd:566|POŞET +0,25
+844|kasa.gd:585|+0,25 TL poşet
+845|kasa.gd:595|Poşet unutuldu
+846|kasa.gd:651|Tam para, üstü yok.
+847|kasa.gd:722|Eksik verdin, %s daha olacak.
+848|kasa.gd:808|Kartı çek
+849|kasa.gd:808|Telefon bekleniyor
+850|kasa.gd:848|Okunmadı
+851|kasa.gd:848|Biraz hızlı çek
+852|kasa.gd:866|Şifre
+853|kasa.gd:884|Onaylandı
+854|kasa.gd:884|Teşekkürler
+855|kasa.gd:926|Etikette %s yazıyor, fazla yazdın!
+856|kasa.gd:931|%s eksik!
+857|kasa.gd:1100|Aşağıya kadar çek
+858|main.gd:171|Halil Dede'nin bakkalı
+859|main.gd:171|Deden Halil bu bakkalı 1974'te kendi elleriyle kurdu. Elli yıl boyunca mahallenin ekmeği, çayı, derdi bu tezgâhtan geçti.
+860|main.gd:172|İnmiş bir kepenk
+861|main.gd:172|Deden emekliye ayrılınca kepenk indi. Sıvalar döküldü, raflar boşaldı, mahalleli çarşıdaki markete alıştı.
+862|main.gd:173|Dedenden mektup
+863|main.gd:173|“Evladım, anahtar artık sende. Elde bir raf, bir ekmek dolabı, biraz da mal var. Gerisi senin emeğin. Müşteriye güler yüz göster, hesabı doğru tut.”\n\nHalil Deden
+864|main.gd:174|Karşı köşede inşaat
+865|main.gd:174|Dükkânı açtığın hafta karşı köşede bir inşaat başladı. Söylentiye göre koca bir zincir market geliyor. Mahalle kimi seçecek?
+866|main.gd:175|Yeni bir başlangıç
+867|main.gd:175|Tezgâhtaki tablet dükkânın tek yeniliği: siparişi, geliştirmeyi ve personeli oradan yönetirsin. Haydi, bakkalı yeniden mahallenin kalbi yap.
+868|main.gd:234|Kepengi\nkaldır
+869|main.gd:237|Günü atla\n(~%%%d satış)
+870|main.gd:319|Akşam maç vardı: mahalle doldu, satış arttı.
+871|main.gd:319|Kar yağdı: müşteri az geldi.
+872|main.gd:319|Bayramdı: çocuklar harçlıkla geldi.
+873|main.gd:319|Elektrik kesildi: kasalar yavaşladı, satış düştü.
+874|main.gd:319|Mahallede düğün hazırlığı: sepetler kabarık.
+875|main.gd:319|Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.
+876|main.gd:361|Zabıta denetime geldi.
+877|main.gd:425|Gün atlandı: %d müşteri geldi, %d ürün satıldı.
+878|main.gd:429|Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla.
+879|main.gd:433|Dedenin bakkalı (Osman Abi bakıyor): +%s
+880|main.gd:436|Market taksiti ödendi: %s
+881|main.gd:442|Şubelerden bugün: %s · Şehir payı %%%d
+882|main.gd:452|Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu.
+883|main.gd:454|Market ünü %d. seviye · sonraki seviyeye %s kâr kaldı.
+884|main.gd:471|Ucuz Zincir'i devral
+885|main.gd:502|Günü\nbitir
+886|main.gd:508|Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak.
+887|main.gd:530|%d. gün. %s
+888|main.gd:530|Siparişler geldi: %d parça mal.
+889|main.gd:530|Bu sabah gelen sipariş yok.
+890|main.gd:533|Nuri Abi bugün için %d koli sipariş vermişti.
+1512|main.gd:586|Kepenk inik kalacak mı?
+1513|main.gd:586|Kasada para yok, raflar bomboş. Sabah kepengin önünde dikilirken arkandan tanıdık bir öksürük duyuyorsun.
+1514|main.gd:587|Halil Dede geldi
+1515|main.gd:587|“Ben de ilk yıl bir kış iflasın kıyısından döndüm evladım. Al şunu, mal al, rafları doldur. Ama hesabını iyi tut, fiyatı da insaflı koy.”\n\nDede eline %s sıkıştırıyor.
+1516|main.gd:591|Dede yine kapıda
+1517|main.gd:591|“Yine mi tamtakır kuru bakkal? Sipariş verirken kasayı düşün, bir koli fazlası da yarın lazım olur.”\n\nDede bu sefer %s bırakıyor.
+1518|main.gd:595|Dedenin emekli maaşı
+1519|main.gd:595|“Emekli maaşının yarısı yine sana gitti evladım. Ama torunumu aç bırakmam. Bu dükkân babamdan yadigâr, batırma.”\n\nDede %s bırakıp sessizce çıkıyor.
+1520|main.gd:598|Halil Dede kasaya %s koydu. Önce raflardaki eksik malı sipariş et.
+891|main.gd:639|%s borcunu ödedi: +%s
+892|main.gd:642|%s ortalarda yok. %s yandı.
+893|main.gd:670|Acil sipariş yola çıktı, %d saniyeye burada.
+894|main.gd:674|Sipariş verildi, yarın sabah gelecek.
+895|main.gd:700|Acil sipariş geldi! Koliler raf sahnesinde.
+896|main.gd:703|Kurye %d sn
+897|main.gd:729| hazır!
+898|main.gd:747|%s artık satışta. İlk koli toptancıdan hediye.
+899|main.gd:755|eksik ürünlerin yaklaşık %75'ini ısmarlar
+900|main.gd:755|eksiklerin %95'ini ısmarlar
+901|main.gd:755|eksiklerin hepsini ısmarlar
+902|main.gd:755|eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %5 indirim yapar
+903|main.gd:755|eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %10 indirim yapar
+904|main.gd:757|ürün başına %s sn okutur
+905|main.gd:759|%%%d daha hızlı raf doldurur
+906|main.gd:759|başlangıç hızında raf doldurur
+907|main.gd:780|%s işe başladı!
+908|main.gd:855|Dedenin radyosu tezgâhta yerini aldı!
+909|main.gd:855|Dedenin eski tabelası duvara asıldı!
+910|main.gd:857|Ödül: +%s
+911|main.gd:902|Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var.
+912|main.gd:968|Ödemeyi al
+913|main.gd:981|Eksiklere bak, tabletten yarının siparişini ver.
+914|main.gd:985|Sipariş yolda. Hazırsan günü bitir.
+915|main.gd:991|Burası tamam. Ekmeği de diz, sonra kepengi kaldır.
+916|main.gd:991|Hazırsan kepengi kaldır.
+917|main.gd:993|Koliye dokunup aç, ürünü parlayan göze sürükle.
+918|main.gd:1003|Ürünü tutup kırmızı ışığın üstünden sağa kaydır.
+919|main.gd:1003|Ürünü tutup sağa kaydır, etiketteki fiyatı tuşlarla yaz.
+920|main.gd:1010|Sebze meyveyi tartıya koy, fiyatı kendisi hesaplar.
+921|main.gd:1012|Ağır ürün: iki parmakla daha kolay kalkar.
+922|main.gd:1014|Poşet istiyor: poşetliğe dokun (+0,25 TL).
+923|main.gd:1020|Verilenden toplamı çıkar, üstünü çekmeceden ver.
+924|main.gd:1022|Göstergeyi tabletten alırsan üstünü kasa yazar.
+925|main.gd:1025|Kartı tut, yandaki yuvadan aşağı çek.
+926|main.gd:1029|Kartı cihazın ekranına yaklaştırıp tut.
+927|main.gd:1033|Kasada müşteri bekliyor!
+928|main.gd:1040|Hazırsan
+929|main.gd:1040|Burası tamam
+930|main.gd:1041|Bu reyonda eksik var ama depoda malı yok. Tabletten sipariş ver.
+931|main.gd:1276|Deftere 
+932|main.gd:1282|Bahşiş +
+933|main.gd:1373|%s artık senin! Kârı her akşam kasaya girer.
+934|olay.gd:63|%s: %s
+935|olay.gd:126|Düğün siparişi gitti: %s + %s ikram!
+936|olay.gd:203|Mahallede elektrik kesildi ama jeneratör devrede, işler yürüyor!
+937|olay.gd:207|Elektrik kesildi! Barkod okuyucu ve POS çalışmıyor: fiyatları elle gir, kart geçmez.
+938|olay.gd:214|Elektrik geldi, jeneratör sustu.
+939|olay.gd:217|Elektrik geldi! Okuyucu yeniden çalışıyor.
+940|olay.gd:232|Ucuz Zincir'in müdürü Kerem Bey dükkâna geliyor…
+941|olay.gd:236|Zabıta memuru dükkâna girdi: raflar ve fiyatlar denetlenecek!
+942|olay.gd:252|Düğün siparişi yetişmedi, Fatma Teyze başka yerden aldı.
+943|olay.gd:255|Düğün siparişi tablette (Mahalle sekmesi). 19:00'a kadar hazırla!
+944|olay.gd:275|Zabıta denetimi geçildi! İtibar arttı.
+945|olay.gd:282|%d boş göz
+946|olay.gd:284|%d fahiş fiyat (%s)
+947|olay.gd:288|Zabıta cezası %s: %s.
+948|olay.gd:288| ve 
+949|olay.gd:318|Halil Dede: \"%s\" Unvanın: Usta Bakkal!
+950|olay.gd:323|Halil Dede: \"%s\"
+951|olay.gd:338|Yarından itibaren toptancı fiyatları %10 daha pahalı.
+952|olay.gd:348|Mahalle payın: %%%d (%s%d)
+953|olay.gd:375|Rozet: %s (+%s)
+1500|pc.gd:9|Büyük
+1501|pc.gd:9|Küçük
+954|personel.gd:28|Zabıta Memuru
+955|personel.gd:28|Kurye
+956|raf.gd:289|+%d %s
+957|sehir_harita.gd:61|Mega
+958|sehir_harita.gd:61|boş
+959|sehir_harita.gd:70|Senin
+960|sehir_harita.gd:70|Çekişmeli
+961|sehir_harita.gd:70|MegaMart
+962|sehir_harita.gd:70|Boş
+963|tablet.gd:5|Mahalle
+964|tablet.gd:5|Sipariş
+965|tablet.gd:5|Geliştir
+966|tablet.gd:5|Ürünler
+967|tablet.gd:5|Personel
+968|tablet.gd:5|Görevler
+969|tablet.gd:5|Görünüm
+970|tablet.gd:5|Şubeler
+971|tablet.gd:166|Toptancı siparişi
+972|tablet.gd:166|Dükkânı geliştir
+973|tablet.gd:166|Yeni ürün çeşitleri
+974|tablet.gd:166|Veresiye defteri
+975|tablet.gd:166|Mahalle ve rakip
+976|tablet.gd:166|Dükkânın görünümü
+977|tablet.gd:262|Eksikleri doldur
+978|tablet.gd:278|Rafta %d · Depoda %d%s\nKoli (%d adet) %s
+979|tablet.gd:278| · Yolda %d
+980|tablet.gd:300|Eksik görünmüyor, raflar ve depo iyi durumda.
+981|tablet.gd:317|Yarın sabah · %s
+982|tablet.gd:319|Acil, 10 sn · %s
+983|tablet.gd:321|Paran yetmiyor
+984|tablet.gd:321|Koli ekle
+985|tablet.gd:334|%d. günde açılır
+986|tablet.gd:338|Önce: %s'i işe al
+987|tablet.gd:340|Önce: 
+988|tablet.gd:342|%d yıldız gerek (sende %d)
+989|tablet.gd:363|Alındı
+990|tablet.gd:377|Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar. %%%d üstü fahiş sayılır, zabıta ceza yazar.
+991|tablet.gd:385|Alış %s · Satış %s (%%%d)%s
+992|tablet.gd:385| · FAHİŞ
+993|tablet.gd:390|%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir.
+994|tablet.gd:397|Alış %s · Satış %s%s
+995|tablet.gd:397|\nBoş göz yok: 
+996|tablet.gd:397|yeni raf al
+997|tablet.gd:397|dolap al
+998|tablet.gd:397|manav genişletme al
+999|tablet.gd:397|manav tezgâhı al
+1000|tablet.gd:407|Hepsi
+1001|tablet.gd:407|Dolaplar
+1002|tablet.gd:422|Toplu fiyat değişikliği
+1003|tablet.gd:449|%d ürün · ortalama %%%d
+1004|tablet.gd:481|Dikkat: %s artık fahiş fiyat (%%%d üstü). Zabıta denetiminde ceza yazar!
+1005|tablet.gd:489|Karşıdaki inşaat sürüyor. Ucuz Zincir 3. gün açılacak.
+1006|tablet.gd:489|Ucuz Zincir açık. Mahalle payını yüksek tut!
+1007|tablet.gd:489|Ucuz Zincir kapandı. Mahalle senin!
+1008|tablet.gd:495|Sen %%%d
+1009|tablet.gd:512|%%%d Zincir
+1010|tablet.gd:513|Payı artıran: üç yıldızlı gün, kaçmayan müşteri, yüksek itibar, uygun fiyat. Fiyat ortalaman: %%%d
+1011|tablet.gd:515|Unvanın: 
+1012|tablet.gd:520|Bugün: 
+1013|tablet.gd:523|Yarın: 
+1014|tablet.gd:527|%s: %d (elde %d)   
+1015|tablet.gd:528|Düğün siparişi · %s + 300 TL ikram
+1016|tablet.gd:528|\nGönderildi!
+1017|tablet.gd:528|\nYetişmedi.
+1018|tablet.gd:528|\n19:00'a kadar. Eksik varsa acil sipariş ver.
+1019|tablet.gd:530|Hazırla, gönder
+1020|tablet.gd:539|Görünüm sadece süs: satışı etkilemez. Bir kere alırsın, istediğin zaman değiştirirsin.
+1021|tablet.gd:540|Duvar rengi
+1022|tablet.gd:540|Tezgâh çinisi
+1023|tablet.gd:540|Karo zemin
+1024|tablet.gd:540|Işık tonu
+1025|tablet.gd:544| (önce duvarları boyat)
+1026|tablet.gd:546| (önce karo zemin al)
+1027|tablet.gd:557|Seçili
+1028|tablet.gd:557|Sende var
+1029|tablet.gd:561|Seç
+1030|tablet.gd:561|Al
+1031|tablet.gd:593|Zincir kurmadan %d şube açabilirsin (%d/%d). Merkez depo, kamyon ve MegaMart zincirle gelir.
+1032|tablet.gd:597|Halil Holding · Şehir payı %%%d (hedef %%%d) · %d şube
+1033|tablet.gd:610|Merkez depo · %d/3
+1034|tablet.gd:610|Toptan alım ucuzlar: bütün alışlar %%%d ucuz.
+1035|tablet.gd:610|En büyük depo: alışlar %15 ucuz.
+1036|tablet.gd:622|Kamyon · %d
+1037|tablet.gd:622|Şubeleri besler. Kapasite %d şube (şu an %d). Yetmezse şube yarım mal ile çalışır.
+1038|tablet.gd:631|Kurye filosu
+1039|tablet.gd:631|Acil sipariş yarı sürede gelir ve fark ödemezsin.
+1040|tablet.gd:631|Kuryeler hazır: acil sipariş hızlı ve farksız.
+1041|tablet.gd:641|Halil markası
+1042|tablet.gd:641|Kendi etiketli ürünler: alışlar %5 daha ucuz, şubeler daha çok kazanır.
+1043|tablet.gd:641|Önce: merkez depo 2. seviye
+1044|tablet.gd:641|Raflarda Halil etiketli ürünler var.
+1045|tablet.gd:668|Halil Zinciri: başka mahallelere şube aç, rakip MegaMart'la şehri kapış.
+1046|tablet.gd:670|Halil Zinciri'ni kur
+1047|tablet.gd:670|Sınırsız şube, merkez depo, kamyonlar ve MegaMart kapışması. Gerekenler: Halil Market, açık %d şube, %s.\n%s
+1048|tablet.gd:670|Hazırsın!
+1049|tablet.gd:671|Kur · 
+1050|tablet.gd:673|Halil Zinciri kuruldu! MegaMart da şehre geldi: ilk mağazası Merkez'de.
+1051|tablet.gd:678|Eski şubelerin çalışmaya devam ediyor: %s
+1052|tablet.gd:684|Nüfus %d bin · %s%s · Payın %%%d%s
+1053|tablet.gd:684| · Çok satan: 
+1054|tablet.gd:684| · MegaMart burada!
+1055|tablet.gd:686|Bizim Mahalle · Halil Market
+1056|tablet.gd:686|\nAna mağazan. Buradaki payın market ününe ve mahalle payına bağlı.
+1057|tablet.gd:691|%s · %s
+1058|tablet.gd:691|%s\n%s\n%d raf ile başlar, günlük kira %s
+1059|tablet.gd:693|Satın al · 
+1060|tablet.gd:693|Önce Halil Zinciri
+1061|tablet.gd:701|%s\nRaf %d/%d · Personel %d/%d · Dekor %d/%d · Dün %s\nGünlük brüt ~%s, masraf %s
+1062|tablet.gd:702|+Raf
+1063|tablet.gd:702|+Personel
+1064|tablet.gd:702|Yenile
+1065|tablet.gd:705|%s\n%s
+1066|tablet.gd:705|\ntamam
+1067|tablet.gd:713|Şube müdürü yok: şube %80 verimle çalışıyor. Bir aday seç:
+1068|tablet.gd:719|Satış %s\nDürüstlük %s\nGünlük maaş %s
+1069|tablet.gd:727|Müdür %s
+1070|tablet.gd:727|Satış %s · Dürüstlük %s · Maaş %s
+1071|tablet.gd:728|Değiştir
+1072|tablet.gd:733|Ürün yelpazesi (2 tane seç; mahallenin çok sattığına uyarsa ciro artar):
+1073|tablet.gd:751|Fiyat politikası: ucuz çok satar ve pay kazanır, pahalı az satar ama kâr bırakır.
+1074|tablet.gd:765|Kampanya (5 gün) · %s
+1075|tablet.gd:765|Kampanya sürüyor
+1076|tablet.gd:770|Broşür dağıt · %s
+1077|tablet.gd:778|MegaMart'ı satın al · %s
+1078|tablet.gd:778|MegaMart'ı satın almak için pay %72 olmalı (kampanya yap)
+1079|tablet.gd:780|MegaMart'ın %s mağazası artık Halil Zinciri'nin!
+1080|tablet.gd:788|Personel her gün maaş alır. Eğittikçe hızlanır.
+1081|tablet.gd:800|\nGünlük maaş %s
+1082|tablet.gd:802| · %d. günde açılır
+1083|tablet.gd:804| · Önce: 
+1084|tablet.gd:806| · Seviye %d / %d
+1085|tablet.gd:810|\nSeviye %d: %s
+1086|tablet.gd:812|\nEğitince (%d): %s
+1087|tablet.gd:815|İşe al · 
+1088|tablet.gd:823|Eğit · 
+1089|tablet.gd:829|Usta
+1090|tablet.gd:835|Toplam alacak: %s. Güvendiğin öder, güvenmediğin kaybolabilir.
+1091|tablet.gd:835|Defter boş. Bazı mahalleliler alışverişi deftere yazdırmak ister.
+1092|tablet.gd:841|%d gündür borçlu
+1093|tablet.gd:841|Borcu yok
+1094|tablet.gd:841| · Bugüne kadar %s ödedi
+1095|tablet.gd:853|Tamamlandı
+1096|tablet.gd:853|Ödül: 
+1097|tablet.gd:853| + dedenin radyosu
+1098|tablet.gd:853| + dedenin eski tabelası
+1099|tablet.gd:856|Ödülü al
+1100|tablet.gd:856|Sürüyor
+1101|tablet.gd:862|Rozetler (%d / %d) · her biri %s
+1102|tablet.gd:866| · %d. gün
+1103|veri.gd:4|Makarna
+1104|veri.gd:4|Çay
+1105|veri.gd:4|Küp şeker
+1106|veri.gd:4|Bisküvi
+1107|veri.gd:4|Simit
+1108|veri.gd:4|Çikolata
+1109|veri.gd:4|Cips
+1110|veri.gd:4|Gazoz
+1111|veri.gd:4|Süt
+1112|veri.gd:4|Ayran
+1113|veri.gd:4|Yumurta
+1114|veri.gd:4|Su (5 L)
+1115|veri.gd:4|Yoğurt
+1116|veri.gd:4|Pirinç
+1117|veri.gd:4|Salça
+1118|veri.gd:4|Çekirdek
+1119|veri.gd:4|Gofret
+1120|veri.gd:4|Deterjan
+1121|veri.gd:4|Sabun
+1122|veri.gd:4|Mercimek
+1123|veri.gd:4|Un
+1124|veri.gd:4|Ayçiçek yağı
+1125|veri.gd:4|Bal
+1126|veri.gd:4|Reçel
+1127|veri.gd:4|Zeytin
+1128|veri.gd:4|Şampuan
+1129|veri.gd:4|Bulaşık sıvısı
+1130|veri.gd:4|Kolonya
+1131|veri.gd:4|Diş macunu
+1132|veri.gd:4|Peçete
+1133|veri.gd:4|Tuvalet kâğıdı
+1134|veri.gd:4|Peynir
+1135|veri.gd:4|Tereyağı
+1136|veri.gd:4|Meyve suyu
+1137|veri.gd:4|Kola
+1138|veri.gd:4|Sucuk
+1139|veri.gd:4|Dondurma
+1140|veri.gd:4|Kıyma
+1141|veri.gd:4|Tavuk but
+1142|veri.gd:4|Köfte
+1143|veri.gd:4|Balık fileto
+1144|veri.gd:4|Domates
+1145|veri.gd:4|Patates
+1146|veri.gd:4|Soğan
+1147|veri.gd:4|Türk kahvesi
+1148|veri.gd:4|Hazır kahve
+1149|veri.gd:4|Ton balığı
+1150|veri.gd:4|Mısır konservesi
+1151|veri.gd:4|Ketçap
+1152|veri.gd:4|Sakız
+1153|veri.gd:4|Pil
+1154|veri.gd:4|Defter
+1155|veri.gd:4|Islak mendil
+1156|veri.gd:4|Bebek bezi
+1157|veri.gd:4|Yumuşatıcı
+1158|veri.gd:4|Kaşar
+1159|veri.gd:4|Salam
+1160|veri.gd:4|Sosis
+1161|veri.gd:4|Gazete
+1162|veri.gd:4|Meyveli yoğurt
+1163|veri.gd:4|Bulgur
+1164|veri.gd:4|Nohut
+1165|veri.gd:4|Kuru fasulye
+1166|veri.gd:4|Sofra tuzu
+1167|veri.gd:4|Pul biber
+1168|veri.gd:4|Sirke
+1169|veri.gd:4|Zeytinyağı
+1170|veri.gd:4|Kraker
+1171|veri.gd:4|Kek
+1172|veri.gd:4|Lokum
+1173|veri.gd:4|Tahin helva
+1174|veri.gd:4|Fındık
+1175|veri.gd:4|Kakao
+1176|veri.gd:4|Hazır çorba
+1177|veri.gd:4|Noodle
+1178|veri.gd:4|Çamaşır suyu
+1179|veri.gd:4|Yüzey temizleyici
+1180|veri.gd:4|Diş fırçası
+1181|veri.gd:4|Tıraş bıçağı
+1182|veri.gd:4|Deodorant
+1183|veri.gd:4|Çöp torbası
+1184|veri.gd:4|LED ampul
+1185|veri.gd:4|Kurşun kalem
+1186|veri.gd:4|Kedi maması
+1187|veri.gd:4|Kefir
+1188|veri.gd:4|Puding
+1189|veri.gd:4|Limonata
+1190|veri.gd:4|Maden suyu
+1191|veri.gd:4|Labne
+1192|veri.gd:4|Kakaolu süt
+1193|veri.gd:4|Salatalık
+1194|veri.gd:4|Sivri biber
+1195|veri.gd:4|Limon
+1483|veri.gd:102|GIDA
+1196|veri.gd:102|ATIŞTIRMALIK
+1484|veri.gd:102|KAHVALTILIK
+1197|veri.gd:102|TEMİZLİK
+1198|veri.gd:102|SÜT · İÇECEK
+1199|veri.gd:102|TAZE EKMEK
+1200|veri.gd:102|SOĞUK REYON
+1485|veri.gd:102|MANAV
+1486|veri.gd:102|DONDURUCU
+1201|veri.gd:117|BAKLİYAT
+1202|veri.gd:117|KİŞİSEL BAKIM
+1487|veri.gd:117|BEBEK
+1203|veri.gd:117|ŞEKERLEME
+1204|veri.gd:117|KAHVE · ÇAY
+1488|veri.gd:117|KONSERVE
+1205|veri.gd:117|SOSLAR · YAĞ
+1206|veri.gd:117|KAĞIT
+1207|veri.gd:117|KIRTASİYE
+1208|veri.gd:117|PİL · AMPUL
+1209|veri.gd:117|SÜT · KAHVALTILIK
+1210|veri.gd:117|SOĞUK İÇECEK
+1211|veri.gd:117|ŞARKÜTERİ
+1212|veri.gd:117|PEYNİR · TATLI
+1213|veri.gd:117|TIRAŞ · BAKIM
+1214|veri.gd:117|EVCİL HAYVAN
+1215|veri.gd:201|Para üstü göstergesi
+1216|veri.gd:201|Kasa, vereceğin para üstünü ekranda yazar.
+1217|veri.gd:201|Buzdolabı
+1218|veri.gd:201|6 gözlü soğuk dolap. Süt, gazoz, ayran satabilirsin.
+1219|veri.gd:201|Çiçek ve afişler
+1220|veri.gd:201|Dükkân şenlenir, biraz daha müşteri gelir.
+1221|veri.gd:201|Duvarları boyat
+1222|veri.gd:201|Dökülen sıvalar gider, müşteri artar.
+1223|veri.gd:201|POS cihazı
+1224|veri.gd:201|Kartlı müşteriler de gelmeye başlar.
+1225|veri.gd:201|İkinci raf
+1226|veri.gd:201|6 yeni göz, 6 yeni ürün çeşidi için yer.
+1227|veri.gd:201|Yeni lambalar
+1228|veri.gd:201|Loş dükkân aydınlanır, müşteri artar.
+1229|veri.gd:201|Çatlak beton yerine kareli karo.
+1230|veri.gd:201|Temassız ödeme
+1231|veri.gd:201|Kartı yaklaştırman yeter, telefonla da ödenir.
+1232|veri.gd:201|Barkod okuyucu
+1233|veri.gd:201|Ürünü kırmızı ışıktan geçirince fiyat kendiliğinden okunur; elle yazmaktan kurtulursun.
+1234|veri.gd:201|Kayan bant
+1235|veri.gd:201|Tezgâha motorlu bant: ürünler okuyucuya kendisi yaklaşır, sen parmağınla kaydırıp okutursun. Elektrik kesilince bant durur.
+1236|veri.gd:201|Otomatik tartı
+1237|veri.gd:201|Banttaki sebze meyveyi kendisi tartıya alır, tartar ve okutur; sen paketli ürünlere bakarsın.
+1238|veri.gd:201|Otomatik etiket okuyucu
+1239|veri.gd:201|Banttaki paketli ürünleri sen dokunmadan sırayla okutur. Otomatik tartıyla birlikte kasadaki her şey kendiliğinden okunur; sen poşet ve paraya bakarsın.
+1240|veri.gd:201|Manav tezgâhı
+1241|veri.gd:201|Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.
+1242|veri.gd:201|Manav genişletme
+1243|veri.gd:201|Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.
+1244|veri.gd:201|Market arabası
+1245|veri.gd:201|Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.
+1246|veri.gd:201|Klima
+1247|veri.gd:201|Serin dükkânda müşterinin sabrı %20 artar.
+1248|veri.gd:201|Sağ duvara camlı dondurucu: kıyma, tavuk, köfte, balık satabilirsin.
+1249|veri.gd:201|Jeneratör
+1250|veri.gd:201|Elektrik kesilince devreye girer: ışık yanar, POS çalışır, hiçbir şey bozulmaz.
+1251|veri.gd:201|Neon tabela
+1252|veri.gd:201|Işıl ışıl bir tabela: sokaktan daha çok müşteri girer.
+1253|veri.gd:201|Ek kasa
+1254|veri.gd:201|Tezgâhın soluna ikinci kasa. Elif oraya geçer, ana kasa yine senin olur.
+1255|veri.gd:201|Dükkânı genişlet
+1256|veri.gd:201|Ön duvar ileri taşınır: yeni raf ve dolap yerleri.
+1257|veri.gd:201|Kahvaltılık rafı
+1258|veri.gd:201|Büyük salonda 6 yeni göz.
+1259|veri.gd:201|Soğuk reyon
+1260|veri.gd:201|İkinci büyük dolap: peynir, sucuk, dondurma.
+1261|veri.gd:201|Temizlik rafı
+1262|veri.gd:201|Büyük salonda 6 yeni göz daha.
+1263|veri.gd:201|Koridor A'nın öbür yüzü
+1264|veri.gd:201|Kahve, çay ve konserve reyonu: iki raf daha.
+1265|veri.gd:201|Sağ duvar rafları
+1266|veri.gd:201|Sağ duvara iki yeni raf: 12 yeni göz, daha çok çeşit.
+1267|veri.gd:201|Koridor B
+1268|veri.gd:201|Ortaya ikinci raf adası: soslar, ev, kırtasiye ve pil reyonları.
+1269|veri.gd:201|Kişisel bakım reyonu
+1270|veri.gd:201|Sol duvarın sonuna iki raf: kişisel bakım, bebek ve ev.
+1271|veri.gd:201|Şarküteri dolapları
+1272|veri.gd:201|Arka duvara iki soğuk dolap daha: şarküteri, peynir ve zeytin.
+1273|veri.gd:201|Kasa önü standı
+1274|veri.gd:201|Sırada bekleyenler sakız, çikolata ve pil alır: her müşteri biraz daha harcar.
+1275|veri.gd:201|3. kasa
+1276|veri.gd:201|Kasa 2'nin soluna yeni bir şerit. Kasiyer ayrıca alınır.
+1277|veri.gd:201|4. kasa
+1278|veri.gd:201|En soldaki şerit.
+1279|veri.gd:201|5. kasa
+1280|veri.gd:201|Ana kasanın sağına bir şerit.
+1281|veri.gd:201|6. kasa
+1282|veri.gd:201|Girişe en yakın şerit: kalabalık saatlerin kurtarıcısı.
+1283|veri.gd:240|Çırak Kaan
+1284|veri.gd:240|Markette üçüncü çırak: koridorlar uzadıkça raflar boş kalmasın.
+1285|veri.gd:240|Çırak Deniz
+1286|veri.gd:240|Dördüncü çırak: kalabalık saatlerde bile raflar dolu.
+1287|veri.gd:240|Çırak Emre
+1288|veri.gd:240|Markette ikinci çırak: Yusuf'la birlikte rafları doldurur.
+1289|veri.gd:240|Çırak Yusuf
+1290|veri.gd:240|Boşalan gözleri depodan doldurur.
+1291|veri.gd:240|Nuri Abi
+1292|veri.gd:240|Akşam eksiklere bakıp siparişi kendi verir.
+1293|veri.gd:240|Kasiyer Elif
+1294|veri.gd:240|Kasaya bakar; istersen kasayı sen devralırsın.
+1295|veri.gd:240|Kasiyer Sinan
+1296|veri.gd:240|Ana kasaya geçer; böylece iki kasa da kendi çalışır.
+1297|veri.gd:240|Kasiyer Zehra
+1298|veri.gd:240|3. kasaya bakar.
+1299|veri.gd:240|Kasiyer Murat
+1300|veri.gd:240|4. kasaya bakar.
+1301|veri.gd:240|Kasiyer Esra
+1302|veri.gd:240|5. kasaya bakar.
+1303|veri.gd:240|Kasiyer Okan
+1304|veri.gd:240|6. kasaya bakar.
+1305|veri.gd:257|Rafları doldur, kepengi kaldır
+1306|veri.gd:257|Dedenin dükkânında ilk günü bitir
+1307|veri.gd:257|Tabletten ilk siparişini ver
+1308|veri.gd:257|Manav tezgâhını kur, teraziyle sat
+1309|veri.gd:257|Barkod okuyucu al
+1310|veri.gd:257|7 çeşit ürüne ulaş
+1311|veri.gd:257|Buzdolabı al
+1312|veri.gd:257|10. güne ulaş
+1313|veri.gd:257|POS cihazı al
+1314|veri.gd:257|Bir günde 1.500 TL satış yap
+1315|veri.gd:257|İkinci rafı kur
+1316|veri.gd:257|Çırak Yusuf'u işe al
+1317|veri.gd:257|15 çeşit ürüne ulaş
+1318|veri.gd:257|Kasiyer Elif'i işe al
+1319|veri.gd:257|Usta Bakkal unvanını al
+1320|veri.gd:257|25 çeşit ürüne ulaş
+1321|veri.gd:257|Bir günde 6.000 TL satış yap
+1322|veri.gd:257|Bütün ürünleri sat
+1323|veri.gd:287|Fatma Teyze
+1324|veri.gd:287|Muhtar Rıza Bey
+1325|veri.gd:287|Gece Bekçisi Hamdi
+1326|veri.gd:287|Mert
+1327|veri.gd:287|Can
+1328|veri.gd:287|Ege
+1329|veri.gd:287|Yiğit
+1330|veri.gd:287|Defne
+1331|veri.gd:287|Zehra
+1332|veri.gd:287|Nil
+1333|veri.gd:287|Ayşe
+1334|veri.gd:287|Melike
+1335|veri.gd:287|Buse
+1336|veri.gd:287|Zeynep Hanım
+1337|veri.gd:287|Sevda Hanım
+1338|veri.gd:287|Kemal
+1339|veri.gd:287|Serkan
+1340|veri.gd:287|Tolga
+1341|veri.gd:287|Hatice Nine
+1342|veri.gd:287|Emine Nine
+1343|veri.gd:287|İsmail Dede
+1344|veri.gd:287|Selin
+1345|veri.gd:287|Ceren
+1346|veri.gd:287|İrem
+1347|veri.gd:287|Derya Hanım
+1348|veri.gd:287|Avukat Pınar
+1349|veri.gd:287|Burak
+1350|veri.gd:287|Emre
+1351|veri.gd:287|Onur
+1352|veri.gd:287|Cemal Amca
+1353|veri.gd:287|Orhan Amca
+1354|veri.gd:287|Kasap Osman
+1355|veri.gd:287|Turist John
+1356|veri.gd:287|Turist Hans
+1357|veri.gd:340|Krem
+1358|veri.gd:340|Gök mavisi
+1359|veri.gd:340|Nane yeşili
+1360|veri.gd:340|Şeftali
+1361|veri.gd:340|Lavanta
+1362|veri.gd:340|Turkuaz çini
+1363|veri.gd:340|Kiremit
+1364|veri.gd:340|Lacivert
+1365|veri.gd:340|Zümrüt
+1366|veri.gd:340|Kırmızı karo
+1367|veri.gd:340|Siyah beyaz
+1368|veri.gd:340|Mavi beyaz
+1369|veri.gd:340|Yeşil krem
+1370|veri.gd:340|Sıcak ışık
+1371|veri.gd:340|Doğal ışık
+1372|veri.gd:340|Gün batımı
+1373|veri.gd:408|Karşıda inşaat
+1374|veri.gd:408|Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor.
+1375|veri.gd:408|Karşı köşede yarın inşaat başlıyor. Bir zincir market açılacağı konuşuluyor.
+1376|veri.gd:408|Ucuz Zincir açıldı
+1377|veri.gd:408|Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir.
+1378|veri.gd:408|Ucuz Zincir yarın açılıyor! Açılış indirimi olacak, müşteri azalabilir.
+1379|veri.gd:408|Derbi günü
+1380|veri.gd:408|Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır.
+1381|veri.gd:408|Yarın akşam derbi var! Çekirdek, cips ve gazozu stokla.
+1382|veri.gd:408|Zincirin broşürü
+1383|veri.gd:408|Ucuz Zincir bütün mahalleye indirim broşürü dağıttı.
+1384|veri.gd:408|Ucuz Zincir yarın bütün mahalleye indirim broşürü dağıtacak.
+1385|veri.gd:408|Elektrik kesintisi
+1386|veri.gd:408|Bugün öğleden sonra mahallede planlı elektrik kesintisi var.
+1387|veri.gd:408|Yarın öğleden sonra mahallede planlı elektrik kesintisi var.
+1388|veri.gd:408|Zincirin indirim haftası
+1389|veri.gd:408|Ucuz Zincir üç günlük indirim haftası başlattı.
+1390|veri.gd:408|Ucuz Zincir yarın üç günlük indirim haftası başlatıyor.
+1391|veri.gd:408|Zabıta denetimi
+1392|veri.gd:408|Belediye bugün dükkânları denetleyecek. Rafların dolu olsun!
+1393|veri.gd:408|Belediye yarın dükkânları denetleyecek. Raflar dolu, fiyatlar makul olsun!
+1394|veri.gd:408|Zincirin müşteri kartı
+1395|veri.gd:408|Ucuz Zincir puan kartı çıkardı, mahalleli kart kapmaya gidiyor.
+1396|veri.gd:408|Ucuz Zincir yarın puan kartı çıkarıyor.
+1397|veri.gd:408|Dede ziyareti
+1398|veri.gd:408|Halil Dede bugün dükkâna uğrayacak! Onu mahcup etme.
+1399|veri.gd:408|Halil Dede yarın dükkâna uğrayacak! Onu mahcup etme.
+1400|veri.gd:408|Bayram
+1401|veri.gd:408|Bayram geldi! Şeker, çikolata ve kolonya çok satılır, çocuklar harçlıkla gelir.
+1402|veri.gd:408|Yarın bayram! Şeker, çikolata ve kolonyayı hazırla, çocuklar harçlıkla gelir.
+1403|veri.gd:408|Zam haberi
+1404|veri.gd:408|Toptancı yarından itibaren her şeye %10 zam yapıyor. Bugün stok yapmanın tam zamanı.
+1405|veri.gd:408|Toptancıda zam söylentisi var. Yarın stok yapmayı düşün.
+1406|veri.gd:408|Kar yağdı
+1407|veri.gd:408|Gece lapa lapa kar yağdı. Kimse çarşıya inemez, herkes sana gelecek!
+1408|veri.gd:408|Yarın kar bekleniyor. Kimse çarşıya inemez, herkes sana gelecek!
+1409|veri.gd:408|Mahalle düğünü
+1410|veri.gd:408|Fatma Teyze'nin torunu evleniyor! Düğün için büyük bir sipariş gelecek.
+1411|veri.gd:408|Yarın Fatma Teyze'nin torununun düğünü var! Büyük bir sipariş gelecek.
+1412|veri.gd:408|Son gün
+1413|veri.gd:408|Ucuz Zincir'in önüne kamyonlar yanaşmış. Bir şeyler oluyor…
+1414|veri.gd:408|Ucuz Zincir'in önünde yarın bir hareketlilik olacakmış…
+1415|veri.gd:429|Siftah
+1416|veri.gd:429|İlk satışını yaptın
+1417|veri.gd:429|Mahallenin bakkalı
+1418|veri.gd:429|100 müşteriye hizmet
+1419|veri.gd:429|Herkes seni tanıyor
+1420|veri.gd:429|500 müşteriye hizmet
+1421|veri.gd:429|Mahalle efsanesi
+1422|veri.gd:429|1000 müşteriye hizmet
+1423|veri.gd:429|Fırının dostu
+1424|veri.gd:429|100 ekmek sattın
+1425|veri.gd:429|Ekmek teknesi
+1426|veri.gd:429|500 ekmek sattın
+1427|veri.gd:429|Kartlı devir
+1428|veri.gd:429|25 kartlı ödeme
+1429|veri.gd:429|Defter tutan
+1430|veri.gd:429|10 kez deftere yazdın
+1431|veri.gd:429|Alacak tahsil
+1432|veri.gd:429|5 veresiye borcu ödendi
+1433|veri.gd:429|Acil kurye
+1434|veri.gd:429|5 acil sipariş verdin
+1435|veri.gd:429|Düzenli toptancı
+1436|veri.gd:429|10 sipariş verdin
+1437|veri.gd:429|Hatasız kasa
+1438|veri.gd:429|3 gün hiç hata yapmadın
+1439|veri.gd:429|Üç yıldız
+1440|veri.gd:429|Bir günü üç yıldızla bitirdin
+1441|veri.gd:429|Yıldızlar ustası
+1442|veri.gd:429|10 günü üç yıldızla bitirdin
+1443|veri.gd:429|Zengin raflar
+1444|veri.gd:429|20 çeşit ürün
+1445|veri.gd:429|Dedenin sınavını geçtin
+1446|veri.gd:429|Temiz dükkân
+1447|veri.gd:429|Zabıta denetiminden alnının akıyla çıktın
+1448|veri.gd:429|Derbi gecesi
+1449|veri.gd:429|Maç günü hedefini tuttun
+1450|veri.gd:429|Bayram şekeri
+1451|veri.gd:429|Bayramda hedefini tuttun
+1452|veri.gd:429|Karanlıkta kasa
+1453|veri.gd:429|Elektrik kesintisinde kimseyi kaçırmadın
+1454|veri.gd:429|Kar kahramanı
+1455|veri.gd:429|Karlı günde kimseyi kaçırmadın
+1456|veri.gd:429|Düğün bizden
+1457|veri.gd:429|Düğün siparişini yetiştirdin
+1458|veri.gd:429|Ekip kuruldu
+1459|veri.gd:429|Üç çalışanın da işe başladı
+1460|veri.gd:429|Mahallenin gözdesi
+1461|veri.gd:429|Mahalle payın %70'i geçti
+1462|veri.gd:429|İlk şube
+1463|veri.gd:429|Başka mahallede ilk dükkânını açtın
+1464|veri.gd:429|Bakkal zinciri
+1465|veri.gd:429|Beş şubenin hepsi senin (ironik, değil mi?)
+1466|veri.gd:461|Cami Yanı Bakkalı
+1467|veri.gd:461|Yeşilova Mahallesi
+1468|veri.gd:461|Küçük, samimi bir köşe bakkalı. Sabah ekmeği çok satar.
+1469|veri.gd:461|Çarşı Şarküteri
+1470|veri.gd:461|Esnafın uğrak yeri. Peynir, zeytin, sucuk.
+1471|veri.gd:461|Sahil Büfesi
+1472|veri.gd:461|Yürüyüş yolunda. Dondurma ve içecek kapışılır.
+1473|veri.gd:461|Kampüs Market
+1474|veri.gd:461|Üniversite Yolu
+1475|veri.gd:461|Öğrenciler hiç eksik olmaz. Makarna, cips, enerji.
+1476|veri.gd:461|Sanayi Büfesi
+1477|veri.gd:461|İşçiler sabah erkenden gelir: ekmek, çay, su. Fiyata duyarlılar.
+1478|veri.gd:461|Merkez Süpermarket
+1479|veri.gd:461|Eski Ucuz Zincir binası. Büyük ciro, büyük masraf.

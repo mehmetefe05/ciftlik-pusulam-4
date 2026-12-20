@@ -3,7 +3,7 @@ class_name Diyalog
 
 static var _torba := {}
 
-const SELAM := {
+static var SELAM := {
 	"fatma": ["Kolay gelsin evladım.", "Hayırlı işler yavrum, deden görse gururlanırdı.", "Sabahın bereketi üstüne olsun.", "Torunlar geliyor, ev şenlenecek.", "Dizlerim tutmuyor ama ekmeği senden alırım.", "Dün akşam börek yaptım, sana da getireceğim.", "Halil Dede'nin tezgâhı gene açık, çok şükür.", "Ekmeğin kokusu sokağa kadar geliyor.", "Sen yorulma diye erken geldim yavrum.", "Komşulara hep seni söylüyorum.", "Dedene selamımı söyle, unutma."],
 	"riza": ["Selamünaleyküm, nasıl işler?", "Deden de böyle çalışkandı.", "Mahallenin nabzı bu dükkânda atar.", "Kaldırımı belediyeye yazdım, yapacaklar.", "Bir çayını içerdim ama toplantı var.", "Halil Dede'yle bu tezgâhta çok dertleştik.", "Muhtarlıkta şeker bitmiş gene.", "Muhtarlığa bir kutu çay lazım, sen bilirsin.", "Bu sokağın en eski esnafı sizsiniz.", "Mahallede asayiş berkemal, çok şükür.", "Akşam derneğe uğra, çay ocağı açık."],
 	"bekci": ["Mahalle sakin, bir sizin ışık yanıyor.", "Gece uzun, çay lazım bana.", "Kepengi iyi kilitle, ben de bakarım.", "Nöbet başlıyor, hadi hayırlısı.", "Köşedeki kedi gene kapında bekliyor.", "Bu saatte açık tek dükkân sensin.", "Soğuk bastırdı, sobayı yaktın mı?", "Sokak lambası gene yanmıyor, yazdım belediyeye.", "Bir simit bir çay, nöbetin yakıtı.", "Gece kuşları senden alışveriş yapar."],
@@ -23,33 +23,33 @@ const SELAM := {
 	"osman": ["Komşu, kasada bozuk para var mı?", "Bizim dükkândan da beklerim.", "Esnaf esnaftan alacak, kural bu.", "Bugün et geldi, ondan geciktim.", "Çırak kaçtı, tek kaldım gene.", "Hayırlı işler komşum.", "Komşu, bugün işler nasıl?", "Esnaf dayanışması, senden alırım.", "Dükkânı çırağa bıraktım, beş dakika.", "Zincire inat, mahalle esnafı ayakta."],
 	"turist": ["Hello! Merhaba!", "Very nice shop! Çok güzel!", "Bu ne demek, 'bakkal'?", "Turkish tea, please? Çay!", "Teşekkur… teşekkür ederim!", "Wow, real neighbourhood shop!", "Bugün… güneş… çok güzel!", "Simit! I love simit!", "Teşekkürler, arkadaşım!", "Bakkal is my favourite Turkish word."],
 }
-const HEP := ["Her zamankinden aldım, bilirsin.", "Her günkü gibi, şaşmam ben.", "Aynı saat, aynı sipariş.", "Beni görünce ne alacağımı bilirsin sen.", "Alışkanlık işte, her gün buradayım."]
-const SABAH := ["Günaydın! Erkencisin.", "Günaydın, ekmek sıcak mı?", "Hayırlı sabahlar.", "Sabah sabah iyi ki açıksın."]
-const AKSAM := ["İyi akşamlar, kapatmadan yetiştim.", "Akşam sofrasına eksik kalmasın.", "Bütün gün ayaktaydım, sen de öylesin.", "İyi akşamlar komşu."]
-const YENI := {
+static var HEP := ["Her zamankinden aldım, bilirsin.", "Her günkü gibi, şaşmam ben.", "Aynı saat, aynı sipariş.", "Beni görünce ne alacağımı bilirsin sen.", "Alışkanlık işte, her gün buradayım."]
+static var SABAH := ["Günaydın! Erkencisin.", "Günaydın, ekmek sıcak mı?", "Hayırlı sabahlar.", "Sabah sabah iyi ki açıksın."]
+static var AKSAM := ["İyi akşamlar, kapatmadan yetiştim.", "Akşam sofrasına eksik kalmasın.", "Bütün gün ayaktaydım, sen de öylesin.", "İyi akşamlar komşu."]
+static var YENI := {
 	"boya": ["Duvarlar pırıl pırıl olmuş!", "Boya kokusu bile güzel geldi."],
 	"zemin": ["Yeni karolar çok yakışmış.", "Yerler ne güzel olmuş böyle."],
 	"isik": ["Oh, içerisi aydınlanmış.", "Artık etiketleri görebiliyorum."],
 	"genislet": ["Dükkân kocaman olmuş!", "Halil Dede bu hâlini görse ağlardı."],
 	"dolap1": ["Dolap gelmiş, buz gibi!", "Soğuk bir şeyler de var artık."],
 }
-const KESKE := ["Keşke %s de olsa.", "%s getirsen hemen alırım.", "%s bulamadım, getirecek misin?", "Bir de %s satsan tam olacak."]
-const TESEKKUR := ["Teşekkürler, hayırlı işler!", "Sağ ol, bereketli olsun.", "Eline sağlık!", "Yine gelirim.", "Allah kazancını artırsın.", "Hadi kolay gelsin.", "Çok teşekkürler, görüşürüz.", "Dedenin dükkânı emin ellerde.", "Hızlıymışsın, bravo!", "Komşulara da söyleyeceğim.", "Güle güle kullanalım, sağ ol.", "İyi ki varsın mahallede.", "Haydi bana eyvallah."]
-const KIZGIN := ["Çok bekledim, gidiyorum!", "Bu kuyruk bitmez…", "Olmaz böyle, kalsın!", "Ocakta yemek var, bekleyemem.", "Yarın daha erken gelirim artık.", "Neyse, başka zaman.", "Ayaklarım ağrıdı, vazgeçtim."]
-const YOK := ["%s kalmamış!", "%s bitmiş, tüh.", "%s yok mu? Boş raf…", "%s için gelmiştim hâlbuki.", "Gene mi %s yok?"]
-const EKSIK := ["Bu eksik oldu, bir daha say istersen.", "Para üstünde bir yanlışlık var.", "Komşum, eksik verdin gibi.", "Hesap tutmadı, bir bakar mısın?"]
-const FAZLA_DURUST := ["Fazla verdin, al şunu geri.", "Dur dur, bu fazla. Helal lokma yiyelim.", "Yanlış saydın, fazlası burada."]
-const VERESIYE := ["Bunu deftere yazsan olur mu?", "Cüzdanı evde unutmuşum, yazar mısın?", "Ay başında öderim, deftere yaz.", "Deden hep yazardı, sen de yazar mısın?", "Maaş yatınca getiririm, olur mu?"]
-const VERESIYE_OK := ["Allah razı olsun, unutmam.", "Sağ ol, ay başı gelmeden getiririm.", "Deden gibisin, eksik olma."]
-const VERESIYE_RET := ["Peki, ceplere bir bakayım… buldum.", "Tamam canım, nakit vereyim.", "Eh, ne yapalım, peşin olsun."]
-const POSET := ["Bir de poşet alayım.", "Poşet de ver zahmet olmazsa.", "Bunlar elde gitmez, poşet lazım.", "Torba unutmuşum, poşet alayım."]
-const KART_YOK := ["Kart geçmiyor mu? Neyse, nakit vereyim.", "POS yok mu burada? Bozuk çıkarayım.", "Kartla olmuyor demek, peki."]
-const POSET_UNUT := ["Poşet istemiştim ama… neyse, birini alıyorum.", "Poşeti unuttun, kendim aldım."]
-const POSET_FAZLA := ["Poşet istememiştim ki!", "Poşeti geri al, çantam var."]
+static var KESKE := ["Keşke %s de olsa.", "%s getirsen hemen alırım.", "%s bulamadım, getirecek misin?", "Bir de %s satsan tam olacak."]
+static var TESEKKUR := ["Teşekkürler, hayırlı işler!", "Sağ ol, bereketli olsun.", "Eline sağlık!", "Yine gelirim.", "Allah kazancını artırsın.", "Hadi kolay gelsin.", "Çok teşekkürler, görüşürüz.", "Dedenin dükkânı emin ellerde.", "Hızlıymışsın, bravo!", "Komşulara da söyleyeceğim.", "Güle güle kullanalım, sağ ol.", "İyi ki varsın mahallede.", "Haydi bana eyvallah."]
+static var KIZGIN := ["Çok bekledim, gidiyorum!", "Bu kuyruk bitmez…", "Olmaz böyle, kalsın!", "Ocakta yemek var, bekleyemem.", "Yarın daha erken gelirim artık.", "Neyse, başka zaman.", "Ayaklarım ağrıdı, vazgeçtim."]
+static var YOK := ["%s kalmamış!", "%s bitmiş, tüh.", "%s yok mu? Boş raf…", "%s için gelmiştim hâlbuki.", "Gene mi %s yok?"]
+static var EKSIK := ["Bu eksik oldu, bir daha say istersen.", "Para üstünde bir yanlışlık var.", "Komşum, eksik verdin gibi.", "Hesap tutmadı, bir bakar mısın?"]
+static var FAZLA_DURUST := ["Fazla verdin, al şunu geri.", "Dur dur, bu fazla. Helal lokma yiyelim.", "Yanlış saydın, fazlası burada."]
+static var VERESIYE := ["Bunu deftere yazsan olur mu?", "Cüzdanı evde unutmuşum, yazar mısın?", "Ay başında öderim, deftere yaz.", "Deden hep yazardı, sen de yazar mısın?", "Maaş yatınca getiririm, olur mu?"]
+static var VERESIYE_OK := ["Allah razı olsun, unutmam.", "Sağ ol, ay başı gelmeden getiririm.", "Deden gibisin, eksik olma."]
+static var VERESIYE_RET := ["Peki, ceplere bir bakayım… buldum.", "Tamam canım, nakit vereyim.", "Eh, ne yapalım, peşin olsun."]
+static var POSET := ["Bir de poşet alayım.", "Poşet de ver zahmet olmazsa.", "Bunlar elde gitmez, poşet lazım.", "Torba unutmuşum, poşet alayım."]
+static var KART_YOK := ["Kart geçmiyor mu? Neyse, nakit vereyim.", "POS yok mu burada? Bozuk çıkarayım.", "Kartla olmuyor demek, peki."]
+static var POSET_UNUT := ["Poşet istemiştim ama… neyse, birini alıyorum.", "Poşeti unuttun, kendim aldım."]
+static var POSET_FAZLA := ["Poşet istememiştim ki!", "Poşeti geri al, çantam var."]
 
 
 ## Halil Market'e taşınınca bakkala özgü sözlerin yerine bunlar söylenir
-const MARKET := {
+static var MARKET := {
 	"tesekkur": ["Teşekkürler, hayırlı işler!", "Sağ ol, bereketli olsun.", "Eline sağlık!", "Yine gelirim.", "Allah kazancını artırsın.", "Market çok yakışmış size.", "Hızlıymışsın, bravo!", "Komşulara da söyleyeceğim.", "Halil Market'e bayıldım.", "Her şeyi tek yerde buldum, sağ ol."],
 	"pahali": ["%s pahalanmış biraz.", "%s pazarda daha ucuzdu ama neyse.", "Bu %s fiyatı ne böyle?", "%s geçen hafta daha ucuzdu sanki."],
 	"dedikodu": ["Osman Abi eski bakkalı güzel çeviriyor, uğradım.", "Muhtar yine kaldırım derdinde.", "Eczacı kızın nişanı varmış.", "Köşedeki kedi markete taşınmış galiba!", "Mahallede herkes Halil Market'i konuşuyor.", "Yan sokağa bir fırın açılıyormuş."],
@@ -82,7 +82,7 @@ const MARKET := {
 
 ## Çocuk ve turist herkesin ortak sözlerini değil, kendi ağızlarından konuşur
 ## (çocuk "ocakta yemek var" demez, turist "helal lokma" demez)
-const GRUP := {
+static var GRUP := {
 	"turist": {
 		"kizgin": ["Too long… çok uzun! Bye!", "Sorry, my tour bus is leaving!", "My guide is waiting, rehber bekliyor!", "Kuyruk very long… bye bye.", "Museum closes soon, gitmeliyim!"],
 		"tesekkur": ["Thank you! Teşekkürler!", "Çok güzel! Very kind!", "Teşekkür ederim, bye bye!", "Best shop in the neighbourhood!", "Five stars! Beş yıldız!", "I will tell my friends, arkadaşlarım!", "Lovely! Hoşça kal!"],
@@ -117,7 +117,7 @@ const GRUP := {
 		"hep": ["Hep aynısını alırım, biliyorsun amca.", "Okul çıkışı her gün buradayım!", "Her zamankinden amca!"],
 	},
 }
-const BULAMADIM := ["Aradığımı bulamadım…", "Bulamadım, başka zaman."]
+static var BULAMADIM := ["Aradığımı bulamadım…", "Bulamadım, başka zaman."]
 
 
 static func grup(m: Node) -> String:
@@ -211,18 +211,18 @@ static func selam(m: Musteri, h: float) -> String:
 			return sec("aksam", AKSAM, m)
 	return sec(m.tip["model"], SELAM[m.tip["model"]])
 
-const MUDUR_ILK := ["Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.", "Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin."]
-const MUDUR_ONDE := ["Müşteriniz artmış… şanstır, geçer.", "Genel müdürlük sizi soruyor, rahatsız oldular.", "Bu veresiye işi ne kadar sürer acaba?", "Fiyatlarınız fena değil, kimden alıyorsunuz?", "Bizim kasada kuyruk yok, sizde de yokmuş. İlginç."]
-const MUDUR_GERIDE := ["Bizde kasiyer üç saniyede okutuyor, sizde?", "Hâlâ veresiye mi? Yıl 2026, kardeşim.", "Bizim kampanyayı gördünüz mü? Yarı fiyatına!", "Bu dükkân müze olur, müze.", "Mahalleli artık bize alıştı, üzülmeyin."]
-const MUDUR_ESIT := ["Çekişmeli gidiyor, değil mi?", "Bir gün bize satarsınız bu dükkânı, görürsünüz.", "Rekabet iyidir… bizim için.", "Şu ekmekten bir tane alayım, bizimki bitti."]
-const DEDE := ["Tezgâh hâlâ sağlam, bilerek yaptırmıştım.", "Müşteriye önce selam, sonra hesap.", "Bak şu rafa, benim zamanımda burası boştu.", "Çayın demi iyi olmuş evlat.", "Karşıdaki zincir mi? Bizim gibi gönül satamazlar.", "Defter tutmak güven işidir, unutma.", "Fatma'nın annesi de buradan alırdı ekmeği.", "Hesabı doğru tut, gerisi gelir.", "Yorulmadın ya? Ben otuz yıl ayakta durdum burada."]
-const DOSTLAR := ["Halil Abi! Ne zamandır görmedim seni!", "Ooo Halil Usta, dükkâna döndün mü yoksa?", "Halil Abi, torunun maşallah, aslan gibi çalışıyor."]
-const DEDE_USTA := ["Bugün seni izledim evlat. Artık sen de bir usta bakkalsın.", "Elin hızlı, hesabın doğru. Gururlandım."]
-const DEDE_TEKRAR := ["Bugün biraz telaşlıydın, olsun. Yine gelirim, bakarız.", "Acele işe şeytan karışır. Bir dahakine daha dikkatli ol."]
-const DEDIKODU_ZINCIR_IYI := ["Karşıdaki zincirin ekmeği bayatmış, duydun mu?", "Zincirde kasiyer kimseyi tanımıyor, sen öyle değilsin.", "Komşular hep seni konuşuyor, iyi şeyler.", "Zincirin müdürü sinirli sinirli dolaşıyor."]
-const DEDIKODU_ZINCIR_KOTU := ["Zincirin indirimleri çok cazip, ne yalan söyleyeyim.", "Herkes karşıya gidiyor, sen de bir şeyler yap.", "Zincir bütün mahalleye broşür attı.", "Senin fiyatlar biraz yüksek geldi bana."]
-const DEDIKODU := ["Hasan Usta'nın oğlu askerden döndü.", "Muhtar yine kaldırım derdinde.", "Eczacı kızın nişanı varmış.", "Köşedeki kedi doğurmuş, beş yavru!", "Bekçi Hamdi emekli oluyormuş diyorlar.", "Fatma Teyze'nin torunu evlenecekmiş, düğünü büyük olacak.", "Okulun önüne kasis yapacaklarmış."]
-const YARIN := {
+static var MUDUR_ILK := ["Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.", "Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin."]
+static var MUDUR_ONDE := ["Müşteriniz artmış… şanstır, geçer.", "Genel müdürlük sizi soruyor, rahatsız oldular.", "Bu veresiye işi ne kadar sürer acaba?", "Fiyatlarınız fena değil, kimden alıyorsunuz?", "Bizim kasada kuyruk yok, sizde de yokmuş. İlginç."]
+static var MUDUR_GERIDE := ["Bizde kasiyer üç saniyede okutuyor, sizde?", "Hâlâ veresiye mi? Yıl 2026, kardeşim.", "Bizim kampanyayı gördünüz mü? Yarı fiyatına!", "Bu dükkân müze olur, müze.", "Mahalleli artık bize alıştı, üzülmeyin."]
+static var MUDUR_ESIT := ["Çekişmeli gidiyor, değil mi?", "Bir gün bize satarsınız bu dükkânı, görürsünüz.", "Rekabet iyidir… bizim için.", "Şu ekmekten bir tane alayım, bizimki bitti."]
+static var DEDE := ["Tezgâh hâlâ sağlam, bilerek yaptırmıştım.", "Müşteriye önce selam, sonra hesap.", "Bak şu rafa, benim zamanımda burası boştu.", "Çayın demi iyi olmuş evlat.", "Karşıdaki zincir mi? Bizim gibi gönül satamazlar.", "Defter tutmak güven işidir, unutma.", "Fatma'nın annesi de buradan alırdı ekmeği.", "Hesabı doğru tut, gerisi gelir.", "Yorulmadın ya? Ben otuz yıl ayakta durdum burada."]
+static var DOSTLAR := ["Halil Abi! Ne zamandır görmedim seni!", "Ooo Halil Usta, dükkâna döndün mü yoksa?", "Halil Abi, torunun maşallah, aslan gibi çalışıyor."]
+static var DEDE_USTA := ["Bugün seni izledim evlat. Artık sen de bir usta bakkalsın.", "Elin hızlı, hesabın doğru. Gururlandım."]
+static var DEDE_TEKRAR := ["Bugün biraz telaşlıydın, olsun. Yine gelirim, bakarız.", "Acele işe şeytan karışır. Bir dahakine daha dikkatli ol."]
+static var DEDIKODU_ZINCIR_IYI := ["Karşıdaki zincirin ekmeği bayatmış, duydun mu?", "Zincirde kasiyer kimseyi tanımıyor, sen öyle değilsin.", "Komşular hep seni konuşuyor, iyi şeyler.", "Zincirin müdürü sinirli sinirli dolaşıyor."]
+static var DEDIKODU_ZINCIR_KOTU := ["Zincirin indirimleri çok cazip, ne yalan söyleyeyim.", "Herkes karşıya gidiyor, sen de bir şeyler yap.", "Zincir bütün mahalleye broşür attı.", "Senin fiyatlar biraz yüksek geldi bana."]
+static var DEDIKODU := ["Hasan Usta'nın oğlu askerden döndü.", "Muhtar yine kaldırım derdinde.", "Eczacı kızın nişanı varmış.", "Köşedeki kedi doğurmuş, beş yavru!", "Bekçi Hamdi emekli oluyormuş diyorlar.", "Fatma Teyze'nin torunu evlenecekmiş, düğünü büyük olacak.", "Okulun önüne kasis yapacaklarmış."]
+static var YARIN := {
 	"mac": ["Yarın akşam derbi var, çekirdeği bol tut!", "Yarın maç var, mahalle sende toplanır."],
 	"zabita": ["Zabıta yarın denetime çıkacakmış.", "Belediye yarın dükkânları gezecek diyorlar."],
 	"bayram": ["Bayram yaklaştı, şekerler hazır mı?", "Yarın bayram, çocuklar harçlıkla gelir."],
@@ -232,10 +232,10 @@ const YARIN := {
 	"dugun": ["Düğün hazırlıkları başladı, büyük sipariş gelecek."],
 	"dede": ["Halil Dede yarın uğrayacakmış!"],
 }
-const ELEKTRIK := ["Yine mi elektrik yok! Belediye ne iş yapar?", "Bu kesintiler bitmeyecek mi, kaçıncı oldu bu ay?", "Muhtara söyledim, o da belediyeye yazmış. Sonuç yok.", "Evde de yok, burada da yok. Pes yani.", "Dolaptaki şeyler bozulmasın da…", "Kartım geçmez şimdi, nakit vereyim bari.", "Belediye başkanı bir gün buradan geçse anlar!"]
-const JENERATOR := ["Mahallede ışık yok, sende var. Helal olsun!", "Jeneratör almışsın, akıllıca.", "Her yer karanlık, bir tek senin dükkân aydınlık."]
-const BAYRAM := ["Bayramınız mübarek olsun!", "İyi bayramlar amca!", "Harçlığımı aldım, şeker alacağım!"]
-const PAHALI := ["%s pahalanmış biraz.", "%s karşıda daha ucuz ama neyse.", "Bu %s fiyatı ne böyle?"]
+static var ELEKTRIK := ["Yine mi elektrik yok! Belediye ne iş yapar?", "Bu kesintiler bitmeyecek mi, kaçıncı oldu bu ay?", "Muhtara söyledim, o da belediyeye yazmış. Sonuç yok.", "Evde de yok, burada da yok. Pes yani.", "Dolaptaki şeyler bozulmasın da…", "Kartım geçmez şimdi, nakit vereyim bari.", "Belediye başkanı bir gün buradan geçse anlar!"]
+static var JENERATOR := ["Mahallede ışık yok, sende var. Helal olsun!", "Jeneratör almışsın, akıllıca.", "Her yer karanlık, bir tek senin dükkân aydınlık."]
+static var BAYRAM := ["Bayramınız mübarek olsun!", "İyi bayramlar amca!", "Harçlığımı aldım, şeker alacağım!"]
+static var PAHALI := ["%s pahalanmış biraz.", "%s karşıda daha ucuz ama neyse.", "Bu %s fiyatı ne böyle?"]
 const ZABITA_IYI := "Raflar dolu, dükkân temiz. Tebrikler, böyle devam."
 const ZABITA_KOTU := "Boş raflar var, etiketsiz gözler var. Ceza yazmak zorundayım."
 const ZABITA_FIYAT := "Bu fiyatlar fahiş! Tutanak tutuyorum, cezası kesilecek."

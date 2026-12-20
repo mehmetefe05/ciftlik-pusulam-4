@@ -167,11 +167,11 @@ func ana_kasiyer() -> String:
 func basla() -> void:
 	if not Durum.hikaye:
 		arayuz.hikaye([
-			["Halil Dede'nin bakkalı", "Deden Halil bu bakkalı 1974'te kendi elleriyle kurdu. Elli yıl boyunca mahallenin ekmeği, çayı, derdi bu tezgâhtan geçti."],
-			["İnmiş bir kepenk", "Deden emekliye ayrılınca kepenk indi. Sıvalar döküldü, raflar boşaldı, mahalleli çarşıdaki markete alıştı."],
-			["Dedenden mektup", "“Evladım, anahtar artık sende. Elde bir raf, bir ekmek dolabı, biraz da mal var. Gerisi senin emeğin. Müşteriye güler yüz göster, hesabı doğru tut.”\n\nHalil Deden"],
-			["Karşı köşede inşaat", "Dükkânı açtığın hafta karşı köşede bir inşaat başladı. Söylentiye göre koca bir zincir market geliyor. Mahalle kimi seçecek?"],
-			["Yeni bir başlangıç", "Tezgâhtaki tablet dükkânın tek yeniliği: siparişi, geliştirmeyi ve personeli oradan yönetirsin. Haydi, bakkalı yeniden mahallenin kalbi yap."],
+			[Dil.t("Halil Dede'nin bakkalı"), Dil.t("Deden Halil bu bakkalı 1974'te kendi elleriyle kurdu. Elli yıl boyunca mahallenin ekmeği, çayı, derdi bu tezgâhtan geçti.")],
+			[Dil.t("İnmiş bir kepenk"), Dil.t("Deden emekliye ayrılınca kepenk indi. Sıvalar döküldü, raflar boşaldı, mahalleli çarşıdaki markete alıştı.")],
+			[Dil.t("Dedenden mektup"), Dil.t("“Evladım, anahtar artık sende. Elde bir raf, bir ekmek dolabı, biraz da mal var. Gerisi senin emeğin. Müşteriye güler yüz göster, hesabı doğru tut.”\n\nHalil Deden")],
+			[Dil.t("Karşı köşede inşaat"), Dil.t("Dükkânı açtığın hafta karşı köşede bir inşaat başladı. Söylentiye göre koca bir zincir market geliyor. Mahalle kimi seçecek?")],
+			[Dil.t("Yeni bir başlangıç"), Dil.t("Tezgâhtaki tablet dükkânın tek yeniliği: siparişi, geliştirmeyi ve personeli oradan yönetirsin. Haydi, bakkalı yeniden mahallenin kalbi yap.")],
 		], func() -> void:
 			Durum.hikaye = true
 			Durum.kaydet()
@@ -230,10 +230,10 @@ func sabah() -> void:
 	olay.gun_basi()
 	arayuz.gezinme_yenile()
 	sahne("raf")
-	arayuz.ana_yer("Kepengi\nkaldır", false)
+	arayuz.ana_yer(Dil.t("Kepengi\nkaldır"), false)
 	arayuz.ana.disabled = false
 	arayuz.atla_goster(gun_atlanabilir())
-	arayuz.atla_b.text = "Günü atla\n(~%%%d satış)" % int(atla_oran() * 100)
+	arayuz.atla_b.text = Dil.t("Günü atla\n(~%%%d satış)") % int(atla_oran() * 100)
 
 
 func _plan_yap() -> void:
@@ -315,7 +315,7 @@ func gunu_atla() -> void:
 				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + e
 	# günün olayı atlanınca da yaşanır: satışı etkiler, raporda yazar
 	var olay_s := ""
-	var oe: Dictionary = {"mac": [1.3, "Akşam maç vardı: mahalle doldu, satış arttı."], "kar": [.65, "Kar yağdı: müşteri az geldi."], "bayram": [1.25, "Bayramdı: çocuklar harçlıkla geldi."], "elektrik": [.8, "Elektrik kesildi: kasalar yavaşladı, satış düştü."], "dugun": [1.15, "Mahallede düğün hazırlığı: sepetler kabarık."], "zam": [.9, "Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı."]}
+	var oe: Dictionary = {"mac": [1.3, Dil.t("Akşam maç vardı: mahalle doldu, satış arttı.")], "kar": [.65, Dil.t("Kar yağdı: müşteri az geldi.")], "bayram": [1.25, Dil.t("Bayramdı: çocuklar harçlıkla geldi.")], "elektrik": [.8, Dil.t("Elektrik kesildi: kasalar yavaşladı, satış düştü.")], "dugun": [1.15, Dil.t("Mahallede düğün hazırlığı: sepetler kabarık.")], "zam": [.9, Dil.t("Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.")]}
 	if oe.has(olay.bugun):
 		n = int(n * float(oe[olay.bugun][0]))
 		olay_s = oe[olay.bugun][1]
@@ -357,7 +357,7 @@ func gunu_atla() -> void:
 	if olay.bugun == "zabita":
 		# denetim atlanmaz: fahiş fiyat ve boş göz cezası yine kesilir
 		olay.zabita_karar()
-		atla["olay"] = "Zabıta denetime geldi."
+		atla["olay"] = Dil.t("Zabıta denetime geldi.")
 	zaman = Veri.GUN_SURE
 	dukkan.saat(20.0)
 	gun_sonu()
@@ -421,24 +421,24 @@ func gun_sonu() -> void:
 	if atla.is_empty():
 		s["olay"] = olay.gun_sonu(s)
 	else:
-		s["olay"] = ["Gün atlandı: %d müşteri geldi, %d ürün satıldı." % [int(gunluk["musteri"]), int(atla["satilan"])]]
+		s["olay"] = [Dil.t("Gün atlandı: %d müşteri geldi, %d ürün satıldı.") % [int(gunluk["musteri"]), int(atla["satilan"])]]
 		if str(atla.get("olay", "")) != "":
 			s["olay"].append(str(atla["olay"]))
 		if int(atla["yok"]) > 0:
-			s["olay"].append("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla." % int(atla["yok"]))
+			s["olay"].append(Dil.t("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla.") % int(atla["yok"]))
 		atla = {}
 	if Durum.mekan == "market":
 		Durum.para += Hikaye.ESKI_BAKKAL
-		s["olay"].append("Dedenin bakkalı (Osman Abi bakıyor): +%s" % Veri.tl(Hikaye.ESKI_BAKKAL))
+		s["olay"].append(Dil.t("Dedenin bakkalı (Osman Abi bakıyor): +%s") % Veri.tl(Hikaye.ESKI_BAKKAL))
 	var tk := Hikaye.taksit_ode()
 	if tk > 0:
-		s["olay"].append("Market taksiti ödendi: %s" % Veri.tl(tk))
+		s["olay"].append(Dil.t("Market taksiti ödendi: %s") % Veri.tl(tk))
 	if not Durum.subeler.is_empty() or Holding.zincir():
 		var hl: Array = []
 		var sg := Holding.gun_sonu(self, hl)
 		Durum.para += sg
 		if not Durum.subeler.is_empty():
-			s["olay"].append("Şubelerden bugün: %s · Şehir payı %%%d" % [Veri.tl(sg), Holding.sehir_payi()])
+			s["olay"].append(Dil.t("Şubelerden bugün: %s · Şehir payı %%%d") % [Veri.tl(sg), Holding.sehir_payi()])
 		s["olay"].append_array(hl)
 	s["kira"] = kira
 	s["maas"] = maaslar
@@ -448,9 +448,9 @@ func gun_sonu() -> void:
 		var u0 := Durum.un()
 		Durum.un_kar += maxi(0, int(s["kar"]))
 		if Durum.un() > u0:
-			s["olay"].append("Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu." % Durum.un())
+			s["olay"].append(Dil.t("Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu.") % Durum.un())
 		elif Durum.un() < Durum.UN_ESIK.size():
-			s["olay"].append("Market ünü %d. seviye · sonraki seviyeye %s kâr kaldı." % [Durum.un(), Veri.tl(int(Durum.UN_ESIK[Durum.un()]) - Durum.un_kar)])
+			s["olay"].append(Dil.t("Market ünü %d. seviye · sonraki seviyeye %s kâr kaldı.") % [Durum.un(), Veri.tl(int(Durum.UN_ESIK[Durum.un()]) - Durum.un_kar)])
 	# dükkân batmasın: para ve mal tükenirse dede destek olur
 	if Durum.para + Durum.mal_degeri() < 25000:
 		Durum.para += 40000
@@ -467,7 +467,7 @@ func gece_basla() -> void:
 	if olay.final_bekliyor:
 		arayuz.hikaye(Hikaye.final_sayfalar(), func() -> void:
 			olay.final_bitir()
-			gece_basla(), [["Ucuz Zincir'i devral", "", func() -> void:
+			gece_basla(), [[Dil.t("Ucuz Zincir'i devral"), "", func() -> void:
 				arayuz.bildir(Hikaye.devral(), Color("2c8a55"), 9.0)]])
 		return
 	# Halil Holding: kral sahnesi, aylık rapor, haftalık olay (Kerem Bey haber getirir)
@@ -498,13 +498,13 @@ func gece_basla() -> void:
 		dukkan.yuva_say(i)
 	arayuz.gezinme_yenile()
 	sahne("raf")
-	arayuz.ana_yer("Günü\nbitir", false)
+	arayuz.ana_yer(Dil.t("Günü\nbitir"), false)
 	arayuz.ana.disabled = false
 	var yr := olay.yarin()
 	if not yr.is_empty():
 		arayuz.bildir(str(yr.get("yarin", yr["haber"])), Color("8c1812"), 9.0)
 	if Durum.para < 0:
-		arayuz.bildir("Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak.", Arayuz.KIRMIZI, 6.0)
+		arayuz.bildir(Dil.t("Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak."), Arayuz.KIRMIZI, 6.0)
 
 
 func gunu_bitir() -> void:
@@ -526,10 +526,10 @@ func gunu_bitir() -> void:
 		dede_yardim()
 	Durum.kaydet()
 	Ses.cal("kapi")
-	arayuz.bildir("%d. gün. %s" % [Durum.gun, "Siparişler geldi: %d parça mal." % gelen if gelen > 0 else "Bu sabah gelen sipariş yok."], Color("2c8a55") if gelen > 0 else Color("6b4a34"))
+	arayuz.bildir(Dil.t("%d. gün. %s") % [Durum.gun, Dil.t("Siparişler geldi: %d parça mal.") % gelen if gelen > 0 else Dil.t("Bu sabah gelen sipariş yok.")], Color("2c8a55") if gelen > 0 else Color("6b4a34"))
 	# Nuri Abi siparişi dün akşam verdi; mesaj yeni günün sabahında okunur
 	if n > 0:
-		arayuz.bildir("Nuri Abi bugün için %d koli sipariş vermişti." % n, Color("2c5f8a"))
+		arayuz.bildir(Dil.t("Nuri Abi bugün için %d koli sipariş vermişti.") % n, Color("2c5f8a"))
 	for x: Array in h:
 		arayuz.bildir(x[0], x[1], 6.0)
 
@@ -582,19 +582,19 @@ func dede_yardim() -> void:
 	var sayfa := []
 	if n == 0:
 		sayfa = [
-			["Kepenk inik kalacak mı?", "Kasada para yok, raflar bomboş. Sabah kepengin önünde dikilirken arkandan tanıdık bir öksürük duyuyorsun.", ""],
-			["Halil Dede geldi", "“Ben de ilk yıl bir kış iflasın kıyısından döndüm evladım. Al şunu, mal al, rafları doldur. Ama hesabını iyi tut, fiyatı da insaflı koy.”\n\nDede eline %s sıkıştırıyor." % Veri.tl(t)],
+			[Dil.t("Kepenk inik kalacak mı?"), Dil.t("Kasada para yok, raflar bomboş. Sabah kepengin önünde dikilirken arkandan tanıdık bir öksürük duyuyorsun."), ""],
+			[Dil.t("Halil Dede geldi"), Dil.t("“Ben de ilk yıl bir kış iflasın kıyısından döndüm evladım. Al şunu, mal al, rafları doldur. Ama hesabını iyi tut, fiyatı da insaflı koy.”\n\nDede eline %s sıkıştırıyor.") % Veri.tl(t)],
 		]
 	elif n < 3:
 		sayfa = [
-			["Dede yine kapıda", "“Yine mi tamtakır kuru bakkal? Sipariş verirken kasayı düşün, bir koli fazlası da yarın lazım olur.”\n\nDede bu sefer %s bırakıyor." % Veri.tl(t)],
+			[Dil.t("Dede yine kapıda"), Dil.t("“Yine mi tamtakır kuru bakkal? Sipariş verirken kasayı düşün, bir koli fazlası da yarın lazım olur.”\n\nDede bu sefer %s bırakıyor.") % Veri.tl(t)],
 		]
 	else:
 		sayfa = [
-			["Dedenin emekli maaşı", "“Emekli maaşının yarısı yine sana gitti evladım. Ama torunumu aç bırakmam. Bu dükkân babamdan yadigâr, batırma.”\n\nDede %s bırakıp sessizce çıkıyor." % Veri.tl(t)],
+			[Dil.t("Dedenin emekli maaşı"), Dil.t("“Emekli maaşının yarısı yine sana gitti evladım. Ama torunumu aç bırakmam. Bu dükkân babamdan yadigâr, batırma.”\n\nDede %s bırakıp sessizce çıkıyor.") % Veri.tl(t)],
 		]
 	arayuz.hikaye(sayfa, func() -> void:
-		arayuz.bildir("Halil Dede kasaya %s koydu. Önce raflardaki eksik malı sipariş et." % Veri.tl(t), Color("2c8a55"), 8.0)
+		arayuz.bildir(Dil.t("Halil Dede kasaya %s koydu. Önce raflardaki eksik malı sipariş et.") % Veri.tl(t), Color("2c8a55"), 8.0)
 		Durum.kaydet())
 
 
@@ -635,10 +635,10 @@ func _defter_sabah() -> Array:
 			d["odedi"] = int(d.get("odedi", 0)) + b
 			Durum.itibar = mini(100, Durum.itibar + 1)
 			Durum.say("odenen")
-			l.append(["%s borcunu ödedi: +%s" % [k, Veri.tl(b)], Color("2c8a55")])
+			l.append([Dil.t("%s borcunu ödedi: +%s") % [k, Veri.tl(b)], Color("2c8a55")])
 		elif g >= 7 and rng.randf() < (1.0 - gv) * .5:
 			d["borc"] = 0
-			l.append(["%s ortalarda yok. %s yandı." % [k, Veri.tl(b)], Arayuz.KIRMIZI])
+			l.append([Dil.t("%s ortalarda yok. %s yandı.") % [k, Veri.tl(b)], Arayuz.KIRMIZI])
 	return l
 
 
@@ -666,11 +666,11 @@ func siparis(sepet: Dictionary, hizli: bool) -> bool:
 	Durum.say("acil" if hizli and hal != "gece" else "siparis")
 	if hizli and hal != "gece":
 		acil.append({"sure": olay.acil_sure(), "mal": mal, "kurye": false})
-		arayuz.bildir("Acil sipariş yola çıktı, %d saniyeye burada." % int(olay.acil_sure()), Color("e0701a"))
+		arayuz.bildir(Dil.t("Acil sipariş yola çıktı, %d saniyeye burada.") % int(olay.acil_sure()), Color("e0701a"))
 	else:
 		for u: String in mal:
 			Durum.yolda[u] = int(Durum.yolda.get(u, 0)) + int(mal[u])
-		arayuz.bildir("Sipariş verildi, yarın sabah gelecek.", Color("2c8a55"))
+		arayuz.bildir(Dil.t("Sipariş verildi, yarın sabah gelecek."), Color("2c8a55"))
 	Ses.cal("mutlu")
 	Durum.kaydet()
 	return true
@@ -696,10 +696,10 @@ func _acil_isle(delta: float) -> void:
 			acil.erase(a)
 			raf.yenile()
 			Ses.cal("koli")
-			arayuz.bildir("Acil sipariş geldi! Koliler raf sahnesinde.", Color("2c8a55"))
+			arayuz.bildir(Dil.t("Acil sipariş geldi! Koliler raf sahnesinde."), Color("2c8a55"))
 	if not acil.is_empty():
 		arayuz.kurye_p.visible = true
-		arayuz.kurye_l.text = "Kurye %d sn" % int(ceil(maxf(0, float(acil[0]["sure"]))))
+		arayuz.kurye_l.text = Dil.t("Kurye %d sn") % int(ceil(maxf(0, float(acil[0]["sure"]))))
 
 
 func acil_geldi() -> void:
@@ -725,7 +725,7 @@ func gelistirme_al(k: String) -> bool:
 			dukkan._kamera_koy("kasa")
 	raf.yenile()
 	arayuz.gezinme_yenile()
-	arayuz.bildir(str(g["ad"]) + " hazır!", Color("2c8a55"))
+	arayuz.bildir(str(g["ad"]) + Dil.t(" hazır!"), Color("2c8a55"))
 	Durum.kaydet()
 	return true
 
@@ -743,7 +743,7 @@ func urun_al(u: String) -> bool:
 		dukkan.yuva_kur(i)
 	dukkan.etiket_yaz()
 	raf.yenile()
-	arayuz.bildir("%s artık satışta. İlk koli toptancıdan hediye." % Veri.URUN[u]["ad"], Color("2c8a55"))
+	arayuz.bildir(Dil.t("%s artık satışta. İlk koli toptancıdan hediye.") % Veri.URUN[u]["ad"], Color("2c8a55"))
 	Durum.kaydet()
 	return true
 
@@ -751,11 +751,11 @@ func urun_al(u: String) -> bool:
 ## Tablette her seviyenin ne kazandırdığı
 func seviye_acik(p: String, s: int) -> String:
 	if p == "tedarikci":
-		return ["", "eksik ürünlerin yaklaşık %75'ini ısmarlar", "eksiklerin %95'ini ısmarlar", "eksiklerin hepsini ısmarlar", "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %5 indirim yapar", "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %10 indirim yapar"][clampi(s, 0, 5)]
+		return ["", Dil.t("eksik ürünlerin yaklaşık %75'ini ısmarlar"), Dil.t("eksiklerin %95'ini ısmarlar"), Dil.t("eksiklerin hepsini ısmarlar"), Dil.t("eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %5 indirim yapar"), Dil.t("eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %10 indirim yapar")][clampi(s, 0, 5)]
 	if p.begins_with("kasiyer"):
-		return "ürün başına %s sn okutur" % String.num(2.3 - .36 * s, 1).replace(".", ",")
+		return Dil.t("ürün başına %s sn okutur") % String.num(2.3 - .36 * s, 1).replace(".", Dil.kesir_isareti())
 	if p.begins_with("cirak"):
-		return "%%%d daha hızlı raf doldurur" % int(round(((1.15 + .22 * s) / 1.37 - 1.0) * 100)) if s > 1 else "başlangıç hızında raf doldurur"
+		return Dil.t("%%%d daha hızlı raf doldurur") % int(round(((1.15 + .22 * s) / 1.37 - 1.0) * 100)) if s > 1 else Dil.t("başlangıç hızında raf doldurur")
 	return ""
 
 
@@ -776,7 +776,7 @@ func ise_al(p: String) -> bool:
 	Ses.cal("mutlu")
 	_personel_diz()
 	arayuz.gezinme_yenile()
-	arayuz.bildir("%s işe başladı!" % Veri.PERSONEL[p]["ad"], Color("2c8a55"))
+	arayuz.bildir(Dil.t("%s işe başladı!") % Veri.PERSONEL[p]["ad"], Color("2c8a55"))
 	if dukkan.gorunum == "kasa":
 		dukkan._kamera_koy("kasa")
 	Durum.kaydet()
@@ -851,9 +851,9 @@ func gorev_odul() -> void:
 	if g.has("esya"):
 		Durum.esya[g["esya"]] = true
 		dukkan.esya_kur()
-		arayuz.bildir({"radyo": "Dedenin radyosu tezgâhta yerini aldı!", "tabela": "Dedenin eski tabelası duvara asıldı!"}[g["esya"]], Color("8c4a1f"), 6.0)
+		arayuz.bildir({"radyo": Dil.t("Dedenin radyosu tezgâhta yerini aldı!"), "tabela": Dil.t("Dedenin eski tabelası duvara asıldı!")}[g["esya"]], Color("8c4a1f"), 6.0)
 	Ses.cal("mutlu")
-	arayuz.bildir("Ödül: +%s" % Veri.tl(g["odul"]), Color("c98a12"))
+	arayuz.bildir(Dil.t("Ödül: +%s") % Veri.tl(g["odul"]), Color("c98a12"))
 	Durum.kaydet()
 
 
@@ -898,7 +898,7 @@ func _process(delta: float) -> void:
 			var h := saat()
 			if not _telas and h >= 18.3:
 				_telas = true
-				arayuz.bildir("Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var." % (Durum.rafta("ekmek") + int(Durum.depo.get("ekmek", 0))), Color("b3261e"), 6.0)
+				arayuz.bildir(Dil.t("Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var.") % (Durum.rafta("ekmek") + int(Durum.depo.get("ekmek", 0))), Color("b3261e"), 6.0)
 			var yer := _musteri_sayisi() < 7 and sira.size() < 4
 			if Durum.mekan == "market":
 				yer = _musteri_sayisi() < mini(9 + 2 * Durum.un(), 18) and sira.size() < 6
@@ -964,7 +964,7 @@ func _arayuz_isle() -> void:
 	if hal in ["acik", "kapaniyor"]:
 		var g := kasa.hal == "okut" and kasa.kalan() == 0 and v == "kasa" and not kasiyer_aktif()
 		if g and not arayuz.ana.visible:
-			arayuz.ana_yer("Ödemeyi al", true)
+			arayuz.ana_yer(Dil.t("Ödemeyi al"), true)
 		arayuz.ana.visible = g
 	_ipucu()
 
@@ -977,19 +977,19 @@ func _ipucu() -> void:
 	var g := Durum.gorulen
 	if hal == "gece":
 		if Durum.yolda.is_empty():
-			t = "Eksiklere bak, tabletten yarının siparişini ver."
+			t = Dil.t("Eksiklere bak, tabletten yarının siparişini ver.")
 			if not g.has("siparis"):
 				arayuz.gez["tablet"].modulate = Color(1, 1, 1, .7 + .3 * sin(Time.get_ticks_msec() * .008))
 		else:
-			t = "Sipariş yolda. Hazırsan günü bitir."
+			t = Dil.t("Sipariş yolda. Hazırsan günü bitir.")
 			arayuz.gez["tablet"].modulate = Color.WHITE
 	elif hal == "hazirlik":
 		if v in Dukkan.raflar():
 			var k := _ilk_koli(v)
 			if k.is_empty():
-				t = "Burası tamam. Ekmeği de diz, sonra kepengi kaldır." if v == "raf" and raf.bekleyen("dolap") > 0 else "Hazırsan kepengi kaldır."
+				t = Dil.t("Burası tamam. Ekmeği de diz, sonra kepengi kaldır.") if v == "raf" and raf.bekleyen("dolap") > 0 else Dil.t("Hazırsan kepengi kaldır.")
 			else:
-				t = "Koliye dokunup aç, ürünü parlayan göze sürükle."
+				t = Dil.t("Koliye dokunup aç, ürünü parlayan göze sürükle.")
 				if not g.has("raf") and raf.tut.is_empty():
 					a = (k["kok"] as Node3D).global_position + Vector3(0, .2, 0)
 					b = dukkan.yuva_yeri(Durum.yuva_bul(k["u"])).origin + Vector3(0, .2, 0)
@@ -999,45 +999,45 @@ func _ipucu() -> void:
 		elif kasa.hal == "okut":
 			if kasa.kalan() > 0:
 				if not g.has("okut") and kasa.tut.is_empty():
-					t = "Ürünü tutup kırmızı ışığın üstünden sağa kaydır." if Durum.var_mi("barkod") or Durum.mekan == "market" else "Ürünü tutup sağa kaydır, etiketteki fiyatı tuşlarla yaz."
+					t = Dil.t("Ürünü tutup kırmızı ışığın üstünden sağa kaydır.") if Durum.var_mi("barkod") or Durum.mekan == "market" else Dil.t("Ürünü tutup sağa kaydır, etiketteki fiyatı tuşlarla yaz.")
 					for e in kasa.esya:
 						if not e["okundu"]:
 							a = (e["n"] as Node3D).global_position + Vector3(0, .12, 0)
 							b = Vector3(.62, 1.07, 0)
 							break
 				elif kasa.esya.any(func(e: Dictionary) -> bool: return not e["okundu"] and e.has("kg")) and not g.has("tarti"):
-					t = "Sebze meyveyi tartıya koy, fiyatı kendisi hesaplar."
+					t = Dil.t("Sebze meyveyi tartıya koy, fiyatı kendisi hesaplar.")
 				elif kasa.tut.has("u") and Veri.URUN[kasa.tut["u"]].get("agir", false):
-					t = "Ağır ürün: iki parmakla daha kolay kalkar."
+					t = Dil.t("Ağır ürün: iki parmakla daha kolay kalkar.")
 			elif kasa.m and kasa.m.poset_ister and not kasa.poset:
-				t = "Poşet istiyor: poşetliğe dokun (+0,25 TL)."
+				t = Dil.t("Poşet istiyor: poşetliğe dokun (+0,25 TL).")
 				if not g.has("poset"):
 					a = Kasa.POSETLIK + Vector3(0, .25, 0)
 					b = a + Vector3(0, .02, 0)
 		elif kasa.hal == "nakit" and kasa.ustu > 0:
 			if not g.has("nakit"):
-				t = "Verilenden toplamı çıkar, üstünü çekmeceden ver."
+				t = Dil.t("Verilenden toplamı çıkar, üstünü çekmeceden ver.")
 			elif not Durum.var_mi("ustu") and int(g.get("ustu_ip", 0)) < 1:
-				t = "Göstergeyi tabletten alırsan üstünü kasa yazar."
+				t = Dil.t("Göstergeyi tabletten alırsan üstünü kasa yazar.")
 		elif kasa.hal == "kart" and kasa.tut.is_empty():
 			if kasa.kart_h == "cek" and not g.has("kart"):
-				t = "Kartı tut, yandaki yuvadan aşağı çek."
+				t = Dil.t("Kartı tut, yandaki yuvadan aşağı çek.")
 				a = Kasa.KART_EV + Vector3(-.15, .1, 0)
 				b = Vector3(Kasa.YUVA_X, 1.08, .40)
 			elif kasa.kart_h == "temas" and not g.has("temas"):
-				t = "Kartı cihazın ekranına yaklaştırıp tut."
+				t = Dil.t("Kartı cihazın ekranına yaklaştırıp tut.")
 				a = Kasa.KART_EV
 				b = Kasa.KP + Vector3(0, .12, -.19)
 	elif kasadaki or not sira.is_empty():
-		t = "Kasada müşteri bekliyor!" if not kasiyer_aktif() else ""
+		t = Dil.t("Kasada müşteri bekliyor!") if not kasiyer_aktif() else ""
 	# reyonda boş göz var ama koli yoksa nedenini söyle (depoda mal kalmamış)
 	if v in Dukkan.raflar() and hal in ["hazirlik", "acik", "kapaniyor", "gece"] and _ilk_koli(v).is_empty() and raf.tut.is_empty():
 		var bk := 0
 		for i in Veri.goz():
 			if Veri.birim(i)["gor"] == v and Durum.yuvalar[i]["urun"] != "" and int(Durum.yuvalar[i]["adet"]) < Veri.kapasite(Durum.yuvalar[i]["urun"]) and int(Durum.depo.get(Durum.yuvalar[i]["urun"], 0)) <= 0:
 				bk += 1
-		if bk > 0 and (t == "" or t.begins_with("Hazırsan") or t.begins_with("Burası tamam")):
-			t = "Bu reyonda eksik var ama depoda malı yok. Tabletten sipariş ver."
+		if bk > 0 and (t == "" or t.begins_with(Dil.t("Hazırsan")) or t.begins_with(Dil.t("Burası tamam"))):
+			t = Dil.t("Bu reyonda eksik var ama depoda malı yok. Tabletten sipariş ver.")
 	arayuz.ipucu(t)
 	arayuz.el_goster(a, b)
 
@@ -1272,13 +1272,13 @@ func satis_bitti(m: Musteri, net: int, kayip: int, hata: bool, veresiye: bool = 
 	arayuz.balon[m]["kalici"] = ""
 	if not veresiye:
 		arayuz.soyle(m, Diyalog.sec("tesekkur", Diyalog.TESEKKUR, m))
-	arayuz.ucan(("Deftere " if veresiye else "+") + Veri.tl(net), Color("ffd27a") if veresiye else Color("9dffb0"), m.kafa() + Vector3(.5, -.1, 0))
+	arayuz.ucan((Dil.t("Deftere ") if veresiye else "+") + Veri.tl(net), Color("ffd27a") if veresiye else Color("9dffb0"), m.kafa() + Vector3(.5, -.1, 0))
 	# hızlı ve hatasız hizmete bahşiş: müdavimler ve turistler
 	if not hata and not veresiye and m.sabir > .55 and (m.hergunku or m.tip.get("bahsis", false)):
 		var b := 100 * (rng.randi_range(2, 6) + net / 4000)
 		Durum.para += b
 		gunluk["ciro"] += b
-		arayuz.ucan("Bahşiş +" + Veri.tl(b), Color("ffe27a"), m.kafa() + Vector3(-.6, .1, 0))
+		arayuz.ucan(Dil.t("Bahşiş +") + Veri.tl(b), Color("ffe27a"), m.kafa() + Vector3(-.6, .1, 0))
 	Ses.cal("mutlu")
 	# poşet aldıysa poşetle, almadıysa kendi bez torbasıyla çıkar
 	m.torba_al(kasa.poset if not oto and kasa.m == null and not kasiyer_aktif() else m.poset_ister)
@@ -1361,7 +1361,7 @@ func sube_al(id: String) -> bool:
 	Holding.aday_uret(self, id)
 	olay.rozet_kontrol()
 	Ses.cal("mutlu")
-	arayuz.bildir("%s artık senin! Kârı her akşam kasaya girer." % Veri.SUBE[id]["ad"], Color("2c8a55"), 6.0)
+	arayuz.bildir(Dil.t("%s artık senin! Kârı her akşam kasaya girer.") % Veri.SUBE[id]["ad"], Color("2c8a55"), 6.0)
 	Durum.kaydet()
 	return true
 

@@ -24,16 +24,16 @@ def yuzey(f,lo,hi,adim,renk,kemik,oran=.25):
     g=np.stack(np.meshgrid(*[lo[i]+np.arange(n[i])*adim for i in range(3)],indexing='ij'),-1)
     V,F,_,_=marching_cubes(f(g).astype('f4'),0.0); V=V*adim+lo
     m=bpy.data.meshes.new('p'); m.from_pydata([(x,-z,y) for x,y,z in V],[],[tuple(int(i) for i in t) for t in F]); o=bpy.data.objects.new('p',m); bpy.context.collection.objects.link(o)
-    md=o.modifiers.new('s','SMOOTH'); md.factor=.5; md.iterations=3
-    md=o.modifiers.new('d','DECIMATE'); md.ratio=oran*.95
+    md=o.modifiers.new('s','SMOOTH'); md.factor=.5; md.iterations=2
+    md=o.modifiers.new('d','DECIMATE'); md.ratio=oran*.55
     ekle(o,renk,kemik); return o
 def ekle(o,renk,kemik):
     o['renk']=renk; o['kemik']=','.join([kemik] if isinstance(kemik,str) else kemik); parca.append(o)
-def kure(c,r,renk,kemik='kafa',seg=18,rot=0):
+def kure(c,r,renk,kemik='kafa',seg=10,rot=0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=max(5,seg*2//3)); o=bpy.context.object
     o.scale=(r[0],r[2],r[1]); o.location=(c[0],-c[2],c[1]); o.rotation_euler=(0,rot,0); ekle(o,renk,kemik); return o
 def tup(pts,r,renk,kemik='kafa',seg=6):
-    c=bpy.data.curves.new('t','CURVE'); c.dimensions='3D'; c.bevel_depth=1; c.bevel_resolution=3; c.use_fill_caps=True; s=c.splines.new('POLY'); s.points.add(len(pts)-1)
+    c=bpy.data.curves.new('t','CURVE'); c.dimensions='3D'; c.bevel_depth=1; c.bevel_resolution=1; c.use_fill_caps=True; s=c.splines.new('POLY'); s.points.add(len(pts)-1)
     for p,q,i in zip(s.points,pts,range(99)): p.co=(q[0],-q[2],q[1],1); p.radius=r[i] if isinstance(r,(list,tuple)) else r
     o=bpy.data.objects.new('t',c); bpy.context.collection.objects.link(o); ekle(o,renk,kemik); return o
 def karakter(ad,gogus=1,gobek=1,kalca=1,kol='uzun',alt='pantolon',sac='kisa',biyik=0,gozluk=0,sapka='',basortu=0,ceket=0,canta=0,sakal=0,kadin=0,onluk=0):
@@ -86,7 +86,7 @@ def karakter(ad,gogus=1,gobek=1,kalca=1,kol='uzun',alt='pantolon',sac='kisa',biy
         return smin(.03,d,kap(P,(0,1.17,-.01),(0,1.30,-.005),.052,.050))
     yuzey(kafa,(-.18,1.12,-.18),(.18,1.58,.2),.0085,TEN,['kafa'],.24)
     for s in(1,-1):
-        kure((s*.046,1.395,.106),(.0235,.028,.016),GAK,seg=22); kure((s*.0445,1.395,.1165),(.0150,.0185,.0085),GKO,seg=18); kure((s*.0445+.005,1.402,.1245),(.0042,.0048,.0025),BEYAZ,seg=8)
+        kure((s*.046,1.395,.106),(.0235,.028,.016),GAK,seg=14); kure((s*.0445,1.395,.1165),(.0150,.0185,.0085),GKO,seg=12); kure((s*.0445+.005,1.402,.1245),(.0042,.0048,.0025),BEYAZ,seg=6)
         tup([(s*.024,1.443,.1205),(s*.047,1.450,.1165),(s*.073,1.438,.097)],[.0045,.0062,.003],KAS)
         if kadin: tup([(s*.022,1.410,.117),(s*.046,1.424,.1175),(s*.071,1.407,.104)],[.002,.0036,.003],GKO)
     tup([(-.036,1.321,.101),(-.018,1.308,.112),(0,1.304,.115),(.018,1.308,.112),(.036,1.321,.101)],[.0025,.0055 if kadin else .0042,.006 if kadin else .0045,.0055 if kadin else .0042,.0025],DUDAK)
@@ -139,8 +139,8 @@ def karakter(ad,gogus=1,gobek=1,kalca=1,kol='uzun',alt='pantolon',sac='kisa',biy
         yuzey(lambda P:smin(.015,np.maximum(ell(P,(0,1.50,-.005),(.137,.105,.145)),1.475-P[...,1]),ell(P,(0,1.478,0),(.215,.013,.22))),(-.24,1.43,-.25),(.24,1.63,.25),.010,AKS,'kafa',.3)
     if gozluk:
         for s in(1,-1):
-            if gozluk==2: kure((s*.047,1.393,.130),(.033,.027,.007),GOZLUK,seg=22)
-            t=[(s*.047+.034*math.cos(a),1.393+.028*math.sin(a),.134) for a in np.linspace(0,2*math.pi,25)]; tup(t,.0035,GOZLUK)
+            if gozluk==2: kure((s*.047,1.393,.130),(.033,.027,.007),GOZLUK,seg=14)
+            t=[(s*.047+.034*math.cos(a),1.393+.028*math.sin(a),.134) for a in np.linspace(0,2*math.pi,15)]; tup(t,.0035,GOZLUK)
             tup([(s*.080,1.398,.132),(s*.128,1.398,.03),(s*.130,1.392,-.01)],.003,GOZLUK)
         tup([(-.014,1.397,.137),(.014,1.397,.137)],.0035,GOZLUK)
     if ceket:
@@ -151,7 +151,7 @@ def karakter(ad,gogus=1,gobek=1,kalca=1,kol='uzun',alt='pantolon',sac='kisa',biy
         y=1.135-i*.07 if not ceket else .93-i*.07
         if ceket or kol!='uzun' : 
             zz=.2
-            kure((0,y,(.112*g if y>1 else .128*b+.004)+(.006 if y<1.1 else -.006)),(.007,.007,.005),BEYAZ,'govde',10)
+            kure((0,y,(.112*g if y>1 else .128*b+.004)+(.006 if y<1.1 else -.006)),(.007,.007,.005),BEYAZ,'govde',6)
     if canta:
         yuzey(lambda P:np.maximum(ell(P,(0,1.03,-.155),(.125,.165,.075)),-9+0*P[...,0]),(-.16,.84,-.26),(.16,1.22,-.05),.013,AKS,'govde',.25)
         for s in(1,-1): tup([(s*.085,1.17,-.11),(s*.092,1.20,-.01),(s*.088,1.14,.095*g),(s*.092,1.0,.115*g),(s*.12,.93,.02),(s*.10,.92,-.11)],.013,AKS,'govde')

@@ -9,7 +9,7 @@ const ZINCIR_SUBE := 2               # önce zincirsiz 2 şube açılmış olmal
 const KRAL_PAY := 70                 # şehir payı hedefi (%)
 
 ## Mahalleler: harita üstündeki yer (0-1), nüfus, gelir düzeyi, ne çok satar
-const MAHALLE := {
+static var MAHALLE := {
 	"bizim": {"ad": "Bizim Mahalle", "nufus": 1.0, "gelir": "orta", "talep": [], "harita": Vector2(.47, .50), "sube": ""},
 	"yesilova": {"ad": "Yeşilova", "nufus": .8, "gelir": "orta", "talep": ["gida", "kahvalti"], "harita": Vector2(.20, .26), "sube": "cami"},
 	"carsi": {"ad": "Eski Çarşı", "nufus": 1.0, "gelir": "orta", "talep": ["sarkuteri", "gida"], "harita": Vector2(.70, .30), "sube": "carsi"},
@@ -18,10 +18,10 @@ const MAHALLE := {
 	"sanayi": {"ad": "Sanayi", "nufus": .9, "gelir": "dusuk", "talep": ["gida", "icecek"], "harita": Vector2(.12, .55), "sube": "sanayi"},
 	"merkez": {"ad": "Şehir Merkezi", "nufus": 1.6, "gelir": "yuksek", "talep": ["kisisel", "temizlik"], "harita": Vector2(.58, .80), "sube": "merkez"},
 }
-const GELIR_AD := {"dusuk": "düşük gelir", "orta": "orta gelir", "yuksek": "yüksek gelir"}
-const KATEGORI := {"gida": "Gıda", "kahvalti": "Kahvaltılık", "atistirmalik": "Atıştırmalık", "icecek": "İçecek", "sarkuteri": "Şarküteri", "temizlik": "Temizlik", "kisisel": "Kişisel bakım"}
-const FIYAT_AD := {"ucuz": "Ucuz", "normal": "Normal", "pahali": "Pahalı"}
-const MUDUR_AD := ["Selim", "Gülay", "Barış", "Nermin", "Tarık", "Sevgi", "Ozan", "Hülya", "Cengiz", "Aslı", "Erkan", "Filiz"]
+static var GELIR_AD := {"dusuk": "düşük gelir", "orta": "orta gelir", "yuksek": "yüksek gelir"}
+static var KATEGORI := {"gida": "Gıda", "kahvalti": "Kahvaltılık", "atistirmalik": "Atıştırmalık", "icecek": "İçecek", "sarkuteri": "Şarküteri", "temizlik": "Temizlik", "kisisel": "Kişisel bakım"}
+static var FIYAT_AD := {"ucuz": "Ucuz", "normal": "Normal", "pahali": "Pahalı"}
+static var MUDUR_AD := ["Selim", "Gülay", "Barış", "Nermin", "Tarık", "Sevgi", "Ozan", "Hülya", "Cengiz", "Aslı", "Erkan", "Filiz"]
 
 ## Holding yatırımları (kuruş)
 const DEPO_FIYAT := [8000000, 16000000, 30000000]     # merkez depo seviye 1-3
@@ -54,11 +54,11 @@ static func sube_alinabilir() -> bool:
 
 static func zincir_kurulabilir() -> String:
 	if Durum.mekan != "market":
-		return "Önce 30. güne ulaşıp Halil Market'e taşınmalısın."
+		return Dil.t("Önce 30. güne ulaşıp Halil Market'e taşınmalısın.")
 	if Durum.subeler.size() < ZINCIR_SUBE:
-		return "Önce %d şube aç (şu an %d)." % [ZINCIR_SUBE, Durum.subeler.size()]
+		return Dil.t("Önce %d şube aç (şu an %d).") % [ZINCIR_SUBE, Durum.subeler.size()]
 	if Durum.para < ZINCIR_FIYAT:
-		return "Kasada %s gerek." % Veri.tl(ZINCIR_FIYAT)
+		return Dil.t("Kasada %s gerek.") % Veri.tl(ZINCIR_FIYAT)
 	return ""
 
 
@@ -220,11 +220,11 @@ static func gun_sonu(main: Node, olaylar: Array) -> int:
 		if not md.is_empty() and n > 0 and main.rng.randf() > float(md["durust"]) + .35:
 			var k := n * 3 / 10 / 100 * 100
 			n -= k
-			olaylar.append("%s: kasada %s açık çıktı. Müdür %s'e güvenin sarsıldı." % [Veri.SUBE[id]["ad"], Veri.tl(k), md["ad"]])
+			olaylar.append(Dil.t("%s: kasada %s açık çıktı. Müdür %s'e güvenin sarsıldı.") % [Veri.SUBE[id]["ad"], Veri.tl(k), md["ad"]])
 		sube(id)["son"] = n
 		t += n
 	if not mal_yok.is_empty():
-		olaylar.append("Kamyonlar yetmedi: %s yarım mal ile çalıştı. Kamyon al." % ", ".join(mal_yok))
+		olaylar.append(Dil.t("Kamyonlar yetmedi: %s yarım mal ile çalıştı. Kamyon al.") % ", ".join(mal_yok))
 	if not zincir():
 		return t
 	d["ay_kar"] = int(d.get("ay_kar", 0)) + t
@@ -302,7 +302,7 @@ static func _mega_isle(main: Node, olaylar: Array) -> void:
 	(d["mega"] as Dictionary)[aday] = true
 	if (d["pay"] as Dictionary).has(aday) and int(d["pay"][aday]) > 0:
 		d["pay"][aday] = maxi(10, int(d["pay"][aday]) - 12)
-	olaylar.append("MegaMart %s mahallesine mağaza açtı! Oradaki payın düştü." % MAHALLE[aday]["ad"])
+	olaylar.append(Dil.t("MegaMart %s mahallesine mağaza açtı! Oradaki payın düştü.") % MAHALLE[aday]["ad"])
 
 
 static func mega_satin_fiyat(m: String) -> int:
@@ -345,7 +345,7 @@ static func brosur(m: String) -> bool:
 
 
 # ---------- unvanlar
-const UNVANLAR := [["Market Sahibi", "Halil Market'i açtın."], ["Zincir Sahibi", "Halil Zinciri'ni kurdun."], ["Bölge Patronu", "Dört şuben ve merkez deponla şehrin yarısı seni tanıyor."], ["Şehrin Perakende Kralı", "Şehir payı %70'i geçti."]]
+static var UNVANLAR := [["Market Sahibi", "Halil Market'i açtın."], ["Zincir Sahibi", "Halil Zinciri'ni kurdun."], ["Bölge Patronu", "Dört şuben ve merkez deponla şehrin yarısı seni tanıyor."], ["Şehrin Perakende Kralı", "Şehir payı %70'i geçti."]]
 
 
 static func unvan_kontrol(main: Node, olaylar: Array = []) -> void:
@@ -361,7 +361,7 @@ static func unvan_kontrol(main: Node, olaylar: Array = []) -> void:
 	var sira := ["", "Usta Bakkal", "Market Sahibi", "Zincir Sahibi", "Bölge Patronu", "Şehrin Perakende Kralı"]
 	if u != "" and sira.find(u) > sira.find(Durum.unvan):
 		Durum.unvan = u
-		olaylar.append("Yeni unvan: %s!" % u)
+		olaylar.append(Dil.t("Yeni unvan: %s!") % Dil.t(u))
 		if u == "Şehrin Perakende Kralı" and not bool(h()["kral"]):
 			h()["kral"] = true
 			h()["kral_sahne"] = true
@@ -384,74 +384,74 @@ static func olay_hazirla(main: Node) -> Array:
 	var bedel := maxi(500000, int(main.sube_ciro(sid)) * 2 / 100 * 100)
 	match ne:
 		"fabrika":
-			return [[["Sanayide fabrika", "Kerem Bey haberi getirdi: \"Sanayi bölgesine büyük bir fabrika açılıyor. Yüzlerce işçi demek. MegaMart da kokusunu aldı.\"", "mudur"]],
-				[["Sanayiye yatırım yap (%s)" % Veri.tl(bedel), "Sanayinin nüfusu arttı, oradaki şube daha çok satacak.", func() -> void:
+			return [[[Dil.t("Sanayide fabrika"), Dil.t("Kerem Bey haberi getirdi: \"Sanayi bölgesine büyük bir fabrika açılıyor. Yüzlerce işçi demek. MegaMart da kokusunu aldı.\""), "mudur"]],
+				[[Dil.t("Sanayiye yatırım yap (%s)") % Veri.tl(bedel), Dil.t("Sanayinin nüfusu arttı, oradaki şube daha çok satacak."), func() -> void:
 					if Durum.para >= bedel:
 						Durum.para -= bedel
 						d["nufus"]["sanayi"] = float(d["nufus"].get("sanayi", 1.0)) * 1.3],
-				["Şimdilik bekle", "MegaMart sanayiye göz dikti.", func() -> void:
+				[Dil.t("Şimdilik bekle"), Dil.t("MegaMart sanayiye göz dikti."), func() -> void:
 					d["mega_sayac"] = 5]]]
 		"baskin":
-			return [[["Su baskını", "Kerem Bey telefonda: \"%s'nin deposunu su bastı! Mallar ıslandı.\"" % sad, "mudur"]],
-				[["Sigortacıyı çağır (%s)" % Veri.tl(bedel), "", func() -> void:
+			return [[[Dil.t("Su baskını"), Dil.t("Kerem Bey telefonda: \"%s'nin deposunu su bastı! Mallar ıslandı.\"") % sad, "mudur"]],
+				[[Dil.t("Sigortacıyı çağır (%s)") % Veri.tl(bedel), "", func() -> void:
 					if Durum.para >= bedel:
 						Durum.para -= bedel
 						(d["mod"] as Array).append({"sube": sid, "carpan": 0.0, "bitis": Durum.gun + 1})
-						main.arayuz.bildir("Sigortacı geldi, şube bir günde toparlandı.", Color("2c8a55"), 6.0)
+						main.arayuz.bildir(Dil.t("Sigortacı geldi, şube bir günde toparlandı."), Color("2c8a55"), 6.0)
 					else:
 						(d["mod"] as Array).append({"sube": sid, "carpan": .4, "bitis": Durum.gun + 3})
-						main.arayuz.bildir("Kasada para yetmedi: şube üç gün yarım çalışacak.", Arayuz.KIRMIZI, 6.0)],
-				["Kendimiz halledelim", "Şube üç gün yarım çalışacak.", func() -> void:
+						main.arayuz.bildir(Dil.t("Kasada para yetmedi: şube üç gün yarım çalışacak."), Arayuz.KIRMIZI, 6.0)],
+				[Dil.t("Kendimiz halledelim"), Dil.t("Şube üç gün yarım çalışacak."), func() -> void:
 					(d["mod"] as Array).append({"sube": sid, "carpan": .4, "bitis": Durum.gun + 3})]]]
 		"kira":
-			return [[["Kira zammı", "Kerem Bey: \"Belediye ticari kiralara yüzde on beş zam yapıyor. Mülk sahipleri de hemen sıraya girdi.\"", "mudur"]],
-				[["Kabul et", "Şube kiraları %15 arttı.", func() -> void:
+			return [[[Dil.t("Kira zammı"), Dil.t("Kerem Bey: \"Belediye ticari kiralara yüzde on beş zam yapıyor. Mülk sahipleri de hemen sıraya girdi.\""), "mudur"]],
+				[[Dil.t("Kabul et"), Dil.t("Şube kiraları %15 arttı."), func() -> void:
 					d["kira_carpan"] = float(d["kira_carpan"]) * 1.15],
-				["Pazarlık et", "", func() -> void:
+				[Dil.t("Pazarlık et"), "", func() -> void:
 					if main.rng.randf() < .5:
-						main.arayuz.bildir("Pazarlık tuttu: kiralar aynı kaldı!", Color("2c8a55"), 6.0)
+						main.arayuz.bildir(Dil.t("Pazarlık tuttu: kiralar aynı kaldı!"), Color("2c8a55"), 6.0)
 					else:
 						d["kira_carpan"] = float(d["kira_carpan"]) * 1.25
-						main.arayuz.bildir("Pazarlık ters tepti: kiralar %25 arttı.", Arayuz.KIRMIZI, 6.0)]]]
+						main.arayuz.bildir(Dil.t("Pazarlık ters tepti: kiralar %25 arttı."), Arayuz.KIRMIZI, 6.0)]]]
 		"zam":
-			return [[["Zam talebi", "Şube çalışanları bir mektup yazmış: \"Fiyatlar arttı, maaşlarımız yetmiyor.\" Kerem Bey: \"Haklılar ama karar senin.\"", "mudur"]],
-				[["Zammı ver", "Şube personeli mutlu, maaşlar %10 arttı.", func() -> void:
+			return [[[Dil.t("Zam talebi"), Dil.t("Şube çalışanları bir mektup yazmış: \"Fiyatlar arttı, maaşlarımız yetmiyor.\" Kerem Bey: \"Haklılar ama karar senin.\""), "mudur"]],
+				[[Dil.t("Zammı ver"), Dil.t("Şube personeli mutlu, maaşlar %10 arttı."), func() -> void:
 					d["maas_carpan"] = float(d["maas_carpan"]) * 1.10
 					for x: String in Durum.subeler:
 						var md: Dictionary = sube(x)["mudur"]
 						if not md.is_empty():
 							md["hiz"] = minf(1.3, float(md["hiz"]) + .03)],
-				["Reddet", "%s'de bir günlük iş bırakma oldu." % sad, func() -> void:
+				[Dil.t("Reddet"), Dil.t("%s'de bir günlük iş bırakma oldu.") % sad, func() -> void:
 					(d["mod"] as Array).append({"sube": sid, "carpan": 0.0, "bitis": Durum.gun + 1})]]]
 		"mufettis":
 			var hazir := Durum.subeler.keys().all(func(x: String) -> bool: return int(sube(x).get("dekor", 0)) >= 1 and not (sube(x)["mudur"] as Dictionary).is_empty())
-			return [[["Müfettiş geliyor", "Kerem Bey: \"Bakanlık müfettişi bu hafta şubeleri gezecek. Müdürü olmayan, bakımsız şube ceza yer.\"", "mudur"]],
-				[["Hazırlık yaptır (%s)" % Veri.tl(bedel), "Şubeler pırıl pırıl, denetim sorunsuz geçti.", func() -> void:
+			return [[[Dil.t("Müfettiş geliyor"), Dil.t("Kerem Bey: \"Bakanlık müfettişi bu hafta şubeleri gezecek. Müdürü olmayan, bakımsız şube ceza yer.\""), "mudur"]],
+				[[Dil.t("Hazırlık yaptır (%s)") % Veri.tl(bedel), Dil.t("Şubeler pırıl pırıl, denetim sorunsuz geçti."), func() -> void:
 					Durum.para -= mini(bedel, maxi(0, Durum.para))
 					Durum.itibar = mini(100, Durum.itibar + 3)],
-				["Şansımıza güvenelim", "", func() -> void:
+				[Dil.t("Şansımıza güvenelim"), "", func() -> void:
 					if hazir:
 						Durum.itibar = mini(100, Durum.itibar + 5)
-						main.arayuz.bildir("Müfettiş şubeleri çok beğendi. İtibar arttı!", Color("2c8a55"), 6.0)
+						main.arayuz.bildir(Dil.t("Müfettiş şubeleri çok beğendi. İtibar arttı!"), Color("2c8a55"), 6.0)
 					else:
 						Durum.para -= bedel * 2
-						main.arayuz.bildir("Müfettiş eksik buldu: %s ceza." % Veri.tl(bedel * 2), Arayuz.KIRMIZI, 6.0)]]]
+						main.arayuz.bildir(Dil.t("Müfettiş eksik buldu: %s ceza.") % Veri.tl(bedel * 2), Arayuz.KIRMIZI, 6.0)]]]
 		"festival":
 			var fid: String = "sahil" if Durum.subeler.has("sahil") else sid
-			return [[["Festival", "Kerem Bey: \"Hafta sonu %s civarında festival var. Bir stant açarsak kapış kapış gider.\"" % MAHALLE[mahalle_of(fid)]["ad"], "mudur"]],
-				[["Stant aç (%s)" % Veri.tl(bedel / 2), "%s iki gün iki kat sattı." % Veri.SUBE[fid]["ad"], func() -> void:
+			return [[[Dil.t("Festival"), Dil.t("Kerem Bey: \"Hafta sonu %s civarında festival var. Bir stant açarsak kapış kapış gider.\"") % MAHALLE[mahalle_of(fid)]["ad"], "mudur"]],
+				[[Dil.t("Stant aç (%s)") % Veri.tl(bedel / 2), Dil.t("%s iki gün iki kat sattı.") % Veri.SUBE[fid]["ad"], func() -> void:
 					Durum.para -= mini(bedel / 2, maxi(0, Durum.para))
 					(d["mod"] as Array).append({"sube": fid, "carpan": 2.0, "bitis": Durum.gun + 2})],
-				["Gerek yok", "", func() -> void:
+				[Dil.t("Gerek yok"), "", func() -> void:
 					pass]]]
 	# MegaMart dev indirim
-	return [[["MegaMart indirimde", "Kerem Bey gazeteyi masaya bıraktı: \"MegaMart her şeyde yüzde otuz indirim başlattı. Bütün şehre afiş asmışlar.\"", "mudur"]],
-		[["Biz de kampanya yapalım (%s)" % Veri.tl(bedel), "Karşı kampanya: payımız korundu.", func() -> void:
+	return [[[Dil.t("MegaMart indirimde"), Dil.t("Kerem Bey gazeteyi masaya bıraktı: \"MegaMart her şeyde yüzde otuz indirim başlattı. Bütün şehre afiş asmışlar.\""), "mudur"]],
+		[[Dil.t("Biz de kampanya yapalım (%s)") % Veri.tl(bedel), Dil.t("Karşı kampanya: payımız korundu."), func() -> void:
 			Durum.para -= mini(bedel, maxi(0, Durum.para))
 			for m: String in MAHALLE:
 				if (d["pay"] as Dictionary).has(m) and int(d["pay"][m]) > 0:
 					(d["kampanya"] as Dictionary)[m] = Durum.gun + 3],
-		["Bekleyelim, geçer", "Bütün şubelerde pay düştü.", func() -> void:
+		[Dil.t("Bekleyelim, geçer"), Dil.t("Bütün şubelerde pay düştü."), func() -> void:
 			for m: String in MAHALLE:
 				if (d["pay"] as Dictionary).has(m) and int(d["pay"][m]) > 0:
 					d["pay"][m] = maxi(5, int(d["pay"][m]) - 8)]]]
@@ -470,13 +470,13 @@ static func ay_raporu(main: Node) -> Array:
 		if int(sube(id).get("son", 0)) > enk:
 			enk = int(sube(id).get("son", 0))
 			en = Veri.SUBE[id]["ad"]
-	var t := "Son 30 günde şubelerden toplam kâr: %s\nŞube sayısı: %d · Şehir payı: %%%d\nEn çok kazandıran: %s\nMegaMart'ın mağazası: %d mahalle" % [Veri.tl(int(d["ay_kar"])), Durum.subeler.size(), sehir_payi(), en if en != "" else "-", (d["mega"] as Dictionary).size()]
+	var t := Dil.t("Son 30 günde şubelerden toplam kâr: %s\nŞube sayısı: %d · Şehir payı: %%%d\nEn çok kazandıran: %s\nMegaMart'ın mağazası: %d mahalle") % [Veri.tl(int(d["ay_kar"])), Durum.subeler.size(), sehir_payi(), en if en != "" else "-", (d["mega"] as Dictionary).size()]
 	d["ay_kar"] = 0
 	d["ay_bas"] = Durum.gun
-	return [["Aylık rapor", t, "mudur"]]
+	return [[Dil.t("Aylık rapor"), t, "mudur"]]
 
 
 static func kral_sahnesi() -> Array:
-	return [["Şehrin kralı", "Şehrin dörtte üçü artık alışverişini Halil Zinciri'nden yapıyor. MegaMart'ın genel müdürü son mağazasını kapatırken eline bir kart tutuşturdu: \"Tebrikler. Sizi hafife aldık.\"", "mudur"],
-		["Halil Dede", "Akşam Halil Dede merkez deponun önünde bekliyordu. Elinde o eski köstekli saat vardı.\n\n\"Bir rafla başladın evlat. Bak, bütün şehir senin tezgâhın oldu. Ama unutma: müşteriye önce selam, sonra hesap.\"", "dede"],
-		["Oyun bitmedi", "Halil Zinciri büyümeye devam ediyor. Şubeleri geliştir, MegaMart'ın kalan mağazalarını devral, kasada kalmayı da unutma!", "dede"]]
+	return [[Dil.t("Şehrin kralı"), Dil.t("Şehrin dörtte üçü artık alışverişini Halil Zinciri'nden yapıyor. MegaMart'ın genel müdürü son mağazasını kapatırken eline bir kart tutuşturdu: \"Tebrikler. Sizi hafife aldık.\""), "mudur"],
+		[Dil.t("Halil Dede"), Dil.t("Akşam Halil Dede merkez deponun önünde bekliyordu. Elinde o eski köstekli saat vardı.\n\n\"Bir rafla başladın evlat. Bak, bütün şehir senin tezgâhın oldu. Ama unutma: müşteriye önce selam, sonra hesap.\""), "dede"],
+		[Dil.t("Oyun bitmedi"), Dil.t("Halil Zinciri büyümeye devam ediyor. Şubeleri geliştir, MegaMart'ın kalan mağazalarını devral, kasada kalmayı da unutma!"), "dede"]]

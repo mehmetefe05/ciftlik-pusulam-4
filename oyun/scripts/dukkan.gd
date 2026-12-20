@@ -156,7 +156,7 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 	if oda and not market():
 		m.mesh = _genis(ad, m.mesh)
 	var sh: Shader = load("res://scripts/sabit.gdshader")
-	var lm: Texture2D = load("res://tex/%s.png" % lm_ad)
+	var lm: Texture2D = load(Dil.doku(lm_ad))
 	var beyaz := GradientTexture1D.new()
 	beyaz.gradient = Gradient.new()
 	beyaz.gradient.set_color(0, Color.WHITE)
@@ -194,7 +194,7 @@ func _sabit_model(ad: String, lm_ad: String, ust: Node3D, oda: bool) -> void:
 				t[1] = Vector3(.66, .61, .52)
 		var s := ShaderMaterial.new()
 		s.shader = sh
-		s.set_shader_parameter("doku", load("res://tex/%s.png" % t[0]) if t[0] != "" else beyaz)
+		s.set_shader_parameter("doku", load(Dil.doku(t[0])) if t[0] != "" else beyaz)
 		s.set_shader_parameter("isik", lm)
 		s.set_shader_parameter("renk", t[1])
 		s.set_shader_parameter("puruz", t[2])
@@ -490,7 +490,9 @@ func dukkani_kapa(anim: bool = true) -> float:
 func _kapi_goster_yazi() -> void:
 	if kapi_yazi:
 		for l: Label3D in [kapi_yazi, kapi_yazi.get_meta("arka") as Label3D]:
-			l.text = "AÇIK" if kapi_acik else "KAPALI"
+			l.text = Dil.t("AÇIK") if kapi_acik else Dil.t("KAPALI")
+			var _w := l.font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 54).x
+			l.font_size = mini(54, int(54 * l.font.get_string_size("KAPALI", HORIZONTAL_ALIGNMENT_LEFT, -1, 54).x / maxf(1.0, _w)))
 			l.modulate = Color(.15, .55, .25) if kapi_acik else Color(.75, .12, .1)
 
 
@@ -552,7 +554,7 @@ func birimleri_kur() -> void:
 			var a := StandardMaterial3D.new()
 			a.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			a.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			a.albedo_texture = load("res://tex/ik_arti.png")
+			a.albedo_texture = load(Dil.doku("ik_arti"))
 			a.albedo_color = Color(1, .93, .72, .75)
 			Gorsel.yuzey(Vector2(.42, .42), Vector3(0, .1, .01), a, q)
 			bos_yer[ad] = q
@@ -662,7 +664,7 @@ func zincir_kur() -> void:
 		zincir_n.visible = uc
 	# markete taşınınca karşıdaki bina boş kalır (zincirin eski yeri artık bizim)
 	zincir_q.visible = not market() and not uc
-	m.albedo_texture = load("res://tex/zincir_%s.png" % dr)
+	m.albedo_texture = load(Dil.doku("zincir_" + dr))
 	if sokak_mat:
 		m.albedo_color = sokak_mat.albedo_color
 		_zincir_renk(sokak_mat.albedo_color)
@@ -689,10 +691,17 @@ func _zyazi(t: String, boy: int, renk: Color, p: Vector3, ust: Node3D, cizgi: Co
 	l.text = t
 	l.font = Arayuz.font(900)
 	l.font_size = boy
+	if Dil.kod != "tr":
+		var a := Dil.asil(t)
+		if a != t:
+			var w0 := l.font.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, boy).x
+			var w1 := l.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, boy).x
+			if w1 > w0 * 1.1:
+				l.font_size = maxi(8, int(boy * w0 * 1.1 / w1))
 	l.pixel_size = .004
 	l.modulate = renk
 	l.outline_modulate = cizgi
-	l.outline_size = cz
+	l.outline_size = cz * l.font_size / boy
 	l.shaded = false
 	l.double_sided = false
 	l.position = p
@@ -746,7 +755,7 @@ func _zincir_cephe() -> void:
 		# camdan görünen uç: kırmızı kampanya kartonu
 		Gorsel.yuzey(Vector2(.6, 1.2), Vector3(0, .63, .452), am, ada)
 		Gorsel.kutu(Vector3(.62, .3, .02), Vector3(0, 1.45, .44), _zm(Color(.85, .12, .1), false), ada)
-		_zyazi("İNDİRİM", 40, Color(1, .95, .6), Vector3(0, 1.45, .452), ada)
+		_zyazi(Dil.t("İNDİRİM"), 40, Color(1, .95, .6), Vector3(0, 1.45, .452), ada)
 	# kasa bankosu ve tepesindeki kasa lambası
 	Gorsel.kutu(Vector3(1.1, .9, .55), Vector3(.9, .45, -13.45), _zm(Color(.20, .22, .26), false), ic)
 	Gorsel.kutu(Vector3(1.1, .04, .6), Vector3(.9, .92, -13.45), _zm(Color(.75, .76, .78), false), ic)
@@ -772,7 +781,7 @@ func _zincir_cephe() -> void:
 		Gorsel.kutu(Vector3(.025, cam_ust - .15, .04), Vector3(dx + k * .02, (cam_ust + .12) / 2, zf + .03), koyu, n)
 		Gorsel.kutu(Vector3(.022, .3, .02), Vector3(dx + k * .09, 1.0, zf + .05), _zm(Color(.85, .86, .88)), n)
 	Gorsel.kutu(Vector3(.62, .16, .04), Vector3(dx, cam_ust - .2, zf + .04), _zm(Color(.12, .55, .28), false), n)
-	_zyazi("GİRİŞ", 30, Color(1, 1, 1), Vector3(dx, cam_ust - .2, zf + .065), n)
+	_zyazi(Dil.t("GİRİŞ"), 30, Color(1, 1, 1), Vector3(dx, cam_ust - .2, zf + .065), n)
 	# vitrin afişleri
 	var a1 := Node3D.new()
 	a1.position = Vector3(x0 + w * .125, 1.15, zf + .03)
@@ -780,13 +789,13 @@ func _zincir_cephe() -> void:
 	n.add_child(a1)
 	Gorsel.kutu(Vector3(.95, .85, .01), Vector3.ZERO, _zm(Color(.80, .10, .09)), a1)
 	_zyazi("%20", 62, Color(1, 1, 1), Vector3(0, .14, .01), a1)
-	_zyazi("İNDİRİM", 44, Color(1, 1, 1), Vector3(0, -.15, .01), a1)
+	_zyazi(Dil.t("İNDİRİM"), 44, Color(1, 1, 1), Vector3(0, -.15, .01), a1)
 	var a2 := Node3D.new()
 	a2.position = Vector3(x0 + w * .875, 1.2, zf + .03)
 	n.add_child(a2)
 	Gorsel.kutu(Vector3(.95, .7, .01), Vector3.ZERO, _zm(Color(.98, .78, .10)), a2)
-	_zyazi("HER ŞEY", 44, Color(.78, .1, .08), Vector3(0, .12, .01), a2)
-	_zyazi("UCUZ!", 54, Color(.78, .1, .08), Vector3(0, -.14, .01), a2)
+	_zyazi(Dil.t("HER ŞEY"), 44, Color(.78, .1, .08), Vector3(0, .12, .01), a2)
+	_zyazi(Dil.t("UCUZ!"), 54, Color(.78, .1, .08), Vector3(0, -.14, .01), a2)
 	# ışıklı tabela: sarı kutu, kırmızı yazı, alt ve üst kırmızı şerit
 	var tb := Node3D.new()
 	tb.position = Vector3(cx, 2.36, zf + .08)
@@ -794,7 +803,7 @@ func _zincir_cephe() -> void:
 	Gorsel.kutu(Vector3(w - .2, .62, .16), Vector3.ZERO, _zm(Color(1.12, .86, .12), false), tb)
 	for sy: float in [-.34, .34]:
 		Gorsel.kutu(Vector3(w - .2, .06, .18), Vector3(0, sy, 0), _zm(Color(.85, .12, .1), false), tb)
-	var ty := _zyazi("UCUZ ZİNCİR", 120, Color(.86, .10, .08), Vector3(.25, 0, .085), tb, Color(.55, .05, .04), 8)
+	var ty := _zyazi(Dil.t("UCUZ ZİNCİR"), 120, Color(.86, .10, .08), Vector3(.25, 0, .085), tb, Color(.55, .05, .04), 8)
 	ty.pixel_size = .0042
 	# solda yuvarlak logo: zincir halkası
 	var lg := Node3D.new()
@@ -826,7 +835,7 @@ func _zincir_cephe() -> void:
 	# görünmez, ama bu şerit ve kaldırımdaki alçak tabela görünür
 	Gorsel.kutu(Vector3(w - .1, .26, .01), Vector3(cx, .78, zf + .02), _zm(Color(.98, .80, .10), false), n)
 	for i in 3:
-		_zyazi("UCUZ ZİNCİR", 46, Color(.80, .10, .08), Vector3(x0 + w * (.18 + i * .32), .78, zf + .03), n)
+		_zyazi(Dil.t("UCUZ ZİNCİR"), 46, Color(.80, .10, .08), Vector3(x0 + w * (.18 + i * .32), .78, zf + .03), n)
 	# kaldırımda alçak direkli tabela
 	var to := Node3D.new()
 	to.position = Vector3(x1 + .55, 0, zf + .45)
@@ -834,9 +843,9 @@ func _zincir_cephe() -> void:
 	Gorsel.kutu(Vector3(.9, .1, .3), Vector3(0, .05, 0), gri, to)
 	Gorsel.kutu(Vector3(.84, .95, .14), Vector3(0, .62, 0), _zm(Color(1.1, .85, .12), false), to)
 	Gorsel.kutu(Vector3(.86, .1, .16), Vector3(0, 1.12, 0), _zm(Color(.85, .12, .1), false), to)
-	_zyazi("UCUZ", 64, Color(.85, .1, .08), Vector3(0, .78, .075), to)
-	_zyazi("ZİNCİR", 50, Color(.85, .1, .08), Vector3(0, .5, .075), to)
-	_zyazi("8-22 AÇIK", 26, Color(.25, .2, .15), Vector3(0, .25, .075), to)
+	_zyazi(Dil.t("UCUZ"), 64, Color(.85, .1, .08), Vector3(0, .78, .075), to)
+	_zyazi(Dil.t("ZİNCİR"), 50, Color(.85, .1, .08), Vector3(0, .5, .075), to)
+	_zyazi(Dil.t("8-22 AÇIK"), 26, Color(.25, .2, .15), Vector3(0, .25, .075), to)
 	_zincir_renk(sokak_mat.albedo_color if sokak_mat else Color.WHITE)
 
 
@@ -899,7 +908,7 @@ func esya_kur() -> void:
 		Gorsel.kutu(Vector3(.05, .05, .14), Vector3(3.9 + sag(), 1.0, .95), Gorsel.duz(Color(.8, .7, .3), .3, .6), sabit_n)
 		var lv := Gorsel.yuzey(Vector2(.42, .14), Vector3(3.905 + sag(), 2.0, 1.3), Gorsel.duz(Color("8c1812"), .5), sabit_n, Vector3(0, -90, 0))
 		var l := Label3D.new()
-		l.text = "DEPO"
+		l.text = Dil.t("DEPO")
 		l.font = Arayuz.font(900)
 		l.font_size = 64
 		l.pixel_size = .0016
@@ -948,11 +957,11 @@ func esya_kur() -> void:
 	rozet_kur()
 	# ek kasa: tezgâhın sol ucunda küçük tezgâh
 	if Durum.var_mi("ekkasa"):
-		_serit_kur(-3.0, "KASA 2")
+		_serit_kur(-3.0, Dil.t("KASA 2"))
 	if market():
 		for i in KASA_SERIT.size():
 			if Durum.var_mi(KASA_SERIT[i][0]):
-				_serit_kur(float(KASA_SERIT[i][1]), "KASA %d" % (i + 3))
+				_serit_kur(float(KASA_SERIT[i][1]), Dil.t("KASA %d") % (i + 3))
 		if Durum.var_mi("kasa_onu"):
 			_kasa_onu()
 	if Durum.var_mi("klima"):
@@ -977,7 +986,7 @@ func esya_kur() -> void:
 		n.position = Vector3(2.75, 2.88, Durum.on_z() + .04)
 		Gorsel.kutu(Vector3(1.35, .40, .04), Vector3.ZERO, Gorsel.duz(Color(.08, .07, .1), .5), n)
 		neon_l = Label3D.new()
-		neon_l.text = "BAKKAL"
+		neon_l.text = Dil.t("BAKKAL")
 		neon_l.font = Arayuz.font(900)
 		neon_l.font_size = 96
 		neon_l.pixel_size = .0024
@@ -1034,7 +1043,7 @@ func rozet_kur() -> void:
 	for c in sabit_n.get_children():
 		if c.has_meta("rozet"):
 			c.queue_free()
-	var t: Texture2D = load("res://tex/ik_rozet.png")
+	var t: Texture2D = load(Dil.doku("ik_rozet"))
 	var z := Durum.on_z() + .02
 	var i := 0
 	for r: Array in Veri.ROZET:
@@ -1558,7 +1567,7 @@ func park_sifirla() -> void:
 const KANON := {"raf": Vector3(-3.5, 0, -2.2), "dolap": Vector3(3.36, 0, -2.25), "ekmek": Vector3(3.43, 0, -4.1), "dondurucu": Vector3(3.55, 0, -.55), "manav": Vector3(-.75, 0, 0)}
 const KANON_YUZ := {"raf": Vector3(1, 0, 0), "dolap": Vector3(-1, 0, 0), "ekmek": Vector3(-1, 0, 0), "dondurucu": Vector3(-1, 0, 0), "manav": Vector3(0, 0, 1)}
 const MARKET_GOR := ["manav", "sol1", "sol2", "sol3", "a1", "a2", "b1", "b2", "sag1", "sag2", "soguk1", "soguk2", "firin", "dondurucu"]
-const MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Kağıt", "b2": "Kırtasiye", "sag1": "Tıraş · Bakım", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
+static var MARKET_AD := {"sol1": "Gıda", "sol2": "Kahvaltılık", "sol3": "Kişisel bakım", "a1": "Atıştırmalık", "a2": "Kahve · Konserve", "b1": "Soslar · Kağıt", "b2": "Kırtasiye", "sag1": "Tıraş · Bakım", "sag2": "Evcil hayvan", "soguk1": "Süt · İçecek", "soguk2": "Şarküteri", "firin": "Fırın", "dondurucu": "Dondurucu", "manav": "Manav"}
 
 
 static func market() -> bool:

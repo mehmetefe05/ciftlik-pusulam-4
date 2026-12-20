@@ -99,7 +99,7 @@ static func dugme(t: String, b: int, c: Color, f: Callable, ik: String = "") -> 
 	var ds := stil(Color("9b8f84"), 24, Color("b3a89d"), 3, 26)
 	d.add_theme_stylebox_override("disabled", ds)
 	if ik != "":
-		d.icon = load("res://tex/ik_%s.png" % ik)
+		d.icon = load(Dil.doku("ik_" + ik))
 		d.expand_icon = false
 		d.add_theme_constant_override("icon_max_width", int(b * 1.35))
 		d.add_theme_constant_override("h_separation", 14)
@@ -121,7 +121,7 @@ func kur(mn: Node) -> void:
 	_defter()
 	_elle()
 	el = TextureRect.new()
-	el.texture = load("res://tex/ik_el.png")
+	el.texture = load(Dil.doku("ik_el"))
 	el.size = Vector2(118, 118)
 	el.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	el.visible = false
@@ -156,7 +156,7 @@ func _hap(ik: String, c: Color) -> Array:
 	p.add_child(h)
 	if ik != "":
 		var t := TextureRect.new()
-		t.texture = load("res://tex/ik_%s.png" % ik)
+		t.texture = load(Dil.doku("ik_" + ik))
 		t.modulate = c
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -245,7 +245,7 @@ func _gezinme() -> void:
 	kok.add_child(v)
 	_gez_g = v
 	kok.resized.connect(_gez_boyut)
-	for x: Array in [["kasa", "Kasa", "kasa"], ["raf", "Raflar", "raf"], ["dolap", "Dolap", "dolap"], ["raf2", "Raflar 2", "raf"], ["dolap2", "Dolap 2", "dolap"], ["manav", "Manav", "urun"], ["dondurucu", "Dondurucu", "dolap"], ["reyonlar", "Reyonlar", "raf"], ["tablet", "Tablet", "tablet"]]:
+	for x: Array in [["kasa", Dil.t("Kasa"), "kasa"], ["raf", Dil.t("Raflar"), "raf"], ["dolap", Dil.t("Dolap"), "dolap"], ["raf2", Dil.t("Raflar 2"), "raf"], ["dolap2", Dil.t("Dolap 2"), "dolap"], ["manav", Dil.t("Manav"), "urun"], ["dondurucu", Dil.t("Dondurucu"), "dolap"], ["reyonlar", Dil.t("Reyonlar"), "raf"], ["tablet", Dil.t("Tablet"), "tablet"]]:
 		var b := dugme(x[1], 23, Color("6b4a34"), func() -> void: _gez_bas(x[0]), x[2])
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -293,7 +293,7 @@ func _gezinme() -> void:
 	_bildir_v.add_theme_constant_override("separation", 8)
 	_bildir_v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kok.add_child(_bildir_v)
-	atla_b = dugme("Günü atla", 28, Color("3c4a5c"), func() -> void: main.gunu_atla())
+	atla_b = dugme(Dil.t("Günü atla"), 28, Color("3c4a5c"), func() -> void: main.gunu_atla())
 	atla_b.name = "gunu_atla"
 	atla_b.custom_minimum_size = Vector2(240, 104)
 	atla_b.visible = false
@@ -327,7 +327,7 @@ func reyon_ac() -> void:
 		reyon_p.queue_free()
 	reyon_p = _karart(.45)
 	var v := _orta(reyon_p, 900)
-	v.add_child(yazi("Reyonlar", 40, KIRMIZI, 900))
+	v.add_child(yazi(Dil.t("Reyonlar"), 40, KIRMIZI, 900))
 	var g := GridContainer.new()
 	g.columns = 3
 	g.add_theme_constant_override("h_separation", 14)
@@ -344,7 +344,7 @@ func reyon_ac() -> void:
 		b.name = "reyon_" + r
 		b.custom_minimum_size = Vector2(280, 96)
 		g.add_child(b)
-	var k := dugme("Kapat", 28, Color("9b8f84"), func() -> void:
+	var k := dugme(Dil.t("Kapat"), 28, Color("9b8f84"), func() -> void:
 		reyon_p.queue_free()
 		reyon_p = null)
 	k.custom_minimum_size.y = 76
@@ -357,15 +357,15 @@ func gezinme_yenile() -> void:
 		gez[k].visible = not mk
 	gez["reyonlar"].visible = mk
 	if mk:
-		kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
+		kasiyer_b.text = Dil.t("Kasayı devral") if Durum.kasiyer_acik else Dil.t("Kasayı %s'e bırak") % (Dil.t("Sinan") if Durum.var_mi("ekkasa") else Dil.t("Elif"))
 		_gez_boyut()
 		return
 	gez["raf2"].visible = Durum.var_mi("genislet")
 	gez["dolap2"].visible = Durum.var_mi("genislet")
 	gez["manav"].visible = Durum.var_mi("manav")
 	gez["dondurucu"].visible = Durum.var_mi("dondurucu")
-	(gez["dolap"] as Button).text = "Dolap" if Durum.var_mi("dolap1") else "Ekmek"
-	kasiyer_b.text = "Kasayı devral" if Durum.kasiyer_acik else "Kasayı %s'e bırak" % ("Sinan" if Durum.var_mi("ekkasa") else "Elif")
+	(gez["dolap"] as Button).text = Dil.t("Dolap") if Durum.var_mi("dolap1") else Dil.t("Ekmek")
+	kasiyer_b.text = Dil.t("Kasayı devral") if Durum.kasiyer_acik else Dil.t("Kasayı %s'e bırak") % (Dil.t("Sinan") if Durum.var_mi("ekkasa") else Dil.t("Elif"))
 	_gez_boyut()
 
 
@@ -414,7 +414,7 @@ func gorev_yaz() -> void:
 		return
 	var g: Dictionary = Veri.GOREV[Durum.gorev]
 	var bit := Durum.gorev_bitti(g["id"])
-	var t := ("Görev tamam! Ödül tablette: %s" % Veri.tl(g["odul"])) if bit else "Görev: " + str(g["ad"])
+	var t := (Dil.t("Görev tamam! Ödül tablette: %s") % Veri.tl(g["odul"])) if bit else Dil.t("Görev: ") + str(g["ad"])
 	if gorev_l.text != t:
 		gorev_l.text = t
 		gorev_l.add_theme_color_override("font_color", YESIL if bit else KOYU)
@@ -484,14 +484,14 @@ func _nakit() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	nakit.add_child(v)
-	n_l["t"] = _satir(v, "Toplam", 34)
-	n_l["v"] = _satir(v, "Verilen", 34)
+	n_l["t"] = _satir(v, Dil.t("Toplam"), 34)
+	n_l["v"] = _satir(v, Dil.t("Verilen"), 34)
 	v.add_child(HSeparator.new())
-	v.add_child(yazi("Para üstü", 28, GRI.darkened(.25), 700))
+	v.add_child(yazi(Dil.t("Para üstü"), 28, GRI.darkened(.25), 700))
 	n_l["u"] = yazi("", 60, KIRMIZI, 900)
 	v.add_child(n_l["u"])
-	n_l["k"] = _satir(v, "Tablada", 36)
-	ver_b = dugme("Ver", 42, YESIL, func() -> void: main.kasa.ustu_ver())
+	n_l["k"] = _satir(v, Dil.t("Tablada"), 36)
+	ver_b = dugme(Dil.t("Ver"), 42, YESIL, func() -> void: main.kasa.ustu_ver())
 	ver_b.custom_minimum_size.y = 96
 	v.add_child(ver_b)
 
@@ -499,7 +499,7 @@ func _nakit() -> void:
 func nakit_ac(t: int, v: int, u: int) -> void:
 	n_l["t"].text = Veri.tl(t)
 	n_l["v"].text = Veri.tl(v)
-	n_l["u"].text = Veri.tl(u) if Durum.var_mi("ustu") else "Sen hesapla"
+	n_l["u"].text = Veri.tl(u) if Durum.var_mi("ustu") else Dil.t("Sen hesapla")
 	n_l["u"].add_theme_font_size_override("font_size", 60 if Durum.var_mi("ustu") else 40)
 	nakit.visible = true
 	nakit_yaz(0, u)
@@ -517,16 +517,16 @@ func _defter() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	defterp.add_child(v)
-	v.add_child(yazi("Veresiye", 38, KIRMIZI, 900))
+	v.add_child(yazi(Dil.t("Veresiye"), 38, KIRMIZI, 900))
 	defter_l = yazi("", 28, KOYU, 700)
 	defter_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	defter_l.custom_minimum_size.x = 380
 	v.add_child(defter_l)
-	var a := dugme("Deftere yaz", 36, YESIL, func() -> void: main.kasa.defter_cevap(true))
+	var a := dugme(Dil.t("Deftere yaz"), 36, YESIL, func() -> void: main.kasa.defter_cevap(true))
 	a.name = "defter_evet"
 	a.custom_minimum_size.y = 92
 	v.add_child(a)
-	var b := dugme("Peşin olsun", 32, Color("6b4a34"), func() -> void: main.kasa.defter_cevap(false))
+	var b := dugme(Dil.t("Peşin olsun"), 32, Color("6b4a34"), func() -> void: main.kasa.defter_cevap(false))
 	b.name = "defter_hayir"
 	b.custom_minimum_size.y = 80
 	v.add_child(b)
@@ -544,7 +544,7 @@ func _elle() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	ellep.add_child(v)
-	elle_b = yazi("Barkod okumuyor!", 30, KIRMIZI, 900)
+	elle_b = yazi(Dil.t("Barkod okumuyor!"), 30, KIRMIZI, 900)
 	v.add_child(elle_b)
 	elle_u = yazi("", 24, KOYU, 700)
 	elle_u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -563,11 +563,11 @@ func _elle() -> void:
 	v.add_child(g)
 	for t: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"]:
 		var ad: String = {",": "virgul", "⌫": "sil"}.get(t, t)
-		var b := dugme(t, 36, Color("6b4a34") if t in [",", "⌫"] else Color("3c4a5c"), func() -> void: _elle_tus(t))
+		var b := dugme(Dil.kesir_isareti() if t == "," else t, 36, Color("6b4a34") if t in [",", "⌫"] else Color("3c4a5c"), func() -> void: _elle_tus(t))
 		b.name = "elle_" + ad
 		b.custom_minimum_size = Vector2(110, 74)
 		g.add_child(b)
-	var gb := dugme("Gir", 36, YESIL, func() -> void: _elle_gir())
+	var gb := dugme(Dil.t("Gir"), 36, YESIL, func() -> void: _elle_gir())
 	gb.name = "elle_gir"
 	gb.custom_minimum_size.y = 80
 	v.add_child(gb)
@@ -577,15 +577,15 @@ var elle_b: Label
 
 
 func elle_ac(u: String, f: int, okuyucusuz: bool = false) -> void:
-	elle_b.text = "Fiyatı kasaya yaz" if okuyucusuz else "Barkod okumuyor!"
-	elle_u.text = "%s\nEtiket: %s" % [Veri.URUN[u]["ad"], Veri.tl(f)]
+	elle_b.text = Dil.t("Fiyatı kasaya yaz") if okuyucusuz else Dil.t("Barkod okumuyor!")
+	elle_u.text = Dil.t("%s\nEtiket: %s") % [Veri.URUN[u]["ad"], Veri.tl(f)]
 	elle_temizle()
 	ellep.visible = true
 
 
 func elle_temizle() -> void:
 	elle_s = ""
-	elle_g.text = "0 TL"
+	elle_g.text = Dil.isaretli("0")
 
 
 func elle_kapat() -> void:
@@ -597,21 +597,17 @@ func _elle_tus(t: String) -> void:
 	if t == "⌫":
 		elle_s = elle_s.left(-1)
 	elif t == ",":
-		if not "," in elle_s:
-			elle_s += "," if elle_s != "" else "0,"
-	elif elle_s.length() < 7 and not ("," in elle_s and elle_s.get_slice(",", 1).length() >= 2):
+		var ks := Dil.kesir_isareti()
+		if not ks in elle_s and int(Dil.p()["ondalik"]) > 0:
+			elle_s += ks if elle_s != "" else "0" + ks
+	elif elle_s.length() < 7 and not (Dil.kesir_isareti() in elle_s and elle_s.get_slice(Dil.kesir_isareti(), 1).length() >= 2):
 		elle_s += t
-	elle_g.text = (elle_s if elle_s != "" else "0") + " TL"
+	elle_g.text = Dil.isaretli(elle_s if elle_s != "" else "0")
 
 
 ## "23,9" -> 2390 kuruş
 static func elle_kurus(t: String) -> int:
-	if t == "":
-		return 0
-	var a := t.get_slice(",", 0)
-	var b := t.get_slice(",", 1) if "," in t else ""
-	b = (b + "00").left(2)
-	return int(a) * 100 + int(b)
+	return Dil.elle(t)
 
 
 func _elle_gir() -> void:
@@ -622,7 +618,7 @@ func _elle_gir() -> void:
 
 func defter_sor(m: Musteri, t: int) -> void:
 	var eski := int(Durum.defter.get(m.ad, {"borc": 0})["borc"])
-	defter_l.text = "%s %s tutarı deftere yazdırmak istiyor.%s" % [m.ad, Veri.tl(t), " Zaten %s borcu var." % Veri.tl(eski) if eski > 0 else ""]
+	defter_l.text = Dil.t("%s %s tutarı deftere yazdırmak istiyor.%s") % [m.ad, Veri.tl(t), Dil.t(" Zaten %s borcu var.") % Veri.tl(eski) if eski > 0 else ""]
 	defterp.visible = true
 
 
@@ -644,9 +640,9 @@ func bilgi(gun: int, h: float, para: int, ciro: int, hedef: int, acik: bool) -> 
 	if anahtar == _bilgi_son:
 		return
 	_bilgi_son = anahtar
-	l_gun.text = "Gün %d   %02d:%02d" % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else "Gün %d   %s" % [gun, "Akşam" if Durum.gece else "Hazırlık"]
+	l_gun.text = Dil.t("Gün %d   %02d:%02d") % [gun, int(h), int(fmod(h, 1.0) * 60)] if acik else Dil.t("Gün %d   %s") % [gun, Dil.t("Akşam") if Durum.gece else Dil.t("Hazırlık")]
 	l_para.text = Veri.tl(para)
-	l_hedef.text = "%s / %s" % [Veri.tl(ciro - ciro % 100).trim_suffix(" TL"), Veri.tl(hedef)]
+	l_hedef.text = Dil.t("%s / %s") % [Dil.sayi(ciro - ciro % 100), Veri.tl(hedef)]
 	b_hedef.max_value = hedef
 	b_hedef.value = ciro
 
@@ -844,19 +840,19 @@ func gun_sonu(s: Dictionary) -> void:
 	son = _karart(.55)
 	kok.visible = false
 	var v := _orta(son, 880)
-	var b := yazi("%d. gün bitti" % s["gun"], 52, KIRMIZI, 900)
+	var b := yazi(Dil.t("%d. gün bitti") % s["gun"], 52, KIRMIZI, 900)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 26)
 	v.add_child(h)
-	var ad := ["Satış hedefi", "Kaçan müşteri yok", "Hatasız kasa, dolu raf"]
+	var ad := [Dil.t("Satış hedefi"), Dil.t("Kaçan müşteri yok"), Dil.t("Hatasız kasa, dolu raf")]
 	for i in 3:
 		var y := VBoxContainer.new()
 		y.custom_minimum_size.x = 235
 		var t := TextureRect.new()
-		t.texture = load("res://tex/ik_yildiz.png")
+		t.texture = load(Dil.doku("ik_yildiz"))
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		t.custom_minimum_size = Vector2(112, 112)
@@ -871,20 +867,20 @@ func gun_sonu(s: Dictionary) -> void:
 		var tw := create_tween()
 		tw.tween_interval(.25 + i * .28)
 		tw.tween_property(t, "scale", Vector2.ONE, .3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	for x: Array in [["Satış (%d müşteri)" % s["musteri"], s["ciro"], YESIL], ["Satılan malın alışı", -s["maliyet"], KOYU], ["Kira ve elektrik", -s["kira"], KOYU], ["Personel maaşı", -s["maas"], KOYU], ["Bayat ekmek ve kayıp", -s["zarar"], KOYU]]:
-		if x[1] != 0 or x[0].begins_with("Satış"):
+	for x: Array in [[Dil.t("Satış (%d müşteri)") % s["musteri"], s["ciro"], YESIL], [Dil.t("Satılan malın alışı"), -s["maliyet"], KOYU], [Dil.t("Kira ve elektrik"), -s["kira"], KOYU], [Dil.t("Personel maaşı"), -s["maas"], KOYU], [Dil.t("Bayat ekmek ve kayıp"), -s["zarar"], KOYU]]:
+		if x[1] != 0 or x[0].begins_with(Dil.t("Satış")):
 			_satir(v, x[0], 34, x[2]).text = Veri.tl(x[1])
 	v.add_child(HSeparator.new())
 	var kar: int = s["kar"]
-	_satir(v, "Günün kârı", 44, YESIL if kar >= 0 else KIRMIZI, 900).text = Veri.tl(kar)
+	_satir(v, Dil.t("Günün kârı"), 44, YESIL if kar >= 0 else KIRMIZI, 900).text = Veri.tl(kar)
 	for o: String in s.get("olay", []):
 		var ol := yazi(o, 25, Color("8c1812"), 700)
 		ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(ol)
-	var n := yazi("Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin." % [Veri.tl(Durum.para), ", defterde %s alacak" % Veri.tl(Durum.borc_toplam()) if Durum.borc_toplam() > 0 else ""], 24, GRI.darkened(.2), 600)
+	var n := yazi(Dil.t("Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin.") % [Veri.tl(Durum.para), Dil.t(", defterde %s alacak") % Veri.tl(Durum.borc_toplam()) if Durum.borc_toplam() > 0 else ""], 24, GRI.darkened(.2), 600)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(n)
-	var d := dugme("Raflara bak, sipariş ver", 40, YESIL, func() -> void:
+	var d := dugme(Dil.t("Raflara bak, sipariş ver"), 40, YESIL, func() -> void:
 		son.queue_free()
 		son = null
 		kok.visible = true
@@ -907,11 +903,11 @@ func menu_ac() -> void:
 	v.custom_minimum_size.x = 720
 	menu.add_child(v)
 	var t := TextureRect.new()
-	t.texture = load("res://tex/tabela.png")
+	t.texture = load(Dil.doku("tabela"))
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.custom_minimum_size = Vector2(720, 180)
 	v.add_child(t)
-	var o := dugme("Devam et: %d. gün" % Durum.gun if Durum.kayit_var else "Oyna", 46, YESIL, func() -> void:
+	var o := dugme(Dil.t("Devam et: %d. gün") % Durum.gun if Durum.kayit_var else Dil.t("Oyna"), 46, YESIL, func() -> void:
 		menu.queue_free()
 		menu = null
 		kok.visible = true
@@ -920,23 +916,49 @@ func menu_ac() -> void:
 	o.custom_minimum_size.y = 118
 	v.add_child(o)
 	if Durum.kayit_var:
-		var y := dugme("Yeni oyun", 32, Color("6b4a34"), func() -> void: _yeni_sor())
+		var y := dugme(Dil.t("Yeni oyun"), 32, Color("6b4a34"), func() -> void: _yeni_sor())
 		y.custom_minimum_size.y = 84
 		v.add_child(y)
+	var dl := dugme(Dil.t("Dil: %s") % Dil.AD[Dil.kod], 30, Color("3c4a5c"), func() -> void: dil_sec_ac())
+	dl.name = "dil_dugme"
+	dl.custom_minimum_size.y = 76
+	v.add_child(dl)
+
+
+## Dil ve para birimi seçimi; seçince ekran baştan kurulur
+func dil_sec_ac() -> void:
+	var p := _karart(.5)
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	p.name = "dil_panel"
+	var v := _orta(p, 640)
+	var b := yazi(Dil.t("Dil ve para birimi"), 40, KIRMIZI, 900)
+	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(b)
+	for k: String in Dil.DILLER:
+		var d := dugme("%s  ·  %s" % [Dil.AD[k], Dil.ULKE[k]], 32, YESIL if k == Dil.kod else Color("6b4a34"), func() -> void:
+			get_tree().paused = false
+			Durum.kaydet()
+			Dil.degistir(k)
+			get_tree().reload_current_scene())
+		d.name = "dil_" + k
+		d.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		v.add_child(d)
+	var vz := dugme(Dil.t("Vazgeç"), 30, Color("3c4a5c"), func() -> void: p.queue_free())
+	v.add_child(vz)
 
 
 func _yeni_sor() -> void:
 	ayar_p = _karart(.5)
 	var v := _orta(ayar_p, 760)
-	var l := yazi("Kayıtlı dükkânın silinecek. Baştan başlansın mı?", 34, KOYU, 700)
+	var l := yazi(Dil.t("Kayıtlı dükkânın silinecek. Baştan başlansın mı?"), 34, KOYU, 700)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(l)
-	v.add_child(dugme("Baştan başla", 34, KIRMIZI, func() -> void:
+	v.add_child(dugme(Dil.t("Baştan başla"), 34, KIRMIZI, func() -> void:
 		Durum.sifirla()
 		Durum.kaydet()
 		get_tree().reload_current_scene()))
-	v.add_child(dugme("Vazgeç", 34, Color("6b4a34"), func() -> void:
+	v.add_child(dugme(Dil.t("Vazgeç"), 34, Color("6b4a34"), func() -> void:
 		ayar_p.queue_free()
 		ayar_p = null))
 
@@ -948,30 +970,33 @@ func ayar_ac() -> void:
 	ayar_p = _karart(.5)
 	ayar_p.process_mode = Node.PROCESS_MODE_ALWAYS
 	var v := _orta(ayar_p, 620)
-	var b := yazi("Mola", 48, KIRMIZI, 900)
+	var b := yazi(Dil.t("Mola"), 48, KIRMIZI, 900)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
 	# düğme yazıları lambda içinden düğmeyi adından bulup günceller
-	var mz := dugme("Müzik: %s" % ("açık" if Durum.muzik else "kapalı"), 34, Color("6b4a34"), func() -> void:
+	var mz := dugme(Dil.t("Müzik: %s") % (Dil.t("açık") if Durum.muzik else Dil.t("kapalı")), 34, Color("6b4a34"), func() -> void:
 		Durum.muzik = not Durum.muzik
 		(ayar_p.find_child("ayar_muzik", true, false) as Button).text = "Müzik: %s" % ("açık" if Durum.muzik else "kapalı")
 		Ses.ayar())
 	mz.name = "ayar_muzik"
 	v.add_child(mz)
-	var se := dugme("Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı"), 34, Color("6b4a34"), func() -> void:
+	var se := dugme(Dil.t("Ses efektleri: %s") % (Dil.t("açık") if Durum.efekt else Dil.t("kapalı")), 34, Color("6b4a34"), func() -> void:
 		Durum.efekt = not Durum.efekt
 		(ayar_p.find_child("ayar_efekt", true, false) as Button).text = "Ses efektleri: %s" % ("açık" if Durum.efekt else "kapalı")
 		Ses.ayar())
 	se.name = "ayar_efekt"
 	v.add_child(se)
-	var gad := ["Pil dostu", "Dengeli", "Akıcı (60 FPS)"]
-	var gr := dugme("Grafik: %s" % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
+	var gad := [Dil.t("Pil dostu"), Dil.t("Dengeli"), Dil.t("Akıcı (60 FPS)")]
+	var gr := dugme(Dil.t("Grafik: %s") % gad[Durum.grafik], 34, Color("6b4a34"), func() -> void:
 		Durum.grafik = (Durum.grafik + 1) % 3
-		(ayar_p.find_child("ayar_grafik", true, false) as Button).text = "Grafik: %s" % gad[Durum.grafik]
+		(ayar_p.find_child("ayar_grafik", true, false) as Button).text = Dil.t("Grafik: %s") % gad[Durum.grafik]
 		main.grafik())
 	gr.name = "ayar_grafik"
 	v.add_child(gr)
-	var am := dugme("Ana menüye dön", 30, Color("6b4a34"), func() -> void:
+	var dl := dugme(Dil.t("Dil: %s") % Dil.AD[Dil.kod], 30, Color("3c4a5c"), func() -> void: dil_sec_ac())
+	dl.name = "dil_dugme"
+	v.add_child(dl)
+	var am := dugme(Dil.t("Ana menüye dön"), 30, Color("6b4a34"), func() -> void:
 		get_tree().paused = false
 		Durum.kaydet()
 		get_tree().reload_current_scene())
@@ -979,7 +1004,7 @@ func ayar_ac() -> void:
 	v.add_child(am)
 	if Durum.mekan != "market":
 		# deneme kısayolu: hikâyeyi bitirip Halil Market'e geçer
-		var tm := dugme("Test: Halil Market'e geç", 28, Color("3c4a5c"), func() -> void:
+		var tm := dugme(Dil.t("Test: Halil Market'e geç"), 28, Color("3c4a5c"), func() -> void:
 			get_tree().paused = false
 			ayar_p.queue_free()
 			ayar_p = null
@@ -990,7 +1015,7 @@ func ayar_ac() -> void:
 			main.markete_tasin())
 		tm.name = "test_market"
 		v.add_child(tm)
-	var d := dugme("Devam et", 40, YESIL, func() -> void:
+	var d := dugme(Dil.t("Devam et"), 40, YESIL, func() -> void:
 		get_tree().paused = false
 		Durum.kaydet()
 		ayar_p.queue_free()
@@ -1013,7 +1038,7 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: b
 	h.add_theme_constant_override("separation", 46)
 	k.add_child(h)
 	var f := TextureRect.new()
-	f.texture = load("res://tex/foto_dede.png")
+	f.texture = load(Dil.doku("foto_dede"))
 	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	f.custom_minimum_size = Vector2(420, 525)
@@ -1060,13 +1085,13 @@ func hikaye(sayfalar: Array, bitince: Callable, secenekler: Array = [], resim: b
 		var kim: String = str(sayfalar[no[0]][2]) if (sayfalar[no[0]] as Array).size() > 2 else ("dede" if resim else "")
 		f.visible = kim != ""
 		if kim != "":
-			f.texture = load("res://tex/foto_dede.png" if kim == "dede" else "res://tex/portre/%s.png" % kim)
+			f.texture = load(Dil.doku("foto_dede") if kim == "dede" else Dil.doku("portre/" + kim))
 		l.visible_ratio = 0.0
 		l.create_tween().tween_property(l, "visible_ratio", 1.0, 1.4)
 		var sonda: bool = no[0] == sayfalar.size() - 1 and not secenekler.is_empty()
 		sec.visible = sonda
 		(dh[0] as Button).visible = not sonda
-	var d := dugme("Devam", 38, YESIL, func() -> void:
+	var d := dugme(Dil.t("Devam"), 38, YESIL, func() -> void:
 		no[0] += 1
 		if no[0] >= sayfalar.size():
 			son.queue_free()

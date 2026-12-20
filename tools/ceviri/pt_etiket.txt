@@ -1,0 +1,86 @@
+makarna|Espiguinha|MACARRÃO|Parafuso · 500 g
+pirinc|Campo Belo|ARROZ|Agulhinha · 1 kg
+cay|Morro Alto|CHÁ|Mate tostado · 250 g
+seker|Neve Pura|AÇÚCAR|Em cubos · 1 kg
+salca|Sítio do Sol|EXTRATO|De tomate · 340 g
+biskuvi|Crocantinho|BISCOITO|Maisena · 400 g
+cips|Crec Crec|BATATA CHIPS|Clássica com sal
+cikolata|Vila Cacau|CHOCOLATE|Com castanha · 80 g
+cekirdek|Tec Tec|GIRASSOL|Sementes torradas · 180 g
+gofret|Camadinha|WAFER|Chocolate
+deterjan|Brilhante|LAVA-ROUPAS|Líquido · 3 L
+sabun|Ramo de Oliva|SABONETE|Pacote com 4
+sut|Pasto Verde|LEITE|Integral · 1 L
+ayran|Fazendinha|IOGURTE|Para beber · 300 ml
+gazoz|Psiu|GUARANÁ|Tradicional
+su|Fonte da Serra|ÁGUA MINERAL|Sem gás · 5 L
+yogurt|Pasto Verde|IOGURTE|Natural integral · 1 kg
+yumurta|Galinheiro da Vó|OVOS|Caixa com 10
+mercimek|Campo Belo|LENTILHA|Vermelha · 1 kg
+un|Espiguinha|FARINHA|De trigo · 2 kg
+yag|Campo Amarelo|ÓLEO DE SOJA|Refinado · 2 L
+bal|Colmeia|MEL|Silvestre · 450 g
+recel|Dona Rosa|GELEIA|Morango · 380 g
+zeytin|Ramo de Oliva|AZEITONA|Preta · 800 g
+sampuan|Margarida|XAMPU|500 ml
+bulasik|Brilhante|DETERGENTE|Limão · 750 ml
+kolonya|Brisa da Manhã|COLÔNIA|Alfazema · 400 ml
+dismacunu|Pérola|CREME DENTAL|Menta
+pecete|Algodãozinho|GUARDANAPO|150 folhas
+tuvalet|Algodãozinho|PAPEL HIGIÊNICO|Pacote com 8
+peynir|Pasto Verde|QUEIJO MINAS|Frescal · 500 g
+tereyagi|Pasto Verde|MANTEIGA|Com sal · 250 g
+meyvesuyu|Meu Pomar|SUCO|Laranja · 1 L
+kola|Psiu|COLA|Refrigerante · 1 L
+sucuk|Mestre da Serra|LINGUIÇA|Calabresa · 400 g
+dondurma|Neve Pura|SORVETE|Flocos · 1 L
+kiyma|Mestre da Serra|CARNE MOÍDA|Patinho · 500 g
+tavuk|Granjinha|COXA DE FRANGO|Congelada · 1 kg
+kofte|Mestre da Serra|ALMÔNDEGA|Caseira · 400 g
+balik|Mar Azul|FILÉ DE PEIXE|Tilápia · 500 g
+kahve|Xicrinha|CAFÉ|Torra média · 250 g
+hazirkahve|Xicrinha|CAFÉ SOLÚVEL|Granulado · 200 g
+ton|Mar Azul|ATUM|Em azeite · 160 g
+misir|Sítio do Sol|MILHO|Em conserva · 200 g
+ketcap|Sítio do Sol|KETCHUP|Tradicional · 400 g
+sakiz|Bolinha|CHICLETE|Hortelã
+pil|Relâmpago|PILHA|AA · 4 unidades
+defter|Minha Escola|CADERNO|Quadriculado · 80 folhas
+mendil|Algodãozinho|LENÇOS|Umedecidos · bebê · 72 un.
+bebekbezi|Pequetito|FRALDA|G · 40 unidades
+yumusatici|Brilhante|AMACIANTE|Lavanda · 2 L
+kasar|Pasto Verde|MUÇARELA|Peça · 400 g
+salam|Mestre da Serra|SALAME|Fatiado · 200 g
+sosis|Mestre da Serra|SALSICHA|Frango · 500 g
+meyveyogurt|Pasto Verde|IOGURTE|Morango · 4 unidades
+bulgur|Campo Belo|TRIGO|Para quibe · 1 kg
+nohut|Campo Belo|GRÃO-DE-BICO|Selecionado · 1 kg
+fasulye|Campo Belo|FEIJÃO|Carioca · 1 kg
+tuz|Neve Pura|SAL|Refinado iodado · 1 kg
+pulbiber|Sítio do Sol|PIMENTA|Calabresa · 90 g
+sirke|Casa do Vinhedo|VINAGRE|De vinho · 750 ml
+zeytinyagi|Ramo de Oliva|AZEITE|Extravirgem · 500 ml
+kraker|Crocantinho|CREAM CRACKER|Água e sal · 200 g
+kek|Crocantinho|BOLINHO|Chocolate · 6 unidades
+lokum|Doce Vovó|PAÇOCA|Tradicional · 350 g
+helva|Doce Vovó|PÉ DE MOLEQUE|Tradicional · 500 g
+findik|Tec Tec|CASTANHA|De caju torrada · 150 g
+kakao|Vila Cacau|CACAU|Em pó · 100 g
+corba|Dona Rosa|SOPA|Instantânea · lentilha
+noodle|Espiguinha|LÁMEN|Galinha · 75 g
+camasirsuyu|Brilhante|ÁGUA SANITÁRIA|Ultra · 2 L
+temizleyici|Brilhante|MULTIUSO|Limão · 500 ml
+disfircasi|Pérola|ESCOVA DENTAL|Cerdas médias
+trasbicagi|Afiado|BARBEADOR|3 lâminas · 4 unidades
+deodorant|Brisa da Manhã|DESODORANTE|Aerossol · 150 ml
+coptorbasi|Algodãozinho|SACO DE LIXO|100 L · 20 unidades
+ampul|Relâmpago|LÂMPADA LED|9 W · Luz do dia
+kalem|Minha Escola|LÁPIS|Preto · 12 unidades
+mama|Miau Miau|RAÇÃO|Gatos · peixe · 500 g
+kefir|Fazendinha|KEFIR|Natural · 1 L
+puding|Pasto Verde|PUDIM|Chocolate · 4 unidades
+limonata|Meu Pomar|LIMONADA|Suíça · 1 L
+soda|Fonte da Serra|ÁGUA COM GÁS|200 ml
+labne|Pasto Verde|REQUEIJÃO|Cremoso · 200 g
+kakaolusut|Pasto Verde|ACHOCOLATADO|200 ml
+gazete|Correio|DO BAIRRO|Jornal diário · R$ 3,00

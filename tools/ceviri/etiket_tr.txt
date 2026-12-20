@@ -1,0 +1,86 @@
+makarna|Başakçık|MAKARNA|Burgu · 500 g
+pirinc|Ovabaşı|PİRİNÇ|Baldo · 1 kg
+cay|Tepedem|ÇAY|Siyah çay · 500 g
+seker|Karbeyaz|KÜP ŞEKER|1 kg
+salca|Güneşli Bağ|SALÇA|Domates · 830 g
+biskuvi|Çıtır Pıtır|BİSKÜVİ|Petibör · 400 g
+cips|Hışır|CİPS|Klasik tuzlu
+cikolata|Kakaolu Köy|ÇİKOLATA|Fındıklı · 80 g
+cekirdek|Çıt Çıt|ÇEKİRDEK|Kavrulmuş · 180 g
+gofret|Kat Kat|GOFRET|Çikolatalı
+deterjan|Pırıltı|DETERJAN|Çamaşır · 3 L
+sabun|Zeytin Dalı|SABUN|4'lü paket
+sut|Yeşil Mera|SÜT|Günlük · 1 L
+ayran|Yayık|AYRAN|300 ml
+gazoz|Fıs|GAZOZ|Sade
+su|Dağpınar|SU|5 L
+yogurt|Yeşil Mera|YOĞURT|Tam yağlı · 1 kg
+yumurta|Köy Kümesi|YUMURTA|10'lu
+mercimek|Ovabaşı|MERCİMEK|Kırmızı · 1 kg
+un|Başakçık|UN|Buğday · 2 kg
+yag|Sarı Tarla|AYÇİÇEK YAĞI|2 L
+bal|Kovan|BAL|Çiçek · 450 g
+recel|Halime Hanım|REÇEL|Çilek · 380 g
+zeytin|Zeytin Dalı|ZEYTİN|Siyah · 800 g
+sampuan|Papatya|ŞAMPUAN|500 ml
+bulasik|Pırıltı|BULAŞIK|Limonlu · 750 ml
+kolonya|Seher Yeli|KOLONYA|Limon · 400 ml
+dismacunu|İnci|DİŞ MACUNU|Nane
+pecete|Pamukçuk|PEÇETE|150 yaprak
+tuvalet|Pamukçuk|TUVALET KAĞIDI|8'li paket
+peynir|Yeşil Mera|PEYNİR|Beyaz · 500 g
+tereyagi|Yeşil Mera|TEREYAĞI|250 g
+meyvesuyu|Bahçem|MEYVE SUYU|Portakal · 1 L
+kola|Fıs|KOLA|1 L
+sucuk|Yayla Usta|SUCUK|Kangal · 400 g
+dondurma|Karbeyaz|DONDURMA|Kaymaklı · 1 L
+kiyma|Yayla Usta|KIYMA|Dana · 500 g
+tavuk|Kümes|TAVUK BUT|Dondurulmuş · 1 kg
+kofte|Yayla Usta|KÖFTE|İnegöl · 400 g
+balik|Karadeniz|BALIK|Fileto · 500 g
+kahve|Fincan|TÜRK KAHVESİ|Orta kavrulmuş · 100 g
+hazirkahve|Fincan|HAZIR KAHVE|Granül · 200 g
+ton|Karadeniz|TON BALIĞI|Zeytinyağlı · 160 g
+misir|Güneşli Bağ|MISIR|Konserve · 220 g
+ketcap|Güneşli Bağ|KETÇAP|Acısız · 600 g
+sakiz|Pıt Pıt|SAKIZ|Naneli
+pil|Şimşek|PİL|AA · 4'lü
+defter|Okulum|DEFTER|Kareli · 80 yaprak
+mendil|Pamukçuk|ISLAK MENDİL|Bebek · 72'li
+bebekbezi|Minik|BEBEK BEZİ|Maxi · 40'lı
+yumusatici|Pırıltı|YUMUŞATICI|Lavanta · 2 L
+kasar|Yeşil Mera|KAŞAR|Taze · 400 g
+salam|Yayla Usta|SALAM|Dilimli · 200 g
+sosis|Yayla Usta|SOSİS|Piliç · 500 g
+meyveyogurt|Yeşil Mera|MEYVELİ YOĞURT|Çilek · 4'lü
+bulgur|Ovabaşı|BULGUR|Pilavlık · 1 kg
+nohut|Ovabaşı|NOHUT|Koçbaşı · 1 kg
+fasulye|Ovabaşı|KURU FASULYE|Dermason · 1 kg
+tuz|Karbeyaz|SOFRA TUZU|İyotlu · 750 g
+pulbiber|Güneşli Bağ|PUL BİBER|90 g
+sirke|Bağ Evi|SİRKE|Üzüm · 1 L
+zeytinyagi|Zeytin Dalı|ZEYTİNYAĞI|Sızma · 1 L
+kraker|Çıtır Pıtır|KRAKER|Susamlı · 200 g
+kek|Çıtır Pıtır|KEK|Kakaolu · 6'lı
+lokum|Hacı Şeker|LOKUM|Güllü · 350 g
+helva|Hacı Şeker|TAHİN HELVA|Sade · 500 g
+findik|Çıt Çıt|FINDIK|Kavrulmuş · 150 g
+kakao|Kakaolu Köy|KAKAO|100 g
+corba|Halime Hanım|HAZIR ÇORBA|Ezogelin · 4 kişilik
+noodle|Başakçık|NOODLE|Tavuklu · 75 g
+camasirsuyu|Pırıltı|ÇAMAŞIR SUYU|Ultra · 2 L
+temizleyici|Pırıltı|YÜZEY TEMİZLEYİCİ|Limon · 1 L
+disfircasi|İnci|DİŞ FIRÇASI|Orta sert
+trasbicagi|Keskin|TIRAŞ BIÇAĞI|3 bıçaklı · 4'lü
+deodorant|Seher Yeli|DEODORANT|Ferah · 150 ml
+coptorbasi|Pamukçuk|ÇÖP TORBASI|Büyük boy · 20'li
+ampul|Şimşek|LED AMPUL|9 W · Günışığı
+kalem|Okulum|KURŞUN KALEM|12'li
+mama|Mırnav|KEDİ MAMASI|Balıklı · 500 g
+kefir|Yayık|KEFİR|Sade · 1 L
+puding|Yeşil Mera|PUDİNG|Kakaolu · 4'lü
+limonata|Bahçem|LİMONATA|1 L
+soda|Dağpınar|MADEN SUYU|200 ml
+labne|Yeşil Mera|LABNE|Krem peynir · 400 g
+kakaolusut|Yeşil Mera|KAKAOLU SÜT|200 ml
+gazete|Mahalle|POSTASI|Günlük gazete · 15 TL

@@ -1,0 +1,86 @@
+makarna|Bulir Emas|PASTA|Fusilli · 500 g
+pirinc|Sawah Subur|BERAS|Pulen · 1 kg
+cay|Kebun Bukit|TEH|Teh hitam · 500 g
+seker|Putih Salju|GULA BATU|1 kg
+salca|Kebun Mentari|PASTA TOMAT|Tomat · 830 g
+biskuvi|Kriuk Kriuk|BISKUIT|Susu · 400 g
+cips|Kres|KERIPIK|Asin klasik
+cikolata|Desa Kakao|COKELAT|Kacang · 80 g
+cekirdek|Tek Tek|KUACI|Sangrai · 180 g
+gofret|Lapis Lapis|WAFER|Cokelat
+deterjan|Kilau|DETERJEN|Cair · 3 L
+sabun|Ranting Zaitun|SABUN|Isi 4
+sut|Padang Hijau|SUSU|Segar · 1 L
+ayran|Sapi Desa|YOGURT MINUM|300 ml
+gazoz|Cesss|SODA|Original
+su|Tirta Gunung|AIR MINERAL|5 L
+yogurt|Padang Hijau|YOGURT|Full cream · 1 kg
+yumurta|Kandang Desa|TELUR|Isi 10
+mercimek|Sawah Subur|LENTIL|Merah · 1 kg
+un|Bulir Emas|TEPUNG|Terigu · 2 kg
+yag|Ladang Kuning|MINYAK|Bunga matahari · 2 L
+bal|Sarang Lebah|MADU|Bunga · 450 g
+recel|Bu Aisyah|SELAI|Stroberi · 380 g
+zeytin|Ranting Zaitun|ZAITUN|Hitam · 800 g
+sampuan|Melati|SAMPO|500 ml
+bulasik|Kilau|SABUN PIRING|Jeruk nipis · 750 ml
+kolonya|Angin Fajar|MINYAK WANGI|Lemon · 400 ml
+dismacunu|Mutiara|PASTA GIGI|Mint
+pecete|Kapas Lembut|TISU|150 lembar
+tuvalet|Kapas Lembut|TISU TOILET|Isi 8
+peynir|Padang Hijau|KEJU|Putih · 500 g
+tereyagi|Padang Hijau|MENTEGA|250 g
+meyvesuyu|Kebunku|JUS BUAH|Jeruk · 1 L
+kola|Cesss|KOLA|1 L
+sucuk|Juragan Daging|SOSIS ASAP|Gulung · 400 g
+dondurma|Putih Salju|ES KRIM|Vanila · 1 L
+kiyma|Juragan Daging|DAGING GILING|Sapi · 500 g
+tavuk|Kandang|PAHA AYAM|Beku · 1 kg
+kofte|Juragan Daging|BAKSO|Sapi · 400 g
+balik|Samudra|IKAN|Fillet · 500 g
+kahve|Cangkir|KOPI BUBUK|Robusta · 100 g
+hazirkahve|Cangkir|KOPI INSTAN|Granul · 200 g
+ton|Samudra|TUNA|Dalam minyak · 160 g
+misir|Kebun Mentari|JAGUNG|Kaleng · 220 g
+ketcap|Kebun Mentari|SAUS TOMAT|Tidak pedas · 600 g
+sakiz|Plop|PERMEN KARET|Mint
+pil|Kilat|BATERAI|AA · isi 4
+defter|Sekolahku|BUKU TULIS|Kotak · 80 lembar
+mendil|Kapas Lembut|TISU BASAH|Bayi · isi 72
+bebekbezi|Si Kecil|POPOK BAYI|XL · isi 40
+yumusatici|Kilau|PELEMBUT|Lavender · 2 L
+kasar|Padang Hijau|KEJU CHEDDAR|Segar · 400 g
+salam|Juragan Daging|SALAMI|Iris · 200 g
+sosis|Juragan Daging|SOSIS|Ayam · 500 g
+meyveyogurt|Padang Hijau|YOGURT BUAH|Stroberi · isi 4
+bulgur|Sawah Subur|BULGUR|Gandum · 1 kg
+nohut|Sawah Subur|KACANG ARAB|Kering · 1 kg
+fasulye|Sawah Subur|KACANG MERAH|Kering · 1 kg
+tuz|Putih Salju|GARAM|Beryodium · 750 g
+pulbiber|Kebun Mentari|BUBUK CABAI|90 g
+sirke|Rumah Kebun|CUKA|Cuka makan · 1 L
+zeytinyagi|Ranting Zaitun|MINYAK ZAITUN|Extra virgin · 1 L
+kraker|Kriuk Kriuk|KREKERS|Wijen · 200 g
+kek|Kriuk Kriuk|BOLU|Cokelat · isi 6
+lokum|Haji Manis|DODOL|Durian · 350 g
+helva|Haji Manis|ENTING-ENTING|Kacang · 500 g
+findik|Tek Tek|KACANG METE|Sangrai · 150 g
+kakao|Desa Kakao|KAKAO|Bubuk · 100 g
+corba|Bu Aisyah|SUP INSTAN|Ayam jagung · 4 porsi
+noodle|Bulir Emas|MI INSTAN|Rasa ayam · 75 g
+camasirsuyu|Kilau|PEMUTIH|Ultra · 2 L
+temizleyici|Kilau|PEMBERSIH|Lantai · Lemon · 1 L
+disfircasi|Mutiara|SIKAT GIGI|Medium
+trasbicagi|Tajam|PISAU CUKUR|3 mata · isi 4
+deodorant|Angin Fajar|DEODORAN|Segar · 150 ml
+coptorbasi|Kapas Lembut|KANTONG SAMPAH|Besar · isi 20
+ampul|Kilat|LAMPU LED|9 W · Putih
+kalem|Sekolahku|PENSIL|Isi 12
+mama|Meong|PAKAN KUCING|Ikan · 500 g
+kefir|Sapi Desa|KEFIR|Original · 1 L
+puding|Padang Hijau|PUDING|Cokelat · isi 4
+limonata|Kebunku|LIMUN|1 L
+soda|Tirta Gunung|AIR SODA|200 ml
+labne|Padang Hijau|KEJU KRIM|Oles · 400 g
+kakaolusut|Padang Hijau|SUSU COKELAT|200 ml
+gazete|Kabar|KAMPUNG|Koran harian · Edisi pagi

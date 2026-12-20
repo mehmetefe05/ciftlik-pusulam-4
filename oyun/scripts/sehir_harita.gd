@@ -58,7 +58,7 @@ func _draw() -> void:
 		var w := _font.get_string_size(ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string_outline(_font, c + Vector2(-w / 2, yr + 26), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color("2b1d15"))
 		draw_string(_font, c + Vector2(-w / 2, yr + 26), ad, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("fff6e3"))
-		var ust := ("%%%d" % p) if p > 0 else ("Mega" if mega else "boş")
+		var ust := ("%%%d" % p) if p > 0 else (Dil.t("Mega") if mega else Dil.t("boş"))
 		var fu := 24
 		while fu > 14 and _font.get_string_size(ust, HORIZONTAL_ALIGNMENT_LEFT, -1, fu).x > yr * 1.7:
 			fu -= 2
@@ -67,7 +67,7 @@ func _draw() -> void:
 	# lejant
 	var y := size.y - 14
 	var lx := 14.0
-	for x: Array in [[Color("2c8a55"), "Senin"], [Color("d9932b"), "Çekişmeli"], [Color("1f5fa8"), "MegaMart"], [Color("b9ae98"), "Boş"]]:
+	for x: Array in [[Color("2c8a55"), Dil.t("Senin")], [Color("d9932b"), Dil.t("Çekişmeli")], [Color("1f5fa8"), Dil.t("MegaMart")], [Color("b9ae98"), Dil.t("Boş")]]:
 		draw_circle(Vector2(lx + 9, y - 7), 9, x[0])
 		draw_string(_font, Vector2(lx + 24, y), x[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2b1d15"))
 		lx += 30 + _font.get_string_size(x[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 18

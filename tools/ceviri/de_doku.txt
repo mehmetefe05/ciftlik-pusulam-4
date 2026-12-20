@@ -1,0 +1,27 @@
+tabela_ust|Tante-Emma-Laden
+tabela_alt|LEBENSMITTEL · BROT · ZEITUNG
+eski_tabela|Kolonialwaren Heinrich
+afis1_ust|FRISCHES<br>BROT
+afis1_alt|Mo–Sa<br>8–19 Uhr
+afis2_ust|EISKALTE<br>BRAUSE
+afis2_alt|SOMMER IST DA
+veresiye|Anschreibe-<br>buch
+gazete|Kiez Kurier
+banka_0|KIEZ BANK
+banka_1|PLATANEN BANK
+banka_2|ROSEN BANK
+banka_3|HEIMAT KARTE
+kart_sahibi|MAX MUSTERMANN
+sokak_berber|FRISEUR
+sokak_kasap|METZGEREI
+sokak_eczane|APOTHEKE
+sokak_terzi|SCHNEIDEREI
+sokak_cayci|BÄCKEREI
+zincir_ad|SPARKETTE
+zincir_kiralik|ZU VERMIETEN
+zincir_indirim|-20 %<br>RABATT
+zincir_ucuz|ALLES<br>BILLIG!
+zincir_yakinda|DEMNÄCHST
+para_ad|KIEZ-EURO
+madeni_buyuk|EURO
+madeni_kucuk|CENT

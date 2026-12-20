@@ -42,6 +42,7 @@ var mekan := "bakkal"         # bakkal ya da market (Halil Market)
 
 
 func _ready() -> void:
+	Dil.basla()
 	sifirla()
 	yukle()
 
