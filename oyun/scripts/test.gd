@@ -474,9 +474,15 @@ func test() -> void:
 	var once := JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo, Durum.urunler, Durum.gel])
 	Durum.sifirla()
 	ol(Durum.yukle() and JSON.stringify([Durum.para, Durum.yuvalar, Durum.depo, Durum.urunler, Durum.gel]) == once, "kaydet/yükle aynı")
+	ol(not main.dukkan.kapi_acik and not main.dukkan.kepenk_acik and main.dukkan.kepenk_n.size() == 2 and main.dukkan.kepenk_n[0].visible and absf(main.dukkan.kapi_n.rotation.y) < .01, "hazırlıkta kepenk inik, kapı kapalı")
 	await dugme(main.arayuz.ana)
 	await bekle(.4)
 	ol(main.hal == "acik" and main.dukkan.gorunum == "kasa", "kepenk kalktı")
+	# kepenk ve kapı animasyonu beklenirken rastgele müşteri gelmesin
+	main._dogum = 9999
+	main.plan = []
+	await bekle(1.6)
+	ol(main.dukkan.kapi_acik and main.dukkan.kepenk_acik and not main.dukkan.kepenk_n[0].visible and main.dukkan.kapi_n.rotation.y > 1.5, "kepenk kalktı, kapı tam açıldı")
 	# mola menüsü: düğmeler oyun dururken de çalışır
 	main.arayuz.ayar_ac()
 	await kare(3)
@@ -502,6 +508,7 @@ func test() -> void:
 	_elle_sayac = 0
 	await musteriyi_bitir(true)
 	ol(Durum.gorulen.has("okut") and _elle_sayac >= 2, "barkod okuyucusuz: fiyatlar elle yazıldı (%d)" % _elle_sayac)
+	ol(main.kasa.son_ses == "", "barkod okuyucusuz elle yazınca barkod sesi çalmadı")
 	# ilk müşteriden sonra okuyucu verilir (testi hızlandırmak için) ve gün kilitleri kalkar
 	Durum.gel["barkod"] = true
 	Durum.gun_kilidi = false
@@ -766,6 +773,9 @@ func test() -> void:
 			await dugme(bul("elle_" + c))
 	await dugme(bul("elle_gir"))
 	ol(ec["okundu"] and main.kasa.toplam == fc and not main.arayuz.ellep.visible, "elle girilen fiyat doğru okundu (%s)" % Veri.tl(main.kasa.toplam))
+	ol(main.kasa.son_ses == "", "elektrik kesikken barkod sesi çalmadı")
+	main.kasa.bip_cal({"u": "cay"})
+	ol(main.kasa.son_ses == "", "kesintide okutma (kasiyer de olsa) sessiz")
 	var mkes: Musteri = main.kasa.m
 	mkes.kartla = true
 	main.kasa.odeme_al()
@@ -783,12 +793,15 @@ func test() -> void:
 	main.olay._kes_bitir()
 	await kare(2)
 	ol(main.kasa.ekran_l.visible, "elektrik gelince kasa ekranı yandı")
+	main.kasa.bip_cal({"u": "cay"})
+	ol(main.kasa.son_ses == "bip", "elektrik gelince okuyucu yine bip diyor")
 	ol(int(Durum.yuvalar[Durum.yuva_bul("kiyma")]["adet"]) == kyy, "kesintide ürün bozulmadı")
 	Durum.gel["jenerator"] = true
 	await bant_testi()
 	await torba_testi()
 	soz_testi()
 	await nuri_testi()
+	await yeni_testler()
 	ol(Dukkan.DONDUR.z - .58 > -1.17, "dondurucu içecek dolabının içine girmiyor")
 	# dikey dondurucuya ve manava koli dizme
 	for u: String in ["kiyma", "domates", "salatalik"]:
@@ -1065,6 +1078,60 @@ func nuri_testi() -> void:
 
 
 ## Çocuk ve turist kendi ağızlarından konuşur
+## v0.14.8: hedef kilidi, dedenin yardımı, zincir cephesi
+func yeni_testler() -> void:
+	# fiyat yükseltilince hedef artar; gün içinde fiyat düşürmek hedefi indirmez
+	var hal0: String = main.hal
+	var gh0: int = main.gun_hedef
+	var fy0: Dictionary = Durum.fiyat.duplicate()
+	main.hal = "acik"
+	main.gun_hedef = 0
+	var h0: int = main.gunun_hedefi()
+	for u: String in Durum.urunler:
+		Durum.fiyat[u] = 200
+	var h1: int = main.gunun_hedefi()
+	Durum.fiyat = fy0.duplicate()
+	var h2: int = main.gunun_hedefi()
+	ol(h1 > h0 and h2 == h1 and main.hedef() < h1, "fiyatı düşürünce günün hedefi düşmedi (%d %d %d)" % [h0, h1, h2])
+	main.hal = hal0
+	main.gun_hedef = gh0
+	Durum.fiyat = fy0
+	# dede: para yok, mal yok
+	var yd := JSON.stringify([Durum.yuvalar, Durum.depo, Durum.yolda, Durum.para])
+	var eski_y: Array = Durum.yuvalar.duplicate(true)
+	var eski_d: Dictionary = Durum.depo.duplicate()
+	var eski_yo: Dictionary = Durum.yolda.duplicate()
+	var eski_p := Durum.para
+	for y: Dictionary in Durum.yuvalar:
+		y["adet"] = 0
+	Durum.depo = {}
+	Durum.yolda = {}
+	Durum.para = 500
+	ol(main.dede_yardim_gerek(), "parasız ve malsız dükkânda dede yardımı gerekiyor")
+	var t: int = main.dede_yardim_tutar()
+	ol(t >= main.en_ucuz_koli() * 4, "dedenin harçlığı birkaç koliye yetiyor (%s)" % Veri.tl(t))
+	Durum.para = 10000000
+	ol(not main.dede_yardim_gerek(), "para varken dede gelmiyor")
+	Durum.yuvalar = eski_y
+	Durum.depo = eski_d
+	Durum.yolda = eski_yo
+	Durum.para = eski_p
+	ol(JSON.stringify([Durum.yuvalar, Durum.depo, Durum.yolda, Durum.para]) == yd, "dede testi durumu geri yükledi")
+	# zincir: açıkken 3D cephe, tabela yazısı var
+	var g0 := Durum.gun
+	Durum.gun = 6
+	main.dukkan.zincir_kur()
+	var zn: Node3D = main.dukkan.zincir_n
+	var yaz := false
+	if zn:
+		for l in zn.find_children("*", "Label3D", true, false):
+			if (l as Label3D).text == "UCUZ ZİNCİR":
+				yaz = true
+	ol(Durum.zincir() == "acik" and zn != null and zn.visible and not main.dukkan.zincir_q.visible and yaz, "Ucuz Zincir açıkken tabelalı 3D cephe")
+	Durum.gun = g0
+	main.dukkan.zincir_kur()
+
+
 func soz_testi() -> void:
 	var tur: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER.filter(func(t: Dictionary) -> bool: return t["model"] == "turist")[0], "liste": ["cay"]})
 	var coc: Musteri = main.musteri_gelsin({"tip": Veri.TIPLER[4], "liste": ["cips"]})

@@ -466,7 +466,7 @@ func _okut(e: Dictionary) -> void:
 	if e.has("kg"):
 		terazi_l.text = "%.3f kg" % e["kg"]
 		terazi_l.text = terazi_l.text.replace(".", ",")
-	Ses.cal("bip")
+	bip_cal(e)
 	if not main.olay.elektrik_yok():
 		lazer.albedo_color = Color(2.2, 1.2, .9)
 		create_tween().tween_property(lazer, "albedo_color", Color(1, .12, .08), .25)
@@ -474,6 +474,24 @@ func _okut(e: Dictionary) -> void:
 	ekran_yaz()
 	main.okutuldu(e["u"])
 	_bant_ilerlet()
+
+
+## Okutma sesi: barkod bip'i yalnız okuyucu varken ve elektrik varken çalar.
+## Elle girilen fiyatta tuş sesleri zaten çaldı; elektronik tartı kendi kısa
+## sesini çıkarır, elektrik kesikken hiçbir cihaz ses vermez.
+var son_ses := ""
+
+
+func bip_cal(e: Dictionary) -> void:
+	son_ses = ""
+	if main.olay.elektrik_yok() or e.get("elle", false):
+		return
+	if Gorsel.kg(e["u"]):
+		son_ses = "tarti"
+		Ses.cal("tus", 1.6)
+	elif okuyuculu():
+		son_ses = "bip"
+		Ses.cal("bip")
 
 
 ## Otomatik tartı: ürünü tartıya taşır, tartar, sonra torbaya koyar
@@ -914,6 +932,7 @@ func elle_gir(k: int) -> void:
 	elle = {}
 	main.arayuz.elle_kapat()
 	e["fiyat"] = k
+	e["elle"] = true
 	_okut(e)
 	_torbaya(e)
 

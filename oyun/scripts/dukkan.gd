@@ -273,7 +273,225 @@ func oda_kur() -> void:
 			sokak_n.rotation.y = PI
 	zincir_kur()
 	esya_kur()
+	_kapi_kur()
 	saat(_saat)
+
+
+# ---------- bakkalın kapısı ve kepengi
+## Kapı sağ kasasından menteşeli, içeri doğru 90° açılır; kepenk dışarıda,
+## pencereyi ve kapıyı kapatır, yukarı sarılarak kalkar.
+var kapi_n: Node3D
+var kepenk_n: Array[Node3D] = []
+var kapi_yazi: Label3D
+var kepenk_mat: StandardMaterial3D
+var kapi_acik := false
+var kepenk_acik := false
+var _kapi_tw: Tween
+var _kep_tw: Tween
+const KAPI_X := 2.995
+const KAPI_G := 1.09
+const KAPI_H := 2.385
+
+
+func _kapi_kur() -> void:
+	kapi_n = null
+	kepenk_n = []
+	kapi_yazi = null
+	if market():
+		return
+	var z := Durum.on_z()
+	var yesil := Gorsel.duz(Color(.22, .40, .34), .45)
+	var krom := Gorsel.duz(Color(.80, .81, .83), .25, .85)
+	var cam := StandardMaterial3D.new()
+	cam.albedo_color = Color(.78, .9, 1, .16)
+	cam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cam.roughness = .05
+	cam.metallic_specular = .9
+	cam.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var piv := Node3D.new()
+	piv.name = "kapi"
+	piv.position = Vector3(KAPI_X, .006, z - .07)
+	kabuk.add_child(piv)
+	var g := KAPI_G
+	var h := KAPI_H
+	var d := .045
+	# kasa (dikey ve yatay kayıtlar), alt tabla, üst ve alt cam
+	Gorsel.kutu(Vector3(.075, h, d), Vector3(-.0375, h / 2, 0), yesil, piv)
+	Gorsel.kutu(Vector3(.075, h, d), Vector3(-g + .0375, h / 2, 0), yesil, piv)
+	Gorsel.kutu(Vector3(g, .09, d), Vector3(-g / 2, h - .045, 0), yesil, piv)
+	Gorsel.kutu(Vector3(g, .26, d), Vector3(-g / 2, .13, 0), yesil, piv)
+	Gorsel.kutu(Vector3(g, .07, d), Vector3(-g / 2, 1.02, 0), yesil, piv)
+	Gorsel.yuzey(Vector2(g - .15, h - .09 - 1.055), Vector3(-g / 2, (1.055 + h - .09) / 2, 0), cam, piv)
+	Gorsel.yuzey(Vector2(g - .15, .985 - .26), Vector3(-g / 2, (.26 + .985) / 2, 0), cam, piv)
+	# alt tablada ince çizgi süs, iki yanda kol ve kilit
+	Gorsel.kutu(Vector3(g - .2, .012, d + .01), Vector3(-g / 2, .2, 0), Gorsel.duz(Color(.15, .29, .24), .5), piv)
+	for sz: float in [-1.0, 1.0]:
+		Gorsel.kutu(Vector3(.03, .03, .05), Vector3(-g + .14, 1.0, sz * .045), krom, piv)
+		Gorsel.kutu(Vector3(.16, .025, .025), Vector3(-g + .2, 1.0, sz * .075), krom, piv)
+	Gorsel.kutu(Vector3(.035, .06, .055), Vector3(-g + .14, .9, 0), krom, piv)
+	# menteşeler
+	for y: float in [.3, 1.2, 2.1]:
+		Gorsel.kutu(Vector3(.025, .1, .06), Vector3(-.01, y, 0), krom, piv)
+	# camda asılı AÇIK / KAPALI levhası (içeriden okunur)
+	var lv := Node3D.new()
+	lv.position = Vector3(-g / 2, 1.62, .035)
+	piv.add_child(lv)
+	Gorsel.kutu(Vector3(.36, .15, .008), Vector3.ZERO, Gorsel.duz(Color(.96, .94, .88), .6), lv)
+	kapi_yazi = Label3D.new()
+	kapi_yazi.font = Arayuz.font(900)
+	kapi_yazi.font_size = 54
+	kapi_yazi.pixel_size = .0018
+	kapi_yazi.outline_size = 0
+	kapi_yazi.position = Vector3(0, 0, .006)
+	kapi_yazi.double_sided = false
+	lv.add_child(kapi_yazi)
+	# levhanın dış yüzü de aynı yazıyı gösterir (kapı açılınca dışarıdan da okunur)
+	var arka := kapi_yazi.duplicate() as Label3D
+	arka.position = Vector3(0, 0, -.006)
+	arka.rotation.y = PI
+	lv.add_child(arka)
+	kapi_yazi.set_meta("arka", arka)
+	for sx: float in [-.11, .11]:
+		var ip := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = .002
+		cm.bottom_radius = .002
+		cm.height = .17
+		cm.radial_segments = 6
+		ip.mesh = cm
+		ip.material_override = Gorsel.duz(Color(.3, .25, .2), .8)
+		ip.position = Vector3(sx * .5, .13, 0)
+		ip.rotation_degrees.z = -sx * 220
+		lv.add_child(ip)
+	kapi_n = piv
+	# kepenk: pencerenin ve kapının önünde iki parça, üstte sarma kutusu
+	if kepenk_mat == null:
+		kepenk_mat = StandardMaterial3D.new()
+		kepenk_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		kepenk_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		kepenk_mat.albedo_texture = _kepenk_doku()
+		kepenk_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var ust := 2.64
+	for k: Array in [[-3.62, 1.30], [1.76, 3.14]]:
+		var x0: float = k[0]
+		var x1: float = k[1]
+		var kp := Node3D.new()
+		kp.position = Vector3((x0 + x1) / 2, ust, z - .19)
+		kabuk.add_child(kp)
+		var m := kepenk_mat.duplicate() as StandardMaterial3D
+		m.uv1_scale = Vector3(maxf(1, (x1 - x0) / 1.5), ust / .085, 1)
+		var q := Gorsel.yuzey(Vector2(x1 - x0, ust), Vector3(0, -ust / 2, 0), m, kp)
+		q.name = "kepenk_yuz"
+		# alt lama ve kollar
+		var lama := Gorsel.kutu(Vector3(x1 - x0 + .02, .07, .05), Vector3(0, -ust + .035, 0), Gorsel.isiksiz("", Color(.30, .31, .33)), kp)
+		lama.name = "lama"
+		for hx: float in [-.25, .25]:
+			Gorsel.kutu(Vector3(.12, .03, .05), Vector3(hx * (x1 - x0) * .6, -ust + .1, .03), Gorsel.isiksiz("", Color(.22, .22, .24)), kp)
+		kepenk_n.append(kp)
+		Gorsel.kutu(Vector3(x1 - x0 + .08, .26, .26), Vector3((x0 + x1) / 2, ust + .12, z - .28), Gorsel.isiksiz("", Color(.48, .50, .52)), kabuk)
+		# yan raylar
+		for rx: float in [x0 - .03, x1 + .03]:
+			Gorsel.kutu(Vector3(.05, ust, .06), Vector3(rx, ust / 2, z - .19), Gorsel.isiksiz("", Color(.40, .42, .44)), kabuk)
+	_kapi_goster()
+
+
+## Oluklu sac: yatay lameller, her lamelin üstü parlak, altı gölgeli
+static func _kepenk_doku() -> ImageTexture:
+	var im := Image.create(4, 32, false, Image.FORMAT_RGB8)
+	for y in 32:
+		var v := y / 32.0
+		var b := .52 + .30 * sin(v * PI) - (.28 if y < 2 else 0.0) + (.1 if y == 3 else 0.0)
+		for x in 4:
+			im.set_pixel(x, y, Color(b * .97, b, b * 1.03))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+
+
+func _kapi_goster() -> void:
+	if kapi_n == null:
+		return
+	kapi_n.rotation.y = PI / 2 if kapi_acik else 0.0
+	for kp in kepenk_n:
+		kp.scale.y = .03 if kepenk_acik else 1.0
+		kp.visible = not kepenk_acik
+	_kapi_goster_yazi()
+
+
+## Kepenk kalkar, sonra kapı açılır (sabah). Bekleme süresini döndürür.
+func dukkani_ac(anim: bool = true) -> float:
+	if kapi_n == null or (kapi_acik and kepenk_acik):
+		kapi_acik = true
+		kepenk_acik = true
+		_kapi_goster()
+		return 0.0
+	if not anim:
+		kapi_acik = true
+		kepenk_acik = true
+		_kapi_goster()
+		return 0.0
+	if _kep_tw:
+		_kep_tw.kill()
+	kepenk_acik = true
+	_kep_tw = create_tween().set_parallel()
+	for kp in kepenk_n:
+		kp.visible = true
+		_kep_tw.tween_property(kp, "scale:y", .03, .95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_kep_tw.chain().tween_callback(func() -> void:
+		for kp in kepenk_n:
+			kp.visible = false)
+	if _kapi_tw:
+		_kapi_tw.kill()
+	_kapi_tw = create_tween()
+	_kapi_tw.tween_interval(.85)
+	_kapi_tw.tween_callback(func() -> void:
+		kapi_acik = true
+		Ses.cal("kapi", 1.05)
+		_kapi_goster_yazi())
+	_kapi_tw.tween_property(kapi_n, "rotation:y", PI / 2, .6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	return 1.45
+
+
+## Kapı kapanır, sonra kepenk iner (akşam)
+func dukkani_kapa(anim: bool = true) -> float:
+	if kapi_n == null:
+		kapi_acik = false
+		kepenk_acik = false
+		return 0.0
+	if not anim or (not kapi_acik and not kepenk_acik):
+		if _kapi_tw:
+			_kapi_tw.kill()
+		if _kep_tw:
+			_kep_tw.kill()
+		kapi_acik = false
+		kepenk_acik = false
+		_kapi_goster()
+		return 0.0
+	if _kapi_tw:
+		_kapi_tw.kill()
+	kapi_acik = false
+	_kapi_goster_yazi()
+	_kapi_tw = create_tween()
+	_kapi_tw.tween_property(kapi_n, "rotation:y", 0.0, .55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_kapi_tw.tween_callback(func() -> void: Ses.cal("kapi", .9))
+	if _kep_tw:
+		_kep_tw.kill()
+	kepenk_acik = false
+	_kep_tw = create_tween().set_parallel()
+	_kep_tw.tween_interval(.6)
+	_kep_tw.chain().tween_callback(func() -> void:
+		Ses.cal("kepenk", .92)
+		for kp in kepenk_n:
+			kp.visible = true)
+	for kp in kepenk_n:
+		_kep_tw.tween_property(kp, "scale:y", 1.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return 1.7
+
+
+func _kapi_goster_yazi() -> void:
+	if kapi_yazi:
+		for l: Label3D in [kapi_yazi, kapi_yazi.get_meta("arka") as Label3D]:
+			l.text = "AÇIK" if kapi_acik else "KAPALI"
+			l.modulate = Color(.15, .55, .25) if kapi_acik else Color(.75, .12, .1)
 
 
 ## Orta raf adalarının sırtına delikli pano: rafların arkası kapkara görünmesin
@@ -399,7 +617,7 @@ func _sokak() -> void:
 			c.top_radius = .32
 			c.bottom_radius = .32
 			c.height = 1.55
-			c.radial_segments = 16
+			c.radial_segments = 32
 			t.mesh = c
 			t.material_override = Gorsel.duz(Color(.07, .07, .08), .9)
 			t.rotation_degrees.x = 90
@@ -435,11 +653,233 @@ func zincir_kur() -> void:
 	if zincir_q == null:
 		zincir_q = Gorsel.yuzey(Vector2(6.4, 4.8), Vector3(-1.3, 2.3, -12.9), Gorsel.isiksiz("zincir_acik"), sokak_n)
 	var m: StandardMaterial3D = zincir_q.material_override
+	var dr := Durum.zincir()
+	# açıkken gerçek bir market cephesi (tabela, vitrin, içerisi), inşaat ve kapalıyken resim
+	var uc := dr == "acik" and not market()
+	if uc and zincir_n == null:
+		_zincir_cephe()
+	if zincir_n:
+		zincir_n.visible = uc
 	# markete taşınınca karşıdaki bina boş kalır (zincirin eski yeri artık bizim)
-	zincir_q.visible = not market()
-	m.albedo_texture = load("res://tex/zincir_%s.png" % Durum.zincir())
+	zincir_q.visible = not market() and not uc
+	m.albedo_texture = load("res://tex/zincir_%s.png" % dr)
 	if sokak_mat:
 		m.albedo_color = sokak_mat.albedo_color
+		_zincir_renk(sokak_mat.albedo_color)
+
+
+var zincir_n: Node3D
+var _zincir_dis := []        # [malzeme, gündüz rengi]: sokak ışığıyla kararır
+
+
+func _zm(c: Color, dis: bool = true) -> StandardMaterial3D:
+	var m := Gorsel.isiksiz("", c)
+	if dis:
+		_zincir_dis.append([m, c])
+	return m
+
+
+func _zincir_renk(dis: Color) -> void:
+	for o: Array in _zincir_dis:
+		(o[0] as StandardMaterial3D).albedo_color = (o[1] as Color) * dis
+
+
+func _zyazi(t: String, boy: int, renk: Color, p: Vector3, ust: Node3D, cizgi: Color = Color(0, 0, 0, 0), cz: int = 0) -> Label3D:
+	var l := Label3D.new()
+	l.text = t
+	l.font = Arayuz.font(900)
+	l.font_size = boy
+	l.pixel_size = .004
+	l.modulate = renk
+	l.outline_modulate = cizgi
+	l.outline_size = cz
+	l.shaded = false
+	l.double_sided = false
+	l.position = p
+	ust.add_child(l)
+	return l
+
+
+## Ucuz Zincir: karşı kaldırımda cam vitrinli, ışıklı tabelalı market.
+## Cephe z=-12.95'te, içerisi arka plana (z=-14.5) kadar; hepsi ışıksız malzeme,
+## dış yüzler gün ışığıyla kararır, tabela ve içerisi akşam da yanar.
+func _zincir_cephe() -> void:
+	zincir_n = Node3D.new()
+	zincir_n.name = "zincir"
+	sokak_n.add_child(zincir_n)
+	var n := zincir_n
+	var x0 := -4.5
+	var x1 := 1.9
+	var cx := (x0 + x1) / 2
+	var w := x1 - x0
+	var zf := -12.95
+	var cam_ust := 1.95
+	var duvar := _zm(Color(.93, .93, .95))
+	var gri := _zm(Color(.58, .60, .64))
+	var koyu := _zm(Color(.30, .32, .36))
+	# bina gövdesi: yan duvarlar, tabelanın üstü, çatı silmesi, cam altı süpürgelik
+	Gorsel.kutu(Vector3(w + .3, 2.0, 1.55), Vector3(cx, 3.65, zf - .75), duvar, n)
+	Gorsel.kutu(Vector3(w + .42, .16, 1.65), Vector3(cx, 4.70, zf - .75), gri, n)
+	for sx: float in [x0 - .075, x1 + .075]:
+		Gorsel.kutu(Vector3(.3, 2.66, 1.55), Vector3(sx, 1.33, zf - .75), duvar, n)
+	Gorsel.kutu(Vector3(w, .12, .1), Vector3(cx, .06, zf), koyu, n)
+	# içerisi: zemin, tavan, arka duvar rafları, iki ada raf, kasa
+	var ic := Node3D.new()
+	n.add_child(ic)
+	var raf_m := Gorsel.isiksiz("")
+	raf_m.albedo_texture = _zincir_raf_doku()
+	raf_m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var zb := -14.42
+	Gorsel.yuzey(Vector2(w, 1.5), Vector3(cx, .005, zf - .74), Gorsel.isiksiz("", Color(.86, .87, .88)), ic, Vector3(-90, 0, 0))
+	Gorsel.yuzey(Vector2(w, 1.5), Vector3(cx, cam_ust + .05, zf - .74), Gorsel.isiksiz("", Color(.95, .95, .96)), ic, Vector3(90, 0, 0))
+	Gorsel.yuzey(Vector2(w, cam_ust + .05), Vector3(cx, (cam_ust + .05) / 2, zb), Gorsel.isiksiz("", Color(.97, .97, .98)), ic)
+	var rm := raf_m.duplicate() as StandardMaterial3D
+	rm.uv1_scale = Vector3(w / 2.2, 1, 1)
+	Gorsel.yuzey(Vector2(w - .1, 1.5), Vector3(cx, .82, zb + .02), rm, ic)
+	for ax: float in [-3.0, -1.0]:
+		var ada := Node3D.new()
+		ada.position = Vector3(ax, 0, -13.9)
+		ic.add_child(ada)
+		Gorsel.kutu(Vector3(.62, 1.3, .9), Vector3(0, .65, 0), _zm(Color(.9, .9, .92), false), ada)
+		var am := raf_m.duplicate() as StandardMaterial3D
+		am.uv1_scale = Vector3(.35, 1, 1)
+		# camdan görünen uç: kırmızı kampanya kartonu
+		Gorsel.yuzey(Vector2(.6, 1.2), Vector3(0, .63, .452), am, ada)
+		Gorsel.kutu(Vector3(.62, .3, .02), Vector3(0, 1.45, .44), _zm(Color(.85, .12, .1), false), ada)
+		_zyazi("İNDİRİM", 40, Color(1, .95, .6), Vector3(0, 1.45, .452), ada)
+	# kasa bankosu ve tepesindeki kasa lambası
+	Gorsel.kutu(Vector3(1.1, .9, .55), Vector3(.9, .45, -13.45), _zm(Color(.20, .22, .26), false), ic)
+	Gorsel.kutu(Vector3(1.1, .04, .6), Vector3(.9, .92, -13.45), _zm(Color(.75, .76, .78), false), ic)
+	Gorsel.kutu(Vector3(.3, .22, .03), Vector3(.75, 1.12, -13.35), _zm(Color(.1, .12, .14), false), ic)
+	Gorsel.kutu(Vector3(.03, .5, .03), Vector3(1.35, 1.15, -13.3), koyu, ic)
+	Gorsel.kutu(Vector3(.16, .1, .06), Vector3(1.35, 1.42, -13.3), _zm(Color(1.0, .85, .2), false), ic)
+	# tavandaki ışık bantları
+	for lz: float in [-13.3, -14.0]:
+		Gorsel.kutu(Vector3(w - .6, .03, .1), Vector3(cx, cam_ust + .02, lz), _zm(Color(1.25, 1.25, 1.2), false), ic)
+	# cam vitrin: kayıtlar, cam, otomatik kapı
+	var cam := StandardMaterial3D.new()
+	cam.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	cam.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cam.albedo_color = Color(.72, .85, .95, .16)
+	Gorsel.yuzey(Vector2(w, cam_ust - .12), Vector3(cx, (cam_ust + .12) / 2, zf + .01), cam, n)
+	var bol := [x0, x0 + w * .25, x0 + w * .5, x0 + w * .75, x1]
+	for bx: float in bol:
+		Gorsel.kutu(Vector3(.07, cam_ust - .1, .08), Vector3(bx, (cam_ust + .1) / 2, zf), gri, n)
+	Gorsel.kutu(Vector3(w, .07, .09), Vector3(cx, cam_ust, zf), gri, n)
+	# kapı üçüncü bölmede: iki kanat, ortada ince aralık, üstünde GİRİŞ
+	var dx: float = (float(bol[2]) + float(bol[3])) / 2
+	for k: float in [-1.0, 1.0]:
+		Gorsel.kutu(Vector3(.025, cam_ust - .15, .04), Vector3(dx + k * .02, (cam_ust + .12) / 2, zf + .03), koyu, n)
+		Gorsel.kutu(Vector3(.022, .3, .02), Vector3(dx + k * .09, 1.0, zf + .05), _zm(Color(.85, .86, .88)), n)
+	Gorsel.kutu(Vector3(.62, .16, .04), Vector3(dx, cam_ust - .2, zf + .04), _zm(Color(.12, .55, .28), false), n)
+	_zyazi("GİRİŞ", 30, Color(1, 1, 1), Vector3(dx, cam_ust - .2, zf + .065), n)
+	# vitrin afişleri
+	var a1 := Node3D.new()
+	a1.position = Vector3(x0 + w * .125, 1.15, zf + .03)
+	a1.rotation.z = .1
+	n.add_child(a1)
+	Gorsel.kutu(Vector3(.95, .85, .01), Vector3.ZERO, _zm(Color(.80, .10, .09)), a1)
+	_zyazi("%20", 62, Color(1, 1, 1), Vector3(0, .14, .01), a1)
+	_zyazi("İNDİRİM", 44, Color(1, 1, 1), Vector3(0, -.15, .01), a1)
+	var a2 := Node3D.new()
+	a2.position = Vector3(x0 + w * .875, 1.2, zf + .03)
+	n.add_child(a2)
+	Gorsel.kutu(Vector3(.95, .7, .01), Vector3.ZERO, _zm(Color(.98, .78, .10)), a2)
+	_zyazi("HER ŞEY", 44, Color(.78, .1, .08), Vector3(0, .12, .01), a2)
+	_zyazi("UCUZ!", 54, Color(.78, .1, .08), Vector3(0, -.14, .01), a2)
+	# ışıklı tabela: sarı kutu, kırmızı yazı, alt ve üst kırmızı şerit
+	var tb := Node3D.new()
+	tb.position = Vector3(cx, 2.36, zf + .08)
+	n.add_child(tb)
+	Gorsel.kutu(Vector3(w - .2, .62, .16), Vector3.ZERO, _zm(Color(1.12, .86, .12), false), tb)
+	for sy: float in [-.34, .34]:
+		Gorsel.kutu(Vector3(w - .2, .06, .18), Vector3(0, sy, 0), _zm(Color(.85, .12, .1), false), tb)
+	var ty := _zyazi("UCUZ ZİNCİR", 120, Color(.86, .10, .08), Vector3(.25, 0, .085), tb, Color(.55, .05, .04), 8)
+	ty.pixel_size = .0042
+	# solda yuvarlak logo: zincir halkası
+	var lg := Node3D.new()
+	lg.position = Vector3(x0 + .55 - cx, 0, .09)
+	tb.add_child(lg)
+	var dm := MeshInstance3D.new()
+	var cy := CylinderMesh.new()
+	cy.top_radius = .27
+	cy.bottom_radius = .27
+	cy.height = .02
+	cy.radial_segments = 32
+	dm.mesh = cy
+	dm.rotation_degrees.x = 90
+	dm.material_override = _zm(Color(.85, .12, .1), false)
+	lg.add_child(dm)
+	for k in 2:
+		var hl := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = .055
+		tm.outer_radius = .085
+		tm.rings = 24
+		tm.ring_segments = 10
+		hl.mesh = tm
+		hl.rotation_degrees = Vector3(90, 0, 0)
+		hl.position = Vector3(-.06 + k * .12, 0, .015)
+		hl.material_override = _zm(Color(1.1, .95, .4), false)
+		lg.add_child(hl)
+	# camda boydan boya marka şeridi: bakkalın kasasından bakınca tabela
+	# görünmez, ama bu şerit ve kaldırımdaki alçak tabela görünür
+	Gorsel.kutu(Vector3(w - .1, .26, .01), Vector3(cx, .78, zf + .02), _zm(Color(.98, .80, .10), false), n)
+	for i in 3:
+		_zyazi("UCUZ ZİNCİR", 46, Color(.80, .10, .08), Vector3(x0 + w * (.18 + i * .32), .78, zf + .03), n)
+	# kaldırımda alçak direkli tabela
+	var to := Node3D.new()
+	to.position = Vector3(x1 + .55, 0, zf + .45)
+	n.add_child(to)
+	Gorsel.kutu(Vector3(.9, .1, .3), Vector3(0, .05, 0), gri, to)
+	Gorsel.kutu(Vector3(.84, .95, .14), Vector3(0, .62, 0), _zm(Color(1.1, .85, .12), false), to)
+	Gorsel.kutu(Vector3(.86, .1, .16), Vector3(0, 1.12, 0), _zm(Color(.85, .12, .1), false), to)
+	_zyazi("UCUZ", 64, Color(.85, .1, .08), Vector3(0, .78, .075), to)
+	_zyazi("ZİNCİR", 50, Color(.85, .1, .08), Vector3(0, .5, .075), to)
+	_zyazi("8-22 AÇIK", 26, Color(.25, .2, .15), Vector3(0, .25, .075), to)
+	_zincir_renk(sokak_mat.albedo_color if sokak_mat else Color.WHITE)
+
+
+## İçerideki raflar: dört kat, her katta renkli paketler (bir kere çizilir)
+static var _raf_doku: ImageTexture
+
+
+static func _zincir_raf_doku() -> ImageTexture:
+	if _raf_doku:
+		return _raf_doku
+	var w := 256
+	var h := 128
+	var im := Image.create(w, h, false, Image.FORMAT_RGB8)
+	im.fill(Color(.93, .93, .95))
+	var r := RandomNumberGenerator.new()
+	r.seed = 77
+	var renk := [Color(.85, .15, .12), Color(.12, .35, .75), Color(.95, .75, .1), Color(.15, .6, .3), Color(.95, .5, .1), Color(.6, .2, .6), Color(.9, .9, .9), Color(.35, .2, .12)]
+	for kat in 4:
+		var ty := kat * 32
+		var x := 2
+		while x < w - 4:
+			var bw := r.randi_range(6, 14)
+			var bh := r.randi_range(14, 25)
+			var c: Color = renk[r.randi() % renk.size()]
+			var y0 := ty + 28 - bh
+			for yy in range(y0, ty + 28):
+				for xx in range(x, mini(x + bw, w)):
+					var c2 := c
+					if yy < y0 + 3:
+						c2 = c.lightened(.35)
+					elif xx == x:
+						c2 = c.darkened(.3)
+					elif yy > y0 + bh / 2 and yy < y0 + bh / 2 + 3:
+						c2 = Color(.95, .95, .92)
+					im.set_pixel(xx, yy, c2)
+			x += bw + 1
+		# raf kenarı ve sarı fiyat şeridi
+		for xx in w:
+			for yy in range(ty + 28, ty + 32):
+				im.set_pixel(xx, yy, Color(.98, .85, .2) if yy == ty + 29 or yy == ty + 30 else Color(.55, .56, .6))
+	im.generate_mipmaps()
+	_raf_doku = ImageTexture.create_from_image(im)
+	return _raf_doku
 
 
 ## Depo kapısı, dedenin taburesi, rozet çerçeveleri ve dedenin eşyaları
@@ -483,8 +923,8 @@ func esya_kur() -> void:
 			var sp := SphereMesh.new()
 			sp.radius = .5
 			sp.height = 1.0
-			sp.radial_segments = 12
-			sp.rings = 6
+			sp.radial_segments = 32
+			sp.rings = 16
 			var mi := MeshInstance3D.new()
 			mi.mesh = sp
 			mi.material_override = km
@@ -632,6 +1072,12 @@ func saat(h: float) -> void:
 	sokak_mat.albedo_color = dis
 	if zincir_q:
 		(zincir_q.material_override as StandardMaterial3D).albedo_color = dis
+	_zincir_renk(dis)
+	for kp in kepenk_n:
+		if is_instance_valid(kp):
+			for c in kp.get_children():
+				if c is MeshInstance3D and c.name == "kepenk_yuz":
+					((c as MeshInstance3D).material_override as StandardMaterial3D).albedo_color = Color(.78, .80, .82) * dis
 	yer_mat[0].albedo_color = dis * .95
 	for o: Array in oto_mat:
 		(o[0] as StandardMaterial3D).albedo_color = (o[1] as Color) * dis
