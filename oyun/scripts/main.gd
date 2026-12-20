@@ -99,6 +99,7 @@ func _notification(ne: int) -> void:
 
 func _gunluk_sifir() -> void:
 	gunluk = {"ciro": 0, "maliyet": 0, "musteri": 0, "kacan": 0, "hata": 0, "zarar": 0}
+	gun_hedef = 0
 
 
 ## Müşteriler arası süre (sn): çeşit, dekor ve itibar arttıkça kısalır
@@ -123,6 +124,17 @@ func sepet_boyu() -> int:
 	if Durum.mekan == "market":
 		return clampi(1 + int(ceil(Durum.urunler.size() / 6.0)), 2, 7) + 1 + Durum.un() / 2
 	return clampi(1 + int(ceil(Durum.urunler.size() / 5.0)), 2, 6) + (1 if Durum.var_mi("araba") else 0)
+
+
+## Dükkân açıkken görülen en yüksek hedef: gün sonuna doğru fiyat düşürüp
+## hedefi aşağı çekmek yıldız kazandırmaz
+var gun_hedef := 0
+
+
+func gunun_hedefi() -> int:
+	if hal in ["acik", "kapaniyor"]:
+		gun_hedef = maxi(gun_hedef, hedef())
+	return maxi(gun_hedef, hedef()) if gun_hedef > 0 else hedef()
 
 
 func hedef() -> int:
@@ -206,6 +218,7 @@ func sabah() -> void:
 		return
 	hal = "hazirlik"
 	Durum.gece = false
+	dukkan.dukkani_kapa(false)
 	zaman = 0.0
 	_telas = false
 	_gunluk_sifir()
@@ -240,7 +253,8 @@ func ana_dugme() -> void:
 		hal = "acik"
 		Durum.gorulen["ac"] = true
 		Ses.cal("kepenk")
-		_dogum = 1.2
+		# kepenk kalkar, kapı açılır; ilk müşteri kapı açıldıktan sonra gelir
+		_dogum = maxf(1.2, dukkan.dukkani_ac() + .2)
 		arayuz.ana.visible = false
 		sahne("kasa")
 		Durum.kaydet()
@@ -352,6 +366,8 @@ func gunu_atla() -> void:
 
 func gun_sonu() -> void:
 	hal = "bitti"
+	# son müşteri çıktı: kapı kapanır, kepenk iner
+	dukkan.dukkani_kapa()
 	tablet.kapat()
 	arayuz.ipucu("")
 	arayuz.el_goster(Vector3.INF, Vector3.INF)
@@ -391,7 +407,7 @@ func gun_sonu() -> void:
 	for p: String in Durum.personel:
 		maaslar += maas(p, Durum.seviye(p))
 	Durum.para -= kira + maaslar
-	var hd := hedef()
+	var hd := maxi(gun_hedef, hedef())
 	var y := [int(gunluk["ciro"]) >= hd, int(gunluk["kacan"]) == 0, int(gunluk["hata"]) == 0 and bos == 0]
 	# atlanan günde yıldız, rozet ve görev ilerlemesi yok
 	if not atla.is_empty():
@@ -474,6 +490,7 @@ func gece_basla() -> void:
 		arayuz.hikaye(ak["sayfa"], func() -> void: gece_basla(), se, false)
 		return
 	hal = "gece"
+	dukkan.dukkani_kapa(false)
 	zaman = Veri.GUN_SURE
 	dukkan.saat(20.6)
 	_personel_diz()
@@ -505,6 +522,9 @@ func gunu_bitir() -> void:
 	Durum.gece = false
 	var h := _defter_sabah()
 	sabah()
+	var dede := hal == "hazirlik" and dede_yardim_gerek()
+	if dede:
+		dede_yardim()
 	Durum.kaydet()
 	Ses.cal("kapi")
 	arayuz.bildir("%d. gün. %s" % [Durum.gun, "Siparişler geldi: %d parça mal." % gelen if gelen > 0 else "Bu sabah gelen sipariş yok."], Color("2c8a55") if gelen > 0 else Color("6b4a34"))
@@ -513,6 +533,70 @@ func gunu_bitir() -> void:
 		arayuz.bildir("Nuri Abi bugün için %d koli sipariş vermişti." % n, Color("2c5f8a"))
 	for x: Array in h:
 		arayuz.bildir(x[0], x[1], 6.0)
+
+
+## Kasa boş, raf, depo ve yolda hiç mal yok, en ucuz koliye bile para yetmiyorsa
+## dükkân ertesi gün açılamaz: Halil Dede yardıma gelir
+func dede_yardim_gerek() -> bool:
+	var mal := 0
+	for y: Dictionary in Durum.yuvalar:
+		mal += int(y["adet"])
+	for u: String in Durum.depo:
+		mal += int(Durum.depo[u])
+	for u: String in Durum.yolda:
+		mal += int(Durum.yolda[u])
+	if mal >= 3:
+		return false
+	return Durum.para < en_ucuz_koli()
+
+
+func en_ucuz_koli() -> int:
+	var en := 1 << 30
+	for u: String in Durum.urunler:
+		en = mini(en, Veri.koli_fiyat(u, false))
+	return en if en < 1 << 30 else 0
+
+
+## Dedenin harçlığı: ilkinde bol, sonra azalır; dördüncüden sonra
+## "son kez" der ama torununu yine de aç bırakmaz (en ucuz dört koli kadar)
+func dede_yardim_tutar() -> int:
+	var l: Array[int] = []
+	for u: String in Durum.urunler:
+		l.append(Veri.koli_fiyat(u, false))
+	l.sort()
+	var dort := 0
+	for i in mini(4, l.size()):
+		dort += l[i]
+	var n := int(Durum.olay.get("dede_yardim", 0))
+	var t: int = int([6, 5, 4][mini(n, 2)]) * dort / 4
+	# kasa eksideyse (kira, maaş) önce o kapanır
+	t += maxi(0, -Durum.para)
+	return maxi(10000, int(ceil(t / 5000.0)) * 5000)
+
+
+func dede_yardim() -> void:
+	var n := int(Durum.olay.get("dede_yardim", 0))
+	var t := dede_yardim_tutar()
+	Durum.olay["dede_yardim"] = n + 1
+	Durum.para += t
+	Durum.say("dede_yardim")
+	var sayfa := []
+	if n == 0:
+		sayfa = [
+			["Kepenk inik kalacak mı?", "Kasada para yok, raflar bomboş. Sabah kepengin önünde dikilirken arkandan tanıdık bir öksürük duyuyorsun.", ""],
+			["Halil Dede geldi", "“Ben de ilk yıl bir kış iflasın kıyısından döndüm evladım. Al şunu, mal al, rafları doldur. Ama hesabını iyi tut, fiyatı da insaflı koy.”\n\nDede eline %s sıkıştırıyor." % Veri.tl(t)],
+		]
+	elif n < 3:
+		sayfa = [
+			["Dede yine kapıda", "“Yine mi tamtakır kuru bakkal? Sipariş verirken kasayı düşün, bir koli fazlası da yarın lazım olur.”\n\nDede bu sefer %s bırakıyor." % Veri.tl(t)],
+		]
+	else:
+		sayfa = [
+			["Dedenin emekli maaşı", "“Emekli maaşının yarısı yine sana gitti evladım. Ama torunumu aç bırakmam. Bu dükkân babamdan yadigâr, batırma.”\n\nDede %s bırakıp sessizce çıkıyor." % Veri.tl(t)],
+		]
+	arayuz.hikaye(sayfa, func() -> void:
+		arayuz.bildir("Halil Dede kasaya %s koydu. Önce raflardaki eksik malı sipariş et." % Veri.tl(t), Color("2c8a55"), 8.0)
+		Durum.kaydet())
 
 
 func _oto_siparis() -> int:
@@ -864,7 +948,7 @@ func _arayuz_isle() -> void:
 	_hedef_t -= get_process_delta_time()
 	if _hedef_t <= 0.0:
 		_hedef_t = 1.0
-		_hedef_c = hedef()
+		_hedef_c = gunun_hedefi()
 	arayuz.bilgi(Durum.gun, saat(), Durum.para, gunluk["ciro"], _hedef_c, hal in ["acik", "kapaniyor"])
 	var v := dukkan.gorunum
 	arayuz.rozet_yaz("kasa", sira.size() + (1 if kasadaki else 0) if v in Dukkan.raflar() else 0)

@@ -95,7 +95,10 @@ func isle(d: float) -> void:
 			var u: String = m.sepet[i]
 			toplam += int(round(Durum.satis(u) * float(m.kilo.get(u, 1)) * (.92 if Gorsel.kg(u) else 1.0) / 25.0)) * 25 if Gorsel.kg(u) else Durum.satis(u)
 			kol = .45
-			Ses.cal("bip", 1.1)
+			if not main.olay.elektrik_yok():
+				Ses.cal("bip", 1.1)
+			else:
+				Ses.cal("tus", 1.1)
 			create_tween().tween_property(g, "position", Vector3(-2.75 + ox + (i % 3) * .08, MASA_Y, .2 + (i / 3) * .06), .25)
 			t = ara
 			return

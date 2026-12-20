@@ -28,13 +28,13 @@ def kutu(x0,x1,y0,y1,z0,z1,k,pah=.008,rot=0):
         for p in o.data.polygons: p.use_smooth=True
         md.harden_normals=True
     return kayit(o,k)
-def sil(x,y0,y1,z,r0,r1,k,seg=20,eks=None):
+def sil(x,y0,y1,z,r0,r1,k,seg=32,eks=None):
     bpy.ops.mesh.primitive_cone_add(vertices=seg,radius1=r0,radius2=r1,depth=y1-y0); o=bpy.context.object; o.location=G((x,(y0+y1)/2,z))
     if eks=='x': o.rotation_euler=(0,math.pi/2,0)
     if eks=='z': o.rotation_euler=(math.pi/2,0,0)
     for p in o.data.polygons: p.use_smooth=len(p.vertices)<5
     return kayit(o,k)
-def kure(x,y,z,r,k,sx=1,sy=1,sz=1,seg=14):
+def kure(x,y,z,r,k,sx=1,sy=1,sz=1,seg=24):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=seg*2//3,radius=r); o=bpy.context.object; o.location=G((x,y,z)); o.scale=(sx,sz,sy)
     for p in o.data.polygons: p.use_smooth=True
     return kayit(o,k)
@@ -64,13 +64,13 @@ def oda(Z0):
     kutu(-1.97,-.36,.925,.955,-.38,.34,'metal'); kutu(-.28,.28,.925,.950,-.38,.34,'metal'); kutu(.40,1.16,.925,.94,-.38,.34,'metal')
     # satılık sanılmasın: patates/soğan çuvalları yerine saksı çiçekleri
     for cx,cz in((-3.15,z+.55),(-2.45,z+.50)):
-        sil(cx,0,.34,cz,.15,.15,'toprak',18); sil(cx,.31,.37,cz,.18,.18,'toprak',18)
+        sil(cx,0,.34,cz,.15,.15,'toprak',32); sil(cx,.31,.37,cz,.18,.18,'toprak',32)
         import random; random.seed(int(cx*10))
-        for i in range(14): a=random.random()*6.28; r=random.random()**.5*.17; kure(cx+r*math.cos(a),.50+random.random()*.42,cz+r*math.sin(a),.10,'bitki',1.1,.9,1,8)
+        for i in range(14): a=random.random()*6.28; r=random.random()**.5*.17; kure(cx+r*math.cos(a),.50+random.random()*.42,cz+r*math.sin(a),.10,'bitki',1.1,.9,1,16)
     kutu(.35,1.05,0,.05,z+.25,z+.6,'koyu')
     for s in(.37,1.03): kutu(s-.012,s+.012,0,1.0,z+.28,z+.31,'koyu'); kutu(s-.012,s+.012,0,.5,z+.55,z+.58,'koyu')
     for y,zz in((.30,z+.5),(.62,z+.38)): kutu(.38,1.02,y-.015,y,zz-.10,zz+.10,'koyu')
-    for lx,lz in lambalar(Z0): sil(lx,H-.5,H,lz,.008,.008,'koyu',6); sil(lx,H-.68,H-.48,lz,.20,.05,'yesil',24); kure(lx,H-.66,lz,.07,'isik')
+    for lx,lz in lambalar(Z0): sil(lx,H-.5,H,lz,.008,.008,'koyu',6); sil(lx,H-.68,H-.48,lz,.20,.05,'yesil',40); kure(lx,H-.66,lz,.07,'isik')
 def lambalar(Z0): return [(x,zz) for zz in ((-1.2,-3.8) if Z0>-7 else (-1.2,-3.9,-6.6)) for x in(-2.2,0,2.2)]
 def raf(zc):
     g=.75; x0=X0+.03; x1=X0+.52
@@ -187,7 +187,7 @@ def koli():
 def araba():
     kutu(-1.62,1.62,.52,.56,-.22,.22,'ahsap',.01); kutu(-1.62,1.62,.44,.52,.20,.22,'yesil',.006)
     for s in(-1,1):
-        for q in(-1,1): kutu(s*1.5-.03,s*1.5+.03,.08,.52,q*.17-.03,q*.17+.03,'ahsap_koyu'); sil(s*1.5,-.03,.03,q*.17,.06,.06,'koyu',14,'z').location=G((s*1.5,.06,q*.17))
+        for q in(-1,1): kutu(s*1.5-.03,s*1.5+.03,.08,.52,q*.17-.03,q*.17+.03,'ahsap_koyu'); sil(s*1.5,-.03,.03,q*.17,.06,.06,'koyu',24,'z').location=G((s*1.5,.06,q*.17))
     kutu(-1.55,1.55,.2,.23,-.2,.2,'ahsap_koyu')
 def posetlik():
     kutu(-.10,.10,0,.02,-.07,.07,'metal'); 
@@ -221,8 +221,8 @@ def sepet():
     kutu(-w-.012,w+.012,h-.012,h+.006,-d_-.012,d_+.012,'kirmizi',.003).scale=(1,1,1)
 def bitki():
     sil(0,0,.30,0,.13,.18,'toprak')
-    for i in range(22): a=i*2.4; r=.05+.012*i; kure(r*math.cos(a),.62+.035*i,r*math.sin(a),.12,'bitki',1.3,.35,.8,8)
-    sil(0,.28,.8,0,.02,.015,'ahsap_koyu',8)
+    for i in range(22): a=i*2.4; r=.05+.012*i; kure(r*math.cos(a),.62+.035*i,r*math.sin(a),.12,'bitki',1.3,.35,.8,16)
+    sil(0,.28,.8,0,.02,.015,'ahsap_koyu',12)
 def tablet():
     kutu(-.17,.17,0,.018,-.12,.12,'koyu',.008); kutu(-.05,.05,-.04,0,-.10,-.06,'metal',.004)
 def pos2():

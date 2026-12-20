@@ -70,16 +70,16 @@ static func manav_mesh(u: String) -> Mesh:
 		var cb: Vector3 = Veri.URUN[u]["b"]
 		c.radius = cb.x / 2
 		c.height = cb.y
-		c.radial_segments = 10
-		c.rings = 3
+		c.radial_segments = 24
+		c.rings = 8
 		_mesh[k] = c
 	if not _mesh.has(k):
 		var s := SphereMesh.new()
 		var b: Vector3 = Veri.URUN[u]["b"]
 		s.radius = b.x / 2
 		s.height = b.y
-		s.radial_segments = 12
-		s.rings = 6
+		s.radial_segments = 32
+		s.rings = 16
 		_mesh[k] = s
 	return _mesh[k]
 
