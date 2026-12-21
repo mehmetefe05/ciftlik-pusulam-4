@@ -1,0 +1,79 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+CIZIM 01_surus_ana_cadde çağrı=135 üçgen=151778
+EKRAN 01_surus_ana_cadde
+CIZIM 02_galeri_onu çağrı=122 üçgen=184135
+EKRAN 02_galeri_onu
+CIZIM 03_galeri_saha çağrı=144 üçgen=133868
+EKRAN 03_galeri_saha
+CIZIM 04_galeri_giris çağrı=143 üçgen=123624
+EKRAN 04_galeri_giris
+CIZIM 05_galeri_ofis çağrı=153 üçgen=168936
+EKRAN 05_galeri_ofis
+CIZIM 05b_galeri_masa çağrı=157 üçgen=150203
+EKRAN 05b_galeri_masa
+CIZIM 12_alis_bildirim çağrı=129 üçgen=149047
+EKRAN 12_alis_bildirim
+CIZIM 12_alis_soru çağrı=127 üçgen=154020
+EKRAN 12_alis_soru
+CIZIM 12_alis_incele çağrı=132 üçgen=155014
+EKRAN 12_alis_incele
+CIZIM 12_alis_inceleme_lastik çağrı=145 üçgen=167242
+EKRAN 12_alis_inceleme_lastik
+CIZIM 12_alis_inceleme_on çağrı=138 üçgen=173981
+EKRAN 12_alis_inceleme_on
+CIZIM 12_alis_pazarlik çağrı=172 üçgen=202739
+EKRAN 12_alis_pazarlik
+CIZIM 12_alis_odeme çağrı=125 üçgen=168738
+EKRAN 12_alis_odeme
+CIZIM 12_alis_odeme_sayildi çağrı=159 üçgen=169194
+EKRAN 12_alis_odeme_sayildi
+CIZIM 12_alis_imza çağrı=180 üçgen=202903
+EKRAN 12_alis_imza
+CIZIM 12_alis_imza_atildi çağrı=186 üçgen=203499
+EKRAN 12_alis_imza_atildi
+CIZIM 12_alis_fiyat çağrı=129 üçgen=166174
+EKRAN 12_alis_fiyat
+satıcı adımları: ["bildirim", "soru", "incele", "pazarlik", "pazarlik", "odeme", "imza", "fiyat", ""] sonuç: alindi
+TEST tamam: satıcıdan araç alındı (alindi)
+TEST tamam: göz kontrolü, pazarlık, ödeme ve imza adımları geçildi
+TEST tamam: kasadan ödendi (₺ 4700)
+TEST tamam: araç sahada, fiyat kartı asılı (₺ 6200)
+TEST tamam: kamerayla dönülünce lastik ve kaporta incelendi (["boya", "lastik", "ic", "kaporta", "motor"])
+inceleme: bulunan satır 5, görülebilir kusur 2, bilinen ["İçeride sigara kokusu var", "Akü zayıf görünüyor"]
+CIZIM 13_saha_fiyat_karti çağrı=176 üçgen=157502
+EKRAN 13_saha_fiyat_karti
+CIZIM 14_satis_bildirim çağrı=146 üçgen=156246
+EKRAN 14_satis_bildirim
+CIZIM 14_satis_soru çağrı=114 üçgen=161732
+EKRAN 14_satis_soru
+CIZIM 14_satis_pazarlik çağrı=175 üçgen=182550
+EKRAN 14_satis_pazarlik
+CIZIM 14_satis_sayma çağrı=163 üçgen=168003
+EKRAN 14_satis_sayma
+CIZIM 14_satis_sayma_bitti çağrı=162 üçgen=166748
+EKRAN 14_satis_sayma_bitti
+CIZIM 14_satis_imza çağrı=217 üçgen=182956
+EKRAN 14_satis_imza
+CIZIM 14_satis_imza_atildi çağrı=223 üçgen=183552
+EKRAN 14_satis_imza_atildi
+alıcı adımları: ["bildirim", "soru", "pazarlik", "pazarlik", "sayma", "soru", "imza", "soru", ""] sonuç: satildi anlaşma: 4800
+TEST tamam: araç alıcıya satıldı (satildi)
+TEST tamam: para sayma ve imza adımları geçildi
+TEST tamam: satılan araç sahadan kalktı
+TEST tamam: eksik para fark edildi, kasaya tam girdi (₺ 4800)
+CIZIM 06_meydan çağrı=101 üçgen=120450
+EKRAN 06_meydan
+CIZIM 07_oto_pazari çağrı=123 üçgen=128390
+EKRAN 07_oto_pazari
+CIZIM 08_villa_yolu_aksam çağrı=99 üçgen=135354
+EKRAN 08_villa_yolu_aksam
+CIZIM 09_direksiyon_kontrolu çağrı=124 üçgen=134653
+EKRAN 09_direksiyon_kontrolu
+CIZIM 10_ayarlar çağrı=156 üçgen=162748
+EKRAN 10_ayarlar
+CIZIM 11_dusuk_kalite çağrı=98 üçgen=68472
+EKRAN 11_dusuk_kalite
