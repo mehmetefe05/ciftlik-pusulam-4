@@ -1,0 +1,14 @@
+IMIDO GAMES açılış animasyonu (Godot 4.3)
+
+1. Bu "imido_acilis" klasörünü oyun projesinin ana klasörüne (res://) kopyala.
+2. Godot'da imido_acilis/acilis.tscn sahnesini aç, "Sonraki Sahne" alanına oyunun
+   eski ana sahnesini seç (örnek: res://scenes/menu.tscn).
+3. Proje Ayarları > Uygulama > Çalıştır > Ana Sahne = res://imido_acilis/acilis.tscn
+
+Animasyon 3,4 saniye sürer, sonra sonraki sahneye geçer. Ekrana dokunmak, fareyle
+tıklamak ya da bir tuşa basmak animasyonu geçer (ilk 0,3 sn hariç).
+Sesi kapatmak için sahnede "Ses Acik" kutusunu kaldır.
+Bitişte "bitti" sinyali de gönderilir.
+
+Ses ve tüm görseller bu iş için sıfırdan üretildi, telif sorunu yok.
+Yazı tipi: "GAMES" yazısında Inter (SIL Open Font License) kullanıldı, resme gömülü.
