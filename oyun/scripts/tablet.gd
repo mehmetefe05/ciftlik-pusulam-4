@@ -665,6 +665,11 @@ func _harita_ekle() -> void:
 
 
 func _zincir_kilit() -> void:
+	if not Durum.hikaye_bitti and Durum.mekan != "market":
+		# hikâye bitmeden şubelerin nasıl açılacağı söylenmez (sürprizi bozmasın)
+		_ic.add_child(Arayuz.yazi(Dil.t("Şubeler"), 28, Arayuz.KIRMIZI, 800))
+		_kart(_ic, load(Dil.doku("ik_sube")), Dil.t("Kilitli"), Dil.t("Gün 30'u bekle."), true, Arayuz.GRI)
+		return
 	_ic.add_child(Arayuz.yazi(Dil.t("Halil Zinciri: başka mahallelere şube aç, rakip MegaMart'la şehri kapış."), 28, Arayuz.KIRMIZI, 800))
 	var neden := Holding.zincir_kurulabilir()
 	var h := _kart(_ic, load(Dil.doku("ik_sube")), Dil.t("Halil Zinciri'ni kur"), Dil.t("Sınırsız şube, merkez depo, kamyonlar ve MegaMart kapışması. Gerekenler: Halil Market, açık %d şube, %s.\n%s") % [Holding.ZINCIR_SUBE, Veri.tl(Holding.ZINCIR_FIYAT), neden if neden != "" else Dil.t("Hazırsın!")], neden != "", Arayuz.YESIL if neden == "" else Arayuz.GRI)

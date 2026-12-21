@@ -1518,3 +1518,5 @@
 1477|veri.gd:461|İşçiler sabah erkenden gelir: ekmek, çay, su. Fiyata duyarlılar.
 1478|veri.gd:461|Merkez Süpermarket
 1479|veri.gd:461|Eski Ucuz Zincir binası. Büyük ciro, büyük masraf.
+1521|tablet.gd:672|Kilitli
+1522|tablet.gd:672|Gün 30'u bekle.

@@ -1518,3 +1518,5 @@
 1518|Grandpa's pension
 1519|\"Half my pension went to you again, son. But I won't let my grandson go hungry. This store came from my father. Don't let it sink.\"\n\nGrandpa leaves %s and quietly heads out.
 1520|Grandpa Harold put %s in the register. Order the products your shelves are missing first.
+1521|Locked
+1522|Wait for day 30.

@@ -1518,3 +1518,5 @@
 1518|La pensión del abuelo
 1519|\"Otra vez se te fue la mitad de mi pensión, mijo. Pero a mi nieto no lo dejo con hambre. Esta tienda me la dejó mi padre. No la hundas.\"\n\nEl abuelo deja %s y sale sin hacer ruido.
 1520|El abuelo Hilario puso %s en la caja. Primero pide lo que les falta a los estantes.
+1521|Bloqueado
+1522|Espera al día 30.

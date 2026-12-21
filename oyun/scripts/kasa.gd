@@ -377,6 +377,9 @@ func _process(delta: float) -> void:
 		if _oto_ok <= 0.0:
 			_oto_ok = 1.1
 			for e in esya:
+				# tartıya giderken hareketi kesildiyse (oyuncu tuttu ya da bant çekti) işaret bayatlar: yeniden denenir
+				if e.get("tartida", false) and not e["okundu"] and not (e.has("tw") and e["tw"] and (e["tw"] as Tween).is_valid()):
+					e["tartida"] = false
 				if e["okundu"] or e.get("tartida", false):
 					continue
 				var kg := Gorsel.kg(e["u"])
@@ -472,8 +475,9 @@ func baslat(mu: Musteri) -> void:
 		var e := {"n": g, "u": u, "okundu": false, "ev": ev, "tur": "esya", "h": ev, "i": i, "tw": tw}
 		if Gorsel.kg(u):
 			# tartıda görünen ağırlık: alınan kilonun biraz altı
-			var kg := float(m.kilo.get(u, 1)) - rng.randf_range(0, .3)
-			e["kg"] = snappedf(kg, .005)
+			var kg := snappedf(float(m.kilo.get(u, 1)) - rng.randf_range(0, .3), .005)
+			e["kg"] = kg
+			# fiyat ekranda görünen ağırlıkla hesaplanır
 			e["fiyat"] = int(round(kg * Durum.satis(u) / 25.0)) * 25
 		esya.append(e)
 	ekran_yaz()
@@ -549,7 +553,8 @@ func _bant_ilerlet() -> void:
 	var i := 0
 	var mot := 0.0
 	for o in esya:
-		if not o["okundu"]:
+		# tartıya giden ürün bantta değil: yerine geri çekilmez (yoksa tartılmadan kalıyordu)
+		if not o["okundu"] and not o.get("tartida", false):
 			o["ev"].x = (-.50 - .33 * i if esya.size() <= 4 else -.50 - .34 * (i / 2) - .06 * (i % 2)) + mot
 			if o != tut:
 				_git(o, o["ev"])
@@ -1060,6 +1065,8 @@ func dokun(p: Vector2) -> void:
 		if not e.is_empty():
 			if e.has("tw") and e["tw"]:
 				e["tw"].kill()
+			# otomatik tartıya giderken tutulan ürün oyuncunun elinde: tartı işi bırakılır
+			e["tartida"] = false
 			tut = e
 			e["fark"] = dk.duzlem(p, Plane(Vector3.UP, Y + .14)) - (e["n"] as Node3D).position
 			e["fark"].y = 0

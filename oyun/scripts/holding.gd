@@ -54,6 +54,8 @@ static func sube_alinabilir() -> bool:
 
 static func zincir_kurulabilir() -> String:
 	if Durum.mekan != "market":
+		if not Durum.hikaye_bitti:
+			return Dil.t("Gün 30'u bekle.")
 		return Dil.t("Önce 30. güne ulaşıp Halil Market'e taşınmalısın.")
 	if Durum.subeler.size() < ZINCIR_SUBE:
 		return Dil.t("Önce %d şube aç (şu an %d).") % [ZINCIR_SUBE, Durum.subeler.size()]
