@@ -314,7 +314,7 @@ func ekonomi() -> void:
 	main.bot = true
 	Engine.time_scale = 4.0
 	await bekle(.8)
-	if bul("oyna"):
+	if not main.arayuz.find_children("oyna", "Button", true, false).is_empty():
 		await dugme(bul("oyna"))
 		await bekle(.4)
 	for i in 9:
@@ -323,10 +323,18 @@ func ekonomi() -> void:
 		await dugme(bul("hikaye_devam"))
 		await bekle(.15)
 	await sahne_gec()
-	if Durum.mekan == "market":
+	# hikâye sonunda markete taşınınca sahne yeniden yüklenir: ölçüm kaldığı günden sürer
+	var devam: Dictionary = Engine.get_meta("eko_devam", {})
+	if Engine.has_meta("eko_devam"):
+		Engine.remove_meta("eko_devam")
+	if Durum.mekan == "market" and devam.is_empty():
 		Durum.para = 5000000
 	var gunler := int(OS.get_environment("GUN")) if OS.get_environment("GUN") != "" else 40
-	for g in gunler:
+	# oyuncu tipi: dengeli, ucuz (fiyatlar %80), pahali (%120, fahiş sınırı), erken (personel ve kasa
+	# geliştirmelerini ilk fırsatta alır), stok (önerilenin iki katı sipariş verir)
+	var profil := OS.get_environment("PROFIL") if OS.get_environment("PROFIL") != "" else "dengeli"
+	var eko: Dictionary = devam.get("eko", {"en_az": Durum.para, "en_az_gun": 0, "kar": [0, 0], "ciro": [0, 0], "musteri": [0, 0], "yok": [0, 0], "ilk_kar": -1, "zarf": 0, "olay": {}})
+	for g in range(int(devam.get("g", 0)), gunler):
 		await sahne_gec()
 		for w in 40:
 			if main.hal == "hazirlik":
@@ -346,11 +354,31 @@ func ekonomi() -> void:
 			if e > 0:
 				Durum.depo[u] = int(Durum.depo[u]) - e
 				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + e
+		var fy := {"ucuz": 80, "pahali": 120}.get(profil, 100) as int
+		for u: String in Durum.urunler:
+			if fy == 100:
+				Durum.fiyat.erase(u)
+			else:
+				Durum.fiyat[u] = fy
 		var p0 := Durum.para
 		main.gunu_atla()
 		await bekle(.4)
 		var s: Dictionary = main.son_rapor
-		print("EKO gün %d | ciro %d | kâr %d | kira %d | maaş %d | müşteri %d | kaçan %d | para %d | ürün %d | ün %d" % [s.get("gun", 0), int(s.get("ciro", 0)) / 100, int(s.get("kar", 0)) / 100, int(s.get("kira", 0)) / 100, int(s.get("maas", 0)) / 100, int(s.get("musteri", 0)), int(s.get("kacan", 0)), Durum.para / 100, Durum.urunler.size(), Durum.un()])
+		print("EKO gün %d | ciro %d | kâr %d | kira %d | maaş %d | müşteri %d | kaçan %d | para %d | ürün %d | ün %d | yok %d | pay %d | %s" % [s.get("gun", 0), int(s.get("ciro", 0)) / 100, int(s.get("kar", 0)) / 100, int(s.get("kira", 0)) / 100, int(s.get("maas", 0)) / 100, int(s.get("musteri", 0)), int(s.get("kacan", 0)), Durum.para / 100, Durum.urunler.size(), Durum.un(), int(s.get("yok", 0)), Durum.pay, Durum.mekan])
+		var yari := 0 if int(s.get("gun", 0)) <= Veri.FINAL_GUN else 1
+		eko["kar"][yari] += int(s.get("kar", 0))
+		eko["ciro"][yari] += int(s.get("ciro", 0))
+		eko["musteri"][yari] += int(s.get("musteri", 0))
+		eko["yok"][yari] += int(s.get("yok", 0))
+		if int(s.get("kar", 0)) > 0 and int(eko["ilk_kar"]) < 0:
+			eko["ilk_kar"] = int(s.get("gun", 0))
+		if s.get("zarf", false):
+			eko["zarf"] += 1
+		if Durum.para < int(eko["en_az"]):
+			eko["en_az"] = Durum.para
+			eko["en_az_gun"] = int(s.get("gun", 0))
+		if int(s.get("gun", 0)) == Veri.FINAL_GUN:
+			eko["para30"] = Durum.para
 		for x: String in s.get("olay", []):
 			print("     olay: ", x)
 		# büyüme: kasanın üçte birini geçmeyen en ucuz geliştirme ve ürün
@@ -361,9 +389,12 @@ func ekonomi() -> void:
 		# personel: şartı tutan ve parası yeten ilk kişi
 		for pk: String in Veri.PERSONEL:
 			var pv: Dictionary = Veri.PERSONEL[pk]
-			if not Durum.personel.has(pk) and Durum.sart_tamam(pv["sart"]) and int(pv["fiyat"]) * 3 < Durum.para and not (pk == "cirak2" and Durum.mekan != "market"):
+			if Durum.mekan != "market" and Durum.gun < int(pv.get("gun", 0)):
+				continue
+			if not Durum.personel.has(pk) and Durum.sart_tamam(pv["sart"]) and int(pv["fiyat"]) * (1 if profil == "erken" else 3) < Durum.para and not (pk == "cirak2" and Durum.mekan != "market"):
 				if main.ise_al(pk):
 					print("     işe aldı: ", pk)
+					eko["olay"][pk] = Durum.gun
 				break
 		# Halil Holding: zincir, şube, müdür, yelpaze, kamyon, depo
 		if Durum.mekan == "market" and not Holding.zincir() and Holding.zincir_kurulabilir() == "" and Durum.para > Holding.ZINCIR_FIYAT * 1.3:
@@ -414,11 +445,19 @@ func ekonomi() -> void:
 				continue
 			if gv.has("sart") and not Durum.sart_tamam(gv["sart"]):
 				continue
+			# oyuncu tabletten günü gelmeden alamaz (tablet.gd ile aynı kural)
+			if Durum.mekan != "market" and Durum.gun < int(gv.get("gun", 0)):
+				continue
 			adaylar.append([int(gv["fiyat"]), k])
-		adaylar.sort()
-		if not adaylar.is_empty() and adaylar[0][0] * 3 < Durum.para:
+		# erken otomasyon: kasa geliştirmeleri fiyatına bakılmadan önce gelir
+		adaylar.sort_custom(func(a: Array, b: Array) -> bool:
+			var ka := 0 if profil == "erken" and Veri.GELISTIRME[a[1]].get("ik", "") == "kasa" else 1
+			var kb := 0 if profil == "erken" and Veri.GELISTIRME[b[1]].get("ik", "") == "kasa" else 1
+			return [ka, a[0]] < [kb, b[0]])
+		if not adaylar.is_empty() and float(adaylar[0][0]) * (1.2 if profil == "erken" else 3.0) < Durum.para:
 			if main.gelistirme_al(adaylar[0][1]):
 				print("     aldı: ", adaylar[0][1])
+				eko["olay"][adaylar[0][1]] = Durum.gun
 		for u: String in Veri.URUN:
 			if Durum.urunler.has(u) or (Veri.URUN[u].get("mekan", "") == "market" and Durum.mekan != "market"):
 				continue
@@ -432,13 +471,20 @@ func ekonomi() -> void:
 		var kal := Durum.para
 		for tur in 3:
 			for u: String in Durum.urunler:
-				if int(sepet.get(u, 0)) < Durum.oneri(u, true) and Veri.koli_fiyat(u, false) <= kal:
+				if int(sepet.get(u, 0)) < Durum.oneri(u, true) * (2 if profil == "stok" else 1) and Veri.koli_fiyat(u, false) <= kal:
 					sepet[u] = int(sepet.get(u, 0)) + 1
 					kal -= Veri.koli_fiyat(u, false)
 		if not sepet.is_empty():
 			main.siparis(sepet, false)
+		Engine.set_meta("eko_devam", {"eko": eko, "g": g + 1})
 		main.gunu_bitir()
 		await bekle(.6)
+	var ol_s := []
+	for k: String in ["barkod", "okuyucu", "ototarti", "otookuyucu", "cirak", "tedarikci", "kasiyer", "genislet"]:
+		ol_s.append("%s:%s" % [k, str(eko["olay"].get(k, "-"))])
+	print("EKO ÖZET %s | gün30 para %d | 1-30 ciro %d kâr %d müşteri %d yok %d | 31+ ciro %d kâr %d müşteri %d yok %d | ilk kârlı gün %d | en düşük para %d (gün %d) | dede zarfı %d | %s" % [profil, int(eko.get("para30", 0)) / 100, int(eko["ciro"][0]) / 100, int(eko["kar"][0]) / 100, eko["musteri"][0], eko["yok"][0], int(eko["ciro"][1]) / 100, int(eko["kar"][1]) / 100, eko["musteri"][1], eko["yok"][1], eko["ilk_kar"], int(eko["en_az"]) / 100, eko["en_az_gun"], eko["zarf"], " ".join(ol_s)])
+	if Engine.has_meta("eko_devam"):
+		Engine.remove_meta("eko_devam")
 	print("EKO bitti: para %d TL, ün %d" % [Durum.para / 100, Durum.un()])
 	get_tree().quit(0)
 

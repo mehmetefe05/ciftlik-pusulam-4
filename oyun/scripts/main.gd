@@ -280,6 +280,9 @@ func _cirak_var() -> bool:
 
 ## Atlanan günde gelen müşterinin oynanan güne oranı (düğmede yazar)
 func atla_oran() -> float:
+	# ekonomi ölçümü: atlanan gün, bütün günü oynayan bir oyuncu gibi sayılır
+	if bot and OS.get_environment("TAM_OYUN") != "":
+		return 1.0
 	if Durum.mekan == "market":
 		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
 		return minf(.75, .5 + .04 * ks + (.1 if kasiyer_aktif() else 0.0))
@@ -303,6 +306,9 @@ func gunu_atla() -> void:
 	hal = "acik"
 	zaman = Veri.GUN_SURE * .5
 	var a := ara() / maxf(.05, olay.ara_carpan(saat()))
+	if bot and OS.get_environment("TAM_OYUN") != "":
+		# ölçümde mahalle payı ve günün olayı müşteri sayısını oynanan gündeki gibi etkiler
+		a = ara()
 	var n := int(Veri.GUN_SURE / a * atla_oran())
 	# çırak varsa sabah bütün raflar depodan dolmuş sayılır
 	if _cirak_var():
@@ -318,7 +324,8 @@ func gunu_atla() -> void:
 	var olay_s := ""
 	var oe: Dictionary = {"mac": [1.3, Dil.t("Akşam maç vardı: mahalle doldu, satış arttı.")], "kar": [.65, Dil.t("Kar yağdı: müşteri az geldi.")], "bayram": [1.25, Dil.t("Bayramdı: çocuklar harçlıkla geldi.")], "elektrik": [.8, Dil.t("Elektrik kesildi: kasalar yavaşladı, satış düştü.")], "dugun": [1.15, Dil.t("Mahallede düğün hazırlığı: sepetler kabarık.")], "zam": [.9, Dil.t("Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.")]}
 	if oe.has(olay.bugun):
-		n = int(n * float(oe[olay.bugun][0]))
+		if not (bot and OS.get_environment("TAM_OYUN") != ""):
+			n = int(n * float(oe[olay.bugun][0]))
 		olay_s = oe[olay.bugun][1]
 	var satilan := 0
 	var yok := 0
@@ -355,6 +362,7 @@ func gunu_atla() -> void:
 	for i in Veri.goz():
 		dukkan.yuva_say(i)
 	atla = {"satilan": satilan, "yok": yok, "olay": olay_s}
+	gunluk["yok"] = yok
 	if olay.bugun == "zabita":
 		# denetim atlanmaz: fahiş fiyat ve boş göz cezası yine kesilir
 		olay.zabita_karar()
@@ -410,6 +418,10 @@ func gun_sonu() -> void:
 	var hd := maxi(gun_hedef, hedef())
 	var y := [int(gunluk["ciro"]) >= hd, int(gunluk["kacan"]) == 0, int(gunluk["hata"]) == 0 and bos == 0]
 	# atlanan günde yıldız, rozet ve görev ilerlemesi yok
+	# (ekonomi ölçümünde atlanan gün oynanmış sayılır: hikâye ve mahalle payı da işler)
+	var tam := bot and OS.get_environment("TAM_OYUN") != ""
+	if tam:
+		atla = {}
 	if not atla.is_empty():
 		y = [false, false, false]
 	for k: bool in y:
