@@ -1520,3 +1520,6 @@
 1520|O vô Horácio deixou %s no caixa. Primeiro peça o que está faltando nas prateleiras.
 1521|Bloqueado
 1522|Espere o dia 30.
+1523|Caiu um temporal: ninguém foi ao centro, todo mundo veio aqui.
+1524|Por causa do preço, %d produtos ficaram na prateleira; %d vezes levaram uma opção mais barata.
+1525|Fama dos seus preços: %d%% (%s%d)

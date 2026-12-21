@@ -17,6 +17,7 @@ var kasiyer_acik := true
 var defter := {}             # kişi -> {borc, gun, guven}
 var gorev := 0
 var pay := 60                # mahalle payı (zincire karşı, yüzde)
+var fiyat_un := 50           # fiyat ünü: mahallede fiyatların nasıl konuşuluyor (0 pahalı, 100 ucuz)
 var fiyat := {}              # urun -> yüzde (100 = liste fiyatı)
 var zam := 100               # toptancı fiyat endeksi
 var rozet := {}
@@ -64,6 +65,7 @@ func sifirla() -> void:
 	gorev = 0
 	en_ciro = 0
 	pay = 60
+	fiyat_un = AlimAyar.UN_BASLANGIC
 	fiyat = {}
 	zam = 100
 	rozet = {}
@@ -92,7 +94,7 @@ func sifirla() -> void:
 	kayit_var = false
 
 
-const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan", "un_kar", "holding"]
+const ALAN := ["gun", "para", "yildiz", "itibar", "yuvalar", "depo", "yolda", "urunler", "gel", "personel", "kasiyer_acik", "defter", "gorev", "en_ciro", "gece", "hikaye", "muzik", "efekt", "gorulen", "pay", "fiyat", "zam", "rozet", "sayac", "unvan", "olay", "hikaye_bitti", "grafik", "esya", "kozmetik", "gorunum", "subeler", "mekan", "un_kar", "holding", "fiyat_un"]
 
 
 func kaydet() -> void:
@@ -114,6 +116,8 @@ func yukle() -> bool:
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(yol))
 	if not d is Dictionary or int(d.get("v", 0)) != 2:
 		return false
+	# eski kayıtta fiyat ünü yok: ortadan başlar
+	fiyat_un = AlimAyar.UN_BASLANGIC
 	for a: String in ALAN:
 		if not d.has(a):
 			continue

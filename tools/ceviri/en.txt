@@ -1520,3 +1520,6 @@
 1520|Grandpa Harold put %s in the register. Order the products your shelves are missing first.
 1521|Locked
 1522|Wait for day 30.
+1523|Snow day: nobody could get downtown, so everyone came to you.
+1524|Prices made shoppers skip %d items; %d times they picked a cheaper alternative.
+1525|Price reputation: %d%% (%s%d)

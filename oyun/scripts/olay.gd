@@ -341,7 +341,7 @@ func gun_sonu(s: Dictionary) -> Array:
 	# mahalle payı
 	if zincir_acik() or bugun == "acilis":
 		var once := Durum.pay
-		var d := 1.2 * y.count(true) - 1.0 * int(s["kacan"]) + (Durum.itibar - 50) * .04 + (100.0 - Durum.fiyat_endeksi()) * .25 - 1.0
+		var d := 1.2 * y.count(true) - 1.0 * int(s["kacan"]) + (Durum.itibar - 50) * .04 + (100.0 - Durum.fiyat_endeksi()) * AlimAyar.PAY_FIYAT - 1.0
 		if bugun == "indirim" or Durum.gun in [28, 29]:
 			d -= 2.0
 		Durum.pay = clampi(Durum.pay + int(round(d)), 5, 95)

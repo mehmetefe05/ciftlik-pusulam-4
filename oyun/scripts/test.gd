@@ -364,7 +364,7 @@ func ekonomi() -> void:
 		main.gunu_atla()
 		await bekle(.4)
 		var s: Dictionary = main.son_rapor
-		print("EKO gün %d | ciro %d | kâr %d | kira %d | maaş %d | müşteri %d | kaçan %d | para %d | ürün %d | ün %d | yok %d | pay %d | %s" % [s.get("gun", 0), int(s.get("ciro", 0)) / 100, int(s.get("kar", 0)) / 100, int(s.get("kira", 0)) / 100, int(s.get("maas", 0)) / 100, int(s.get("musteri", 0)), int(s.get("kacan", 0)), Durum.para / 100, Durum.urunler.size(), Durum.un(), int(s.get("yok", 0)), Durum.pay, Durum.mekan])
+		print("EKO gün %d | ciro %d | kâr %d | kira %d | maaş %d | müşteri %d | kaçan %d | para %d | ürün %d | ün %d | yok %d | pay %d | %s | vazgeç %d ikame %d pahalı çıkan %d | fiyat ünü %d" % [s.get("gun", 0), int(s.get("ciro", 0)) / 100, int(s.get("kar", 0)) / 100, int(s.get("kira", 0)) / 100, int(s.get("maas", 0)) / 100, int(s.get("musteri", 0)), int(s.get("kacan", 0)), Durum.para / 100, Durum.urunler.size(), Durum.un(), int(s.get("yok", 0)), Durum.pay, Durum.mekan, int(s.get("vazgec", 0)), int(s.get("ikame", 0)), int(s.get("pahali_cikan", 0)), Durum.fiyat_un])
 		var yari := 0 if int(s.get("gun", 0)) <= Veri.FINAL_GUN else 1
 		eko["kar"][yari] += int(s.get("kar", 0))
 		eko["ciro"][yari] += int(s.get("ciro", 0))
@@ -721,6 +721,47 @@ func test() -> void:
 		if not Durum.urunler.has(u) and await tdugme("urun_" + u):
 			n += 1
 	ol(Durum.urunler.size() == Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market" and not Veri.URUN[u].get("ozel", false)).size() - 7, "bütün çeşitler alındı (%d)" % Durum.urunler.size())
+	# akıllı müşteri: fiyata bakar, benzerine geçer ya da vazgeçer (alim_karari.gd)
+	var tr := RandomNumberGenerator.new()
+	tr.seed = 11
+	var mert: Dictionary = Veri.TIPLER.filter(func(t: Dictionary) -> bool: return t["model"] == "mert")[0]
+	var derya: Dictionary = Veri.TIPLER.filter(func(t: Dictionary) -> bool: return t["model"] == "derya")[0]
+	ol(AlimKarari.kabul(mert, "cay", 1.0) == 1.0 and AlimKarari.kabul(derya, "cay", 1.3) > AlimKarari.kabul(mert, "cay", 1.3), "fiyat hassasiyeti: zengin müşteri pahalıya daha kolay katlanır")
+	var cift := []
+	for g: Array in AlimAyar.GRUP:
+		var var_olan := g.filter(func(u: String) -> bool: return Durum.yuva_bul(u) >= 0)
+		if var_olan.size() >= 2:
+			cift = [var_olan[0], var_olan[1]]
+			break
+	ol(cift.size() == 2, "benzer ürün çifti dükkânda var")
+	if cift.size() == 2:
+		var eski_f := Durum.fiyat.duplicate()
+		var yi := Durum.yuva_bul(cift[1])
+		var eski_a := int(Durum.yuvalar[yi]["adet"])
+		Durum.yuvalar[yi]["adet"] = 6
+		Durum.fiyat[cift[0]] = 140
+		Durum.fiyat.erase(cift[1])
+		var say := {"al": 0, "ikame": 0, "vazgec": 0}
+		for k in 300:
+			var kr := AlimKarari.karar(mert, cift[0], tr, 1000000)
+			say[kr["ne"]] += 1
+		ol(say["ikame"] > 20 and say["vazgec"] > 20 and say["al"] < 200, "pahalı üründe öğrenci benzerine geçiyor ya da vazgeçiyor (%s)" % str(say))
+		Durum.fiyat.erase(cift[0])
+		var hep_al := true
+		for k in 100:
+			if AlimKarari.karar(mert, cift[0], tr, 1000000)["ne"] != "al":
+				hep_al = false
+		ol(hep_al, "normal fiyatta herkes alıyor")
+		ol(AlimKarari.karar(mert, cift[0], tr, 10)["ne"] != "al", "bütçesi yetmeyen almıyor")
+		var fu := Durum.fiyat_un
+		for u: String in Durum.urunler:
+			Durum.fiyat[u] = 120
+		AlimKarari.un_guncelle(100, 30)
+		ol(Durum.fiyat_un < fu and AlimKarari.ara_carpan() > 1.0, "pahalı fiyat ünü düşürüyor, müşteri seyrekleşiyor")
+		Durum.fiyat_un = fu
+		Durum.fiyat = eski_f
+		Durum.yuvalar[yi]["adet"] = eski_a
+	ol("fiyat_un" in Durum.ALAN, "fiyat ünü kayda yazılıyor")
 	await tab("gorev")
 	var gs := 0
 	while await tdugme("odul"):
