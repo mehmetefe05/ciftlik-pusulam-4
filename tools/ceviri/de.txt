@@ -1518,3 +1518,5 @@
 1518|Opas Rente
 1519|„Schon wieder ist die Hälfte meiner Rente bei dir gelandet, mein Junge. Aber meinen Enkel lass ich nicht hungern. Der Laden ist noch von meinem Vater. Fahr ihn nicht an die Wand.“\n\nOpa lässt %s da und geht leise hinaus.
 1520|Opa Heinrich hat %s in die Kasse gelegt. Bestell zuerst, was in den Regalen fehlt.
+1521|Gesperrt
+1522|Warte auf Tag 30.

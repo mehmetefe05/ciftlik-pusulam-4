@@ -1518,3 +1518,5 @@
 1518|Uang pensiun Kakek
 1519|\"Separuh uang pensiun Kakek lari ke kamu lagi, Nak. Tapi cucu Kakek nggak akan Kakek biarkan kelaparan. Warung ini peninggalan ayah Kakek. Jangan sampai bangkrut.\"\n\nKakek meninggalkan %s lalu pergi diam-diam.
 1520|Kakek Harun menaruh %s di kasir. Pesan dulu barang yang kosong di rak.
+1521|Terkunci
+1522|Tunggu hari ke-30.

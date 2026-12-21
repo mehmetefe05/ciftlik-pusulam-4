@@ -1518,3 +1518,5 @@
 1518|A aposentadoria do vô
 1519|\"Metade da minha aposentadoria foi pra você de novo, meu filho. Mas neto meu não passa fome. Essa venda foi do meu pai. Não deixa ela afundar.\"\n\nO vô deixa %s e sai em silêncio.
 1520|O vô Horácio deixou %s no caixa. Primeiro peça o que está faltando nas prateleiras.
+1521|Bloqueado
+1522|Espere o dia 30.

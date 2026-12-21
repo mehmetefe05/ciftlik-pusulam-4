@@ -640,6 +640,12 @@ func test() -> void:
 	var dp := Durum.para
 	await tab("mahalle")
 	ol(await tdugme("dugun") and main.olay.dugun["bitti"] and Durum.para > dp, "düğün siparişi gönderildi")
+	# şubeler sekmesi hikâye bitmeden ne olacağını söylemez
+	await tab("sube")
+	var sy := ""
+	for l: Label in main.tablet.find_children("*", "Label", true, false):
+		sy += l.text + "\n"
+	ol(not Durum.hikaye_bitti and Dil.t("Gün 30'u bekle.") in sy and not "MegaMart" in sy and not Dil.t("Halil Zinciri'ni kur") in sy and main.tablet.find_child("zincir_kur", true, false) == null, "şubeler hikâye bitmeden sır vermiyor")
 	await tkapat()
 	# büyüme ve personel
 	main.zaman = minf(main.zaman, Veri.GUN_SURE * .35)
@@ -1026,6 +1032,47 @@ func bant_testi() -> void:
 			break
 		await bekle(.1)
 	ol(ks.kalan() == 0 and ks.toplam > 0, "otomatik tartı domatesi kendisi tarttı")
+	await musteriyi_bitir()
+	# tartı domatesi götürürken başka ürün okutulursa domates banta geri çekilmez, yine tartılır
+	ol(await kasaya_gelsin(["domates", "makarna"]), "tartı + paketli: müşteri kasada")
+	var et: Dictionary = {}
+	for w in 40:
+		for e in ks.esya:
+			if e.get("tartida", false):
+				et = e
+		if not et.is_empty():
+			break
+		await bekle(.05)
+	ol(not et.is_empty(), "tartı domatesi almaya başladı")
+	for e in ks.esya:
+		if not e["okundu"] and not Gorsel.kg(e["u"]):
+			ks._okut(e)
+			ks._torbaya(e)
+	for w in 60:
+		if ks.kalan() == 0:
+			break
+		await bekle(.1)
+	ol(ks.kalan() == 0, "tartıya giderken başka ürün okutuldu: domates yine tartıldı")
+	await musteriyi_bitir()
+	# tartıya giden domatesin hareketi kesilirse (oyuncu tutup bıraktı) tartı yeniden dener
+	ol(await kasaya_gelsin(["domates"]), "tartı kesilme: müşteri kasada")
+	et = {}
+	for w in 40:
+		for e in ks.esya:
+			if e.get("tartida", false):
+				et = e
+		if not et.is_empty():
+			break
+		await bekle(.05)
+	if not et.is_empty():
+		(et["tw"] as Tween).kill()
+		ks._git(et, et["ev"])
+	for w in 60:
+		if ks.kalan() == 0:
+			break
+		await bekle(.1)
+	ol(not et.is_empty() and ks.kalan() == 0, "tartı hareketi kesildi: domates yeniden tartıldı")
+	ol(absf(float(et.get("kg", 0.0)) * Durum.satis("domates") - int(et.get("fiyat", 0))) <= 25, "tartı fiyatı ekrandaki ağırlıkla hesaplandı")
 	await musteriyi_bitir()
 	Durum.gel.erase("ototarti")
 	Durum.gel.erase("okuyucu")
