@@ -97,7 +97,7 @@ func _notification(ne: int) -> void:
 
 
 func _gunluk_sifir() -> void:
-	gunluk = {"ciro": 0, "maliyet": 0, "musteri": 0, "kacan": 0, "hata": 0, "zarar": 0}
+	gunluk = {"ciro": 0, "maliyet": 0, "musteri": 0, "kacan": 0, "hata": 0, "zarar": 0, "alinan": 0, "vazgec": 0, "ikame": 0, "pahali_cikan": 0}
 	gun_hedef = 0
 
 
@@ -116,7 +116,8 @@ func ara() -> float:
 		var ks := oto_kasalar.filter(func(o: OtoKasa) -> bool: return o.aktif()).size()
 		t = t / (1.0 + .14 * Durum.un()) - .5 * ks
 		alt = maxf(2.2, 5.0 - .45 * ks - .3 * Durum.un())
-	return clampf(t, alt, 17.0) * (olay.ara_carpan(saat()) if olay else 1.0)
+	# fiyat ünü: pahalı diye konuşulan dükkâna daha seyrek gelinir (alim_ayar.gd)
+	return clampf(t, alt, 17.0) * (olay.ara_carpan(saat()) if olay else 1.0) * AlimKarari.ara_carpan()
 
 
 func sepet_boyu() -> int:
@@ -321,7 +322,7 @@ func gunu_atla() -> void:
 				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) + e
 	# günün olayı atlanınca da yaşanır: satışı etkiler, raporda yazar
 	var olay_s := ""
-	var oe: Dictionary = {"mac": [1.3, Dil.t("Akşam maç vardı: mahalle doldu, satış arttı.")], "kar": [.65, Dil.t("Kar yağdı: müşteri az geldi.")], "bayram": [1.25, Dil.t("Bayramdı: çocuklar harçlıkla geldi.")], "elektrik": [.8, Dil.t("Elektrik kesildi: kasalar yavaşladı, satış düştü.")], "dugun": [1.15, Dil.t("Mahallede düğün hazırlığı: sepetler kabarık.")], "zam": [.9, Dil.t("Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.")]}
+	var oe: Dictionary = {"mac": [1.3, Dil.t("Akşam maç vardı: mahalle doldu, satış arttı.")], "kar": [1.4, Dil.t("Kar yağdı: kimse çarşıya inemedi, herkes sana geldi.")], "bayram": [1.25, Dil.t("Bayramdı: çocuklar harçlıkla geldi.")], "elektrik": [.8, Dil.t("Elektrik kesildi: kasalar yavaşladı, satış düştü.")], "dugun": [1.15, Dil.t("Mahallede düğün hazırlığı: sepetler kabarık.")], "zam": [.9, Dil.t("Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.")]}
 	if oe.has(olay.bugun):
 		if not (bot and OS.get_environment("TAM_OYUN") != ""):
 			n = int(n * float(oe[olay.bugun][0]))
@@ -335,7 +336,14 @@ func gunu_atla() -> void:
 		for k in rng.randi_range(1, sepet_boyu()):
 			l.append(_urun_sec(t, l))
 		var aldi := false
-		for u: String in l:
+		var vazgecti := false
+		# oynanan gündeki gibi fiyata bakar: alır, benzerine geçer ya da vazgeçer
+		var bt := AlimKarari.butce(t, l, rng)
+		var harc := 0
+		var onay := {}
+		var bak: Array = l.duplicate()
+		while not bak.is_empty():
+			var u: String = bak.pop_front()
 			var i := Durum.yuva_bul(u)
 			if i < 0:
 				continue
@@ -347,15 +355,33 @@ func gunu_atla() -> void:
 			if int(Durum.yuvalar[i]["adet"]) <= 0:
 				yok += 1
 				continue
-			Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) - 1
-			var f := Durum.satis(u)
-			Durum.para += f
-			gunluk["ciro"] += f
-			gunluk["maliyet"] += Durum.alis(u)
-			satilan += 1
+			var adet := 1
+			if not onay.has(u):
+				var kr := AlimKarari.karar(t, u, rng, bt - harc)
+				if kr["ne"] == "vazgec":
+					gunluk["vazgec"] += 1
+					vazgecti = true
+					continue
+				if kr["ne"] == "ikame":
+					gunluk["ikame"] += 1
+					onay[kr["u"]] = true
+					bak.push_front(str(kr["u"]))
+					continue
+				adet = mini(int(kr["adet"]), int(Durum.yuvalar[i]["adet"]))
+			for q in adet:
+				Durum.yuvalar[i]["adet"] = int(Durum.yuvalar[i]["adet"]) - 1
+				var f := Durum.satis(u)
+				harc += f
+				Durum.para += f
+				gunluk["ciro"] += f
+				gunluk["maliyet"] += Durum.alis(u)
+				gunluk["alinan"] += 1
+				satilan += 1
 			aldi = true
 		if aldi:
 			gunluk["musteri"] += 1
+		elif vazgecti:
+			gunluk["pahali_cikan"] += 1
 		else:
 			gunluk["kacan"] += 1
 	for i in Veri.goz():
@@ -439,6 +465,11 @@ func gun_sonu() -> void:
 		if int(atla["yok"]) > 0:
 			s["olay"].append(Dil.t("Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla.") % int(atla["yok"]))
 		atla = {}
+	# fiyat ünü: fiyatların ve pahalı diye alınmayan ürünler ertesi günlerin müşterisini etkiler
+	var fu := AlimKarari.un_guncelle(int(gunluk["alinan"]), int(gunluk["vazgec"]))
+	if int(gunluk["vazgec"]) + int(gunluk["ikame"]) > 0:
+		s["olay"].append(Dil.t("Fiyat yüzünden %d ürün alınmadı, %d kez daha uygun benzeri alındı.") % [int(gunluk["vazgec"]), int(gunluk["ikame"])])
+	s["olay"].append(Dil.t("Fiyat ünün: %%%d (%s%d)") % [Durum.fiyat_un, "+" if fu >= 0 else "", fu])
 	if Durum.mekan == "market":
 		Durum.para += Hikaye.ESKI_BAKKAL
 		s["olay"].append(Dil.t("Dedenin bakkalı (Osman Abi bakıyor): +%s") % Veri.tl(Hikaye.ESKI_BAKKAL))
@@ -1096,6 +1127,9 @@ func musteri_gelsin(zorla: Dictionary = {}) -> Musteri:
 	m.set_meta("dogal", zorla.is_empty() or zorla.has("gazete"))
 	m.set_meta("gazete", zorla.get("gazete", false))
 	m.veresiye = zorla.get("veresiye", Durum.gun >= 2 and Durum.mekan != "market" and rng.randf() < float(t["defter"]) * .55)
+	# sıradan müşteri ve müdavim fiyata bakar; hikâye kişileri ve özel siparişler bakmaz
+	if not zorla.has("kart") and not t.has("is"):
+		m.butce = AlimKarari.butce(t, m.liste, rng)
 	m.soluk(dukkan.gorunum in Dukkan.raflar())
 	musteriler.append(m)
 	m.basla()
@@ -1234,7 +1268,29 @@ func urun_yok(m: Musteri, u: String) -> void:
 
 
 func raftan_alindi(_u: String) -> void:
+	gunluk["alinan"] += 1
 	raf.yenile()
+
+
+## Müşteri ürünü fiyatı yüzünden almadı (alim_karari.gd)
+func fiyat_vazgec(m: Musteri, u: String, _neden: String) -> void:
+	gunluk["vazgec"] += 1
+	if rng.randf() < .4:
+		arayuz.soyle(m, Diyalog.sec("pahali", Diyalog.PAHALI, m) % Veri.URUN[u]["ad"])
+
+
+## Müşteri pahalı bulduğu ürünün yerine daha uygun bir benzerini almaya gidiyor
+func ikame_oldu(_m: Musteri, _u: String, _v: String) -> void:
+	gunluk["ikame"] += 1
+
+
+## Her şeyi pahalı buldu, eli boş çıkıyor: kaçan sayılmaz ama mahallede konuşulur
+func pahali_cikti(m: Musteri) -> void:
+	gunluk["pahali_cikan"] += 1
+	Durum.itibar = maxi(0, Durum.itibar - 1)
+	m.sepeti_bosalt()
+	arayuz.soyle(m, Diyalog.sec("pahali", Diyalog.PAHALI, m) % Veri.URUN[m.son_pahali]["ad"], true)
+	m.cik(false)
 
 
 func raf_doldu(_u: String) -> void:

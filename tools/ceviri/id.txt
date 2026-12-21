@@ -1520,3 +1520,6 @@
 1520|Kakek Harun menaruh %s di kasir. Pesan dulu barang yang kosong di rak.
 1521|Terkunci
 1522|Tunggu hari ke-30.
+1523|Hujan deras: tak ada yang ke pasar, semua belanja di tokomu.
+1524|Karena harga, %d barang batal dibeli; %d kali pembeli memilih pengganti yang lebih murah.
+1525|Reputasi harga: %d%% (%s%d)

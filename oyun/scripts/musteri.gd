@@ -20,6 +20,12 @@ var telefonla := false
 var veresiye := false
 var ozel := ""
 var kilo := {}               # manav ürünü -> alınan kilo
+## Fiyata bakarak karar (alim_karari.gd): bütçe -1 ise karar vermez (hikâye müşterisi, özel sipariş)
+var butce := -1
+var harcanan := 0
+var vazgecti := 0
+var _onayli := {}            # ikame olarak seçilen ürün: rafa varınca yeniden tartılmaz
+var son_pahali := ""
 var ozel_soz := ""
 var liste: Array[String] = []
 var sepet: Array[String] = []
@@ -333,6 +339,10 @@ func _siradaki() -> void:
 		_sepet_n.visible = not sepet.is_empty()
 		if sepet.is_empty():
 			kizgin = true
+			if vazgecti > 0 and son_pahali != "":
+				# her şeyi pahalı buldu: kızgın kaçmaz, söylenerek çıkar
+				main.pahali_cikti(self)
+				return
 			main.musteri_kacti(self, Diyalog.sec("bulamadim", Diyalog.BULAMADIM, self), true)
 			return
 		hal = "sira"
@@ -370,19 +380,45 @@ func _al() -> void:
 		return
 	var y: Dictionary = Durum.yuvalar[yi]
 	if int(y["adet"]) > 0:
+		var adet := 1
+		if butce >= 0 and not _onayli.has(u):
+			# fiyata bakar: alır, benzerine geçer ya da vazgeçer
+			var kr := AlimKarari.karar(tip, u, main.rng, butce - harcanan)
+			match str(kr["ne"]):
+				"vazgec":
+					vazgecti += 1
+					son_pahali = u
+					main.fiyat_vazgec(self, u, str(kr["neden"]))
+					return
+				"ikame":
+					_onayli[kr["u"]] = true
+					liste.push_front(str(kr["u"]))
+					main.ikame_oldu(self, u, str(kr["u"]))
+					return
+				_:
+					adet = mini(int(kr["adet"]), int(y["adet"]))
 		var k := 1
 		if Gorsel.kg(u):
 			k = mini(int(y["adet"]), randi_range(1, 3))
 			kilo[u] = k
+		harcanan += Durum.satis(u) * (k if Gorsel.kg(u) else adet)
 		y["adet"] = int(y["adet"]) - k
 		sepet.append(u)
+		if adet > 1 and not Gorsel.kg(u):
+			# ucuz bulduğu üründen bir tane daha
+			y["adet"] = int(y["adet"]) - 1
+			sepet.append(u)
+			main.raftan_alindi(u)
 		main.dukkan.yuva_say(Durum.yuva_bul(u))
 		_sepet_n.visible = true
-		var g := Gorsel.urun(u)
-		g.position = Vector3(-.09 + .09 * ((sepet.size() - 1) % 3), .02, -.04 + .07 * ((sepet.size() - 1) / 3))
-		g.scale = Vector3.ONE * .62
-		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_sepet_n.add_child(g)
+		var eklenen := 2 if adet > 1 and not Gorsel.kg(u) else 1
+		for q in eklenen:
+			var si := sepet.size() - eklenen + q
+			var g := Gorsel.urun(u)
+			g.position = Vector3(-.09 + .09 * (si % 3), .02, -.04 + .07 * (si / 3))
+			g.scale = Vector3.ONE * .62
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_sepet_n.add_child(g)
 		main.raftan_alindi(u)
 	else:
 		yokluk += 1

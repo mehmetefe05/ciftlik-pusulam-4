@@ -1520,3 +1520,6 @@
 1520|El abuelo Hilario puso %s en la caja. Primero pide lo que les falta a los estantes.
 1521|Bloqueado
 1522|Espera al día 30.
+1523|Hubo tormenta: nadie pudo ir al centro y todos vinieron contigo.
+1524|Por los precios no se compraron %d productos; %d veces eligieron una opción más barata.
+1525|Fama de tus precios: %d%% (%s%d)

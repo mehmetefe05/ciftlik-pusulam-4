@@ -1520,3 +1520,6 @@
 1520|Opa Heinrich hat %s in die Kasse gelegt. Bestell zuerst, was in den Regalen fehlt.
 1521|Gesperrt
 1522|Warte auf Tag 30.
+1523|Schneechaos: Keiner kam in die Stadt, alle kamen zu dir.
+1524|Wegen der Preise blieben %d Artikel liegen, %d-mal griff man zu einer günstigeren Alternative.
+1525|Preis-Ruf: %d%% (%s%d)
