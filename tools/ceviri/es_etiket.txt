@@ -1,0 +1,86 @@
+makarna|La Espiga|PASTA|Fusilli · 500 g
+pirinc|Campo Bajío|ARROZ|Grano largo · 1 kg
+cay|Cerro Alto|TÉ|Té negro · 500 g
+seker|Nevado|AZÚCAR|En cubos · 1 kg
+salca|Sol de Huerta|PURÉ|De tomate · 830 g
+biskuvi|Crujis|GALLETAS|Marías · 400 g
+cips|Truenitos|PAPITAS|Con sal
+cikolata|Pueblo Cacao|CHOCOLATE|Con cacahuate · 80 g
+cekirdek|Pepín|PEPITAS|Tostadas · 180 g
+gofret|Capitas|BARQUILLOS|De chocolate
+deterjan|Brillito|DETERGENTE|Para ropa · 3 L
+sabun|Rama de Olivo|JABÓN|Paquete de 4
+sut|Pradera Verde|LECHE|Entera · 1 L
+ayran|Rancho Batido|YOGUR|Para beber · 300 ml
+gazoz|Chispas|REFRESCO|Lima-limón
+su|Manantial del Cerro|AGUA|Purificada · 5 L
+yogurt|Pradera Verde|YOGUR|Natural · 1 kg
+yumurta|El Gallinero|HUEVO|10 piezas
+mercimek|Campo Bajío|LENTEJAS|1 kg
+un|La Espiga|HARINA|De trigo · 2 kg
+yag|Campo Dorado|ACEITE|Girasol · 2 L
+bal|La Colmena|MIEL|De flor · 450 g
+recel|Doña Carmen|MERMELADA|Fresa · 380 g
+zeytin|Rama de Olivo|ACEITUNAS|Negras · 800 g
+sampuan|Manzanilla|SHAMPOO|500 ml
+bulasik|Brillito|LAVATRASTES|Limón · 750 ml
+kolonya|Brisa del Alba|COLONIA|Limón · 400 ml
+dismacunu|Perla|PASTA DENTAL|Menta
+pecete|Algodoncito|SERVILLETAS|150 hojas
+tuvalet|Algodoncito|PAPEL HIGIÉNICO|8 rollos
+peynir|Pradera Verde|QUESO FRESCO|500 g
+tereyagi|Pradera Verde|MANTEQUILLA|250 g
+meyvesuyu|Mi Huerta|JUGO|Naranja · 1 L
+kola|Chispas|COLA|1 L
+sucuk|Maestro Ranchero|CHORIZO|Tradicional · 400 g
+dondurma|Nevado|HELADO|Vainilla · 1 L
+kiyma|Maestro Ranchero|CARNE MOLIDA|Res · 500 g
+tavuk|El Corral|PIERNA POLLO|Congelada · 1 kg
+kofte|Maestro Ranchero|ALBÓNDIGAS|Caseras · 400 g
+balik|Mar Azul|PESCADO|Filete · 500 g
+kahve|La Taza|CAFÉ DE OLLA|Tostado medio · 100 g
+hazirkahve|La Taza|CAFÉ SOLUBLE|Granulado · 200 g
+ton|Mar Azul|ATÚN|En aceite · 160 g
+misir|Sol de Huerta|ELOTE|En lata · 220 g
+ketcap|Sol de Huerta|CÁTSUP|Sin picante · 600 g
+sakiz|Bombita|CHICLES|Menta
+pil|Relámpago|PILAS|AA · 4 piezas
+defter|Mi Escuela|CUADERNO|Cuadro chico · 80 hojas
+mendil|Algodoncito|TOALLITAS|Bebé · 72 piezas
+bebekbezi|Chiquitín|PAÑALES|Etapa 4 · 40 piezas
+yumusatici|Brillito|SUAVIZANTE|Lavanda · 2 L
+kasar|Pradera Verde|QUESO OAXACA|Fresco · 400 g
+salam|Maestro Ranchero|JAMÓN|Rebanado · 200 g
+sosis|Maestro Ranchero|SALCHICHA|De pollo · 500 g
+meyveyogurt|Pradera Verde|YOGUR|Fresa · 4 piezas
+bulgur|Campo Bajío|AVENA|En hojuelas · 1 kg
+nohut|Campo Bajío|GARBANZO|1 kg
+fasulye|Campo Bajío|FRIJOL|Negro · 1 kg
+tuz|Nevado|SAL|Yodatada · 750 g
+pulbiber|Sol de Huerta|CHILE|En polvo · 90 g
+sirke|La Viña|VINAGRE|De uva · 1 L
+zeytinyagi|Rama de Olivo|ACEITE OLIVA|Extra virgen · 1 L
+kraker|Crujis|SALADITAS|Con ajonjolí · 200 g
+kek|Crujis|PASTELITOS|Chocolate · 6 piezas
+lokum|Dulces de Antaño|CAJETA|Quemada · 350 g
+helva|Dulces de Antaño|MAZAPÁN|Natural · 500 g
+findik|Pepín|CACAHUATES|Tostados · 150 g
+kakao|Pueblo Cacao|COCOA|100 g
+corba|Doña Carmen|SOPA|De fideo · 4 porciones
+noodle|La Espiga|SOPA RÁPIDA|Sabor pollo · 75 g
+camasirsuyu|Brillito|CLORO|Ultra · 2 L
+temizleyici|Brillito|MULTIUSOS|Limón · 1 L
+disfircasi|Perla|CEPILLO|Dental · Medio
+trasbicagi|Filoso|RASTRILLOS|3 hojas · 4 piezas
+deodorant|Brisa del Alba|DESODORANTE|Fresco · 150 ml
+coptorbasi|Algodoncito|BOLSAS BASURA|Grandes · 20 piezas
+ampul|Relámpago|FOCO LED|9 W · Luz de día
+kalem|Mi Escuela|LÁPICES|12 piezas
+mama|Miau Miau|CROQUETAS|Gato · Pescado · 500 g
+kefir|Rancho Batido|KÉFIR|Natural · 1 L
+puding|Pradera Verde|FLAN|Chocolate · 4 piezas
+limonata|Mi Huerta|LIMONADA|1 L
+soda|Manantial del Cerro|AGUA MINERAL|200 ml
+labne|Pradera Verde|QUESO CREMA|Untable · 400 g
+kakaolusut|Pradera Verde|LECHE|Con chocolate · 200 ml
+gazete|Diario|LA COLONIA|Edición diaria · $12

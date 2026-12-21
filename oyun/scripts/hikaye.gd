@@ -2,7 +2,7 @@ class_name Hikaye
 ## 30 günlük hikâye: müdavimlerin kendi küçük hikâyeleri, akşam sahneleri, seçimler ve final.
 
 ## Müdavimin günü gelince bir kez söylediği hikâye cümleleri: [gün, söz]
-const ARK := {
+static var ARK := {
 	"bekci": [
 		[1, "Otuz gün kaldı evlat, sonra emekliyim. Son nöbetlerim senin ışığınla geçecek."],
 		[6, "Yirmi beş nöbet daha. Hanım şimdiden bahçe planı yapıyor."],
@@ -116,7 +116,7 @@ const ARK := {
 	],
 }
 ## Müdürün günlere göre değişen sözleri
-const MUDUR_ARK := [
+static var MUDUR_ARK := [
 	[3, "Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık. Size bol şans… ihtiyacınız olacak."],
 	[10, "İndirim haftamızı gördünüz mü? Merkez 'mahalle bakkalını bitirin' dedi. Kişisel değil."],
 	[16, "Zabıtayı biz çağırmadık, yemin ederim. Ama size gelmesi bizim işimize geldi, saklamayayım."],
@@ -126,7 +126,7 @@ const MUDUR_ARK := [
 ]
 
 ## Akşam sahneleri: kepenk inince. "secim" varsa son sayfada karar verilir.
-const AKSAM := {
+static var AKSAM := {
 	1: {"sayfa": [["Dededen telefon", "Telefonda Halil Dede'nin sesi titriyordu: \"İlk günün nasıldı evlat? Tezgâh seni sevdi mi?\"\n\nOna müşterileri, rafları, çayı anlattın. Uzun uzun güldü. \"Otuz gün sonra gelip bakacağım, ona göre\" dedi.", "dede"]]},
 	3: {"sayfa": [["Karşıda ışıklar", "Kepengi indirirken karşı köşe gündüz gibi aydınlıktı. Ucuz Zincir'in kocaman tabelası mahalleyi maviye boyamıştı.\n\nBekçi Hamdi yanına geldi: \"Işık çok, ama sıcaklık yok orada. Sen merak etme.\"", "bekci"]]},
 	4: {"sayfa": [["Kapıdaki misafir", "Bekçi Hamdi kapının önündeki beyaz kediyi gösterdi: \"Üç gündür burada yatıyor. Deden ona mama koyardı, Pamuk derdi. Bu da Pamuk'un yavrusu olmalı.\"", "bekci"]], "secim": "kedi"},
@@ -159,13 +159,13 @@ static func ark_soz(model: String) -> String:
 		Durum.olay["ark_" + model] = gun
 		# seçimlere göre değişen cümleler
 		if model == "cemal" and gun == 9 and Durum.olay.get("cuzdan", "") == "verdi":
-			bul = "Cüzdanımı sen bulmuşsun! Emekli kartım, torunumun fotoğrafı… Allah razı olsun evlat."
+			bul = Dil.t("Cüzdanımı sen bulmuşsun! Emekli kartım, torunumun fotoğrafı… Allah razı olsun evlat.")
 		elif model == "cemal" and gun == 9 and Durum.olay.get("cuzdan", "") == "aldi":
-			bul = "Cüzdanımı düşürdüm, içinde emekli kartım vardı. Kimse görmemiş… Neyse."
+			bul = Dil.t("Cüzdanımı düşürdüm, içinde emekli kartım vardı. Kimse görmemiş… Neyse.")
 		elif model == "hasan" and gun == 23 and Durum.olay.get("hasan", "") == "sildi":
-			bul = "Yeni işe başladım komşu! O borcu silmeni unutmadım, bir gün ödeşeceğiz."
+			bul = Dil.t("Yeni işe başladım komşu! O borcu silmeni unutmadım, bir gün ödeşeceğiz.")
 		elif model == "riza" and gun == 26 and Durum.olay.get("afis", "") == "asti":
-			bul = "Seçimi kazandım! Afişim senin camındaydı, çok kişi oradan gördü. Sağ ol."
+			bul = Dil.t("Seçimi kazandım! Afişim senin camındaydı, çok kişi oradan gördü. Sağ ol.")
 	return bul
 
 
@@ -182,60 +182,60 @@ static func aksam(g: int) -> Dictionary:
 static func secenekler(id: String, main: Node) -> Array:
 	match id:
 		"kedi":
-			return [["Mama kabı koy", "Pamuk'un yavrusu artık dükkânın kedisi. Çocuklar bayılacak.", func() -> void:
+			return [[Dil.t("Mama kabı koy"), Dil.t("Pamuk'un yavrusu artık dükkânın kedisi. Çocuklar bayılacak."), func() -> void:
 					Durum.olay["kedi"] = true
 					Durum.itibar = mini(100, Durum.itibar + 2)
 					main.dukkan.esya_kur()],
-				["Bekçiye bırak", "Bekçi Hamdi kediyi kulübesine götürdü.", func() -> void: pass]]
+				[Dil.t("Bekçiye bırak"), Dil.t("Bekçi Hamdi kediyi kulübesine götürdü."), func() -> void: pass]]
 		"cuzdan":
-			return [["Yarın Cemal Amca'ya ver", "Cemal Amca'nın yüzündeki sevinci görmeye değecek.", func() -> void:
+			return [[Dil.t("Yarın Cemal Amca'ya ver"), Dil.t("Cemal Amca'nın yüzündeki sevinci görmeye değecek."), func() -> void:
 					Durum.olay["cuzdan"] = "verdi"
 					Durum.itibar = mini(100, Durum.itibar + 5)],
-				["Muhtarlığa teslim et", "Muhtar Rıza Bey cüzdanı sahibine ulaştıracak.", func() -> void:
+				[Dil.t("Muhtarlığa teslim et"), Dil.t("Muhtar Rıza Bey cüzdanı sahibine ulaştıracak."), func() -> void:
 					Durum.olay["cuzdan"] = "muhtar"
 					Durum.itibar = mini(100, Durum.itibar + 3)],
-				["Kimse görmedi…", "600 TL kasaya girdi. Ama içinde bir şey burkuldu.", func() -> void:
+				[Dil.t("Kimse görmedi…"), Dil.t("600 TL kasaya girdi. Ama içinde bir şey burkuldu."), func() -> void:
 					Durum.olay["cuzdan"] = "aldi"
 					Durum.para += 60000
 					Durum.itibar = maxi(0, Durum.itibar - 6)]]
 		"hasan":
-			return [["Borcunu sil", "Hasan Usta'nın gözleri doldu. Bu iyiliği mahalle unutmaz.", func() -> void:
+			return [[Dil.t("Borcunu sil"), Dil.t("Hasan Usta'nın gözleri doldu. Bu iyiliği mahalle unutmaz."), func() -> void:
 					Durum.olay["hasan"] = "sildi"
 					for ad: String in Durum.defter.keys():
-						if "Hasan" in ad:
+						if Dil.t("Hasan") in ad:
 							Durum.defter.erase(ad)
 					Durum.itibar = mini(100, Durum.itibar + 6)],
-				["İş bulunca ödersin", "Hasan Usta teşekkür etti: \"Söz, ilk maaşımda.\"", func() -> void:
+				[Dil.t("İş bulunca ödersin"), Dil.t("Hasan Usta teşekkür etti: \"Söz, ilk maaşımda.\""), func() -> void:
 					Durum.olay["hasan"] = "bekle"
 					Durum.itibar = mini(100, Durum.itibar + 2)]]
 		"afis":
-			return [["Afişi as", "Rıza Bey'in afişi vitrinde. Taraftarları sana daha çok gelecek.", func() -> void:
+			return [[Dil.t("Afişi as"), Dil.t("Rıza Bey'in afişi vitrinde. Taraftarları sana daha çok gelecek."), func() -> void:
 					Durum.olay["afis"] = "asti"
 					Durum.pay = mini(95, Durum.pay + 3)
 					Durum.itibar = maxi(0, Durum.itibar - 1)],
-				["Dükkân herkesin, asmam", "Rıza Bey biraz bozuldu ama anladı: \"Haklısın, deden de öyleydi.\"", func() -> void:
+				[Dil.t("Dükkân herkesin, asmam"), Dil.t("Rıza Bey biraz bozuldu ama anladı: \"Haklısın, deden de öyleydi.\""), func() -> void:
 					Durum.olay["afis"] = "asmadi"
 					Durum.itibar = mini(100, Durum.itibar + 2)]]
 		"kemal":
-			return [["Bebeğe hediye gönder (200 TL)", "Kemal hediyeyi görünce sarıldı: \"Halime'nin ilk hediyesi senden!\"", func() -> void:
+			return [[Dil.t("Bebeğe hediye gönder (200 TL)"), Dil.t("Kemal hediyeyi görünce sarıldı: \"Halime'nin ilk hediyesi senden!\""), func() -> void:
 					Durum.para -= 20000
 					Durum.itibar = mini(100, Durum.itibar + 3)
 					Durum.pay = mini(95, Durum.pay + 1)],
-				["Tebrik et", "Kemal elini sıktı, bir avuç lokum bıraktı tezgâha.", func() -> void: pass]]
+				[Dil.t("Tebrik et"), Dil.t("Kemal elini sıktı, bir avuç lokum bıraktı tezgâha."), func() -> void: pass]]
 		"kerem":
-			return [["Çay koy, dinle", "Kerem Bey bir saat anlattı: merkez, hedefler, ailesi. Giderken \"Sen iyi adamsın\" dedi.", func() -> void:
+			return [[Dil.t("Çay koy, dinle"), Dil.t("Kerem Bey bir saat anlattı: merkez, hedefler, ailesi. Giderken \"Sen iyi adamsın\" dedi."), func() -> void:
 					Durum.olay["kerem"] = 1],
-				["Kapanıyoruz, kusura bakma", "Kerem Bey başını salladı ve karanlıkta karşıya yürüdü.", func() -> void:
+				[Dil.t("Kapanıyoruz, kusura bakma"), Dil.t("Kerem Bey başını salladı ve karanlıkta karşıya yürüdü."), func() -> void:
 					Durum.olay["kerem"] = -1]]
 		"stok":
-			return [["Al (1.000 TL)", "Kolilerin depoya taşındı. Kerem Bey rahatladı: \"Borcum olsun.\"", func() -> void:
+			return [[Dil.t("Al (1.000 TL)"), Dil.t("Kolilerin depoya taşındı. Kerem Bey rahatladı: \"Borcum olsun.\""), func() -> void:
 					Durum.para -= 100000
 					var l := Durum.urunler.duplicate()
 					l.shuffle()
 					for u: String in l.slice(0, 6):
 						Durum.depo[u] = int(Durum.depo.get(u, 0)) + 6
 					Durum.olay["kerem"] = int(Durum.olay.get("kerem", 0)) + 1],
-				["Gerek yok", "Kerem Bey anlayışla gülümsedi ve listeyi katladı.", func() -> void: pass]]
+				[Dil.t("Gerek yok"), Dil.t("Kerem Bey anlayışla gülümsedi ve listeyi katladı."), func() -> void: pass]]
 	return []
 
 
@@ -248,12 +248,12 @@ static func final_sayfalar() -> Array:
 	var iyi := Durum.pay >= 50
 	var dost := int(Durum.olay.get("kerem", 0)) > 0
 	var l := [
-		["Otuzuncu gün", ("Sabah karşı köşede kamyonlar bekliyordu. Mahalle sana bağlı kalmıştı; Ucuz Zincir'in kasaları bomboştu." if iyi else "Sabah karşı köşede kamyonlar bekliyordu. Zincir hâlâ kalabalıktı ama merkez bu şubenin zararından bıkmıştı.")],
-		["Kerem Bey'in teklifi", "Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\"", "mudur"],
-		["Halil Dede", "Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\"", "dede"],
+		[Dil.t("Otuzuncu gün"), (Dil.t("Sabah karşı köşede kamyonlar bekliyordu. Mahalle sana bağlı kalmıştı; Ucuz Zincir'in kasaları bomboştu.") if iyi else Dil.t("Sabah karşı köşede kamyonlar bekliyordu. Zincir hâlâ kalabalıktı ama merkez bu şubenin zararından bıkmıştı."))],
+		[Dil.t("Kerem Bey'in teklifi"), Dil.t("Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\""), "mudur"],
+		[Dil.t("Halil Dede"), Dil.t("Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\""), "dede"],
 	]
 	if dost:
-		l.append(["Yeni bir ekip arkadaşı", "Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\"", "mudur"])
+		l.append([Dil.t("Yeni bir ekip arkadaşı"), Dil.t("Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\""), "mudur"])
 	return l
 
 
@@ -269,7 +269,7 @@ static func devral() -> String:
 		Durum.olay["kerem_yardimci"] = true
 	if taksit > 0:
 		Durum.olay["taksit"] = {"kalan": taksit, "gun": TAKSIT_GUN}
-	return "Ucuz Zincir senin! Peşin %s, dedenin birikimi %s%s. Halil Market'in tadilatı başladı; açılışa kadar bakkal ve şubelerle devam." % [Veri.tl(pesin), Veri.tl(dede), (", kalan %s on günde taksitle ödenecek" % Veri.tl(taksit)) if taksit > 0 else ""]
+	return Dil.t("Ucuz Zincir senin! Peşin %s, dedenin birikimi %s%s. Halil Market'in tadilatı başladı; açılışa kadar bakkal ve şubelerle devam.") % [Veri.tl(pesin), Veri.tl(dede), (Dil.t(", kalan %s on günde taksitle ödenecek") % Veri.tl(taksit)) if taksit > 0 else ""]
 
 
 ## Gün sonunda taksit kesilir
@@ -291,7 +291,7 @@ static func taksit_ode() -> int:
 
 # ---------- Halil Market
 const ESKI_BAKKAL := 60000      # eski bakkalın günlük getirisi (600 TL)
-const MARKET_ACILIS := [
+static var MARKET_ACILIS := [
 	["Halil Market", "Sabah kepenkler bu sefer kocaman bir camın önünde kalktı. Tabelada büyük harflerle yazıyordu: HALİL MARKET.\n\nHalil Dede kurdeleyi kesti, mahalle alkışladı.", "dede"],
 	["Yeni düzen", "Raflar koridorlara dizildi, soğuk reyon bir duvar boyu uzadı. Reyonlar arasında soldaki \"Reyonlar\" düğmesiyle gezersin.\n\nKasa yine senin. Dedenin bakkalı da kapanmadı: Osman Abi bakıyor, her gün küçük bir gelir getiriyor."],
 ]

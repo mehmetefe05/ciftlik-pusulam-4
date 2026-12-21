@@ -102,7 +102,7 @@ func kur(mn: Node) -> void:
 	Gorsel.kutu(Vector3(.32, .012, .26), Vector3(0, .056, 0), Gorsel.duz(Color(.82, .82, .84), .2, .8), terazi_n)
 	Gorsel.kutu(Vector3(.14, .07, .02), Vector3(0, .07, .135), Gorsel.duz(Color(.12, .14, .12), .3), terazi_n)
 	terazi_l = Label3D.new()
-	terazi_l.text = "0,000 kg"
+	terazi_l.text = Dil.t("0,000 kg")
 	terazi_l.font = Arayuz.font(800)
 	terazi_l.font_size = 40
 	terazi_l.pixel_size = .0011
@@ -129,7 +129,7 @@ func kur(mn: Node) -> void:
 	posetlik_n = pl
 	# poşet isteyen müşteri gelince poşetliğin üstünde hemen beliren uyarı
 	poset_uyari = Label3D.new()
-	poset_uyari.text = "POŞET!"
+	poset_uyari.text = Dil.t("POŞET!")
 	poset_uyari.font = Arayuz.font(900)
 	poset_uyari.font_size = 72
 	poset_uyari.pixel_size = .0016
@@ -143,7 +143,7 @@ func kur(mn: Node) -> void:
 	poset_uyari.visible = false
 	add_child(poset_uyari)
 	var im := StandardMaterial3D.new()
-	im.albedo_texture = load("res://tex/ik_poset.png")
+	im.albedo_texture = load(Dil.doku("ik_poset"))
 	im.albedo_color = Color("c62a1f")
 	im.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	Gorsel.yuzey(Vector2(.10, .10), Vector3(0, .115, .034), im, pl)
@@ -174,20 +174,20 @@ func kur(mn: Node) -> void:
 	# çekmece
 	cekmece = Node3D.new()
 	cekmece.position = Vector3(0, CEK_Y, CEK_KAPALI)
-	cekmece.add_child(Gorsel.esya("cekmece"))
+	cekmece.add_child(Gorsel.esya("cekmece") if Dil.kod == "tr" else _cekmece_govde())
 	add_child(cekmece)
 	rng.seed = 11
-	for i in 9:
+	for i in Veri.PARALAR.size():
 		var d: int = Veri.PARALAR[i]
 		var h := hucre(i)
-		for k in (7 if i < 6 else 9):
+		for k in (7 if i < Dil.kagit_sayisi() else 9):
 			var p := Gorsel.para(d)
-			if i < 6:
+			if i < Dil.kagit_sayisi():
 				p.position = h + Vector3(rng.randf_range(-.004, .004), -.095 + k * .007, rng.randf_range(-.02, .02) + .02)
 				p.rotation.y = rng.randf_range(-.05, .05)
 				p.scale = Vector3(.97, 1, 1.35)
 			else:
-				p.position = h + Vector3(rng.randf_range(-.17, .17), -.11 + k * .006, rng.randf_range(-.05, .05))
+				p.position = h + Vector3(rng.randf_range(-.17, .17) * _goz_en() / .62, -.11 + k * .006, rng.randf_range(-.05, .05))
 				p.rotation = Vector3(rng.randf_range(-.15, .15), rng.randf_range(-.6, .6), rng.randf_range(-.15, .15))
 				p.scale = Vector3.ONE * 1.15
 			cekmece.add_child(p)
@@ -314,15 +314,43 @@ func ekran_yaz(ust_yazi: String = "") -> void:
 	ekran_bg.color = Color(.015, .02, .02) if _karanlik else Color("0d2b22")
 	ekran_t.visible = not _karanlik
 	ekran_l.visible = not _karanlik
-	ekran_t.text = ust_yazi if ust_yazi != "" else ("TOPLAM" if hal != "bos" else "HOŞ GELDİNİZ")
+	ekran_t.text = ust_yazi if ust_yazi != "" else (Dil.t("TOPLAM") if hal != "bos" else Dil.t("HOŞ GELDİNİZ"))
 	ekran_l.text = Veri.tl(toplam)
 	ekran_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func hucre(i: int) -> Vector3:
-	if i < 6:
-		return Vector3(-.93 + (i + .5) * .31, 0, .15)
-	return Vector3(-.93 + (i - 6 + .5) * .62, 0, .41)
+	var nk := Dil.kagit_sayisi()
+	if i < nk:
+		return Vector3(-.93 + (i + .5) * 1.86 / nk, 0, .15)
+	return Vector3(-.93 + (i - nk + .5) * _goz_en(), 0, .41)
+
+
+## Madeni para gözünün genişliği
+func _goz_en() -> float:
+	return 1.86 / maxi(1, Veri.PARALAR.size() - Dil.kagit_sayisi())
+
+
+## Çekmece gövdesi: göz sayısı para birimine göre (Türkçede hazır model)
+func _cekmece_govde() -> Node3D:
+	var n := Node3D.new()
+	var w := .94
+	var d := .52
+	var koyu := Gorsel.duz(Gorsel.RENK["koyu"], .5)
+	var metal := Gorsel.duz(Gorsel.RENK["metal"], .3, .5)
+	Gorsel.kutu(Vector3(w * 2, .02, d), Vector3(0, -.12, d / 2), koyu, n)
+	Gorsel.kutu(Vector3(w * 2 + .06, .185, .03), Vector3(0, -.0575, d + .015), Gorsel.resim("ahsap", .6), n)
+	Gorsel.kutu(Vector3(.28, .02, .02), Vector3(0, -.04, d + .04), metal, n)
+	for x: float in [-w + .0075, w - .0075]:
+		Gorsel.kutu(Vector3(.015, .15, d), Vector3(x, -.055, d / 2), koyu, n)
+	var nk := Dil.kagit_sayisi()
+	for i in nk + 1:
+		Gorsel.kutu(Vector3(.012, .11, .30), Vector3(-.93 + i * 1.86 / nk, -.065, .15), metal, n)
+	Gorsel.kutu(Vector3(w * 2, .11, .012), Vector3(0, -.065, .301), metal, n)
+	var nm := Veri.PARALAR.size() - nk
+	for i in range(1, nm):
+		Gorsel.kutu(Vector3(.012, .10, d - .30), Vector3(-.93 + i * 1.86 / nm, -.07, .30 + (d - .30) / 2), metal, n)
+	return n
 
 
 func _process(delta: float) -> void:
@@ -340,7 +368,7 @@ func _process(delta: float) -> void:
 				_kart_onay()
 		elif temas > 0.0:
 			temas = 0.0
-			pos_yaz(Veri.tl(toplam), "Kartı yaklaştır")
+			pos_yaz(Veri.tl(toplam), Dil.t("Kartı yaklaştır"))
 	# otomatik etiket okuyucu paketlileri, otomatik tartı sebze meyveyi sırayla kendisi okutur
 	var oto_e := Durum.var_mi("otookuyucu")
 	var oto_t := Durum.var_mi("ototarti")
@@ -464,8 +492,8 @@ func _okut(e: Dictionary) -> void:
 	var f: int = e.get("fiyat", Durum.satis(e["u"]))
 	toplam += f
 	if e.has("kg"):
-		terazi_l.text = "%.3f kg" % e["kg"]
-		terazi_l.text = terazi_l.text.replace(".", ",")
+		terazi_l.text = Dil.t("%.3f kg") % e["kg"]
+		terazi_l.text = terazi_l.text.replace(".", Dil.kesir_isareti())
 	bip_cal(e)
 	if not main.olay.elektrik_yok():
 		lazer.albedo_color = Color(2.2, 1.2, .9)
@@ -563,7 +591,7 @@ func poset_ekle() -> void:
 	poset = true
 	toplam += Veri.POSET_UCRETI
 	Ses.cal("poset")
-	ekran_yaz("POŞET +0,25")
+	ekran_yaz(Dil.t("POŞET +0,25"))
 	poset_n = Gorsel.esya("poset")
 	var s := StandardMaterial3D.new()
 	s.albedo_color = Color(.97, .97, .98, .72)
@@ -582,7 +610,7 @@ func poset_ekle() -> void:
 		e["torbada"] = false
 	for e: Dictionary in k:
 		_torbaya(e)
-	main.arayuz.ucan("+0,25 TL poşet", Color("ffe27a"), POSETLIK + Vector3(0, .4, 0))
+	main.arayuz.ucan(Dil.t("+0,25 TL poşet"), Color("ffe27a"), POSETLIK + Vector3(0, .4, 0))
 
 
 # ---------- ödeme
@@ -592,7 +620,7 @@ func odeme_al() -> void:
 	if m.poset_ister and not poset:
 		hata = true
 		main.arayuz.soyle(m, Diyalog.sec("pos_unut", Diyalog.POSET_UNUT, m), true)
-		main.zarar(Veri.POSET_UCRETI, "Poşet unutuldu")
+		main.zarar(Veri.POSET_UCRETI, Dil.t("Poşet unutuldu"))
 	elif poset and not m.poset_ister:
 		hata = true
 		toplam -= Veri.POSET_UCRETI
@@ -648,7 +676,7 @@ func _odeme_sec() -> void:
 		tw.tween_property(p, "position", Vector3(-.72 + (i % 3) * .07, Y + .006 + i * .004, -.02 + .07 * (i % 4)), .35).set_trans(Tween.TRANS_CUBIC)
 		p.rotation.y = rng.randf_range(-.25, .25)
 	if ustu == 0:
-		main.arayuz.soyle(m, "Tam para, üstü yok.")
+		main.arayuz.soyle(m, Dil.t("Tam para, üstü yok."))
 		await get_tree().create_timer(1.0).timeout
 		if hal == "nakit" and ustu == 0:
 			_bitir(0)
@@ -677,7 +705,7 @@ func _tabla_yer(i: int, v: int) -> Vector3:
 			b += 1
 		else:
 			c += 1
-	if v >= 500:
+	if Dil.kagit_mi(v):
 		return TABLA + Vector3(-.20 + .085 * (b % 4), .016 + b * .003, -.07 + .12 * ((b / 4) % 2))
 	return TABLA + Vector3(.24 + .085 * (c % 2), .016 + (c / 6) * .011, -.11 + .10 * ((c / 2) % 3))
 
@@ -693,7 +721,7 @@ func para_koy(v: int, nereden: Vector3) -> void:
 	var h := _tabla_yer(tabla.size(), v)
 	tabla.append(d)
 	create_tween().tween_property(p, "position", h, .2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	Ses.cal("kagit" if v >= 500 else "madeni", rng.randf_range(.93, 1.08))
+	Ses.cal("kagit" if Dil.kagit_mi(v) else "madeni", rng.randf_range(.93, 1.08))
 	main.arayuz.nakit_yaz(tabla_toplam(), ustu)
 
 
@@ -719,7 +747,7 @@ func ustu_ver() -> void:
 		hata = true
 		Ses.cal("hata")
 		m.sabir = maxf(.05, m.sabir - .10)
-		main.arayuz.soyle(m, "Eksik verdin, %s daha olacak." % Veri.tl(ustu - t) if Durum.var_mi("ustu") else Diyalog.sec("eksik", Diyalog.EKSIK, m), true)
+		main.arayuz.soyle(m, Dil.t("Eksik verdin, %s daha olacak.") % Veri.tl(ustu - t) if Durum.var_mi("ustu") else Diyalog.sec("eksik", Diyalog.EKSIK, m), true)
 		return
 	if t > ustu and rng.randf() < .55:
 		# dürüst müşteri fazlayı geri verir
@@ -805,7 +833,7 @@ func _kart_basla() -> void:
 	add_child(kart)
 	if main.dukkan.gorunum == "kasa":
 		main.dukkan.gec("kart")
-	pos_yaz(Veri.tl(toplam), {"cek": "Kartı çek", "temas": "Kartı yaklaştır", "telefon": "Telefon bekleniyor"}[kart_h])
+	pos_yaz(Veri.tl(toplam), {"cek": Dil.t("Kartı çek"), "temas": Dil.t("Kartı yaklaştır"), "telefon": Dil.t("Telefon bekleniyor")}[kart_h])
 	var tw := create_tween()
 	if kart_h == "telefon":
 		var km := m
@@ -845,7 +873,7 @@ func _kart_surukle(h: Vector3) -> void:
 			kart_bas = -1.0
 			tut = {}
 			if s > 2.2:
-				pos_yaz("Okunmadı", "Biraz hızlı çek", Color("f2b8a8"))
+				pos_yaz(Dil.t("Okunmadı"), Dil.t("Biraz hızlı çek"), Color("f2b8a8"))
 				Ses.cal("hata")
 				_kart_eve()
 			else:
@@ -863,13 +891,13 @@ func _sifre() -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(kart, "position", KART_EV, .3)
 	tw.tween_property(kart, "quaternion", Quaternion.IDENTITY, .3)
-	pos_yaz("Şifre", "– – – –", Color("cfe0f2"))
+	pos_yaz(Dil.t("Şifre"), "– – – –", Color("cfe0f2"))
 	for i in 4:
 		await get_tree().create_timer(rng.randf_range(.2, .34)).timeout
 		if hal != "kart" or m != km:
 			return
 		Ses.cal("tus", 1.0 + i * .04)
-		pos_yaz("Şifre", "● ".repeat(i + 1).strip_edges() + " –".repeat(3 - i), Color("cfe0f2"))
+		pos_yaz(Dil.t("Şifre"), "● ".repeat(i + 1).strip_edges() + " –".repeat(3 - i), Color("cfe0f2"))
 	await get_tree().create_timer(.3).timeout
 	if hal == "kart" and m == km:
 		_kart_onay()
@@ -881,7 +909,7 @@ func _kart_onay() -> void:
 	kart_h = "onay"
 	tut = {}
 	var km := m
-	pos_yaz("Onaylandı", "Teşekkürler", Color("9be39a"))
+	pos_yaz(Dil.t("Onaylandı"), Dil.t("Teşekkürler"), Color("9be39a"))
 	Ses.cal("pos_tamam")
 	if kart:
 		create_tween().tween_property(kart, "position", Vector3(-.05, 1.15, -.85), .4).set_delay(.15)
@@ -923,12 +951,12 @@ func elle_gir(k: int) -> void:
 	var g := Durum.satis(e["u"])
 	if k > g:
 		hata = true
-		main.arayuz.soyle(m, "Etikette %s yazıyor, fazla yazdın!" % Veri.tl(g), true)
+		main.arayuz.soyle(m, Dil.t("Etikette %s yazıyor, fazla yazdın!") % Veri.tl(g), true)
 		main.arayuz.elle_temizle()
 		return
 	if k < g:
 		hata = true
-		main.arayuz.ucan("%s eksik!" % Veri.tl(g - k), Arayuz.KIRMIZI, (e["n"] as Node3D).global_position + Vector3(0, .45, 0))
+		main.arayuz.ucan(Dil.t("%s eksik!") % Veri.tl(g - k), Arayuz.KIRMIZI, (e["n"] as Node3D).global_position + Vector3(0, .45, 0))
 	elle = {}
 	main.arayuz.elle_kapat()
 	e["fiyat"] = k
@@ -1050,14 +1078,14 @@ func dokun(p: Vector2) -> void:
 		var t := dk.duzlem(p, Plane(Vector3.UP, Y + .02))
 		for i in range(tabla.size() - 1, -1, -1):
 			var n: Node3D = tabla[i]["n"]
-			var b := Vector2(.17, .09) if int(tabla[i]["v"]) >= 500 else Vector2(.055, .055)
+			var b := Vector2(.17, .09) if Dil.kagit_mi(int(tabla[i]["v"])) else Vector2(.055, .055)
 			if absf(t.x - n.position.x) < b.x and absf(t.z - n.position.z) < b.y:
 				para_al(i)
 				return
 		var q := dk.duzlem(p, Plane(Vector3.UP, CEK_Y - .05)) - cekmece.position
-		for i in 9:
+		for i in Veri.PARALAR.size():
 			var h := hucre(i)
-			var b := Vector2(.155, .16) if i < 6 else Vector2(.31, .12)
+			var b := Vector2(.93 / Dil.kagit_sayisi(), .16) if i < Dil.kagit_sayisi() else Vector2(_goz_en() / 2, .12)
 			if absf(q.x - h.x) <= b.x and absf(q.z - h.z) <= b.y:
 				var g := Gorsel.para(Veri.PARALAR[i])
 				g.position = cekmece.position + h + Vector3(0, .05, 0)
@@ -1097,7 +1125,7 @@ func birakildi(p: Vector2) -> void:
 		if hal == "kart" and kart_h in ["cek", "temas"]:
 			temas = 0.0
 			if kart_h == "cek" and kart_bas > 0.0:
-				pos_yaz(Veri.tl(toplam), "Aşağıya kadar çek")
+				pos_yaz(Veri.tl(toplam), Dil.t("Aşağıya kadar çek"))
 			_kart_eve()
 		return
 	if e["tur"] == "para":

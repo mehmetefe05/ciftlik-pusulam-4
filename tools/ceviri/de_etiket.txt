@@ -1,0 +1,86 @@
+makarna|Ährchen|NUDELN|Spirelli · 500 g
+pirinc|Talgrund|REIS|Langkorn · 1 kg
+cay|Teehügel|TEE|Schwarztee · 500 g
+seker|Schneeweiß|WÜRFELZUCKER|1 kg
+salca|Sonnenhang|TOMATENMARK|Zweifach · 830 g
+biskuvi|Knusperle|KEKSE|Butterkeks · 400 g
+cips|Knistro|CHIPS|Klassisch gesalzen
+cikolata|Kakaodorf|SCHOKOLADE|Haselnuss · 80 g
+cekirdek|Knackfrisch|KERNE|Sonnenblume · 180 g
+gofret|Waffelglück|WAFFELN|Schoko
+deterjan|Blitzeblank|WASCHMITTEL|Vollwaschmittel · 3 L
+sabun|Ölzweig|SEIFE|4er-Pack
+sut|Grünweide|MILCH|Frisch · 1 L
+ayran|Butterfass|AYRAN|300 ml
+gazoz|Zisch|BRAUSE|Klar
+su|Waldbrunnen|WASSER|5 L
+yogurt|Grünweide|JOGHURT|3,5 % Fett · 1 kg
+yumurta|Hofhenne|EIER|10 Stück
+mercimek|Talgrund|LINSEN|Rot · 1 kg
+un|Ährchen|MEHL|Type 405 · 2 kg
+yag|Gelbfeld|SPEISEÖL|Sonnenblume · 2 L
+bal|Imkerglück|HONIG|Blütenhonig · 450 g
+recel|Frau Frieda|MARMELADE|Erdbeer · 380 g
+zeytin|Ölzweig|OLIVEN|Schwarz · 800 g
+sampuan|Kamille|SHAMPOO|500 ml
+bulasik|Blitzeblank|SPÜLMITTEL|Zitrone · 750 ml
+kolonya|Morgenwind|DUFTWASSER|Kölnisch · 400 ml
+dismacunu|Perle|ZAHNPASTA|Minze
+pecete|Wattewolke|SERVIETTEN|150 Stück
+tuvalet|Wattewolke|KLOPAPIER|8 Rollen
+peynir|Grünweide|FRISCHKÄSE|Natur · 500 g
+tereyagi|Grünweide|BUTTER|250 g
+meyvesuyu|Mein Garten|SAFT|Orange · 1 L
+kola|Zisch|COLA|1 L
+sucuk|Almmeister|METTWURST|Ring · 400 g
+dondurma|Schneeweiß|EIS|Vanille · 1 L
+kiyma|Almmeister|HACKFLEISCH|Rind · 500 g
+tavuk|Hühnerhof|HÄHNCHEN|Schenkel · TK · 1 kg
+kofte|Almmeister|FRIKADELLEN|Hausart · 400 g
+balik|Kutterfang|FISCHFILET|Seelachs · 500 g
+kahve|Tässchen|FILTERKAFFEE|Mild geröstet · 100 g
+hazirkahve|Tässchen|KAFFEE|Instant · 200 g
+ton|Kutterfang|THUNFISCH|In Olivenöl · 160 g
+misir|Sonnenhang|MAIS|Dose · 220 g
+ketcap|Sonnenhang|KETCHUP|Mild · 600 g
+sakiz|Plopp|KAUGUMMI|Minze
+pil|Donnerkeil|BATTERIEN|AA · 4er
+defter|Pausenhof|HEFT|Kariert · 80 Blatt
+mendil|Wattewolke|FEUCHTTÜCHER|Baby · 72 Stück
+bebekbezi|Knirps|WINDELN|Maxi · 40 Stück
+yumusatici|Blitzeblank|WEICHSPÜLER|Lavendel · 2 L
+kasar|Grünweide|GOUDA|Jung · 400 g
+salam|Almmeister|SALAMI|Geschnitten · 200 g
+sosis|Almmeister|WÜRSTCHEN|Geflügel · 500 g
+meyveyogurt|Grünweide|JOGHURT|Erdbeer · 4er
+bulgur|Talgrund|BULGUR|Grob · 1 kg
+nohut|Talgrund|KICHERERBSEN|1 kg
+fasulye|Talgrund|BOHNEN|Weiß · 1 kg
+tuz|Schneeweiß|SPEISESALZ|Jodiert · 750 g
+pulbiber|Sonnenhang|CHILIFLOCKEN|90 g
+sirke|Winzerhaus|ESSIG|Weißwein · 1 L
+zeytinyagi|Ölzweig|OLIVENÖL|Nativ extra · 1 L
+kraker|Knusperle|CRACKER|Sesam · 200 g
+kek|Knusperle|KUCHEN|Schoko · 6er
+lokum|Zuckerbäcker|FRUCHTGUMMI|Himbeer · 350 g
+helva|Zuckerbäcker|MARZIPAN|Klassik · 500 g
+findik|Knackfrisch|HASELNÜSSE|Geröstet · 150 g
+kakao|Kakaodorf|KAKAO|100 g
+corba|Frau Frieda|TÜTENSUPPE|Linse · 4 Teller
+noodle|Ährchen|NOODLES|Huhn · 75 g
+camasirsuyu|Blitzeblank|BLEICHE|Ultra · 2 L
+temizleyici|Blitzeblank|REINIGER|Allzweck · 1 L
+disfircasi|Perle|ZAHNBÜRSTE|Mittel
+trasbicagi|Scharfkant|RASIERER|3 Klingen · 4er
+deodorant|Morgenwind|DEO|Frisch · 150 ml
+coptorbasi|Wattewolke|MÜLLBEUTEL|Groß · 20 Stück
+ampul|Donnerkeil|LED-LAMPE|9 W · Tageslicht
+kalem|Pausenhof|BLEISTIFTE|12 Stück
+mama|Miauz|KATZENFUTTER|Fisch · 500 g
+kefir|Butterfass|KEFIR|Natur · 1 L
+puding|Grünweide|PUDDING|Schoko · 4er
+limonata|Mein Garten|LIMONADE|1 L
+soda|Waldbrunnen|SPRUDEL|Mineralwasser · 200 ml
+labne|Grünweide|QUARK|Speisequark · 400 g
+kakaolusut|Grünweide|KAKAOMILCH|200 ml
+gazete|Kiez|KURIER|Tageszeitung · 0,60 €

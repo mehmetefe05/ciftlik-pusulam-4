@@ -1,0 +1,1520 @@
+1|Register
+2|Shelves
+3|Fridge
+4|Shelves 2
+5|Fridge 2
+6|Produce
+7|Freezer
+8|Aisles
+9|Tablet
+10|Skip day
+11|Close
+12|Take register
+13|Hand register to %s
+14|Sam
+15|Ellie
+16|Bread
+17|Goal done! Reward's on the tablet: %s
+18|Goal: 
+19|Total
+20|Paid
+21|Change
+22|On tray
+23|Give
+24|Do the math
+25|Tab
+26|Put on tab
+27|Pay now
+28|Barcode won't scan!
+29|Enter
+30|Type in the price
+31|%s\nTag: %s
+32|%s wants to put %s on the tab.%s
+33| Already owes %s.
+34|Day %d   %02d:%02d
+35|Day %d   %s
+36|Evening
+37|Prep
+38|%s / %s
+39|Day %d done
+40|Sales target
+41|No lost customers
+42|No mistakes, full shelves
+43|Sales (%d customers)
+44|Cost of goods sold
+45|Rent & power
+46|Staff wages
+47|Stale bread & losses
+48|Sales
+49|Today's profit
+50|There's %s in the register%s. Now check the shelves and place tomorrow's order.
+51|, plus %s owed on the tab
+52|Check shelves, place order
+53|Continue: day %d
+54|Play
+55|New game
+56|Cancel
+57|Your saved store will be deleted. Start over?
+58|Start over
+59|Paused
+60|Music: %s
+61|on
+62|off
+63|Sound effects: %s
+64|Battery saver
+65|Balanced
+66|Smooth (60 FPS)
+67|Graphics: %s
+68|Back to main menu
+69|Test: go to Harold's Market
+70|Continue
+71|Next
+72| USD
+73|{tl:0}
+74|Don't work too hard, honey.
+75|Bless you, sweetie. Your grandpa would be so proud.
+76|Good morning, sunshine! Hope it's a busy one.
+77|The grandkids are coming. The house'll be full of noise!
+78|My knees aren't what they used to be, but I'll get my bread from you or nobody.
+79|I baked a pie last night. I'll bring you a slice.
+80|Harold's counter is open again, thank the Lord.
+81|You can smell that bread all the way down the street.
+82|I came early so you wouldn't get swamped, sweetie.
+83|I tell all the neighbors about you.
+84|Tell your grandpa I said hello, now. Don't forget.
+85|Afternoon! How's business?
+86|Your grandpa was a hard worker too.
+87|This store is the heartbeat of the neighborhood.
+88|I filed a request with the city about that sidewalk. They'll fix it.
+89|I'd stay for a coffee, but I've got a meeting.
+90|Harold and I solved the world's problems at this counter.
+91|Council office is out of sugar again.
+92|The council office could sure use a box of coffee. Just saying.
+93|Yours is the oldest business on this street.
+94|All quiet in the neighborhood, knock on wood.
+95|Swing by the community hall tonight. Coffee's on.
+96|Whole block's asleep. Only your light's still on.
+97|Long night ahead. I'll need coffee.
+98|Lock that shutter up tight. I'll keep an eye on it too.
+99|Shift's starting. Here we go.
+100|That corner cat's waiting at your door again.
+101|You're the only place open this late.
+102|Cold snap's here. Got the heater going?
+103|Streetlight's out again. I called the city.
+104|Coffee and a donut: night-shift fuel.
+105|All the night owls shop with you.
+106|Gotta hurry, bro, class is starting.
+107|Hey bro. Shopping, college-student style.
+108|Midterms are finally over!
+109|My roommate swears they're cooking pasta tonight. Yeah, right.
+110|Once my scholarship money comes in, I'm paying it all back, bro.
+111|Breakfast? Chips totally count as breakfast.
+112|Gimme the cheapest one, man. End of the month.
+113|You're cheaper than the campus store, bro. Don't tell them I said that.
+114|Can't study without sunflower seeds, man.
+115|Everybody at the dorm asks about you.
+116|My professor used a corner store as an example in class. I told everyone about you.
+117|Mister, how much are these?
+118|My mom sent me, but I forgot the list.
+119|I scored three goals today!
+120|I took my money out of my piggy bank.
+121|I'm getting some for my whole class too.
+122|Mister, do you have trading cards?
+123|I got a really good report card!
+124|Mister, how much candy can I get with this?
+125|We did drawings at school today. I drew the store!
+126|My dad said to say hi to the store man.
+127|Mister, do you have a cat?
+128|I'm buying this with my own money!
+129|I got one for my little brother too.
+130|My teacher says I'm a really good reader.
+131|Mister, do you have a kitty?
+132|My birthday's tomorrow!
+133|My mom's waiting outside, let's be quick.
+134|Mom said get two, but I got three.
+135|My tooth is wiggly today, look!
+136|This is my favorite store in the whole world.
+137|Mister, is this chocolate expensive?
+138|Hi there, how's it going?
+139|Business looking good!
+140|Just got off work. Figured I'd see if we need anything at home.
+141|This place looks better every day.
+142|Friends are coming over. Can't show up empty-handed.
+143|Made it right before closing!
+144|Gorgeous day out, isn't it?
+145|Just left the pharmacy. My feet are killing me.
+146|Mom's expecting me for dinner. Let me grab something.
+147|The smell in here takes me right back to being a kid.
+148|Got company this weekend. Figured I'd get a head start.
+149|Hey there, neighbor.
+150|Got handed a list at home again.
+151|A working man doesn't sit down to dinner without bread.
+152|Painted all day. My back is killing me.
+153|If your walls need paint, you've got my number.
+154|The wife said don't forget. Forgot anyway.
+155|Can't put the brushes down. Let me grab a coffee.
+156|These walls held up nice. My compliments to the painter.
+157|The wife said \"don't come home empty-handed,\" so here I am.
+158|Painted three houses today. I've earned a chocolate milk.
+159|Good afternoon.
+160|Hello, I'll take these, please.
+161|Just got out of school. Grading papers all night.
+162|Your price tags are so neat. Gold star!
+163|Parent-teacher conferences today. I'm wiped out.
+164|Company's coming. I remembered at the last minute.
+165|My students just adore you.
+166|Test tomorrow. A stack of papers is waiting for me.
+167|The PTA meeting ran long.
+168|Even your labels are tidy. Somebody raised you right.
+169|Hey, how's it going?
+170|Thanks, boss.
+171|Coming from the cab stand. Grabbing something for the kids.
+172|Traffic was a nightmare. Don't ask.
+173|Game's on tonight. Gotta be ready.
+174|I'll just grab it and go.
+175|Want me to be your first sale of the day?
+176|I'm next up at the stand, gotta be quick.
+177|Got a fare to the airport. Need a bite for the road.
+178|Cab bounces a lot. Close that bottle tight.
+179|Night shift. Gotta fill up the coffee thermos.
+180|Got my glasses on. I can read the price tags now.
+181|You're Harold's grandson. I knew it.
+182|I take my time. No rush, sweetie.
+183|When I was a girl, I bought hard candy in this very store.
+184|Back in the day, everything at the store was sold by weight.
+185|The neighbor's grandkid is getting married. Did you hear?
+186|My legs ache, but I couldn't skip seeing you.
+187|These shelves used to be wooden crates, you know.
+188|My granddaughter asked about you. She took quite a shine to you.
+189|Say the prices nice and loud, sweetie. I can't hear a thing.
+190|Howdy, son.
+191|Your grandpa's been my friend for forty years.
+192|Just got out of church. I'll grab my bread and go.
+193|Harold built this counter with his own two hands.
+194|God bless this place.
+195|Old age. Same road, every single day.
+196|Mass just let out. Can't go home without bread.
+197|Harold and I drank coffee on this corner for forty years.
+198|Grandkids are coming. Better get some candy.
+199|The good Lord keep your business, son.
+200|Hi! I escaped from the library.
+201|Coffee break. I'll be right back.
+202|Do you take cards? I never carry cash.
+203|Project's due at midnight. I need energy.
+204|Everybody in the dorm gave me an order.
+205|I took a picture of the store. It's so cute.
+206|Campus coffee is a rip-off. This place is a lifesaver.
+207|I've got my presentation today. Wish me luck!
+208|I'm bringing my friends next time.
+209|I need an energy boost, but a healthy one.
+210|Hi, I'm in a bit of a rush.
+211|I have five minutes before my meeting.
+212|Can we make this quick?
+213|My phone won't stop ringing, sorry.
+214|Grabbing a few things for the office.
+215|Coming from the courthouse. Long day.
+216|Three hearings today. My head is full.
+217|Thought I forgot my card. Found it, thank goodness.
+218|I come here because you're fast.
+219|Let me pull something together for dinner.
+220|Just got out of practice. Starving.
+221|What's up, man!
+222|Ran a 10K today.
+223|Was gonna ask if you had protein. Never mind.
+224|Pickup soccer tonight. You in?
+225|Water. Lots and lots of water.
+226|Pickup game tonight. The team needs water.
+227|Leg day. I'm wrecked.
+228|Athlete's diet: banana, water, and a chocolate bar.
+229|Scored a goal at the game. Time to celebrate.
+230|Well, would you look at that, the store's open again!
+231|Social Security check came in. Figured I'd stop by.
+232|We were talking about you at the diner. You're doing good.
+233|Doctor says no sugar, but…
+234|You play checkers?
+235|Let me grab these cookies before the wife sees.
+236|Once you retire, son, the days just never end.
+237|We talk about you at the diner. All good things.
+238|The wife gave me a list, and I forgot my glasses.
+239|I ran a shop myself back in the day. I know this business.
+240|Neighbor, got any small change in that register?
+241|I'll expect to see you at my counter too.
+242|Shopkeepers buy from shopkeepers. That's the rule.
+243|Meat delivery came in. That's why I'm late.
+244|My helper quit. On my own again.
+245|Good luck to you, neighbor.
+246|Neighbor. How's business today?
+247|Small business sticks together. I buy from you.
+248|Left the kid minding my shop. Five minutes.
+249|Chain or no chain, us local guys are still standing.
+250|Hallo! Hello!
+251|Very nice shop! Sehr schön!
+252|Corner store… is like Späti, ja?
+253|Coffee, please? Kaffee, bitte!
+254|Sank you… thank you!
+255|Wow, a real American corner store! Like in the movies!
+256|Today… sun… very… wunderbar!
+257|Bagels! I love bagels!
+258|Thank you, my friend! Danke!
+259|\"Howdy\" is my favorite English word.
+260|Got my usual. You know.
+261|Same as every day. I'm a creature of habit.
+262|Same time, same order.
+263|You know what I'm getting the second you see me.
+264|Force of habit. I'm in here every day.
+265|Morning! You're up early.
+266|Morning! Is the bread still warm?
+267|Good morning to you.
+268|So glad you're open this early.
+269|Evening! Made it before you closed.
+270|Can't have anything missing from the dinner table.
+271|On my feet all day. You too, I bet.
+272|Evening, neighbor.
+273|The walls look brand new!
+274|Even the fresh paint smells nice.
+275|Those new tiles look great.
+276|Would you look at these floors!
+277|Oh, it's so bright in here now.
+278|I can finally read the price tags.
+279|The store's huge now!
+280|Harold would cry if he saw this place.
+281|You got a fridge! Ice cold!
+282|Now you've got cold stuff too.
+283|I wish you had %s.
+284|If you stocked %s, I'd buy it in a heartbeat.
+285|Couldn't find %s. Getting any in?
+286|Add %s and this place would be perfect.
+287|Thanks, good luck with the store!
+288|Thanks. Hope business keeps booming.
+289|Nice work!
+290|I'll be back.
+291|Bless you. May that register stay full.
+292|Alright, take it easy.
+293|Thanks so much. See you!
+294|Your grandpa's store is in good hands.
+295|Fast! Nice job!
+296|I'll tell the neighbors about you.
+297|Thanks a bunch.
+298|So glad you're in the neighborhood.
+299|Alrighty, I'm off.
+300|I've waited too long. I'm leaving!
+301|This line never ends…
+302|Forget it, I'll pass!
+303|I've got dinner on the stove. Can't wait.
+304|Guess I'll come earlier tomorrow.
+305|Oh well, another time.
+306|My feet hurt. Forget it.
+307|%s, all gone!
+308|%s sold out? Shoot.
+309|%s… none? Empty shelf…
+310|%s! That's what I came for!
+311|%s, out again?
+312|That's short. Maybe count it again?
+313|There's a mistake in my change.
+314|Neighbor, I think you shorted me.
+315|The math doesn't add up. Could you check?
+316|You gave me too much. Here, take this back.
+317|Hold on, that's too much. I don't want what isn't mine.
+318|You miscounted. Here's the extra.
+319|Could you put this on my tab?
+320|Left my wallet at home. Can you put it on the tab?
+321|I'll pay on the first of the month. Put it on the tab.
+322|Your grandpa always ran a tab for me. Will you?
+323|I'll pay you on payday, okay?
+324|Bless you. I won't forget.
+325|Thanks. I'll pay before the month's out.
+326|You're just like your grandpa. Thank you.
+327|Okay, let me check my pockets… found it.
+328|Sure thing, hon. I'll pay cash.
+329|Eh, oh well. Cash it is.
+330|Can I get a bag too?
+331|A bag too, if it's no trouble.
+332|Can't carry all this. I need a bag.
+333|Forgot my tote. I'll take a bag.
+334|Card's not going through? Okay, I'll pay cash.
+335|No card reader here? Let me dig out some cash.
+336|No cards, huh? Alright.
+337|I asked for a bag, but… never mind, I'll grab one.
+338|You forgot my bag. I took one myself.
+339|I didn't ask for a bag!
+340|Take the bag back. I've got a tote.
+341|The market really suits you.
+342|I love Harold's Market.
+343|Found everything in one place. Thanks!
+344|%s went up a bit.
+345|%s: cheaper at the farmers market, but oh well.
+346|%s at this price? Really?
+347|%s seemed cheaper last week.
+348|Oscar's doing a great job with the old store. I stopped by.
+349|The councilman's on about the sidewalk again.
+350|The girl at the pharmacy got engaged.
+351|Looks like the corner cat moved into the market!
+352|The whole neighborhood's talking about Harold's Market.
+353|I hear a bakery's opening on the next street.
+354|Market's sparkling first thing in the morning.
+355|Evening! Checkouts are still packed.
+356|The store got bigger, but I still buy the same thing.
+357|The aisles moved, but I found my way.
+358|You're a big market now, but the tab's still around, right?
+359|You got bigger, but you didn't change. Thank you.
+360|So many registers! In my day, there was one counter.
+361|Greet the customer first, then ring them up. Same goes here.
+362|Full shelves. Makes me smile, son.
+363|Oscar's taking good care of the old store. Don't worry.
+364|Harold's Market… you kept my name alive, son.
+365|Your stock boys are quick, but you keep an eye on them.
+366|Off work. I do my weekly shopping here now.
+367|The market looks amazing!
+368|Cart's full. Heading to checkout.
+369|Who stocked all these shelves? Hats off.
+370|Store got bigger. If the walls need paint, you've got my number.
+371|The school supplies aisle has been a lifesaver.
+372|Labels are still so neat. Gold star.
+373|Parent conferences today. I'm beat.
+374|Add a parking lot and you're all set.
+375|The coffee aisle is legendary now.
+376|You take cards, right?
+377|Project's due tonight. Snacks are mandatory.
+378|With all these registers, it's so quick. Thanks.
+379|Grabbing snacks for the office.
+380|If you'd just add a protein aisle…
+381|Getting ready for tonight.
+382|Your grandpa'd be so proud. A whole supermarket!
+383|I'll push the cart myself. Bad knees and all.
+384|This is the biggest market in the neighborhood now.
+385|The council office could use a box of coffee.
+386|Block's asleep. Only your lights are still on.
+387|How am I supposed to keep an eye on all this glass?
+388|The noodle aisle saved our lives, bro.
+389|Mister, can I push the shopping cart?
+390|Mister, did your cat come to the market too?
+391|Mom's waiting in the car. Let's be quick.
+392|This is my favorite store ever.
+393|I got lost in this great big market, sweetie.
+394|Your grandpa was my friend for forty years. He'd be proud.
+395|Lord bless it, what a big place.
+396|Well, would you look at that, a market opened!
+397|Ran a shop myself back in the day. Never saw anything like this.
+398|Neighbor, the old store's in good hands. Don't worry.
+399|Shopkeepers buy from shopkeepers. That's the rule.
+400|The old store ran out of bread early, so I came here.
+401|Good luck, boss!
+402|I wipe down your grandpa's old counter every morning.
+403|So big market! Sehr groß!
+404|Danke! Uh… thank you!
+405|Too long… zu lang! Tschüss!
+406|Sorry, my tour bus is leaving!
+407|My guide is waiting, ja? I must go!
+408|Die Schlange… the line is very long. Bye bye.
+409|Museum closes soon, I must go!
+410|Thank you! Danke schön!
+411|Sehr schön! Very kind!
+412|Danke, thank you, bye bye!
+413|Best shop in the whole neighborhood!
+414|Five stars! Fünf Sterne!
+415|I will tell my friends, meine Freunde!
+416|Lovely! Auf Wiedersehen!
+417|%s… no? Nein?
+418|No %s? Oh, schade.
+419|I wanted %s… nicht da?
+420|%s all gone? Alles weg?
+421|I cannot find it… nicht gefunden. Bye!
+422|Where is it? Hmm, okay, tschüss.
+423|Sorry… the change is not correct? Zu wenig?
+424|Hmm, the change… something is missing?
+425|I think this is less. Zu wenig.
+426|Too much! Zu viel, take back.
+427|Nein, nein, this is too much!
+428|You gave me extra. Here, zurück.
+429|Bag, please? Eine Tüte!
+430|One Tüte, please. Bag!
+431|Plastic bag? Tüte, bitte.
+432|No card? Okay, cash. Bargeld!
+433|Card not working? No problem, I have dollars.
+434|Ah, only cash. Alles klar!
+435|I asked a bag… Tüte? Never mind.
+436|You forgot Tüte. I take one, okay?
+437|No bag, danke! I have backpack.
+438|No Tüte, I have Rucksack. Thank you!
+439|Electricity gone? Kein Strom? Wow.
+440|Dark shop! Very adventure!
+441|In my country also sometimes… no light.
+442|No electricity… cash then, okay.
+443|Everywhere dark, here light! Smart!
+444|Generator! Very clever, sehr klug!
+445|%s expensive? Teuer!
+446|%s… hmm, cheaper at my hotel.
+447|%s price… tourist price?
+448|Do you have %s? No? Schade!
+449|I look for %s… maybe tomorrow?
+450|%s… nicht da? Next time, bitte!
+451|I waited forever. My mom's gonna be mad!
+452|My bus is leaving, I gotta go!
+453|I'm bored. I'm leaving.
+454|Mom said \"come right back.\" Forget it!
+455|The game's starting, my friends are waiting!
+456|Thanks, Mister!
+457|Thanks, Mister! Bye!
+458|Yay! Thank you!
+459|I'll come back tomorrow, Mister!
+460|My mom says hi too!
+461|Thank you so much, bye-bye!
+462|Couldn't find what I wanted. Mom's gonna be mad…
+463|You don't have it. I'll look somewhere else.
+464|Mister, I think my change is short.
+465|Mister, my mom counts it. This is short!
+466|Can you count it again, Mister?
+467|Mister, you gave me too much. Here.
+468|This is too much. My mom would say \"give it back.\"
+469|Mister, you counted wrong. Here's the extra.
+470|Mister, can I have a bag?
+471|It won't fit in my hands. I need a bag.
+472|Can I get a bag, please?
+473|Mister, I asked for a bag…
+474|You forgot my bag, Mister. I got one.
+475|I didn't want a bag, Mister!
+476|It's going in my backpack. I don't need a bag.
+477|Mister, the power's out! It's scary!
+478|Shopping in the dark! So exciting!
+479|It went out at our house too. The TV turned off.
+480|Mister, don't let the ice cream melt!
+481|It's dark everywhere but here. Awesome!
+482|Mister, what's that noise? A generator?
+483|The corner cat had babies! Five kittens!
+484|They're putting a speed bump in front of the school.
+485|We have a field trip tomorrow!
+486|There's a new kid in our class.
+487|They put new swings in the park.
+488|%s got so expensive, Mister!
+489|%s costs more than my allowance…
+490|%s cost less last time, Mister.
+491|Morning, Mister!
+492|Stopping by before school.
+493|Morning! Gotta get this before the bus comes.
+494|Evening, Mister!
+495|Mom sent me for dinner stuff.
+496|I have to get home before dark.
+497|I always get the same thing. You know, Mister.
+498|I'm here every day after school!
+499|The usual, Mister!
+500|Couldn't find it…
+501|Couldn't find it. Another time.
+502|Kyle, manager over at CheapChain. We're neighbors now. Congrats… for you.
+503|You're competing with these dusty shelves? Well. Good luck with that.
+504|More customers, huh… beginner's luck. It'll pass.
+505|Corporate's been asking about you. They're not thrilled.
+506|How long do you figure this whole \"tab\" thing will last?
+507|Your prices aren't bad. Who's your supplier?
+508|No line at our registers. None at yours either. Interesting.
+509|Our cashiers scan an item in three seconds. Yours?
+510|Still running tabs? It's 2026, pal.
+511|Seen our promo? Half off!
+512|This store belongs in a museum. A museum.
+513|The neighborhood's used to us now. Don't take it personally.
+514|Neck and neck, huh?
+515|One day you'll sell us this place. You'll see.
+516|Competition is healthy… for us.
+517|Let me grab a loaf of that bread. Ours ran out.
+518|Counter's still solid. I had it built that way on purpose.
+519|Greet the customer first, then ring them up.
+520|Look at that shelf. In my day, it sat empty.
+521|Coffee's brewed just right, son.
+522|The chain across the street? They can't sell heart like we do.
+523|Keeping a tab is about trust. Don't you forget it.
+524|Margaret's mother bought her bread here too.
+525|Keep the books straight, and the rest will follow.
+526|Not tired, are you? I stood here for thirty years.
+527|Harold! Haven't seen you in ages!
+528|Well, Harold! Back behind the counter, are we?
+529|Harold, that grandson of yours works like a mule, bless him.
+530|I watched you today, son. You're a real shopkeeper now.
+531|Quick hands, straight numbers. You made me proud.
+532|You were a little frazzled today. That's alright. I'll come back and see.
+533|Haste makes waste. Be more careful next time.
+534|Heard the chain's bread goes stale. You hear that?
+535|Nobody at the chain knows anybody's name. You do.
+536|The neighbors talk about you all the time. Good stuff.
+537|The chain manager's been stomping around all grumpy.
+538|The chain's deals are tempting, I won't lie.
+539|Everybody's going across the street. You gotta do something.
+540|The chain dropped flyers all over the neighborhood.
+541|Your prices seemed a little high to me.
+542|Tony's boy is back from the Army.
+543|Word is Walt the night watchman is retiring.
+544|Mrs. Margaret's granddaughter is getting married. Big wedding, they say.
+545|Big game tomorrow night. Stock up on sunflower seeds!
+546|Game's on tomorrow. The whole block'll pile in here.
+547|City inspector's making the rounds tomorrow, I hear.
+548|They say the city's checking stores tomorrow.
+549|Christmas is almost here. Got the candy ready?
+550|Christmas tomorrow. Kids'll come in with their gift money.
+551|Power's getting cut tomorrow. Did you hear?
+552|Smells like snow. Roads might close tomorrow.
+553|Rumor is the wholesaler's raising prices.
+554|Wedding prep has started. A big order's coming.
+555|Grandpa Harold is stopping by tomorrow!
+556|Power's out again! What does the city even do?
+557|Will these outages ever end? How many is that this month?
+558|I told the councilman, and he wrote to the city. Nothing.
+559|None at home, none here. I give up.
+560|Hope the stuff in the fridge doesn't spoil…
+561|My card won't work now. Guess I'll pay cash.
+562|If the mayor came down this street just once, things would change!
+563|Whole block's dark, but you've got lights. Nice!
+564|You got a generator. Smart move.
+565|Everywhere's dark except your store.
+566|Merry Christmas!
+567|Merry Christmas, Mister!
+568|I got my Christmas money! I'm buying candy!
+569|%s: cheaper across the street, but whatever.
+570|Shelves stocked, store clean. Well done, keep it up.
+571|Empty shelves, unlabeled slots. I have to write you a fine.
+572|These prices are outrageous! I'm writing this up. You'll be fined.
+573|City Code Enforcement. I'll be checking the shelves and price tags.
+574|LANE 2
+575|LANE %d
+576|Food
+577|Breakfast
+578|Personal care
+579|Snacks
+580|Coffee · Canned
+581|Sauces · Paper
+582|Stationery
+583|Shaving · Care
+584|Pets
+585|Dairy · Drinks
+586|Deli
+587|Bakery
+588|Thirty days left, son, then I retire. My last shifts are gonna be spent by your light.
+589|Twenty-five more shifts. My wife's already planning the garden.
+590|Last night two trucks sat idling outside the chain till morning. Hope it's nothing bad.
+591|Fifteen days left. You'd never believe how many winters your grandpa and I spent on this corner.
+592|Nine shifts left. The new kid taking my place is a good one. Look out for each other.
+593|Three nights left. I'm leaving you my whistle, for old times' sake.
+594|Tonight's my last shift, son. Don't ever let this neighborhood's light go out.
+595|My granddaughter Emily got engaged! The wedding's at the end of the month! I'm buying everything from you.
+596|We got the wedding invitations printed. I'll bring yours by.
+597|We went to her dress fitting. I cried, honey. I just cried.
+598|The neighborhood ladies are cooking the wedding dinner. We're getting everything from you.
+599|Three days to go! I'm making the list. Don't you dare let those shelves go empty.
+600|Emily's wedding was beautiful. Everyone asked about your candy.
+601|Council election's this month. I'm running again. Folks around here know me.
+602|Sidewalk's a done deal. The city promised to fix it before the election.
+603|The other candidate's a good kid, but experience counts. What do you think?
+604|Three days to the election. I'm tired, but this neighborhood's worth it.
+605|Election's over! The neighborhood trusted me again. Coffee's on me.
+606|Bro, finals started. Till next week I'm living on chips and coffee.
+607|First exam went okay, bro. Scholarship money came in too. Paying off my whole tab today.
+608|My roommate moved out. Now I'm stuck with the whole rent. End of the month's gonna hurt.
+609|Bro, I got an internship! Not at the chain's head office, don't worry.
+610|Finals are over, and I passed 'em all! All thanks to this store's coffee.
+611|My senior project is due this month. No sleep, lots of coffee.
+612|My project's about stores: the corner store versus the chain. Can I write about you?
+613|My professor loved my project. The photo of your store was the highlight.
+614|Turned it in! Graduation's tomorrow. Come if you want.
+615|I graduated! I'm spending my first paycheck here.
+616|A big case just started at the courthouse. I'll be getting out late all month.
+617|Hearing got postponed. One more week of running around.
+618|Case closed, and we won! First time I've left early. Can you believe it?
+619|Heading out on vacation. Had to stop here first.
+620|My wife's expecting. Baby's due this month. I'm driving nights too.
+621|We painted the nursery. Pink! It's a girl.
+622|Doctor says it could happen any minute. My phone's always on.
+623|We named her Rose, after her grandma. Fudge is on me!
+624|Rose smiled at me for the first time. I put her picture up in the cab.
+625|We talk about you at the diner: \"Harold's grandson is taking on the chain.\"
+626|I dropped my wallet somewhere. My Medicare card was in it. If anyone sees it…
+627|Doctor says quit the sugar. Fruit instead of cookies from now on. Maybe.
+628|Won the checkers tournament at the diner! The prize goes to you. Treat yourself to a coffee.
+629|The chain opened a meat counter. My shop's empty, neighbor.
+630|Us small shops gotta stick together. I send customers your way, you send 'em mine.
+631|My customers are coming back! The chain's meat is no good. Everybody figured it out.
+632|Mr. Kyle came by my shop too. Man's exhausted. Corporate's squeezing him.
+633|Hello! I am Hans. I learn English. Coffee… please?
+634|Good morning! Today… nice… weather! Is correct?
+635|I come from Germany. This neighborhood is very… warm. My heart is warm.
+636|My friends ask: \"Where to shop?\" I say: Harold's store!
+637|Tomorrow I fly home. Thank you. This store was my neighborhood.
+638|Harold was so handsome when he was young, you know? We met right at this counter, over a pound of sugar.
+639|Your grandpa always saved me a candy cane at Christmas. Will you?
+640|Got my Christmas candy. Just like your grandpa. Thank you, sweetie.
+641|Harold and I met in the Army. When he opened this place, I hauled the bricks myself.
+642|They say your grandpa's not doing so well. His knees are giving out. But he'll be here on day twenty, I know it.
+643|Harold's so proud of you. Talks about you nonstop.
+644|Work's dried up at the job site, neighbor. I worked on the chain's construction, and that's done too.
+645|Two weeks at home now. My wife's taking in tailoring, bless her.
+646|Found work at a new site! Foreman, no less.
+647|Neighborhood pickup soccer tournament's starting. Our team's \"Corner Store FC\"! You basically named it.
+648|We made the quarterfinals! Water for the whole team's on you.
+649|We're in the final! Come watch. Leave the store to the kid for an hour.
+650|Champions! Can we put the trophy in your window?
+651|I gave my class a \"local business heroes\" assignment. The kids are writing about you.
+652|My students drew pictures of your store. Look, this one's the best.
+653|Could I bring the kids here on a field trip? So they can see what a corner store is.
+654|Started a new job! I'm the assistant at the neighborhood's first pharmacy!
+655|The pharmacy's so busy. This is my first stop every evening.
+656|My boss says I'm hired for good! Came for something sweet to celebrate.
+657|Mister, the big market across the street is huge, but nobody there calls me \"champ.\"
+658|I'm team captain now! Mom said \"go tell the store man.\"
+659|Report card came. Straight A's! I earned a chocolate bar, right?
+660|I'm saving money in my piggy bank. I'm getting a bike!
+661|My piggy bank's halfway full! But I can't stop buying chocolate.
+662|I got my bike! I came to show you. It's right outside the door.
+663|Kyle, manager of CheapChain. We're neighbors now. Best of luck… you'll need it.
+664|Seen our sale week? Corporate said \"put the corner store out of business.\" Nothing personal.
+665|We didn't call the inspector, I swear. But it worked out nicely for us, I won't lie.
+666|The regional director doesn't like this store's numbers. Because of you… well done.
+667|Talking with you that night helped. I wrote a report to corporate. We'll see.
+668|Corporate's talking about closing this store. I shouldn't be telling you this.
+669|A call from Grandpa
+670|Grandpa Harold's voice trembled on the phone: \"How was your first day, son? Did the counter take to you?\"\n\nYou told him about the customers, the shelves, the coffee. He laughed and laughed. \"I'll come check on you in thirty days, so be ready,\" he said.
+671|Lights across the street
+672|As you pulled down the shutter, the opposite corner was lit up like daytime. CheapChain's giant sign had turned the whole block blue.\n\nWalt the night watchman came over: \"Lots of light over there, but no warmth. Don't you worry.\"
+673|A guest at the door
+674|Walt pointed to the white cat curled up by the door: \"Been lying here three days. Your grandpa used to put food out for one. Called it Snowball. This must be Snowball's kitten.\"
+675|Under the shelf
+676|Cleaning up at closing, you found an old leather wallet under a shelf. Inside: {tl:60000} and Old Charlie's Medicare card.
+677|Chapter one, done
+678|Ten days have gone by. The shelves are full, and the neighborhood knows you. But the chain across the street isn't sitting still: word is corporate's sending new promotions.\n\nGrandpa Harold said just one thing on the phone: \"The real test starts now, son.\"
+679|Tony the painter
+680|Tony the painter came by as the shutter was coming down, not quite meeting your eyes: \"Neighbor, the job site's done. I won't be able to pay off my tab for a while. I'm ashamed, but I had to tell you.\"
+681|Campaign poster
+682|Councilman Ray came in with a rolled-up poster: \"I'm running for reelection. Would you hang this in your window? The whole neighborhood walks past it.\"\n\nThe other candidate is one of your regulars too.
+683|Who complained?
+684|After the inspector left, Oscar whispered: \"Word is the complaint came from across the street. Didn't see it with my own eyes, but…\"\n\nYou looked over. Mr. Kyle was behind the glass, talking on the phone.
+685|Good news
+686|Mike the cab driver burst through the door: \"It's a girl! Rose! Fudge for the whole neighborhood!\"
+687|Grandpa's look
+688|Grandpa Harold sat on his stool all day, watching you without a word. On his way out, he leaned his cane on the counter and put a hand on your shoulder.\n\n\"This store knows you now, son.\"
+689|Mr. Kyle
+690|As you pulled the shutter down, Mr. Kyle walked over from across the street. Tie loosened, face pale.\n\n\"Corporate's squeezing me. The numbers don't add up. Could I get a cup of coffee? I've got nobody to talk to.\"
+691|An offer from the rival
+692|This time Mr. Kyle came with a list: \"We've got cases in the back close to their expiration date. Corporate says destroy them. Such a waste. Want them for half price?\"
+693|The last shift
+694|On his last shift, Walt stopped by your door. He set his whistle on the counter.\n\n\"Thirty years I watched over these streets. Whenever your store's light was on, I felt at ease. Tomorrow's a big day, I know. Good luck, son.\"
+695|You found my wallet! My Medicare card, my grandkid's photo… God bless you, son.
+696|Lost my wallet. My Medicare card was in it. Nobody's seen it… Oh well.
+697|Started a new job, neighbor! I haven't forgotten you wiped out that debt. Someday I'll make it up to you.
+698|I won the election! My poster was in your window, and lots of folks saw it there. Thank you.
+699|Put out a food bowl
+700|Snowball's kitten is the store cat now. The kids are gonna love it.
+701|Leave it with Walt
+702|Walt took the cat back to his booth.
+703|Give it to Old Charlie tomorrow
+704|The look on Old Charlie's face will be worth it.
+705|Take it to the council office
+706|Councilman Ray will get the wallet back to its owner.
+707|Nobody saw…
+708|{tl:60000} went into the register. But something twisted inside you.
+709|Forgive the debt
+710|Tony's eyes welled up. The neighborhood won't forget this.
+711|Tony
+712|Pay when you find work
+713|Tony thanked you: \"I promise. First paycheck.\"
+714|Hang the poster
+715|Ray's poster is in the window. His supporters will stop by more often.
+716|The store's for everyone
+717|Ray was a little put out, but he understood: \"You're right. Your grandpa was the same way.\"
+718|Send the baby a gift ({tl:20000})
+719|Mike hugged you when he saw the gift: \"Rose's very first present is from you!\"
+720|Congratulate him
+721|Mike shook your hand and left a handful of fudge on the counter.
+722|Pour coffee, listen
+723|Mr. Kyle talked for an hour: corporate, targets, his family. On his way out he said, \"You're a good guy.\"
+724|We're closing, sorry
+725|Mr. Kyle nodded and walked back across the street in the dark.
+726|Buy ({tl:100000})
+727|The cases went into your stockroom. Mr. Kyle looked relieved: \"I owe you one.\"
+728|No thanks
+729|Mr. Kyle gave an understanding smile and folded up the list.
+730|Day thirty
+731|In the morning, trucks were waiting at the opposite corner. The neighborhood had stuck with you; CheapChain's registers were dead empty.
+732|In the morning, trucks were waiting at the opposite corner. The chain was still busy, but corporate was fed up with this store's losses.
+733|Mr. Kyle's offer
+734|Late in the afternoon, Mr. Kyle came by in a suit, holding a folder.\n\n\"Corporate's closing this location. Shelves, registers, the stockroom… all for sale. The staff will lose their jobs. Nobody knows this neighborhood like you do. Will you take over the store?\"
+735|Grandpa Harold
+736|That evening Grandpa Harold came. He looked over the folder for a long time, then pulled his old pocket watch from his vest.\n\n\"Fifty years I stood behind this counter. If that big store across the street is going to be called Harold's Market, then my savings are yours. And this watch is yours now too. It's time.\"
+737|A new teammate
+738|Mr. Kyle hesitated a moment: \"One more thing… I'm only asking because you poured me coffee that night: could I be your assistant manager? This time I'd like to be on the right side.\"
+739|CheapChain is yours! %s down, Grandpa's savings %s%s. Renovation of Harold's Market has begun; until the grand opening, keep running the corner store and your branches.
+740|, remaining %s paid in installments over ten days
+741|Harold's Market
+742|This morning the shutters rose in front of a huge glass storefront. The sign read, in big letters: HAROLD'S MARKET.\n\nGrandpa Harold cut the ribbon, and the whole neighborhood cheered.
+743|A new layout
+744|Shelves are lined up in aisles, and the cold section runs the length of a wall. Get around the aisles with the \"Aisles\" button on the left.\n\nThe register is still yours. And Grandpa's corner store didn't close: Oscar runs it, and it brings in a little income every day.
+745|Our Neighborhood
+746|Greenvale
+747|Old Market
+748|Riverside
+749|University
+750|Industrial Park
+751|Downtown
+752|low income
+753|middle income
+754|high income
+755|Drinks
+756|Cleaning
+757|Cheap
+758|Normal
+759|Pricey
+760|Sean
+761|Gloria
+762|Barry
+763|Nancy
+764|Travis
+765|Sandra
+766|Oliver
+767|Holly
+768|Craig
+769|Ashley
+770|Eric
+771|Fiona
+772|First reach day 30 and move to Harold's Market.
+773|First open %d branches (now %d).
+774|Need %s in the register.
+775|%s: the register came up %s short. Your trust in manager %s took a hit.
+776|Not enough trucks: %s ran half-stocked. Buy a truck.
+777|MegaMart opened a store in %s! Your share there dropped.
+778|Market Owner
+779|You opened Harold's Market.
+780|Chain Owner
+781|You founded the Harold's chain.
+782|Regional Boss
+783|With four branches and a central warehouse, half the city knows you.
+784|Retail King of the City
+785|City share passed 70 percent.
+786|Master Shopkeeper
+787|New title: %s!
+788|A new factory
+789|Mr. Kyle brought the news: \"A big factory's opening in the Industrial Park. That means hundreds of workers. MegaMart's caught the scent too.\"
+790|Invest in the Industrial Park (%s)
+791|The Industrial Park's population grew. Your branch there will sell more.
+792|Wait for now
+793|MegaMart has its eye on the Industrial Park.
+794|Flood
+795|Mr. Kyle on the phone: \"The stockroom at %s flooded! The goods got soaked.\"
+796|Call the insurance agent (%s)
+797|The insurance agent came, and the branch was back on its feet in a day.
+798|Not enough cash: the branch will run at half capacity for three days.
+799|We'll handle it ourselves
+800|The branch will run at half capacity for three days.
+801|Rent hike
+802|Mr. Kyle: \"The city's raising commercial rents fifteen percent. The landlords lined right up.\"
+803|Accept
+804|Branch rents went up 15 percent.
+805|Negotiate
+806|Negotiation worked: rents stay the same!
+807|Negotiation backfired: rents went up 25 percent.
+808|Raise request
+809|Branch staff wrote a letter: \"Prices went up, and our wages don't cover it.\" Mr. Kyle: \"They've got a point, but it's your call.\"
+810|Give the raise
+811|Branch staff are happy: wages went up 10 percent.
+812|Refuse
+813|%s had a one-day walkout.
+814|Inspector coming
+815|Mr. Kyle: \"A state inspector is touring the branches this week. Any branch with no manager or poor upkeep gets fined.\"
+816|Get them ready (%s)
+817|Branches spotless, inspection passed without a hitch.
+818|Let's trust our luck
+819|The inspector loved the branches. Reputation up!
+820|The inspector found problems: %s fine.
+821|Festival
+822|Mr. Kyle: \"There's a festival near %s this weekend. If we set up a booth, it'll sell like hotcakes.\"
+823|Set up a booth (%s)
+824|%s sold double for two days.
+825|MegaMart sale
+826|Mr. Kyle dropped the newspaper on the desk: \"MegaMart just started thirty percent off everything. Posters all over town.\"
+827|Run our own promo (%s)
+828|Counter-promo: our share held.
+829|Let's wait it out
+830|Share dropped at every branch.
+831|Total branch profit, last 30 days: %s\nBranches: %d · City share: %d%%\nTop earner: %s\nMegaMart stores: %d neighborhoods
+832|Monthly report
+833|King of the city
+834|Three quarters of the city now shops at Harold's. Closing MegaMart's last store, its CEO pressed a card into your hand: \"Congratulations. We underestimated you.\"
+835|That evening Grandpa Harold was waiting outside the central warehouse, holding that old pocket watch.\n\n\"You started with one shelf, son. Look, the whole city's your counter now. But don't forget: greet the customer first, then ring them up.\"
+836|The game isn't over
+837|Harold's chain keeps growing. Upgrade your branches, take over MegaMart's remaining stores, and don't forget to work the register!
+838|0.000 kg
+839|BAG!
+840|WELCOME
+841|Tap your card
+842|%.3f kg
+843|BAG +{tl:25}
+844|+{tl:25} bag
+845|Bag forgotten
+846|Exact amount, no change.
+847|You're short. I need %s more.
+848|Swipe card
+849|Waiting for phone
+850|Read error
+851|Swipe a bit faster
+852|PIN
+853|Approved
+854|Thank you
+855|The tag says %s. You rang up too much!
+856|%s short!
+857|Swipe all the way down
+858|Grandpa Harold's store
+859|Your grandpa Harold built this store with his own two hands in 1974. For fifty years, the neighborhood's bread, coffee and troubles all crossed this counter.
+860|A shuttered storefront
+861|When your grandpa retired, the shutter came down. The plaster crumbled, the shelves emptied, and the neighborhood got used to the supermarket downtown.
+862|A letter from Grandpa
+863|“Son, the keys are yours now. You've got one shelf, a bread rack and a little stock. The rest is up to you. Greet every customer with a smile and keep the books straight.”\n\nGrandpa Harold
+864|Construction across the street
+865|The week you opened, construction started on the opposite corner. Rumor has it a big chain store is coming. Who will the neighborhood choose?
+866|A fresh start
+867|The tablet on the counter is the store's only new gadget: you run orders, upgrades and staff from there. Go on, make the corner store the heart of the neighborhood again.
+868|Roll up\nshutter
+869|Skip day\n(~%d%% sales)
+870|Big game tonight: the neighborhood packed in, and sales went up.
+871|Snow day: fewer customers came in.
+872|Christmas: kids came in with their gift money.
+873|Power outage: checkout slowed down, and sales dropped.
+874|Wedding prep in the neighborhood: baskets were loaded.
+875|Talk of a wholesale price hike: customers balked at prices.
+876|The city inspector came by.
+877|Day skipped: %d customers came, %d items sold.
+878|%d items couldn't be sold because they weren't on the shelves. Stock up before you skip.
+879|Grandpa's store (Oscar's running it): +%s
+880|Market installment paid: %s
+881|From branches today: %s · City share %d%%
+882|Harold's Market's reputation is spreading: level %d! More customers, fuller baskets.
+883|Market reputation level %d · %s profit to the next level.
+884|Take over CheapChain
+885|End\nday
+886|The register's in the red. You can't order today; sell what you have.
+887|Day %d. %s
+888|Orders arrived: %d items.
+889|No orders came in this morning.
+890|Uncle Ned had ordered %d cases for today.
+891|%s paid off their tab: +%s
+892|%s has vanished. %s down the drain.
+893|Rush order's on its way. Here in %d seconds.
+894|Order placed. It arrives tomorrow morning.
+895|Rush order's here! The cases are by the shelves.
+896|Courier %d s
+897| ready!
+898|%s is now on sale. The first case is a gift from the wholesaler.
+899|orders about 75 percent of missing items
+900|orders 95 percent of missing items
+901|orders everything that's missing
+902|orders everything missing; wholesaler gives 5 percent off every order
+903|orders everything missing; wholesaler gives 10 percent off every order
+904|scans an item in %s s
+905|restocks %d%% faster
+906|restocks at starting speed
+907|%s started work!
+908|Grandpa's radio is back on the counter!
+909|Grandpa's old sign is up on the wall!
+910|Reward: +%s
+911|The evening bread rush is starting! %d loaves on the shelf and in the stockroom.
+912|Take payment
+913|Check what's missing and place tomorrow's order on the tablet.
+914|Order's on its way. End the day when you're ready.
+915|All set here. Stock the bread, then roll up the shutter.
+916|When ready, roll up the shutter.
+917|Tap a case to open it, then drag the item to the glowing slot.
+918|Hold the item and slide it right, over the red light.
+919|Hold the item, slide it right, and type in the price from the tag.
+920|Put produce on the scale. It works out the price itself.
+921|Heavy item: easier to lift with two fingers.
+922|Wants a bag: tap the bag holder (+{tl:25}).
+923|Subtract the total from what they paid, and hand back change from the drawer.
+924|Buy the change display on the tablet and the register will show the change.
+925|Hold the card and swipe it down through the slot.
+926|Hold the card close to the reader's screen.
+927|A customer is waiting at the register!
+928|When ready
+929|All set here
+930|This aisle has gaps, but there's no stock in the stockroom. Order on the tablet.
+931|On tab 
+932|Tip +
+933|%s is yours now! Its profit goes into the register every evening.
+934|%s: %s
+935|Wedding order delivered: %s + %s bonus!
+936|Power's out in the neighborhood, but the generator kicked in. Business as usual!
+937|Power outage! The barcode scanner and card reader are down: enter prices by hand, and no cards.
+938|Power's back. Generator's off.
+939|Power's back! The scanner's working again.
+940|CheapChain's manager, Mr. Kyle, is heading for your store…
+941|A city inspector walked in: shelves and prices will be checked!
+942|The wedding order didn't make it. Mrs. Margaret got it somewhere else.
+943|Wedding order is on the tablet (Town tab). Have it ready by 7 PM!
+944|Passed the inspection! Reputation up.
+945|%d empty slots
+946|%d gouged prices (%s)
+947|City fine %s: %s.
+948| and 
+949|Grandpa Harold: \"%s\" Your title: Master Shopkeeper!
+950|Grandpa Harold: \"%s\"
+951|Starting tomorrow, wholesale prices are 10 percent higher.
+952|Neighborhood share: %d%% (%s%d)
+953|Badge: %s (+%s)
+954|City Inspector
+955|Courier
+956|+%d %s
+957|Mega
+958|empty
+959|Yours
+960|Contested
+961|MegaMart
+962|Empty
+963|Town
+964|Order
+965|Upgrade
+966|Products
+967|Staff
+968|Goals
+969|Look
+970|Branches
+971|Wholesale order
+972|Upgrade the store
+973|New products
+974|The tab book
+975|Neighborhood & rival
+976|Store looks
+977|Fill the gaps
+978|On shelf %d · In stock %d%s\nCase (%d pcs) %s
+979| · En route %d
+980|Nothing missing. Shelves and stockroom look good.
+981|Tomorrow AM · %s
+982|Rush, 10 s · %s
+983|Not enough money
+984|Add case
+985|Unlocks day %d
+986|First: hire %s
+987|First: 
+988|Needs %d stars (you have %d)
+989|Bought
+990|Your selling prices: sell cheap and you'll sell more and grow your neighborhood share; sell high and profit goes up, but customers drift across the street. Over %d%% counts as price gouging, and the inspector will fine you.
+991|Cost %s · Price %s (%d%%)%s
+992| · GOUGING
+993|You sell %d products. A new product needs an empty slot on a suitable shelf or fridge.
+994|Cost %s · Price %s%s
+995|\nNo empty slot: 
+996|buy a new shelf
+997|buy a fridge
+998|buy produce expansion
+999|buy the produce stand
+1000|All
+1001|Fridges
+1002|Bulk price change
+1003|%d items · avg %d%%
+1004|Heads up: %s is now price gouging (over %d%%). The inspector will fine you!
+1005|Construction across the street continues. CheapChain opens on day 3.
+1006|CheapChain is open. Keep your neighborhood share high!
+1007|CheapChain closed. The neighborhood's yours!
+1008|You %d%%
+1009|%d%% Chain
+1010|What raises your share: three-star days, no lost customers, high reputation, fair prices. Your price average: %d%%
+1011|Your title: 
+1012|Today: 
+1013|Tomorrow: 
+1014|%s: %d (have %d)   
+1015|Wedding order · %s + {tl:30000} bonus
+1016|\nSent!
+1017|\nDidn't make it.
+1018|\nBy 7 PM. Rush-order anything missing.
+1019|Prepare & send
+1020|Looks are just decoration: they don't affect sales. Buy once, switch anytime.
+1021|Wall color
+1022|Counter tile
+1023|Tile floor
+1024|Light tone
+1025| (paint the walls first)
+1026| (buy tile floor first)
+1027|Selected
+1028|Owned
+1029|Pick
+1030|Buy
+1031|You can open %d branches without starting a chain (%d/%d). The central warehouse, trucks and MegaMart come with the chain.
+1032|Harold Holdings · City share %d%% (goal %d%%) · %d branches
+1033|Central warehouse · %d/3
+1034|Buying in bulk pays: all purchases %d%% cheaper.
+1035|Biggest warehouse: purchases 15 percent cheaper.
+1036|Truck · %d
+1037|Supplies the branches. Capacity %d branches (now %d). If it's short, branches run half-stocked.
+1038|Courier fleet
+1039|Rush orders arrive in half the time, with no extra fee.
+1040|Couriers ready: rush orders are fast and fee-free.
+1041|Harold's brand
+1042|Store-brand products: purchases 5 percent cheaper, and branches earn more.
+1043|First: central warehouse level 2
+1044|Harold's brand products are on the shelves.
+1045|Harold's chain: open branches in other neighborhoods and battle MegaMart for the city.
+1046|Start Harold's chain
+1047|Unlimited branches, a central warehouse, trucks and the MegaMart showdown. Requires: Harold's Market, %d open branches, %s.\n%s
+1048|You're ready!
+1049|Start · 
+1050|Harold's chain is up and running! MegaMart's in town too: its first store is Downtown.
+1051|Your old branches keep running: %s
+1052|Pop. %dk · %s%s · Share %d%%%s
+1053| · Best seller: 
+1054| · MegaMart's here!
+1055|Our Neighborhood · Harold's Market
+1056|\nYour flagship store. Your share here depends on market reputation and neighborhood share.
+1057|%s · %s
+1058|%s\n%s\nStarts with %d shelves, rent %s a day
+1059|Buy · 
+1060|Harold's chain first
+1061|%s\nShelves %d/%d · Staff %d/%d · Decor %d/%d · Yesterday %s\nDaily gross ~%s, costs %s
+1062|+Shelf
+1063|+Staff
+1064|Redecorate
+1065|%s\n%s
+1066|\nmaxed
+1067|No branch manager: the branch runs at 80 percent efficiency. Pick a candidate:
+1068|Sales %s\nHonesty %s\nDaily wage %s
+1069|Manager %s
+1070|Sales %s · Honesty %s · Wage %s
+1071|Replace
+1072|Product range (pick 2; matching what the neighborhood buys most boosts revenue):
+1073|Pricing: cheap sells more and wins share; pricey sells less but leaves more profit.
+1074|Promo (5 days) · %s
+1075|Promo running
+1076|Hand out flyers · %s
+1077|Buy MegaMart · %s
+1078|To buy MegaMart, your share must be 72 percent (run promos)
+1079|MegaMart's %s store now belongs to Harold's chain!
+1080|Staff get paid every day. Training makes them faster.
+1081|\nDaily wage %s
+1082| · Unlocks day %d
+1083| · First: 
+1084| · Level %d / %d
+1085|\nLevel %d: %s
+1086|\nAfter training (%d): %s
+1087|Hire · 
+1088|Train · 
+1089|Master
+1090|Total owed: %s. The ones you trust pay up; the ones you don't might vanish.
+1091|The tab book is empty. Some neighbors like to put their shopping on a tab.
+1092|Owing for %d days
+1093|Owes nothing
+1094| · Paid %s so far
+1095|Completed
+1096|Reward: 
+1097| + Grandpa's radio
+1098| + Grandpa's old sign
+1099|Claim reward
+1100|In progress
+1101|Badges (%d / %d) · each %s
+1102| · day %d
+1103|Pasta
+1104|Tea
+1105|Sugar cubes
+1106|Cookies
+1107|Bagels
+1108|Chocolate
+1109|Chips
+1110|Soda
+1111|Milk
+1112|Yogurt drink
+1113|Eggs
+1114|Water jug
+1115|Yogurt
+1116|Rice
+1117|Tomato paste
+1118|Sunflower seeds
+1119|Wafers
+1120|Detergent
+1121|Soap
+1122|Lentils
+1123|Flour
+1124|Sunflower oil
+1125|Honey
+1126|Jam
+1127|Olives
+1128|Shampoo
+1129|Dish soap
+1130|Cologne
+1131|Toothpaste
+1132|Napkins
+1133|Toilet paper
+1134|Cheese
+1135|Butter
+1136|Fruit juice
+1137|Cola
+1138|Smoked sausage
+1139|Ice cream
+1140|Ground beef
+1141|Chicken thighs
+1142|Meatballs
+1143|Fish fillets
+1144|Tomatoes
+1145|Potatoes
+1146|Onions
+1147|Ground coffee
+1148|Instant coffee
+1149|Tuna
+1150|Canned corn
+1151|Ketchup
+1152|Gum
+1153|Batteries
+1154|Notebooks
+1155|Wet wipes
+1156|Diapers
+1157|Fabric softener
+1158|Cheddar
+1159|Salami
+1160|Hot dogs
+1161|Newspaper
+1162|Fruit yogurt
+1163|Bulgur
+1164|Chickpeas
+1165|Navy beans
+1166|Table salt
+1167|Chili flakes
+1168|Vinegar
+1169|Olive oil
+1170|Crackers
+1171|Snack cakes
+1172|Fudge
+1173|Peanut brittle
+1174|Hazelnuts
+1175|Cocoa
+1176|Instant soup
+1177|Noodles
+1178|Bleach
+1179|All-purpose cleaner
+1180|Toothbrushes
+1181|Razors
+1182|Deodorant
+1183|Trash bags
+1184|Light bulbs
+1185|Pencils
+1186|Cat food
+1187|Kefir
+1188|Pudding
+1189|Lemonade
+1190|Sparkling water
+1191|Cream cheese
+1192|Chocolate milk
+1193|Cucumbers
+1194|Green peppers
+1195|Lemons
+1196|SNACKS
+1197|CLEANING
+1198|DAIRY · DRINKS
+1199|FRESH BREAD
+1200|COLD CASE
+1201|DRY GOODS
+1202|PERSONAL CARE
+1203|CANDY
+1204|COFFEE · TEA
+1205|SAUCES · OIL
+1206|PAPER
+1207|STATIONERY
+1208|BATTERIES · BULBS
+1209|DAIRY · BREAKFAST
+1210|COLD DRINKS
+1211|DELI
+1212|CHEESE · DESSERT
+1213|SHAVING · CARE
+1214|PET SUPPLIES
+1215|Change display
+1216|The register shows the change you owe right on the screen.
+1217|Fridge
+1218|A 6-slot cooler. Sell milk, soda and yogurt drinks.
+1219|Flowers & posters
+1220|Brightens up the store; a few more customers come in.
+1221|Paint the walls
+1222|No more crumbling plaster; more customers.
+1223|Card reader
+1224|Customers who pay by card start coming in too.
+1225|Second shelf
+1226|6 new slots: room for 6 new products.
+1227|New lights
+1228|The dim store brightens up; more customers.
+1229|Checkered tile instead of cracked concrete.
+1230|Contactless pay
+1231|Just tap the card. Phones work too.
+1232|Barcode scanner
+1233|Pass an item over the red light and the price reads itself. No more typing it in by hand.
+1234|Conveyor belt
+1235|A motorized belt on the counter: items roll up to the scanner, and you swipe them through with a finger. The belt stops when the power goes out.
+1236|Auto scale
+1237|Takes produce off the belt, weighs it and scans it; you handle the packaged goods.
+1238|Auto label reader
+1239|Scans packaged items on the belt one by one, no touching needed. Together with the auto scale, everything at the register scans itself; you handle bags and money.
+1240|Produce stand
+1241|Grandpa's old scale is fixed: sell tomatoes, potatoes and onions by weight.
+1242|Produce expansion
+1243|A low step in front of the stand and three more crates: cucumbers, peppers and lemons too.
+1244|Shopping carts
+1245|Customers push carts: they pick faster, walk faster and buy one extra item.
+1246|A/C unit
+1247|Customers are 20 percent more patient in a cool store.
+1248|A glass-door freezer on the right wall: sell ground beef, chicken, meatballs and fish.
+1249|Generator
+1250|Kicks in during outages: the lights stay on, the card reader works, nothing spoils.
+1251|Neon sign
+1252|A bright, glowing sign: more customers walk in off the street.
+1253|Extra register
+1254|A second register to the left of the counter. Ellie moves over there, and the main one is yours again.
+1255|Expand the store
+1256|The front wall moves out: room for new shelves and fridges.
+1257|Breakfast shelf
+1258|6 new slots on the sales floor.
+1259|Cold case
+1260|A second big fridge: cheese, smoked sausage, ice cream.
+1261|Cleaning shelf
+1262|6 more new slots on the sales floor.
+1263|Aisle A, other side
+1264|Coffee, tea and canned goods aisle: two more shelves.
+1265|Right wall shelves
+1266|Two new shelves on the right wall: 12 new slots, more variety.
+1267|Aisle B
+1268|A second shelf island in the middle: sauces, household, stationery and batteries.
+1269|Personal care aisle
+1270|Two shelves at the end of the left wall: personal care, baby and household.
+1271|Deli cases
+1272|Two more cold cases on the back wall: deli, cheese and olives.
+1273|Checkout stand
+1274|People in line grab gum, chocolate and batteries: every customer spends a little more.
+1275|Lane 3
+1276|A new checkout lane to the left of Lane 2. Cashier hired separately.
+1277|Lane 4
+1278|The leftmost lane.
+1279|Lane 5
+1280|A lane to the right of the main register.
+1281|Lane 6
+1282|The lane closest to the entrance: a lifesaver at rush hour.
+1283|Stock boy Corey
+1284|Third stock boy for the market: keeps the shelves full as the aisles get longer.
+1285|Stock boy Danny
+1286|Fourth stock boy: shelves stay full even at rush hour.
+1287|Stock boy Eddie
+1288|Second stock boy for the market: restocks the shelves with Joey.
+1289|Stock boy Joey
+1290|Refills empty slots from the stockroom.
+1291|Uncle Ned
+1292|Checks what's missing every evening and places the order himself.
+1293|Cashier Ellie
+1294|Runs the register; take it over yourself whenever you like.
+1295|Cashier Sam
+1296|Takes the main register, so both registers run on their own.
+1297|Cashier Zara
+1298|Runs lane 3.
+1299|Cashier Mark
+1300|Runs lane 4.
+1301|Cashier Erin
+1302|Runs lane 5.
+1303|Cashier Otis
+1304|Runs lane 6.
+1305|Stock the shelves, roll up the shutter
+1306|Finish your first day at Grandpa's store
+1307|Place your first order on the tablet
+1308|Set up the produce stand, sell by weight
+1309|Buy a barcode scanner
+1310|Carry 7 products
+1311|Buy a fridge
+1312|Reach day 10
+1313|Buy a card reader
+1314|Sell {tl:150000} in one day
+1315|Set up the second shelf
+1316|Hire stock boy Joey
+1317|Carry 15 products
+1318|Hire cashier Ellie
+1319|Earn the Master Shopkeeper title
+1320|Carry 25 products
+1321|Sell {tl:600000} in one day
+1322|Sell every product
+1323|Mrs. Margaret
+1324|Councilman Ray
+1325|Night Watchman Walt
+1326|Matt
+1327|Jake
+1328|Ethan
+1329|Liam
+1330|Lily
+1331|Emma
+1332|Zoe
+1333|Amy
+1334|Megan
+1335|Brooke
+1336|Ms. Johnson
+1337|Ms. Carter
+1338|Mike
+1339|Steve
+1340|Tom
+1341|Grandma Edna
+1342|Grandma Ruth
+1343|Old Ike
+1344|Chloe
+1345|Sarah
+1346|Rachel
+1347|Ms. Diane
+1348|Attorney Pam
+1349|Brad
+1350|Tyler
+1351|Josh
+1352|Old Charlie
+1353|Mr. Owen
+1354|Oscar the Butcher
+1355|Tourist Pierre
+1356|Tourist Hans
+1357|Cream
+1358|Sky blue
+1359|Mint green
+1360|Peach
+1361|Lavender
+1362|Turquoise tile
+1363|Terracotta
+1364|Navy
+1365|Emerald
+1366|Red tile
+1367|Black & white
+1368|Blue & white
+1369|Green & cream
+1370|Warm light
+1371|Natural light
+1372|Sunset
+1373|Construction site
+1374|Construction started on the opposite corner. Word is a chain store is opening in the neighborhood.
+1375|Construction starts on the opposite corner tomorrow. Word is a chain store is opening.
+1376|CheapChain opened
+1377|CheapChain opens today! There's a grand-opening sale, so you may see fewer customers.
+1378|CheapChain opens tomorrow! There'll be a grand-opening sale, so you may see fewer customers.
+1379|Big game day
+1380|The big game's on tonight! Seeds, chips and soda will fly off the shelves this evening.
+1381|Big game tomorrow night! Stock up on seeds, chips and soda.
+1382|Chain flyers
+1383|CheapChain handed out sale flyers to the whole neighborhood.
+1384|CheapChain is handing out sale flyers to the whole neighborhood tomorrow.
+1385|Power outage
+1386|Scheduled power outage in the neighborhood this afternoon.
+1387|Scheduled power outage in the neighborhood tomorrow afternoon.
+1388|Chain sale week
+1389|CheapChain kicked off a three-day sale week.
+1390|CheapChain kicks off a three-day sale week tomorrow.
+1391|City inspection
+1392|The city is inspecting stores today. Keep your shelves full!
+1393|The city is inspecting stores tomorrow. Full shelves, fair prices!
+1394|Chain loyalty card
+1395|CheapChain launched a rewards card, and the neighbors are rushing to sign up.
+1396|CheapChain launches a rewards card tomorrow.
+1397|Grandpa's visit
+1398|Grandpa Harold is stopping by today! Don't let him down.
+1399|Grandpa Harold is stopping by tomorrow! Don't let him down.
+1400|Christmas
+1401|It's Christmas! Candy, chocolate and cologne sell like crazy, and kids come in with gift money.
+1402|Christmas tomorrow! Get the candy, chocolate and cologne ready; kids will come in with gift money.
+1403|Price hike news
+1404|Starting tomorrow, the wholesaler is raising everything 10 percent. Today's the day to stock up.
+1405|Rumor of a wholesale price hike. Think about stocking up tomorrow.
+1406|Snow day
+1407|Heavy snow fell all night. Nobody's driving into town; everybody's coming to you!
+1408|Snow is expected tomorrow. Nobody will drive into town; everybody will come to you!
+1409|Neighborhood wedding
+1410|Mrs. Margaret's granddaughter is getting married! A big order is coming for the wedding.
+1411|Mrs. Margaret's granddaughter's wedding is tomorrow! A big order is coming.
+1412|Last day
+1413|Trucks have pulled up outside CheapChain. Something's going on…
+1414|Something's going down outside CheapChain tomorrow, they say…
+1415|First Sale
+1416|Made your first sale
+1417|The Neighborhood Grocer
+1418|Served 100 customers
+1419|Everybody Knows You
+1420|Served 500 customers
+1421|Neighborhood Legend
+1422|Served 1000 customers
+1423|Friend of the Bakery
+1424|Sold 100 loaves
+1425|Breadwinner
+1426|Sold 500 loaves
+1427|Card Era
+1428|25 card payments
+1429|Tab Keeper
+1430|Put 10 sales on the tab
+1431|Debt Collector
+1432|5 tabs paid off
+1433|Rush Courier
+1434|Placed 5 rush orders
+1435|Regular Buyer
+1436|Placed 10 orders
+1437|Flawless Register
+1438|3 days with no mistakes
+1439|Three Stars
+1440|Finished a day with three stars
+1441|Star Master
+1442|Finished 10 days with three stars
+1443|Stocked Shelves
+1444|Carry 20 products
+1445|Passed Grandpa's test
+1446|Clean Store
+1447|Aced the city inspection
+1448|Game Night
+1449|Hit your goal on big game day
+1450|Christmas Candy
+1451|Hit your goal at Christmas
+1452|Register in the Dark
+1453|Lost no one during a power outage
+1454|Snow Hero
+1455|Lost no one on a snow day
+1456|Wedding on Us
+1457|Delivered the wedding order on time
+1458|Team Assembled
+1459|All three employees on board
+1460|Neighborhood Favorite
+1461|Neighborhood share passed 70 percent
+1462|First Branch
+1463|Opened your first store in another neighborhood
+1464|Corner Store Chain
+1465|All five branches are yours (ironic, isn't it?)
+1466|Chapel Street Grocery
+1467|Greenvale
+1468|A small, friendly corner store. Sells lots of morning bread.
+1469|Old Market Deli
+1470|Where the local shopkeepers stop in. Cheese, olives, smoked sausage.
+1471|Riverside Snacks
+1472|Right on the walking trail. Ice cream and drinks fly off the shelves.
+1473|Campus Market
+1474|University Avenue
+1475|Never short on students. Pasta, chips, energy drinks.
+1476|Plant Gate Snacks
+1477|Workers come in early: bread, coffee, water. Price-sensitive.
+1478|Downtown Supermarket
+1479|The old CheapChain building. Big revenue, big expenses.
+1480|STOCKROOM
+1481|GROCERY
+1482|TOTAL
+1483|FOOD
+1484|BREAKFAST
+1485|PRODUCE
+1486|FREEZER
+1487|BABY
+1488|CANNED GOODS
+1489|Language: %s
+1490|Language & currency
+1491|  (Esc)
+1492|Low (30 FPS)
+1493|Medium (60 FPS)
+1494|High (60 FPS, sharp edges)
+1495|1-9: screens   ·   Esc: pause   ·   F11: full screen
+1496|Display: %s
+1497|Full screen
+1498|Window
+1499|Text size: %s
+1500|Large
+1501|Small
+1502|OPEN
+1503|CLOSED
+1504|SALE
+1505|ENTRANCE
+1506|EVERYTHING
+1507|CHEAP!
+1508|CHEAPCHAIN
+1509|CHEAP
+1510|CHAIN
+1511|OPEN 8AM–10PM
+1512|Is the shutter staying down?
+1513|The register is empty and the shelves are bare. As you stand in front of the shutter in the morning, you hear a familiar cough behind you.
+1514|Grandpa Harold is here
+1515|\"My first year, I nearly went under one winter too, son. Take this, buy stock, fill those shelves. But keep good books, and keep your prices fair.\"\n\nGrandpa presses %s into your hand.
+1516|Grandpa's at the door again
+1517|\"Picked clean again? Think about the register when you place an order. One extra case always comes in handy tomorrow.\"\n\nThis time Grandpa leaves %s.
+1518|Grandpa's pension
+1519|\"Half my pension went to you again, son. But I won't let my grandson go hungry. This store came from my father. Don't let it sink.\"\n\nGrandpa leaves %s and quietly heads out.
+1520|Grandpa Harold put %s in the register. Order the products your shelves are missing first.

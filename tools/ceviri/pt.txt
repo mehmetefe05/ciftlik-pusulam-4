@@ -1,0 +1,1520 @@
+1|Caixa
+2|Prateleiras
+3|Geladeira
+4|Prateleiras 2
+5|Geladeira 2
+6|Hortifrúti
+7|Freezer
+8|Seções
+9|Tablet
+10|Pular o dia
+11|Fechar
+12|Assumir o caixa
+13|Deixar o caixa com %s
+14|Sílvio
+15|Elisa
+16|Pão
+17|Missão cumprida! Prêmio no tablet: %s
+18|Missão: 
+19|Total
+20|Recebido
+21|Troco
+22|Na bandeja
+23|Dar
+24|Calcule você
+25|Fiado
+26|Pendurar
+27|Pagar à vista
+28|Não lê o código!
+29|OK
+30|Digite o preço
+31|%s\nEtiqueta: %s
+32|%s quer pendurar %s no caderninho.%s
+33| Já deve %s.
+34|Dia %d   %02d:%02d
+35|Dia %d   %s
+36|Noite
+37|Preparo
+38|%s / %s
+39|Fim do dia %d
+40|Meta de vendas
+41|Nenhum cliente perdido
+42|Caixa sem erro, prateleira cheia
+43|Vendas (%d clientes)
+44|Custo da mercadoria
+45|Aluguel e luz
+46|Salários
+47|Pão velho e perdas
+48|Vendas
+49|Lucro do dia
+50|Tem %s no caixa%s. Agora confira as prateleiras e faça o pedido de amanhã.
+51|, e %s a receber no caderninho
+52|Ver prateleiras e pedir
+53|Continuar: dia %d
+54|Jogar
+55|Novo jogo
+56|Cancelar
+57|Sua loja salva será apagada. Começar do zero?
+58|Recomeçar
+59|Pausa
+60|Música: %s
+61|ativado
+62|desativado
+63|Efeitos sonoros: %s
+64|Poupa bateria
+65|Equilibrado
+66|Fluido (60 FPS)
+67|Gráficos: %s
+68|Voltar ao menu
+69|Teste: ir pro Mercado Horácio
+70|Continuar
+71|Continuar
+72| R$
+73|{tl:0}
+74|Bom trabalho, meu filho.
+75|Deus abençoe seu trabalho, querido. Seu avô ia ficar todo orgulhoso.
+76|Que a manhã te traga muita freguesia.
+77|Os netos vêm aí, a casa vai virar festa.
+78|Meus joelhos não ajudam, mas o pão eu compro é com você.
+79|Ontem fiz bolo de fubá, vou trazer um pedaço pra você.
+80|O balcão do seu Horácio aberto de novo, graças a Deus.
+81|O cheirinho do pão chega lá na rua.
+82|Vim cedinho pra você não se cansar, querido.
+83|Vivo falando de você pras vizinhas.
+84|Manda um beijo pro seu avô, não esquece.
+85|Bom dia! Como vão os negócios?
+86|Seu avô também era trabalhador assim.
+87|O coração do bairro bate nesta lojinha.
+88|Já mandei ofício pra prefeitura sobre a calçada, vão arrumar.
+89|Tomaria um cafezinho, mas tenho reunião.
+90|Quanta conversa eu tive com o seu Horácio neste balcão.
+91|Acabou o açúcar na associação de novo.
+92|A associação tá precisando de um pacote de café, você sabe como é.
+93|Vocês são o comércio mais antigo desta rua.
+94|Bairro tranquilo, graças a Deus.
+95|Passa na associação à noite, o café tá sempre passado.
+96|Bairro quietinho, só a sua luz acesa.
+97|A noite é longa, preciso de um café.
+98|Tranca bem a porta de aço, que eu fico de olho.
+99|Começa o plantão. Seja o que Deus quiser.
+100|O gato da esquina tá de novo na sua porta.
+101|A essa hora, só a sua loja tá aberta.
+102|Esfriou, hein? Trouxe um casaco?
+103|O poste tá apagado de novo, já reclamei na prefeitura.
+104|Um café e um pão de queijo: o combustível do plantão.
+105|Quem anda de madrugada compra é com você.
+106|Mano, tô atrasado, a aula vai começar.
+107|E aí, mano! Compra de estudante.
+108|Acabaram as provas, finalmente!
+109|Meu colega de república disse que vai fazer macarrão. Duvido.
+110|Quando cair a bolsa eu pago tudo, mano.
+111|Café da manhã? Salgadinho conta como café da manhã, vai.
+112|Mano, me vê o mais barato, é fim de mês.
+113|Mano, você é mais barato que a cantina. Não conta pro cantineiro.
+114|Estudar sem semente de girassol não dá, mano.
+115|Na república todo mundo pergunta de você.
+116|O professor deu exemplo de mercadinho na aula, falei de você.
+117|Tio, quanto custa isso?
+118|Minha mãe me mandou, mas esqueci a lista.
+119|Fiz três gols no jogo!
+120|Tirei o dinheiro do cofrinho.
+121|Vou comprar pra galera da sala também.
+122|Tio, tem figurinha?
+123|Meu boletim veio ótimo!
+124|Tio, quanta bala dá pra comprar com isso?
+125|Hoje teve desenho na escola, desenhei a loja!
+126|Meu pai mandou um oi pro tio do mercadinho.
+127|Tio, você tem gato?
+128|Tô comprando com o meu dinheiro!
+129|Comprei um pro meu irmãozinho também.
+130|A professora disse que eu leio muito bem.
+131|Tio, aqui tem gatinho?
+132|Amanhã é meu aniversário!
+133|Minha mãe tá esperando lá fora, vamos rapidinho.
+134|Minha mãe falou pra pegar dois, mas eu peguei três.
+135|Meu dente tá mole, olha!
+136|Essa é a minha loja preferida.
+137|Tio, esse chocolate é caro?
+138|Oi, bom trabalho.
+139|Boas vendas!
+140|Saí do trabalho e passei pra ver se faltava algo em casa.
+141|A loja tá ficando mais bonita a cada dia.
+142|Vão chegar umas amigas, não dá pra receber de mão vazia.
+143|Cheguei bem antes de fechar.
+144|Que dia lindo, né?
+145|Saí da farmácia com os pés em pedaços.
+146|Minha mãe me espera pro jantar, vou levar alguma coisa.
+147|O cheiro da loja me lembra a infância.
+148|Tem visita no fim de semana, já vou adiantando.
+149|Boas vendas, vizinho.
+150|Lá em casa me deram lista de novo.
+151|Trabalhador não senta à mesa sem pão.
+152|Pintei o dia inteiro, minhas costas tão moídas.
+153|Se as paredes pedirem tinta, você tem meu número.
+154|A patroa falou pra não esquecer. Esqueci de novo.
+155|Não largo o pincel nem pra respirar, vou levar um café.
+156|Essas paredes ficaram firmes, parabéns pro pintor.
+157|A patroa disse \"não volta de mão abanando\". Então vim.
+158|Pintei três casas hoje. O prêmio: um guaraná gelado.
+159|Bom dia.
+160|Olá, vou levar estes.
+161|Saí da escola e vou corrigir prova a noite toda.
+162|Suas etiquetas de preço são muito organizadas, parabéns.
+163|Teve reunião de pais, estou exausta.
+164|Vem visita, lembrei na última hora.
+165|Meus alunos adoram você.
+166|Amanhã tem prova, as folhas me esperam.
+167|A reunião da APM se arrastou.
+168|Até as etiquetas são caprichadas, dá pra ver que é neto de professora.
+169|E aí, bom trabalho.
+170|Valeu, chefe.
+171|Tô vindo do ponto de táxi, vou levar algo pras crianças.
+172|O trânsito tava um inferno, nem te conto.
+173|Hoje à noite tem jogo, não dá pra ficar sem nada.
+174|Vou pegar rapidinho e sair.
+175|Posso ser o primeiro freguês do dia?
+176|Tô na vez lá no ponto, deixa eu ser rápido.
+177|O passageiro vai pro aeroporto, preciso de um lanche pra estrada.
+178|O táxi balança, fecha bem essa garrafa.
+179|Turno da noite. A garrafa térmica de café tá cheia?
+180|Trouxe os óculos, agora leio as etiquetas.
+181|Você é o neto do Horácio, reconheci.
+182|Venho devagarinho, não tenho pressa, meu filho.
+183|Quando moça, eu comprava bala de coco aqui.
+184|Antigamente, no armazém, tudo era vendido na balança.
+185|Soube que o neto da vizinha vai casar?
+186|Minhas pernas doem, mas não fico sem vir aqui.
+187|Antigamente estas prateleiras eram caixotes de madeira.
+188|Minha neta perguntou de você, gostou muito.
+189|Meu filho, fala os preços mais alto, que eu não escuto.
+190|Deus te abençoe, meu filho.
+191|Seu avô foi meu amigo por quarenta anos.
+192|Saí da missa, vou levar o pão e ir embora.
+193|O Horácio fez este balcão com as próprias mãos.
+194|Que Deus abençoe este comércio.
+195|Coisa de velho: todo dia o mesmo caminho.
+196|Acabou a missa, e pão não pode faltar.
+197|Eu e o Horácio tomamos café nesta esquina por quarenta anos.
+198|Os netos vêm aí, vou levar uns doces.
+199|Deus te dê bons negócios, meu filho.
+200|Oi! Fugi da biblioteca.
+201|Pausa pro café, já volto.
+202|Aceita cartão? Não ando com dinheiro.
+203|A entrega do trabalho é meia-noite, preciso de energia.
+204|Todo mundo da república me fez encomenda.
+205|Tirei foto da loja, é muito fofa.
+206|No campus o café é caríssimo, aqui é minha salvação.
+207|Hoje tenho apresentação, me deseja sorte!
+208|Vou trazer minhas amigas também.
+209|Preciso de energia, mas da saudável.
+210|Olá, estou com um pouco de pressa.
+211|Tenho cinco minutos até a reunião.
+212|Podemos ser rápidos?
+213|Meu celular não para, desculpe.
+214|Vou levar umas coisas pro escritório.
+215|Venho do fórum, dia longo.
+216|Hoje foram três audiências, minha cabeça tá cheia.
+217|Achei que tinha esquecido o cartão. Ufa, achei.
+218|Venho aqui porque você é rápido.
+219|Deixa eu levar algo pro jantar.
+220|Saí do treino, tô morrendo de fome.
+221|Fala, chefia!
+222|Corri dez quilômetros hoje.
+223|Ia perguntar se tem proteína, mas deixa pra lá.
+224|Hoje à noite tem pelada, bora?
+225|Água, muita água.
+226|A pelada é hoje, o time quer água.
+227|Hoje foi dia de perna, tô quebrado.
+228|Dieta de atleta: banana, água e um chocolatinho.
+229|Fiz gol no jogo, hora de comemorar.
+230|Opa, a loja abriu, que beleza!
+231|Caiu a aposentadoria, resolvi dar uma passada.
+232|Falamos de você lá no boteco, tá indo bem.
+233|O médico mandou cortar o açúcar, mas…
+234|Você joga dominó?
+235|Vou levar esse biscoito antes que a patroa veja.
+236|Aposentado tem tempo que não acaba, meu filho.
+237|No boteco só se fala bem de você.
+238|A patroa me deu a lista e eu esqueci os óculos.
+239|Na juventude também tive comércio, conheço esse ofício.
+240|Vizinho, tem troco aí no caixa?
+241|Aparece lá no açougue também.
+242|Comerciante compra de comerciante, é a regra.
+243|Chegou carne hoje, por isso me atrasei.
+244|O ajudante sumiu, tô sozinho de novo.
+245|Boas vendas, meu vizinho.
+246|E aí, vizinho, como tá o movimento hoje?
+247|Solidariedade de comerciante: compro com você.
+248|Deixei o açougue com o ajudante, cinco minutinhos.
+249|Contra a rede, o comércio do bairro tá de pé!
+250|Hello! Olá!
+251|Very nice shop! Muito bonito!
+252|O que é… \"mercadinho\"?
+253|Brazilian coffee, please? Cafezinho!
+254|Obrigadu… obrigado!
+255|Wow, real mercadinho do bairro!
+256|Hoje… sol… muito bonito!
+257|Pão de queijo! I love it!
+258|Obrigado, meu amigo!
+259|Mercadinho is my favourite Portuguese word.
+260|Levei o de sempre, você sabe.
+261|Igual todo dia, eu não mudo.
+262|Mesma hora, mesmo pedido.
+263|Só de me ver você já sabe o que eu levo.
+264|É o costume, tô aqui todo dia.
+265|Bom dia! Acordou cedo, hein.
+266|Bom dia, o pão tá quentinho?
+267|Uma ótima manhã pra você.
+268|Ainda bem que você abre cedinho.
+269|Boa noite, cheguei antes de fechar.
+270|Pra não faltar nada no jantar.
+271|Fiquei em pé o dia todo, você também, né?
+272|Boa noite, vizinho.
+273|As paredes ficaram brilhando!
+274|Até o cheiro de tinta ficou gostoso.
+275|O piso novo ficou lindo.
+276|Que chão bonito ficou.
+277|Ah, clareou aqui dentro.
+278|Agora consigo ver as etiquetas.
+279|A loja ficou enorme!
+280|Se o seu Horácio visse isso, ia chorar.
+281|Chegou geladeira, tudo trincando de gelado!
+282|Agora tem coisa gelada também.
+283|Bem que podia ter %s.
+284|Se trouxer %s, eu compro na hora.
+285|Não achei %s, vai trazer?
+286|Se vendesse %s também, ficava perfeito.
+287|Obrigado, boas vendas!
+288|Valeu, que dê muito lucro.
+289|Caprichou!
+290|Volto sempre.
+291|Que Deus aumente suas vendas.
+292|Bom trabalho, viu.
+293|Muito obrigado, até mais.
+294|A loja do seu avô tá em boas mãos.
+295|Rapidinho, hein! Parabéns!
+296|Vou falar pros vizinhos também.
+297|Valeu, tudo de bom.
+298|Ainda bem que você tá no bairro.
+299|Então tá, fui!
+300|Esperei demais, tô indo!
+301|Essa fila não acaba…
+302|Assim não dá, deixa pra lá!
+303|Tenho comida no fogo, não posso esperar.
+304|Amanhã eu venho mais cedo.
+305|Enfim, fica pra outra.
+306|Meus pés doeram, desisti.
+307|Não tem mais %s!
+308|Ih, acabou %s!
+309|Não tem %s? Prateleira vazia…
+310|E eu vim justamente por %s.
+311|De novo sem %s?
+312|Faltou aqui, conta de novo se quiser.
+313|Tem algum erro no troco.
+314|Vizinho, acho que veio faltando.
+315|A conta não bateu, dá uma olhada?
+316|Você me deu a mais, pega de volta.
+317|Calma, isso é demais. Não quero o que não é meu.
+318|Contou errado, o que sobrou tá aqui.
+319|Dá pra pendurar no caderninho?
+320|Esqueci a carteira em casa, anota pra mim?
+321|Pago no começo do mês, pendura aí.
+322|Seu avô sempre anotava, você anota também?
+323|Quando cair o salário eu trago, pode ser?
+324|Deus te pague, não vou esquecer.
+325|Obrigado, trago antes do começo do mês.
+326|Você é igual ao seu avô, obrigado.
+327|Tá bom, deixa eu ver nos bolsos… achei.
+328|Tudo bem, querido, pago à vista.
+329|Fazer o quê, à vista então.
+330|Me dá uma sacolinha também.
+331|Uma sacolinha, se não for incômodo.
+332|Isso não vai na mão, preciso de sacola.
+333|Esqueci minha sacola, me dá uma sacolinha.
+334|Não passa cartão? Tudo bem, pago em dinheiro.
+335|Não tem maquininha aqui? Vou catar uns trocados.
+336|Cartão não dá, então tá.
+337|Eu pedi sacola, mas… tudo bem, pego uma.
+338|Você esqueceu a sacolinha, peguei eu mesmo.
+339|Eu não pedi sacola!
+340|Pode pegar a sacola de volta, trouxe bolsa.
+341|O mercado ficou a cara de vocês.
+342|Amei o Mercado Horácio.
+343|Achei tudo num lugar só, obrigado.
+344|Subiu o preço de %s, hein.
+345|Na feira o preço de %s tava melhor, mas tudo bem.
+346|Que preço é esse de %s?
+347|Acho que semana passada o preço de %s tava menor.
+348|O seu Orlando tá cuidando bem do mercadinho antigo, passei lá.
+349|O seu Reinaldo de novo com a história da calçada.
+350|Parece que a moça da farmácia vai ficar noiva.
+351|Acho que o gato da esquina se mudou pro mercado!
+352|O bairro inteiro só fala do Mercado Horácio.
+353|Dizem que vai abrir uma padaria na rua de trás.
+354|De manhãzinha e o mercado já brilhando.
+355|Boa noite. Os caixas ainda cheios, hein.
+356|O mercado cresceu, mas eu levo a mesma coisa.
+357|Os corredores mudaram, mas achei meu cantinho.
+358|Viraram mercado, mas o caderninho continua, né?
+359|Cresceram, mas não mudaram. Obrigado, viu.
+360|Quanto caixa! No meu tempo era um balcão só.
+361|Primeiro o bom-dia, depois a conta. Aqui também.
+362|Prateleira cheia, meu coração sorriu, meu filho.
+363|O Orlando cuida bem da loja antiga, fica tranquilo.
+364|Mercado Horácio… você manteve meu nome vivo, meu filho.
+365|Seus ajudantes são rápidos, mas fica de olho neles.
+366|Saí do trabalho, faço a compra da semana aqui.
+367|Que lindo ficou o mercado!
+368|Enchi o carrinho, já vou pro caixa.
+369|Quem arrumou tanta prateleira? Mandou bem.
+370|O mercado cresceu; se precisar de tinta, tem meu número.
+371|A seção de papelaria me salvou.
+372|As etiquetas continuam caprichadas, parabéns.
+373|Teve reunião de pais, estou cansada.
+374|Se fizessem um estacionamento, ficava perfeito.
+375|A seção de café ficou demais.
+376|Aceita cartão, né?
+377|Entrega do trabalho hoje à noite, preciso de besteirinha pra beliscar.
+378|Com muitos caixas fica rápido, obrigada.
+379|Vou levar uns lanchinhos pro escritório.
+380|Se abrissem uma seção de proteína…
+381|Tô me preparando pra noite.
+382|Seu avô ia ficar orgulhoso, que mercadão!
+383|Deixa que eu empurro o carrinho, mesmo com esses joelhos.
+384|Virou o maior mercado do bairro.
+385|A associação tá precisando de um pacote de café.
+386|Bairro quieto, só as luzes de vocês acesas.
+387|Como é que eu vou vigiar tanta vidraça?
+388|A seção de lámen salvou a gente, mano.
+389|Tio, posso empurrar o carrinho?
+390|Tio, seu gato veio pro mercado também?
+391|Minha mãe tá esperando no carro, vamos rápido.
+392|Esse é o meu mercado preferido.
+393|Me perdi nesse mercadão, meu filho.
+394|Seu avô foi meu amigo por quarenta anos, ia ficar orgulhoso.
+395|Deus abençoe, que lugar grande.
+396|Opa, o mercado abriu, que beleza!
+397|Na juventude tive comércio, mas nunca vi nada desse tamanho.
+398|Vizinho, a loja antiga tá em boas mãos, fica tranquilo.
+399|Comerciante compra de comerciante, é a regra.
+400|No mercadinho o pão acabou cedo hoje, vim pra cá.
+401|Boas vendas, patrão!
+402|Todo dia de manhã eu limpo o balcão do seu avô.
+403|Very big market! Muito grande!
+404|Muito obrigado!
+405|Too long… muito demorado! Tschüss!
+406|Sorry, meu ônibus de tour is leaving!
+407|My guide is waiting, o guia tá esperando!
+408|Fila very long… tchau tchau.
+409|Museum closes soon, preciso ir!
+410|Thank you! Obrigado! Danke!
+411|Muito bonito! Very kind!
+412|Obrigado, tchau tchau!
+413|Best shop in the bairro!
+414|Five stars! Cinco estrelas!
+415|I will tell my friends, meus amigos!
+416|Lovely! Tchau!
+417|%s… no? Não tem?
+418|No %s? Oh, que triste.
+419|I wanted %s… não tem?
+420|%s finished? Acabou?
+421|I cannot find it… não achei. Tschüss!
+422|Where is it? Hmm, okay, tchau.
+423|Sorry… change is not correct? Faltando?
+424|Hmm, o troco… some missing?
+425|I think this is less, faltou.
+426|Too much! Demais, take back.
+427|No no, this is too much. Demais!
+428|You gave me extra, here, pega de volta.
+429|Bag, please? Sacolinha!
+430|One sacolinha, please.
+431|Plastic bag? Sacola, por favor.
+432|No card? Okay, cash. Dinheiro!
+433|Card not working? No problem, tenho reais.
+434|Ah, only cash. Tá bom!
+435|I asked a bag… sacolinha? Never mind.
+436|You forgot sacolinha, I take one, okay?
+437|No bag, thank you! I have backpack.
+438|Sacola não, tenho mochila. Thank you!
+439|Electricity gone? Sem luz? Wow.
+440|Dark shop! Very adventure!
+441|In my country also sometimes… no light.
+442|No electricity… cash then, okay.
+443|Everywhere dark, here light! Sehr gut!
+444|Generator! Very clever, esperto!
+445|%s expensive? Muito caro!
+446|Hmm, %s… cheaper at my hotel.
+447|%s price… preço de turista?
+448|Do you have %s? No? Que pena!
+449|I look for %s… amanhã, maybe?
+450|%s… não tem? Next time, por favor!
+451|Esperei muito, minha mãe vai brigar!
+452|A van da escola vai passar, tô indo!
+453|Cansei, tô indo.
+454|Minha mãe falou \"volta rápido\", deixa pra lá!
+455|O jogo vai começar, a galera tá esperando!
+456|Obrigado, tio!
+457|Valeu, tio, tchau!
+458|Eba! Obrigado!
+459|Amanhã eu volto, tio!
+460|Minha mãe mandou um oi!
+461|Muito obrigado, tchauzinho!
+462|Não achei o que eu queria, minha mãe vai brigar…
+463|Não tem, vou procurar em outro lugar.
+464|Tio, acho que o troco tá faltando.
+465|Tio, minha mãe confere, isso tá faltando!
+466|Conta de novo, tio?
+467|Tio, você me deu a mais, toma.
+468|Isso é demais, minha mãe ia mandar devolver.
+469|Tio, você contou errado, o que sobrou tá aqui.
+470|Tio, me dá uma sacolinha?
+471|Não cabe na minha mão, preciso de sacola.
+472|Posso pegar uma sacolinha?
+473|Tio, eu pedi sacolinha, mas…
+474|Você esqueceu a sacolinha, tio, peguei uma.
+475|Eu não pedi sacolinha, tio!
+476|Vou pôr na mochila, não precisa de sacola.
+477|Tio, acabou a luz, que medo!
+478|Comprar no escuro, que emocionante!
+479|Lá em casa também acabou, a TV desligou.
+480|Tio, não deixa os sorvetes derreterem!
+481|Tudo escuro e aqui claro, demais!
+482|Tio, que barulho é esse? É gerador?
+483|A gata da esquina teve filhotes, cinco!
+484|Vão pôr lombada na frente da escola.
+485|Amanhã tem passeio da escola!
+486|Chegou aluno novo na minha sala.
+487|Colocaram balanço novo na pracinha.
+488|Tio, o preço de %s subiu muito!
+489|Minha mesada não dá pra %s…
+490|Da outra vez o preço de %s era menor, tio.
+491|Bom dia, tio!
+492|Passei antes da escola.
+493|Bom dia, deixa eu comprar antes da van chegar.
+494|Boa noite, tio!
+495|Minha mãe me mandou comprar coisa pra janta.
+496|Tenho que voltar antes de escurecer.
+497|Eu sempre levo o mesmo, você sabe, tio.
+498|Todo dia depois da escola eu tô aqui!
+499|O de sempre, tio!
+500|Não achei o que procurava…
+501|Não achei, fica pra outra.
+502|Ricardo, gerente do Baratão. Agora somos vizinhos. Parabéns… pra vocês.
+503|Vão competir com essas prateleiras empoeiradas? Enfim, boa sorte.
+504|A clientela de vocês aumentou… é sorte, passa.
+505|A diretoria anda perguntando de vocês. Ficaram incomodados.
+506|Até quando vai durar essa história de fiado, hein?
+507|Seus preços não são ruins. De quem vocês compram?
+508|No nosso caixa não tem fila. No de vocês também não. Curioso.
+509|Lá no Baratão o caixa passa tudo em três segundos. E aqui?
+510|Ainda no fiado? Estamos em 2026, meu caro.
+511|Viram a nossa promoção? Metade do preço!
+512|Essa loja dava um museu. Um museu.
+513|O bairro já se acostumou com a gente, não fiquem tristes.
+514|Tá disputado, né?
+515|Um dia vocês vendem essa loja pra gente, vão ver.
+516|Concorrência é bom… pra nós.
+517|Vou levar um pão desses, o nosso acabou.
+518|O balcão continua firme, mandei fazer caprichado.
+519|Primeiro o bom-dia, depois a conta.
+520|Olha essa prateleira, no meu tempo aqui era vazio.
+521|O café ficou no ponto, meu filho.
+522|A rede aí da frente? Coração eles não vendem como a gente.
+523|Caderninho é questão de confiança, não esquece.
+524|A mãe da Fátima também comprava pão aqui.
+525|Faz a conta certa, o resto vem.
+526|Não tá cansado, né? Eu fiquei trinta anos em pé aqui.
+527|Seu Horácio! Quanto tempo!
+528|Opa, mestre Horácio, voltou pro balcão?
+529|Seu Horácio, seu neto trabalha que é uma beleza.
+530|Hoje fiquei te olhando, meu filho. Agora você também é um mestre do balcão.
+531|Mão rápida, conta certa. Me encheu de orgulho.
+532|Hoje você tava meio afobado, tudo bem. Eu volto e a gente vê.
+533|A pressa é inimiga da perfeição. Da próxima vez, mais atenção.
+534|Soube que o pão da rede da frente tava velho?
+535|Na rede ninguém do caixa conhece ninguém, você não é assim.
+536|Os vizinhos só falam de você, coisa boa.
+537|O gerente da rede anda pra lá e pra cá, nervoso.
+538|As promoções da rede são tentadoras, não vou mentir.
+539|Todo mundo tá indo pro outro lado, faz alguma coisa.
+540|A rede jogou panfleto no bairro inteiro.
+541|Achei seus preços meio salgados.
+542|O filho do seu Toninho voltou do quartel.
+543|Dizem que o seu Zé, o vigia, vai se aposentar.
+544|A neta da dona Fátima vai casar, a festa vai ser grande.
+545|Amanhã à noite tem clássico, capricha na semente de girassol!
+546|Amanhã tem jogo, o bairro vai se juntar aqui.
+547|Dizem que o fiscal da prefeitura vem amanhã.
+548|Falam que a prefeitura vai visitar as lojas amanhã.
+549|O Natal tá chegando, os doces estão prontos?
+550|Amanhã é Natal, a criançada vem com dinheirinho.
+551|Amanhã vai faltar luz, ficou sabendo?
+552|O céu tá carregado, amanhã pode vir um temporal.
+553|Tem boato de aumento no atacadista.
+554|Começaram os preparativos do casamento, vem encomenda grande.
+555|O seu Horácio vem aqui amanhã!
+556|Sem luz de novo! O que a prefeitura faz?
+557|Essas quedas não acabam? Já é a quantas esse mês?
+558|Falei com o seu Reinaldo, ele mandou ofício pra prefeitura. Nada.
+559|Sem luz em casa, sem luz aqui. Aí não dá.
+560|Tomara que não estrague nada na geladeira…
+561|Meu cartão não vai passar, então pago em dinheiro.
+562|Se o prefeito passasse aqui um dia, ia entender!
+563|O bairro sem luz e você com luz. Mandou bem!
+564|Comprou gerador, esperto.
+565|Tudo escuro, só a sua loja acesa.
+566|Feliz Natal!
+567|Feliz Natal, tio!
+568|Ganhei dinheiro de Natal, vou comprar doce!
+569|No Baratão o preço de %s tá menor, mas tudo bem.
+570|Prateleiras cheias, loja limpa. Parabéns, continue assim.
+571|Há prateleiras vazias e espaços sem etiqueta. Sou obrigado a multar.
+572|Esses preços são abusivos! Vou lavrar o auto, a multa vem aí.
+573|Fiscalização da prefeitura. Vou conferir as prateleiras e as etiquetas de preço.
+574|CAIXA 2
+575|CAIXA %d
+576|Mercearia
+577|Café da manhã
+578|Higiene pessoal
+579|Petiscos
+580|Café · Enlatados
+581|Molhos · Papel
+582|Papelaria
+583|Barba · Cuidados
+584|Pet
+585|Leite · Bebidas
+586|Frios
+587|Padaria
+588|Faltam trinta dias, meu filho, depois me aposento. Meus últimos plantões vão ser com a sua luz acesa.
+589|Mais vinte e cinco plantões. A patroa já tá planejando a horta.
+590|Ontem à noite dois caminhões ficaram parados na frente da rede até de manhã. Será o que, hein?
+591|Faltam quinze dias. Quantos invernos eu e seu avô passamos nesta esquina, você nem imagina.
+592|Faltam nove plantões. O rapaz que vai ficar no meu lugar é bom, deixo ele aos seus cuidados.
+593|Faltam três noites. Vou deixar meu apito com você, de lembrança.
+594|Hoje é meu último plantão, meu filho. Nunca deixa a luz deste bairro apagar.
+595|Minha neta Larissa ficou noiva, o casamento é no fim do mês! Vou comprar tudo com você.
+596|Mandamos imprimir os convites. Vou trazer o seu também.
+597|Fomos na prova do vestido de noiva. Chorei, meu filho, como chorei.
+598|A comida da festa quem vai fazer são as mulheres do bairro, e os ingredientes a gente compra com você.
+599|Faltam três dias! Tô fazendo a lista, não me deixa prateleira vazia, hein.
+600|O casamento da Larissa foi lindo, todo mundo perguntou dos seus docinhos.
+601|Este mês tem eleição da associação. Sou candidato de novo, o bairro me conhece.
+602|A calçada tá resolvida, a prefeitura prometeu. Vão fazer antes da eleição.
+603|O outro candidato também é bom rapaz, mas experiência é outra coisa. O que você acha?
+604|Faltam três dias pra eleição. Tô cansado, mas pelo bairro vale a pena.
+605|Acabou a eleição! O bairro confiou em mim de novo. Te pago um cafezinho.
+606|Mano, começaram as provas finais. Até semana que vem só vivo de salgadinho e café.
+607|A primeira prova não foi mal, mano. E a bolsa caiu, hoje eu quito toda a minha dívida.
+608|Meu colega de república se mudou, o aluguel ficou só pra mim. Fim de mês vai ser osso.
+609|Mano, arrumei estágio! E não é na sede da rede aí da frente, fica tranquilo.
+610|Acabaram as finais, passei em tudo! Graças ao café desta loja.
+611|Meu TCC é entregue este mês. Sono zero, café de montão.
+612|No TCC eu falo das lojas: o mercadinho de bairro e a rede de supermercado. Posso escrever sobre você?
+613|A banca amou meu TCC, e o que mais gostaram foi a foto da sua loja.
+614|Entreguei! Amanhã é a formatura, aparece se quiser.
+615|Me formei! Com o primeiro salário vou fazer compras com você.
+616|Começou um processo grande no fórum, este mês vou sair tarde todo dia.
+617|A audiência foi adiada, mais uma semana de correria.
+618|O processo acabou, ganhamos! Pela primeira vez saí cedo, dá pra acreditar?
+619|Vou sair de férias, mas antes resolvi passar aqui.
+620|A patroa tá grávida, o parto é este mês. Tô rodando com o táxi de noite também.
+621|Pintamos o quarto do bebê de rosa! Vai ser menina.
+622|No hospital disseram que pode ser a qualquer hora, meu celular fica sempre ligado.
+623|Demos o nome de Rosa, igual à avó dela. A paçoca é por minha conta!
+624|A Rosa sorriu pra mim pela primeira vez. Colei a foto dela no táxi.
+625|No boteco só se fala de você: \"O neto do Horácio tá peitando a rede\".
+626|Perdi minha carteira em algum lugar, meu cartão de aposentado tava dentro. Se alguém achar…
+627|O médico mandou largar o açúcar. Em vez de biscoito, agora vou levar fruta. Talvez.
+628|Ganhei o campeonato de dominó do boteco! O prêmio fica com você, se paga um café.
+629|A rede abriu um açougue, e o meu ficou às moscas, vizinho.
+630|Comerciante tem que se unir. Eu indico você pros clientes, você me indica.
+631|Meus clientes estão voltando! A carne da rede não presta, todo mundo percebeu.
+632|O seu Ricardo passou lá no açougue também, o homem tá cansado. A matriz tá apertando ele.
+633|Olá! Eu Hans. Aprendo português. Cafezinho… por favor? Danke!
+634|Bom dia! Hoje… bonito… tempo! Certo, ja?
+635|Eu venho da Alemanha. Este bairro muito… quente. Coração quente. Sehr warm.
+636|Meus amigos perguntou: \"Onde compras?\" Eu falei: loja do Horácio!
+637|Amanhã volto pro meu país. Obrigado, esta loja virou meu bairro. Danke, mein Freund.
+638|O Horácio era muito bonito quando moço, sabia? A gente se conheceu neste balcão, com meio quilo de açúcar.
+639|Seu avô sempre guardava bala de coco pra mim no Natal. Você guarda também?
+640|Peguei minha bala de Natal, você fez igualzinho seu avô. Obrigada, meu filho.
+641|Conheci o Horácio no quartel. Quando ele abriu esta loja, eu carreguei tijolo junto.
+642|Dizem que seu avô não anda bem, os joelhos não ajudam. Mas no vigésimo dia ele vem, eu sei.
+643|O Horácio tem muito orgulho de você. Vive me falando de você.
+644|A obra deu uma parada, vizinho. Trabalhei na construção da rede, mas acabou também.
+645|Faz duas semanas que tô em casa, a patroa tá costurando pra fora, graças a Deus.
+646|Arrumei trabalho numa obra nova! E de mestre de obras ainda.
+647|Vai começar o torneio de pelada do bairro, nosso time é o \"Mercadinho FC\"! Quase foi você que deu o nome.
+648|Passamos pras quartas! A água do time inteiro é com você.
+649|Tamo na final! Vem assistir, deixa a loja com o ajudante uma horinha.
+650|Somos campeões! Podemos pôr a taça na sua vitrine?
+651|Passei pra turma um trabalho sobre \"os comerciantes do nosso bairro\". As crianças vão falar de você.
+652|Meus alunos desenharam a sua loja, olha, este é o mais bonito.
+653|Posso trazer as crianças aqui num passeio da escola? Pra verem o que é um mercadinho.
+654|Comecei num emprego novo, sou atendente na primeira farmácia do bairro!
+655|A farmácia tá lotada, à noite a primeira coisa que eu faço é passar aqui.
+656|Me efetivaram! Vim comprar um doce pra comemorar.
+657|Tio, o mercadão aí da frente é enorme, mas lá ninguém me chama de \"campeão\".
+658|Virei capitão do time! Minha mãe mandou contar pro tio do mercadinho.
+659|Saiu o boletim, tudo nota dez! Mereço um chocolate, né?
+660|Tô juntando dinheiro no cofrinho, vou comprar uma bicicleta!
+661|Meu cofrinho tá na metade! Mas não consegui parar de comer chocolate.
+662|Comprei minha bicicleta! Vim te mostrar, tá ali na porta.
+663|Ricardo, gerente do Baratão. Agora somos vizinhos. Boa sorte pra vocês… vão precisar.
+664|Viram nossa semana de ofertas? A matriz mandou \"acabar com o mercadinho do bairro\". Não é pessoal.
+665|Não fomos nós que chamamos a fiscalização, eu juro. Mas que veio a calhar pra gente, não vou esconder.
+666|A diretoria não gosta dos números desta filial. Por causa de vocês… parabéns.
+667|Foi bom conversar com você aquela noite. Mandei um relatório pra matriz, vamos ver.
+668|A matriz tá pensando em fechar esta filial. Eu não devia te contar isso.
+669|Ligação do vô
+670|A voz do vô Horácio tremia no telefone: \"Como foi o primeiro dia, meu filho? O balcão gostou de você?\"\n\nVocê contou dos fregueses, das prateleiras, do cafezinho. Ele riu um tempão. \"Daqui a trinta dias eu passo aí pra ver, hein\", disse.
+671|Luzes do outro lado
+672|Enquanto você baixava a porta de aço, a esquina da frente estava clara como o dia. O letreiro gigante do Baratão pintava o bairro de azul.\n\nSeu Zé, o vigia, chegou perto: \"Muita luz, mas nenhum calor lá dentro. Não se preocupa.\"
+673|Visita na porta
+674|Seu Zé apontou o gato branco na porta: \"Faz três dias que ele dorme aqui. Seu avô deixava ração pra ele e chamava de Floquinho. Esse deve ser filhote do Floquinho.\"
+675|No fundo da gôndola
+676|Na limpeza do fim do dia, você achou uma carteira de couro velha no fundo da prateleira. Dentro, {tl:60000} e o cartão de aposentado do seu Carlos.
+677|Fim de um capítulo
+678|Dez dias se passaram. As prateleiras encheram, o bairro te conheceu. Mas a rede da frente não está parada: dizem que vêm novas promoções da matriz.\n\nNo telefone, o vô Horácio disse só isto: \"A prova de verdade começa agora, meu filho.\"
+679|Seu Toninho
+680|Seu Toninho, o pintor, chegou na hora de baixar a porta, sem conseguir te olhar nos olhos: \"Vizinho, a obra acabou. Aquela dívida no caderninho, vou ficar um tempo sem poder pagar. Tenho vergonha, mas precisava te falar.\"
+681|Cartaz de eleição
+682|Seu Reinaldo chegou com um cartaz enrolado na mão: \"Sou candidato de novo. Cola esse cartaz na sua vitrine? O bairro inteiro passa aí na frente.\"\n\nO outro candidato também é um dos seus fregueses fiéis.
+683|Quem denunciou?
+684|Depois que o fiscal foi embora, seu Orlando cochichou: \"Dizem que a denúncia pra prefeitura saiu lá da frente. Não vi com meus olhos, mas…\"\n\nVocê olhou pro outro lado da rua. O seu Ricardo falava ao telefone atrás do vidro.
+685|Notícia boa
+686|Marcão, do táxi, entrou correndo: \"Nasceu minha filha! A Rosa! Tô distribuindo paçoca pro bairro todo!\"
+687|O olhar do avô
+688|O vô Horácio passou o dia sentado no banquinho dele, te olhando sem dizer nada. Ao sair, encostou a bengala no balcão e pôs a mão no seu ombro.\n\n\"Esta loja já te conhece, meu filho.\"
+689|Seu Ricardo
+690|Enquanto você baixava a porta, o seu Ricardo atravessou a rua. Gravata frouxa, rosto abatido.\n\n\"A matriz tá me apertando. Os números não fecham. Posso tomar um café com você? Não tenho com quem conversar.\"
+691|Uma proposta da frente
+692|Dessa vez o seu Ricardo veio com uma lista na mão: \"Tenho umas caixas no depósito perto do vencimento. A matriz mandou descartar, é um desperdício. Quer pela metade do preço?\"
+693|O último plantão
+694|No último plantão, seu Zé passou na sua porta. Deixou o apito no balcão.\n\n\"Trinta anos eu cuidei destas ruas. Quando a luz da sua loja acendia, eu ficava sossegado. Amanhã é o grande dia, eu sei. Que Deus te acompanhe, meu filho.\"
+695|Foi você que achou minha carteira! Meu cartão de aposentado, a foto do meu neto… Deus te pague, meu filho.
+696|Perdi minha carteira, meu cartão de aposentado tava dentro. Ninguém viu… Paciência.
+697|Comecei no trabalho novo, vizinho! Não esqueci que você perdoou aquela dívida, um dia a gente acerta.
+698|Ganhei a eleição! Meu cartaz tava na sua vitrine, muita gente viu ali. Obrigado.
+699|Pôr potinho de ração
+700|O filhote do Floquinho agora é o gato da loja. A criançada vai adorar.
+701|Deixar com o vigia
+702|Seu Zé levou o gato pra guarita dele.
+703|Devolver ao seu Carlos amanhã
+704|A alegria no rosto do seu Carlos vai valer a pena.
+705|Entregar na associação
+706|Seu Reinaldo vai devolver a carteira ao dono.
+707|Ninguém viu…
+708|{tl:60000} entraram no caixa. Mas alguma coisa apertou por dentro.
+709|Perdoar a dívida
+710|Os olhos do seu Toninho se encheram de lágrimas. O bairro não esquece uma bondade dessas.
+711|Toninho
+712|Paga quando arrumar trabalho
+713|Seu Toninho agradeceu: \"Prometo, no primeiro salário.\"
+714|Colar o cartaz
+715|O cartaz do seu Reinaldo tá na vitrine. Os eleitores dele vão vir mais aqui.
+716|A loja é de todos, não colo
+717|Seu Reinaldo ficou meio chateado, mas entendeu: \"Você tem razão, seu avô também era assim.\"
+718|Mandar presente pro bebê ({tl:20000})
+719|Quando viu o presente, Marcão te deu um abraço: \"O primeiro presente da Rosa é seu!\"
+720|Dar os parabéns
+721|Marcão apertou sua mão e deixou um punhado de paçoca no balcão.
+722|Passar um café e ouvir
+723|O seu Ricardo falou por uma hora: a matriz, as metas, a família. Na saída disse: \"Você é gente boa.\"
+724|Estamos fechando, desculpa
+725|O seu Ricardo balançou a cabeça e atravessou a rua de volta, no escuro.
+726|Comprar ({tl:100000})
+727|As caixas foram pro seu depósito. O seu Ricardo respirou aliviado: \"Fico te devendo.\"
+728|Não precisa
+729|O seu Ricardo sorriu, compreensivo, e dobrou a lista.
+730|Dia trinta
+731|De manhã havia caminhões na esquina da frente. O bairro ficou do seu lado; os caixas do Baratão estavam vazios.
+732|De manhã havia caminhões na esquina da frente. A rede ainda tinha movimento, mas a matriz cansou do prejuízo desta filial.
+733|A proposta do seu Ricardo
+734|O seu Ricardo veio no fim da tarde, de terno, com uma pasta na mão.\n\n\"A matriz vai fechar aqui. Prateleiras, caixas, depósito… tudo à venda. Os funcionários vão ficar sem emprego. Ninguém conhece este bairro melhor que você. Você assume o supermercado?\"
+735|Vô Horácio
+736|À noite o vô Horácio chegou. Olhou a pasta por um bom tempo, depois tirou do bolso o relógio de corrente.\n\n\"Cinquenta anos eu fiquei atrás deste balcão. Se aquela loja enorme da frente vai se chamar Mercado Horácio, minhas economias são suas. E este relógio agora é seu também, chegou a hora.\"
+737|Um novo colega de equipe
+738|O seu Ricardo hesitou um instante: \"Mais uma coisa… Pergunto por causa daquele café que você me serviu: posso ser seu gerente-adjunto? Desta vez quero estar do lado certo.\"
+739|O Baratão é seu! À vista %s, economias do vô %s%s. A reforma do Mercado Horácio começou; até a inauguração, siga com o mercadinho e as filiais.
+740|, e o restante de %s será pago em parcelas por dez dias
+741|Mercado Horácio
+742|De manhã, desta vez a porta de aço subiu na frente de uma vitrine enorme. No letreiro, em letras grandes: MERCADO HORÁCIO.\n\nO vô Horácio cortou a fita, e o bairro aplaudiu.
+743|Nova arrumação
+744|As prateleiras viraram corredores, a seção refrigerada ocupou uma parede inteira. Você anda entre as seções com o botão \"Seções\" à esquerda.\n\nO caixa continua com você. E o mercadinho do vô não fechou: o seu Orlando cuida dele, e ele rende um dinheirinho todo dia.
+745|Nosso Bairro
+746|Vale Verde
+747|Mercado Velho
+748|Beira-Rio
+749|Universidade
+750|Distrito Industrial
+751|Centro
+752|renda baixa
+753|renda média
+754|renda alta
+755|Bebidas
+756|Limpeza
+757|Barato
+758|Normal
+759|Caro
+760|Sérgio
+761|Glória
+762|Baltazar
+763|Neide
+764|Tarcísio
+765|Simone
+766|Osmar
+767|Hilda
+768|Celso
+769|Aline
+770|Everton
+771|Fabiana
+772|Antes, chegue ao dia 30 e se mude para o Mercado Horácio.
+773|Antes, abra %d filiais (agora %d).
+774|Precisa de %s no caixa.
+775|%s: faltou %s no caixa. Sua confiança em %s ficou abalada.
+776|Faltaram caminhões: %s funcionou com metade das mercadorias. Compre caminhão.
+777|O MegaMart abriu loja no bairro %s! Sua fatia lá caiu.
+778|Dono de Mercado
+779|Você abriu o Mercado Horácio.
+780|Dono de Rede
+781|Você fundou a Rede Horácio.
+782|Chefão da Região
+783|Com quatro filiais e o depósito central, meia cidade te conhece.
+784|Rei do Varejo da Cidade
+785|Sua fatia da cidade passou de 70 por cento.
+786|Mestre do Balcão
+787|Novo título: %s!
+788|Fábrica no distrito
+789|O seu Ricardo trouxe a notícia: \"Vai abrir uma fábrica grande no Distrito Industrial. São centenas de operários. O MegaMart também já farejou.\"
+790|Investir no Distrito (%s)
+791|A população do Distrito cresceu, a filial de lá vai vender mais.
+792|Esperar por enquanto
+793|O MegaMart está de olho no Distrito.
+794|Enchente
+795|O seu Ricardo ao telefone: \"O depósito de %s alagou! As mercadorias molharam.\"
+796|Chamar o seguro (%s)
+797|O seguro veio e a filial se recuperou em um dia.
+798|Faltou dinheiro no caixa: a filial vai funcionar pela metade por três dias.
+799|A gente mesmo resolve
+800|A filial vai funcionar pela metade por três dias.
+801|Aumento do aluguel
+802|Seu Ricardo: \"A prefeitura liberou quinze por cento de aumento nos aluguéis comerciais. Os proprietários já entraram na fila.\"
+803|Aceitar
+804|Os aluguéis das filiais subiram 15 por cento.
+805|Negociar
+806|A negociação deu certo: os aluguéis ficaram iguais!
+807|A negociação deu errado: os aluguéis subiram 25 por cento.
+808|Pedido de aumento
+809|Os funcionários das filiais escreveram uma carta: \"Os preços subiram, nosso salário não dá.\" Seu Ricardo: \"Eles têm razão, mas a decisão é sua.\"
+810|Dar o aumento
+811|Equipe das filiais feliz: salários 10 por cento maiores.
+812|Recusar
+813|Os funcionários de %s cruzaram os braços por um dia.
+814|Lá vem o fiscal
+815|Seu Ricardo: \"O fiscal do ministério vai visitar as filiais esta semana. Filial sem gerente e malcuidada leva multa.\"
+816|Mandar arrumar (%s)
+817|Filiais brilhando, a fiscalização passou sem problemas.
+818|Contar com a sorte
+819|O fiscal adorou as filiais. A reputação subiu!
+820|O fiscal achou falhas: multa de %s.
+821|Festival
+822|Seu Ricardo: \"No fim de semana tem festival perto de %s. Se a gente montar uma barraca, vende que nem água.\"
+823|Montar barraca (%s)
+824|%s vendeu o dobro por dois dias.
+825|MegaMart em promoção
+826|Seu Ricardo largou o jornal na mesa: \"O MegaMart começou trinta por cento de desconto em tudo. Encheram a cidade de cartaz.\"
+827|Fazer promoção também (%s)
+828|Contra-ataque: nossa fatia foi mantida.
+829|Vamos esperar, passa
+830|A fatia caiu em todas as filiais.
+831|Lucro total das filiais nos últimos 30 dias: %s\nFiliais: %d · Fatia da cidade: %d%%\nQuem mais lucrou: %s\nMegaMart presente em: %d bairros
+832|Relatório mensal
+833|Rei da cidade
+834|Três quartos da cidade agora fazem compras na Rede Horácio. Ao fechar a última loja, a diretoria do MegaMart te entregou um cartão: \"Parabéns. Subestimamos você.\"
+835|À noite, o vô Horácio te esperava na frente do depósito central. Na mão, aquele velho relógio de corrente.\n\n\"Você começou com uma prateleira, meu filho. Olha só, a cidade inteira virou o seu balcão. Mas não esquece: primeiro o bom-dia, depois a conta.\"
+836|O jogo continua
+837|A Rede Horácio continua crescendo. Melhore as filiais, assuma as lojas que sobraram do MegaMart e não esqueça de ficar no caixa!
+838|0,000 kg
+839|SACOLA!
+840|BEM-VINDO
+841|Aproxime o cartão
+842|%.3f kg
+843|SACOLA +{tl:25}
+844|+{tl:25} sacola
+845|Esqueceu a sacola
+846|Dinheiro certinho, sem troco.
+847|Faltou: ainda falta %s.
+848|Passe o cartão
+849|Aguardando celular
+850|Não leu
+851|Passe mais rápido
+852|Senha
+853|Aprovado
+854|Obrigado
+855|A etiqueta diz %s, você digitou a mais!
+856|Faltam %s!
+857|Deslize até embaixo
+858|O mercadinho do vô Horácio
+859|Seu avô Horácio abriu este mercadinho em 1974 com as próprias mãos. Por cinquenta anos, o pão, o café e os desabafos do bairro passaram por este balcão.
+860|Uma porta de aço fechada
+861|Quando seu avô se aposentou, a porta de aço baixou. O reboco caiu, as prateleiras esvaziaram, e o bairro se acostumou com o mercado do centro.
+862|Carta do vô
+863|“Meu filho, a chave agora é sua. Tem uma prateleira, um armário de pão e um pouco de mercadoria. O resto é com o seu suor. Trate o freguês com um sorriso e faça a conta certa.”\n\nSeu avô Horácio
+864|Obra na esquina da frente
+865|Na semana em que você abriu a loja, começou uma obra na esquina da frente. Dizem que vem aí uma rede de supermercado enorme. Quem o bairro vai escolher?
+866|Um novo começo
+867|O tablet no balcão é a única novidade da loja: por ele você cuida dos pedidos, das melhorias e da equipe. Vamos lá, faça do mercadinho de novo o coração do bairro.
+868|Subir a\nporta
+869|Pular o dia\n(~%d%% vendas)
+870|Teve jogo à noite: o bairro lotou, as vendas subiram.
+871|Caiu um temporal: veio pouca gente.
+872|Foi Natal: a criançada veio com dinheirinho.
+873|Faltou luz: os caixas ficaram lentos, as vendas caíram.
+874|Preparativos de casamento no bairro: cestas cheias.
+875|Falaram de aumento no atacadista: os fregueses reclamaram dos preços.
+876|Veio o fiscal da prefeitura.
+877|Dia pulado: vieram %d clientes, %d produtos vendidos.
+878|%d produtos não foram vendidos por faltar na prateleira. Encha as prateleiras antes de pular.
+879|Mercadinho do vô (seu Orlando cuida): +%s
+880|Parcela do mercado paga: %s
+881|Filiais hoje: %s · Fatia da cidade %d%%
+882|A fama do Mercado Horácio se espalhou: nível %d! Vem mais gente, com cestas mais cheias.
+883|Fama do mercado nível %d · faltam %s de lucro para o próximo.
+884|Assumir o Baratão
+885|Encerrar\no dia
+886|Caixa no vermelho. Hoje você não pode fazer pedido, tente vender o que tem.
+887|Dia %d. %s
+888|Os pedidos chegaram: %d itens.
+889|Nenhum pedido chegou esta manhã.
+890|Seu Nelson tinha pedido %d caixas para hoje.
+891|%s pagou a dívida: +%s
+892|%s sumiu do mapa. Foram-se %s.
+893|Pedido urgente a caminho, chega em %d segundos.
+894|Pedido feito, chega amanhã de manhã.
+895|Chegou o pedido urgente! As caixas estão na área das prateleiras.
+896|Motoboy %d s
+897| — tudo pronto!
+898|%s já está à venda. A primeira caixa é presente do atacadista.
+899|pede cerca de 75 por cento do que falta
+900|pede 95 por cento do que falta
+901|pede tudo o que falta
+902|pede tudo o que falta, e o atacadista dá 5 por cento de desconto em todos os pedidos
+903|pede tudo o que falta, e o atacadista dá 10 por cento de desconto em todos os pedidos
+904|passa %s s por produto
+905|repõe as prateleiras %d%% mais rápido
+906|repõe as prateleiras na velocidade inicial
+907|%s começou a trabalhar!
+908|O rádio do vô ganhou seu lugar no balcão!
+909|O letreiro antigo do vô foi pendurado na parede!
+910|Prêmio: +%s
+911|Começa a correria do pão da tarde! Tem %d pães na prateleira e no estoque.
+912|Receber
+913|Veja o que falta e faça o pedido de amanhã pelo tablet.
+914|Pedido a caminho. Tudo pronto? Encerre o dia.
+915|Aqui está ok. Arrume o pão também e depois suba a porta.
+916|Tudo pronto? Suba a porta.
+917|Toque na caixa para abrir e arraste o produto até o espaço que brilha.
+918|Segure o produto e deslize para a direita sobre a luz vermelha.
+919|Segure o produto, deslize para a direita e digite o preço da etiqueta.
+920|Ponha as frutas e verduras na balança, ela calcula o preço sozinha.
+921|Produto pesado: com dois dedos fica mais fácil.
+922|Quer sacola: toque no porta-sacolas (+{tl:25}).
+923|Subtraia o total do valor recebido e dê o troco da gaveta.
+924|Se comprar o visor no tablet, o caixa mostra o troco.
+925|Segure o cartão e deslize para baixo pela fenda ao lado.
+926|Aproxime o cartão da tela da maquininha e segure.
+927|Tem cliente esperando no caixa!
+928|Tudo pronto?
+929|Aqui está ok
+930|Falta coisa nesta seção, mas não tem no estoque. Faça o pedido pelo tablet.
+931|Fiado 
+932|Gorjeta +
+933|%s agora é seu! O lucro entra no caixa toda noite.
+934|%s: %s
+935|Encomenda do casamento entregue: %s + %s de agrado!
+936|Faltou luz no bairro, mas o gerador entrou e tudo segue funcionando!
+937|Faltou luz! O leitor de código e a maquininha não funcionam: digite os preços à mão, cartão não passa.
+938|A luz voltou, o gerador desligou.
+939|A luz voltou! O leitor funciona de novo.
+940|O seu Ricardo, gerente do Baratão, está vindo pra loja…
+941|O fiscal da prefeitura entrou na loja: prateleiras e preços serão fiscalizados!
+942|A encomenda do casamento não ficou pronta, e a dona Fátima comprou em outro lugar.
+943|Encomenda do casamento no tablet (aba Bairro). Prepare até as 19:00!
+944|Fiscalização aprovada! A reputação subiu.
+945|%d espaços vazios
+946|%d preços abusivos (%s)
+947|Multa da fiscalização %s: %s.
+948| e 
+949|Vô Horácio: \"%s\" Seu título: Mestre do Balcão!
+950|Vô Horácio: \"%s\"
+951|A partir de amanhã, o atacadista fica 10 por cento mais caro.
+952|Sua fatia do bairro: %d%% (%s%d)
+953|Conquista: %s (+%s)
+954|Fiscal da Prefeitura
+955|Motoboy
+956|+%d %s
+957|Mega
+958|vazio
+959|Seu
+960|Disputado
+961|MegaMart
+962|Vazio
+963|Bairro
+964|Pedido
+965|Melhorias
+966|Produtos
+967|Equipe
+968|Missões
+969|Visual
+970|Filiais
+971|Pedido ao atacadista
+972|Melhorar a loja
+973|Novos produtos
+974|Caderninho do fiado
+975|Bairro e concorrência
+976|Visual da loja
+977|Repor o que falta
+978|Prateleira %d · Estoque %d%s\nCaixa (%d un.) %s
+979| · A caminho %d
+980|Nada faltando, prateleiras e estoque em ordem.
+981|Amanhã cedo · %s
+982|Urgente, 10 s · %s
+983|Sem dinheiro
+984|Adicionar caixa
+985|Libera no dia %d
+986|Antes: contrate %s
+987|Antes: 
+988|Precisa de %d estrelas (você tem %d)
+989|Comprado
+990|Seus preços de venda: vendendo barato você vende muito e sua fatia do bairro cresce; vendendo caro o lucro sobe, mas o freguês vai pro outro lado. Acima de %d%% é abusivo, e o fiscal multa.
+991|Custo %s · Venda %s (%d%%)%s
+992| · ABUSIVO
+993|Você vende %d produtos. Para um novo, precisa de espaço livre numa prateleira ou geladeira adequada.
+994|Custo %s · Venda %s%s
+995|\nSem espaço livre: 
+996|compre prateleira
+997|compre geladeira
+998|amplie o hortifrúti
+999|monte o hortifrúti
+1000|Todos
+1001|Geladeiras
+1002|Mudar preços em massa
+1003|%d produtos · média %d%%
+1004|Atenção: %s agora tem preço abusivo (acima de %d%%). Na fiscalização, leva multa!
+1005|A obra da frente continua. O Baratão abre no dia 3.
+1006|O Baratão está aberto. Mantenha alta sua fatia do bairro!
+1007|O Baratão fechou. O bairro é seu!
+1008|Você %d%%
+1009|%d%% Rede
+1010|O que aumenta a fatia: dia de três estrelas, nenhum cliente perdido, reputação alta, preço justo. Sua média de preços: %d%%
+1011|Seu título: 
+1012|Hoje: 
+1013|Amanhã: 
+1014|%s: %d (tem %d)   
+1015|Encomenda do casamento · %s + {tl:30000} de agrado
+1016|\nEnviada!
+1017|\nNão deu tempo.
+1018|\nAté as 19:00. Se faltar algo, faça pedido urgente.
+1019|Preparar e enviar
+1020|O visual é só enfeite: não afeta as vendas. Compra uma vez e troca quando quiser.
+1021|Cor da parede
+1022|Azulejo do balcão
+1023|Piso de ladrilho
+1024|Tom da luz
+1025| (pinte as paredes antes)
+1026| (compre o piso antes)
+1027|Em uso
+1028|Você tem
+1029|Usar
+1030|Comprar
+1031|Sem fundar a rede, você pode abrir %d filiais (%d/%d). Depósito central, caminhões e MegaMart vêm com a rede.
+1032|Grupo Horácio · Fatia da cidade %d%% (meta %d%%) · %d filiais
+1033|Depósito central · %d/3
+1034|Compra no atacado sai mais barato: todas as compras %d%% mais baratas.
+1035|Maior depósito: compras 15 por cento mais baratas.
+1036|Caminhão · %d
+1037|Abastece as filiais. Capacidade: %d filiais (agora %d). Se faltar, a filial funciona com metade das mercadorias.
+1038|Frota de motoboys
+1039|O pedido urgente chega na metade do tempo e sem taxa extra.
+1040|Motoboys prontos: pedido urgente rápido e sem taxa.
+1041|Marca Horácio
+1042|Produtos de marca própria: compras 5 por cento mais baratas, e as filiais lucram mais.
+1043|Antes: depósito central nível 2
+1044|Já tem produtos da marca Horácio nas prateleiras.
+1045|Rede Horácio: abra filiais em outros bairros e dispute a cidade com o MegaMart.
+1046|Fundar a Rede Horácio
+1047|Filiais sem limite, depósito central, caminhões e a briga com o MegaMart. Requisitos: Mercado Horácio, %d filiais abertas, %s.\n%s
+1048|Tudo pronto!
+1049|Fundar · 
+1050|A Rede Horácio foi fundada! O MegaMart também chegou: a primeira loja é no Centro.
+1051|Suas filiais antigas continuam funcionando: %s
+1052|População %d mil · %s%s · Sua fatia %d%%%s
+1053| · Mais vende: 
+1054| · MegaMart aqui!
+1055|Nosso Bairro · Mercado Horácio
+1056|\nSua loja principal. Sua fatia aqui depende da fama do mercado e da fatia do bairro.
+1057|%s · %s
+1058|%s\n%s\nComeça com %d prateleiras, aluguel diário %s
+1059|Comprar · 
+1060|Antes: Rede Horácio
+1061|%s\nPrateleiras %d/%d · Equipe %d/%d · Decoração %d/%d · Ontem %s\nBruto diário ~%s, custo %s
+1062|+Prateleira
+1063|+Equipe
+1064|Reformar
+1065|%s\n%s
+1066|\ncompleto
+1067|Filial sem gerente: rendendo só 80 por cento. Escolha um candidato:
+1068|Vendas %s\nHonestidade %s\nSalário diário %s
+1069|Gerente %s
+1070|Vendas %s · Honestidade %s · Salário %s
+1071|Trocar
+1072|Mix de produtos (escolha 2; se combinar com o que o bairro mais compra, o faturamento sobe):
+1073|Política de preço: barato vende muito e ganha fatia; caro vende menos, mas dá lucro.
+1074|Promoção (5 dias) · %s
+1075|Promoção rolando
+1076|Distribuir panfleto · %s
+1077|Comprar o MegaMart · %s
+1078|Para comprar o MegaMart, a fatia precisa chegar a 72 por cento (faça promoção)
+1079|A loja do MegaMart em %s agora é da Rede Horácio!
+1080|A equipe recebe salário todo dia. Quanto mais treina, mais rápida fica.
+1081|\nSalário diário %s
+1082| · Libera no dia %d
+1083| · Antes: 
+1084| · Nível %d / %d
+1085|\nNível %d: %s
+1086|\nTreinado (%d): %s
+1087|Contratar · 
+1088|Treinar · 
+1089|Mestre
+1090|Total a receber: %s. Quem é de confiança paga; quem não é pode sumir.
+1091|Caderninho vazio. Alguns vizinhos gostam de pendurar as compras.
+1092|Devendo há %d dias
+1093|Sem dívida
+1094| · Já pagou %s
+1095|Concluída
+1096|Prêmio: 
+1097| + rádio do vô
+1098| + letreiro antigo do vô
+1099|Pegar prêmio
+1100|Em andamento
+1101|Conquistas (%d / %d) · cada uma %s
+1102| · dia %d
+1103|Macarrão
+1104|Chá
+1105|Açúcar em cubos
+1106|Biscoito
+1107|Rosca de gergelim
+1108|Chocolate
+1109|Batata chips
+1110|Guaraná
+1111|Leite
+1112|Iogurte de beber
+1113|Ovos
+1114|Água (5 L)
+1115|Iogurte
+1116|Arroz
+1117|Extrato de tomate
+1118|Semente de girassol
+1119|Wafer
+1120|Sabão em pó
+1121|Sabonete
+1122|Lentilha
+1123|Farinha
+1124|Óleo de soja
+1125|Mel
+1126|Geleia
+1127|Azeitona
+1128|Xampu
+1129|Detergente
+1130|Colônia
+1131|Creme dental
+1132|Guardanapo
+1133|Papel higiênico
+1134|Queijo minas
+1135|Manteiga
+1136|Suco
+1137|Refri de cola
+1138|Linguiça
+1139|Sorvete
+1140|Carne moída
+1141|Coxa de frango
+1142|Almôndega
+1143|Filé de peixe
+1144|Tomate
+1145|Batata
+1146|Cebola
+1147|Café em pó
+1148|Café solúvel
+1149|Atum
+1150|Milho em lata
+1151|Ketchup
+1152|Chiclete
+1153|Pilha
+1154|Caderno
+1155|Lenço umedecido
+1156|Fralda
+1157|Amaciante
+1158|Muçarela
+1159|Salame
+1160|Salsicha
+1161|Jornal
+1162|Iogurte de fruta
+1163|Trigo bulgur
+1164|Grão-de-bico
+1165|Feijão
+1166|Sal
+1167|Pimenta calabresa
+1168|Vinagre
+1169|Azeite
+1170|Cream cracker
+1171|Bolinho
+1172|Paçoca
+1173|Pé de moleque
+1174|Castanha
+1175|Cacau em pó
+1176|Sopa instantânea
+1177|Lámen
+1178|Água sanitária
+1179|Limpador multiuso
+1180|Escova de dentes
+1181|Lâmina de barbear
+1182|Desodorante
+1183|Saco de lixo
+1184|Lâmpada LED
+1185|Lápis
+1186|Ração de gato
+1187|Kefir
+1188|Pudim
+1189|Limonada
+1190|Água com gás
+1191|Requeijão
+1192|Achocolatado
+1193|Pepino
+1194|Pimentão
+1195|Limão
+1196|PETISCOS
+1197|LIMPEZA
+1198|LEITE · BEBIDAS
+1199|PÃO QUENTINHO
+1200|REFRIGERADOS
+1201|GRÃOS
+1202|HIGIENE PESSOAL
+1203|DOCES
+1204|CAFÉ · CHÁ
+1205|MOLHOS · ÓLEO
+1206|PAPEL
+1207|PAPELARIA
+1208|PILHA · LÂMPADA
+1209|LEITE · CAFÉ DA MANHÃ
+1210|BEBIDA GELADA
+1211|FRIOS
+1212|QUEIJO · DOCE
+1213|BARBA · CUIDADOS
+1214|PET
+1215|Visor de troco
+1216|O caixa mostra na tela o troco que você vai dar.
+1217|Geladeira
+1218|Geladeira de 6 espaços. Dá pra vender leite, guaraná e iogurte de beber.
+1219|Flores e cartazes
+1220|A loja fica mais alegre e vem um pouco mais de gente.
+1221|Pintar as paredes
+1222|Some o reboco caindo, e vem mais freguês.
+1223|Maquininha
+1224|Clientes que pagam com cartão também começam a vir.
+1225|Segunda prateleira
+1226|6 espaços novos, lugar pra 6 produtos novos.
+1227|Lâmpadas novas
+1228|A loja escura fica clara, e vem mais freguês.
+1229|Ladrilho quadriculado no lugar do cimento rachado.
+1230|Pagar por aproximação
+1231|Basta aproximar o cartão, e dá pra pagar com o celular também.
+1232|Leitor de código
+1233|Passe o produto pela luz vermelha e o preço é lido sozinho; chega de digitar à mão.
+1234|Esteira
+1235|Esteira motorizada no balcão: os produtos chegam sozinhos ao leitor, e você passa com o dedo. Se faltar luz, a esteira para.
+1236|Balança automática
+1237|Pega sozinha as frutas e verduras da esteira, pesa e registra; você cuida dos embalados.
+1238|Leitor automático
+1239|Registra os embalados da esteira em sequência, sem você tocar. Com a balança automática, tudo no caixa é lido sozinho; você cuida da sacola e do dinheiro.
+1240|Banca de hortifrúti
+1241|A balança antiga do vô foi consertada: tomate, batata e cebola vendidos por quilo.
+1242|Ampliar hortifrúti
+1243|Um degrau baixo na frente da banca e mais três caixotes: pepino, pimentão e limão também.
+1244|Carrinho
+1245|Os clientes empurram carrinho: escolhem mais rápido, andam mais rápido e levam um produto a mais.
+1246|Ar-condicionado
+1247|Na loja fresquinha, a paciência do freguês aumenta 20 por cento.
+1248|Freezer de vidro na parede direita: dá pra vender carne moída, frango, almôndega e peixe.
+1249|Gerador
+1250|Entra quando falta luz: a luz acende, a maquininha funciona, nada estraga.
+1251|Letreiro neon
+1252|Um letreiro brilhante: entra mais gente da rua.
+1253|Caixa extra
+1254|Um segundo caixa à esquerda do balcão. Elisa vai pra lá, e o caixa principal continua seu.
+1255|Ampliar a loja
+1256|A parede da frente avança: novos lugares pra prateleira e geladeira.
+1257|Gôndola do café da manhã
+1258|6 espaços novos no salão grande.
+1259|Seção refrigerada
+1260|Segunda geladeira grande: queijo, linguiça, sorvete.
+1261|Gôndola de limpeza
+1262|Mais 6 espaços novos no salão grande.
+1263|Outro lado do corredor A
+1264|Seção de café, chá e enlatados: mais duas prateleiras.
+1265|Prateleiras da direita
+1266|Duas prateleiras novas na parede direita: 12 espaços novos, mais variedade.
+1267|Corredor B
+1268|Segunda ilha de prateleiras no meio: molhos, casa, papelaria e pilhas.
+1269|Seção de higiene
+1270|Duas prateleiras no fim da parede esquerda: higiene, bebê e casa.
+1271|Geladeiras de frios
+1272|Mais duas geladeiras na parede do fundo: frios, queijo e azeitona.
+1273|Expositor do caixa
+1274|Quem espera na fila pega chiclete, chocolate e pilha: cada cliente gasta um pouco mais.
+1275|Caixa 3
+1276|Uma faixa nova à esquerda do caixa 2. Quem vai operar é contratado à parte.
+1277|Caixa 4
+1278|A faixa mais à esquerda.
+1279|Caixa 5
+1280|Uma faixa à direita do caixa principal.
+1281|Caixa 6
+1282|A faixa mais perto da entrada: salvação na hora do rush.
+1283|Ajudante Caio
+1284|Terceiro ajudante do mercado: corredor comprido, mas prateleira nunca vazia.
+1285|Ajudante Diego
+1286|Quarto ajudante: prateleiras cheias até no horário de pico.
+1287|Ajudante Edu
+1288|Segundo ajudante do mercado: enche as prateleiras junto com Juninho.
+1289|Ajudante Juninho
+1290|Repõe com o estoque os espaços que esvaziam.
+1291|Seu Nelson
+1292|À noite confere o que falta e faz o pedido sozinho.
+1293|Caixa Elisa
+1294|Cuida do caixa; se quiser, você assume.
+1295|Caixa Sílvio
+1296|Vai pro caixa principal; assim os dois caixas funcionam sozinhos.
+1297|Caixa Zélia
+1298|Cuida do caixa 3.
+1299|Caixa Marcos
+1300|Cuida do caixa 4.
+1301|Caixa Érica
+1302|Cuida do caixa 5.
+1303|Caixa Otávio
+1304|Cuida do caixa 6.
+1305|Encha as prateleiras e suba a porta
+1306|Termine o primeiro dia na loja do vô
+1307|Faça seu primeiro pedido pelo tablet
+1308|Monte a banca de hortifrúti e venda na balança
+1309|Compre o leitor de código
+1310|Chegue a 7 produtos
+1311|Compre a geladeira
+1312|Chegue ao dia 10
+1313|Compre a maquininha
+1314|Venda {tl:150000} em um dia
+1315|Monte a 2ª prateleira
+1316|Contrate Juninho como ajudante
+1317|Chegue a 15 produtos
+1318|Contrate Elisa para o caixa
+1319|Ganhe o título Mestre do Balcão
+1320|Chegue a 25 produtos
+1321|Venda {tl:600000} em um dia
+1322|Venda todos os produtos
+1323|Dona Fátima
+1324|Seu Reinaldo
+1325|Seu Zé, o vigia
+1326|Mateus
+1327|Pedro
+1328|Davi
+1329|Arthur
+1330|Alice
+1331|Helena
+1332|Laura
+1333|Ana
+1334|Mariana
+1335|Bruna
+1336|Professora Sônia
+1337|Professora Regina
+1338|Marcão
+1339|Serginho
+1340|Tiago
+1341|Vó Cida
+1342|Vó Lurdes
+1343|Seu Ismael
+1344|Júlia
+1345|Beatriz
+1346|Isabela
+1347|Doutora Débora
+1348|Doutora Paula
+1349|Bruno
+1350|Rafael
+1351|Léo
+1352|Seu Carlos
+1353|Seu Valdir
+1354|Seu Orlando
+1355|Turista John
+1356|Turista Hans
+1357|Creme
+1358|Azul-céu
+1359|Verde-menta
+1360|Pêssego
+1361|Lavanda
+1362|Azulejo turquesa
+1363|Telha
+1364|Azul-marinho
+1365|Esmeralda
+1366|Ladrilho vermelho
+1367|Preto e branco
+1368|Azul e branco
+1369|Verde e creme
+1370|Luz quente
+1371|Luz natural
+1372|Pôr do sol
+1373|Obra na frente
+1374|Começou uma obra na esquina da frente. No bairro, dizem que vai abrir uma rede de supermercado.
+1375|Amanhã começa uma obra na esquina da frente. Dizem que vai abrir uma rede de supermercado.
+1376|Baratão inaugurado
+1377|O Baratão abre hoje! Tem desconto de inauguração, a clientela pode cair.
+1378|O Baratão abre amanhã! Vai ter desconto de inauguração, a clientela pode cair.
+1379|Dia de clássico
+1380|Hoje à noite tem clássico! No fim da tarde, semente de girassol, batata chips e guaraná somem das prateleiras.
+1381|Amanhã à noite tem clássico! Faça estoque de semente de girassol, batata chips e guaraná.
+1382|Panfleto da rede
+1383|O Baratão distribuiu panfleto de ofertas no bairro inteiro.
+1384|Amanhã o Baratão vai distribuir panfleto de ofertas no bairro inteiro.
+1385|Falta de luz
+1386|Hoje à tarde tem desligamento programado de energia no bairro.
+1387|Amanhã à tarde tem desligamento programado de energia no bairro.
+1388|Semana de ofertas da rede
+1389|O Baratão começou uma semana de ofertas de três dias.
+1390|Amanhã o Baratão começa uma semana de ofertas de três dias.
+1391|Fiscalização
+1392|A prefeitura fiscaliza as lojas hoje. Deixe as prateleiras cheias!
+1393|A prefeitura fiscaliza as lojas amanhã. Prateleiras cheias e preços justos!
+1394|Cartão fidelidade da rede
+1395|O Baratão lançou cartão de pontos, e o bairro tá correndo pra pegar o seu.
+1396|Amanhã o Baratão lança um cartão de pontos.
+1397|Visita do vô
+1398|O vô Horácio passa na loja hoje! Não faça ele passar vergonha.
+1399|O vô Horácio passa na loja amanhã! Não faça ele passar vergonha.
+1400|Natal
+1401|Chegou o Natal! Doces, chocolate e colônia vendem muito, e a criançada vem com dinheirinho.
+1402|Amanhã é Natal! Prepare doces, chocolate e colônia, a criançada vem com dinheirinho.
+1403|Notícia de aumento
+1404|A partir de amanhã o atacadista aumenta tudo em 10 por cento. Hoje é a hora certa de fazer estoque.
+1405|Tem boato de aumento no atacadista. Pense em fazer estoque amanhã.
+1406|Temporal
+1407|Caiu um temporal daqueles à noite. Ninguém vai até o centro, todo mundo vai comprar com você!
+1408|Amanhã vem temporal. Ninguém vai até o centro, todo mundo vai comprar com você!
+1409|Casamento no bairro
+1410|A neta da dona Fátima vai casar! Vem aí uma encomenda grande pra festa.
+1411|Amanhã é o casamento da neta da dona Fátima! Vem aí uma encomenda grande.
+1412|Último dia
+1413|Encostaram caminhões na frente do Baratão. Alguma coisa está acontecendo…
+1414|Dizem que amanhã vai ter movimentação na frente do Baratão…
+1415|Primeira venda
+1416|Você fez sua primeira venda
+1417|O mercadinho do bairro
+1418|100 clientes atendidos
+1419|Todo mundo te conhece
+1420|500 clientes atendidos
+1421|Lenda do bairro
+1422|1000 clientes atendidos
+1423|Amigo da padaria
+1424|Vendeu 100 pães
+1425|Forno a todo vapor
+1426|Vendeu 500 pães
+1427|Era do cartão
+1428|25 pagamentos com cartão
+1429|Dono do caderninho
+1430|Pendurou 10 vezes no caderninho
+1431|Fiado recebido
+1432|5 dívidas do fiado pagas
+1433|Entrega urgente
+1434|Fez 5 pedidos urgentes
+1435|Freguês do atacadista
+1436|Fez 10 pedidos
+1437|Caixa sem erro
+1438|3 dias sem nenhum erro
+1439|Três estrelas
+1440|Terminou um dia com três estrelas
+1441|Mestre das estrelas
+1442|Terminou 10 dias com três estrelas
+1443|Prateleiras fartas
+1444|20 produtos
+1445|Passou na prova do vô
+1446|Loja nos trinques
+1447|Passou na fiscalização de cabeça erguida
+1448|Noite de clássico
+1449|Bateu a meta no dia do jogo
+1450|Doce de Natal
+1451|Bateu a meta no Natal
+1452|Caixa no escuro
+1453|Não perdeu nenhum cliente na falta de luz
+1454|Herói do temporal
+1455|Não perdeu nenhum cliente no dia do temporal
+1456|O casamento é nosso
+1457|Entregou a encomenda do casamento a tempo
+1458|Equipe formada
+1459|Seus três funcionários começaram a trabalhar
+1460|Xodó do bairro
+1461|Sua fatia do bairro passou de 70 por cento
+1462|Primeira filial
+1463|Abriu sua primeira loja em outro bairro
+1464|Rede de mercadinhos
+1465|As cinco filiais são suas (irônico, né?)
+1466|Mercadinho da Igreja
+1467|Bairro Vale Verde
+1468|Mercadinho de esquina, pequeno e acolhedor. Vende muito pão de manhã.
+1469|Empório do Mercado
+1470|Ponto dos comerciantes. Queijo, azeitona, linguiça.
+1471|Quiosque Beira-Rio
+1472|Na pista de caminhada. Sorvete e bebida saem voando.
+1473|Mercado do Campus
+1474|Avenida da Universidade
+1475|Estudante nunca falta. Macarrão, salgadinho, energético.
+1476|Trailer do Distrito
+1477|Os operários chegam cedinho: pão, café, água. Ligados no preço.
+1478|Supermercado Central
+1479|O antigo prédio do Baratão. Faturamento grande, custo grande.
+1480|ESTOQUE
+1481|MERCADINHO
+1482|TOTAL
+1483|MERCEARIA
+1484|CAFÉ DA MANHÃ
+1485|HORTIFRÚTI
+1486|CONGELADOS
+1487|BEBÊ
+1488|ENLATADOS
+1489|Idioma: %s
+1490|Idioma e moeda
+1491|  (Esc)
+1492|Baixo (30 FPS)
+1493|Médio (60 FPS)
+1494|Alto (60 FPS, bordas nítidas)
+1495|1-9: telas   ·   Esc: pausa   ·   F11: tela cheia
+1496|Tela: %s
+1497|Tela cheia
+1498|Janela
+1499|Tamanho do texto: %s
+1500|Grande
+1501|Pequeno
+1502|ABERTO
+1503|FECHADO
+1504|PROMOÇÃO
+1505|ENTRADA
+1506|TUDO
+1507|BARATO!
+1508|BARATÃO
+1509|BARATÃO
+1510|MERCADO
+1511|ABERTO 8H–22H
+1512|A porta de aço vai ficar fechada?
+1513|Não tem dinheiro no caixa e as prateleiras estão vazias. De manhã, parado na frente da porta de aço, você ouve uma tosse conhecida atrás de você.
+1514|O vô Horácio chegou
+1515|\"No meu primeiro ano, num inverno, eu também quase quebrei, meu filho. Pega isso, compra mercadoria, enche as prateleiras. Mas anota bem as contas e cobra um preço justo.\"\n\nO vô põe %s na sua mão.
+1516|O vô na porta de novo
+1517|\"De novo sem nada na venda? Quando fizer o pedido, pensa no caixa. Uma caixa a mais sempre faz falta no dia seguinte.\"\n\nDessa vez o vô deixa %s.
+1518|A aposentadoria do vô
+1519|\"Metade da minha aposentadoria foi pra você de novo, meu filho. Mas neto meu não passa fome. Essa venda foi do meu pai. Não deixa ela afundar.\"\n\nO vô deixa %s e sai em silêncio.
+1520|O vô Horácio deixou %s no caixa. Primeiro peça o que está faltando nas prateleiras.

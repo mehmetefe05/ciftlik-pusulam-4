@@ -1,0 +1,7602 @@
+[
+{
+"id": 1,
+"tr": "Kasa",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 2,
+"tr": "Raflar",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 3,
+"tr": "Dolap",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 4,
+"tr": "Raflar 2",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 5,
+"tr": "Dolap 2",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 6,
+"tr": "Manav",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 7,
+"tr": "Dondurucu",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 8,
+"tr": "Reyonlar",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 9,
+"tr": "Tablet",
+"yer": "arayuz.gd:267"
+},
+{
+"id": 10,
+"tr": "Günü atla",
+"yer": "arayuz.gd:319"
+},
+{
+"id": 11,
+"tr": "Kapat",
+"yer": "arayuz.gd:376"
+},
+{
+"id": 1491,
+"tr": "  (Esc)",
+"yer": "arayuz.gd:376"
+},
+{
+"id": 12,
+"tr": "Kasayı devral",
+"yer": "arayuz.gd:390"
+},
+{
+"id": 13,
+"tr": "Kasayı %s'e bırak",
+"yer": "arayuz.gd:390"
+},
+{
+"id": 14,
+"tr": "Sinan",
+"yer": "arayuz.gd:390"
+},
+{
+"id": 15,
+"tr": "Elif",
+"yer": "arayuz.gd:390"
+},
+{
+"id": 16,
+"tr": "Ekmek",
+"yer": "arayuz.gd:397"
+},
+{
+"id": 17,
+"tr": "Görev tamam! Ödül tablette: %s",
+"yer": "arayuz.gd:448"
+},
+{
+"id": 18,
+"tr": "Görev: ",
+"yer": "arayuz.gd:448"
+},
+{
+"id": 19,
+"tr": "Toplam",
+"yer": "arayuz.gd:518"
+},
+{
+"id": 20,
+"tr": "Verilen",
+"yer": "arayuz.gd:519"
+},
+{
+"id": 21,
+"tr": "Para üstü",
+"yer": "arayuz.gd:521"
+},
+{
+"id": 22,
+"tr": "Tablada",
+"yer": "arayuz.gd:524"
+},
+{
+"id": 23,
+"tr": "Ver",
+"yer": "arayuz.gd:525"
+},
+{
+"id": 24,
+"tr": "Sen hesapla",
+"yer": "arayuz.gd:533"
+},
+{
+"id": 25,
+"tr": "Veresiye",
+"yer": "arayuz.gd:551"
+},
+{
+"id": 26,
+"tr": "Deftere yaz",
+"yer": "arayuz.gd:556"
+},
+{
+"id": 27,
+"tr": "Peşin olsun",
+"yer": "arayuz.gd:560"
+},
+{
+"id": 28,
+"tr": "Barkod okumuyor!",
+"yer": "arayuz.gd:578"
+},
+{
+"id": 29,
+"tr": "Gir",
+"yer": "arayuz.gd:601"
+},
+{
+"id": 30,
+"tr": "Fiyatı kasaya yaz",
+"yer": "arayuz.gd:611"
+},
+{
+"id": 31,
+"tr": "%s\nEtiket: %s",
+"yer": "arayuz.gd:612"
+},
+{
+"id": 32,
+"tr": "%s %s tutarı deftere yazdırmak istiyor.%s",
+"yer": "arayuz.gd:656"
+},
+{
+"id": 33,
+"tr": " Zaten %s borcu var.",
+"yer": "arayuz.gd:656"
+},
+{
+"id": 34,
+"tr": "Gün %d   %02d:%02d",
+"yer": "arayuz.gd:678"
+},
+{
+"id": 35,
+"tr": "Gün %d   %s",
+"yer": "arayuz.gd:678"
+},
+{
+"id": 36,
+"tr": "Akşam",
+"yer": "arayuz.gd:678"
+},
+{
+"id": 37,
+"tr": "Hazırlık",
+"yer": "arayuz.gd:678"
+},
+{
+"id": 38,
+"tr": "%s / %s",
+"yer": "arayuz.gd:680"
+},
+{
+"id": 39,
+"tr": "%d. gün bitti",
+"yer": "arayuz.gd:878"
+},
+{
+"id": 40,
+"tr": "Satış hedefi",
+"yer": "arayuz.gd:885"
+},
+{
+"id": 41,
+"tr": "Kaçan müşteri yok",
+"yer": "arayuz.gd:885"
+},
+{
+"id": 42,
+"tr": "Hatasız kasa, dolu raf",
+"yer": "arayuz.gd:885"
+},
+{
+"id": 43,
+"tr": "Satış (%d müşteri)",
+"yer": "arayuz.gd:905"
+},
+{
+"id": 44,
+"tr": "Satılan malın alışı",
+"yer": "arayuz.gd:905"
+},
+{
+"id": 45,
+"tr": "Kira ve elektrik",
+"yer": "arayuz.gd:905"
+},
+{
+"id": 46,
+"tr": "Personel maaşı",
+"yer": "arayuz.gd:905"
+},
+{
+"id": 47,
+"tr": "Bayat ekmek ve kayıp",
+"yer": "arayuz.gd:905"
+},
+{
+"id": 48,
+"tr": "Satış",
+"yer": "arayuz.gd:906"
+},
+{
+"id": 49,
+"tr": "Günün kârı",
+"yer": "arayuz.gd:910"
+},
+{
+"id": 50,
+"tr": "Kasada %s var%s. Şimdi raflara bakıp yarının siparişini verebilirsin.",
+"yer": "arayuz.gd:915"
+},
+{
+"id": 51,
+"tr": ", defterde %s alacak",
+"yer": "arayuz.gd:915"
+},
+{
+"id": 52,
+"tr": "Raflara bak, sipariş ver",
+"yer": "arayuz.gd:918"
+},
+{
+"id": 53,
+"tr": "Devam et: %d. gün",
+"yer": "arayuz.gd:945"
+},
+{
+"id": 54,
+"tr": "Oyna",
+"yer": "arayuz.gd:945"
+},
+{
+"id": 55,
+"tr": "Yeni oyun",
+"yer": "arayuz.gd:954"
+},
+{
+"id": 1489,
+"tr": "Dil: %s",
+"yer": "arayuz.gd:99999"
+},
+{
+"id": 1490,
+"tr": "Dil ve para birimi",
+"yer": "arayuz.gd:99999"
+},
+{
+"id": 56,
+"tr": "Vazgeç",
+"yer": "arayuz.gd:970"
+},
+{
+"id": 57,
+"tr": "Kayıtlı dükkânın silinecek. Baştan başlansın mı?",
+"yer": "arayuz.gd:962"
+},
+{
+"id": 58,
+"tr": "Baştan başla",
+"yer": "arayuz.gd:966"
+},
+{
+"id": 59,
+"tr": "Mola",
+"yer": "arayuz.gd:984"
+},
+{
+"id": 60,
+"tr": "Müzik: %s",
+"yer": "arayuz.gd:988"
+},
+{
+"id": 61,
+"tr": "açık",
+"yer": "arayuz.gd:988"
+},
+{
+"id": 62,
+"tr": "kapalı",
+"yer": "arayuz.gd:988"
+},
+{
+"id": 63,
+"tr": "Ses efektleri: %s",
+"yer": "arayuz.gd:994"
+},
+{
+"id": 1492,
+"tr": "Düşük (30 FPS)",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 1493,
+"tr": "Orta (60 FPS)",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 1494,
+"tr": "Yüksek (60 FPS, keskin kenar)",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 64,
+"tr": "Pil dostu",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 65,
+"tr": "Dengeli",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 66,
+"tr": "Akıcı (60 FPS)",
+"yer": "arayuz.gd:1000"
+},
+{
+"id": 67,
+"tr": "Grafik: %s",
+"yer": "arayuz.gd:1001"
+},
+{
+"id": 68,
+"tr": "Ana menüye dön",
+"yer": "arayuz.gd:1009"
+},
+{
+"id": 69,
+"tr": "Test: Halil Market'e geç",
+"yer": "arayuz.gd:1017"
+},
+{
+"id": 70,
+"tr": "Devam et",
+"yer": "arayuz.gd:1028"
+},
+{
+"id": 71,
+"tr": "Devam",
+"yer": "arayuz.gd:1104"
+},
+{
+"id": 1495,
+"tr": "1-9: ekranlar   ·   Esc: mola   ·   F11: tam ekran",
+"yer": "arayuz.gd:1252"
+},
+{
+"id": 1496,
+"tr": "Ekran: %s",
+"yer": "arayuz.gd:1263"
+},
+{
+"id": 1497,
+"tr": "Tam ekran",
+"yer": "arayuz.gd:1263"
+},
+{
+"id": 1498,
+"tr": "Pencere",
+"yer": "arayuz.gd:1263"
+},
+{
+"id": 1499,
+"tr": "Yazı boyu: %s",
+"yer": "arayuz.gd:1266"
+},
+{
+"id": 72,
+"tr": " TL",
+"yer": "arayuz.gd:635"
+},
+{
+"id": 73,
+"tr": "0 TL",
+"yer": "arayuz.gd:619"
+},
+{
+"id": 74,
+"tr": "Kolay gelsin evladım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 75,
+"tr": "Hayırlı işler yavrum, deden görse gururlanırdı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 76,
+"tr": "Sabahın bereketi üstüne olsun.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 77,
+"tr": "Torunlar geliyor, ev şenlenecek.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 78,
+"tr": "Dizlerim tutmuyor ama ekmeği senden alırım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 79,
+"tr": "Dün akşam börek yaptım, sana da getireceğim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 80,
+"tr": "Halil Dede'nin tezgâhı gene açık, çok şükür.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 81,
+"tr": "Ekmeğin kokusu sokağa kadar geliyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 82,
+"tr": "Sen yorulma diye erken geldim yavrum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 83,
+"tr": "Komşulara hep seni söylüyorum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 84,
+"tr": "Dedene selamımı söyle, unutma.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 85,
+"tr": "Selamünaleyküm, nasıl işler?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 86,
+"tr": "Deden de böyle çalışkandı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 87,
+"tr": "Mahallenin nabzı bu dükkânda atar.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 88,
+"tr": "Kaldırımı belediyeye yazdım, yapacaklar.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 89,
+"tr": "Bir çayını içerdim ama toplantı var.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 90,
+"tr": "Halil Dede'yle bu tezgâhta çok dertleştik.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 91,
+"tr": "Muhtarlıkta şeker bitmiş gene.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 92,
+"tr": "Muhtarlığa bir kutu çay lazım, sen bilirsin.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 93,
+"tr": "Bu sokağın en eski esnafı sizsiniz.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 94,
+"tr": "Mahallede asayiş berkemal, çok şükür.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 95,
+"tr": "Akşam derneğe uğra, çay ocağı açık.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 96,
+"tr": "Mahalle sakin, bir sizin ışık yanıyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 97,
+"tr": "Gece uzun, çay lazım bana.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 98,
+"tr": "Kepengi iyi kilitle, ben de bakarım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 99,
+"tr": "Nöbet başlıyor, hadi hayırlısı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 100,
+"tr": "Köşedeki kedi gene kapında bekliyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 101,
+"tr": "Bu saatte açık tek dükkân sensin.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 102,
+"tr": "Soğuk bastırdı, sobayı yaktın mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 103,
+"tr": "Sokak lambası gene yanmıyor, yazdım belediyeye.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 104,
+"tr": "Bir simit bir çay, nöbetin yakıtı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 105,
+"tr": "Gece kuşları senden alışveriş yapar.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 106,
+"tr": "Abi acelem var, ders başlıyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 107,
+"tr": "Selam abi, öğrenci usulü alışveriş.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 108,
+"tr": "Vizeler bitti sonunda!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 109,
+"tr": "Ev arkadaşım makarna yapacakmış, inanmadım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 110,
+"tr": "Burs yatınca hepsini ödeyeceğim abi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 111,
+"tr": "Kahvaltı mı? Cips kahvaltı sayılır bence.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 112,
+"tr": "Abi en ucuzundan ver, ay sonu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 113,
+"tr": "Abi kantinden ucuzsun, kantinci duymasın.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 114,
+"tr": "Ders çalışırken çekirdek şart abi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 115,
+"tr": "Yurtta herkes seni soruyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 116,
+"tr": "Hocamız derste bakkal örneği verdi, seni anlattım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 117,
+"tr": "Amca bunlar kaç lira?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 118,
+"tr": "Annem gönderdi, listeyi unuttum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 119,
+"tr": "Maçta üç gol attım!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 120,
+"tr": "Paramı kumbaradan çıkardım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 121,
+"tr": "Sınıftakilere de alacağım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 122,
+"tr": "Amca sende taso var mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 123,
+"tr": "Karnem çok iyi geldi!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 124,
+"tr": "Amca bunlarla ne kadar şeker alırım?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 125,
+"tr": "Bugün okulda resim yaptık, dükkânı çizdim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 126,
+"tr": "Babam 'bakkal amcaya selam söyle' dedi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 127,
+"tr": "Amca senin kedin var mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 128,
+"tr": "Bunu kendi paramla alıyorum!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 129,
+"tr": "Kardeşime de bir tane aldım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 130,
+"tr": "Öğretmenim çok iyi okuyor dedi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 131,
+"tr": "Amca kediniz var mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 132,
+"tr": "Doğum günüm yarın!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 133,
+"tr": "Annem dışarıda bekliyor, çabuk olalım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 134,
+"tr": "Annem iki tane al dedi ama ben üç aldım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 135,
+"tr": "Bugün dişim sallanıyor, bak!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 136,
+"tr": "Benim en sevdiğim dükkân burası.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 137,
+"tr": "Amca bu çikolata pahalı mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 138,
+"tr": "Merhaba, kolay gelsin.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 139,
+"tr": "Hayırlı işler!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 140,
+"tr": "İşten çıktım, eve bir şey lazım mı diye uğradım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 141,
+"tr": "Dükkân gün geçtikçe güzelleşiyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 142,
+"tr": "Arkadaşlar gelecek, eli boş olmaz.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 143,
+"tr": "Tam kapanmadan yetiştim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 144,
+"tr": "Bugün hava ne güzel, değil mi?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 145,
+"tr": "Eczaneden çıktım, ayaklarım koptu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 146,
+"tr": "Annem akşam yemeğine bekliyor, bir şey alayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 147,
+"tr": "Dükkânın kokusu çocukluğumu hatırlatıyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 148,
+"tr": "Hafta sonu misafir var, şimdiden bakayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 149,
+"tr": "Hayırlı işler komşu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 150,
+"tr": "Evden liste verdiler gene.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 151,
+"tr": "Usta adam ekmeksiz oturmaz sofraya.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 152,
+"tr": "Bütün gün boya yaptım, belim koptu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 153,
+"tr": "Duvarların boya istiyorsa numaram sende.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 154,
+"tr": "Hanım unutma dedi, unuttum gene.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 155,
+"tr": "Fırçalar elimden düşmüyor, bir çay alayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 156,
+"tr": "Bu duvarlar iyi tutmuş, ustasına selam.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 157,
+"tr": "Hanım 'eli boş gelme' dedi, geldim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 158,
+"tr": "Bugün üç ev boyadım, ödül ayran.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 159,
+"tr": "İyi günler.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 160,
+"tr": "Merhaba, bunları alacağım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 161,
+"tr": "Okuldan çıktım, kâğıt okuyacağım bütün gece.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 162,
+"tr": "Fiyat etiketlerin çok düzenli, bravo.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 163,
+"tr": "Veli toplantısı vardı, yorulmuşum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 164,
+"tr": "Misafir gelecek, son anda hatırladım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 165,
+"tr": "Öğrencilerim seni çok seviyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 166,
+"tr": "Yarın sınav var, kâğıtlar beni bekliyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 167,
+"tr": "Okul aile birliği toplantısı uzadı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 168,
+"tr": "Etiketlerin bile düzgün, belli öğretmen torunusun.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 169,
+"tr": "Selam, kolay gelsin.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 170,
+"tr": "Eyvallah usta.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 171,
+"tr": "Taksi durağından geliyorum, çocuklara alacağım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 172,
+"tr": "Trafik felaketti, sorma.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 173,
+"tr": "Akşam maç var, hazırlıksız olmaz.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 174,
+"tr": "Bir solukta alıp çıkayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 175,
+"tr": "Siftah benden olsun mu?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 176,
+"tr": "Durakta sıra bende, çabuk olayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 177,
+"tr": "Müşteri havalimanına gidecek, yolda yemek lazım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 178,
+"tr": "Taksi sallanıyor, ayranı iyi kapat.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 179,
+"tr": "Gece vardiyası, çay termosu doldu mu?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 180,
+"tr": "Gözlüğüm yanımda, etiketleri okuyorum artık.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 181,
+"tr": "Sen Halil'in torunusun, bildim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 182,
+"tr": "Ağır ağır gelirim, acelem yok yavrum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 183,
+"tr": "Gençken bu dükkândan akide şekeri alırdım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 184,
+"tr": "Eskiden bakkalda her şey tartıyla satılırdı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 185,
+"tr": "Komşunun torunu evleniyormuş, duydun mu?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 186,
+"tr": "Bacaklarım ağrıyor ama sana gelmeden olmaz.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 187,
+"tr": "Eskiden bu raflar tahta sandıktı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 188,
+"tr": "Torunum seni sordu, çok beğenmiş.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 189,
+"tr": "Yavrum fiyatları yüksek sesle söyle, duymuyorum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 190,
+"tr": "Selamünaleyküm evlat.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 191,
+"tr": "Deden benim kırk yıllık dostumdu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 192,
+"tr": "Camiden çıktım, ekmeği alıp gideyim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 193,
+"tr": "Halil bu tezgâhı kendi eliyle yaptı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 194,
+"tr": "Allah bereket versin.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 195,
+"tr": "Yaşlılık işte, her gün aynı yol.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 196,
+"tr": "Namazdan çıktım, ekmek almadan olmaz.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 197,
+"tr": "Halil'le bu köşede kırk yıl çay içtik.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 198,
+"tr": "Torunlar gelecek, şeker alayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 199,
+"tr": "Allah işini rast getirsin evlat.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 200,
+"tr": "Selam! Kütüphaneden kaçtım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 201,
+"tr": "Bir kahve molası, hemen döneceğim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 202,
+"tr": "Kartla oluyor mu, nakit taşımıyorum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 203,
+"tr": "Proje teslimi gece yarısı, enerji lazım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 204,
+"tr": "Yurtta herkes bana sipariş verdi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 205,
+"tr": "Dükkânın fotoğrafını çektim, çok tatlı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 206,
+"tr": "Kampüste kahve çok pahalı, burası kurtarıcı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 207,
+"tr": "Bugün sunumum var, şans dile!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 208,
+"tr": "Arkadaşlarımı da getireceğim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 209,
+"tr": "Bir enerji lazım ama sağlıklısından.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 210,
+"tr": "Merhaba, biraz acelem var.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 211,
+"tr": "Toplantıya beş dakikam var.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 212,
+"tr": "Hızlı olabilir miyiz?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 213,
+"tr": "Telefonum susmuyor, kusura bakmayın.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 214,
+"tr": "Ofise bir şeyler alacağım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 215,
+"tr": "Adliyeden geliyorum, uzun gündü.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 216,
+"tr": "Bugün üç duruşma vardı, kafam dolu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 217,
+"tr": "Kartımı unuttum sandım, buldum neyse ki.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 218,
+"tr": "Hızlı olduğun için buraya geliyorum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 219,
+"tr": "Akşam yemeğine bir şey yetiştireyim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 220,
+"tr": "Antrenmandan çıktım, açım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 221,
+"tr": "Selam hocam!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 222,
+"tr": "Bugün on kilometre koştum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 223,
+"tr": "Protein var mı diye soracaktım da neyse.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 224,
+"tr": "Akşama halı saha var, gelir misin?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 225,
+"tr": "Su, bol bol su lazım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 226,
+"tr": "Halı saha bu akşam, takım su istiyor.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 227,
+"tr": "Bugün kas günü, yorgunum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 228,
+"tr": "Sporcu beslenmesi: muz, su, bir de çikolata.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 229,
+"tr": "Maçta gol attım, kutlama zamanı.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 230,
+"tr": "Ooo, dükkân açılmış, maşallah.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 231,
+"tr": "Emekli maaşı yattı, uğrayayım dedim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 232,
+"tr": "Kahvede seni konuştuk, iyi gidiyorsun.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 233,
+"tr": "Doktor şeker yeme dedi ama…",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 234,
+"tr": "Tavla oynar mısın sen?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 235,
+"tr": "Hanım görmeden şu bisküviyi alayım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 236,
+"tr": "Emekli olunca zaman bitmiyor evlat.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 237,
+"tr": "Kahvede seni konuşuyoruz, hep iyi şeyler.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 238,
+"tr": "Hanım listeyi verdi, gözlüğü unuttum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 239,
+"tr": "Gençken ben de esnaftım, bilirim bu işi.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 240,
+"tr": "Komşu, kasada bozuk para var mı?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 241,
+"tr": "Bizim dükkândan da beklerim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 242,
+"tr": "Esnaf esnaftan alacak, kural bu.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 243,
+"tr": "Bugün et geldi, ondan geciktim.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 244,
+"tr": "Çırak kaçtı, tek kaldım gene.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 245,
+"tr": "Hayırlı işler komşum.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 246,
+"tr": "Komşu, bugün işler nasıl?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 247,
+"tr": "Esnaf dayanışması, senden alırım.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 248,
+"tr": "Dükkânı çırağa bıraktım, beş dakika.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 249,
+"tr": "Zincire inat, mahalle esnafı ayakta.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 250,
+"tr": "Hello! Merhaba!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 251,
+"tr": "Very nice shop! Çok güzel!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 252,
+"tr": "Bu ne demek, 'bakkal'?",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 253,
+"tr": "Turkish tea, please? Çay!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 254,
+"tr": "Teşekkur… teşekkür ederim!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 255,
+"tr": "Wow, real neighbourhood shop!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 256,
+"tr": "Bugün… güneş… çok güzel!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 257,
+"tr": "Simit! I love simit!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 258,
+"tr": "Teşekkürler, arkadaşım!",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 259,
+"tr": "Bakkal is my favourite Turkish word.",
+"yer": "diyalog.gd:6"
+},
+{
+"id": 260,
+"tr": "Her zamankinden aldım, bilirsin.",
+"yer": "diyalog.gd:26"
+},
+{
+"id": 261,
+"tr": "Her günkü gibi, şaşmam ben.",
+"yer": "diyalog.gd:26"
+},
+{
+"id": 262,
+"tr": "Aynı saat, aynı sipariş.",
+"yer": "diyalog.gd:26"
+},
+{
+"id": 263,
+"tr": "Beni görünce ne alacağımı bilirsin sen.",
+"yer": "diyalog.gd:26"
+},
+{
+"id": 264,
+"tr": "Alışkanlık işte, her gün buradayım.",
+"yer": "diyalog.gd:26"
+},
+{
+"id": 265,
+"tr": "Günaydın! Erkencisin.",
+"yer": "diyalog.gd:27"
+},
+{
+"id": 266,
+"tr": "Günaydın, ekmek sıcak mı?",
+"yer": "diyalog.gd:27"
+},
+{
+"id": 267,
+"tr": "Hayırlı sabahlar.",
+"yer": "diyalog.gd:27"
+},
+{
+"id": 268,
+"tr": "Sabah sabah iyi ki açıksın.",
+"yer": "diyalog.gd:27"
+},
+{
+"id": 269,
+"tr": "İyi akşamlar, kapatmadan yetiştim.",
+"yer": "diyalog.gd:28"
+},
+{
+"id": 270,
+"tr": "Akşam sofrasına eksik kalmasın.",
+"yer": "diyalog.gd:28"
+},
+{
+"id": 271,
+"tr": "Bütün gün ayaktaydım, sen de öylesin.",
+"yer": "diyalog.gd:28"
+},
+{
+"id": 272,
+"tr": "İyi akşamlar komşu.",
+"yer": "diyalog.gd:28"
+},
+{
+"id": 273,
+"tr": "Duvarlar pırıl pırıl olmuş!",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 274,
+"tr": "Boya kokusu bile güzel geldi.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 275,
+"tr": "Yeni karolar çok yakışmış.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 276,
+"tr": "Yerler ne güzel olmuş böyle.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 277,
+"tr": "Oh, içerisi aydınlanmış.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 278,
+"tr": "Artık etiketleri görebiliyorum.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 279,
+"tr": "Dükkân kocaman olmuş!",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 280,
+"tr": "Halil Dede bu hâlini görse ağlardı.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 281,
+"tr": "Dolap gelmiş, buz gibi!",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 282,
+"tr": "Soğuk bir şeyler de var artık.",
+"yer": "diyalog.gd:29"
+},
+{
+"id": 283,
+"tr": "Keşke %s de olsa.",
+"yer": "diyalog.gd:36"
+},
+{
+"id": 284,
+"tr": "%s getirsen hemen alırım.",
+"yer": "diyalog.gd:36"
+},
+{
+"id": 285,
+"tr": "%s bulamadım, getirecek misin?",
+"yer": "diyalog.gd:36"
+},
+{
+"id": 286,
+"tr": "Bir de %s satsan tam olacak.",
+"yer": "diyalog.gd:36"
+},
+{
+"id": 287,
+"tr": "Teşekkürler, hayırlı işler!",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 288,
+"tr": "Sağ ol, bereketli olsun.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 289,
+"tr": "Eline sağlık!",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 290,
+"tr": "Yine gelirim.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 291,
+"tr": "Allah kazancını artırsın.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 292,
+"tr": "Hadi kolay gelsin.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 293,
+"tr": "Çok teşekkürler, görüşürüz.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 294,
+"tr": "Dedenin dükkânı emin ellerde.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 295,
+"tr": "Hızlıymışsın, bravo!",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 296,
+"tr": "Komşulara da söyleyeceğim.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 297,
+"tr": "Güle güle kullanalım, sağ ol.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 298,
+"tr": "İyi ki varsın mahallede.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 299,
+"tr": "Haydi bana eyvallah.",
+"yer": "diyalog.gd:37"
+},
+{
+"id": 300,
+"tr": "Çok bekledim, gidiyorum!",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 301,
+"tr": "Bu kuyruk bitmez…",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 302,
+"tr": "Olmaz böyle, kalsın!",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 303,
+"tr": "Ocakta yemek var, bekleyemem.",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 304,
+"tr": "Yarın daha erken gelirim artık.",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 305,
+"tr": "Neyse, başka zaman.",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 306,
+"tr": "Ayaklarım ağrıdı, vazgeçtim.",
+"yer": "diyalog.gd:38"
+},
+{
+"id": 307,
+"tr": "%s kalmamış!",
+"yer": "diyalog.gd:39"
+},
+{
+"id": 308,
+"tr": "%s bitmiş, tüh.",
+"yer": "diyalog.gd:39"
+},
+{
+"id": 309,
+"tr": "%s yok mu? Boş raf…",
+"yer": "diyalog.gd:39"
+},
+{
+"id": 310,
+"tr": "%s için gelmiştim hâlbuki.",
+"yer": "diyalog.gd:39"
+},
+{
+"id": 311,
+"tr": "Gene mi %s yok?",
+"yer": "diyalog.gd:39"
+},
+{
+"id": 312,
+"tr": "Bu eksik oldu, bir daha say istersen.",
+"yer": "diyalog.gd:40"
+},
+{
+"id": 313,
+"tr": "Para üstünde bir yanlışlık var.",
+"yer": "diyalog.gd:40"
+},
+{
+"id": 314,
+"tr": "Komşum, eksik verdin gibi.",
+"yer": "diyalog.gd:40"
+},
+{
+"id": 315,
+"tr": "Hesap tutmadı, bir bakar mısın?",
+"yer": "diyalog.gd:40"
+},
+{
+"id": 316,
+"tr": "Fazla verdin, al şunu geri.",
+"yer": "diyalog.gd:41"
+},
+{
+"id": 317,
+"tr": "Dur dur, bu fazla. Helal lokma yiyelim.",
+"yer": "diyalog.gd:41"
+},
+{
+"id": 318,
+"tr": "Yanlış saydın, fazlası burada.",
+"yer": "diyalog.gd:41"
+},
+{
+"id": 319,
+"tr": "Bunu deftere yazsan olur mu?",
+"yer": "diyalog.gd:42"
+},
+{
+"id": 320,
+"tr": "Cüzdanı evde unutmuşum, yazar mısın?",
+"yer": "diyalog.gd:42"
+},
+{
+"id": 321,
+"tr": "Ay başında öderim, deftere yaz.",
+"yer": "diyalog.gd:42"
+},
+{
+"id": 322,
+"tr": "Deden hep yazardı, sen de yazar mısın?",
+"yer": "diyalog.gd:42"
+},
+{
+"id": 323,
+"tr": "Maaş yatınca getiririm, olur mu?",
+"yer": "diyalog.gd:42"
+},
+{
+"id": 324,
+"tr": "Allah razı olsun, unutmam.",
+"yer": "diyalog.gd:43"
+},
+{
+"id": 325,
+"tr": "Sağ ol, ay başı gelmeden getiririm.",
+"yer": "diyalog.gd:43"
+},
+{
+"id": 326,
+"tr": "Deden gibisin, eksik olma.",
+"yer": "diyalog.gd:43"
+},
+{
+"id": 327,
+"tr": "Peki, ceplere bir bakayım… buldum.",
+"yer": "diyalog.gd:44"
+},
+{
+"id": 328,
+"tr": "Tamam canım, nakit vereyim.",
+"yer": "diyalog.gd:44"
+},
+{
+"id": 329,
+"tr": "Eh, ne yapalım, peşin olsun.",
+"yer": "diyalog.gd:44"
+},
+{
+"id": 330,
+"tr": "Bir de poşet alayım.",
+"yer": "diyalog.gd:45"
+},
+{
+"id": 331,
+"tr": "Poşet de ver zahmet olmazsa.",
+"yer": "diyalog.gd:45"
+},
+{
+"id": 332,
+"tr": "Bunlar elde gitmez, poşet lazım.",
+"yer": "diyalog.gd:45"
+},
+{
+"id": 333,
+"tr": "Torba unutmuşum, poşet alayım.",
+"yer": "diyalog.gd:45"
+},
+{
+"id": 334,
+"tr": "Kart geçmiyor mu? Neyse, nakit vereyim.",
+"yer": "diyalog.gd:46"
+},
+{
+"id": 335,
+"tr": "POS yok mu burada? Bozuk çıkarayım.",
+"yer": "diyalog.gd:46"
+},
+{
+"id": 336,
+"tr": "Kartla olmuyor demek, peki.",
+"yer": "diyalog.gd:46"
+},
+{
+"id": 337,
+"tr": "Poşet istemiştim ama… neyse, birini alıyorum.",
+"yer": "diyalog.gd:47"
+},
+{
+"id": 338,
+"tr": "Poşeti unuttun, kendim aldım.",
+"yer": "diyalog.gd:47"
+},
+{
+"id": 339,
+"tr": "Poşet istememiştim ki!",
+"yer": "diyalog.gd:48"
+},
+{
+"id": 340,
+"tr": "Poşeti geri al, çantam var.",
+"yer": "diyalog.gd:48"
+},
+{
+"id": 341,
+"tr": "Market çok yakışmış size.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 342,
+"tr": "Halil Market'e bayıldım.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 343,
+"tr": "Her şeyi tek yerde buldum, sağ ol.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 344,
+"tr": "%s pahalanmış biraz.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 345,
+"tr": "%s pazarda daha ucuzdu ama neyse.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 346,
+"tr": "Bu %s fiyatı ne böyle?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 347,
+"tr": "%s geçen hafta daha ucuzdu sanki.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 348,
+"tr": "Osman Abi eski bakkalı güzel çeviriyor, uğradım.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 349,
+"tr": "Muhtar yine kaldırım derdinde.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 350,
+"tr": "Eczacı kızın nişanı varmış.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 351,
+"tr": "Köşedeki kedi markete taşınmış galiba!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 352,
+"tr": "Mahallede herkes Halil Market'i konuşuyor.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 353,
+"tr": "Yan sokağa bir fırın açılıyormuş.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 354,
+"tr": "Sabah sabah market pırıl pırıl.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 355,
+"tr": "İyi akşamlar, kasalar hâlâ kalabalık.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 356,
+"tr": "Market büyüdü ama ben aynı şeyi alırım.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 357,
+"tr": "Koridorlar değişti ama yerimi buldum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 358,
+"tr": "Market oldunuz ama defter duruyor, değil mi?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 359,
+"tr": "Büyüdünüz ama değişmediniz, eksik olma.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 360,
+"tr": "Bu kadar kasa! Benim zamanımda bir tezgâh vardı.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 361,
+"tr": "Müşteriye önce selam, sonra hesap. Burada da öyle.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 362,
+"tr": "Raflar dolu, yüzüm güldü evlat.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 363,
+"tr": "Osman eski dükkâna iyi bakıyor, merak etme.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 364,
+"tr": "Halil Market… adımı yaşattın evlat.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 365,
+"tr": "Çırakların hızlı, ama sen başlarında ol.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 366,
+"tr": "İşten çıktım, haftalık alışverişi burada yapıyorum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 367,
+"tr": "Market ne güzel olmuş!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 368,
+"tr": "Sepeti doldurdum, kasaya geliyorum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 369,
+"tr": "Bu kadar rafı kim dizdi, helal olsun.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 370,
+"tr": "Market büyüdü, duvar boyası lazımsa numaram sende.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 371,
+"tr": "Kırtasiye reyonu çok işime yaradı.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 372,
+"tr": "Etiketler hâlâ çok düzenli, bravo.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 373,
+"tr": "Veli toplantısı vardı, yoruldum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 374,
+"tr": "Otoparkı da yapsanız tam olur.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 375,
+"tr": "Kahve reyonu efsane olmuş.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 376,
+"tr": "Kartla oluyor, değil mi?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 377,
+"tr": "Proje teslimi gece, atıştırmalık şart.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 378,
+"tr": "Kasa çok olunca hızlı oluyor, sağ olun.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 379,
+"tr": "Ofise atıştırmalık alıyorum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 380,
+"tr": "Bir protein reyonu da açsanız…",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 381,
+"tr": "Akşama hazırlık yapıyorum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 382,
+"tr": "Deden görse gururlanırdı, koca market!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 383,
+"tr": "Arabayı ben iteyim, dizlerim tutmuyor ama.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 384,
+"tr": "Mahallenin en büyük marketi oldu burası.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 385,
+"tr": "Muhtarlığa bir kutu çay lazım.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 386,
+"tr": "Mahalle sakin, bir sizin ışıklar yanıyor.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 387,
+"tr": "Bu kadar camı ben nasıl kollayayım?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 388,
+"tr": "Noodle reyonu kurtardı bizi abi.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 389,
+"tr": "Amca market arabasını ben iteyim mi?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 390,
+"tr": "Amca kedin markete de geldi mi?",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 391,
+"tr": "Annem arabayla bekliyor, çabuk olalım.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 392,
+"tr": "Benim en sevdiğim market burası.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 393,
+"tr": "Bu kocaman markette kayboldum yavrum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 394,
+"tr": "Deden benim kırk yıllık dostumdu, gurur duyardı.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 395,
+"tr": "Allah bereket versin, ne büyük yer.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 396,
+"tr": "Ooo, market açılmış, maşallah.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 397,
+"tr": "Gençken ben de esnaftım, bu kadarını görmedim.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 398,
+"tr": "Komşu, eski dükkân emin ellerde, merak etme.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 399,
+"tr": "Esnaf esnaftan alır, kural bu.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 400,
+"tr": "Bakkalda bugün ekmek erken bitti, buraya geldim.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 401,
+"tr": "Hayırlı işler patron!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 402,
+"tr": "Dededen kalan tezgâhı her sabah siliyorum.",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 403,
+"tr": "Very big market! Çok büyük!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 404,
+"tr": "Teşekkür ederim!",
+"yer": "diyalog.gd:52"
+},
+{
+"id": 405,
+"tr": "Too long… çok uzun! Bye!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 406,
+"tr": "Sorry, my tour bus is leaving!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 407,
+"tr": "My guide is waiting, rehber bekliyor!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 408,
+"tr": "Kuyruk very long… bye bye.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 409,
+"tr": "Museum closes soon, gitmeliyim!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 410,
+"tr": "Thank you! Teşekkürler!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 411,
+"tr": "Çok güzel! Very kind!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 412,
+"tr": "Teşekkür ederim, bye bye!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 413,
+"tr": "Best shop in the neighbourhood!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 414,
+"tr": "Five stars! Beş yıldız!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 415,
+"tr": "I will tell my friends, arkadaşlarım!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 416,
+"tr": "Lovely! Hoşça kal!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 417,
+"tr": "%s… no? Yok?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 418,
+"tr": "No %s? Oh, sad.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 419,
+"tr": "I wanted %s… yok mu?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 420,
+"tr": "%s finished? Bitti mi?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 421,
+"tr": "I cannot find it… bulamadım. Bye!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 422,
+"tr": "Where is it? Hmm, okay, bye.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 423,
+"tr": "Sorry… change is not correct? Eksik?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 424,
+"tr": "Hmm, para üstü… some missing?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 425,
+"tr": "I think this is less, eksik.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 426,
+"tr": "Too much! Fazla, take back.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 427,
+"tr": "No no, this is too much. Fazla!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 428,
+"tr": "You gave me extra, here, geri al.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 429,
+"tr": "Bag, please? Poşet!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 430,
+"tr": "One poşet, please.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 431,
+"tr": "Plastic bag? Poşet lütfen.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 432,
+"tr": "No card? Okay, cash. Nakit!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 433,
+"tr": "Card not working? No problem, lira var.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 434,
+"tr": "Ah, only cash. Tamam!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 435,
+"tr": "I asked a bag… poşet? Never mind.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 436,
+"tr": "You forgot poşet, I take one, okay?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 437,
+"tr": "No bag, thank you! I have backpack.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 438,
+"tr": "Poşet yok, çanta var. Thank you!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 439,
+"tr": "Electricity gone? Elektrik yok? Wow.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 440,
+"tr": "Dark shop! Very adventure!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 441,
+"tr": "In my country also sometimes… no light.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 442,
+"tr": "No electricity… cash then, okay.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 443,
+"tr": "Everywhere dark, here light! Smart!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 444,
+"tr": "Generator! Very clever, akıllı!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 445,
+"tr": "%s expensive? Pahalı!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 446,
+"tr": "Hmm, %s… cheaper at my hotel.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 447,
+"tr": "%s price… tourist price?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 448,
+"tr": "Do you have %s? No? Keşke!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 449,
+"tr": "I look for %s… maybe tomorrow?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 450,
+"tr": "%s… yok? Next time, please!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 451,
+"tr": "Çok bekledim, annem kızacak!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 452,
+"tr": "Servis kaçacak, gidiyorum!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 453,
+"tr": "Sıkıldım ama, gidiyorum.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 454,
+"tr": "Annem 'çabuk gel' demişti, kalsın!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 455,
+"tr": "Maç başlıyor, arkadaşlar bekliyor!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 456,
+"tr": "Teşekkürler amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 457,
+"tr": "Sağ ol amca, hoşça kal!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 458,
+"tr": "Yaşasın! Teşekkür ederim!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 459,
+"tr": "Yarın yine gelirim amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 460,
+"tr": "Annem de selam söyledi!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 461,
+"tr": "Çok sağ ol, bay bay!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 462,
+"tr": "Aradığımı bulamadım, annem kızacak…",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 463,
+"tr": "Yokmuş, başka yere bakarım.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 464,
+"tr": "Amca para üstü eksik galiba.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 465,
+"tr": "Amca annem sayar, bu eksik!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 466,
+"tr": "Bir daha sayar mısın amca?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 467,
+"tr": "Amca fazla verdin, al bunu.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 468,
+"tr": "Bu fazla, annem 'geri ver' der.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 469,
+"tr": "Amca yanlış saydın, fazlası burada.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 470,
+"tr": "Amca poşet verir misin?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 471,
+"tr": "Elime sığmıyor, poşet lazım.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 472,
+"tr": "Bir poşet alabilir miyim?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 473,
+"tr": "Amca poşet istemiştim ama…",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 474,
+"tr": "Poşeti unuttun amca, ben aldım.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 475,
+"tr": "Poşet istemedim ki amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 476,
+"tr": "Çantama koyacağım, poşet lazım değil.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 477,
+"tr": "Amca elektrikler gitti, korkunç!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 478,
+"tr": "Karanlıkta alışveriş, çok heyecanlı!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 479,
+"tr": "Bizim evde de gitti, televizyon kapandı.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 480,
+"tr": "Amca dondurmalar erimesin!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 481,
+"tr": "Her yer karanlık, burası aydınlık, süper!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 482,
+"tr": "Amca bu ses ne? Jeneratör mü?",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 483,
+"tr": "Köşedeki kedi doğurmuş, beş yavru!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 484,
+"tr": "Okulun önüne kasis yapacaklarmış.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 485,
+"tr": "Yarın okulda gezi var!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 486,
+"tr": "Bizim sınıfa yeni öğrenci geldi.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 487,
+"tr": "Parka yeni salıncak yapmışlar.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 488,
+"tr": "Amca %s çok pahalı olmuş!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 489,
+"tr": "%s harçlığıma yetmiyor ama…",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 490,
+"tr": "%s geçen sefer daha ucuzdu amca.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 491,
+"tr": "Günaydın amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 492,
+"tr": "Okula gitmeden uğradım.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 493,
+"tr": "Günaydın, servis gelmeden alayım.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 494,
+"tr": "İyi akşamlar amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 495,
+"tr": "Annem akşam için yolladı.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 496,
+"tr": "Hava kararmadan eve dönmeliyim.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 497,
+"tr": "Hep aynısını alırım, biliyorsun amca.",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 498,
+"tr": "Okul çıkışı her gün buradayım!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 499,
+"tr": "Her zamankinden amca!",
+"yer": "diyalog.gd:85"
+},
+{
+"id": 500,
+"tr": "Aradığımı bulamadım…",
+"yer": "diyalog.gd:120"
+},
+{
+"id": 501,
+"tr": "Bulamadım, başka zaman.",
+"yer": "diyalog.gd:120"
+},
+{
+"id": 502,
+"tr": "Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık, hayırlı olsun… size.",
+"yer": "diyalog.gd:214"
+},
+{
+"id": 503,
+"tr": "Bu tozlu raflarla mı rekabet edeceksiniz? Neyse, kolay gelsin.",
+"yer": "diyalog.gd:214"
+},
+{
+"id": 504,
+"tr": "Müşteriniz artmış… şanstır, geçer.",
+"yer": "diyalog.gd:215"
+},
+{
+"id": 505,
+"tr": "Genel müdürlük sizi soruyor, rahatsız oldular.",
+"yer": "diyalog.gd:215"
+},
+{
+"id": 506,
+"tr": "Bu veresiye işi ne kadar sürer acaba?",
+"yer": "diyalog.gd:215"
+},
+{
+"id": 507,
+"tr": "Fiyatlarınız fena değil, kimden alıyorsunuz?",
+"yer": "diyalog.gd:215"
+},
+{
+"id": 508,
+"tr": "Bizim kasada kuyruk yok, sizde de yokmuş. İlginç.",
+"yer": "diyalog.gd:215"
+},
+{
+"id": 509,
+"tr": "Bizde kasiyer üç saniyede okutuyor, sizde?",
+"yer": "diyalog.gd:216"
+},
+{
+"id": 510,
+"tr": "Hâlâ veresiye mi? Yıl 2026, kardeşim.",
+"yer": "diyalog.gd:216"
+},
+{
+"id": 511,
+"tr": "Bizim kampanyayı gördünüz mü? Yarı fiyatına!",
+"yer": "diyalog.gd:216"
+},
+{
+"id": 512,
+"tr": "Bu dükkân müze olur, müze.",
+"yer": "diyalog.gd:216"
+},
+{
+"id": 513,
+"tr": "Mahalleli artık bize alıştı, üzülmeyin.",
+"yer": "diyalog.gd:216"
+},
+{
+"id": 514,
+"tr": "Çekişmeli gidiyor, değil mi?",
+"yer": "diyalog.gd:217"
+},
+{
+"id": 515,
+"tr": "Bir gün bize satarsınız bu dükkânı, görürsünüz.",
+"yer": "diyalog.gd:217"
+},
+{
+"id": 516,
+"tr": "Rekabet iyidir… bizim için.",
+"yer": "diyalog.gd:217"
+},
+{
+"id": 517,
+"tr": "Şu ekmekten bir tane alayım, bizimki bitti.",
+"yer": "diyalog.gd:217"
+},
+{
+"id": 518,
+"tr": "Tezgâh hâlâ sağlam, bilerek yaptırmıştım.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 519,
+"tr": "Müşteriye önce selam, sonra hesap.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 520,
+"tr": "Bak şu rafa, benim zamanımda burası boştu.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 521,
+"tr": "Çayın demi iyi olmuş evlat.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 522,
+"tr": "Karşıdaki zincir mi? Bizim gibi gönül satamazlar.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 523,
+"tr": "Defter tutmak güven işidir, unutma.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 524,
+"tr": "Fatma'nın annesi de buradan alırdı ekmeği.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 525,
+"tr": "Hesabı doğru tut, gerisi gelir.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 526,
+"tr": "Yorulmadın ya? Ben otuz yıl ayakta durdum burada.",
+"yer": "diyalog.gd:218"
+},
+{
+"id": 527,
+"tr": "Halil Abi! Ne zamandır görmedim seni!",
+"yer": "diyalog.gd:219"
+},
+{
+"id": 528,
+"tr": "Ooo Halil Usta, dükkâna döndün mü yoksa?",
+"yer": "diyalog.gd:219"
+},
+{
+"id": 529,
+"tr": "Halil Abi, torunun maşallah, aslan gibi çalışıyor.",
+"yer": "diyalog.gd:219"
+},
+{
+"id": 530,
+"tr": "Bugün seni izledim evlat. Artık sen de bir usta bakkalsın.",
+"yer": "diyalog.gd:220"
+},
+{
+"id": 531,
+"tr": "Elin hızlı, hesabın doğru. Gururlandım.",
+"yer": "diyalog.gd:220"
+},
+{
+"id": 532,
+"tr": "Bugün biraz telaşlıydın, olsun. Yine gelirim, bakarız.",
+"yer": "diyalog.gd:221"
+},
+{
+"id": 533,
+"tr": "Acele işe şeytan karışır. Bir dahakine daha dikkatli ol.",
+"yer": "diyalog.gd:221"
+},
+{
+"id": 534,
+"tr": "Karşıdaki zincirin ekmeği bayatmış, duydun mu?",
+"yer": "diyalog.gd:222"
+},
+{
+"id": 535,
+"tr": "Zincirde kasiyer kimseyi tanımıyor, sen öyle değilsin.",
+"yer": "diyalog.gd:222"
+},
+{
+"id": 536,
+"tr": "Komşular hep seni konuşuyor, iyi şeyler.",
+"yer": "diyalog.gd:222"
+},
+{
+"id": 537,
+"tr": "Zincirin müdürü sinirli sinirli dolaşıyor.",
+"yer": "diyalog.gd:222"
+},
+{
+"id": 538,
+"tr": "Zincirin indirimleri çok cazip, ne yalan söyleyeyim.",
+"yer": "diyalog.gd:223"
+},
+{
+"id": 539,
+"tr": "Herkes karşıya gidiyor, sen de bir şeyler yap.",
+"yer": "diyalog.gd:223"
+},
+{
+"id": 540,
+"tr": "Zincir bütün mahalleye broşür attı.",
+"yer": "diyalog.gd:223"
+},
+{
+"id": 541,
+"tr": "Senin fiyatlar biraz yüksek geldi bana.",
+"yer": "diyalog.gd:223"
+},
+{
+"id": 542,
+"tr": "Hasan Usta'nın oğlu askerden döndü.",
+"yer": "diyalog.gd:224"
+},
+{
+"id": 543,
+"tr": "Bekçi Hamdi emekli oluyormuş diyorlar.",
+"yer": "diyalog.gd:224"
+},
+{
+"id": 544,
+"tr": "Fatma Teyze'nin torunu evlenecekmiş, düğünü büyük olacak.",
+"yer": "diyalog.gd:224"
+},
+{
+"id": 545,
+"tr": "Yarın akşam derbi var, çekirdeği bol tut!",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 546,
+"tr": "Yarın maç var, mahalle sende toplanır.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 547,
+"tr": "Zabıta yarın denetime çıkacakmış.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 548,
+"tr": "Belediye yarın dükkânları gezecek diyorlar.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 549,
+"tr": "Bayram yaklaştı, şekerler hazır mı?",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 550,
+"tr": "Yarın bayram, çocuklar harçlıkla gelir.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 551,
+"tr": "Yarın elektrik kesilecekmiş, duydun mu?",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 552,
+"tr": "Hava kar kokuyor, yarın yollar kapanabilir.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 553,
+"tr": "Toptancıda zam söylentisi var.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 554,
+"tr": "Düğün hazırlıkları başladı, büyük sipariş gelecek.",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 555,
+"tr": "Halil Dede yarın uğrayacakmış!",
+"yer": "diyalog.gd:225"
+},
+{
+"id": 556,
+"tr": "Yine mi elektrik yok! Belediye ne iş yapar?",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 557,
+"tr": "Bu kesintiler bitmeyecek mi, kaçıncı oldu bu ay?",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 558,
+"tr": "Muhtara söyledim, o da belediyeye yazmış. Sonuç yok.",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 559,
+"tr": "Evde de yok, burada da yok. Pes yani.",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 560,
+"tr": "Dolaptaki şeyler bozulmasın da…",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 561,
+"tr": "Kartım geçmez şimdi, nakit vereyim bari.",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 562,
+"tr": "Belediye başkanı bir gün buradan geçse anlar!",
+"yer": "diyalog.gd:235"
+},
+{
+"id": 563,
+"tr": "Mahallede ışık yok, sende var. Helal olsun!",
+"yer": "diyalog.gd:236"
+},
+{
+"id": 564,
+"tr": "Jeneratör almışsın, akıllıca.",
+"yer": "diyalog.gd:236"
+},
+{
+"id": 565,
+"tr": "Her yer karanlık, bir tek senin dükkân aydınlık.",
+"yer": "diyalog.gd:236"
+},
+{
+"id": 566,
+"tr": "Bayramınız mübarek olsun!",
+"yer": "diyalog.gd:237"
+},
+{
+"id": 567,
+"tr": "İyi bayramlar amca!",
+"yer": "diyalog.gd:237"
+},
+{
+"id": 568,
+"tr": "Harçlığımı aldım, şeker alacağım!",
+"yer": "diyalog.gd:237"
+},
+{
+"id": 569,
+"tr": "%s karşıda daha ucuz ama neyse.",
+"yer": "diyalog.gd:238"
+},
+{
+"id": 570,
+"tr": "Raflar dolu, dükkân temiz. Tebrikler, böyle devam.",
+"yer": "diyalog.gd:239"
+},
+{
+"id": 571,
+"tr": "Boş raflar var, etiketsiz gözler var. Ceza yazmak zorundayım.",
+"yer": "diyalog.gd:240"
+},
+{
+"id": 572,
+"tr": "Bu fiyatlar fahiş! Tutanak tutuyorum, cezası kesilecek.",
+"yer": "diyalog.gd:241"
+},
+{
+"id": 573,
+"tr": "Belediye zabıtası. Raflara ve etiket fiyatlarına bakacağım.",
+"yer": "diyalog.gd:242"
+},
+{
+"id": 1502,
+"tr": "AÇIK",
+"yer": "dukkan.gd:493"
+},
+{
+"id": 1503,
+"tr": "KAPALI",
+"yer": "dukkan.gd:493"
+},
+{
+"id": 1504,
+"tr": "İNDİRİM",
+"yer": "dukkan.gd:749"
+},
+{
+"id": 1505,
+"tr": "GİRİŞ",
+"yer": "dukkan.gd:775"
+},
+{
+"id": 1506,
+"tr": "HER ŞEY",
+"yer": "dukkan.gd:788"
+},
+{
+"id": 1507,
+"tr": "UCUZ!",
+"yer": "dukkan.gd:789"
+},
+{
+"id": 1508,
+"tr": "UCUZ ZİNCİR",
+"yer": "dukkan.gd:797"
+},
+{
+"id": 1509,
+"tr": "UCUZ",
+"yer": "dukkan.gd:837"
+},
+{
+"id": 1510,
+"tr": "ZİNCİR",
+"yer": "dukkan.gd:838"
+},
+{
+"id": 1511,
+"tr": "8-22 AÇIK",
+"yer": "dukkan.gd:839"
+},
+{
+"id": 1480,
+"tr": "DEPO",
+"yer": "dukkan.gd:902"
+},
+{
+"id": 574,
+"tr": "KASA 2",
+"yer": "dukkan.gd:951"
+},
+{
+"id": 575,
+"tr": "KASA %d",
+"yer": "dukkan.gd:955"
+},
+{
+"id": 1481,
+"tr": "BAKKAL",
+"yer": "dukkan.gd:980"
+},
+{
+"id": 576,
+"tr": "Gıda",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 577,
+"tr": "Kahvaltılık",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 578,
+"tr": "Kişisel bakım",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 579,
+"tr": "Atıştırmalık",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 580,
+"tr": "Kahve · Konserve",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 581,
+"tr": "Soslar · Kağıt",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 582,
+"tr": "Kırtasiye",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 583,
+"tr": "Tıraş · Bakım",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 584,
+"tr": "Evcil hayvan",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 585,
+"tr": "Süt · İçecek",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 586,
+"tr": "Şarküteri",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 587,
+"tr": "Fırın",
+"yer": "dukkan.gd:1561"
+},
+{
+"id": 588,
+"tr": "Otuz gün kaldı evlat, sonra emekliyim. Son nöbetlerim senin ışığınla geçecek.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 589,
+"tr": "Yirmi beş nöbet daha. Hanım şimdiden bahçe planı yapıyor.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 590,
+"tr": "Dün gece zincirin önünde iki kamyon bekledi sabaha kadar. Hayırdır inşallah.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 591,
+"tr": "On beş gün kaldı. Senin dedenle bu köşede kaç kış geçirdik, bilemezsin.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 592,
+"tr": "Dokuz nöbet kaldı. Yerime gelecek çocuk iyi, sana emanet.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 593,
+"tr": "Üç gece kaldı. Düdüğümü sana bırakacağım, hatıra olsun.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 594,
+"tr": "Bu gece son nöbetim evlat. Işığını hiç söndürme bu mahallenin.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 595,
+"tr": "Torunum Elif nişanlandı, düğün bu ayın sonunda! Her şeyi senden alacağım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 596,
+"tr": "Düğün davetiyelerini bastırdık. Seninkini de getireceğim.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 597,
+"tr": "Gelinlik provasına gittik, ağladım yavrum, ağladım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 598,
+"tr": "Düğün yemeğini mahalle kadınları yapacak, malzemeyi senden alacağız.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 599,
+"tr": "Üç gün kaldı! Listeyi hazırlıyorum, sakın raflar boş kalmasın.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 600,
+"tr": "Elif'in düğünü çok güzel geçti, herkes senin şekerlemelerini sordu.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 601,
+"tr": "Bu ay muhtarlık seçimi var. Yeniden adayım, mahalle bilir beni.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 602,
+"tr": "Kaldırım işi tamam, belediye söz verdi. Seçimden önce yapacaklar.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 603,
+"tr": "Karşı aday da iyi çocuk ama tecrübe başka. Sen ne dersin?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 604,
+"tr": "Seçime üç gün var. Yorgunum ama mahalle için değer.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 605,
+"tr": "Seçim bitti! Mahalle yine bana güvendi. Bir çay ısmarlarım sana.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 606,
+"tr": "Abi finaller başladı, haftaya kadar cips ve çaydan başka bir şey yemem.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 607,
+"tr": "İlk sınav fena geçmedi abi. Burs da yattı, bugün bütün borcumu kapatıyorum.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 608,
+"tr": "Ev arkadaşım taşındı, kira tek başıma kaldı. Ay sonu zor.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 609,
+"tr": "Abi staj buldum! Karşıdaki zincirin merkezinde değil merak etme.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 610,
+"tr": "Finaller bitti, hepsini geçtim! Bu dükkânın çayı sayesinde.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 611,
+"tr": "Bitirme projem bu ay teslim. Uyku yok, kahve çok.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 612,
+"tr": "Projede dükkânları anlatıyorum: mahalle bakkalı ve zincir market. Seni yazabilir miyim?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 613,
+"tr": "Hocam projeme bayıldı, en çok senin dükkânın fotoğrafını beğendi.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 614,
+"tr": "Teslim ettim! Yarın mezuniyet töreni, gel istersen.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 615,
+"tr": "Mezun oldum! İlk maaşımla senden alışveriş yapacağım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 616,
+"tr": "Adliyede büyük bir dava başladı, bu ay hep geç çıkacağım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 617,
+"tr": "Duruşma ertelendi, bir hafta daha koşturma.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 618,
+"tr": "Dava bitti, kazandık! İlk defa erken çıktım, inanabiliyor musun?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 619,
+"tr": "İzne çıkıyorum, önce buraya uğrayayım dedim.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 620,
+"tr": "Hanım hamile, bu ay doğum var. Taksiyi gece de çalıştırıyorum.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 621,
+"tr": "Bebek odasını boyadık, pembe! Kız olacak.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 622,
+"tr": "Doktor her an olabilir dedi, telefonum hep açık.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 623,
+"tr": "Kızımın adını Halime koyduk, ninesinin adı. Lokumlar benden!",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 624,
+"tr": "Halime ilk defa güldü bana. Taksiye fotoğrafını astım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 625,
+"tr": "Kahvede seni konuşuyoruz: 'Halil'in torunu zincire kafa tutuyor' diye.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 626,
+"tr": "Cüzdanımı bir yerde düşürdüm, emekli kartım içindeydi. Gören olursa…",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 627,
+"tr": "Doktor şekeri bırak dedi. Bisküvi yerine artık meyve alacağım. Belki.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 628,
+"tr": "Kahvedeki tavla turnuvasını kazandım! Ödülüm sana gelsin, bir çay ısmarla kendine.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 629,
+"tr": "Zincir kasap reyonu açmış, bizim dükkân da boşaldı komşu.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 630,
+"tr": "Esnaf olarak birlik olmalıyız. Ben müşteriye seni, sen beni söyle.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 631,
+"tr": "Müşterilerim geri geliyor! Zincirin eti iyi değilmiş, herkes anladı.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 632,
+"tr": "Kerem Bey bana da uğradı, adam yorgun. Merkez sıkıştırıyormuş.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 633,
+"tr": "Merhaba! Ben Hans. Türkçe öğreniyorum. Çay… lütfen?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 634,
+"tr": "Günaydın! Bugün… güzel… hava! Doğru mu?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 635,
+"tr": "Ben Almanya'dan geldim. Bu mahalle çok… sıcak. Kalbim sıcak.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 636,
+"tr": "Arkadaşlarım sordu: 'Nerede alışveriş?' Ben dedim: Halil'in dükkânı!",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 637,
+"tr": "Yarın ülkeme dönüyorum. Teşekkür ederim, bu dükkân benim mahallem oldu.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 638,
+"tr": "Halil gençken çok yakışıklıydı, bilir misin? Bu tezgâhta tanıştık biz, yarım kilo şekerle.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 639,
+"tr": "Deden bana her bayram akide şekeri ayırırdı. Sen de ayırır mısın?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 640,
+"tr": "Bayramlık şekerimi aldım, deden gibi yaptın, sağ ol yavrum.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 641,
+"tr": "Halil'le askerde tanıştık. Bu dükkânı açarken ben de taşıdım tuğlaları.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 642,
+"tr": "Deden bugünlerde iyi değil diyorlar, dizleri tutmuyor. Ama yirminci gün gelecekmiş, biliyorum.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 643,
+"tr": "Halil seninle çok gururlanıyor. Bana hep seni anlatıyor.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 644,
+"tr": "Şantiyede iş azaldı komşu. Zincirin inşaatında çalıştım, o da bitti.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 645,
+"tr": "İki haftadır evdeyim, eşim terzilik yapıyor sağ olsun.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 646,
+"tr": "Yeni bir inşaatta iş buldum! Ustabaşıyım hem de.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 647,
+"tr": "Mahalle halı saha turnuvası başlıyor, takımımız 'Bakkal Spor'! Adını sen koydun sayılır.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 648,
+"tr": "Çeyrek finale kaldık! Bütün takıma su sende.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 649,
+"tr": "Finaldeyiz! Gel de izle, dükkânı bir saatliğine çırağa bırak.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 650,
+"tr": "Şampiyon olduk! Kupayı vitrinine koyabilir miyiz?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 651,
+"tr": "Sınıfa 'mahallemizin esnafı' ödevi verdim. Çocuklar seni anlatacak.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 652,
+"tr": "Öğrencilerim dükkânının resmini yapmış, bak bu en güzeli.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 653,
+"tr": "Okul gezisinde çocukları buraya getirebilir miyim? Bakkal nedir görsünler.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 654,
+"tr": "Yeni işe başladım, mahallenin ilk eczanesinde kalfayım!",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 655,
+"tr": "Eczane çok yoğun, akşam ilk iş buraya uğruyorum.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 656,
+"tr": "Patron kalıcı oldum dedi! Kutlama için tatlı almaya geldim.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 657,
+"tr": "Amca, karşıdaki büyük market kocaman ama orada kimse bana 'aslanım' demiyor.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 658,
+"tr": "Takımda kaptan oldum! Annem 'bakkal amcaya söyle' dedi.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 659,
+"tr": "Karnem geldi, hepsi pekiyi! Bir çikolata hak ettim, değil mi?",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 660,
+"tr": "Kumbaramda para biriktiriyorum, bisiklet alacağım!",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 661,
+"tr": "Kumbaram yarıya geldi! Ama çikolata yemeyi de bırakamadım.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 662,
+"tr": "Bisikletimi aldım! Sana göstermeye geldim, kapının önünde.",
+"yer": "hikaye.gd:5"
+},
+{
+"id": 663,
+"tr": "Kerem, Ucuz Zincir'in müdürü. Komşuyuz artık. Size bol şans… ihtiyacınız olacak.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 664,
+"tr": "İndirim haftamızı gördünüz mü? Merkez 'mahalle bakkalını bitirin' dedi. Kişisel değil.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 665,
+"tr": "Zabıtayı biz çağırmadık, yemin ederim. Ama size gelmesi bizim işimize geldi, saklamayayım.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 666,
+"tr": "Genel müdür bu şubenin rakamlarını beğenmiyor. Sizin yüzünüzden… bravo.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 667,
+"tr": "Sizinle o akşam konuşmak iyi geldi. Merkeze bir rapor yazdım, göreceğiz.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 668,
+"tr": "Merkez bu şubeyi kapatmayı konuşuyor. Bunu size söylememem lazımdı.",
+"yer": "hikaye.gd:119"
+},
+{
+"id": 669,
+"tr": "Dededen telefon",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 670,
+"tr": "Telefonda Halil Dede'nin sesi titriyordu: \"İlk günün nasıldı evlat? Tezgâh seni sevdi mi?\"\n\nOna müşterileri, rafları, çayı anlattın. Uzun uzun güldü. \"Otuz gün sonra gelip bakacağım, ona göre\" dedi.",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 671,
+"tr": "Karşıda ışıklar",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 672,
+"tr": "Kepengi indirirken karşı köşe gündüz gibi aydınlıktı. Ucuz Zincir'in kocaman tabelası mahalleyi maviye boyamıştı.\n\nBekçi Hamdi yanına geldi: \"Işık çok, ama sıcaklık yok orada. Sen merak etme.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 673,
+"tr": "Kapıdaki misafir",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 674,
+"tr": "Bekçi Hamdi kapının önündeki beyaz kediyi gösterdi: \"Üç gündür burada yatıyor. Deden ona mama koyardı, Pamuk derdi. Bu da Pamuk'un yavrusu olmalı.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 675,
+"tr": "Rafın dibinde",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 676,
+"tr": "Gün sonu temizliğinde rafın dibinde eski, deri bir cüzdan buldun. İçinde 600 TL ve Cemal Amca'nın emekli kartı var.",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 677,
+"tr": "Bir bölüm bitti",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 678,
+"tr": "On gün geçti. Raflar doldu, mahalle seni tanıdı. Ama karşıdaki zincir de boş durmuyor: merkezden yeni kampanyalar geliyormuş.\n\nHalil Dede telefonda sadece şunu dedi: \"Asıl sınav şimdi başlıyor evlat.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 679,
+"tr": "Hasan Usta",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 680,
+"tr": "Boyacı Hasan Usta kepenk inerken geldi, gözlerini kaçırarak: \"Komşu, şantiyede iş bitti. Deftere yazdırdığım borcu bir süre ödeyemeyeceğim. Utanıyorum ama söylemem lazımdı.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 681,
+"tr": "Seçim afişi",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 682,
+"tr": "Muhtar Rıza Bey elinde rulo bir afişle geldi: \"Seçime giriyorum, bu afişi camına asar mısın? Bütün mahalle önünden geçiyor.\"\n\nKarşı aday da senin müdavimlerinden biri.",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 683,
+"tr": "Kim şikâyet etti?",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 684,
+"tr": "Zabıta gittikten sonra Osman Abi fısıldadı: \"Şikâyet belediyeye karşıdan gitmiş diyorlar. Kendi gözümle görmedim ama…\"\n\nKarşıya baktın. Kerem Bey camın arkasında telefonla konuşuyordu.",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 685,
+"tr": "Müjdeli haber",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 686,
+"tr": "Taksici Kemal kapıdan koşarak girdi: \"Kızım oldu! Halime! Mahalleye lokum dağıtıyorum!\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 687,
+"tr": "Dedenin bakışı",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 688,
+"tr": "Halil Dede gün boyu taburesinde oturdu, kimseye bir şey demeden seni izledi. Giderken bastonunu tezgâha dayadı, elini omzuna koydu.\n\n\"Bu dükkân artık seni tanıyor evlat.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 689,
+"tr": "Kerem Bey",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 690,
+"tr": "Kepengi indirirken karşıdan Kerem Bey geldi. Kravatını gevşetmiş, yüzü solgundu.\n\n\"Merkez beni sıkıştırıyor. Rakamlar tutmuyor. Bir çay içebilir miyim? Kimseyle konuşamıyorum.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 691,
+"tr": "Karşıdan bir teklif",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 692,
+"tr": "Kerem Bey bu sefer elinde bir listeyle geldi: \"Depoda tarihi yaklaşan kolilerimiz var. Merkez imha edin diyor, yazık. Yarı fiyatına senin olsun mu?\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 693,
+"tr": "Son nöbet",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 694,
+"tr": "Bekçi Hamdi son nöbetinde kapına uğradı. Düdüğünü tezgâha bıraktı.\n\n\"Otuz yıl bu sokakları korudum. Senin dükkânın ışığı yanınca içim rahat ederdi. Yarın büyük gün, biliyorum. Hayırlısı olsun evlat.\"",
+"yer": "hikaye.gd:129"
+},
+{
+"id": 695,
+"tr": "Cüzdanımı sen bulmuşsun! Emekli kartım, torunumun fotoğrafı… Allah razı olsun evlat.",
+"yer": "hikaye.gd:162"
+},
+{
+"id": 696,
+"tr": "Cüzdanımı düşürdüm, içinde emekli kartım vardı. Kimse görmemiş… Neyse.",
+"yer": "hikaye.gd:164"
+},
+{
+"id": 697,
+"tr": "Yeni işe başladım komşu! O borcu silmeni unutmadım, bir gün ödeşeceğiz.",
+"yer": "hikaye.gd:166"
+},
+{
+"id": 698,
+"tr": "Seçimi kazandım! Afişim senin camındaydı, çok kişi oradan gördü. Sağ ol.",
+"yer": "hikaye.gd:168"
+},
+{
+"id": 699,
+"tr": "Mama kabı koy",
+"yer": "hikaye.gd:185"
+},
+{
+"id": 700,
+"tr": "Pamuk'un yavrusu artık dükkânın kedisi. Çocuklar bayılacak.",
+"yer": "hikaye.gd:185"
+},
+{
+"id": 701,
+"tr": "Bekçiye bırak",
+"yer": "hikaye.gd:189"
+},
+{
+"id": 702,
+"tr": "Bekçi Hamdi kediyi kulübesine götürdü.",
+"yer": "hikaye.gd:189"
+},
+{
+"id": 703,
+"tr": "Yarın Cemal Amca'ya ver",
+"yer": "hikaye.gd:191"
+},
+{
+"id": 704,
+"tr": "Cemal Amca'nın yüzündeki sevinci görmeye değecek.",
+"yer": "hikaye.gd:191"
+},
+{
+"id": 705,
+"tr": "Muhtarlığa teslim et",
+"yer": "hikaye.gd:194"
+},
+{
+"id": 706,
+"tr": "Muhtar Rıza Bey cüzdanı sahibine ulaştıracak.",
+"yer": "hikaye.gd:194"
+},
+{
+"id": 707,
+"tr": "Kimse görmedi…",
+"yer": "hikaye.gd:197"
+},
+{
+"id": 708,
+"tr": "600 TL kasaya girdi. Ama içinde bir şey burkuldu.",
+"yer": "hikaye.gd:197"
+},
+{
+"id": 709,
+"tr": "Borcunu sil",
+"yer": "hikaye.gd:202"
+},
+{
+"id": 710,
+"tr": "Hasan Usta'nın gözleri doldu. Bu iyiliği mahalle unutmaz.",
+"yer": "hikaye.gd:202"
+},
+{
+"id": 711,
+"tr": "Hasan",
+"yer": "hikaye.gd:205"
+},
+{
+"id": 712,
+"tr": "İş bulunca ödersin",
+"yer": "hikaye.gd:208"
+},
+{
+"id": 713,
+"tr": "Hasan Usta teşekkür etti: \"Söz, ilk maaşımda.\"",
+"yer": "hikaye.gd:208"
+},
+{
+"id": 714,
+"tr": "Afişi as",
+"yer": "hikaye.gd:212"
+},
+{
+"id": 715,
+"tr": "Rıza Bey'in afişi vitrinde. Taraftarları sana daha çok gelecek.",
+"yer": "hikaye.gd:212"
+},
+{
+"id": 716,
+"tr": "Dükkân herkesin, asmam",
+"yer": "hikaye.gd:216"
+},
+{
+"id": 717,
+"tr": "Rıza Bey biraz bozuldu ama anladı: \"Haklısın, deden de öyleydi.\"",
+"yer": "hikaye.gd:216"
+},
+{
+"id": 718,
+"tr": "Bebeğe hediye gönder (200 TL)",
+"yer": "hikaye.gd:220"
+},
+{
+"id": 719,
+"tr": "Kemal hediyeyi görünce sarıldı: \"Halime'nin ilk hediyesi senden!\"",
+"yer": "hikaye.gd:220"
+},
+{
+"id": 720,
+"tr": "Tebrik et",
+"yer": "hikaye.gd:224"
+},
+{
+"id": 721,
+"tr": "Kemal elini sıktı, bir avuç lokum bıraktı tezgâha.",
+"yer": "hikaye.gd:224"
+},
+{
+"id": 722,
+"tr": "Çay koy, dinle",
+"yer": "hikaye.gd:226"
+},
+{
+"id": 723,
+"tr": "Kerem Bey bir saat anlattı: merkez, hedefler, ailesi. Giderken \"Sen iyi adamsın\" dedi.",
+"yer": "hikaye.gd:226"
+},
+{
+"id": 724,
+"tr": "Kapanıyoruz, kusura bakma",
+"yer": "hikaye.gd:228"
+},
+{
+"id": 725,
+"tr": "Kerem Bey başını salladı ve karanlıkta karşıya yürüdü.",
+"yer": "hikaye.gd:228"
+},
+{
+"id": 726,
+"tr": "Al (1.000 TL)",
+"yer": "hikaye.gd:231"
+},
+{
+"id": 727,
+"tr": "Kolilerin depoya taşındı. Kerem Bey rahatladı: \"Borcum olsun.\"",
+"yer": "hikaye.gd:231"
+},
+{
+"id": 728,
+"tr": "Gerek yok",
+"yer": "hikaye.gd:238"
+},
+{
+"id": 729,
+"tr": "Kerem Bey anlayışla gülümsedi ve listeyi katladı.",
+"yer": "hikaye.gd:238"
+},
+{
+"id": 730,
+"tr": "Otuzuncu gün",
+"yer": "hikaye.gd:251"
+},
+{
+"id": 731,
+"tr": "Sabah karşı köşede kamyonlar bekliyordu. Mahalle sana bağlı kalmıştı; Ucuz Zincir'in kasaları bomboştu.",
+"yer": "hikaye.gd:251"
+},
+{
+"id": 732,
+"tr": "Sabah karşı köşede kamyonlar bekliyordu. Zincir hâlâ kalabalıktı ama merkez bu şubenin zararından bıkmıştı.",
+"yer": "hikaye.gd:251"
+},
+{
+"id": 733,
+"tr": "Kerem Bey'in teklifi",
+"yer": "hikaye.gd:252"
+},
+{
+"id": 734,
+"tr": "Kerem Bey akşamüstü takım elbisesiyle geldi, elinde bir dosya vardı.\n\n\"Merkez burayı kapatıyor. Raflar, kasalar, depo… hepsi satılık. Çalışanlar işsiz kalacak. Bu mahalleyi en iyi sen tanıyorsun. Zincir marketi devralır mısın?\"",
+"yer": "hikaye.gd:252"
+},
+{
+"id": 735,
+"tr": "Halil Dede",
+"yer": "hikaye.gd:253"
+},
+{
+"id": 736,
+"tr": "Akşam Halil Dede geldi. Dosyaya uzun uzun baktı, sonra cebinden köstekli saatini çıkardı.\n\n\"Elli yıl bu tezgâhın arkasında durdum. Şimdi karşıdaki o kocaman dükkânın adı Halil Market olacaksa, birikimim de senin. Bu saat de artık senin, zamanı geldi.\"",
+"yer": "hikaye.gd:253"
+},
+{
+"id": 737,
+"tr": "Yeni bir ekip arkadaşı",
+"yer": "hikaye.gd:256"
+},
+{
+"id": 738,
+"tr": "Kerem Bey bir an duraksadı: \"Bir şey daha… O akşam bana çay koyduğun için soruyorum: müdür yardımcın olabilir miyim? Bu sefer doğru tarafta olmak istiyorum.\"",
+"yer": "hikaye.gd:256"
+},
+{
+"id": 739,
+"tr": "Ucuz Zincir senin! Peşin %s, dedenin birikimi %s%s. Halil Market'in tadilatı başladı; açılışa kadar bakkal ve şubelerle devam.",
+"yer": "hikaye.gd:272"
+},
+{
+"id": 740,
+"tr": ", kalan %s on günde taksitle ödenecek",
+"yer": "hikaye.gd:272"
+},
+{
+"id": 741,
+"tr": "Halil Market",
+"yer": "hikaye.gd:294"
+},
+{
+"id": 742,
+"tr": "Sabah kepenkler bu sefer kocaman bir camın önünde kalktı. Tabelada büyük harflerle yazıyordu: HALİL MARKET.\n\nHalil Dede kurdeleyi kesti, mahalle alkışladı.",
+"yer": "hikaye.gd:294"
+},
+{
+"id": 743,
+"tr": "Yeni düzen",
+"yer": "hikaye.gd:294"
+},
+{
+"id": 744,
+"tr": "Raflar koridorlara dizildi, soğuk reyon bir duvar boyu uzadı. Reyonlar arasında soldaki \"Reyonlar\" düğmesiyle gezersin.\n\nKasa yine senin. Dedenin bakkalı da kapanmadı: Osman Abi bakıyor, her gün küçük bir gelir getiriyor.",
+"yer": "hikaye.gd:294"
+},
+{
+"id": 745,
+"tr": "Bizim Mahalle",
+"yer": "holding.gd:12"
+},
+{
+"id": 746,
+"tr": "Yeşilova",
+"yer": "holding.gd:12"
+},
+{
+"id": 747,
+"tr": "Eski Çarşı",
+"yer": "holding.gd:12"
+},
+{
+"id": 748,
+"tr": "Irmak Kenarı",
+"yer": "holding.gd:12"
+},
+{
+"id": 749,
+"tr": "Üniversite",
+"yer": "holding.gd:12"
+},
+{
+"id": 750,
+"tr": "Sanayi",
+"yer": "holding.gd:12"
+},
+{
+"id": 751,
+"tr": "Şehir Merkezi",
+"yer": "holding.gd:12"
+},
+{
+"id": 752,
+"tr": "düşük gelir",
+"yer": "holding.gd:21"
+},
+{
+"id": 753,
+"tr": "orta gelir",
+"yer": "holding.gd:21"
+},
+{
+"id": 754,
+"tr": "yüksek gelir",
+"yer": "holding.gd:21"
+},
+{
+"id": 755,
+"tr": "İçecek",
+"yer": "holding.gd:22"
+},
+{
+"id": 756,
+"tr": "Temizlik",
+"yer": "holding.gd:22"
+},
+{
+"id": 757,
+"tr": "Ucuz",
+"yer": "holding.gd:23"
+},
+{
+"id": 758,
+"tr": "Normal",
+"yer": "holding.gd:23"
+},
+{
+"id": 759,
+"tr": "Pahalı",
+"yer": "holding.gd:23"
+},
+{
+"id": 760,
+"tr": "Selim",
+"yer": "holding.gd:24"
+},
+{
+"id": 761,
+"tr": "Gülay",
+"yer": "holding.gd:24"
+},
+{
+"id": 762,
+"tr": "Barış",
+"yer": "holding.gd:24"
+},
+{
+"id": 763,
+"tr": "Nermin",
+"yer": "holding.gd:24"
+},
+{
+"id": 764,
+"tr": "Tarık",
+"yer": "holding.gd:24"
+},
+{
+"id": 765,
+"tr": "Sevgi",
+"yer": "holding.gd:24"
+},
+{
+"id": 766,
+"tr": "Ozan",
+"yer": "holding.gd:24"
+},
+{
+"id": 767,
+"tr": "Hülya",
+"yer": "holding.gd:24"
+},
+{
+"id": 768,
+"tr": "Cengiz",
+"yer": "holding.gd:24"
+},
+{
+"id": 769,
+"tr": "Aslı",
+"yer": "holding.gd:24"
+},
+{
+"id": 770,
+"tr": "Erkan",
+"yer": "holding.gd:24"
+},
+{
+"id": 771,
+"tr": "Filiz",
+"yer": "holding.gd:24"
+},
+{
+"id": 772,
+"tr": "Önce 30. güne ulaşıp Halil Market'e taşınmalısın.",
+"yer": "holding.gd:57"
+},
+{
+"id": 773,
+"tr": "Önce %d şube aç (şu an %d).",
+"yer": "holding.gd:59"
+},
+{
+"id": 774,
+"tr": "Kasada %s gerek.",
+"yer": "holding.gd:61"
+},
+{
+"id": 775,
+"tr": "%s: kasada %s açık çıktı. Müdür %s'e güvenin sarsıldı.",
+"yer": "holding.gd:223"
+},
+{
+"id": 776,
+"tr": "Kamyonlar yetmedi: %s yarım mal ile çalıştı. Kamyon al.",
+"yer": "holding.gd:227"
+},
+{
+"id": 777,
+"tr": "MegaMart %s mahallesine mağaza açtı! Oradaki payın düştü.",
+"yer": "holding.gd:305"
+},
+{
+"id": 778,
+"tr": "Market Sahibi",
+"yer": "holding.gd:348"
+},
+{
+"id": 779,
+"tr": "Halil Market'i açtın.",
+"yer": "holding.gd:348"
+},
+{
+"id": 780,
+"tr": "Zincir Sahibi",
+"yer": "holding.gd:348"
+},
+{
+"id": 781,
+"tr": "Halil Zinciri'ni kurdun.",
+"yer": "holding.gd:348"
+},
+{
+"id": 782,
+"tr": "Bölge Patronu",
+"yer": "holding.gd:348"
+},
+{
+"id": 783,
+"tr": "Dört şuben ve merkez deponla şehrin yarısı seni tanıyor.",
+"yer": "holding.gd:348"
+},
+{
+"id": 784,
+"tr": "Şehrin Perakende Kralı",
+"yer": "holding.gd:348"
+},
+{
+"id": 785,
+"tr": "Şehir payı %70'i geçti.",
+"yer": "holding.gd:348"
+},
+{
+"id": 786,
+"tr": "Usta Bakkal",
+"yer": "holding.gd:361"
+},
+{
+"id": 787,
+"tr": "Yeni unvan: %s!",
+"yer": "holding.gd:364"
+},
+{
+"id": 788,
+"tr": "Sanayide fabrika",
+"yer": "holding.gd:387"
+},
+{
+"id": 789,
+"tr": "Kerem Bey haberi getirdi: \"Sanayi bölgesine büyük bir fabrika açılıyor. Yüzlerce işçi demek. MegaMart da kokusunu aldı.\"",
+"yer": "holding.gd:387"
+},
+{
+"id": 790,
+"tr": "Sanayiye yatırım yap (%s)",
+"yer": "holding.gd:388"
+},
+{
+"id": 791,
+"tr": "Sanayinin nüfusu arttı, oradaki şube daha çok satacak.",
+"yer": "holding.gd:388"
+},
+{
+"id": 792,
+"tr": "Şimdilik bekle",
+"yer": "holding.gd:392"
+},
+{
+"id": 793,
+"tr": "MegaMart sanayiye göz dikti.",
+"yer": "holding.gd:392"
+},
+{
+"id": 794,
+"tr": "Su baskını",
+"yer": "holding.gd:395"
+},
+{
+"id": 795,
+"tr": "Kerem Bey telefonda: \"%s'nin deposunu su bastı! Mallar ıslandı.\"",
+"yer": "holding.gd:395"
+},
+{
+"id": 796,
+"tr": "Sigortacıyı çağır (%s)",
+"yer": "holding.gd:396"
+},
+{
+"id": 797,
+"tr": "Sigortacı geldi, şube bir günde toparlandı.",
+"yer": "holding.gd:400"
+},
+{
+"id": 798,
+"tr": "Kasada para yetmedi: şube üç gün yarım çalışacak.",
+"yer": "holding.gd:403"
+},
+{
+"id": 799,
+"tr": "Kendimiz halledelim",
+"yer": "holding.gd:404"
+},
+{
+"id": 800,
+"tr": "Şube üç gün yarım çalışacak.",
+"yer": "holding.gd:404"
+},
+{
+"id": 801,
+"tr": "Kira zammı",
+"yer": "holding.gd:407"
+},
+{
+"id": 802,
+"tr": "Kerem Bey: \"Belediye ticari kiralara yüzde on beş zam yapıyor. Mülk sahipleri de hemen sıraya girdi.\"",
+"yer": "holding.gd:407"
+},
+{
+"id": 803,
+"tr": "Kabul et",
+"yer": "holding.gd:408"
+},
+{
+"id": 804,
+"tr": "Şube kiraları %15 arttı.",
+"yer": "holding.gd:408"
+},
+{
+"id": 805,
+"tr": "Pazarlık et",
+"yer": "holding.gd:410"
+},
+{
+"id": 806,
+"tr": "Pazarlık tuttu: kiralar aynı kaldı!",
+"yer": "holding.gd:412"
+},
+{
+"id": 807,
+"tr": "Pazarlık ters tepti: kiralar %25 arttı.",
+"yer": "holding.gd:415"
+},
+{
+"id": 808,
+"tr": "Zam talebi",
+"yer": "holding.gd:417"
+},
+{
+"id": 809,
+"tr": "Şube çalışanları bir mektup yazmış: \"Fiyatlar arttı, maaşlarımız yetmiyor.\" Kerem Bey: \"Haklılar ama karar senin.\"",
+"yer": "holding.gd:417"
+},
+{
+"id": 810,
+"tr": "Zammı ver",
+"yer": "holding.gd:418"
+},
+{
+"id": 811,
+"tr": "Şube personeli mutlu, maaşlar %10 arttı.",
+"yer": "holding.gd:418"
+},
+{
+"id": 812,
+"tr": "Reddet",
+"yer": "holding.gd:424"
+},
+{
+"id": 813,
+"tr": "%s'de bir günlük iş bırakma oldu.",
+"yer": "holding.gd:424"
+},
+{
+"id": 814,
+"tr": "Müfettiş geliyor",
+"yer": "holding.gd:428"
+},
+{
+"id": 815,
+"tr": "Kerem Bey: \"Bakanlık müfettişi bu hafta şubeleri gezecek. Müdürü olmayan, bakımsız şube ceza yer.\"",
+"yer": "holding.gd:428"
+},
+{
+"id": 816,
+"tr": "Hazırlık yaptır (%s)",
+"yer": "holding.gd:429"
+},
+{
+"id": 817,
+"tr": "Şubeler pırıl pırıl, denetim sorunsuz geçti.",
+"yer": "holding.gd:429"
+},
+{
+"id": 818,
+"tr": "Şansımıza güvenelim",
+"yer": "holding.gd:432"
+},
+{
+"id": 819,
+"tr": "Müfettiş şubeleri çok beğendi. İtibar arttı!",
+"yer": "holding.gd:435"
+},
+{
+"id": 820,
+"tr": "Müfettiş eksik buldu: %s ceza.",
+"yer": "holding.gd:438"
+},
+{
+"id": 821,
+"tr": "Festival",
+"yer": "holding.gd:441"
+},
+{
+"id": 822,
+"tr": "Kerem Bey: \"Hafta sonu %s civarında festival var. Bir stant açarsak kapış kapış gider.\"",
+"yer": "holding.gd:441"
+},
+{
+"id": 823,
+"tr": "Stant aç (%s)",
+"yer": "holding.gd:442"
+},
+{
+"id": 824,
+"tr": "%s iki gün iki kat sattı.",
+"yer": "holding.gd:442"
+},
+{
+"id": 825,
+"tr": "MegaMart indirimde",
+"yer": "holding.gd:448"
+},
+{
+"id": 826,
+"tr": "Kerem Bey gazeteyi masaya bıraktı: \"MegaMart her şeyde yüzde otuz indirim başlattı. Bütün şehre afiş asmışlar.\"",
+"yer": "holding.gd:448"
+},
+{
+"id": 827,
+"tr": "Biz de kampanya yapalım (%s)",
+"yer": "holding.gd:449"
+},
+{
+"id": 828,
+"tr": "Karşı kampanya: payımız korundu.",
+"yer": "holding.gd:449"
+},
+{
+"id": 829,
+"tr": "Bekleyelim, geçer",
+"yer": "holding.gd:454"
+},
+{
+"id": 830,
+"tr": "Bütün şubelerde pay düştü.",
+"yer": "holding.gd:454"
+},
+{
+"id": 831,
+"tr": "Son 30 günde şubelerden toplam kâr: %s\nŞube sayısı: %d · Şehir payı: %%%d\nEn çok kazandıran: %s\nMegaMart'ın mağazası: %d mahalle",
+"yer": "holding.gd:473"
+},
+{
+"id": 832,
+"tr": "Aylık rapor",
+"yer": "holding.gd:476"
+},
+{
+"id": 833,
+"tr": "Şehrin kralı",
+"yer": "holding.gd:480"
+},
+{
+"id": 834,
+"tr": "Şehrin dörtte üçü artık alışverişini Halil Zinciri'nden yapıyor. MegaMart'ın genel müdürü son mağazasını kapatırken eline bir kart tutuşturdu: \"Tebrikler. Sizi hafife aldık.\"",
+"yer": "holding.gd:480"
+},
+{
+"id": 835,
+"tr": "Akşam Halil Dede merkez deponun önünde bekliyordu. Elinde o eski köstekli saat vardı.\n\n\"Bir rafla başladın evlat. Bak, bütün şehir senin tezgâhın oldu. Ama unutma: müşteriye önce selam, sonra hesap.\"",
+"yer": "holding.gd:481"
+},
+{
+"id": 836,
+"tr": "Oyun bitmedi",
+"yer": "holding.gd:482"
+},
+{
+"id": 837,
+"tr": "Halil Zinciri büyümeye devam ediyor. Şubeleri geliştir, MegaMart'ın kalan mağazalarını devral, kasada kalmayı da unutma!",
+"yer": "holding.gd:482"
+},
+{
+"id": 838,
+"tr": "0,000 kg",
+"yer": "kasa.gd:105"
+},
+{
+"id": 839,
+"tr": "POŞET!",
+"yer": "kasa.gd:132"
+},
+{
+"id": 1482,
+"tr": "TOPLAM",
+"yer": "kasa.gd:317"
+},
+{
+"id": 840,
+"tr": "HOŞ GELDİNİZ",
+"yer": "kasa.gd:317"
+},
+{
+"id": 841,
+"tr": "Kartı yaklaştır",
+"yer": "kasa.gd:343"
+},
+{
+"id": 842,
+"tr": "%.3f kg",
+"yer": "kasa.gd:467"
+},
+{
+"id": 843,
+"tr": "POŞET +0,25",
+"yer": "kasa.gd:566"
+},
+{
+"id": 844,
+"tr": "+0,25 TL poşet",
+"yer": "kasa.gd:585"
+},
+{
+"id": 845,
+"tr": "Poşet unutuldu",
+"yer": "kasa.gd:595"
+},
+{
+"id": 846,
+"tr": "Tam para, üstü yok.",
+"yer": "kasa.gd:651"
+},
+{
+"id": 847,
+"tr": "Eksik verdin, %s daha olacak.",
+"yer": "kasa.gd:722"
+},
+{
+"id": 848,
+"tr": "Kartı çek",
+"yer": "kasa.gd:808"
+},
+{
+"id": 849,
+"tr": "Telefon bekleniyor",
+"yer": "kasa.gd:808"
+},
+{
+"id": 850,
+"tr": "Okunmadı",
+"yer": "kasa.gd:848"
+},
+{
+"id": 851,
+"tr": "Biraz hızlı çek",
+"yer": "kasa.gd:848"
+},
+{
+"id": 852,
+"tr": "Şifre",
+"yer": "kasa.gd:866"
+},
+{
+"id": 853,
+"tr": "Onaylandı",
+"yer": "kasa.gd:884"
+},
+{
+"id": 854,
+"tr": "Teşekkürler",
+"yer": "kasa.gd:884"
+},
+{
+"id": 855,
+"tr": "Etikette %s yazıyor, fazla yazdın!",
+"yer": "kasa.gd:926"
+},
+{
+"id": 856,
+"tr": "%s eksik!",
+"yer": "kasa.gd:931"
+},
+{
+"id": 857,
+"tr": "Aşağıya kadar çek",
+"yer": "kasa.gd:1100"
+},
+{
+"id": 858,
+"tr": "Halil Dede'nin bakkalı",
+"yer": "main.gd:171"
+},
+{
+"id": 859,
+"tr": "Deden Halil bu bakkalı 1974'te kendi elleriyle kurdu. Elli yıl boyunca mahallenin ekmeği, çayı, derdi bu tezgâhtan geçti.",
+"yer": "main.gd:171"
+},
+{
+"id": 860,
+"tr": "İnmiş bir kepenk",
+"yer": "main.gd:172"
+},
+{
+"id": 861,
+"tr": "Deden emekliye ayrılınca kepenk indi. Sıvalar döküldü, raflar boşaldı, mahalleli çarşıdaki markete alıştı.",
+"yer": "main.gd:172"
+},
+{
+"id": 862,
+"tr": "Dedenden mektup",
+"yer": "main.gd:173"
+},
+{
+"id": 863,
+"tr": "“Evladım, anahtar artık sende. Elde bir raf, bir ekmek dolabı, biraz da mal var. Gerisi senin emeğin. Müşteriye güler yüz göster, hesabı doğru tut.”\n\nHalil Deden",
+"yer": "main.gd:173"
+},
+{
+"id": 864,
+"tr": "Karşı köşede inşaat",
+"yer": "main.gd:174"
+},
+{
+"id": 865,
+"tr": "Dükkânı açtığın hafta karşı köşede bir inşaat başladı. Söylentiye göre koca bir zincir market geliyor. Mahalle kimi seçecek?",
+"yer": "main.gd:174"
+},
+{
+"id": 866,
+"tr": "Yeni bir başlangıç",
+"yer": "main.gd:175"
+},
+{
+"id": 867,
+"tr": "Tezgâhtaki tablet dükkânın tek yeniliği: siparişi, geliştirmeyi ve personeli oradan yönetirsin. Haydi, bakkalı yeniden mahallenin kalbi yap.",
+"yer": "main.gd:175"
+},
+{
+"id": 868,
+"tr": "Kepengi\nkaldır",
+"yer": "main.gd:234"
+},
+{
+"id": 869,
+"tr": "Günü atla\n(~%%%d satış)",
+"yer": "main.gd:237"
+},
+{
+"id": 870,
+"tr": "Akşam maç vardı: mahalle doldu, satış arttı.",
+"yer": "main.gd:319"
+},
+{
+"id": 871,
+"tr": "Kar yağdı: müşteri az geldi.",
+"yer": "main.gd:319"
+},
+{
+"id": 872,
+"tr": "Bayramdı: çocuklar harçlıkla geldi.",
+"yer": "main.gd:319"
+},
+{
+"id": 873,
+"tr": "Elektrik kesildi: kasalar yavaşladı, satış düştü.",
+"yer": "main.gd:319"
+},
+{
+"id": 874,
+"tr": "Mahallede düğün hazırlığı: sepetler kabarık.",
+"yer": "main.gd:319"
+},
+{
+"id": 875,
+"tr": "Toptancı zammı konuşuldu: müşteriler fiyatlara takıldı.",
+"yer": "main.gd:319"
+},
+{
+"id": 876,
+"tr": "Zabıta denetime geldi.",
+"yer": "main.gd:361"
+},
+{
+"id": 877,
+"tr": "Gün atlandı: %d müşteri geldi, %d ürün satıldı.",
+"yer": "main.gd:425"
+},
+{
+"id": 878,
+"tr": "Rafta bulunamadığı için %d ürün satılamadı. Rafları doldurup öyle atla.",
+"yer": "main.gd:429"
+},
+{
+"id": 879,
+"tr": "Dedenin bakkalı (Osman Abi bakıyor): +%s",
+"yer": "main.gd:433"
+},
+{
+"id": 880,
+"tr": "Market taksiti ödendi: %s",
+"yer": "main.gd:436"
+},
+{
+"id": 881,
+"tr": "Şubelerden bugün: %s · Şehir payı %%%d",
+"yer": "main.gd:442"
+},
+{
+"id": 882,
+"tr": "Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu.",
+"yer": "main.gd:452"
+},
+{
+"id": 883,
+"tr": "Market ünü %d. seviye · sonraki seviyeye %s kâr kaldı.",
+"yer": "main.gd:454"
+},
+{
+"id": 884,
+"tr": "Ucuz Zincir'i devral",
+"yer": "main.gd:471"
+},
+{
+"id": 885,
+"tr": "Günü\nbitir",
+"yer": "main.gd:502"
+},
+{
+"id": 886,
+"tr": "Kasa ekside. Bugün sipariş veremezsin, eldeki malı satmaya bak.",
+"yer": "main.gd:508"
+},
+{
+"id": 887,
+"tr": "%d. gün. %s",
+"yer": "main.gd:530"
+},
+{
+"id": 888,
+"tr": "Siparişler geldi: %d parça mal.",
+"yer": "main.gd:530"
+},
+{
+"id": 889,
+"tr": "Bu sabah gelen sipariş yok.",
+"yer": "main.gd:530"
+},
+{
+"id": 890,
+"tr": "Nuri Abi bugün için %d koli sipariş vermişti.",
+"yer": "main.gd:533"
+},
+{
+"id": 1512,
+"tr": "Kepenk inik kalacak mı?",
+"yer": "main.gd:586"
+},
+{
+"id": 1513,
+"tr": "Kasada para yok, raflar bomboş. Sabah kepengin önünde dikilirken arkandan tanıdık bir öksürük duyuyorsun.",
+"yer": "main.gd:586"
+},
+{
+"id": 1514,
+"tr": "Halil Dede geldi",
+"yer": "main.gd:587"
+},
+{
+"id": 1515,
+"tr": "“Ben de ilk yıl bir kış iflasın kıyısından döndüm evladım. Al şunu, mal al, rafları doldur. Ama hesabını iyi tut, fiyatı da insaflı koy.”\n\nDede eline %s sıkıştırıyor.",
+"yer": "main.gd:587"
+},
+{
+"id": 1516,
+"tr": "Dede yine kapıda",
+"yer": "main.gd:591"
+},
+{
+"id": 1517,
+"tr": "“Yine mi tamtakır kuru bakkal? Sipariş verirken kasayı düşün, bir koli fazlası da yarın lazım olur.”\n\nDede bu sefer %s bırakıyor.",
+"yer": "main.gd:591"
+},
+{
+"id": 1518,
+"tr": "Dedenin emekli maaşı",
+"yer": "main.gd:595"
+},
+{
+"id": 1519,
+"tr": "“Emekli maaşının yarısı yine sana gitti evladım. Ama torunumu aç bırakmam. Bu dükkân babamdan yadigâr, batırma.”\n\nDede %s bırakıp sessizce çıkıyor.",
+"yer": "main.gd:595"
+},
+{
+"id": 1520,
+"tr": "Halil Dede kasaya %s koydu. Önce raflardaki eksik malı sipariş et.",
+"yer": "main.gd:598"
+},
+{
+"id": 891,
+"tr": "%s borcunu ödedi: +%s",
+"yer": "main.gd:639"
+},
+{
+"id": 892,
+"tr": "%s ortalarda yok. %s yandı.",
+"yer": "main.gd:642"
+},
+{
+"id": 893,
+"tr": "Acil sipariş yola çıktı, %d saniyeye burada.",
+"yer": "main.gd:670"
+},
+{
+"id": 894,
+"tr": "Sipariş verildi, yarın sabah gelecek.",
+"yer": "main.gd:674"
+},
+{
+"id": 895,
+"tr": "Acil sipariş geldi! Koliler raf sahnesinde.",
+"yer": "main.gd:700"
+},
+{
+"id": 896,
+"tr": "Kurye %d sn",
+"yer": "main.gd:703"
+},
+{
+"id": 897,
+"tr": " hazır!",
+"yer": "main.gd:729"
+},
+{
+"id": 898,
+"tr": "%s artık satışta. İlk koli toptancıdan hediye.",
+"yer": "main.gd:747"
+},
+{
+"id": 899,
+"tr": "eksik ürünlerin yaklaşık %75'ini ısmarlar",
+"yer": "main.gd:755"
+},
+{
+"id": 900,
+"tr": "eksiklerin %95'ini ısmarlar",
+"yer": "main.gd:755"
+},
+{
+"id": 901,
+"tr": "eksiklerin hepsini ısmarlar",
+"yer": "main.gd:755"
+},
+{
+"id": 902,
+"tr": "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %5 indirim yapar",
+"yer": "main.gd:755"
+},
+{
+"id": 903,
+"tr": "eksiklerin hepsini ısmarlar, toptancı bütün siparişlerde %10 indirim yapar",
+"yer": "main.gd:755"
+},
+{
+"id": 904,
+"tr": "ürün başına %s sn okutur",
+"yer": "main.gd:757"
+},
+{
+"id": 905,
+"tr": "%%%d daha hızlı raf doldurur",
+"yer": "main.gd:759"
+},
+{
+"id": 906,
+"tr": "başlangıç hızında raf doldurur",
+"yer": "main.gd:759"
+},
+{
+"id": 907,
+"tr": "%s işe başladı!",
+"yer": "main.gd:780"
+},
+{
+"id": 908,
+"tr": "Dedenin radyosu tezgâhta yerini aldı!",
+"yer": "main.gd:855"
+},
+{
+"id": 909,
+"tr": "Dedenin eski tabelası duvara asıldı!",
+"yer": "main.gd:855"
+},
+{
+"id": 910,
+"tr": "Ödül: +%s",
+"yer": "main.gd:857"
+},
+{
+"id": 911,
+"tr": "Akşam ekmek telaşı başlıyor! Rafta ve depoda %d ekmek var.",
+"yer": "main.gd:902"
+},
+{
+"id": 912,
+"tr": "Ödemeyi al",
+"yer": "main.gd:968"
+},
+{
+"id": 913,
+"tr": "Eksiklere bak, tabletten yarının siparişini ver.",
+"yer": "main.gd:981"
+},
+{
+"id": 914,
+"tr": "Sipariş yolda. Hazırsan günü bitir.",
+"yer": "main.gd:985"
+},
+{
+"id": 915,
+"tr": "Burası tamam. Ekmeği de diz, sonra kepengi kaldır.",
+"yer": "main.gd:991"
+},
+{
+"id": 916,
+"tr": "Hazırsan kepengi kaldır.",
+"yer": "main.gd:991"
+},
+{
+"id": 917,
+"tr": "Koliye dokunup aç, ürünü parlayan göze sürükle.",
+"yer": "main.gd:993"
+},
+{
+"id": 918,
+"tr": "Ürünü tutup kırmızı ışığın üstünden sağa kaydır.",
+"yer": "main.gd:1003"
+},
+{
+"id": 919,
+"tr": "Ürünü tutup sağa kaydır, etiketteki fiyatı tuşlarla yaz.",
+"yer": "main.gd:1003"
+},
+{
+"id": 920,
+"tr": "Sebze meyveyi tartıya koy, fiyatı kendisi hesaplar.",
+"yer": "main.gd:1010"
+},
+{
+"id": 921,
+"tr": "Ağır ürün: iki parmakla daha kolay kalkar.",
+"yer": "main.gd:1012"
+},
+{
+"id": 922,
+"tr": "Poşet istiyor: poşetliğe dokun (+0,25 TL).",
+"yer": "main.gd:1014"
+},
+{
+"id": 923,
+"tr": "Verilenden toplamı çıkar, üstünü çekmeceden ver.",
+"yer": "main.gd:1020"
+},
+{
+"id": 924,
+"tr": "Göstergeyi tabletten alırsan üstünü kasa yazar.",
+"yer": "main.gd:1022"
+},
+{
+"id": 925,
+"tr": "Kartı tut, yandaki yuvadan aşağı çek.",
+"yer": "main.gd:1025"
+},
+{
+"id": 926,
+"tr": "Kartı cihazın ekranına yaklaştırıp tut.",
+"yer": "main.gd:1029"
+},
+{
+"id": 927,
+"tr": "Kasada müşteri bekliyor!",
+"yer": "main.gd:1033"
+},
+{
+"id": 928,
+"tr": "Hazırsan",
+"yer": "main.gd:1040"
+},
+{
+"id": 929,
+"tr": "Burası tamam",
+"yer": "main.gd:1040"
+},
+{
+"id": 930,
+"tr": "Bu reyonda eksik var ama depoda malı yok. Tabletten sipariş ver.",
+"yer": "main.gd:1041"
+},
+{
+"id": 931,
+"tr": "Deftere ",
+"yer": "main.gd:1276"
+},
+{
+"id": 932,
+"tr": "Bahşiş +",
+"yer": "main.gd:1282"
+},
+{
+"id": 933,
+"tr": "%s artık senin! Kârı her akşam kasaya girer.",
+"yer": "main.gd:1373"
+},
+{
+"id": 934,
+"tr": "%s: %s",
+"yer": "olay.gd:63"
+},
+{
+"id": 935,
+"tr": "Düğün siparişi gitti: %s + %s ikram!",
+"yer": "olay.gd:126"
+},
+{
+"id": 936,
+"tr": "Mahallede elektrik kesildi ama jeneratör devrede, işler yürüyor!",
+"yer": "olay.gd:203"
+},
+{
+"id": 937,
+"tr": "Elektrik kesildi! Barkod okuyucu ve POS çalışmıyor: fiyatları elle gir, kart geçmez.",
+"yer": "olay.gd:207"
+},
+{
+"id": 938,
+"tr": "Elektrik geldi, jeneratör sustu.",
+"yer": "olay.gd:214"
+},
+{
+"id": 939,
+"tr": "Elektrik geldi! Okuyucu yeniden çalışıyor.",
+"yer": "olay.gd:217"
+},
+{
+"id": 940,
+"tr": "Ucuz Zincir'in müdürü Kerem Bey dükkâna geliyor…",
+"yer": "olay.gd:232"
+},
+{
+"id": 941,
+"tr": "Zabıta memuru dükkâna girdi: raflar ve fiyatlar denetlenecek!",
+"yer": "olay.gd:236"
+},
+{
+"id": 942,
+"tr": "Düğün siparişi yetişmedi, Fatma Teyze başka yerden aldı.",
+"yer": "olay.gd:252"
+},
+{
+"id": 943,
+"tr": "Düğün siparişi tablette (Mahalle sekmesi). 19:00'a kadar hazırla!",
+"yer": "olay.gd:255"
+},
+{
+"id": 944,
+"tr": "Zabıta denetimi geçildi! İtibar arttı.",
+"yer": "olay.gd:275"
+},
+{
+"id": 945,
+"tr": "%d boş göz",
+"yer": "olay.gd:282"
+},
+{
+"id": 946,
+"tr": "%d fahiş fiyat (%s)",
+"yer": "olay.gd:284"
+},
+{
+"id": 947,
+"tr": "Zabıta cezası %s: %s.",
+"yer": "olay.gd:288"
+},
+{
+"id": 948,
+"tr": " ve ",
+"yer": "olay.gd:288"
+},
+{
+"id": 949,
+"tr": "Halil Dede: \"%s\" Unvanın: Usta Bakkal!",
+"yer": "olay.gd:318"
+},
+{
+"id": 950,
+"tr": "Halil Dede: \"%s\"",
+"yer": "olay.gd:323"
+},
+{
+"id": 951,
+"tr": "Yarından itibaren toptancı fiyatları %10 daha pahalı.",
+"yer": "olay.gd:338"
+},
+{
+"id": 952,
+"tr": "Mahalle payın: %%%d (%s%d)",
+"yer": "olay.gd:348"
+},
+{
+"id": 953,
+"tr": "Rozet: %s (+%s)",
+"yer": "olay.gd:375"
+},
+{
+"id": 1500,
+"tr": "Büyük",
+"yer": "pc.gd:9"
+},
+{
+"id": 1501,
+"tr": "Küçük",
+"yer": "pc.gd:9"
+},
+{
+"id": 954,
+"tr": "Zabıta Memuru",
+"yer": "personel.gd:28"
+},
+{
+"id": 955,
+"tr": "Kurye",
+"yer": "personel.gd:28"
+},
+{
+"id": 956,
+"tr": "+%d %s",
+"yer": "raf.gd:289"
+},
+{
+"id": 957,
+"tr": "Mega",
+"yer": "sehir_harita.gd:61"
+},
+{
+"id": 958,
+"tr": "boş",
+"yer": "sehir_harita.gd:61"
+},
+{
+"id": 959,
+"tr": "Senin",
+"yer": "sehir_harita.gd:70"
+},
+{
+"id": 960,
+"tr": "Çekişmeli",
+"yer": "sehir_harita.gd:70"
+},
+{
+"id": 961,
+"tr": "MegaMart",
+"yer": "sehir_harita.gd:70"
+},
+{
+"id": 962,
+"tr": "Boş",
+"yer": "sehir_harita.gd:70"
+},
+{
+"id": 963,
+"tr": "Mahalle",
+"yer": "tablet.gd:5"
+},
+{
+"id": 964,
+"tr": "Sipariş",
+"yer": "tablet.gd:5"
+},
+{
+"id": 965,
+"tr": "Geliştir",
+"yer": "tablet.gd:5"
+},
+{
+"id": 966,
+"tr": "Ürünler",
+"yer": "tablet.gd:5"
+},
+{
+"id": 967,
+"tr": "Personel",
+"yer": "tablet.gd:5"
+},
+{
+"id": 968,
+"tr": "Görevler",
+"yer": "tablet.gd:5"
+},
+{
+"id": 969,
+"tr": "Görünüm",
+"yer": "tablet.gd:5"
+},
+{
+"id": 970,
+"tr": "Şubeler",
+"yer": "tablet.gd:5"
+},
+{
+"id": 971,
+"tr": "Toptancı siparişi",
+"yer": "tablet.gd:166"
+},
+{
+"id": 972,
+"tr": "Dükkânı geliştir",
+"yer": "tablet.gd:166"
+},
+{
+"id": 973,
+"tr": "Yeni ürün çeşitleri",
+"yer": "tablet.gd:166"
+},
+{
+"id": 974,
+"tr": "Veresiye defteri",
+"yer": "tablet.gd:166"
+},
+{
+"id": 975,
+"tr": "Mahalle ve rakip",
+"yer": "tablet.gd:166"
+},
+{
+"id": 976,
+"tr": "Dükkânın görünümü",
+"yer": "tablet.gd:166"
+},
+{
+"id": 977,
+"tr": "Eksikleri doldur",
+"yer": "tablet.gd:262"
+},
+{
+"id": 978,
+"tr": "Rafta %d · Depoda %d%s\nKoli (%d adet) %s",
+"yer": "tablet.gd:278"
+},
+{
+"id": 979,
+"tr": " · Yolda %d",
+"yer": "tablet.gd:278"
+},
+{
+"id": 980,
+"tr": "Eksik görünmüyor, raflar ve depo iyi durumda.",
+"yer": "tablet.gd:300"
+},
+{
+"id": 981,
+"tr": "Yarın sabah · %s",
+"yer": "tablet.gd:317"
+},
+{
+"id": 982,
+"tr": "Acil, 10 sn · %s",
+"yer": "tablet.gd:319"
+},
+{
+"id": 983,
+"tr": "Paran yetmiyor",
+"yer": "tablet.gd:321"
+},
+{
+"id": 984,
+"tr": "Koli ekle",
+"yer": "tablet.gd:321"
+},
+{
+"id": 985,
+"tr": "%d. günde açılır",
+"yer": "tablet.gd:334"
+},
+{
+"id": 986,
+"tr": "Önce: %s'i işe al",
+"yer": "tablet.gd:338"
+},
+{
+"id": 987,
+"tr": "Önce: ",
+"yer": "tablet.gd:340"
+},
+{
+"id": 988,
+"tr": "%d yıldız gerek (sende %d)",
+"yer": "tablet.gd:342"
+},
+{
+"id": 989,
+"tr": "Alındı",
+"yer": "tablet.gd:363"
+},
+{
+"id": 990,
+"tr": "Satış fiyatların: ucuz satarsan çok satar ve mahalle payın artar, pahalı satarsan kâr artar ama müşteri karşıya kayar. %%%d üstü fahiş sayılır, zabıta ceza yazar.",
+"yer": "tablet.gd:377"
+},
+{
+"id": 991,
+"tr": "Alış %s · Satış %s (%%%d)%s",
+"yer": "tablet.gd:385"
+},
+{
+"id": 992,
+"tr": " · FAHİŞ",
+"yer": "tablet.gd:385"
+},
+{
+"id": 993,
+"tr": "%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir.",
+"yer": "tablet.gd:390"
+},
+{
+"id": 994,
+"tr": "Alış %s · Satış %s%s",
+"yer": "tablet.gd:397"
+},
+{
+"id": 995,
+"tr": "\nBoş göz yok: ",
+"yer": "tablet.gd:397"
+},
+{
+"id": 996,
+"tr": "yeni raf al",
+"yer": "tablet.gd:397"
+},
+{
+"id": 997,
+"tr": "dolap al",
+"yer": "tablet.gd:397"
+},
+{
+"id": 998,
+"tr": "manav genişletme al",
+"yer": "tablet.gd:397"
+},
+{
+"id": 999,
+"tr": "manav tezgâhı al",
+"yer": "tablet.gd:397"
+},
+{
+"id": 1000,
+"tr": "Hepsi",
+"yer": "tablet.gd:407"
+},
+{
+"id": 1001,
+"tr": "Dolaplar",
+"yer": "tablet.gd:407"
+},
+{
+"id": 1002,
+"tr": "Toplu fiyat değişikliği",
+"yer": "tablet.gd:422"
+},
+{
+"id": 1003,
+"tr": "%d ürün · ortalama %%%d",
+"yer": "tablet.gd:449"
+},
+{
+"id": 1004,
+"tr": "Dikkat: %s artık fahiş fiyat (%%%d üstü). Zabıta denetiminde ceza yazar!",
+"yer": "tablet.gd:481"
+},
+{
+"id": 1005,
+"tr": "Karşıdaki inşaat sürüyor. Ucuz Zincir 3. gün açılacak.",
+"yer": "tablet.gd:489"
+},
+{
+"id": 1006,
+"tr": "Ucuz Zincir açık. Mahalle payını yüksek tut!",
+"yer": "tablet.gd:489"
+},
+{
+"id": 1007,
+"tr": "Ucuz Zincir kapandı. Mahalle senin!",
+"yer": "tablet.gd:489"
+},
+{
+"id": 1008,
+"tr": "Sen %%%d",
+"yer": "tablet.gd:495"
+},
+{
+"id": 1009,
+"tr": "%%%d Zincir",
+"yer": "tablet.gd:512"
+},
+{
+"id": 1010,
+"tr": "Payı artıran: üç yıldızlı gün, kaçmayan müşteri, yüksek itibar, uygun fiyat. Fiyat ortalaman: %%%d",
+"yer": "tablet.gd:513"
+},
+{
+"id": 1011,
+"tr": "Unvanın: ",
+"yer": "tablet.gd:515"
+},
+{
+"id": 1012,
+"tr": "Bugün: ",
+"yer": "tablet.gd:520"
+},
+{
+"id": 1013,
+"tr": "Yarın: ",
+"yer": "tablet.gd:523"
+},
+{
+"id": 1014,
+"tr": "%s: %d (elde %d)   ",
+"yer": "tablet.gd:527"
+},
+{
+"id": 1015,
+"tr": "Düğün siparişi · %s + 300 TL ikram",
+"yer": "tablet.gd:528"
+},
+{
+"id": 1016,
+"tr": "\nGönderildi!",
+"yer": "tablet.gd:528"
+},
+{
+"id": 1017,
+"tr": "\nYetişmedi.",
+"yer": "tablet.gd:528"
+},
+{
+"id": 1018,
+"tr": "\n19:00'a kadar. Eksik varsa acil sipariş ver.",
+"yer": "tablet.gd:528"
+},
+{
+"id": 1019,
+"tr": "Hazırla, gönder",
+"yer": "tablet.gd:530"
+},
+{
+"id": 1020,
+"tr": "Görünüm sadece süs: satışı etkilemez. Bir kere alırsın, istediğin zaman değiştirirsin.",
+"yer": "tablet.gd:539"
+},
+{
+"id": 1021,
+"tr": "Duvar rengi",
+"yer": "tablet.gd:540"
+},
+{
+"id": 1022,
+"tr": "Tezgâh çinisi",
+"yer": "tablet.gd:540"
+},
+{
+"id": 1023,
+"tr": "Karo zemin",
+"yer": "tablet.gd:540"
+},
+{
+"id": 1024,
+"tr": "Işık tonu",
+"yer": "tablet.gd:540"
+},
+{
+"id": 1025,
+"tr": " (önce duvarları boyat)",
+"yer": "tablet.gd:544"
+},
+{
+"id": 1026,
+"tr": " (önce karo zemin al)",
+"yer": "tablet.gd:546"
+},
+{
+"id": 1027,
+"tr": "Seçili",
+"yer": "tablet.gd:557"
+},
+{
+"id": 1028,
+"tr": "Sende var",
+"yer": "tablet.gd:557"
+},
+{
+"id": 1029,
+"tr": "Seç",
+"yer": "tablet.gd:561"
+},
+{
+"id": 1030,
+"tr": "Al",
+"yer": "tablet.gd:561"
+},
+{
+"id": 1031,
+"tr": "Zincir kurmadan %d şube açabilirsin (%d/%d). Merkez depo, kamyon ve MegaMart zincirle gelir.",
+"yer": "tablet.gd:593"
+},
+{
+"id": 1032,
+"tr": "Halil Holding · Şehir payı %%%d (hedef %%%d) · %d şube",
+"yer": "tablet.gd:597"
+},
+{
+"id": 1033,
+"tr": "Merkez depo · %d/3",
+"yer": "tablet.gd:610"
+},
+{
+"id": 1034,
+"tr": "Toptan alım ucuzlar: bütün alışlar %%%d ucuz.",
+"yer": "tablet.gd:610"
+},
+{
+"id": 1035,
+"tr": "En büyük depo: alışlar %15 ucuz.",
+"yer": "tablet.gd:610"
+},
+{
+"id": 1036,
+"tr": "Kamyon · %d",
+"yer": "tablet.gd:622"
+},
+{
+"id": 1037,
+"tr": "Şubeleri besler. Kapasite %d şube (şu an %d). Yetmezse şube yarım mal ile çalışır.",
+"yer": "tablet.gd:622"
+},
+{
+"id": 1038,
+"tr": "Kurye filosu",
+"yer": "tablet.gd:631"
+},
+{
+"id": 1039,
+"tr": "Acil sipariş yarı sürede gelir ve fark ödemezsin.",
+"yer": "tablet.gd:631"
+},
+{
+"id": 1040,
+"tr": "Kuryeler hazır: acil sipariş hızlı ve farksız.",
+"yer": "tablet.gd:631"
+},
+{
+"id": 1041,
+"tr": "Halil markası",
+"yer": "tablet.gd:641"
+},
+{
+"id": 1042,
+"tr": "Kendi etiketli ürünler: alışlar %5 daha ucuz, şubeler daha çok kazanır.",
+"yer": "tablet.gd:641"
+},
+{
+"id": 1043,
+"tr": "Önce: merkez depo 2. seviye",
+"yer": "tablet.gd:641"
+},
+{
+"id": 1044,
+"tr": "Raflarda Halil etiketli ürünler var.",
+"yer": "tablet.gd:641"
+},
+{
+"id": 1045,
+"tr": "Halil Zinciri: başka mahallelere şube aç, rakip MegaMart'la şehri kapış.",
+"yer": "tablet.gd:668"
+},
+{
+"id": 1046,
+"tr": "Halil Zinciri'ni kur",
+"yer": "tablet.gd:670"
+},
+{
+"id": 1047,
+"tr": "Sınırsız şube, merkez depo, kamyonlar ve MegaMart kapışması. Gerekenler: Halil Market, açık %d şube, %s.\n%s",
+"yer": "tablet.gd:670"
+},
+{
+"id": 1048,
+"tr": "Hazırsın!",
+"yer": "tablet.gd:670"
+},
+{
+"id": 1049,
+"tr": "Kur · ",
+"yer": "tablet.gd:671"
+},
+{
+"id": 1050,
+"tr": "Halil Zinciri kuruldu! MegaMart da şehre geldi: ilk mağazası Merkez'de.",
+"yer": "tablet.gd:673"
+},
+{
+"id": 1051,
+"tr": "Eski şubelerin çalışmaya devam ediyor: %s",
+"yer": "tablet.gd:678"
+},
+{
+"id": 1052,
+"tr": "Nüfus %d bin · %s%s · Payın %%%d%s",
+"yer": "tablet.gd:684"
+},
+{
+"id": 1053,
+"tr": " · Çok satan: ",
+"yer": "tablet.gd:684"
+},
+{
+"id": 1054,
+"tr": " · MegaMart burada!",
+"yer": "tablet.gd:684"
+},
+{
+"id": 1055,
+"tr": "Bizim Mahalle · Halil Market",
+"yer": "tablet.gd:686"
+},
+{
+"id": 1056,
+"tr": "\nAna mağazan. Buradaki payın market ününe ve mahalle payına bağlı.",
+"yer": "tablet.gd:686"
+},
+{
+"id": 1057,
+"tr": "%s · %s",
+"yer": "tablet.gd:691"
+},
+{
+"id": 1058,
+"tr": "%s\n%s\n%d raf ile başlar, günlük kira %s",
+"yer": "tablet.gd:691"
+},
+{
+"id": 1059,
+"tr": "Satın al · ",
+"yer": "tablet.gd:693"
+},
+{
+"id": 1060,
+"tr": "Önce Halil Zinciri",
+"yer": "tablet.gd:693"
+},
+{
+"id": 1061,
+"tr": "%s\nRaf %d/%d · Personel %d/%d · Dekor %d/%d · Dün %s\nGünlük brüt ~%s, masraf %s",
+"yer": "tablet.gd:701"
+},
+{
+"id": 1062,
+"tr": "+Raf",
+"yer": "tablet.gd:702"
+},
+{
+"id": 1063,
+"tr": "+Personel",
+"yer": "tablet.gd:702"
+},
+{
+"id": 1064,
+"tr": "Yenile",
+"yer": "tablet.gd:702"
+},
+{
+"id": 1065,
+"tr": "%s\n%s",
+"yer": "tablet.gd:705"
+},
+{
+"id": 1066,
+"tr": "\ntamam",
+"yer": "tablet.gd:705"
+},
+{
+"id": 1067,
+"tr": "Şube müdürü yok: şube %80 verimle çalışıyor. Bir aday seç:",
+"yer": "tablet.gd:713"
+},
+{
+"id": 1068,
+"tr": "Satış %s\nDürüstlük %s\nGünlük maaş %s",
+"yer": "tablet.gd:719"
+},
+{
+"id": 1069,
+"tr": "Müdür %s",
+"yer": "tablet.gd:727"
+},
+{
+"id": 1070,
+"tr": "Satış %s · Dürüstlük %s · Maaş %s",
+"yer": "tablet.gd:727"
+},
+{
+"id": 1071,
+"tr": "Değiştir",
+"yer": "tablet.gd:728"
+},
+{
+"id": 1072,
+"tr": "Ürün yelpazesi (2 tane seç; mahallenin çok sattığına uyarsa ciro artar):",
+"yer": "tablet.gd:733"
+},
+{
+"id": 1073,
+"tr": "Fiyat politikası: ucuz çok satar ve pay kazanır, pahalı az satar ama kâr bırakır.",
+"yer": "tablet.gd:751"
+},
+{
+"id": 1074,
+"tr": "Kampanya (5 gün) · %s",
+"yer": "tablet.gd:765"
+},
+{
+"id": 1075,
+"tr": "Kampanya sürüyor",
+"yer": "tablet.gd:765"
+},
+{
+"id": 1076,
+"tr": "Broşür dağıt · %s",
+"yer": "tablet.gd:770"
+},
+{
+"id": 1077,
+"tr": "MegaMart'ı satın al · %s",
+"yer": "tablet.gd:778"
+},
+{
+"id": 1078,
+"tr": "MegaMart'ı satın almak için pay %72 olmalı (kampanya yap)",
+"yer": "tablet.gd:778"
+},
+{
+"id": 1079,
+"tr": "MegaMart'ın %s mağazası artık Halil Zinciri'nin!",
+"yer": "tablet.gd:780"
+},
+{
+"id": 1080,
+"tr": "Personel her gün maaş alır. Eğittikçe hızlanır.",
+"yer": "tablet.gd:788"
+},
+{
+"id": 1081,
+"tr": "\nGünlük maaş %s",
+"yer": "tablet.gd:800"
+},
+{
+"id": 1082,
+"tr": " · %d. günde açılır",
+"yer": "tablet.gd:802"
+},
+{
+"id": 1083,
+"tr": " · Önce: ",
+"yer": "tablet.gd:804"
+},
+{
+"id": 1084,
+"tr": " · Seviye %d / %d",
+"yer": "tablet.gd:806"
+},
+{
+"id": 1085,
+"tr": "\nSeviye %d: %s",
+"yer": "tablet.gd:810"
+},
+{
+"id": 1086,
+"tr": "\nEğitince (%d): %s",
+"yer": "tablet.gd:812"
+},
+{
+"id": 1087,
+"tr": "İşe al · ",
+"yer": "tablet.gd:815"
+},
+{
+"id": 1088,
+"tr": "Eğit · ",
+"yer": "tablet.gd:823"
+},
+{
+"id": 1089,
+"tr": "Usta",
+"yer": "tablet.gd:829"
+},
+{
+"id": 1090,
+"tr": "Toplam alacak: %s. Güvendiğin öder, güvenmediğin kaybolabilir.",
+"yer": "tablet.gd:835"
+},
+{
+"id": 1091,
+"tr": "Defter boş. Bazı mahalleliler alışverişi deftere yazdırmak ister.",
+"yer": "tablet.gd:835"
+},
+{
+"id": 1092,
+"tr": "%d gündür borçlu",
+"yer": "tablet.gd:841"
+},
+{
+"id": 1093,
+"tr": "Borcu yok",
+"yer": "tablet.gd:841"
+},
+{
+"id": 1094,
+"tr": " · Bugüne kadar %s ödedi",
+"yer": "tablet.gd:841"
+},
+{
+"id": 1095,
+"tr": "Tamamlandı",
+"yer": "tablet.gd:853"
+},
+{
+"id": 1096,
+"tr": "Ödül: ",
+"yer": "tablet.gd:853"
+},
+{
+"id": 1097,
+"tr": " + dedenin radyosu",
+"yer": "tablet.gd:853"
+},
+{
+"id": 1098,
+"tr": " + dedenin eski tabelası",
+"yer": "tablet.gd:853"
+},
+{
+"id": 1099,
+"tr": "Ödülü al",
+"yer": "tablet.gd:856"
+},
+{
+"id": 1100,
+"tr": "Sürüyor",
+"yer": "tablet.gd:856"
+},
+{
+"id": 1101,
+"tr": "Rozetler (%d / %d) · her biri %s",
+"yer": "tablet.gd:862"
+},
+{
+"id": 1102,
+"tr": " · %d. gün",
+"yer": "tablet.gd:866"
+},
+{
+"id": 1103,
+"tr": "Makarna",
+"yer": "veri.gd:4"
+},
+{
+"id": 1104,
+"tr": "Çay",
+"yer": "veri.gd:4"
+},
+{
+"id": 1105,
+"tr": "Küp şeker",
+"yer": "veri.gd:4"
+},
+{
+"id": 1106,
+"tr": "Bisküvi",
+"yer": "veri.gd:4"
+},
+{
+"id": 1107,
+"tr": "Simit",
+"yer": "veri.gd:4"
+},
+{
+"id": 1108,
+"tr": "Çikolata",
+"yer": "veri.gd:4"
+},
+{
+"id": 1109,
+"tr": "Cips",
+"yer": "veri.gd:4"
+},
+{
+"id": 1110,
+"tr": "Gazoz",
+"yer": "veri.gd:4"
+},
+{
+"id": 1111,
+"tr": "Süt",
+"yer": "veri.gd:4"
+},
+{
+"id": 1112,
+"tr": "Ayran",
+"yer": "veri.gd:4"
+},
+{
+"id": 1113,
+"tr": "Yumurta",
+"yer": "veri.gd:4"
+},
+{
+"id": 1114,
+"tr": "Su (5 L)",
+"yer": "veri.gd:4"
+},
+{
+"id": 1115,
+"tr": "Yoğurt",
+"yer": "veri.gd:4"
+},
+{
+"id": 1116,
+"tr": "Pirinç",
+"yer": "veri.gd:4"
+},
+{
+"id": 1117,
+"tr": "Salça",
+"yer": "veri.gd:4"
+},
+{
+"id": 1118,
+"tr": "Çekirdek",
+"yer": "veri.gd:4"
+},
+{
+"id": 1119,
+"tr": "Gofret",
+"yer": "veri.gd:4"
+},
+{
+"id": 1120,
+"tr": "Deterjan",
+"yer": "veri.gd:4"
+},
+{
+"id": 1121,
+"tr": "Sabun",
+"yer": "veri.gd:4"
+},
+{
+"id": 1122,
+"tr": "Mercimek",
+"yer": "veri.gd:4"
+},
+{
+"id": 1123,
+"tr": "Un",
+"yer": "veri.gd:4"
+},
+{
+"id": 1124,
+"tr": "Ayçiçek yağı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1125,
+"tr": "Bal",
+"yer": "veri.gd:4"
+},
+{
+"id": 1126,
+"tr": "Reçel",
+"yer": "veri.gd:4"
+},
+{
+"id": 1127,
+"tr": "Zeytin",
+"yer": "veri.gd:4"
+},
+{
+"id": 1128,
+"tr": "Şampuan",
+"yer": "veri.gd:4"
+},
+{
+"id": 1129,
+"tr": "Bulaşık sıvısı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1130,
+"tr": "Kolonya",
+"yer": "veri.gd:4"
+},
+{
+"id": 1131,
+"tr": "Diş macunu",
+"yer": "veri.gd:4"
+},
+{
+"id": 1132,
+"tr": "Peçete",
+"yer": "veri.gd:4"
+},
+{
+"id": 1133,
+"tr": "Tuvalet kâğıdı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1134,
+"tr": "Peynir",
+"yer": "veri.gd:4"
+},
+{
+"id": 1135,
+"tr": "Tereyağı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1136,
+"tr": "Meyve suyu",
+"yer": "veri.gd:4"
+},
+{
+"id": 1137,
+"tr": "Kola",
+"yer": "veri.gd:4"
+},
+{
+"id": 1138,
+"tr": "Sucuk",
+"yer": "veri.gd:4"
+},
+{
+"id": 1139,
+"tr": "Dondurma",
+"yer": "veri.gd:4"
+},
+{
+"id": 1140,
+"tr": "Kıyma",
+"yer": "veri.gd:4"
+},
+{
+"id": 1141,
+"tr": "Tavuk but",
+"yer": "veri.gd:4"
+},
+{
+"id": 1142,
+"tr": "Köfte",
+"yer": "veri.gd:4"
+},
+{
+"id": 1143,
+"tr": "Balık fileto",
+"yer": "veri.gd:4"
+},
+{
+"id": 1144,
+"tr": "Domates",
+"yer": "veri.gd:4"
+},
+{
+"id": 1145,
+"tr": "Patates",
+"yer": "veri.gd:4"
+},
+{
+"id": 1146,
+"tr": "Soğan",
+"yer": "veri.gd:4"
+},
+{
+"id": 1147,
+"tr": "Türk kahvesi",
+"yer": "veri.gd:4"
+},
+{
+"id": 1148,
+"tr": "Hazır kahve",
+"yer": "veri.gd:4"
+},
+{
+"id": 1149,
+"tr": "Ton balığı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1150,
+"tr": "Mısır konservesi",
+"yer": "veri.gd:4"
+},
+{
+"id": 1151,
+"tr": "Ketçap",
+"yer": "veri.gd:4"
+},
+{
+"id": 1152,
+"tr": "Sakız",
+"yer": "veri.gd:4"
+},
+{
+"id": 1153,
+"tr": "Pil",
+"yer": "veri.gd:4"
+},
+{
+"id": 1154,
+"tr": "Defter",
+"yer": "veri.gd:4"
+},
+{
+"id": 1155,
+"tr": "Islak mendil",
+"yer": "veri.gd:4"
+},
+{
+"id": 1156,
+"tr": "Bebek bezi",
+"yer": "veri.gd:4"
+},
+{
+"id": 1157,
+"tr": "Yumuşatıcı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1158,
+"tr": "Kaşar",
+"yer": "veri.gd:4"
+},
+{
+"id": 1159,
+"tr": "Salam",
+"yer": "veri.gd:4"
+},
+{
+"id": 1160,
+"tr": "Sosis",
+"yer": "veri.gd:4"
+},
+{
+"id": 1161,
+"tr": "Gazete",
+"yer": "veri.gd:4"
+},
+{
+"id": 1162,
+"tr": "Meyveli yoğurt",
+"yer": "veri.gd:4"
+},
+{
+"id": 1163,
+"tr": "Bulgur",
+"yer": "veri.gd:4"
+},
+{
+"id": 1164,
+"tr": "Nohut",
+"yer": "veri.gd:4"
+},
+{
+"id": 1165,
+"tr": "Kuru fasulye",
+"yer": "veri.gd:4"
+},
+{
+"id": 1166,
+"tr": "Sofra tuzu",
+"yer": "veri.gd:4"
+},
+{
+"id": 1167,
+"tr": "Pul biber",
+"yer": "veri.gd:4"
+},
+{
+"id": 1168,
+"tr": "Sirke",
+"yer": "veri.gd:4"
+},
+{
+"id": 1169,
+"tr": "Zeytinyağı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1170,
+"tr": "Kraker",
+"yer": "veri.gd:4"
+},
+{
+"id": 1171,
+"tr": "Kek",
+"yer": "veri.gd:4"
+},
+{
+"id": 1172,
+"tr": "Lokum",
+"yer": "veri.gd:4"
+},
+{
+"id": 1173,
+"tr": "Tahin helva",
+"yer": "veri.gd:4"
+},
+{
+"id": 1174,
+"tr": "Fındık",
+"yer": "veri.gd:4"
+},
+{
+"id": 1175,
+"tr": "Kakao",
+"yer": "veri.gd:4"
+},
+{
+"id": 1176,
+"tr": "Hazır çorba",
+"yer": "veri.gd:4"
+},
+{
+"id": 1177,
+"tr": "Noodle",
+"yer": "veri.gd:4"
+},
+{
+"id": 1178,
+"tr": "Çamaşır suyu",
+"yer": "veri.gd:4"
+},
+{
+"id": 1179,
+"tr": "Yüzey temizleyici",
+"yer": "veri.gd:4"
+},
+{
+"id": 1180,
+"tr": "Diş fırçası",
+"yer": "veri.gd:4"
+},
+{
+"id": 1181,
+"tr": "Tıraş bıçağı",
+"yer": "veri.gd:4"
+},
+{
+"id": 1182,
+"tr": "Deodorant",
+"yer": "veri.gd:4"
+},
+{
+"id": 1183,
+"tr": "Çöp torbası",
+"yer": "veri.gd:4"
+},
+{
+"id": 1184,
+"tr": "LED ampul",
+"yer": "veri.gd:4"
+},
+{
+"id": 1185,
+"tr": "Kurşun kalem",
+"yer": "veri.gd:4"
+},
+{
+"id": 1186,
+"tr": "Kedi maması",
+"yer": "veri.gd:4"
+},
+{
+"id": 1187,
+"tr": "Kefir",
+"yer": "veri.gd:4"
+},
+{
+"id": 1188,
+"tr": "Puding",
+"yer": "veri.gd:4"
+},
+{
+"id": 1189,
+"tr": "Limonata",
+"yer": "veri.gd:4"
+},
+{
+"id": 1190,
+"tr": "Maden suyu",
+"yer": "veri.gd:4"
+},
+{
+"id": 1191,
+"tr": "Labne",
+"yer": "veri.gd:4"
+},
+{
+"id": 1192,
+"tr": "Kakaolu süt",
+"yer": "veri.gd:4"
+},
+{
+"id": 1193,
+"tr": "Salatalık",
+"yer": "veri.gd:4"
+},
+{
+"id": 1194,
+"tr": "Sivri biber",
+"yer": "veri.gd:4"
+},
+{
+"id": 1195,
+"tr": "Limon",
+"yer": "veri.gd:4"
+},
+{
+"id": 1483,
+"tr": "GIDA",
+"yer": "veri.gd:102"
+},
+{
+"id": 1196,
+"tr": "ATIŞTIRMALIK",
+"yer": "veri.gd:102"
+},
+{
+"id": 1484,
+"tr": "KAHVALTILIK",
+"yer": "veri.gd:102"
+},
+{
+"id": 1197,
+"tr": "TEMİZLİK",
+"yer": "veri.gd:102"
+},
+{
+"id": 1198,
+"tr": "SÜT · İÇECEK",
+"yer": "veri.gd:102"
+},
+{
+"id": 1199,
+"tr": "TAZE EKMEK",
+"yer": "veri.gd:102"
+},
+{
+"id": 1200,
+"tr": "SOĞUK REYON",
+"yer": "veri.gd:102"
+},
+{
+"id": 1485,
+"tr": "MANAV",
+"yer": "veri.gd:102"
+},
+{
+"id": 1486,
+"tr": "DONDURUCU",
+"yer": "veri.gd:102"
+},
+{
+"id": 1201,
+"tr": "BAKLİYAT",
+"yer": "veri.gd:117"
+},
+{
+"id": 1202,
+"tr": "KİŞİSEL BAKIM",
+"yer": "veri.gd:117"
+},
+{
+"id": 1487,
+"tr": "BEBEK",
+"yer": "veri.gd:117"
+},
+{
+"id": 1203,
+"tr": "ŞEKERLEME",
+"yer": "veri.gd:117"
+},
+{
+"id": 1204,
+"tr": "KAHVE · ÇAY",
+"yer": "veri.gd:117"
+},
+{
+"id": 1488,
+"tr": "KONSERVE",
+"yer": "veri.gd:117"
+},
+{
+"id": 1205,
+"tr": "SOSLAR · YAĞ",
+"yer": "veri.gd:117"
+},
+{
+"id": 1206,
+"tr": "KAĞIT",
+"yer": "veri.gd:117"
+},
+{
+"id": 1207,
+"tr": "KIRTASİYE",
+"yer": "veri.gd:117"
+},
+{
+"id": 1208,
+"tr": "PİL · AMPUL",
+"yer": "veri.gd:117"
+},
+{
+"id": 1209,
+"tr": "SÜT · KAHVALTILIK",
+"yer": "veri.gd:117"
+},
+{
+"id": 1210,
+"tr": "SOĞUK İÇECEK",
+"yer": "veri.gd:117"
+},
+{
+"id": 1211,
+"tr": "ŞARKÜTERİ",
+"yer": "veri.gd:117"
+},
+{
+"id": 1212,
+"tr": "PEYNİR · TATLI",
+"yer": "veri.gd:117"
+},
+{
+"id": 1213,
+"tr": "TIRAŞ · BAKIM",
+"yer": "veri.gd:117"
+},
+{
+"id": 1214,
+"tr": "EVCİL HAYVAN",
+"yer": "veri.gd:117"
+},
+{
+"id": 1215,
+"tr": "Para üstü göstergesi",
+"yer": "veri.gd:201"
+},
+{
+"id": 1216,
+"tr": "Kasa, vereceğin para üstünü ekranda yazar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1217,
+"tr": "Buzdolabı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1218,
+"tr": "6 gözlü soğuk dolap. Süt, gazoz, ayran satabilirsin.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1219,
+"tr": "Çiçek ve afişler",
+"yer": "veri.gd:201"
+},
+{
+"id": 1220,
+"tr": "Dükkân şenlenir, biraz daha müşteri gelir.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1221,
+"tr": "Duvarları boyat",
+"yer": "veri.gd:201"
+},
+{
+"id": 1222,
+"tr": "Dökülen sıvalar gider, müşteri artar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1223,
+"tr": "POS cihazı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1224,
+"tr": "Kartlı müşteriler de gelmeye başlar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1225,
+"tr": "İkinci raf",
+"yer": "veri.gd:201"
+},
+{
+"id": 1226,
+"tr": "6 yeni göz, 6 yeni ürün çeşidi için yer.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1227,
+"tr": "Yeni lambalar",
+"yer": "veri.gd:201"
+},
+{
+"id": 1228,
+"tr": "Loş dükkân aydınlanır, müşteri artar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1229,
+"tr": "Çatlak beton yerine kareli karo.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1230,
+"tr": "Temassız ödeme",
+"yer": "veri.gd:201"
+},
+{
+"id": 1231,
+"tr": "Kartı yaklaştırman yeter, telefonla da ödenir.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1232,
+"tr": "Barkod okuyucu",
+"yer": "veri.gd:201"
+},
+{
+"id": 1233,
+"tr": "Ürünü kırmızı ışıktan geçirince fiyat kendiliğinden okunur; elle yazmaktan kurtulursun.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1234,
+"tr": "Kayan bant",
+"yer": "veri.gd:201"
+},
+{
+"id": 1235,
+"tr": "Tezgâha motorlu bant: ürünler okuyucuya kendisi yaklaşır, sen parmağınla kaydırıp okutursun. Elektrik kesilince bant durur.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1236,
+"tr": "Otomatik tartı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1237,
+"tr": "Banttaki sebze meyveyi kendisi tartıya alır, tartar ve okutur; sen paketli ürünlere bakarsın.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1238,
+"tr": "Otomatik etiket okuyucu",
+"yer": "veri.gd:201"
+},
+{
+"id": 1239,
+"tr": "Banttaki paketli ürünleri sen dokunmadan sırayla okutur. Otomatik tartıyla birlikte kasadaki her şey kendiliğinden okunur; sen poşet ve paraya bakarsın.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1240,
+"tr": "Manav tezgâhı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1241,
+"tr": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1242,
+"tr": "Manav genişletme",
+"yer": "veri.gd:201"
+},
+{
+"id": 1243,
+"tr": "Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1244,
+"tr": "Market arabası",
+"yer": "veri.gd:201"
+},
+{
+"id": 1245,
+"tr": "Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1246,
+"tr": "Klima",
+"yer": "veri.gd:201"
+},
+{
+"id": 1247,
+"tr": "Serin dükkânda müşterinin sabrı %20 artar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1248,
+"tr": "Sağ duvara camlı dondurucu: kıyma, tavuk, köfte, balık satabilirsin.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1249,
+"tr": "Jeneratör",
+"yer": "veri.gd:201"
+},
+{
+"id": 1250,
+"tr": "Elektrik kesilince devreye girer: ışık yanar, POS çalışır, hiçbir şey bozulmaz.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1251,
+"tr": "Neon tabela",
+"yer": "veri.gd:201"
+},
+{
+"id": 1252,
+"tr": "Işıl ışıl bir tabela: sokaktan daha çok müşteri girer.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1253,
+"tr": "Ek kasa",
+"yer": "veri.gd:201"
+},
+{
+"id": 1254,
+"tr": "Tezgâhın soluna ikinci kasa. Elif oraya geçer, ana kasa yine senin olur.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1255,
+"tr": "Dükkânı genişlet",
+"yer": "veri.gd:201"
+},
+{
+"id": 1256,
+"tr": "Ön duvar ileri taşınır: yeni raf ve dolap yerleri.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1257,
+"tr": "Kahvaltılık rafı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1258,
+"tr": "Büyük salonda 6 yeni göz.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1259,
+"tr": "Soğuk reyon",
+"yer": "veri.gd:201"
+},
+{
+"id": 1260,
+"tr": "İkinci büyük dolap: peynir, sucuk, dondurma.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1261,
+"tr": "Temizlik rafı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1262,
+"tr": "Büyük salonda 6 yeni göz daha.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1263,
+"tr": "Koridor A'nın öbür yüzü",
+"yer": "veri.gd:201"
+},
+{
+"id": 1264,
+"tr": "Kahve, çay ve konserve reyonu: iki raf daha.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1265,
+"tr": "Sağ duvar rafları",
+"yer": "veri.gd:201"
+},
+{
+"id": 1266,
+"tr": "Sağ duvara iki yeni raf: 12 yeni göz, daha çok çeşit.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1267,
+"tr": "Koridor B",
+"yer": "veri.gd:201"
+},
+{
+"id": 1268,
+"tr": "Ortaya ikinci raf adası: soslar, ev, kırtasiye ve pil reyonları.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1269,
+"tr": "Kişisel bakım reyonu",
+"yer": "veri.gd:201"
+},
+{
+"id": 1270,
+"tr": "Sol duvarın sonuna iki raf: kişisel bakım, bebek ve ev.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1271,
+"tr": "Şarküteri dolapları",
+"yer": "veri.gd:201"
+},
+{
+"id": 1272,
+"tr": "Arka duvara iki soğuk dolap daha: şarküteri, peynir ve zeytin.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1273,
+"tr": "Kasa önü standı",
+"yer": "veri.gd:201"
+},
+{
+"id": 1274,
+"tr": "Sırada bekleyenler sakız, çikolata ve pil alır: her müşteri biraz daha harcar.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1275,
+"tr": "3. kasa",
+"yer": "veri.gd:201"
+},
+{
+"id": 1276,
+"tr": "Kasa 2'nin soluna yeni bir şerit. Kasiyer ayrıca alınır.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1277,
+"tr": "4. kasa",
+"yer": "veri.gd:201"
+},
+{
+"id": 1278,
+"tr": "En soldaki şerit.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1279,
+"tr": "5. kasa",
+"yer": "veri.gd:201"
+},
+{
+"id": 1280,
+"tr": "Ana kasanın sağına bir şerit.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1281,
+"tr": "6. kasa",
+"yer": "veri.gd:201"
+},
+{
+"id": 1282,
+"tr": "Girişe en yakın şerit: kalabalık saatlerin kurtarıcısı.",
+"yer": "veri.gd:201"
+},
+{
+"id": 1283,
+"tr": "Çırak Kaan",
+"yer": "veri.gd:240"
+},
+{
+"id": 1284,
+"tr": "Markette üçüncü çırak: koridorlar uzadıkça raflar boş kalmasın.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1285,
+"tr": "Çırak Deniz",
+"yer": "veri.gd:240"
+},
+{
+"id": 1286,
+"tr": "Dördüncü çırak: kalabalık saatlerde bile raflar dolu.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1287,
+"tr": "Çırak Emre",
+"yer": "veri.gd:240"
+},
+{
+"id": 1288,
+"tr": "Markette ikinci çırak: Yusuf'la birlikte rafları doldurur.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1289,
+"tr": "Çırak Yusuf",
+"yer": "veri.gd:240"
+},
+{
+"id": 1290,
+"tr": "Boşalan gözleri depodan doldurur.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1291,
+"tr": "Nuri Abi",
+"yer": "veri.gd:240"
+},
+{
+"id": 1292,
+"tr": "Akşam eksiklere bakıp siparişi kendi verir.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1293,
+"tr": "Kasiyer Elif",
+"yer": "veri.gd:240"
+},
+{
+"id": 1294,
+"tr": "Kasaya bakar; istersen kasayı sen devralırsın.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1295,
+"tr": "Kasiyer Sinan",
+"yer": "veri.gd:240"
+},
+{
+"id": 1296,
+"tr": "Ana kasaya geçer; böylece iki kasa da kendi çalışır.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1297,
+"tr": "Kasiyer Zehra",
+"yer": "veri.gd:240"
+},
+{
+"id": 1298,
+"tr": "3. kasaya bakar.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1299,
+"tr": "Kasiyer Murat",
+"yer": "veri.gd:240"
+},
+{
+"id": 1300,
+"tr": "4. kasaya bakar.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1301,
+"tr": "Kasiyer Esra",
+"yer": "veri.gd:240"
+},
+{
+"id": 1302,
+"tr": "5. kasaya bakar.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1303,
+"tr": "Kasiyer Okan",
+"yer": "veri.gd:240"
+},
+{
+"id": 1304,
+"tr": "6. kasaya bakar.",
+"yer": "veri.gd:240"
+},
+{
+"id": 1305,
+"tr": "Rafları doldur, kepengi kaldır",
+"yer": "veri.gd:257"
+},
+{
+"id": 1306,
+"tr": "Dedenin dükkânında ilk günü bitir",
+"yer": "veri.gd:257"
+},
+{
+"id": 1307,
+"tr": "Tabletten ilk siparişini ver",
+"yer": "veri.gd:257"
+},
+{
+"id": 1308,
+"tr": "Manav tezgâhını kur, teraziyle sat",
+"yer": "veri.gd:257"
+},
+{
+"id": 1309,
+"tr": "Barkod okuyucu al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1310,
+"tr": "7 çeşit ürüne ulaş",
+"yer": "veri.gd:257"
+},
+{
+"id": 1311,
+"tr": "Buzdolabı al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1312,
+"tr": "10. güne ulaş",
+"yer": "veri.gd:257"
+},
+{
+"id": 1313,
+"tr": "POS cihazı al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1314,
+"tr": "Bir günde 1.500 TL satış yap",
+"yer": "veri.gd:257"
+},
+{
+"id": 1315,
+"tr": "İkinci rafı kur",
+"yer": "veri.gd:257"
+},
+{
+"id": 1316,
+"tr": "Çırak Yusuf'u işe al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1317,
+"tr": "15 çeşit ürüne ulaş",
+"yer": "veri.gd:257"
+},
+{
+"id": 1318,
+"tr": "Kasiyer Elif'i işe al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1319,
+"tr": "Usta Bakkal unvanını al",
+"yer": "veri.gd:257"
+},
+{
+"id": 1320,
+"tr": "25 çeşit ürüne ulaş",
+"yer": "veri.gd:257"
+},
+{
+"id": 1321,
+"tr": "Bir günde 6.000 TL satış yap",
+"yer": "veri.gd:257"
+},
+{
+"id": 1322,
+"tr": "Bütün ürünleri sat",
+"yer": "veri.gd:257"
+},
+{
+"id": 1323,
+"tr": "Fatma Teyze",
+"yer": "veri.gd:287"
+},
+{
+"id": 1324,
+"tr": "Muhtar Rıza Bey",
+"yer": "veri.gd:287"
+},
+{
+"id": 1325,
+"tr": "Gece Bekçisi Hamdi",
+"yer": "veri.gd:287"
+},
+{
+"id": 1326,
+"tr": "Mert",
+"yer": "veri.gd:287"
+},
+{
+"id": 1327,
+"tr": "Can",
+"yer": "veri.gd:287"
+},
+{
+"id": 1328,
+"tr": "Ege",
+"yer": "veri.gd:287"
+},
+{
+"id": 1329,
+"tr": "Yiğit",
+"yer": "veri.gd:287"
+},
+{
+"id": 1330,
+"tr": "Defne",
+"yer": "veri.gd:287"
+},
+{
+"id": 1331,
+"tr": "Zehra",
+"yer": "veri.gd:287"
+},
+{
+"id": 1332,
+"tr": "Nil",
+"yer": "veri.gd:287"
+},
+{
+"id": 1333,
+"tr": "Ayşe",
+"yer": "veri.gd:287"
+},
+{
+"id": 1334,
+"tr": "Melike",
+"yer": "veri.gd:287"
+},
+{
+"id": 1335,
+"tr": "Buse",
+"yer": "veri.gd:287"
+},
+{
+"id": 1336,
+"tr": "Zeynep Hanım",
+"yer": "veri.gd:287"
+},
+{
+"id": 1337,
+"tr": "Sevda Hanım",
+"yer": "veri.gd:287"
+},
+{
+"id": 1338,
+"tr": "Kemal",
+"yer": "veri.gd:287"
+},
+{
+"id": 1339,
+"tr": "Serkan",
+"yer": "veri.gd:287"
+},
+{
+"id": 1340,
+"tr": "Tolga",
+"yer": "veri.gd:287"
+},
+{
+"id": 1341,
+"tr": "Hatice Nine",
+"yer": "veri.gd:287"
+},
+{
+"id": 1342,
+"tr": "Emine Nine",
+"yer": "veri.gd:287"
+},
+{
+"id": 1343,
+"tr": "İsmail Dede",
+"yer": "veri.gd:287"
+},
+{
+"id": 1344,
+"tr": "Selin",
+"yer": "veri.gd:287"
+},
+{
+"id": 1345,
+"tr": "Ceren",
+"yer": "veri.gd:287"
+},
+{
+"id": 1346,
+"tr": "İrem",
+"yer": "veri.gd:287"
+},
+{
+"id": 1347,
+"tr": "Derya Hanım",
+"yer": "veri.gd:287"
+},
+{
+"id": 1348,
+"tr": "Avukat Pınar",
+"yer": "veri.gd:287"
+},
+{
+"id": 1349,
+"tr": "Burak",
+"yer": "veri.gd:287"
+},
+{
+"id": 1350,
+"tr": "Emre",
+"yer": "veri.gd:287"
+},
+{
+"id": 1351,
+"tr": "Onur",
+"yer": "veri.gd:287"
+},
+{
+"id": 1352,
+"tr": "Cemal Amca",
+"yer": "veri.gd:287"
+},
+{
+"id": 1353,
+"tr": "Orhan Amca",
+"yer": "veri.gd:287"
+},
+{
+"id": 1354,
+"tr": "Kasap Osman",
+"yer": "veri.gd:287"
+},
+{
+"id": 1355,
+"tr": "Turist John",
+"yer": "veri.gd:287"
+},
+{
+"id": 1356,
+"tr": "Turist Hans",
+"yer": "veri.gd:287"
+},
+{
+"id": 1357,
+"tr": "Krem",
+"yer": "veri.gd:340"
+},
+{
+"id": 1358,
+"tr": "Gök mavisi",
+"yer": "veri.gd:340"
+},
+{
+"id": 1359,
+"tr": "Nane yeşili",
+"yer": "veri.gd:340"
+},
+{
+"id": 1360,
+"tr": "Şeftali",
+"yer": "veri.gd:340"
+},
+{
+"id": 1361,
+"tr": "Lavanta",
+"yer": "veri.gd:340"
+},
+{
+"id": 1362,
+"tr": "Turkuaz çini",
+"yer": "veri.gd:340"
+},
+{
+"id": 1363,
+"tr": "Kiremit",
+"yer": "veri.gd:340"
+},
+{
+"id": 1364,
+"tr": "Lacivert",
+"yer": "veri.gd:340"
+},
+{
+"id": 1365,
+"tr": "Zümrüt",
+"yer": "veri.gd:340"
+},
+{
+"id": 1366,
+"tr": "Kırmızı karo",
+"yer": "veri.gd:340"
+},
+{
+"id": 1367,
+"tr": "Siyah beyaz",
+"yer": "veri.gd:340"
+},
+{
+"id": 1368,
+"tr": "Mavi beyaz",
+"yer": "veri.gd:340"
+},
+{
+"id": 1369,
+"tr": "Yeşil krem",
+"yer": "veri.gd:340"
+},
+{
+"id": 1370,
+"tr": "Sıcak ışık",
+"yer": "veri.gd:340"
+},
+{
+"id": 1371,
+"tr": "Doğal ışık",
+"yer": "veri.gd:340"
+},
+{
+"id": 1372,
+"tr": "Gün batımı",
+"yer": "veri.gd:340"
+},
+{
+"id": 1373,
+"tr": "Karşıda inşaat",
+"yer": "veri.gd:408"
+},
+{
+"id": 1374,
+"tr": "Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1375,
+"tr": "Karşı köşede yarın inşaat başlıyor. Bir zincir market açılacağı konuşuluyor.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1376,
+"tr": "Ucuz Zincir açıldı",
+"yer": "veri.gd:408"
+},
+{
+"id": 1377,
+"tr": "Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1378,
+"tr": "Ucuz Zincir yarın açılıyor! Açılış indirimi olacak, müşteri azalabilir.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1379,
+"tr": "Derbi günü",
+"yer": "veri.gd:408"
+},
+{
+"id": 1380,
+"tr": "Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1381,
+"tr": "Yarın akşam derbi var! Çekirdek, cips ve gazozu stokla.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1382,
+"tr": "Zincirin broşürü",
+"yer": "veri.gd:408"
+},
+{
+"id": 1383,
+"tr": "Ucuz Zincir bütün mahalleye indirim broşürü dağıttı.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1384,
+"tr": "Ucuz Zincir yarın bütün mahalleye indirim broşürü dağıtacak.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1385,
+"tr": "Elektrik kesintisi",
+"yer": "veri.gd:408"
+},
+{
+"id": 1386,
+"tr": "Bugün öğleden sonra mahallede planlı elektrik kesintisi var.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1387,
+"tr": "Yarın öğleden sonra mahallede planlı elektrik kesintisi var.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1388,
+"tr": "Zincirin indirim haftası",
+"yer": "veri.gd:408"
+},
+{
+"id": 1389,
+"tr": "Ucuz Zincir üç günlük indirim haftası başlattı.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1390,
+"tr": "Ucuz Zincir yarın üç günlük indirim haftası başlatıyor.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1391,
+"tr": "Zabıta denetimi",
+"yer": "veri.gd:408"
+},
+{
+"id": 1392,
+"tr": "Belediye bugün dükkânları denetleyecek. Rafların dolu olsun!",
+"yer": "veri.gd:408"
+},
+{
+"id": 1393,
+"tr": "Belediye yarın dükkânları denetleyecek. Raflar dolu, fiyatlar makul olsun!",
+"yer": "veri.gd:408"
+},
+{
+"id": 1394,
+"tr": "Zincirin müşteri kartı",
+"yer": "veri.gd:408"
+},
+{
+"id": 1395,
+"tr": "Ucuz Zincir puan kartı çıkardı, mahalleli kart kapmaya gidiyor.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1396,
+"tr": "Ucuz Zincir yarın puan kartı çıkarıyor.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1397,
+"tr": "Dede ziyareti",
+"yer": "veri.gd:408"
+},
+{
+"id": 1398,
+"tr": "Halil Dede bugün dükkâna uğrayacak! Onu mahcup etme.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1399,
+"tr": "Halil Dede yarın dükkâna uğrayacak! Onu mahcup etme.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1400,
+"tr": "Bayram",
+"yer": "veri.gd:408"
+},
+{
+"id": 1401,
+"tr": "Bayram geldi! Şeker, çikolata ve kolonya çok satılır, çocuklar harçlıkla gelir.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1402,
+"tr": "Yarın bayram! Şeker, çikolata ve kolonyayı hazırla, çocuklar harçlıkla gelir.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1403,
+"tr": "Zam haberi",
+"yer": "veri.gd:408"
+},
+{
+"id": 1404,
+"tr": "Toptancı yarından itibaren her şeye %10 zam yapıyor. Bugün stok yapmanın tam zamanı.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1405,
+"tr": "Toptancıda zam söylentisi var. Yarın stok yapmayı düşün.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1406,
+"tr": "Kar yağdı",
+"yer": "veri.gd:408"
+},
+{
+"id": 1407,
+"tr": "Gece lapa lapa kar yağdı. Kimse çarşıya inemez, herkes sana gelecek!",
+"yer": "veri.gd:408"
+},
+{
+"id": 1408,
+"tr": "Yarın kar bekleniyor. Kimse çarşıya inemez, herkes sana gelecek!",
+"yer": "veri.gd:408"
+},
+{
+"id": 1409,
+"tr": "Mahalle düğünü",
+"yer": "veri.gd:408"
+},
+{
+"id": 1410,
+"tr": "Fatma Teyze'nin torunu evleniyor! Düğün için büyük bir sipariş gelecek.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1411,
+"tr": "Yarın Fatma Teyze'nin torununun düğünü var! Büyük bir sipariş gelecek.",
+"yer": "veri.gd:408"
+},
+{
+"id": 1412,
+"tr": "Son gün",
+"yer": "veri.gd:408"
+},
+{
+"id": 1413,
+"tr": "Ucuz Zincir'in önüne kamyonlar yanaşmış. Bir şeyler oluyor…",
+"yer": "veri.gd:408"
+},
+{
+"id": 1414,
+"tr": "Ucuz Zincir'in önünde yarın bir hareketlilik olacakmış…",
+"yer": "veri.gd:408"
+},
+{
+"id": 1415,
+"tr": "Siftah",
+"yer": "veri.gd:429"
+},
+{
+"id": 1416,
+"tr": "İlk satışını yaptın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1417,
+"tr": "Mahallenin bakkalı",
+"yer": "veri.gd:429"
+},
+{
+"id": 1418,
+"tr": "100 müşteriye hizmet",
+"yer": "veri.gd:429"
+},
+{
+"id": 1419,
+"tr": "Herkes seni tanıyor",
+"yer": "veri.gd:429"
+},
+{
+"id": 1420,
+"tr": "500 müşteriye hizmet",
+"yer": "veri.gd:429"
+},
+{
+"id": 1421,
+"tr": "Mahalle efsanesi",
+"yer": "veri.gd:429"
+},
+{
+"id": 1422,
+"tr": "1000 müşteriye hizmet",
+"yer": "veri.gd:429"
+},
+{
+"id": 1423,
+"tr": "Fırının dostu",
+"yer": "veri.gd:429"
+},
+{
+"id": 1424,
+"tr": "100 ekmek sattın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1425,
+"tr": "Ekmek teknesi",
+"yer": "veri.gd:429"
+},
+{
+"id": 1426,
+"tr": "500 ekmek sattın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1427,
+"tr": "Kartlı devir",
+"yer": "veri.gd:429"
+},
+{
+"id": 1428,
+"tr": "25 kartlı ödeme",
+"yer": "veri.gd:429"
+},
+{
+"id": 1429,
+"tr": "Defter tutan",
+"yer": "veri.gd:429"
+},
+{
+"id": 1430,
+"tr": "10 kez deftere yazdın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1431,
+"tr": "Alacak tahsil",
+"yer": "veri.gd:429"
+},
+{
+"id": 1432,
+"tr": "5 veresiye borcu ödendi",
+"yer": "veri.gd:429"
+},
+{
+"id": 1433,
+"tr": "Acil kurye",
+"yer": "veri.gd:429"
+},
+{
+"id": 1434,
+"tr": "5 acil sipariş verdin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1435,
+"tr": "Düzenli toptancı",
+"yer": "veri.gd:429"
+},
+{
+"id": 1436,
+"tr": "10 sipariş verdin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1437,
+"tr": "Hatasız kasa",
+"yer": "veri.gd:429"
+},
+{
+"id": 1438,
+"tr": "3 gün hiç hata yapmadın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1439,
+"tr": "Üç yıldız",
+"yer": "veri.gd:429"
+},
+{
+"id": 1440,
+"tr": "Bir günü üç yıldızla bitirdin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1441,
+"tr": "Yıldızlar ustası",
+"yer": "veri.gd:429"
+},
+{
+"id": 1442,
+"tr": "10 günü üç yıldızla bitirdin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1443,
+"tr": "Zengin raflar",
+"yer": "veri.gd:429"
+},
+{
+"id": 1444,
+"tr": "20 çeşit ürün",
+"yer": "veri.gd:429"
+},
+{
+"id": 1445,
+"tr": "Dedenin sınavını geçtin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1446,
+"tr": "Temiz dükkân",
+"yer": "veri.gd:429"
+},
+{
+"id": 1447,
+"tr": "Zabıta denetiminden alnının akıyla çıktın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1448,
+"tr": "Derbi gecesi",
+"yer": "veri.gd:429"
+},
+{
+"id": 1449,
+"tr": "Maç günü hedefini tuttun",
+"yer": "veri.gd:429"
+},
+{
+"id": 1450,
+"tr": "Bayram şekeri",
+"yer": "veri.gd:429"
+},
+{
+"id": 1451,
+"tr": "Bayramda hedefini tuttun",
+"yer": "veri.gd:429"
+},
+{
+"id": 1452,
+"tr": "Karanlıkta kasa",
+"yer": "veri.gd:429"
+},
+{
+"id": 1453,
+"tr": "Elektrik kesintisinde kimseyi kaçırmadın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1454,
+"tr": "Kar kahramanı",
+"yer": "veri.gd:429"
+},
+{
+"id": 1455,
+"tr": "Karlı günde kimseyi kaçırmadın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1456,
+"tr": "Düğün bizden",
+"yer": "veri.gd:429"
+},
+{
+"id": 1457,
+"tr": "Düğün siparişini yetiştirdin",
+"yer": "veri.gd:429"
+},
+{
+"id": 1458,
+"tr": "Ekip kuruldu",
+"yer": "veri.gd:429"
+},
+{
+"id": 1459,
+"tr": "Üç çalışanın da işe başladı",
+"yer": "veri.gd:429"
+},
+{
+"id": 1460,
+"tr": "Mahallenin gözdesi",
+"yer": "veri.gd:429"
+},
+{
+"id": 1461,
+"tr": "Mahalle payın %70'i geçti",
+"yer": "veri.gd:429"
+},
+{
+"id": 1462,
+"tr": "İlk şube",
+"yer": "veri.gd:429"
+},
+{
+"id": 1463,
+"tr": "Başka mahallede ilk dükkânını açtın",
+"yer": "veri.gd:429"
+},
+{
+"id": 1464,
+"tr": "Bakkal zinciri",
+"yer": "veri.gd:429"
+},
+{
+"id": 1465,
+"tr": "Beş şubenin hepsi senin (ironik, değil mi?)",
+"yer": "veri.gd:429"
+},
+{
+"id": 1466,
+"tr": "Cami Yanı Bakkalı",
+"yer": "veri.gd:461"
+},
+{
+"id": 1467,
+"tr": "Yeşilova Mahallesi",
+"yer": "veri.gd:461"
+},
+{
+"id": 1468,
+"tr": "Küçük, samimi bir köşe bakkalı. Sabah ekmeği çok satar.",
+"yer": "veri.gd:461"
+},
+{
+"id": 1469,
+"tr": "Çarşı Şarküteri",
+"yer": "veri.gd:461"
+},
+{
+"id": 1470,
+"tr": "Esnafın uğrak yeri. Peynir, zeytin, sucuk.",
+"yer": "veri.gd:461"
+},
+{
+"id": 1471,
+"tr": "Sahil Büfesi",
+"yer": "veri.gd:461"
+},
+{
+"id": 1472,
+"tr": "Yürüyüş yolunda. Dondurma ve içecek kapışılır.",
+"yer": "veri.gd:461"
+},
+{
+"id": 1473,
+"tr": "Kampüs Market",
+"yer": "veri.gd:461"
+},
+{
+"id": 1474,
+"tr": "Üniversite Yolu",
+"yer": "veri.gd:461"
+},
+{
+"id": 1475,
+"tr": "Öğrenciler hiç eksik olmaz. Makarna, cips, enerji.",
+"yer": "veri.gd:461"
+},
+{
+"id": 1476,
+"tr": "Sanayi Büfesi",
+"yer": "veri.gd:461"
+},
+{
+"id": 1477,
+"tr": "İşçiler sabah erkenden gelir: ekmek, çay, su. Fiyata duyarlılar.",
+"yer": "veri.gd:461"
+},
+{
+"id": 1478,
+"tr": "Merkez Süpermarket",
+"yer": "veri.gd:461"
+},
+{
+"id": 1479,
+"tr": "Eski Ucuz Zincir binası. Büyük ciro, büyük masraf.",
+"yer": "veri.gd:461"
+}
+]

@@ -123,7 +123,7 @@ func _koy(k: Dictionary, u: String) -> void:
 func _etiket(u: String, kok: Node3D) -> MeshInstance3D:
 	var b: Vector3 = Veri.URUN[u]["b"]
 	var m := StandardMaterial3D.new()
-	m.albedo_texture = load("res://tex/urun/%s.png" % u)
+	m.albedo_texture = load(Dil.doku("urun/" + u))
 	m.roughness = .6
 	var o := b.x / b.y
 	if m.albedo_texture.get_width() > 600:
@@ -286,7 +286,7 @@ func doldur(u: String, sessiz: bool = false) -> int:
 		return n
 	Ses.cal("birak", .9)
 	get_tree().create_timer(.09).timeout.connect(func() -> void: Ses.cal("birak", 1.1))
-	main.arayuz.ucan("+%d %s" % [n, Veri.URUN[u]["ad"]], Color("bfffb0"), main.dukkan.yuva_yeri(i).origin + Vector3(0, .3, 0))
+	main.arayuz.ucan(Dil.t("+%d %s") % [n, Veri.URUN[u]["ad"]], Color("bfffb0"), main.dukkan.yuva_yeri(i).origin + Vector3(0, .3, 0))
 	main.raf_doldu(u)
 	yenile()
 	return n

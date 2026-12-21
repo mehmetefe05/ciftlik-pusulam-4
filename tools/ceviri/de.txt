@@ -1,0 +1,1520 @@
+1|Kasse
+2|Regale
+3|Kühlschrank
+4|Regale 2
+5|Kühlschrank 2
+6|Obst & Gemüse
+7|Tiefkühler
+8|Gänge
+9|Tablet
+10|Tag überspringen
+11|Schließen
+12|Kasse übernehmen
+13|Kasse an %s geben
+14|Simon
+15|Ella
+16|Brot
+17|Aufgabe erledigt! Belohnung im Tablet: %s
+18|Aufgabe: 
+19|Summe
+20|Gegeben
+21|Rückgeld
+22|Zahlteller
+23|Geben
+24|Selbst rechnen
+25|Anschreibebuch
+26|Anschreiben
+27|Lieber bar
+28|Barcode geht nicht!
+29|OK
+30|Preis eintippen
+31|%s\nPreisschild: %s
+32|%s möchte %s anschreiben lassen.%s
+33| Schuldet schon %s.
+34|Tag %d   %02d:%02d
+35|Tag %d   %s
+36|Abend
+37|Vorbereitung
+38|%s / %s
+39|Tag %d ist vorbei
+40|Umsatzziel
+41|Kein Kunde verloren
+42|Fehlerfreie Kasse, volle Regale
+43|Umsatz (%d Kunden)
+44|Wareneinsatz
+45|Miete und Strom
+46|Löhne
+47|Altbrot und Schwund
+48|Umsatz
+49|Tagesgewinn
+50|In der Kasse liegen %s%s. Schau jetzt in die Regale und bestell für morgen.
+51|, dazu %s angeschrieben
+52|Regale prüfen, bestellen
+53|Weiter: Tag %d
+54|Spielen
+55|Neues Spiel
+56|Abbrechen
+57|Dein gespeicherter Laden wird gelöscht. Wirklich ganz neu anfangen?
+58|Neu anfangen
+59|Pause
+60|Musik: %s
+61|an
+62|aus
+63|Soundeffekte: %s
+64|Akku sparen
+65|Ausgewogen
+66|Flüssig (60 FPS)
+67|Grafik: %s
+68|Zum Hauptmenü
+69|Test: Zu Heinrichs Markt
+70|Weiter
+71|Weiter
+72| €
+73|{tl:0}
+74|Fleißig wie immer, mein Junge?
+75|Viel Glück mit dem Laden, mein Junge. Dein Opa wäre so stolz.
+76|Einen gesegneten Morgen wünsch ich dir.
+77|Die Enkel kommen, endlich ist wieder Leben im Haus.
+78|Meine Knie wollen nicht mehr, aber mein Brot hol ich bei dir.
+79|Gestern hab ich Apfelkuchen gebacken, ich bring dir ein Stück vorbei.
+80|Opa Heinrichs Theke hat wieder offen, Gott sei Dank.
+81|Den Duft vom frischen Brot riecht man bis auf die Straße.
+82|Ich bin extra früh gekommen, damit du nicht so viel Stress hast.
+83|Ich erzähl allen Nachbarn von dir.
+84|Grüß deinen Opa schön von mir, vergiss es nicht.
+85|Tach, mein Junge! Wie laufen die Geschäfte?
+86|Dein Opa war genauso fleißig.
+87|In diesem Laden schlägt das Herz vom Viertel.
+88|Wegen dem Bürgersteig hab ich der Stadt geschrieben, die machen das.
+89|Auf einen Kaffee würd ich ja bleiben, aber ich hab Sitzung.
+90|Mit Opa Heinrich hab ich an dieser Theke so manches Herz ausgeschüttet.
+91|Im Ortsamt ist schon wieder der Zucker alle.
+92|Fürs Ortsamt bräuchte ich mal 'ne Packung Kaffee, du weißt schon.
+93|Ihr seid die ältesten Geschäftsleute in der ganzen Straße.
+94|Im Viertel ist alles ruhig und friedlich, Gott sei Dank.
+95|Komm heute Abend im Vereinsheim vorbei, der Kaffee ist heiß.
+96|Alles ruhig im Viertel, nur bei dir brennt noch Licht.
+97|Die Nacht ist lang, ich brauch Kaffee.
+98|Schließ den Rollladen gut ab, ich hab auch ein Auge drauf.
+99|Die Schicht fängt an. Na dann, auf eine ruhige Nacht.
+100|Die Katze von der Ecke wartet schon wieder vor deiner Tür.
+101|Um die Uhrzeit hast nur du noch offen.
+102|Ganz schön kalt geworden. Hast du die Heizung an?
+103|Die Straßenlaterne ist schon wieder kaputt, hab's der Stadt gemeldet.
+104|Ein Kaffee, ein Brötchen – der Treibstoff für die Nachtschicht.
+105|Die Nachteulen kaufen alle bei dir.
+106|Alter, ich hab's eilig, die Vorlesung fängt an.
+107|Yo Bro, Einkaufen nach Studentenart.
+108|Endlich sind die Klausuren durch!
+109|Mein Mitbewohner will Nudeln kochen. Glaub ich erst, wenn ich's seh.
+110|Wenn das BAföG kommt, zahl ich alles zurück, Alter.
+111|Frühstück? Chips zählen als Frühstück, finde ich.
+112|Gib mir das Billigste, Bro, Monatsende.
+113|Du bist billiger als die Mensa, aber psst, nicht weitersagen.
+114|Beim Lernen braucht man Kerne zum Knabbern, Alter.
+115|Im Wohnheim fragen alle nach dir.
+116|Der Prof hat in der Vorlesung einen kleinen Laden als Beispiel genommen, ich hab von dir erzählt.
+117|Du, was kostet das hier alles?
+118|Mama hat mich geschickt, aber ich hab den Zettel vergessen.
+119|Drei Tore beim Fußball heute!
+120|Ich hab mein Sparschwein geplündert.
+121|Ich kauf auch was für meine Klasse.
+122|Hast du Sammelkarten?
+123|Mein Zeugnis ist super geworden!
+124|Wie viele Bonbons krieg ich dafür?
+125|Wir haben heute in der Schule gemalt. Ich hab deinen Laden gemalt!
+126|Papa sagt, ich soll dich schön grüßen!
+127|Hast du eine Katze?
+128|Das kauf ich von meinem eigenen Geld!
+129|Für meinen kleinen Bruder hab ich auch eins genommen.
+130|Meine Lehrerin sagt, ich lese ganz toll.
+131|Habt ihr hier eine Katze?
+132|Morgen hab ich Geburtstag!
+133|Mama wartet draußen, schnell bitte.
+134|Mama hat gesagt zwei, aber ich hab drei genommen.
+135|Guck mal, mein Zahn wackelt!
+136|Das ist mein allerliebster Laden.
+137|Ist die Schokolade teuer?
+138|Hallo! Na, viel los heute?
+139|Viel Erfolg weiterhin!
+140|Feierabend! Ich schau mal, ob zu Hause was fehlt.
+141|Der Laden wird jeden Tag schöner.
+142|Gleich kommen Freunde, da kann ich nicht mit leeren Händen dastehen.
+143|Gerade noch vor Ladenschluss geschafft.
+144|Herrliches Wetter heute, oder?
+145|Komm grad aus der Apotheke, meine Füße bringen mich um.
+146|Mama wartet mit dem Abendessen, ich nehm schnell was mit.
+147|Hier riecht's wie in meiner Kindheit.
+148|Am Wochenende kommt Besuch, ich schau schon mal.
+149|Na, Nachbar, läuft der Laden?
+150|Hab mal wieder 'nen Einkaufszettel von zu Hause gekriegt.
+151|Ohne Brot setzt sich ein Handwerker nicht an den Tisch.
+152|Den ganzen Tag gestrichen, mein Kreuz ist hin.
+153|Wenn deine Wände Farbe brauchen – du hast meine Nummer.
+154|Meine Frau hat gesagt: Vergiss es nicht. Hab's natürlich vergessen.
+155|Die Pinsel kleben mir noch an den Fingern. Erst mal was zu trinken.
+156|Die Wände hier halten gut, Kompliment an den Maler.
+157|Meine Frau sagt: „Komm nicht mit leeren Händen heim.“ Also bin ich hier.
+158|Drei Wohnungen gestrichen heute. Belohnung: ein Ayran.
+159|Guten Tag.
+160|Hallo, das hier nehme ich.
+161|Die Schule ist aus. Jetzt korrigiere ich die ganze Nacht.
+162|Ihre Preisschilder sind schön ordentlich, bravo.
+163|Ich hatte Elternabend, ich bin ganz erledigt.
+164|Ich bekomme Besuch, ist mir eben erst eingefallen.
+165|Meine Schüler mögen Sie sehr.
+166|Morgen ist Klassenarbeit, die Hefte warten schon auf mich.
+167|Die Sitzung vom Elternbeirat hat sich mal wieder gezogen.
+168|Sogar die Schilder sind ordentlich. An Ihnen ist ein Lehrer verloren gegangen.
+169|Na, alles klar bei dir?
+170|Danke dir, Chef.
+171|Komm vom Taxistand, ich nehm was für die Kinder mit.
+172|Der Verkehr war die Hölle, frag nicht.
+173|Heute Abend ist Fußball, da muss man vorsorgen.
+174|Schnell rein, schnell raus.
+175|Soll ich heute dein erster Kunde sein?
+176|Am Stand bin ich gleich dran, ich beeil mich.
+177|Mein Fahrgast will zum Flughafen, ich brauch Proviant.
+178|Das Taxi schaukelt, mach das Ayran gut zu.
+179|Nachtschicht. Die Thermoskanne braucht Kaffee.
+180|Ich hab meine Brille dabei, jetzt kann ich die Schilder lesen.
+181|Du bist Heinrichs Enkel, das seh ich sofort.
+182|Ich komm ganz gemächlich, ich hab keine Eile, mein Junge.
+183|Als junges Ding hab ich hier immer Himbeerbonbons gekauft.
+184|Früher wurde beim Kaufmann noch alles abgewogen.
+185|Die Enkelin von der Nachbarin heiratet, hast du schon gehört?
+186|Die Beine tun mir weh, aber ohne einen Besuch bei dir geht's nicht.
+187|Früher waren diese Regale noch Holzkisten.
+188|Meine Enkelin hat nach dir gefragt. Du gefällst ihr.
+189|Sag die Preise schön laut, mein Junge, ich hör nicht mehr so gut.
+190|Grüß dich, mein Junge.
+191|Dein Opa ist seit vierzig Jahren mein Freund.
+192|Komm grad aus der Kirche, nur noch schnell das Brot.
+193|Diese Theke hat Heinrich mit eigenen Händen gebaut.
+194|Gottes Segen für dein Geschäft.
+195|So ist das im Alter, jeden Tag derselbe Weg.
+196|Nach dem Gottesdienst geht's nicht ohne Brot nach Hause.
+197|Vierzig Jahre haben Heinrich und ich an dieser Ecke Kaffee getrunken.
+198|Die Enkel kommen, da hol ich Süßigkeiten.
+199|Möge dir alles gelingen, mein Junge.
+200|Hi! Bin aus der Bib geflüchtet.
+201|Kurze Kaffeepause, bin gleich wieder weg.
+202|Geht auch Karte? Ich hab nie Bargeld dabei.
+203|Projektabgabe um Mitternacht, ich brauch Energie.
+204|Im Wohnheim haben alle bei mir was bestellt.
+205|Ich hab ein Foto vom Laden gemacht, voll süß.
+206|Kaffee auf dem Campus ist mega teuer, du bist meine Rettung.
+207|Heute ist meine Präsentation, drück mir die Daumen!
+208|Ich bring auch meine Freundinnen mit.
+209|Ich brauch Energie, aber bitte was Gesundes.
+210|Guten Tag, ich habe es etwas eilig.
+211|Mein nächster Termin ist in fünf Minuten.
+212|Geht es etwas schneller?
+213|Mein Telefon steht nicht still, entschuldigen Sie.
+214|Ich nehme ein paar Sachen fürs Büro mit.
+215|Ich komme vom Gericht. Langer Tag.
+216|Drei Verhandlungen heute, mir schwirrt der Kopf.
+217|Ich dachte schon, ich hätte meine Karte vergessen. Da ist sie, zum Glück.
+218|Ich komme hierher, weil es bei Ihnen schnell geht.
+219|Ich muss noch schnell etwas fürs Abendessen besorgen.
+220|Komm grad vom Training, hab Hunger.
+221|Hey, Chef!
+222|Heute zehn Kilometer gelaufen.
+223|Wollte eigentlich nach Protein fragen, aber egal.
+224|Heute Abend Bolzplatz, kommst du mit?
+225|Wasser, ganz viel Wasser.
+226|Heute Abend ist Kick, das Team will Wasser.
+227|Heute war Muskeltag, ich bin platt.
+228|Sportlerernährung: Banane, Wasser und ein Stück Schokolade.
+229|Tor geschossen, das muss gefeiert werden.
+230|Oho, der Laden hat wieder auf! Sehr schön.
+231|Die Rente ist da, dacht ich, ich schau mal rein.
+232|In der Stammkneipe haben wir über dich geredet. Du machst das gut.
+233|Der Doktor sagt, kein Zucker mehr, aber…
+234|Spielst du eigentlich Skat?
+235|Schnell die Kekse kaufen, bevor meine Frau es sieht.
+236|Als Rentner hat man Zeit ohne Ende, mein Junge.
+237|In der Kneipe reden wir über dich. Nur Gutes.
+238|Meine Frau hat mir den Zettel mitgegeben, und ich hab die Brille vergessen.
+239|Ich war früher selbst Geschäftsmann, ich kenn das.
+240|Nachbar, hast du Kleingeld in der Kasse?
+241|Bei mir in der Metzgerei erwarte ich dich aber auch.
+242|Händler kauft beim Händler, so ist das.
+243|Heute kam die Fleischlieferung, deshalb bin ich spät dran.
+244|Mein Lehrling ist abgehauen, ich steh wieder allein da.
+245|Na, läuft's, Nachbar?
+246|Nachbar, wie laufen die Geschäfte heute?
+247|Unter uns Händlern: Ich kauf bei dir.
+248|Hab den Laden meinem Lehrling überlassen. Fünf Minuten.
+249|Der Kette zum Trotz: Wir Kiezhändler halten zusammen.
+250|Hello! Hallo!
+251|Very nice shop! Sehr schön!
+252|„Tante Emma“? Who is Emma?
+253|Coffee, please? Kaffee!
+254|Danke… äh, danke schön!
+255|Wow, a real Tante-Emma-Laden!
+256|Heute… Sonne… sehr schön!
+257|Sesamring! I love this thing!
+258|Danke, mein Freund!
+259|„Tante-Emma-Laden“ is my favorite German word!
+260|Das Übliche, du weißt ja.
+261|Wie jeden Tag, ich bleib mir treu.
+262|Gleiche Zeit, gleiche Bestellung.
+263|Wenn du mich siehst, weißt du schon, was ich nehme.
+264|Macht der Gewohnheit, ich bin jeden Tag hier.
+265|Morgen! Du bist ja früh dran.
+266|Guten Morgen, ist das Brot noch warm?
+267|Einen schönen guten Morgen.
+268|Gut, dass du so früh schon offen hast.
+269|Guten Abend, gerade noch geschafft.
+270|Damit auf dem Abendbrottisch nichts fehlt.
+271|Den ganzen Tag auf den Beinen – du ja auch.
+272|Guten Abend, Nachbar.
+273|Die Wände strahlen ja richtig!
+274|Sogar der Farbgeruch ist angenehm.
+275|Die neuen Fliesen sehen toll aus.
+276|Was für ein schöner Boden!
+277|Oh, hier drin ist es richtig hell geworden.
+278|Jetzt kann ich die Preisschilder endlich lesen.
+279|Der Laden ist ja riesig geworden!
+280|Wenn Opa Heinrich das sehen könnte, er würde weinen.
+281|Ein Kühlschrank! Eiskalt!
+282|Endlich gibt's auch was Kaltes.
+283|Gäb's hier doch auch %s!
+284|Wenn du %s reinholst, kauf ich sofort.
+285|%s hab ich nicht gefunden. Kommt da noch was?
+286|Wenn du noch %s verkaufen würdest, wär's perfekt.
+287|Danke, und gute Geschäfte!
+288|Danke, auf dass die Kasse klingelt.
+289|Danke, prima gemacht!
+290|Ich komm wieder.
+291|Möge dein Laden immer brummen.
+292|Dann mal frohes Schaffen.
+293|Vielen Dank, bis bald.
+294|Der Laden deines Opas ist in guten Händen.
+295|Flott bist du, bravo!
+296|Ich erzähl's den Nachbarn.
+297|Danke, wird schon schmecken.
+298|Wie gut, dass es dich im Viertel gibt.
+299|Na dann, mach's gut.
+300|Ich warte schon ewig, ich geh!
+301|Was für eine Schlange…
+302|So nicht, lass gut sein!
+303|Das Essen steht auf dem Herd, ich kann nicht warten.
+304|Morgen komm ich eben früher.
+305|Na gut, ein andermal.
+306|Mir tun die Füße weh, ich lass es.
+307|Was, %s schon alle?
+308|Mist, %s ausverkauft.
+309|Und %s? Nur ein leeres Regal…
+310|Dabei bin ich extra wegen %s gekommen.
+311|Schon wieder nix mit %s?
+312|Da fehlt was, zähl lieber nochmal.
+313|Beim Wechselgeld stimmt was nicht.
+314|Nachbar, ich glaub, du hast mir zu wenig gegeben.
+315|Die Rechnung geht nicht auf, schaust du nochmal?
+316|Du hast mir zu viel gegeben, hier, nimm zurück.
+317|Halt, halt, das ist zu viel. Ehrlich währt am längsten.
+318|Verzählt – der Rest gehört dir.
+319|Kannst du das anschreiben?
+320|Hab mein Portemonnaie zu Hause vergessen. Schreibst du's an?
+321|Anfang des Monats zahl ich, schreib's bitte an.
+322|Dein Opa hat immer angeschrieben. Machst du das auch?
+323|Wenn das Gehalt kommt, bring ich's vorbei, okay?
+324|Vergelt's Gott, das vergess ich dir nicht.
+325|Danke, ich bring's noch vor Monatsanfang.
+326|Du bist wie dein Opa. Danke dir.
+327|Na gut, ich schau mal in die Taschen… gefunden.
+328|Schon gut, ich zahl bar.
+329|Tja, was soll's, dann eben bar.
+330|Und eine Tüte, bitte.
+331|Gibst du mir noch eine Tüte, wenn's keine Umstände macht?
+332|Das krieg ich nicht in die Hand, ich brauch 'ne Tüte.
+333|Hab meinen Beutel vergessen, ich nehm 'ne Tüte.
+334|Karte geht nicht? Na gut, dann bar.
+335|Kein Kartenterminal hier? Dann krame ich Kleingeld raus.
+336|Mit Karte geht's also nicht. Okay.
+337|Ich wollte doch 'ne Tüte… egal, ich nehm mir eine.
+338|Du hast die Tüte vergessen, ich hab mir selbst eine genommen.
+339|Ich wollte doch gar keine Tüte!
+340|Nimm die Tüte zurück, ich hab 'ne Tasche dabei.
+341|Der Markt steht euch richtig gut.
+342|Ich liebe Heinrichs Markt.
+343|Alles an einem Ort gefunden, danke.
+344|Bei %s hat der Preis angezogen.
+345|Auf dem Wochenmarkt gab's %s billiger, aber egal.
+346|Was ist das für ein Preis für %s?
+347|Letzte Woche gab's %s doch billiger, oder?
+348|Otto macht aus dem alten Laden was richtig Schönes, war grad da.
+349|Der Ortsvorsteher hat mal wieder Ärger mit dem Bürgersteig.
+350|Die junge Apothekerin hat sich verlobt, hab ich gehört.
+351|Ich glaub, die Katze von der Ecke ist in den Markt gezogen!
+352|Das ganze Viertel redet über Heinrichs Markt.
+353|In der Nebenstraße macht wohl eine Bäckerei auf.
+354|So früh am Morgen und schon alles blitzblank.
+355|Guten Abend! Die Kassen sind ja immer noch voll.
+356|Der Markt ist gewachsen, aber ich nehm immer noch dasselbe.
+357|Die Gänge sind neu, aber ich hab meinen Platz gefunden.
+358|Ihr seid jetzt ein Markt, aber das Anschreibebuch gibt's noch, oder?
+359|Groß geworden und trotzdem die Alten geblieben. Danke euch.
+360|So viele Kassen! Zu meiner Zeit gab's eine einzige Theke.
+361|Erst grüßen, dann kassieren. Das gilt hier also auch.
+362|Volle Regale – da lacht mir das Herz, mein Junge.
+363|Otto kümmert sich gut um den alten Laden, keine Sorge.
+364|Heinrichs Markt… du hast meinen Namen lebendig gehalten, mein Junge.
+365|Deine Aushilfen sind flink, aber behalt sie im Auge.
+366|Feierabend! Meinen Wocheneinkauf mach ich jetzt hier.
+367|Der Markt ist so schön geworden!
+368|Wagen voll, ich komm zur Kasse.
+369|Wer hat die ganzen Regale eingeräumt? Respekt.
+370|Der Markt ist gewachsen. Wenn du Wandfarbe brauchst, du hast meine Nummer.
+371|Die Schreibwarenabteilung ist mir eine große Hilfe.
+372|Die Preisschilder sind immer noch so ordentlich, bravo.
+373|Ich hatte Elternabend, ich bin erledigt.
+374|Noch ein Parkplatz dazu, dann wär's perfekt.
+375|Die Kaffeeabteilung ist legendär.
+376|Mit Karte geht's, oder?
+377|Abgabe heute Nacht, ohne Snacks geht gar nix.
+378|Mit so vielen Kassen geht es schnell, danke.
+379|Ich hole Snacks fürs Büro.
+380|Jetzt noch eine Protein-Ecke…
+381|Ich kauf schon mal für heute Abend ein.
+382|Dein Opa wäre so stolz, so ein großer Markt!
+383|Den Wagen schieb ich selbst, auch wenn die Knie nicht mehr wollen.
+384|Das ist jetzt der größte Markt im ganzen Viertel.
+385|Das Ortsamt bräuchte mal 'ne Packung Kaffee.
+386|Alles ruhig im Viertel, nur bei euch brennt noch Licht.
+387|Wie soll ich denn so viele Schaufenster im Auge behalten?
+388|Die Instantnudeln retten uns das Leben, Alter.
+389|Darf ich den Einkaufswagen schieben?
+390|Ist deine Katze mit in den Markt gezogen?
+391|Mama wartet im Auto, schnell bitte.
+392|Das ist mein allerliebster Markt.
+393|In diesem riesigen Markt hab ich mich glatt verlaufen, mein Junge.
+394|Dein Opa ist seit vierzig Jahren mein Freund. Er wäre stolz auf dich.
+395|Gottes Segen – was für ein großer Laden.
+396|Oho, ein richtiger Markt! Sehr schön.
+397|Ich war früher auch Geschäftsmann, aber so was hab ich nie gesehen.
+398|Nachbar, der alte Laden ist in guten Händen, keine Sorge.
+399|Händler kauft beim Händler, so ist das.
+400|Im alten Laden war das Brot heute früh weg, da bin ich hergekommen.
+401|Gute Geschäfte, Chef!
+402|Die Theke von deinem Opa wisch ich jeden Morgen ab.
+403|Very big market! Sehr groß!
+404|Danke schön!
+405|Too long… zu lang! Bye!
+406|Sorry, my tour bus fährt gleich!
+407|My guide is waiting, der Reiseleiter wartet!
+408|Schlange very long… bye bye.
+409|Museum closes soon, ich muss gehen!
+410|Thank you! Danke!
+411|Sehr schön! Very kind!
+412|Danke schön, bye bye!
+413|Best shop im ganzen Viertel!
+414|Five stars! Fünf Sterne!
+415|I will tell my friends, meine Freunde!
+416|Lovely! Tschüss!
+417|%s… no? Nicht da?
+418|No %s? Oh, traurig.
+419|I wanted %s… gibt's nicht?
+420|%s finished? Ausverkauft?
+421|I cannot find it… nicht gefunden. Bye!
+422|Where is it? Hmm, okay, tschüss.
+423|Sorry… Rückgeld not correct? Zu wenig?
+424|Hmm, Wechselgeld… some missing?
+425|I think this is less, zu wenig.
+426|Too much! Zu viel, take back.
+427|No no, this is too much. Zu viel!
+428|You gave me extra, here, zurück.
+429|Bag, please? Tüte!
+430|One Tüte, please.
+431|Plastic bag? Tüte, bitte.
+432|No card? Okay, cash. Bargeld!
+433|Card not working? No problem, Euro hab ich.
+434|Ah, only cash. Okay, gut!
+435|I asked a bag… Tüte? Never mind.
+436|You forgot Tüte, I take one, okay?
+437|No bag, thank you! I have backpack.
+438|Keine Tüte, Rucksack ja. Thank you!
+439|Electricity gone? Kein Strom? Wow.
+440|Dark shop! Very Abenteuer!
+441|In my country also sometimes… kein Licht.
+442|No electricity… Bargeld then, okay.
+443|Everywhere dark, here Licht! Smart!
+444|Generator! Very clever, schlau!
+445|%s expensive? So teuer!
+446|Hmm, %s… im Hotel cheaper.
+447|%s Preis… Touristenpreis?
+448|Do you have %s? Nein? Schade!
+449|Ich suche %s… maybe morgen?
+450|%s… nicht da? Next time, bitte!
+451|Ich hab so lange gewartet, Mama wird sauer!
+452|Gleich fährt mein Schulbus, ich muss los!
+453|Mir ist langweilig, ich geh.
+454|Mama hat gesagt, ich soll schnell kommen. Dann eben nicht!
+455|Gleich ist Anpfiff, meine Freunde warten!
+456|Danke schön!
+457|Danke, tschüss!
+458|Juhu! Danke schön!
+459|Morgen komm ich wieder!
+460|Schöne Grüße von Mama!
+461|Vielen Dank, tschüssi!
+462|Hab nicht gefunden, was ich suche. Mama wird sauer…
+463|Gibt's nicht? Dann guck ich woanders.
+464|Du, ich glaub, da fehlt Rückgeld.
+465|Meine Mama zählt nach, da fehlt was!
+466|Kannst du nochmal zählen?
+467|Du hast mir zu viel gegeben, hier.
+468|Das ist zu viel. Mama sagt, das muss man zurückgeben.
+469|Du hast dich verzählt, der Rest gehört dir.
+470|Krieg ich eine Tüte?
+471|Das passt nicht in meine Hände, ich brauch 'ne Tüte.
+472|Darf ich eine Tüte haben?
+473|Ich wollte doch eine Tüte…
+474|Du hast die Tüte vergessen, ich hab mir eine genommen.
+475|Ich wollte doch gar keine Tüte!
+476|Das kommt in meinen Ranzen, ich brauch keine Tüte.
+477|Der Strom ist weg, voll gruselig!
+478|Einkaufen im Dunkeln, voll spannend!
+479|Bei uns zu Hause ist er auch weg, der Fernseher ist aus.
+480|Pass auf, dass das Eis nicht schmilzt!
+481|Überall dunkel, nur hier ist Licht. Super!
+482|Was brummt da so? Ist das ein Generator?
+483|Die Katze von der Ecke hat Junge gekriegt, fünf Stück!
+484|Vor der Schule kommt eine Bremsschwelle hin.
+485|Morgen haben wir Klassenausflug!
+486|Wir haben einen neuen Schüler in der Klasse.
+487|Im Park gibt's eine neue Schaukel.
+488|Boah, der Preis für %s ist voll hoch!
+489|Für %s reicht mein Taschengeld nicht…
+490|Letztes Mal gab's %s billiger!
+491|Guten Morgen!
+492|Ich komm noch schnell vor der Schule vorbei.
+493|Morgen! Schnell, bevor der Schulbus kommt.
+494|Guten Abend!
+495|Mama hat mich fürs Abendessen geschickt.
+496|Ich muss heim, bevor es dunkel wird.
+497|Ich nehm immer dasselbe, weißt du ja.
+498|Nach der Schule bin ich jeden Tag hier!
+499|Das Übliche, bitte!
+500|Hab's nicht gefunden…
+501|Nicht gefunden. Dann ein andermal.
+502|Krüger, Filialleiter der SparKette. Wir sind jetzt Nachbarn. Herzlichen Glückwunsch… Ihnen.
+503|Mit diesen verstaubten Regalen wollen Sie uns Konkurrenz machen? Na dann, viel Erfolg.
+504|Sie haben mehr Kunden? Glückssache. Das geht vorbei.
+505|Die Zentrale erkundigt sich nach Ihnen. Man ist dort… nicht amüsiert.
+506|Wie lange wollen Sie das mit dem Anschreiben eigentlich noch machen?
+507|Ihre Preise sind gar nicht schlecht. Bei wem kaufen Sie ein?
+508|Bei uns gibt's keine Schlange an der Kasse. Bei Ihnen offenbar auch nicht. Interessant.
+509|Unsere Kassiererin scannt in drei Sekunden. Und Sie?
+510|Immer noch anschreiben? Wir haben 2026, mein Lieber.
+511|Haben Sie unsere Aktion gesehen? Halber Preis!
+512|Dieser Laden gehört ins Museum. Ins Museum!
+513|Das Viertel hat sich an uns gewöhnt. Nehmen Sie's nicht so schwer.
+514|Ein spannendes Rennen, nicht wahr?
+515|Eines Tages verkaufen Sie uns diesen Laden. Sie werden sehen.
+516|Konkurrenz belebt das Geschäft… unseres.
+517|Ich nehme eins von diesen Broten. Unsere sind aus.
+518|Die Theke ist immer noch stabil. Die hab ich damals extra solide bauen lassen.
+519|Erst grüßen, dann kassieren.
+520|Schau dir das Regal an. Zu meiner Zeit war das leer.
+521|Der Kaffee ist gut geworden, mein Junge.
+522|Die Kette da drüben? Herz können die nicht verkaufen, so wie wir.
+523|Anschreiben ist Vertrauenssache, vergiss das nicht.
+524|Schon Hildes Mutter hat hier ihr Brot gekauft.
+525|Halt die Rechnung sauber, der Rest kommt von allein.
+526|Bist doch nicht etwa müde? Ich hab hier dreißig Jahre gestanden.
+527|Heinrich! Dich hab ich ja ewig nicht gesehen!
+528|Oho, Heinrich, bist du etwa zurück im Laden?
+529|Heinrich, dein Enkel schuftet wie ein Löwe, alle Achtung.
+530|Ich hab dir heute zugesehen, mein Junge. Jetzt bist du ein echter Meisterkrämer.
+531|Flinke Hände, saubere Rechnung. Ich bin stolz auf dich.
+532|Heute warst du ein bisschen hektisch, macht nichts. Ich komm wieder, dann sehen wir weiter.
+533|In der Ruhe liegt die Kraft. Sei nächstes Mal etwas sorgfältiger.
+534|Das Brot bei der Kette drüben soll alt sein, hast du gehört?
+535|Bei der Kette kennt die Kassiererin keinen. Bei dir ist das anders.
+536|Die Nachbarn reden ständig über dich. Nur Gutes.
+537|Der Filialleiter von der Kette läuft ganz schön gereizt rum.
+538|Die Angebote von der Kette sind schon verlockend, ehrlich gesagt.
+539|Alle gehen rüber. Du musst dir was einfallen lassen.
+540|Die Kette hat im ganzen Viertel Prospekte verteilt.
+541|Deine Preise kamen mir ein bisschen hoch vor.
+542|Horsts Sohn ist vom Bund zurück.
+543|Nachtwächter Helmut geht wohl bald in Rente, sagt man.
+544|Frau Hildes Enkelin heiratet bald, das wird eine große Hochzeit.
+545|Morgen Abend ist Derby, leg genug Sonnenblumenkerne hin!
+546|Morgen ist Fußball, da trifft sich das Viertel bei dir.
+547|Das Ordnungsamt soll morgen kontrollieren.
+548|Die Stadt will morgen die Läden abklappern, heißt es.
+549|Weihnachten steht vor der Tür. Hast du genug Zucker und Schokolade da?
+550|Morgen ist Weihnachten, da kommen die Kinder mit ihrem Geschenkgeld.
+551|Morgen soll der Strom abgestellt werden, hast du gehört?
+552|Es riecht nach Schnee. Morgen sind vielleicht die Straßen dicht.
+553|Beim Großhändler munkelt man von einer Preiserhöhung.
+554|Die Hochzeitsvorbereitungen laufen, da kommt eine große Bestellung.
+555|Opa Heinrich will morgen vorbeikommen!
+556|Schon wieder kein Strom! Was macht die Stadt eigentlich?
+557|Hören diese Stromausfälle nie auf? Der wievielte ist das diesen Monat?
+558|Hab's dem Ortsvorsteher gesagt, der hat der Stadt geschrieben. Nichts passiert.
+559|Zu Hause kein Strom, hier kein Strom. Ich geb's auf.
+560|Hoffentlich verdirbt nichts im Kühlschrank…
+561|Meine Karte geht jetzt bestimmt nicht, ich zahl lieber bar.
+562|Der Bürgermeister sollte mal hier vorbeikommen, dann würde er's verstehen!
+563|Das ganze Viertel ist dunkel, nur bei dir brennt Licht. Respekt!
+564|Du hast dir einen Generator geholt? Clever.
+565|Überall dunkel, nur dein Laden leuchtet.
+566|Frohe und gesegnete Weihnachten!
+567|Frohe Weihnachten!
+568|Ich hab Geld von Oma gekriegt, ich kauf Süßigkeiten!
+569|Drüben gibt's %s billiger, aber egal.
+570|Regale voll, Laden sauber. Glückwunsch, machen Sie weiter so.
+571|Leere Regalfächer, fehlende Preisschilder. Da muss ich leider ein Bußgeld verhängen.
+572|Diese Preise sind Wucher! Ich nehme das zu Protokoll, das gibt ein Bußgeld.
+573|Ordnungsamt. Ich kontrolliere die Regale und die Preisauszeichnung.
+574|KASSE 2
+575|KASSE %d
+576|Lebensmittel
+577|Frühstück
+578|Körperpflege
+579|Snacks
+580|Kaffee · Konserven
+581|Soßen · Papier
+582|Schreibwaren
+583|Rasur · Pflege
+584|Tierbedarf
+585|Milch · Getränke
+586|Wurst · Käse
+587|Backwaren
+588|Noch dreißig Tage, mein Junge, dann bin ich Rentner. Meine letzten Schichten verbringe ich im Licht deines Ladens.
+589|Noch fünfundzwanzig Schichten. Meine Frau plant schon den Garten.
+590|Letzte Nacht standen zwei Lastwagen vor der Kette, bis zum Morgen. Hoffentlich nichts Schlimmes.
+591|Noch fünfzehn Tage. Wie viele Winter ich mit deinem Opa an dieser Ecke verbracht hab, das glaubst du nicht.
+592|Noch neun Schichten. Der Junge, der nach mir kommt, ist in Ordnung. Ich vertrau ihn dir an.
+593|Noch drei Nächte. Meine Trillerpfeife lass ich dir da, als Andenken.
+594|Heute ist meine letzte Schicht, mein Junge. Lass dein Licht in diesem Viertel nie ausgehen.
+595|Meine Enkelin Jule hat sich verlobt, Ende des Monats ist Hochzeit! Alles kauf ich bei dir.
+596|Die Einladungen sind gedruckt. Deine bring ich dir auch vorbei.
+597|Wir waren bei der Brautkleidanprobe. Ich hab geweint, mein Junge, so geweint.
+598|Das Hochzeitsessen kochen die Frauen aus dem Viertel. Die Zutaten holen wir bei dir.
+599|Noch drei Tage! Ich schreib die Liste. Dass mir ja kein Regal leer ist!
+600|Jules Hochzeit war wunderschön. Alle haben nach deinen Süßigkeiten gefragt.
+601|Diesen Monat ist Ortsbeiratswahl. Ich trete wieder an, das Viertel kennt mich.
+602|Das mit dem Bürgersteig ist durch, die Stadt hat's versprochen. Vor der Wahl wird's gemacht.
+603|Der Gegenkandidat ist auch ein netter Kerl, aber Erfahrung ist was anderes. Was meinst du?
+604|Noch drei Tage bis zur Wahl. Ich bin müde, aber fürs Viertel lohnt es sich.
+605|Die Wahl ist vorbei! Das Viertel hat mir wieder vertraut. Ich geb dir ein Bier aus.
+606|Alter, die Prüfungsphase hat angefangen. Bis nächste Woche leb ich nur von Chips und Kaffee.
+607|Die erste Klausur lief gar nicht schlecht, Bro. Und das BAföG ist da: Heute zahl ich meine ganzen Schulden.
+608|Mein Mitbewohner ist ausgezogen, jetzt zahl ich die Miete allein. Das Monatsende wird hart.
+609|Alter, ich hab ein Praktikum! Und keine Sorge: nicht in der Zentrale von der Kette drüben.
+610|Prüfungen vorbei, alle bestanden! Dank dem Kaffee aus diesem Laden.
+611|Meine Abschlussarbeit muss diesen Monat abgegeben werden. Kein Schlaf, viel Kaffee.
+612|In meiner Arbeit geht's um Läden: Tante-Emma-Laden gegen Supermarktkette. Darf ich über dich schreiben?
+613|Meine Professorin war begeistert, am meisten vom Foto deines Ladens.
+614|Abgegeben! Morgen ist die Abschlussfeier, komm doch vorbei.
+615|Ich hab meinen Abschluss! Von meinem ersten Gehalt geh ich bei dir einkaufen.
+616|Am Gericht hat ein großer Prozess begonnen. Diesen Monat wird es bei mir immer spät.
+617|Die Verhandlung wurde vertagt. Noch eine Woche Rennerei.
+618|Der Prozess ist vorbei, wir haben gewonnen! Zum ersten Mal früh Feierabend, können Sie sich das vorstellen?
+619|Ich gehe in den Urlaub. Vorher wollte ich noch kurz bei Ihnen vorbeischauen.
+620|Meine Frau ist schwanger, diesen Monat kommt das Baby. Ich fahr jetzt auch nachts Taxi.
+621|Wir haben das Kinderzimmer gestrichen, rosa! Es wird ein Mädchen.
+622|Der Arzt sagt, es kann jeden Moment so weit sein. Mein Handy ist immer an.
+623|Wir haben unsere Kleine Frieda genannt, wie ihre Oma. Die Pralinen gehen auf mich!
+624|Frieda hat mich zum ersten Mal angelächelt. Ihr Foto hängt jetzt im Taxi.
+625|In der Kneipe reden alle über dich: „Heinrichs Enkel bietet der Kette die Stirn.“
+626|Ich hab irgendwo mein Portemonnaie verloren, mein Rentnerausweis war drin. Falls es jemand sieht…
+627|Der Doktor sagt, ich soll mit dem Zucker aufhören. Statt Keksen kauf ich jetzt Obst. Vielleicht.
+628|Ich hab das Skatturnier in der Kneipe gewonnen! Das Preisgeld geht an dich, gönn dir mal 'nen Kaffee.
+629|Die Kette hat eine Fleischtheke aufgemacht. Bei mir im Laden ist es jetzt auch leer, Nachbar.
+630|Wir Händler müssen zusammenhalten. Ich empfehle dich meinen Kunden, du mich deinen.
+631|Meine Kunden kommen zurück! Das Fleisch bei der Kette taugt nichts, das haben jetzt alle gemerkt.
+632|Herr Krüger war auch bei mir. Der Mann ist fertig. Die Zentrale macht ihm Druck.
+633|Hallo! Ich bin Jack. Ich lerne Deutsch. Kaffee… bitte?
+634|Guten Morgen! Heute… schön… Wetter! Richtig?
+635|Ich komme aus Amerika. Dieses Viertel ist so… warm. Mein Herz ist warm.
+636|Meine Freunde fragen: „Wo einkaufen?“ Ich sage: Heinrichs Laden!
+637|Morgen fliege ich nach Hause. Danke schön. Dieser Laden war mein Kiez.
+638|Heinrich war in jungen Jahren ein richtig fescher Kerl, weißt du das? An dieser Theke haben wir uns kennengelernt, bei einem Pfund Zucker.
+639|Dein Opa hat mir jedes Weihnachten Himbeerbonbons zurückgelegt. Machst du das auch?
+640|Meine Weihnachtsbonbons hab ich bekommen. Genau wie bei deinem Opa. Danke dir, mein Junge.
+641|Heinrich und ich haben uns beim Bund kennengelernt. Als er den Laden aufgemacht hat, hab ich die Ziegel mitgeschleppt.
+642|Deinem Opa geht's dieser Tage nicht so gut, heißt es, die Knie machen nicht mit. Aber am zwanzigsten Tag kommt er, das weiß ich.
+643|Heinrich ist so stolz auf dich. Er erzählt mir ständig von dir.
+644|Auf dem Bau gibt's kaum noch Arbeit, Nachbar. Ich war beim Bau von der Kette dabei, das ist jetzt auch vorbei.
+645|Seit zwei Wochen sitz ich zu Hause. Meine Frau näht für die Leute, Gott sei Dank.
+646|Ich hab auf einer neuen Baustelle Arbeit gefunden! Sogar als Vorarbeiter.
+647|Das Hobbyturnier im Viertel fängt an, unser Team heißt „Tante Emma 04“! Den Namen hast du uns quasi gegeben.
+648|Viertelfinale! Das Wasser fürs ganze Team holen wir bei dir.
+649|Wir sind im Finale! Komm gucken, lass die Aushilfe mal eine Stunde den Laden machen.
+650|Wir sind Meister! Dürfen wir den Pokal in dein Schaufenster stellen?
+651|Ich habe der Klasse das Thema „Die Läden in unserem Viertel“ gegeben. Die Kinder werden über Sie berichten.
+652|Meine Schüler haben Ihren Laden gemalt. Schauen Sie, das hier ist das schönste.
+653|Darf ich bei einem Schulausflug mit den Kindern herkommen? Sie sollen sehen, was ein Tante-Emma-Laden ist.
+654|Ich hab einen neuen Job! Ich bin Helferin in der ersten Apotheke im Viertel!
+655|In der Apotheke ist so viel los. Abends komm ich als Allererstes hierher.
+656|Mein Chef hat mich fest übernommen! Ich hol was Süßes zum Feiern.
+657|Du, der große Markt drüben ist riesig, aber da sagt keiner „Na, mein Großer?“ zu mir.
+658|Ich bin Kapitän in meiner Mannschaft! Mama hat gesagt, ich soll's dir erzählen.
+659|Mein Zeugnis ist da, lauter Einsen! Da hab ich mir eine Schokolade verdient, oder?
+660|Ich spar in meinem Sparschwein, ich kauf mir ein Fahrrad!
+661|Mein Sparschwein ist halb voll! Aber mit der Schokolade aufhören schaff ich nicht.
+662|Ich hab mein Fahrrad! Ich wollt's dir zeigen, es steht vor der Tür.
+663|Krüger, Filialleiter der SparKette. Wir sind jetzt Nachbarn. Ich wünsche Ihnen viel Glück… Sie werden es brauchen.
+664|Haben Sie unsere Rabattwoche gesehen? Die Zentrale sagt: „Macht den Tante-Emma-Laden platt.“ Nichts Persönliches.
+665|Das Ordnungsamt haben wir nicht gerufen, ehrlich. Aber dass es bei Ihnen war, kam uns gelegen, das geb ich zu.
+666|Der Geschäftsführer ist mit den Zahlen dieser Filiale unzufrieden. Ihretwegen… bravo.
+667|Das Gespräch mit Ihnen neulich abends hat mir gutgetan. Ich habe der Zentrale einen Bericht geschrieben, mal sehen.
+668|Die Zentrale überlegt, diese Filiale zu schließen. Das hätte ich Ihnen eigentlich nicht sagen dürfen.
+669|Anruf von Opa
+670|Am Telefon zitterte Opa Heinrichs Stimme: „Wie war dein erster Tag, mein Junge? Hat dich die Theke gemocht?“\n\nDu hast ihm von den Kunden erzählt, von den Regalen, vom Kaffee. Er hat lange gelacht. „In dreißig Tagen komm ich vorbei und schau mir alles an“, sagte er. „Also streng dich an.“
+671|Lichter gegenüber
+672|Als du den Rollladen heruntergelassen hast, war die Ecke gegenüber taghell. Das riesige Schild der SparKette tauchte das Viertel in blaues Licht.\n\nNachtwächter Helmut kam zu dir: „Viel Licht, aber keine Wärme da drüben. Mach dir keine Sorgen.“
+673|Besuch an der Tür
+674|Nachtwächter Helmut zeigte auf die weiße Katze vor der Tür: „Die liegt seit drei Tagen hier. Dein Opa hat ihr immer Futter hingestellt und sie Flocke genannt. Das muss Flockes Junges sein.“
+675|Ganz unten im Regal
+676|Beim Putzen nach Feierabend hast du ganz unten im Regal ein altes Lederportemonnaie gefunden. Darin: {tl:60000} und der Rentnerausweis von Onkel Karl.
+677|Ein Kapitel geht zu Ende
+678|Zehn Tage sind vergangen. Die Regale sind voll, das Viertel kennt dich. Aber die Kette gegenüber schläft nicht: Aus der Zentrale kommen angeblich neue Aktionen.\n\nOpa Heinrich sagte am Telefon nur: „Jetzt fängt die echte Prüfung an, mein Junge.“
+679|Malermeister Horst
+680|Malermeister Horst kam, als der Rollladen runterging, und wich deinem Blick aus: „Nachbar, auf der Baustelle ist Schluss. Was ich bei dir angeschrieben hab, kann ich eine Weile nicht zahlen. Ist mir peinlich, aber ich musste es dir sagen.“
+681|Das Wahlplakat
+682|Ortsvorsteher Reinhard kam mit einem aufgerollten Plakat: „Ich trete zur Wahl an. Hängst du das in dein Schaufenster? Das ganze Viertel kommt hier vorbei.“\n\nDer Gegenkandidat ist allerdings auch einer deiner Stammkunden.
+683|Wer hat sich beschwert?
+684|Als das Ordnungsamt weg war, flüsterte Otto: „Die Beschwerde soll von drüben gekommen sein, sagen die Leute. Gesehen hab ich's nicht, aber…“\n\nDu hast rübergeschaut. Herr Krüger telefonierte hinter seiner Scheibe.
+685|Frohe Botschaft
+686|Taxifahrer Kai stürmte zur Tür herein: „Ich hab eine Tochter! Frieda! Ich verteil Pralinen im ganzen Viertel!“
+687|Opas Blick
+688|Opa Heinrich saß den ganzen Tag auf seinem Hocker und sah dir zu, ohne ein Wort zu sagen. Beim Gehen lehnte er seinen Stock an die Theke und legte dir die Hand auf die Schulter.\n\n„Dieser Laden kennt dich jetzt, mein Junge.“
+689|Herr Krüger
+690|Als du den Rollladen heruntergelassen hast, kam Herr Krüger von drüben. Die Krawatte gelockert, das Gesicht blass.\n\n„Die Zentrale macht mir Druck. Die Zahlen stimmen nicht. Darf ich auf einen Kaffee reinkommen? Ich kann mit niemandem reden.“
+691|Ein Angebot von drüben
+692|Diesmal kam Herr Krüger mit einer Liste: „Im Lager stehen Kartons, die bald ablaufen. Die Zentrale sagt: vernichten. Wär doch schade. Willst du sie zum halben Preis?“
+693|Letzte Schicht
+694|Nachtwächter Helmut kam in seiner letzten Schicht bei dir vorbei und legte seine Trillerpfeife auf die Theke.\n\n„Dreißig Jahre hab ich diese Straßen bewacht. Wenn in deinem Laden Licht brannte, war mir wohl. Morgen ist der große Tag, ich weiß. Alles Gute, mein Junge.“
+695|Du hast mein Portemonnaie gefunden! Mein Rentnerausweis, das Foto von meinem Enkel… Vergelt's Gott, mein Junge.
+696|Ich hab mein Portemonnaie verloren, mein Rentnerausweis war drin. Keiner hat's gesehen… Na ja.
+697|Ich hab einen neuen Job, Nachbar! Dass du mir die Schulden erlassen hast, vergess ich nicht. Eines Tages sind wir quitt.
+698|Ich hab die Wahl gewonnen! Mein Plakat hing in deinem Fenster, viele haben's da gesehen. Danke dir.
+699|Futternapf hinstellen
+700|Flockes Junges ist jetzt die Ladenkatze. Die Kinder werden begeistert sein.
+701|Dem Wächter geben
+702|Nachtwächter Helmut hat die Katze mit in sein Wachhäuschen genommen.
+703|Morgen Onkel Karl geben
+704|Onkel Karls Freude wird man ihm ansehen. Das lohnt sich.
+705|Beim Ortsamt abgeben
+706|Ortsvorsteher Reinhard bringt das Portemonnaie zu seinem Besitzer.
+707|Hat ja keiner gesehen…
+708|{tl:60000} wandern in die Kasse. Aber irgendwas in dir zieht sich zusammen.
+709|Schulden erlassen
+710|Horst kamen die Tränen. Diese gute Tat vergisst das Viertel nicht.
+711|Horst
+712|Zahl, wenn du Arbeit hast
+713|Horst bedankte sich: „Versprochen, vom ersten Lohn.“
+714|Plakat aufhängen
+715|Reinhards Plakat hängt im Schaufenster. Seine Anhänger kommen jetzt öfter zu dir.
+716|Der Laden ist für alle da
+717|Reinhard war etwas gekränkt, hat's aber verstanden: „Hast recht. Dein Opa war genauso.“
+718|Geschenk fürs Baby ({tl:20000})
+719|Kai fiel dir um den Hals, als er das Geschenk sah: „Friedas erstes Geschenk ist von dir!“
+720|Gratulieren
+721|Kai schüttelte dir die Hand und ließ eine Handvoll Pralinen auf der Theke liegen.
+722|Kaffee machen, zuhören
+723|Herr Krüger erzählte eine Stunde lang: von der Zentrale, den Zielen, seiner Familie. Beim Gehen sagte er: „Du bist ein guter Kerl.“
+724|Wir schließen, tut mir leid
+725|Herr Krüger nickte und ging im Dunkeln über die Straße zurück.
+726|Nehmen ({tl:100000})
+727|Die Kartons stehen in deinem Lager. Herr Krüger atmete auf: „Ich steh in deiner Schuld.“
+728|Nicht nötig
+729|Herr Krüger lächelte verständnisvoll und faltete die Liste zusammen.
+730|Der dreißigste Tag
+731|Am Morgen standen Lastwagen an der Ecke gegenüber. Das Viertel war dir treu geblieben; die Kassen der SparKette waren leer.
+732|Am Morgen standen Lastwagen an der Ecke gegenüber. Bei der Kette war zwar noch was los, aber die Zentrale hatte die Verluste dieser Filiale satt.
+733|Herr Krügers Angebot
+734|Gegen Abend kam Herr Krüger im Anzug, eine Mappe in der Hand.\n\n„Die Zentrale macht hier dicht. Regale, Kassen, Lager… alles steht zum Verkauf. Die Leute verlieren ihre Jobs. Du kennst dieses Viertel am besten. Übernimmst du den Markt?“
+735|Opa Heinrich
+736|Am Abend kam Opa Heinrich. Er sah sich die Mappe lange an, dann zog er seine Taschenuhr an der Kette hervor.\n\n„Fünfzig Jahre hab ich hinter dieser Theke gestanden. Wenn dieser riesige Laden da drüben jetzt Heinrichs Markt heißen soll, dann gehört mein Erspartes dir. Und diese Uhr auch. Es ist Zeit.“
+737|Ein neuer Kollege
+738|Herr Krüger zögerte kurz: „Noch etwas… Ich frage, weil du mir an dem Abend einen Kaffee gemacht hast: Darf ich dein stellvertretender Marktleiter werden? Diesmal will ich auf der richtigen Seite stehen.“
+739|Die SparKette gehört dir! Anzahlung %s, Opas Erspartes %s%s. Der Umbau von Heinrichs Markt hat begonnen; bis zur Eröffnung geht's mit dem Laden und den Filialen weiter.
+740|, der Rest von %s wird in zehn Tagen in Raten bezahlt
+741|Heinrichs Markt
+742|Am Morgen ging der Rollladen diesmal vor einem riesigen Schaufenster hoch. Auf dem Schild stand in großen Buchstaben: HEINRICHS MARKT.\n\nOpa Heinrich durchschnitt das Band, und das ganze Viertel applaudierte.
+743|Neue Ordnung
+744|Die Regale stehen jetzt in Gängen, die Kühlabteilung zieht sich über eine ganze Wand. Zwischen den Gängen wechselst du mit dem Knopf „Gänge“ links.\n\nDie Kasse gehört weiter dir. Und Opas Laden ist auch nicht zu: Otto kümmert sich darum und bringt jeden Tag ein kleines Einkommen.
+745|Unser Viertel
+746|Grünau
+747|Altmarkt
+748|Flussufer
+749|Uni-Viertel
+750|Gewerbegebiet
+751|Innenstadt
+752|Kaufkraft niedrig
+753|Kaufkraft mittel
+754|Kaufkraft hoch
+755|Getränke
+756|Haushalt
+757|Günstig
+758|Normal
+759|Teuer
+760|Sebastian
+761|Gabi
+762|Bernd
+763|Nicole
+764|Thomas
+765|Sabine
+766|Oliver
+767|Heike
+768|Carsten
+769|Anja
+770|Erik
+771|Franzi
+772|Erst musst du Tag 30 erreichen und in Heinrichs Markt umziehen.
+773|Eröffne erst %d Filialen (aktuell %d).
+774|Nötig in der Kasse: %s.
+775|%s: In der Kasse fehlen %s. Das Vertrauen in %s ist erschüttert.
+776|Die Lkw reichen nicht: %s lief mit halber Ware. Kauf einen Lkw.
+777|MegaMart hat eine Filiale eröffnet: %s! Dein Anteil dort ist gesunken.
+778|Marktbesitzer
+779|Du hast Heinrichs Markt eröffnet.
+780|Kettenbesitzer
+781|Du hast Heinrichs Kette gegründet.
+782|Regionalboss
+783|Vier Filialen und ein Zentrallager: Die halbe Stadt kennt dich.
+784|Einzelhandelskönig der Stadt
+785|Dein Stadtanteil liegt über 70 Prozent.
+786|Meisterkrämer
+787|Neuer Titel: %s!
+788|Fabrik im Gewerbegebiet
+789|Herr Krüger brachte die Neuigkeit: „Im Gewerbegebiet macht eine große Fabrik auf. Das heißt Hunderte Arbeiter. MegaMart hat auch schon Wind davon bekommen.“
+790|Ins Gewerbegebiet investieren (%s)
+791|Im Gewerbegebiet wohnen jetzt mehr Leute, die Filiale dort verkauft mehr.
+792|Erst mal abwarten
+793|MegaMart hat ein Auge aufs Gewerbegebiet geworfen.
+794|Hochwasser
+795|Herr Krüger am Telefon: „Das Lager von %s steht unter Wasser! Die Ware ist nass.“
+796|Versicherung rufen (%s)
+797|Der Gutachter war da, die Filiale war an einem Tag wieder flott.
+798|Nicht genug Geld in der Kasse: Die Filiale läuft drei Tage nur halb.
+799|Machen wir selbst
+800|Die Filiale läuft drei Tage nur halb.
+801|Mieterhöhung
+802|Herr Krüger: „Die Stadt erhöht die Gewerbemieten um fünfzehn Prozent. Die Vermieter stehen schon Schlange.“
+803|Akzeptieren
+804|Die Filialmieten sind um 15 Prozent gestiegen.
+805|Verhandeln
+806|Verhandlung erfolgreich: Die Mieten bleiben gleich!
+807|Die Verhandlung ging nach hinten los: Die Mieten steigen um 25 Prozent.
+808|Lohnforderung
+809|Die Filialmitarbeiter haben einen Brief geschrieben: „Die Preise sind gestiegen, unsere Löhne reichen nicht mehr.“ Herr Krüger: „Sie haben recht, aber du entscheidest.“
+810|Mehr Lohn zahlen
+811|Das Filialpersonal ist zufrieden, die Löhne sind um 10 Prozent gestiegen.
+812|Ablehnen
+813|%s: Die Belegschaft hat einen Tag lang gestreikt.
+814|Kontrolle im Anmarsch
+815|Herr Krüger: „Die Lebensmittelkontrolle besucht diese Woche die Filialen. Wer ohne Leitung dasteht oder ungepflegt ist, zahlt Bußgeld.“
+816|Vorbereiten lassen (%s)
+817|Die Filialen glänzen, die Kontrolle lief ohne Probleme.
+818|Wir vertrauen aufs Glück
+819|Die Kontrolleure waren von den Filialen begeistert. Ansehen gestiegen!
+820|Die Kontrolle hat Mängel gefunden: %s Bußgeld.
+821|Stadtteilfest
+822|Herr Krüger: „Am Wochenende ist Stadtteilfest, und zwar hier: %s. Mit einem Stand würden wir alles loswerden.“
+823|Stand aufbauen (%s)
+824|%s hat zwei Tage lang doppelt so viel verkauft.
+825|MegaMart macht Rabatte
+826|Herr Krüger legte die Zeitung auf den Tisch: „MegaMart gibt dreißig Prozent auf alles. Die ganze Stadt hängt voller Plakate.“
+827|Wir machen auch eine Aktion (%s)
+828|Gegenaktion: Unser Anteil ist gehalten.
+829|Abwarten, das geht vorbei
+830|In allen Filialen ist der Anteil gesunken.
+831|Gewinn aller Filialen in den letzten 30 Tagen: %s\nFilialen: %d · Stadtanteil: %d%%\nBester Gewinnbringer: %s\nMegaMart-Filialen: in %d Vierteln
+832|Monatsbericht
+833|König der Stadt
+834|Drei Viertel der Stadt kaufen jetzt bei Heinrichs Kette ein. Als der Geschäftsführer von MegaMart seine letzte Filiale schloss, drückte er dir eine Karte in die Hand: „Glückwunsch. Wir haben Sie unterschätzt.“
+835|Am Abend wartete Opa Heinrich vor dem Zentrallager. In der Hand die alte Taschenuhr.\n\n„Angefangen hast du mit einem Regal, mein Junge. Und jetzt ist die ganze Stadt deine Theke. Aber vergiss nie: Erst grüßen, dann kassieren.“
+836|Es geht weiter
+837|Heinrichs Kette wächst weiter. Bau die Filialen aus, übernimm die übrigen MegaMart-Filialen und vergiss nicht, auch selbst an der Kasse zu stehen!
+838|0,000 kg
+839|TÜTE!
+840|WILLKOMMEN
+841|Karte hinhalten
+842|%.3f kg
+843|TÜTE +{tl:25}
+844|+{tl:25} Tüte
+845|Tüte vergessen
+846|Passend, kein Rückgeld.
+847|Zu wenig gegeben, es fehlen noch %s.
+848|Karte durchziehen
+849|Warte auf Handy
+850|Nicht gelesen
+851|Etwas schneller ziehen
+852|PIN
+853|Genehmigt
+854|Danke
+855|Auf dem Schild steht %s, du hast zu viel eingetippt!
+856|%s zu wenig!
+857|Ganz nach unten ziehen
+858|Opa Heinrichs Laden
+859|Dein Opa Heinrich hat diesen Laden 1974 mit eigenen Händen aufgebaut. Fünfzig Jahre lang gingen Brot, Kaffee und die Sorgen des ganzen Viertels über diese Theke.
+860|Der Rollladen bleibt zu
+861|Als dein Opa in Rente ging, blieb der Rollladen unten. Der Putz bröckelte, die Regale leerten sich, und das Viertel gewöhnte sich an den Supermarkt in der Stadt.
+862|Ein Brief von Opa
+863|„Mein Junge, der Schlüssel gehört jetzt dir. Du hast ein Regal, einen Brotschrank und ein bisschen Ware. Der Rest liegt an dir. Sei freundlich zu den Kunden und halt die Rechnung sauber.“\n\nDein Opa Heinrich
+864|Baustelle gegenüber
+865|In der Woche, in der du den Laden aufgemacht hast, begann an der Ecke gegenüber eine Baustelle. Gerüchten zufolge kommt eine große Supermarktkette. Für wen wird sich das Viertel entscheiden?
+866|Ein Neuanfang
+867|Das Tablet auf der Theke ist die einzige Neuerung im Laden: Darüber steuerst du Bestellungen, Ausbauten und Personal. Los geht's, mach den Laden wieder zum Herz des Viertels.
+868|Rollladen\nhoch
+869|Tag überspringen\n(~%d%% Umsatz)
+870|Abends war Fußball: Das Viertel war auf den Beinen, der Umsatz stieg.
+871|Schneechaos: Es kamen nur wenige Kunden.
+872|Es war Weihnachten: Die Kinder kamen mit ihrem Geschenkgeld.
+873|Stromausfall: Die Kassen waren langsam, der Umsatz sank.
+874|Hochzeitsvorbereitungen im Viertel: Die Körbe waren voll.
+875|Die Preiserhöhung beim Großhändler war Thema: Die Kunden achteten genau auf die Preise.
+876|Das Ordnungsamt hat kontrolliert.
+877|Tag übersprungen: %d Kunden kamen, %d Artikel verkauft.
+878|%d Artikel konnten nicht verkauft werden, weil sie nicht im Regal standen. Erst Regale auffüllen, dann überspringen.
+879|Opas Laden (Otto kümmert sich): +%s
+880|Rate für den Markt bezahlt: %s
+881|Filialen heute: %s · Stadtanteil %d%%
+882|Heinrichs Markt wird immer bekannter: Stufe %d! Mehr Kunden kommen, die Körbe sind voller.
+883|Markt-Bekanntheit Stufe %d · bis zur nächsten Stufe fehlen %s Gewinn.
+884|SparKette übernehmen
+885|Tag\nbeenden
+886|Die Kasse ist im Minus. Heute kannst du nicht bestellen, verkauf erst die Ware, die da ist.
+887|Tag %d. %s
+888|Lieferung ist da: %d Artikel.
+889|Heute Morgen kam keine Lieferung.
+890|Norbert hatte für heute %d Kartons bestellt.
+891|%s hat die Schulden bezahlt: +%s
+892|%s lässt sich nicht mehr blicken. %s sind futsch.
+893|Die Eilbestellung ist unterwegs, in %d Sekunden hier.
+894|Bestellung aufgegeben, kommt morgen früh.
+895|Die Eilbestellung ist da! Die Kartons stehen bei den Regalen.
+896|Kurier %d s
+897| ist fertig!
+898|Neu im Sortiment: %s. Den ersten Karton schenkt dir der Großhändler.
+899|bestellt etwa 75 Prozent der fehlenden Waren
+900|bestellt 95 Prozent der fehlenden Waren
+901|bestellt alles, was fehlt
+902|bestellt alles, was fehlt; der Großhändler gibt 5 Prozent Rabatt auf alle Bestellungen
+903|bestellt alles, was fehlt; der Großhändler gibt 10 Prozent Rabatt auf alle Bestellungen
+904|scannt %s s pro Artikel
+905|füllt Regale %d%% schneller auf
+906|füllt Regale im Anfangstempo auf
+907|%s hat angefangen!
+908|Opas Radio steht jetzt auf der Theke!
+909|Opas altes Ladenschild hängt jetzt an der Wand!
+910|Belohnung: +%s
+911|Der Brot-Ansturm am Abend beginnt! In Regal und Lager liegen %d Brote.
+912|Zahlung annehmen
+913|Schau, was fehlt, und bestell am Tablet für morgen.
+914|Die Bestellung ist unterwegs. Wenn du so weit bist, beende den Tag.
+915|Alles fertig hier. Leg noch das Brot aus, dann Rollladen hoch.
+916|Bereit? Dann Rollladen hoch.
+917|Tipp den Karton an, um ihn zu öffnen, und zieh die Ware ins leuchtende Fach.
+918|Halt die Ware fest und zieh sie über das rote Licht nach rechts.
+919|Halt die Ware fest, zieh sie nach rechts und tipp den Preis vom Schild ein.
+920|Leg Obst und Gemüse auf die Waage, sie rechnet den Preis selbst aus.
+921|Schwere Ware: Mit zwei Fingern geht's leichter.
+922|Möchte eine Tüte: Tipp auf den Tütenhalter (+{tl:25}).
+923|Zieh die Summe vom gegebenen Betrag ab und gib das Rückgeld aus der Schublade.
+924|Kaufst du am Tablet die Rückgeld-Anzeige, rechnet die Kasse für dich.
+925|Halt die Karte fest und zieh sie im Schlitz daneben nach unten.
+926|Halt die Karte an den Bildschirm des Geräts.
+927|An der Kasse wartet ein Kunde!
+928|Bereit?
+929|Alles fertig hier
+930|In diesem Gang fehlt was, aber im Lager ist nichts mehr. Bestell am Tablet.
+931|Angeschrieben 
+932|Trinkgeld +
+933|%s gehört jetzt dir! Der Gewinn landet jeden Abend in der Kasse.
+934|%s: %s
+935|Hochzeitsbestellung ausgeliefert: %s + %s Extra!
+936|Stromausfall im Viertel, aber der Generator läuft. Alles geht weiter!
+937|Stromausfall! Scanner und Kartenterminal gehen nicht: Preise von Hand eintippen, keine Kartenzahlung.
+938|Der Strom ist zurück, der Generator ist verstummt.
+939|Der Strom ist zurück! Der Scanner geht wieder.
+940|Herr Krüger, Filialleiter der SparKette, kommt in den Laden…
+941|Ein Kontrolleur vom Ordnungsamt betritt den Laden: Regale und Preise werden geprüft!
+942|Die Hochzeitsbestellung kam nicht rechtzeitig, Frau Hilde hat woanders eingekauft.
+943|Die Hochzeitsbestellung ist im Tablet (Reiter Viertel). Bis 19:00 fertig machen!
+944|Kontrolle vom Ordnungsamt bestanden! Ansehen gestiegen.
+945|%d leere Fächer
+946|%d Wucherpreise (%s)
+947|Bußgeld vom Ordnungsamt %s: %s.
+948| und 
+949|Opa Heinrich: „%s“ Dein Titel: Meisterkrämer!
+950|Opa Heinrich: „%s“
+951|Ab morgen sind die Großhandelspreise 10 Prozent höher.
+952|Dein Anteil im Viertel: %d%% (%s%d)
+953|Abzeichen: %s (+%s)
+954|Kontrolleur
+955|Kurier
+956|+%d %s
+957|Mega
+958|frei
+959|Deins
+960|Umkämpft
+961|MegaMart
+962|Frei
+963|Viertel
+964|Bestellen
+965|Ausbau
+966|Waren
+967|Personal
+968|Aufgaben
+969|Aussehen
+970|Filialen
+971|Bestellung beim Großhändler
+972|Laden ausbauen
+973|Neue Warensorten
+974|Anschreibebuch
+975|Viertel und Konkurrenz
+976|Aussehen des Ladens
+977|Fehlendes auffüllen
+978|Regal %d · Lager %d%s\nKarton (%d Stk.) %s
+979| · Unterwegs %d
+980|Nichts fehlt, Regale und Lager sind gut gefüllt.
+981|Morgen früh · %s
+982|Eilig, 10 s · %s
+983|Zu wenig Geld
+984|Karton dazu
+985|Ab Tag %d
+986|Erst: %s einstellen
+987|Erst: 
+988|%d Sterne nötig (du hast %d)
+989|Gekauft
+990|Deine Verkaufspreise: Günstig verkauft sich viel und dein Anteil im Viertel steigt; teuer bringt mehr Gewinn, aber die Kunden wandern rüber. Über %d%% gilt als Wucher, dann verhängt das Ordnungsamt ein Bußgeld.
+991|Einkauf %s · Verkauf %s (%d%%)%s
+992| · WUCHER
+993|Du verkaufst %d Sorten. Für eine neue Sorte brauchst du ein freies Fach in einem passenden Regal oder Kühlschrank.
+994|Einkauf %s · Verkauf %s%s
+995|\nKein freies Fach: 
+996|neues Regal kaufen
+997|Kühlung kaufen
+998|Gemüsestand erweitern
+999|Gemüsestand kaufen
+1000|Alle
+1001|Kühlung
+1002|Alle Preise ändern
+1003|%d Waren · Schnitt %d%%
+1004|Achtung: Der Preis für %s ist jetzt Wucher (über %d%%). Bei einer Kontrolle vom Ordnungsamt gibt's ein Bußgeld!
+1005|Die Baustelle gegenüber läuft noch. Die SparKette öffnet an Tag 3.
+1006|Die SparKette hat offen. Halt deinen Anteil im Viertel hoch!
+1007|Die SparKette hat dichtgemacht. Das Viertel gehört dir!
+1008|Du %d%%
+1009|%d%% Kette
+1010|Mehr Anteil bringen: Drei-Sterne-Tage, keine verlorenen Kunden, hohes Ansehen, faire Preise. Dein Preisschnitt: %d%%
+1011|Dein Titel: 
+1012|Heute: 
+1013|Morgen: 
+1014|%s: %d (vorrätig %d)   
+1015|Hochzeitsbestellung · %s + {tl:30000} Extra
+1016|\nGeliefert!
+1017|\nNicht geschafft.
+1018|\nBis 19:00. Wenn was fehlt, mach eine Eilbestellung.
+1019|Packen & liefern
+1020|Das Aussehen ist nur Deko: Es beeinflusst den Umsatz nicht. Einmal kaufen, jederzeit wechseln.
+1021|Wandfarbe
+1022|Thekenfliesen
+1023|Fliesenboden
+1024|Lichtfarbe
+1025| (erst Wände streichen)
+1026| (erst Fliesenboden kaufen)
+1027|Ausgewählt
+1028|Hast du
+1029|Wählen
+1030|Kaufen
+1031|Ohne Kette kannst du %d Filialen eröffnen (%d/%d). Zentrallager, Lkw und MegaMart kommen mit der Kette.
+1032|Heinrich Holding · Stadtanteil %d%% (Ziel %d%%) · %d Filialen
+1033|Zentrallager · %d/3
+1034|Großeinkauf spart: Alle Einkäufe %d%% günstiger.
+1035|Größtes Lager: Einkäufe 15 Prozent günstiger.
+1036|Lkw · %d
+1037|Beliefert die Filialen. Kapazität %d Filialen (aktuell %d). Reicht das nicht, läuft eine Filiale mit halber Ware.
+1038|Kurierflotte
+1039|Eilbestellungen kommen doppelt so schnell und ohne Aufpreis.
+1040|Kuriere bereit: Eilbestellungen schnell und ohne Aufpreis.
+1041|Heinrichs Eigenmarke
+1042|Eigene Marke: Einkäufe 5 Prozent günstiger, die Filialen verdienen mehr.
+1043|Erst: Zentrallager Stufe 2
+1044|In den Regalen stehen Produkte von Heinrichs Eigenmarke.
+1045|Heinrichs Kette: Eröffne Filialen in anderen Vierteln und kämpf mit MegaMart um die Stadt.
+1046|Heinrichs Kette gründen
+1047|Unbegrenzt Filialen, Zentrallager, Lkw und der Kampf mit MegaMart. Voraussetzungen: Heinrichs Markt, %d offene Filialen, %s.\n%s
+1048|Bereit!
+1049|Gründen · 
+1050|Heinrichs Kette ist gegründet! Auch MegaMart ist in der Stadt: die erste Filiale in der Innenstadt.
+1051|Deine alten Filialen laufen weiter: %s
+1052|%d Tsd. Einw. · %s%s · Anteil %d%%%s
+1053| · Topseller: 
+1054| · MegaMart ist hier!
+1055|Unser Viertel · Heinrichs Markt
+1056|\nDein Stammhaus. Der Anteil hier hängt von der Bekanntheit des Markts und deinem Anteil im Viertel ab.
+1057|%s · %s
+1058|%s\n%s\nStartet mit %d Regalen, Tagesmiete %s
+1059|Kaufen · 
+1060|Erst Heinrichs Kette
+1061|%s\nRegale %d/%d · Personal %d/%d · Deko %d/%d · Gestern %s\nTagesumsatz ~%s, Kosten %s
+1062|+Regal
+1063|+Personal
+1064|Renovieren
+1065|%s\n%s
+1066|\nfertig
+1067|Keine Filialleitung: Die Filiale läuft mit 80 Prozent. Wähl einen Kandidaten:
+1068|Verkauf %s\nEhrlichkeit %s\nTageslohn %s
+1069|Leitung: %s
+1070|Verkauf %s · Ehrlichkeit %s · Lohn %s
+1071|Wechseln
+1072|Sortiment (wähl 2; passt es zu dem, was im Viertel gut läuft, steigt der Umsatz):
+1073|Preispolitik: Günstig verkauft viel und bringt Anteil, teuer verkauft wenig, lässt aber Gewinn übrig.
+1074|Aktion (5 Tage) · %s
+1075|Aktion läuft
+1076|Prospekte verteilen · %s
+1077|MegaMart kaufen · %s
+1078|Um MegaMart zu kaufen, brauchst du 72 Prozent Anteil (mach Aktionen)
+1079|MegaMarts Filiale (%s) gehört jetzt Heinrichs Kette!
+1080|Das Personal bekommt jeden Tag Lohn. Mit Schulungen werden alle schneller.
+1081|\nTageslohn %s
+1082| · ab Tag %d
+1083| · Erst: 
+1084| · Stufe %d / %d
+1085|\nStufe %d: %s
+1086|\nNach Schulung (%d): %s
+1087|Einstellen · 
+1088|Schulen · 
+1089|Profi
+1090|Offen insgesamt: %s. Wem du vertraust, der zahlt; bei anderen ist das Geld vielleicht weg.
+1091|Das Buch ist leer. Manche Nachbarn lassen ihren Einkauf gern anschreiben.
+1092|Schulden seit %d Tagen
+1093|Keine Schulden
+1094| · Bisher %s gezahlt
+1095|Erledigt
+1096|Belohnung: 
+1097| + Opas Radio
+1098| + Opas altes Ladenschild
+1099|Abholen
+1100|Läuft
+1101|Abzeichen (%d / %d) · je %s
+1102| · Tag %d
+1103|Nudeln
+1104|Tee
+1105|Würfelzucker
+1106|Kekse
+1107|Sesamring
+1108|Schokolade
+1109|Chips
+1110|Brause
+1111|Milch
+1112|Ayran
+1113|Eier
+1114|Wasser (5 L)
+1115|Joghurt
+1116|Reis
+1117|Tomatenmark
+1118|Sonnenblumenkerne
+1119|Waffeln
+1120|Waschmittel
+1121|Seife
+1122|Linsen
+1123|Mehl
+1124|Sonnenblumenöl
+1125|Honig
+1126|Marmelade
+1127|Oliven
+1128|Shampoo
+1129|Spülmittel
+1130|Kölnisch Wasser
+1131|Zahnpasta
+1132|Servietten
+1133|Klopapier
+1134|Frischkäse
+1135|Butter
+1136|Saft
+1137|Cola
+1138|Mettwurst
+1139|Eis
+1140|Hackfleisch
+1141|Hähnchenschenkel
+1142|Frikadellen
+1143|Fischfilet
+1144|Tomaten
+1145|Kartoffeln
+1146|Zwiebeln
+1147|Filterkaffee
+1148|Instantkaffee
+1149|Thunfisch
+1150|Dosenmais
+1151|Ketchup
+1152|Kaugummi
+1153|Batterien
+1154|Hefte
+1155|Feuchttücher
+1156|Windeln
+1157|Weichspüler
+1158|Gouda
+1159|Salami
+1160|Würstchen
+1161|Zeitung
+1162|Fruchtjoghurt
+1163|Bulgur
+1164|Kichererbsen
+1165|Weiße Bohnen
+1166|Speisesalz
+1167|Chiliflocken
+1168|Essig
+1169|Olivenöl
+1170|Cracker
+1171|Kuchen
+1172|Fruchtgummi
+1173|Marzipan
+1174|Haselnüsse
+1175|Kakao
+1176|Tütensuppe
+1177|Instantnudeln
+1178|Bleichmittel
+1179|Allzweckreiniger
+1180|Zahnbürsten
+1181|Rasierklingen
+1182|Deo
+1183|Müllbeutel
+1184|LED-Lampen
+1185|Bleistifte
+1186|Katzenfutter
+1187|Kefir
+1188|Pudding
+1189|Limonade
+1190|Mineralwasser
+1191|Quark
+1192|Kakaomilch
+1193|Gurken
+1194|Spitzpaprika
+1195|Zitronen
+1196|SNACKS
+1197|HAUSHALT
+1198|MILCH · GETRÄNKE
+1199|FRISCHES BROT
+1200|KÜHLREGAL
+1201|HÜLSENFRÜCHTE
+1202|KÖRPERPFLEGE
+1203|SÜSSWAREN
+1204|KAFFEE · TEE
+1205|SOSSEN · ÖL
+1206|PAPIER
+1207|SCHREIBWAREN
+1208|BATTERIEN · LAMPEN
+1209|MILCH · FRÜHSTÜCK
+1210|KALTGETRÄNKE
+1211|WURSTWAREN
+1212|KÄSE · DESSERTS
+1213|RASUR · PFLEGE
+1214|TIERBEDARF
+1215|Rückgeld-Anzeige
+1216|Die Kasse zeigt das Rückgeld, das du geben musst, auf dem Display an.
+1217|Kühlschrank
+1218|Kühlschrank mit 6 Fächern. Jetzt kannst du Milch, Brause und Ayran verkaufen.
+1219|Blumen und Plakate
+1220|Der Laden wird gemütlicher, es kommen ein paar Kunden mehr.
+1221|Wände streichen
+1222|Der bröckelnde Putz verschwindet, mehr Kunden kommen.
+1223|Kartenterminal
+1224|Jetzt kommen auch Kunden, die mit Karte zahlen.
+1225|Zweites Regal
+1226|6 neue Fächer: Platz für 6 neue Warensorten.
+1227|Neue Lampen
+1228|Der düstere Laden wird hell, mehr Kunden kommen.
+1229|Karierte Fliesen statt rissigem Beton.
+1230|Kontaktlos zahlen
+1231|Karte hinhalten genügt, auch mit dem Handy.
+1232|Barcode-Scanner
+1233|Zieh die Ware übers rote Licht, und der Preis wird von selbst erfasst. Schluss mit dem Eintippen.
+1234|Kassenband
+1235|Ein Motorband auf der Theke: Die Ware kommt von selbst zum Scanner, du wischst sie mit dem Finger drüber. Bei Stromausfall steht das Band still.
+1236|Automatische Waage
+1237|Nimmt Obst und Gemüse vom Band, wiegt und scannt es selbst; du kümmerst dich um die verpackte Ware.
+1238|Automatischer Etikettenleser
+1239|Scannt verpackte Ware auf dem Band nacheinander, ohne dass du sie anfasst. Zusammen mit der automatischen Waage wird an der Kasse alles von selbst erfasst; du kümmerst dich nur um Tüten und Geld.
+1240|Gemüsestand
+1241|Opas alte Waage ist repariert: Tomaten, Kartoffeln und Zwiebeln werden nach Kilo verkauft.
+1242|Gemüsestand erweitern
+1243|Eine niedrige Stufe vor dem Stand und drei Kisten mehr: Jetzt gibt's auch Gurken, Spitzpaprika und Zitronen.
+1244|Einkaufswagen
+1245|Die Kunden schieben Wagen: Sie wählen schneller, laufen schneller und nehmen einen Artikel mehr.
+1246|Klimaanlage
+1247|Im kühlen Laden haben die Kunden 20 Prozent mehr Geduld.
+1248|Ein Tiefkühler mit Glastür an der rechten Wand: Du kannst Hackfleisch, Hähnchen, Frikadellen und Fisch verkaufen.
+1249|Generator
+1250|Springt bei Stromausfall an: Das Licht bleibt an, das Kartenterminal läuft, nichts verdirbt.
+1251|Leuchtreklame
+1252|Ein strahlendes Schild: Mehr Leute kommen von der Straße herein.
+1253|Zweite Kasse
+1254|Eine zweite Kasse links von der Theke. Ella wechselt dorthin, die Hauptkasse bleibt deine.
+1255|Laden vergrößern
+1256|Die Vorderwand rückt nach vorn: Platz für neue Regale und Kühlschränke.
+1257|Frühstücksregal
+1258|6 neue Fächer im großen Verkaufsraum.
+1259|Kühlabteilung
+1260|Zweiter großer Kühlschrank: Käse, Mettwurst, Eis.
+1261|Haushaltsregal
+1262|Noch 6 neue Fächer im großen Verkaufsraum.
+1263|Rückseite von Gang A
+1264|Kaffee, Tee und Konserven: zwei Regale mehr.
+1265|Regale rechte Wand
+1266|Zwei neue Regale an der rechten Wand: 12 neue Fächer, mehr Auswahl.
+1267|Gang B
+1268|Eine zweite Regalinsel in der Mitte: Soßen, Haushalt, Schreibwaren und Batterien.
+1269|Körperpflege-Abteilung
+1270|Zwei Regale am Ende der linken Wand: Körperpflege, Baby und Haushalt.
+1271|Feinkost-Kühlregale
+1272|Zwei weitere Kühlregale an der Rückwand: Wurst, Käse und Oliven.
+1273|Quengelzone
+1274|Wer in der Schlange wartet, greift zu Kaugummi, Schokolade und Batterien: Jeder Kunde gibt etwas mehr aus.
+1275|3. Kasse
+1276|Eine neue Kassenspur links von Kasse 2. Das Personal stellst du extra ein.
+1277|4. Kasse
+1278|Die Spur ganz links.
+1279|5. Kasse
+1280|Eine Spur rechts neben der Hauptkasse.
+1281|6. Kasse
+1282|Die Spur direkt am Eingang: die Rettung zur Stoßzeit.
+1283|Aushilfe Kilian
+1284|Dritte Aushilfe im Markt: Damit die Regale nicht leer bleiben, wenn die Gänge länger werden.
+1285|Aushilfe Dennis
+1286|Vierte Aushilfe: Selbst zur Stoßzeit sind die Regale voll.
+1287|Aushilfe Emil
+1288|Zweite Aushilfe im Markt: füllt die Regale zusammen mit Yannick auf.
+1289|Aushilfe Yannick
+1290|Füllt leere Fächer aus dem Lager auf.
+1291|Norbert
+1292|Schaut abends, was fehlt, und bestellt selbst.
+1293|Kassiererin Ella
+1294|Kümmert sich um die Kasse; wenn du willst, übernimmst du sie selbst.
+1295|Kassierer Simon
+1296|Wechselt an die Hauptkasse; so laufen beide Kassen von selbst.
+1297|Kassiererin Sina
+1298|Übernimmt Kasse 3.
+1299|Kassierer Moritz
+1300|Übernimmt Kasse 4.
+1301|Kassiererin Eva
+1302|Übernimmt Kasse 5.
+1303|Kassierer Oskar
+1304|Übernimmt Kasse 6.
+1305|Regale füllen, Rollladen hoch
+1306|Den ersten Tag in Opas Laden beenden
+1307|Die erste Bestellung am Tablet aufgeben
+1308|Gemüsestand aufbauen, mit der Waage verkaufen
+1309|Barcode-Scanner kaufen
+1310|7 Warensorten erreichen
+1311|Kühlschrank kaufen
+1312|Tag 10 erreichen
+1313|Kartenterminal kaufen
+1314|An einem Tag {tl:150000} Umsatz machen
+1315|Zweites Regal aufstellen
+1316|Aushilfe Yannick einstellen
+1317|15 Warensorten erreichen
+1318|Kassiererin Ella einstellen
+1319|Den Titel Meisterkrämer holen
+1320|25 Warensorten erreichen
+1321|An einem Tag {tl:600000} Umsatz machen
+1322|Alle Waren verkaufen
+1323|Frau Hilde
+1324|Ortsvorsteher Reinhard
+1325|Nachtwächter Helmut
+1326|Max
+1327|Lukas
+1328|Finn
+1329|Paul
+1330|Mia
+1331|Lena
+1332|Emma
+1333|Anna
+1334|Melanie
+1335|Lisa
+1336|Frau Lehmann
+1337|Frau Schulz
+1338|Kai
+1339|Sven
+1340|Tobias
+1341|Oma Erna
+1342|Oma Liesel
+1343|Opa Ernst
+1344|Sophie
+1345|Clara
+1346|Jana
+1347|Frau Dr. Berger
+1348|Anwältin Petra
+1349|Ben
+1350|Jonas
+1351|Tim
+1352|Onkel Karl
+1353|Onkel Willi
+1354|Metzger Otto
+1355|Tourist John
+1356|Tourist Jack
+1357|Creme
+1358|Himmelblau
+1359|Mintgrün
+1360|Pfirsich
+1361|Lavendel
+1362|Türkisfliese
+1363|Terrakotta
+1364|Marineblau
+1365|Smaragd
+1366|Rote Fliese
+1367|Schwarz-Weiß
+1368|Blau-Weiß
+1369|Grün-Creme
+1370|Warmes Licht
+1371|Tageslicht
+1372|Abendrot
+1373|Baustelle gegenüber
+1374|An der Ecke gegenüber hat eine Baustelle begonnen. Im Viertel heißt es, da kommt ein Kettensupermarkt hin.
+1375|Morgen beginnt an der Ecke gegenüber eine Baustelle. Angeblich kommt ein Kettensupermarkt hin.
+1376|SparKette eröffnet
+1377|Die SparKette eröffnet heute! Es gibt Eröffnungsrabatte, es könnten weniger Kunden kommen.
+1378|Die SparKette eröffnet morgen! Es wird Eröffnungsrabatte geben, es könnten weniger Kunden kommen.
+1379|Derbytag
+1380|Heute Abend ist Derby! Ab dem späten Nachmittag gehen Sonnenblumenkerne, Chips und Brause weg wie nichts.
+1381|Morgen Abend ist Derby! Deck dich mit Sonnenblumenkernen, Chips und Brause ein.
+1382|Prospekt der Kette
+1383|Die SparKette hat im ganzen Viertel Rabattprospekte verteilt.
+1384|Die SparKette verteilt morgen im ganzen Viertel Rabattprospekte.
+1385|Stromausfall
+1386|Heute Nachmittag wird im Viertel planmäßig der Strom abgeschaltet.
+1387|Morgen Nachmittag wird im Viertel planmäßig der Strom abgeschaltet.
+1388|Rabatttage der Kette
+1389|Die SparKette hat drei Rabatttage gestartet.
+1390|Die SparKette startet morgen drei Rabatttage.
+1391|Besuch vom Ordnungsamt
+1392|Heute kontrolliert die Stadt die Läden. Halt deine Regale voll!
+1393|Morgen kontrolliert die Stadt die Läden. Regale voll, Preise fair!
+1394|Kundenkarte der Kette
+1395|Die SparKette hat eine Punktekarte eingeführt, das halbe Viertel rennt hin, um eine abzustauben.
+1396|Die SparKette führt morgen eine Punktekarte ein.
+1397|Besuch von Opa
+1398|Opa Heinrich kommt heute in den Laden! Blamier ihn nicht.
+1399|Opa Heinrich kommt morgen in den Laden! Blamier ihn nicht.
+1400|Weihnachten
+1401|Es ist Weihnachten! Zucker zum Backen, Schokolade und Kölnisch Wasser gehen weg wie warme Semmeln, und die Kinder kommen mit Geschenkgeld.
+1402|Morgen ist Weihnachten! Halt Zucker, Schokolade und Kölnisch Wasser bereit, die Kinder kommen mit Geschenkgeld.
+1403|Preiserhöhung
+1404|Der Großhändler erhöht ab morgen alle Preise um 10 Prozent. Heute ist der perfekte Tag, um auf Vorrat zu kaufen.
+1405|Beim Großhändler munkelt man von einer Preiserhöhung. Denk morgen ans Vorratskaufen.
+1406|Schneechaos
+1407|Nachts hat es dicke Flocken geschneit. Keiner kommt in die Stadt, alle kommen zu dir!
+1408|Für morgen ist Schnee angesagt. Keiner kommt in die Stadt, alle kommen zu dir!
+1409|Hochzeit im Viertel
+1410|Frau Hildes Enkelin heiratet! Für die Hochzeit kommt eine große Bestellung.
+1411|Morgen heiratet Frau Hildes Enkelin! Eine große Bestellung kommt.
+1412|Letzter Tag
+1413|Vor der SparKette stehen Lastwagen. Da tut sich was…
+1414|Vor der SparKette soll sich morgen etwas tun…
+1415|Erste Einnahme
+1416|Dein erster Verkauf
+1417|Der Laden im Kiez
+1418|100 Kunden bedient
+1419|Jeder kennt dich
+1420|500 Kunden bedient
+1421|Legende des Viertels
+1422|1000 Kunden bedient
+1423|Freund der Bäckerei
+1424|100 Brote verkauft
+1425|Brotkönig
+1426|500 Brote verkauft
+1427|Karte statt Bargeld
+1428|25 Kartenzahlungen
+1429|Anschreibe-Profi
+1430|10-mal angeschrieben
+1431|Schulden eingetrieben
+1432|5 Schulden wurden bezahlt
+1433|Eilkurier
+1434|5 Eilbestellungen aufgegeben
+1435|Stammkunde Großhandel
+1436|10 Bestellungen aufgegeben
+1437|Fehlerfreie Kasse
+1438|3 Tage ganz ohne Fehler
+1439|Drei Sterne
+1440|Einen Tag mit drei Sternen beendet
+1441|Sternemeister
+1442|10 Tage mit drei Sternen beendet
+1443|Volle Regale
+1444|20 Warensorten
+1445|Du hast Opas Prüfung bestanden
+1446|Sauberer Laden
+1447|Die Kontrolle vom Ordnungsamt mit Bravour bestanden
+1448|Derbynacht
+1449|Am Spieltag das Ziel erreicht
+1450|Weihnachtszauber
+1451|An Weihnachten das Ziel erreicht
+1452|Kasse im Dunkeln
+1453|Beim Stromausfall keinen Kunden verloren
+1454|Schneeheld
+1455|Am Schneetag keinen Kunden verloren
+1456|Hochzeitsretter
+1457|Die Hochzeitsbestellung rechtzeitig geliefert
+1458|Das Team steht
+1459|Alle drei Mitarbeiter haben angefangen
+1460|Liebling des Viertels
+1461|Dein Anteil im Viertel liegt über 70 Prozent
+1462|Erste Filiale
+1463|Deinen ersten Laden in einem anderen Viertel eröffnet
+1464|Tante-Emma-Kette
+1465|Alle fünf Filialen gehören dir (ironisch, oder?)
+1466|Laden am Kirchplatz
+1467|Grünau
+1468|Klein und gemütlich, ein echter Eckladen. Morgens gehen viele Brötchen weg.
+1469|Altmarkt-Feinkost
+1470|Treffpunkt der Händler. Käse, Oliven, Mettwurst.
+1471|Kiosk am Ufer
+1472|Direkt am Spazierweg. Eis und Getränke gehen weg wie nichts.
+1473|Campus-Markt
+1474|Universitätsstraße
+1475|Studenten gibt's hier immer. Nudeln, Chips, Energydrinks.
+1476|Gewerbe-Kiosk
+1477|Die Arbeiter kommen früh am Morgen: Brot, Kaffee, Wasser. Sie achten aufs Geld.
+1478|Supermarkt Innenstadt
+1479|Das ehemalige Gebäude der SparKette. Großer Umsatz, große Kosten.
+1480|LAGER
+1481|LADEN
+1482|SUMME
+1483|LEBENSMITTEL
+1484|FRÜHSTÜCK
+1485|OBST & GEMÜSE
+1486|TIEFKÜHL
+1487|BABY
+1488|KONSERVEN
+1489|Sprache: %s
+1490|Sprache & Währung
+1491|  (Esc)
+1492|Niedrig (30 FPS)
+1493|Mittel (60 FPS)
+1494|Hoch (60 FPS, scharfe Kanten)
+1495|1-9: Ansichten   ·   Esc: Pause   ·   F11: Vollbild
+1496|Anzeige: %s
+1497|Vollbild
+1498|Fenster
+1499|Schriftgröße: %s
+1500|Groß
+1501|Klein
+1502|GEÖFFNET
+1503|GESCHLOSSEN
+1504|ANGEBOT
+1505|EINGANG
+1506|ALLES
+1507|GÜNSTIG!
+1508|SPARKETTE
+1509|SPAR
+1510|KETTE
+1511|8–22 UHR GEÖFFNET
+1512|Bleibt der Rollladen unten?
+1513|Die Kasse ist leer, die Regale auch. Als du morgens vor dem Rollladen stehst, hörst du hinter dir ein vertrautes Husten.
+1514|Opa Heinrich ist da
+1515|„In meinem ersten Jahr stand ich in einem Winter auch kurz vor der Pleite, mein Junge. Nimm das, kauf Ware, füll die Regale. Aber führ ordentlich Buch und mach faire Preise.“\n\nOpa drückt dir %s in die Hand.
+1516|Opa steht wieder vor der Tür
+1517|„Schon wieder alles leer gefegt? Denk beim Bestellen an die Kasse. Eine Kiste mehr kann man am nächsten Tag immer brauchen.“\n\nDiesmal lässt Opa %s da.
+1518|Opas Rente
+1519|„Schon wieder ist die Hälfte meiner Rente bei dir gelandet, mein Junge. Aber meinen Enkel lass ich nicht hungern. Der Laden ist noch von meinem Vater. Fahr ihn nicht an die Wand.“\n\nOpa lässt %s da und geht leise hinaus.
+1520|Opa Heinrich hat %s in die Kasse gelegt. Bestell zuerst, was in den Regalen fehlt.

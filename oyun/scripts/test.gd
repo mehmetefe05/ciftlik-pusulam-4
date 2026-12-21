@@ -178,11 +178,17 @@ func okut_hepsi() -> void:
 					await bekle(.2)
 					ol(not ks.elle.is_empty() and main.arayuz.ellep.visible, "fiyat girme ekranı açık kalıyor")
 					_elle_sayac += 1
-					for ch: String in Veri.tl(Durum.satis(e["u"])).trim_suffix(" TL").replace(".", ""):
-						await dugme(bul("elle_" + ({",": "virgul"}.get(ch, ch) as String)))
+					for ch: String in Dil.sayi(Durum.satis(e["u"])).replace(Dil.p()["bin"], ""):
+						await dugme(bul("elle_" + ({Dil.kesir_isareti(): "virgul"}.get(ch, ch) as String)))
 					await dugme(bul("elle_gir"))
 				break
 		await bekle(.42)
+
+
+## Elle fiyat girişi: tutarı seçili para biriminde tuşlar
+func _fiyat_yaz(k: int) -> void:
+	for ch: String in Dil.sayi(k).replace(Dil.p()["bin"], ""):
+		await dugme(bul("elle_" + ({Dil.kesir_isareti(): "virgul"}.get(ch, ch) as String)))
 
 
 ## Kasadaki müşteriyi baştan sona hallet
@@ -224,9 +230,10 @@ func musteriyi_bitir(yanlis: bool = false, deftere: bool = true, sesli: bool = t
 				ol(ks.kart_h in ["sifre", "onay"], "kart yuvadan çekildi, şifre soruldu")
 		elif ks.kart_h == "temas":
 			var p := ekr(ks.kart.position)
-			var q := ekr(Kasa.KP + Vector3(0, .20, -.19))
 			bas(p, true)
 			await kare(1)
+			var fk: Vector3 = ks.tut.get("fark", Vector3.ZERO)
+			var q := ekr(Vector3(Kasa.KP.x + fk.x, Kasa.Y + .14, Kasa.KP.z - .19 + fk.z))
 			for i in range(1, 9):
 				var e := InputEventScreenDrag.new()
 				e.position = _ol(p.lerp(q, i / 8.0))
@@ -446,7 +453,7 @@ func test() -> void:
 		if Veri.kapasite(u) < 3 and not Veri.URUN[u].get("ozel", false):
 			ol(false, "%s kapasite %d" % [u, Veri.kapasite(u)])
 	ol(Veri.URUN.keys().filter(func(u: String) -> bool: return Veri.URUN[u].get("mekan", "") != "market" and not Veri.URUN[u].get("ozel", false)).size() == Veri.goz(), "her ürüne bir göz")
-	ol(Veri.tl(123450) == "1.234,50 TL" and Veri.tl(-5000) == "-50 TL", "para yazımı")
+	ol(Dil.kod != "tr" or (Veri.tl(123450) == "1.234,50 TL" and Veri.tl(-5000) == "-50 TL"), "para yazımı")
 	var gm := {}
 	for i in 60:
 		gm[Diyalog.sec("deneme", Diyalog.TESEKKUR)] = true
@@ -508,7 +515,7 @@ func test() -> void:
 	ol(await kasaya_gelsin(["makarna", "cay"], {"poset": true}), "müşteri kasaya geldi")
 	await kare(3)
 	ol(main.kasa.poset_uyari.visible, "poşet isteyen müşteri gelince poşet uyarısı çıktı")
-	ol(not Durum.var_mi("barkod") and main.tablet._durum("barkod") == "3. günde açılır", "barkod okuyucu 3. günde açılır")
+	ol(not Durum.var_mi("barkod") and main.tablet._durum("barkod") == Dil.t("%d. günde açılır") % 3, "barkod okuyucu 3. günde açılır")
 	_elle_sayac = 0
 	await musteriyi_bitir(true)
 	ol(Durum.gorulen.has("okut") and _elle_sayac >= 2, "barkod okuyucusuz: fiyatlar elle yazıldı (%d)" % _elle_sayac)
@@ -516,7 +523,7 @@ func test() -> void:
 	# ilk müşteriden sonra okuyucu verilir (testi hızlandırmak için) ve gün kilitleri kalkar
 	Durum.gel["barkod"] = true
 	Durum.gun_kilidi = false
-	ol(main.arayuz.n_l["u"].text == "Sen hesapla" or main.kasa.ustu == 0, "para üstü göstergesi baştan kapalı")
+	ol(main.arayuz.n_l["u"].text == Dil.t("Sen hesapla") or main.kasa.ustu == 0, "para üstü göstergesi baştan kapalı")
 	# kartı olan ama POS yok
 	await kasaya_gelsin(["seker"], {"kart": true})
 	await musteriyi_bitir()
@@ -765,16 +772,10 @@ func test() -> void:
 	await kare(3)
 	ol(not ec["okundu"] and main.arayuz.ellep.visible, "barkod okumadı, tuş takımı açıldı")
 	var fc := Durum.satis("cay")
-	for c: String in str(fc / 100 + 1):
-		await dugme(bul("elle_" + c))
+	await _fiyat_yaz(fc + 1000)
 	await dugme(bul("elle_gir"))
 	ol(not ec["okundu"] and main.arayuz.ellep.visible, "fazla fiyat girilince müşteri itiraz etti")
-	for c: String in str(fc / 100):
-		await dugme(bul("elle_" + c))
-	if fc % 100 != 0:
-		await dugme(bul("elle_virgul"))
-		for c: String in ("%02d" % (fc % 100)):
-			await dugme(bul("elle_" + c))
+	await _fiyat_yaz(fc)
 	await dugme(bul("elle_gir"))
 	ol(ec["okundu"] and main.kasa.toplam == fc and not main.arayuz.ellep.visible, "elle girilen fiyat doğru okundu (%s)" % Veri.tl(main.kasa.toplam))
 	ol(main.kasa.son_ses == "", "elektrik kesikken barkod sesi çalmadı")
@@ -907,7 +908,7 @@ func test() -> void:
 	Durum.gun = 6
 	Durum.olay.erase("ark_bekci")
 	var a1 := Hikaye.ark_soz("bekci")
-	ol(a1.begins_with("Yirmi beş") and Hikaye.ark_soz("bekci") == "", "bekçinin hikâyesi sırayla ve bir kez")
+	ol(a1 == Dil.t("Yirmi beş nöbet daha. Hanım şimdiden bahçe planı yapıyor.") and Hikaye.ark_soz("bekci") == "", "bekçinin hikâyesi sırayla ve bir kez")
 	Durum.gun = 8
 	Durum.olay["aksam"] = 0
 	Durum.olay.erase("cuzdan")
@@ -1077,7 +1078,7 @@ func nuri_testi() -> void:
 	ol(Veri.koli_fiyat(u, false) == Durum.alis(u) * Veri.koli(u) * 95 / 100, "Nuri Abi 4. seviyede toptancı %5 indirim yapıyor")
 	Durum.personel["tedarikci"] = 5
 	ol(Veri.koli_fiyat(u, false) == Durum.alis(u) * Veri.koli(u) * 90 / 100 and Veri.koli_fiyat(u, false) < f3, "Nuri Abi 5. seviyede toptancı %10 indirim yapıyor")
-	ol(main.seviye_acik("tedarikci", 5).contains("%10"), "tablette 5. seviyenin faydası yazıyor")
+	ol(main.seviye_acik("tedarikci", 5).contains("10"), "tablette 5. seviyenin faydası yazıyor")
 	Durum.personel["tedarikci"] = sv
 
 
@@ -1129,7 +1130,7 @@ func yeni_testler() -> void:
 	var yaz := false
 	if zn:
 		for l in zn.find_children("*", "Label3D", true, false):
-			if (l as Label3D).text == "UCUZ ZİNCİR":
+			if (l as Label3D).text == Dil.t("UCUZ ZİNCİR"):
 				yaz = true
 	ol(Durum.zincir() == "acik" and zn != null and zn.visible and not main.dukkan.zincir_q.visible and yaz, "Ucuz Zincir açıkken tabelalı 3D cephe")
 	Durum.gun = g0
@@ -1700,9 +1701,13 @@ func market_test() -> void:
 	main.gunluk["ciro"] = int(main.gunluk["ciro"]) + 5000000
 	main.gun_sonu()
 	await bekle(1.0)
-	ol(main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "bakkalı" in x), "eski bakkal gelir getiriyor")
-	ol(Durum.un() >= 1 and main.son_rapor.get("olay", []).any(func(x: String) -> bool: return "ünü" in x), "kâr edince market ünü yükseldi (%d → %d)" % [un0, Durum.un()])
+	ol(main.son_rapor.get("olay", []).any(func(x: String) -> bool: return x.begins_with(Dil.t("Dedenin bakkalı (Osman Abi bakıyor): +%s").get_slice("%", 0))), "eski bakkal gelir getiriyor")
+	ol(Durum.un() >= 1 and main.son_rapor.get("olay", []).any(func(x: String) -> bool: return x.begins_with(Dil.t("Halil Market'in ünü yayıldı: %d. seviye! Daha çok müşteri geliyor, sepetler daha dolu.").get_slice("%", 0))), "kâr edince market ünü yükseldi (%d → %d)" % [un0, Durum.un()])
 	await holding_test()
+	if Dil.kod != "tr":
+		print("DIL %s eksik çeviri: %d" % [Dil.kod, Dil.eksik.size()])
+		for e: String in Dil.eksik:
+			print("DIL EKSIK: ", e.c_escape())
 	print("SELFTEST %s: %d adım, %d hata" % ["OK" if hatalar == 0 else "BAŞARISIZ", adim, hatalar])
 	get_tree().quit(0 if hatalar == 0 else 1)
 
@@ -1777,7 +1782,7 @@ func holding_test() -> void:
 		Durum.gun += 1
 		Holding.gun_sonu(main, hl)
 	ol(Holding.pay("kampus") > p0, "ucuz fiyat payı artırdı (%d → %d)" % [p0, Holding.pay("kampus")])
-	ol(hl.any(func(x: String) -> bool: return "Kamyon" in x), "kamyon yetmeyince uyarı")
+	ol(hl.any(func(x: String) -> bool: return x.begins_with(Dil.t("Kamyonlar yetmedi: %s yarım mal ile çalıştı. Kamyon al.").get_slice("%", 0))), "kamyon yetmeyince uyarı")
 	ol(hl.any(func(x: String) -> bool: return "MegaMart" in x), "MegaMart yeni mahalleye açıldı")
 	ol(Holding.sehir_payi() > 0 and Holding.sehir_payi() <= 100, "şehir payı hesaplanıyor (%%%d)" % Holding.sehir_payi())
 	# haftalık olaylar: her biri iki seçenekle çalışıyor
@@ -2004,7 +2009,7 @@ func pc_test() -> void:
 	ol(a.ayar_p != null and get_tree().paused, "Esc mola menüsünü açıyor")
 	ol(a.ayar_p.find_child("ayar_ekran", true, false) != null and a.ayar_p.find_child("ayar_olcek", true, false) != null, "molada ekran ve yazı boyu ayarı")
 	var gr := a.ayar_p.find_child("ayar_grafik", true, false) as Button
-	ol(gr.text.begins_with("Grafik: Yüksek"), "grafik ayarı PC adlarıyla: " + gr.text)
+	ol(gr.text == Dil.t("Grafik: %s") % Dil.t("Yüksek (60 FPS, keskin kenar)"), "grafik ayarı PC adlarıyla: " + gr.text)
 	if _pc_ekran():
 		await cek("pc_03_mola")
 	var once: String = main.dukkan.gorunum
@@ -2013,14 +2018,14 @@ func pc_test() -> void:
 	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
 	await kare(3)
 	ol(PC.olcek == 1 and is_equal_approx(get_window().content_scale_factor, 1.15), "yazı boyu Büyük")
-	ol((a.ayar_p.find_child("ayar_olcek", true, false) as Button).text == "Yazı boyu: Büyük", "yazı boyu düğmesi güncellendi")
+	ol((a.ayar_p.find_child("ayar_olcek", true, false) as Button).text == Dil.t("Yazı boyu: %s") % Dil.t("Büyük"), "yazı boyu düğmesi güncellendi")
 	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
 	await dugme(a.ayar_p.find_child("ayar_olcek", true, false))
 	await kare(3)
 	ol(PC.olcek == 0 and is_equal_approx(get_window().content_scale_factor, 1.0), "yazı boyu tekrar Normal")
 	var tam := PC.tam_ekran
 	await tus(KEY_F11)
-	ol(PC.tam_ekran != tam and (a.ayar_p.find_child("ayar_ekran", true, false) as Button).text == ("Ekran: Pencere" if tam else "Ekran: Tam ekran"), "F11 tam ekran / pencere değiştiriyor")
+	ol(PC.tam_ekran != tam and (a.ayar_p.find_child("ayar_ekran", true, false) as Button).text == Dil.t("Ekran: %s") % (Dil.t("Pencere") if tam else Dil.t("Tam ekran")), "F11 tam ekran / pencere değiştiriyor")
 	await tus(KEY_F11)
 	await tus(KEY_ESCAPE)
 	await bekle(.2)

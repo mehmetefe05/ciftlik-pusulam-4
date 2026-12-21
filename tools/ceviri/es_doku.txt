@@ -1,0 +1,27 @@
+tabela_ust|La Tiendita de la Esquina
+tabela_alt|ABARROTES · PAN · PERIÓDICO
+eski_tabela|Abarrotes Hilario
+afis1_ust|PAN<br>FRESCO
+afis1_alt|Mañana 8 a.m.<br>Tarde 7 p.m.
+afis2_ust|REFRESCOS<br>BIEN FRÍOS
+afis2_alt|¡LLEGÓ EL CALOR!
+veresiye|Libreta<br>de Fiado
+gazete|Diario La Colonia
+banka_0|BANCO DEL BARRIO
+banka_1|BANCO AHUEHUETE
+banka_2|BANCO DALIA
+banka_3|TARJETA NOPAL
+kart_sahibi|VECINO DE LA COLONIA
+sokak_berber|BARBERÍA
+sokak_kasap|CARNICERÍA
+sokak_eczane|FARMACIA
+sokak_terzi|SASTRERÍA
+sokak_cayci|CAFÉ
+zincir_ad|SÚPERAHORRO
+zincir_kiralik|SE RENTA
+zincir_indirim|-20%<br>DESCUENTO
+zincir_ucuz|¡TODO<br>BARATO!
+zincir_yakinda|MUY PRONTO
+para_ad|PESO DEL BARRIO
+madeni_buyuk|PESOS
+madeni_kucuk|CENTAVOS

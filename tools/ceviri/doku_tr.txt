@@ -1,0 +1,27 @@
+tabela_ust|Mahalle Bakkalı
+tabela_alt|GIDA · EKMEK · GAZETE
+eski_tabela|Halil Bakkal
+afis1_ust|TAZE<br>EKMEK
+afis1_alt|Sabah 08:00<br>Akşam 19:00
+afis2_ust|BUZ GİBİ<br>GAZOZ
+afis2_alt|YAZ GELDİ
+veresiye|Veresiye<br>Defteri
+gazete|Mahalle Postası
+banka_0|MAHALLE BANK
+banka_1|ÇINAR BANK
+banka_2|LALE BANK
+banka_3|ANADOLU KART
+kart_sahibi|MAHALLE SAKİNİ
+sokak_berber|BERBER
+sokak_kasap|KASAP
+sokak_eczane|ECZANE
+sokak_terzi|TERZİ
+sokak_cayci|ÇAYCI
+zincir_ad|UCUZ ZİNCİR
+zincir_kiralik|KİRALIK
+zincir_indirim|%20<br>İNDİRİM
+zincir_ucuz|HER ŞEY<br>UCUZ!
+zincir_yakinda|ÇOK YAKINDA
+para_ad|MAHALLE LİRASI
+madeni_buyuk|LİRA
+madeni_kucuk|KURUŞ

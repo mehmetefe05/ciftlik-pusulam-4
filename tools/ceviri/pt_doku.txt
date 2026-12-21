@@ -1,0 +1,27 @@
+tabela_ust|Mercadinho do Bairro
+tabela_alt|MERCEARIA · PÃO · JORNAL
+eski_tabela|Mercearia Horácio
+afis1_ust|PÃO<br>QUENTINHO
+afis1_alt|Fornada 8h<br>Fornada 19h
+afis2_ust|GUARANÁ<br>GELADINHO
+afis2_alt|CHEGOU O VERÃO
+veresiye|Caderninho<br>do Fiado
+gazete|Correio do Bairro
+banka_0|BANCO DO BAIRRO
+banka_1|BANCO IPÊ
+banka_2|BANCO GIRASSOL
+banka_3|CARTÃO CERRADO
+kart_sahibi|MORADOR DO BAIRRO
+sokak_berber|BARBEARIA
+sokak_kasap|AÇOUGUE
+sokak_eczane|FARMÁCIA
+sokak_terzi|ALFAIATARIA
+sokak_cayci|PADARIA
+zincir_ad|BARATÃO
+zincir_kiralik|ALUGA-SE
+zincir_indirim|20%<br>OFF
+zincir_ucuz|TUDO<br>BARATO!
+zincir_yakinda|EM BREVE
+para_ad|REAL DO BAIRRO
+madeni_buyuk|REAL
+madeni_kucuk|CENTAVOS

@@ -1,0 +1,27 @@
+tabela_ust|Toko Kelontong Kampung
+tabela_alt|SEMBAKO · ROTI · KORAN
+eski_tabela|Toko Harun
+afis1_ust|ROTI<br>SEGAR
+afis1_alt|Pagi 08.00<br>Sore 19.00
+afis2_ust|SODA<br>DINGIN
+afis2_alt|KEMARAU TIBA
+veresiye|Buku<br>Utang
+gazete|Kabar Kampung
+banka_0|BANK KAMPUNG
+banka_1|BANK BERINGIN
+banka_2|BANK MELATI
+banka_3|KARTU NUSANTARA
+kart_sahibi|WARGA KAMPUNG
+sokak_berber|PANGKAS RAMBUT
+sokak_kasap|DAGING
+sokak_eczane|APOTEK
+sokak_terzi|PENJAHIT
+sokak_cayci|WARKOP
+zincir_ad|MURAHMART
+zincir_kiralik|DISEWAKAN
+zincir_indirim|DISKON<br>20%
+zincir_ucuz|SEMUA<br>MURAH!
+zincir_yakinda|SEGERA DIBUKA
+para_ad|RUPIAH KAMPUNG
+madeni_buyuk|RUPIAH
+madeni_kucuk|RUPIAH

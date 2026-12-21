@@ -49,9 +49,19 @@ jobs:
           test -f "$KS" || { KS=/tmp/debug.keystore; keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore "$KS" -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999; }
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$KS" GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
           cd oyun
+          # İki ayrı APK: 64 bit (çoğu tablet) ve 32 bit. Tek parça APK GitHub'ın 100 MB dosya sınırını aşıyor.
+          cp export_presets.cfg /tmp/ep.cfg
+          sed -i 's#architectures/armeabi-v7a=true#architectures/armeabi-v7a=false#' export_presets.cfg
           godot --headless --export-debug "Android" ../build/mahalle-bakkali.apk > ../logs/export.log 2>&1 || true
+          cp /tmp/ep.cfg export_presets.cfg
+          sed -i 's#architectures/arm64-v8a=true#architectures/arm64-v8a=false#' export_presets.cfg
+          godot --headless --export-debug "Android" ../build/mahalle-bakkali-32bit.apk >> ../logs/export.log 2>&1 || true
+          cp /tmp/ep.cfg export_presets.cfg
           tail -15 ../logs/export.log
+          ls -la ../build
           test -f ../build/mahalle-bakkali.apk
+          test -f ../build/mahalle-bakkali-32bit.apk
+          for f in ../build/*.apk; do test $(stat -c%s "$f") -lt 99000000 || { echo "$f 99 MB sınırını aşıyor"; exit 1; }; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,8 +70,46 @@ jobs:
             build/
             logs/
           retention-days: 30
+  diller:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: [en, es, pt, de, id]
+    container:
+      image: barichello/godot-ci:4.3
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot ayarları
+        run: |
+          mkdir -p logs ~/.local/share/godot/export_templates ~/.config
+          cp -r /root/.config/godot ~/.config/ 2>/dev/null || true
+      - name: İçe aktar
+        run: |
+          cd oyun
+          timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
+      - name: Dil testi (oyun bir gün bu dilde oynar)
+        run: |
+          cd oyun
+          DIL=${{ matrix.dil }} timeout 1500 godot --headless --resolution 1920x1080 -- selftest 2>&1 | grep -vE 'mesh_storage|Parameter "m"|^\s*$' | tee ../logs/dil_${{ matrix.dil }}.log || true
+          grep -E "HATA|DIL |SELFTEST" ../logs/dil_${{ matrix.dil }}.log || true
+          ! grep -E "SCRIPT ERROR|Parse Error|DIL EKSIK" ../logs/dil_${{ matrix.dil }}.log
+          grep -q "SELFTEST" ../logs/dil_${{ matrix.dil }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dil-${{ matrix.dil }}
+          path: logs/
+          retention-days: 30
   ekran:
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: [tr, en, es, pt, de, id]
     container:
       image: barichello/godot-ci:4.3
     defaults:
@@ -77,6 +125,7 @@ jobs:
         run: |
           mkdir -p ekranlar logs
           export EKRAN_KLASOR="$PWD/ekranlar"
+          export DIL=${{ matrix.dil }}
           cd oyun
           timeout 600 godot --headless --import > ../logs/import.log 2>&1 || true
           timeout 900 xvfb-run -a -s "-screen 0 1920x1080x24" godot --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1920x1080 --audio-driver Dummy -- ekran > ../logs/ekran.log 2>&1 || true
@@ -85,12 +134,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ekranlar
+          name: ekranlar-${{ matrix.dil }}
           path: |
             ekranlar/
             logs/
   cikti:
-    needs: [apk, ekran]
+    needs: [apk, ekran, diller]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -101,10 +150,17 @@ jobs:
         run: |
           mkdir -p cikti && cd cikti
           cp ../gelen/apk/build/*.apk . 2>/dev/null || true
-          cp ../gelen/ekranlar/ekranlar/*.png . 2>/dev/null || true
+          cp ../gelen/ekranlar-tr/ekranlar/*.png . 2>/dev/null || true
+          for k in en es pt de id; do
+            mkdir -p dil/$k loglar
+            for f in 00_menu 01_hikaye 02_dede_dukkani 04_para_ustu_gizli 08_tablet_siparis 15_tablet_mahalle 16_gun_sonu 17a_aksam_sahne 22_market_kasa; do
+              cp ../gelen/ekranlar-$k/ekranlar/$f.png dil/$k/ 2>/dev/null || true
+            done
+            cp ../gelen/dil-$k/dil_$k.log loglar/ 2>/dev/null || true
+          done
           mkdir -p loglar && cp ../gelen/apk/logs/*.log loglar/ 2>/dev/null || true
-          cp ../gelen/ekranlar/logs/ekran.log loglar/ 2>/dev/null || true
-          echo "Kaynak: ${{ github.sha }}  apk: ${{ needs.apk.result }}  ekran: ${{ needs.ekran.result }}" > DURUM.txt
+          cp ../gelen/ekranlar-tr/logs/ekran.log loglar/ 2>/dev/null || true
+          echo "Kaynak: ${{ github.sha }}  apk: ${{ needs.apk.result }}  ekran: ${{ needs.ekran.result }}  diller: ${{ needs.diller.result }}" > DURUM.txt
           git init -q -b mahalle-bakkali-cikti
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

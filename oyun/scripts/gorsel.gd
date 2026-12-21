@@ -24,7 +24,7 @@ static func resim(yol: String, p: float = .6) -> StandardMaterial3D:
 	var k := yol + str(p)
 	if not _mat.has(k):
 		var s := StandardMaterial3D.new()
-		s.albedo_texture = load("res://tex/%s.png" % yol)
+		s.albedo_texture = load(Dil.doku(yol))
 		s.roughness = p
 		s.metallic_specular = .4
 		_mat[k] = s
@@ -35,7 +35,7 @@ static func isiksiz(yol: String, c: Color = Color.WHITE) -> StandardMaterial3D:
 	var s := StandardMaterial3D.new()
 	s.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if yol != "":
-		s.albedo_texture = load("res://tex/%s.png" % yol)
+		s.albedo_texture = load(Dil.doku(yol))
 	s.albedo_color = c
 	return s
 
@@ -138,7 +138,7 @@ static func kucuk(u: String) -> Texture2D:
 	var k := "kucuk" + u
 	if not _mat.has(k):
 		var a := AtlasTexture.new()
-		a.atlas = load("res://tex/urun/%s.png" % u)
+		a.atlas = load(Dil.doku("urun/" + u))
 		var b: Vector3 = Veri.URUN[u]["b"]
 		var o := b.x / b.y
 		if a.atlas.get_width() > 600:
@@ -182,7 +182,7 @@ static func yuzey(b: Vector2, p: Vector3, m: Material, ust: Node3D, don: Vector3
 static func para_mesh(v: int) -> Mesh:
 	var k := "para%d" % v
 	if not _mesh.has(k):
-		if v >= 500:
+		if Dil.kagit_mi(v):
 			# hafif kıvrık banknot
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -198,7 +198,7 @@ static func para_mesh(v: int) -> Mesh:
 			_mesh[k] = st.commit()
 		else:
 			var c := CylinderMesh.new()
-			var r: float = {100: .050, 50: .045, 25: .039}[v]
+			var r := Dil.madeni_r(v)
 			c.top_radius = r
 			c.bottom_radius = r
 			c.height = .010
@@ -213,12 +213,12 @@ static func para(v: int) -> Node3D:
 	var m := MeshInstance3D.new()
 	m.mesh = para_mesh(v)
 	n.add_child(m)
-	if v >= 500:
-		var s := resim("para_%d" % (v / 100), .8)
+	if Dil.kagit_mi(v):
+		var s := resim(Dil.para_doku(v), .8)
 		s.cull_mode = BaseMaterial3D.CULL_DISABLED
 		m.material_override = s
 	else:
-		m.material_override = duz(Color("a87d1f") if v == 100 else (Color("8d7430") if v == 50 else Color("7f878c")), .35, .6)
+		m.material_override = duz(Dil.madeni_renk(v), .35, .6)
 		m.position.y = .005
 		var q := MeshInstance3D.new()
 		var d := CylinderMesh.new()
@@ -227,7 +227,7 @@ static func para(v: int) -> Node3D:
 		d.height = .0005
 		var yz := _disk(d.top_radius)
 		q.mesh = yz
-		q.material_override = resim("madeni_%d" % v, .4)
+		q.material_override = resim(Dil.para_doku(v), .4)
 		q.position.y = .0108
 		n.add_child(q)
 	return n

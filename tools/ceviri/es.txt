@@ -1,0 +1,1520 @@
+1|Caja
+2|Anaqueles
+3|Refri
+4|Anaqueles 2
+5|Refri 2
+6|Verdulería
+7|Congelador
+8|Pasillos
+9|Tableta
+10|Saltar día
+11|Cerrar
+12|Tomar la caja
+13|Dejar caja a %s
+14|Sergio
+15|Elena
+16|Pan
+17|¡Misión cumplida! Premio en la tableta: %s
+18|Misión: 
+19|Total
+20|Recibido
+21|Cambio
+22|En la charola
+23|Dar
+24|Calcula tú
+25|Fiado
+26|Apuntar
+27|Mejor al contado
+28|¡No lee el código!
+29|OK
+30|Teclea el precio
+31|%s\nEtiqueta: %s
+32|%s quiere que le fíes %s.%s
+33| Ya debe %s.
+34|Día %d   %02d:%02d
+35|Día %d   %s
+36|Noche
+37|Preparación
+38|%s / %s
+39|Fin del día %d
+40|Meta de ventas
+41|Ningún cliente se fue
+42|Caja sin errores, todo surtido
+43|Ventas (%d clientes)
+44|Costo de lo vendido
+45|Renta y luz
+46|Sueldos
+47|Pan duro y mermas
+48|Ventas
+49|Ganancia del día
+50|Hay %s en caja%s. Ahora revisa los anaqueles y haz el pedido de mañana.
+51|, y %s de fiado por cobrar
+52|Revisa y haz el pedido
+53|Continuar: día %d
+54|Jugar
+55|Nuevo juego
+56|Cancelar
+57|Se borrará tu tienda guardada. ¿Empezar de cero?
+58|Empezar de cero
+59|Pausa
+60|Música: %s
+61|sí
+62|no
+63|Efectos de sonido: %s
+64|Ahorra batería
+65|Equilibrado
+66|Fluido (60 FPS)
+67|Gráficos: %s
+68|Menú principal
+69|Prueba: ir a Súper Hilario
+70|Continuar
+71|Seguir
+72| pesos
+73|{tl:0}
+74|Que te rinda el día, mijo.
+75|Que te vaya bonito, mijo. Si tu abuelo te viera, estaría bien orgulloso.
+76|Que Dios te bendiga la mañana.
+77|Vienen mis nietos, la casa se va a alegrar.
+78|Las rodillas ya no me dan, pero el pan te lo compro a ti.
+79|Anoche hice tamales, te voy a traer unos.
+80|El mostrador de don Hilario abierto otra vez, gracias a Dios.
+81|El olor del pan llega hasta la calle.
+82|Vine tempranito para que no te canses, mijo.
+83|A todas las vecinas les hablo de ti.
+84|Salúdame a tu abuelo, que no se te olvide.
+85|Buenos días, ¿cómo va el negocio?
+86|Tu abuelo era igual de trabajador.
+87|El corazón de la colonia late en esta tienda.
+88|Ya metí el oficio de la banqueta al municipio, la van a arreglar.
+89|Me tomaría un cafecito contigo, pero tengo junta.
+90|Con don Hilario platiqué mucho en este mostrador.
+91|En la jefatura se acabó el azúcar otra vez.
+92|La jefatura necesita una caja de café, tú sabes.
+93|Ustedes son el negocio más antiguo de esta calle.
+94|En la colonia todo tranquilo, gracias a Dios.
+95|Date una vuelta en la tarde por el salón de la colonia, hay café.
+96|La colonia está tranquila; nomás tu luz sigue prendida.
+97|La noche es larga, necesito mi cafecito.
+98|Cierra bien la cortina, yo también le echo un ojo.
+99|Empieza mi rondín. Que Dios nos acompañe.
+100|El gato de la esquina otra vez está esperando en tu puerta.
+101|A esta hora eres la única tienda abierta.
+102|Ya pegó el frío, ¿prendiste el calentador?
+103|Otra vez no prende el poste de luz; ya le reporté al municipio.
+104|Un cafecito y un pan dulce: la gasolina del velador.
+105|Los desvelados te compran a ti.
+106|Carnal, voy con prisa, ya empieza la clase.
+107|Qué onda, carnal. Compra de estudiante.
+108|¡Por fin se acabaron los parciales!
+109|Mi roomie dice que va a cocinar pasta. No le creo nada.
+110|Cuando me caiga la beca te pago todo, carnal.
+111|¿Desayuno? Unas papitas cuentan como desayuno, ¿no?
+112|Dame lo más barato, carnal, ya es fin de mes.
+113|Estás más barato que la cafetería de la uni. Que no te oiga el de la cafe.
+114|Para estudiar, las pepitas son obligatorias, güey.
+115|En la casa de estudiantes todos preguntan por ti.
+116|El profe puso de ejemplo una tiendita en clase y yo hablé de ti.
+117|Señor, ¿cuánto cuesta esto?
+118|Me mandó mi mamá, pero se me olvidó la lista.
+119|¡Metí tres goles!
+120|Saqué mi dinero de la alcancía.
+121|También les voy a comprar a los de mi salón.
+122|Señor, ¿tiene tazos?
+123|¡Me fue súper bien en la boleta!
+124|Señor, ¿cuántos dulces me alcanzan con esto?
+125|Hoy en la escuela dibujamos y yo dibujé la tienda.
+126|Mi papá dijo: \"salúdame al señor de la tienda\".
+127|Señor, ¿usted tiene gato?
+128|¡Esto lo compro con mi propio dinero!
+129|A mi hermanito también le compré uno.
+130|Mi maestra dijo que leo muy bien.
+131|Señor, ¿tienen gatito?
+132|¡Mañana es mi cumpleaños!
+133|Mi mamá me espera afuera, rapidito por favor.
+134|Mi mamá dijo que comprara dos, pero agarré tres.
+135|¡Mire, se me está cayendo un diente!
+136|Esta es mi tienda favorita.
+137|Señor, ¿este chocolate es caro?
+138|Hola, ¿qué tal el día?
+139|¡Que haya buena venta!
+140|Salí del trabajo y pasé por si falta algo en la casa.
+141|La tienda se ve más bonita cada día.
+142|Van a venir mis amigas, no las voy a recibir con las manos vacías.
+143|Alcancé justo antes de que cerraras.
+144|Qué bonito día, ¿verdad?
+145|Vengo de la farmacia, traigo los pies molidos.
+146|Mi mamá me espera a cenar, déjame llevar algo.
+147|El olor de la tienda me recuerda a cuando era niña.
+148|El fin de semana tengo visitas, voy adelantando.
+149|Buena venta, vecino.
+150|En la casa me dieron lista otra vez.
+151|Un buen maestro no se sienta a la mesa sin su pan.
+152|Me la pasé pintando todo el día, traigo la espalda hecha pomada.
+153|Si tus paredes piden pintura, ya tienes mi número.
+154|Mi señora me dijo que no se me olvidara… y ya se me olvidó.
+155|No suelto la brocha en todo el día; déjame llevar un cafecito.
+156|Estas paredes aguantaron bien, mis respetos al que las pintó.
+157|Mi señora dijo \"no llegues con las manos vacías\", y aquí estoy.
+158|Hoy pinté tres casas. Me gané mi yogur para beber.
+159|Buen día.
+160|Hola, me llevo esto.
+161|Ya salí de la escuela; me toca calificar exámenes toda la noche.
+162|Tus etiquetas de precio están muy ordenadas, ¡bravo!
+163|Tuve junta con padres de familia, estoy agotada.
+164|Van a llegar visitas y me acordé a última hora.
+165|Mis alumnos te quieren mucho.
+166|Mañana hay examen y tengo una pila de trabajos por calificar.
+167|La junta de la sociedad de padres se alargó muchísimo.
+168|Hasta tus etiquetas están derechitas; se nota que tuviste buenos maestros.
+169|Qué tal, ¿cómo va?
+170|Gracias, jefe.
+171|Vengo del sitio de taxis; voy a llevarles algo a los niños.
+172|El tráfico estuvo de locos, ni me preguntes.
+173|Hoy en la noche hay partido, hay que estar preparado.
+174|Nomás agarro y me voy.
+175|¿Ya te estrenaron? Va: la primera venta es mía.
+176|Me toca turno en el sitio, voy rápido.
+177|Llevo un pasaje al aeropuerto, necesito algo para el camino.
+178|El taxi brinca mucho, ciérrale bien al yogur.
+179|Turno de noche… ¿ya llené el termo de café?
+180|Traigo mis lentes, ahora sí leo las etiquetas.
+181|Tú eres el nieto de Hilario, te reconocí.
+182|Yo vengo despacito, no tengo prisa, mijo.
+183|De muchacha aquí compraba mis dulces de piloncillo.
+184|Antes en la tienda todo se vendía a granel, por kilo.
+185|¿Ya supiste que se casa la nieta de la vecina?
+186|Me duelen las piernas, pero no puedo dejar de venir a verte.
+187|Antes estos anaqueles eran puras cajas de madera.
+188|Mi nieta preguntó por ti; le caíste muy bien.
+189|Mijo, dime los precios fuerte, que no oigo.
+190|Buenos días, muchacho.
+191|Tu abuelo y yo llevamos cuarenta años de amigos.
+192|Vengo de misa; me llevo el pan y me voy.
+193|Hilario hizo este mostrador con sus propias manos.
+194|Que Dios te lo multiplique.
+195|Cosas de viejo: todos los días el mismo camino.
+196|Saliendo del rosario no me voy sin mi pan.
+197|Hilario y yo nos tomamos cuarenta años de cafecitos en esta esquina.
+198|Van a venir mis nietos, déjame llevar dulces.
+199|Que Dios te dé buena mano, muchacho.
+200|¡Hola! Me escapé de la biblioteca.
+201|Una pausa para el café y regreso volando.
+202|¿Aceptas tarjeta? Nunca traigo efectivo.
+203|Entrego el proyecto a medianoche, necesito energía.
+204|En la casa de estudiantes todos me hicieron encargos.
+205|Le tomé foto a la tienda, ¡está preciosa!
+206|En el campus el café está carísimo; aquí me salvas.
+207|Hoy presento, ¡deséame suerte!
+208|Voy a traer a mis amigas.
+209|Necesito energía, pero de la sana.
+210|Buenas, voy con un poco de prisa.
+211|Tengo cinco minutos para llegar a la junta.
+212|¿Podemos ir rápido?
+213|Mi celular no deja de sonar, disculpe.
+214|Voy a llevar unas cosas a la oficina.
+215|Vengo de los juzgados, fue un día larguísimo.
+216|Hoy tuve tres audiencias, traigo la cabeza a reventar.
+217|Creí que había olvidado la tarjeta… ah, aquí está.
+218|Vengo aquí porque atiende rapidísimo.
+219|A ver si alcanzo a llevar algo para la cena.
+220|Vengo del entrenamiento, traigo un hambre…
+221|¡Qué onda, jefe!
+222|Hoy corrí diez kilómetros.
+223|Te iba a preguntar si tienes proteína… mejor no.
+224|En la noche hay fútbol rápido, ¿te lanzas?
+225|Agua, necesito mucha agua.
+226|Hoy hay fútbol rápido y el equipo pide agua.
+227|Hoy tocó pierna en el gym, estoy muerto.
+228|Dieta de atleta: plátano, agua… y un chocolate.
+229|Metí gol en el partido, ¡hay que festejar!
+230|¡Órale, ya abrieron la tienda! Qué gusto.
+231|Ya cayó la pensión, así que pasé a darme una vuelta.
+232|En la plaza hablamos de ti: vas muy bien.
+233|El doctor me prohibió el azúcar, pero…
+234|¿Tú juegas dominó?
+235|Déjame llevar estas galletas antes de que me vea mi señora.
+236|Ya jubilado, el tiempo no se acaba nunca, muchacho.
+237|En la plaza hablamos de ti, puras cosas buenas.
+238|Mi señora me dio la lista y yo olvidé los lentes.
+239|De joven yo también tuve negocio, conozco el oficio.
+240|Vecino, ¿tienes cambio en la caja?
+241|Te espero también en la carnicería.
+242|Entre comerciantes nos compramos, así es la regla.
+243|Hoy llegó la carne, por eso vengo tarde.
+244|Se me fue el chalán, otra vez estoy solo.
+245|Buena venta, vecino.
+246|Vecino, ¿cómo va la venta hoy?
+247|Solidaridad de comerciantes: yo te compro a ti.
+248|Dejé al chalán en la carnicería, son cinco minutos.
+249|Aunque le pese a la cadena, los negocios de la colonia seguimos en pie.
+250|Hello! ¡Hola!
+251|Very nice shop! ¡Muy bonito!
+252|¿Qué significa… \"tiendita\"?
+253|Mexican coffee, please? ¡Café!
+254|Gracia… ¡muchas gracias!
+255|Wow, real neighbourhood shop! ¡Tiendita!
+256|Hoy… sol… ¡muy bonito!
+257|¡Pan dulce! I love pan dulce!
+258|¡Gracias, amigo!
+259|\"Tiendita\" is my favourite Spanish word.
+260|Lo de siempre, ya sabes.
+261|Como todos los días, yo no fallo.
+262|Misma hora, mismo pedido.
+263|Nomás me ves y ya sabes qué me llevo.
+264|Es la costumbre: aquí estoy diario.
+265|¡Buenos días! Qué madrugador.
+266|Buenos días, ¿el pan está calientito?
+267|Muy buenos días.
+268|Qué bueno que abres tan temprano.
+269|Buenas noches, alcancé antes de que cerraras.
+270|Que no falte nada en la cena.
+271|Estuve todo el día de pie, y tú igual.
+272|Buenas noches, vecino.
+273|¡Las paredes quedaron relucientes!
+274|Hasta el olor a pintura se siente rico.
+275|El piso nuevo se ve precioso.
+276|¡Qué bonito quedó el piso!
+277|Ay, qué iluminado quedó adentro.
+278|Ahora sí veo las etiquetas.
+279|¡La tienda quedó enorme!
+280|Si don Hilario la viera así, lloraría.
+281|¡Ya llegó el refri, todo bien frío!
+282|Ya hay cosas frías también.
+283|Ojalá también tuvieras %s.
+284|Si traes %s, te compro en el momento.
+285|No encontré %s, ¿vas a traer?
+286|Nomás te falta vender %s.
+287|¡Gracias, que haya buena venta!
+288|Gracias, que Dios te lo multiplique.
+289|¡Gracias, muy amable!
+290|Aquí vuelvo.
+291|Que Dios te dé buenas ventas.
+292|Ándale, que te rinda.
+293|Muchas gracias, nos vemos.
+294|La tienda de tu abuelo está en buenas manos.
+295|¡Qué rápido eres, bravo!
+296|Les voy a contar a los vecinos.
+297|Que lo disfrutemos, gracias.
+298|Qué bueno que estás en la colonia.
+299|Bueno, ahí nos vemos.
+300|¡Ya esperé mucho, me voy!
+301|Esta fila no avanza…
+302|Así no se puede, ¡déjelo!
+303|Tengo la comida en la estufa, no puedo esperar.
+304|Mañana mejor vengo más temprano.
+305|Ni modo, será otro día.
+306|Ya me dolieron los pies, mejor no.
+307|¡Ya no hay %s!
+308|¡Chin! Ni %s hay.
+309|¿No hay %s? Anaquel vacío…
+310|Y yo que venía por %s.
+311|¿Otra vez no hay %s?
+312|Me falta cambio, cuéntalo otra vez si quieres.
+313|Hay un error en el cambio.
+314|Vecino, creo que me diste de menos.
+315|No me salen las cuentas, ¿le checas?
+316|Me diste de más, ten, regrésalo.
+317|Espérate, esto es de más. Lo que no es mío no lo quiero.
+318|Contaste mal, aquí está lo que sobra.
+319|¿Me lo fías?
+320|Dejé la cartera en la casa, ¿me lo apuntas?
+321|Te pago en la quincena, apúntamelo.
+322|Tu abuelo siempre me fiaba, ¿tú también?
+323|Cuando me caiga la quincena te lo traigo, ¿va?
+324|Dios te lo pague, no se me olvida.
+325|Gracias, antes de la quincena te lo traigo.
+326|Eres igualito a tu abuelo, gracias.
+327|Bueno, déjame buscar en las bolsas… ¡aquí está!
+328|Está bien, corazón, te pago en efectivo.
+329|Ni modo, de contado entonces.
+330|Y una bolsa, por favor.
+331|¿Me das una bolsa, si no es molestia?
+332|Esto no me lo llevo en la mano, necesito bolsa.
+333|Se me olvidó mi bolsa del mandado, dame una.
+334|¿No pasa la tarjeta? Bueno, te pago en efectivo.
+335|¿No hay terminal? A ver, saco monedas.
+336|Ah, no aceptan tarjeta. Bueno.
+337|Te había pedido bolsa… bueno, agarro una.
+338|Se te olvidó la bolsa, ya la agarré yo.
+339|¡Pero si no pedí bolsa!
+340|Quédate la bolsa, traigo mi morral.
+341|El súper les quedó precioso.
+342|Me encanta Súper Hilario.
+343|Encontré todo en un solo lugar, gracias.
+344|Le subieron a %s, ¿eh?
+345|En el tianguis pagaba menos por %s, pero bueno.
+346|¿Qué precio es ese para %s?
+347|Siento que la semana pasada pagaba menos por %s.
+348|Don Memo está llevando muy bien la tiendita vieja, pasé a verlo.
+349|El jefe de colonia sigue con lo de la banqueta.
+350|Dicen que la muchacha de la farmacia se compromete.
+351|¡Creo que el gato de la esquina se mudó al súper!
+352|En la colonia todos hablan de Súper Hilario.
+353|Dicen que van a abrir una panadería en la otra cuadra.
+354|Tan temprano y el súper ya reluciente.
+355|Buenas noches, las cajas siguen llenas.
+356|El súper creció, pero yo me llevo lo mismo.
+357|Cambiaron los pasillos, pero encontré lo mío.
+358|Ya son súper, pero la libreta del fiado sigue, ¿verdad?
+359|Crecieron, pero no cambiaron. Gracias.
+360|¡Cuántas cajas! En mis tiempos era un solo mostrador.
+361|Al cliente primero el saludo, luego la cuenta. Aquí también.
+362|Anaqueles llenos; me alegraste el día, mijo.
+363|Memo cuida bien la tienda vieja, no te preocupes.
+364|Súper Hilario… mantuviste vivo mi nombre, mijo.
+365|Tus chalanes son rápidos, pero tú no les quites el ojo.
+366|Salí del trabajo; aquí hago el mandado de la semana.
+367|¡Qué bonito quedó el súper!
+368|Ya llené la canasta, voy para la caja.
+369|¿Quién acomodó tantos anaqueles? Mis respetos.
+370|Creció el súper; si ocupas pintar paredes, ya tienes mi número.
+371|El pasillo de papelería me salvó la vida.
+372|Las etiquetas siguen muy ordenadas, ¡bravo!
+373|Tuve junta con padres de familia, estoy cansada.
+374|Si hicieran estacionamiento, quedaría perfecto.
+375|El pasillo del café quedó legendario.
+376|Aceptan tarjeta, ¿verdad?
+377|Entrego proyecto en la noche; las botanas son obligatorias.
+378|Con tantas cajas todo es rapidísimo, gracias.
+379|Llevo botanas para la oficina.
+380|Si pusieran un pasillo de proteína…
+381|Me estoy preparando para la noche.
+382|Si tu abuelo te viera, estaría orgulloso. ¡Qué supermercado!
+383|Yo empujo el carrito… aunque las rodillas no me ayuden.
+384|Este ya es el súper más grande de la colonia.
+385|La jefatura necesita una caja de café.
+386|La colonia está tranquila; nomás sus luces siguen prendidas.
+387|¿Cómo le hago para cuidar tanto vidrio?
+388|El pasillo de sopas instantáneas nos salvó, carnal.
+389|Señor, ¿yo empujo el carrito?
+390|Señor, ¿su gato también se vino al súper?
+391|Mi mamá me espera en el coche, rapidito.
+392|Este es mi súper favorito.
+393|Me perdí en este súper tan grandote, mijo.
+394|Tu abuelo y yo llevamos cuarenta años de amigos; estaría orgulloso.
+395|Que Dios lo bendiga, qué lugar tan grande.
+396|¡Órale, ya abrieron el súper! Qué gusto.
+397|De joven tuve negocio, pero algo así nunca lo vi.
+398|Vecino, la tienda vieja está en buenas manos, no te preocupes.
+399|Entre comerciantes nos compramos, es la regla.
+400|En la tiendita se acabó el pan temprano, así que me vine para acá.
+401|¡Buena venta, patrón!
+402|Cada mañana limpio el mostrador que dejó tu abuelo.
+403|Very big market! ¡Muy grande!
+404|¡Muchas gracias!
+405|Too long… ¡muy largo! Bye!
+406|Sorry, my tour bus… ¡se va el camión!
+407|My guide is waiting, ¡el guía espera!
+408|Fila very long… bye bye.
+409|Museum closes soon, ¡me tengo que ir!
+410|Thank you! ¡Gracias!
+411|¡Muy bonito! Very kind!
+412|Danke… ¡muchas gracias, bye bye!
+413|Best shop in the colonia!
+414|Five stars! ¡Cinco estrellas!
+415|I will tell my friends, ¡mis amigos!
+416|Lovely! ¡Adiós!
+417|%s… no? ¿No hay?
+418|¿No %s? Oh, sad.
+419|I wanted %s… ¿no hay?
+420|%s finished? ¿Se acabó?
+421|I cannot find it… no encuentro. Bye!
+422|Where is it? ¿Dónde? Hmm, okay, bye.
+423|Sorry… change is not correct? ¿Falta?
+424|Hmm, el cambio… some missing?
+425|I think this is less, falta.
+426|Too much! Es mucho, take back.
+427|Nein, nein, this is too much. ¡Demasiado!
+428|You gave me extra, here, ¡toma!
+429|Bag, please? ¡Bolsa!
+430|One bolsa, please.
+431|Plastic bag? Bolsa, por favor.
+432|No card? Okay, cash. ¡Efectivo!
+433|Card not working? No problem, tengo pesos.
+434|Ah, only cash. ¡Está bien!
+435|I asked a bag… ¿bolsa? Never mind.
+436|You forgot bolsa, I take one, okay?
+437|No bolsa, gracias! I have backpack.
+438|Bolsa no, mochila sí. Thank you!
+439|Electricity gone? ¿No hay luz? Wow.
+440|Dark shop! Very adventure! ¡Aventura!
+441|In my country also sometimes… no hay luz.
+442|No electricity… efectivo then, okay.
+443|Everywhere dark, here light! ¡Inteligente!
+444|Generator! Very clever, ¡muy listo!
+445|%s expensive? ¡Caro!
+446|Hmm, %s… cheaper at my hotel.
+447|%s price… ¿precio de turista?
+448|Do you have %s? No? ¡Ojalá!
+449|I look for %s… ¿mañana, maybe?
+450|%s… ¿no hay? Next time, please!
+451|¡Esperé mucho, mi mamá me va a regañar!
+452|¡Se me va la combi, me voy!
+453|Ya me aburrí, me voy.
+454|Mi mamá dijo \"regresa rápido\", ¡mejor no!
+455|¡Ya empieza la cascarita, me esperan mis amigos!
+456|¡Gracias, señor!
+457|¡Gracias, señor, adiós!
+458|¡Yupi! ¡Muchas gracias!
+459|¡Mañana vengo otra vez, señor!
+460|¡Mi mamá le manda saludos!
+461|¡Muchas gracias, bye bye!
+462|No encontré lo que buscaba, mi mamá me va a regañar…
+463|No hay, voy a buscar en otro lado.
+464|Señor, creo que me falta cambio.
+465|Señor, mi mamá lo va a contar, ¡aquí falta!
+466|¿Lo cuenta otra vez, señor?
+467|Señor, me dio de más, tenga.
+468|Esto es de más; mi mamá diría \"regrésalo\".
+469|Señor, contó mal, aquí está lo que sobra.
+470|Señor, ¿me da una bolsa?
+471|No me cabe en las manos, necesito bolsa.
+472|¿Me regala una bolsa?
+473|Señor, yo le pedí bolsa…
+474|Se le olvidó la bolsa, señor, ya agarré una.
+475|¡Pero no le pedí bolsa, señor!
+476|Lo meto en mi mochila, no necesito bolsa.
+477|Señor, se fue la luz, ¡qué miedo!
+478|¡Comprar a oscuras está bien emocionante!
+479|En mi casa también se fue, se apagó la tele.
+480|¡Señor, que no se derritan los helados!
+481|Todo está oscuro y aquí hay luz, ¡súper!
+482|Señor, ¿qué es ese ruido? ¿Una planta de luz?
+483|¡La gata de la esquina tuvo cinco gatitos!
+484|Van a poner un tope enfrente de la escuela.
+485|¡Mañana hay excursión!
+486|Llegó un niño nuevo a mi salón.
+487|Pusieron columpios nuevos en el parque.
+488|¡Señor, cuánto piden por %s!
+489|No me alcanza el domingo para %s…
+490|Señor, la otra vez pagué menos por %s.
+491|¡Buenos días, señor!
+492|Pasé antes de irme a la escuela.
+493|Buenos días, compro antes de que pase la combi.
+494|¡Buenas noches, señor!
+495|Mi mamá me mandó por cosas para la cena.
+496|Tengo que llegar a mi casa antes de que oscurezca.
+497|Siempre compro lo mismo, ya sabe, señor.
+498|¡A la salida de la escuela siempre estoy aquí!
+499|¡Lo de siempre, señor!
+500|No encontré lo que buscaba…
+501|No lo encontré; será otro día.
+502|Rodrigo, gerente de SúperAhorro. Ya somos vecinos. Felicidades… para ustedes.
+503|¿Va a competir con estos anaqueles empolvados? En fin, suerte.
+504|Le aumentó la clientela… es suerte, ya se le pasará.
+505|En el corporativo preguntan por usted. No están contentos.
+506|¿Cuánto más le va a durar eso del fiado?
+507|Sus precios no están mal. ¿Con quién surte?
+508|En nuestras cajas no hay fila, y en la suya tampoco. Interesante.
+509|Nuestras cajeras cobran en tres segundos. ¿Y usted?
+510|¿Todavía fía? Estamos en 2026, amigo.
+511|¿Ya vio nuestra promoción? ¡A mitad de precio!
+512|Esta tienda serviría de museo. De museo.
+513|La colonia ya se acostumbró a nosotros. No se aflija.
+514|Está reñido, ¿verdad?
+515|Algún día nos va a vender esta tienda, ya verá.
+516|La competencia es buena… para nosotros.
+517|Deme uno de esos panes, el nuestro se acabó.
+518|El mostrador sigue firme; lo hice a conciencia.
+519|Al cliente, primero el saludo y luego la cuenta.
+520|Mira ese anaquel; en mis tiempos ahí no había nada.
+521|El café de olla te quedó sabroso, mijo.
+522|¿La cadena de enfrente? Ellos no pueden vender cariño como nosotros.
+523|Llevar la libreta del fiado es cosa de confianza, no lo olvides.
+524|La mamá de Lupe también compraba aquí su pan.
+525|Lleva bien las cuentas y lo demás llega solo.
+526|¿No estás cansado? Yo aguanté treinta años de pie aquí.
+527|¡Don Hilario! ¡Hace cuánto que no lo veía!
+528|¡Órale, don Hilario! ¿Qué, ya regresó a la tienda?
+529|Don Hilario, su nieto trabaja como un león, bendito Dios.
+530|Hoy te estuve observando, mijo. Ya eres todo un tendero.
+531|Mano rápida, cuentas claras. Me llenaste de orgullo.
+532|Hoy andabas medio acelerado, no importa. Vuelvo otro día y vemos.
+533|Las prisas no son buenas consejeras. La próxima, con más cuidado.
+534|¿Ya supiste? El pan de la cadena de enfrente está duro.
+535|En la cadena la cajera no conoce a nadie; tú no eres así.
+536|Los vecinos siempre hablan de ti, y puras cosas buenas.
+537|El gerente de la cadena anda de un humor…
+538|Para qué te miento: las ofertas de la cadena están tentadoras.
+539|Todos se van para enfrente, haz algo tú también.
+540|La cadena repartió volantes en toda la colonia.
+541|Tus precios se me hicieron un poco altos.
+542|El hijo del maestro Chuy regresó del cuartel.
+543|Dicen que don Chema, el velador, ya se jubila.
+544|La nieta de doña Lupe se casa, y la boda va a estar en grande.
+545|Mañana en la noche es el Clásico, ¡ten pepitas de sobra!
+546|Mañana hay partido; la colonia se va a juntar aquí.
+547|Dicen que mañana sale el inspector del municipio.
+548|Dicen que mañana el municipio va a revisar las tiendas.
+549|Ya viene Navidad, ¿tienes listos los dulces?
+550|Mañana es Navidad, los niños vienen con su dinerito.
+551|¿Ya supiste? Mañana van a cortar la luz.
+552|Huele a tormenta; mañana se pueden inundar las calles.
+553|Dicen que el mayorista va a subir precios.
+554|Ya empezaron los preparativos de la boda, va a llegar un pedidote.
+555|¡Dicen que mañana viene don Hilario!
+556|¿Otra vez sin luz? ¿Pues qué hace el municipio?
+557|¿Nunca se van a acabar los apagones? ¿Cuántos van este mes?
+558|Le dije al jefe de colonia, él le escribió al municipio. Y nada.
+559|Ni en la casa ni aquí. Ya me rindo.
+560|Nomás que no se eche a perder lo del refri…
+561|Ahorita no va a pasar mi tarjeta; mejor te pago en efectivo.
+562|¡Si el presidente municipal pasara un día por aquí, entendería!
+563|En la colonia no hay luz y tú sí tienes. ¡Bien hecho!
+564|Compraste planta de luz, muy listo.
+565|Todo está oscuro; nomás tu tienda tiene luz.
+566|¡Feliz Navidad!
+567|¡Feliz Navidad, señor!
+568|¡Mi abuela me dio dinero, vengo por dulces!
+569|Enfrente me cobran menos por %s, pero bueno.
+570|Anaqueles llenos, tienda limpia. Felicidades, siga así.
+571|Hay anaqueles vacíos y lugares sin etiqueta. Tengo que levantarle una multa.
+572|¡Estos precios son abusivos! Voy a levantar un acta, le toca multa.
+573|Inspección municipal. Voy a revisar anaqueles y precios.
+574|CAJA 2
+575|CAJA %d
+576|Abarrotes
+577|Desayuno
+578|Cuidado personal
+579|Botanas
+580|Café · Enlatados
+581|Salsas · Papel
+582|Papelería
+583|Rasurado · Cuidado
+584|Mascotas
+585|Lácteos · Bebidas
+586|Salchichonería
+587|Panadería
+588|Me quedan treinta días, mijo, y me jubilo. Mis últimas rondas las voy a pasar con tu luz.
+589|Veinticinco rondas más. Mi señora ya está planeando el jardín.
+590|Anoche dos camiones se quedaron frente a la cadena hasta el amanecer. Ojalá no sea nada malo.
+591|Quedan quince días. No te imaginas cuántos inviernos pasé con tu abuelo en esta esquina.
+592|Quedan nueve rondas. El muchacho que me va a suplir es bueno; te lo encargo.
+593|Quedan tres noches. Te voy a dejar mi silbato, de recuerdo.
+594|Esta noche es mi última ronda, mijo. Nunca le apagues la luz a esta colonia.
+595|¡Mi nieta Andrea se comprometió y la boda es a fin de mes! Todo te lo voy a comprar a ti.
+596|Ya mandamos imprimir las invitaciones. Te voy a traer la tuya.
+597|Fuimos a la prueba del vestido de novia. Lloré, mijo, cómo lloré.
+598|La comida de la boda la van a hacer las señoras de la colonia, y todo te lo compramos a ti.
+599|¡Faltan tres días! Ya estoy haciendo la lista, que no se te vacíen los anaqueles.
+600|La boda de Andrea estuvo preciosa; todos preguntaron por tus dulces.
+601|Este mes es la elección de jefe de colonia. Me lanzo otra vez; la colonia me conoce.
+602|Lo de la banqueta ya quedó: el municipio dio su palabra. La hacen antes de la elección.
+603|El otro candidato es buen muchacho, pero la experiencia es otra cosa. ¿Tú qué opinas?
+604|Faltan tres días para la elección. Estoy cansado, pero por la colonia vale la pena.
+605|¡Se acabó la elección! La colonia volvió a confiar en mí. Te invito un café.
+606|Carnal, ya empezaron los finales. Hasta la otra semana voy a vivir de papitas y café.
+607|El primer examen no me fue mal, carnal. Y ya cayó la beca: hoy te liquido todo lo que debo.
+608|Mi roomie se mudó y la renta me quedó toda a mí. El fin de mes va a estar rudo.
+609|¡Carnal, conseguí prácticas! Y no, no es en el corporativo de la cadena de enfrente, tranquilo.
+610|¡Se acabaron los finales y los pasé todos! Gracias al café de esta tienda.
+611|Este mes entrego mi tesis. Cero sueño, mucho café.
+612|Mi tesis es sobre la tiendita de la esquina contra las cadenas. ¿Puedo escribir sobre ti?
+613|¡A mi asesor le encantó la tesis! Lo que más le gustó fue la foto de tu tienda.
+614|¡Ya la entregué! Mañana es la ceremonia de graduación, ven si quieres.
+615|¡Ya me gradué! Con mi primer sueldo vengo a comprarte.
+616|Empezó un caso grande en los juzgados; este mes voy a salir tardísimo.
+617|Pospusieron la audiencia: una semana más de carreras.
+618|¡Se acabó el caso y ganamos! Por primera vez salgo temprano, ¿puede creerlo?
+619|Me voy de vacaciones, pero antes quise pasar por aquí.
+620|Mi esposa está embarazada y este mes nace el bebé. Ando trabajando el taxi también de noche.
+621|Ya pintamos el cuarto del bebé, ¡rosa! Va a ser niña.
+622|El doctor dijo que puede ser en cualquier momento; traigo el celular siempre prendido.
+623|Le pusimos Carmen a mi hija, como su abuelita. ¡Los dulces van por mi cuenta!
+624|Carmen me sonrió por primera vez. Ya colgué su foto en el taxi.
+625|En la plaza hablamos de ti: \"el nieto de Hilario se le está poniendo al tú por tú a la cadena\".
+626|Se me cayó la cartera en algún lado; traía mi credencial del INAPAM. Si alguien la ve…
+627|El doctor me dijo que deje el azúcar. Ahora voy a comprar fruta en vez de galletas. A lo mejor.
+628|¡Gané el torneo de dominó de la plaza! El premio es para ti: invítate un café.
+629|La cadena puso carnicería, y la mía se quedó vacía, vecino.
+630|Entre comerciantes hay que hacer equipo. Yo te recomiendo con mis clientes y tú a mí con los tuyos.
+631|¡Mis clientes están regresando! Todos se dieron cuenta de que la carne de la cadena no es buena.
+632|El licenciado Rodrigo pasó a verme también. Se ve cansado; dice que el corporativo lo trae asfixiado.
+633|¡Hola! Yo soy Hans. Yo aprender español. ¿Café… por favor?
+634|¡Buenos días! Hoy… el día… ¡muy bonito! ¿Correcto, ja?
+635|Yo vengo de Alemania. Esta colonia es muy… ¿calor? No, no… cálida. Mi corazón, cálido.
+636|Mis amigos preguntan: \"¿Dónde comprar?\" Yo digo: ¡la tienda de Hilario!
+637|Mañana yo regreso a mi país. Danke… muchas gracias. Esta tienda es mi colonia ahora.
+638|¿Sabías que Hilario de joven era bien guapo? Nos conocimos en este mostrador, con medio kilo de azúcar.
+639|Tu abuelo me apartaba colación cada Navidad. ¿Tú también me vas a apartar?
+640|Ya tengo mi colación navideña. Lo hiciste igualito que tu abuelo, gracias, mijo.
+641|Hilario y yo nos conocimos en el cuartel. Cuando abrió esta tienda, yo le ayudé a cargar los ladrillos.
+642|Dicen que tu abuelo no anda bien estos días, las rodillas no le responden. Pero sé que el día veinte va a venir.
+643|Hilario está muy orgulloso de ti. Siempre me habla de ti.
+644|Ya casi no hay chamba en las obras, vecino. Trabajé en la construcción de la cadena, y eso también se acabó.
+645|Llevo dos semanas en la casa; gracias a Dios mi señora está cosiendo ajeno.
+646|¡Encontré chamba en una obra nueva! Y de maestro de obras, ¿eh?
+647|¡Empieza el torneo de fútbol rápido de la colonia y nuestro equipo es el \"Deportivo Tiendita\"! Como si tú le hubieras puesto el nombre.
+648|¡Pasamos a cuartos de final! El agua de todo el equipo te la compramos a ti.
+649|¡Estamos en la final! Ven a vernos, deja la tienda una horita al chalán.
+650|¡Somos campeones! ¿Podemos poner la copa en tu aparador?
+651|Les dejé a mis alumnos la tarea \"los comerciantes de mi colonia\". Van a hablar de ti.
+652|Mis alumnos dibujaron tu tienda; mira, este es el más bonito.
+653|¿Puedo traer a los niños de excursión? Que vean lo que es una tiendita de verdad.
+654|¡Empecé un trabajo nuevo: soy auxiliar en la primera farmacia de la colonia!
+655|La farmacia está a reventar; en la tarde lo primero que hago es venir aquí.
+656|¡Mi jefe me dio la planta! Vine por algo dulce para festejar.
+657|Señor, el súper de enfrente es enorme, pero ahí nadie me dice \"campeón\".
+658|¡Me hicieron capitán del equipo! Mi mamá dijo: \"cuéntale al señor de la tienda\".
+659|¡Ya me dieron la boleta y saqué puros dieces! Me merezco un chocolate, ¿verdad?
+660|¡Estoy juntando dinero en mi alcancía para comprarme una bici!
+661|¡Ya llevo la mitad de la alcancía! Pero no he podido dejar el chocolate.
+662|¡Ya me compré la bici! Vine a enseñársela, está afuera de la puerta.
+663|Rodrigo, gerente de SúperAhorro. Ya somos vecinos. Le deseo mucha suerte… la va a necesitar.
+664|¿Ya vio nuestra semana de ofertas? El corporativo dijo: \"acaben con la tiendita\". No es personal.
+665|Nosotros no llamamos al inspector, se lo juro. Pero no le voy a mentir: nos cayó muy bien que viniera con usted.
+666|Al director general no le gustan los números de esta sucursal. Por culpa de usted… bravo.
+667|Me hizo bien platicar con usted aquella noche. Le escribí un reporte al corporativo; ya veremos.
+668|El corporativo está hablando de cerrar esta sucursal. No debería decírselo.
+669|Llamada del abuelo
+670|Al teléfono, la voz del abuelo Hilario temblaba: \"¿Cómo te fue en tu primer día, mijo? ¿Te quiso el mostrador?\"\n\nLe contaste de los clientes, de los anaqueles, del café. Se rio un buen rato. \"En treinta días voy a ir a ver cómo va todo, así que ponte abusado\", dijo.
+671|Luces enfrente
+672|Al bajar la cortina, la esquina de enfrente estaba iluminada como de día. El letrerote de SúperAhorro pintaba de azul toda la colonia.\n\nDon Chema, el velador, se acercó: \"Mucha luz, pero nada de calor humano. Tú no te preocupes.\"
+673|Visita en la puerta
+674|Don Chema señaló al gato blanco frente a la puerta: \"Lleva tres días echado aquí. Tu abuelo le ponía croquetas y le decía Copito. Este ha de ser hijo de Copito.\"
+675|Debajo del anaquel
+676|En la limpieza de fin del día encontraste una cartera vieja de piel debajo del anaquel. Adentro hay {tl:60000} y la credencial del INAPAM de don Carlos.
+677|Fin de un capítulo
+678|Pasaron diez días. Los anaqueles se llenaron y la colonia ya te conoce. Pero la cadena de enfrente no se queda quieta: dicen que el corporativo manda nuevas promociones.\n\nPor teléfono, el abuelo Hilario solo dijo: \"La verdadera prueba empieza ahora, mijo.\"
+679|El maestro Chuy
+680|El maestro Chuy, el pintor, llegó mientras bajabas la cortina, sin mirarte a los ojos: \"Vecino, se acabó la chamba en la obra. Lo que te debo del fiado no te lo voy a poder pagar por un tiempo. Me da vergüenza, pero tenía que decírtelo.\"
+681|Cartel de campaña
+682|Don Ramiro, el jefe de colonia, llegó con un cartel enrollado: \"Me voy a lanzar otra vez. ¿Me pegas este cartel en tu ventana? Toda la colonia pasa por aquí.\"\n\nEl otro candidato también es uno de tus clientes de siempre.
+683|¿Quién se quejó?
+684|Cuando se fue el inspector, don Memo te susurró: \"Dicen que la queja al municipio salió de enfrente. Yo no lo vi con mis propios ojos, pero…\"\n\nVolteaste a ver. El licenciado Rodrigo hablaba por teléfono detrás del vidrio.
+685|¡Buenas noticias!
+686|Toño, el taxista, entró corriendo: \"¡Ya nació mi hija! ¡Carmen! ¡Estoy repartiendo dulces en toda la colonia!\"
+687|La mirada del abuelo
+688|El abuelo Hilario se pasó el día sentado en su banquito, observándote sin decir nada. Al irse, recargó su bastón en el mostrador y te puso la mano en el hombro.\n\n\"Esta tienda ya te conoce, mijo.\"
+689|Lic. Rodrigo
+690|Al bajar la cortina, el licenciado Rodrigo cruzó la calle. Traía la corbata floja y la cara pálida.\n\n\"El corporativo me trae contra la pared. Los números no salen. ¿Me invita un café? No tengo con quién hablar.\"
+691|Una oferta de enfrente
+692|Esta vez el licenciado Rodrigo llegó con una lista: \"Tenemos en bodega cajas a punto de caducar. El corporativo dice que las destruyamos; qué desperdicio. ¿Se las queda a mitad de precio?\"
+693|La última ronda
+694|En su última ronda, don Chema pasó a tu puerta. Dejó su silbato en el mostrador.\n\n\"Treinta años cuidé estas calles. Cuando veía prendida la luz de tu tienda, me quedaba tranquilo. Mañana es el gran día, ya lo sé. Que te vaya muy bien, mijo.\"
+695|¡Tú encontraste mi cartera! Mi credencial, la foto de mi nieto… Dios te lo pague, muchacho.
+696|Perdí mi cartera; traía mi credencial del INAPAM. Nadie la vio… Ni modo.
+697|¡Ya tengo chamba nueva, vecino! No se me olvida que me perdonaste la deuda; algún día te lo pago.
+698|¡Gané la elección! Mi cartel estaba en tu ventana y mucha gente lo vio ahí. Gracias.
+699|Ponerle su platito
+700|El hijo de Copito ya es el gato de la tienda. A los niños les va a encantar.
+701|Dárselo al velador
+702|Don Chema se llevó al gato a su caseta.
+703|Dársela mañana a don Carlos
+704|Va a valer la pena ver la cara de felicidad de don Carlos.
+705|Entregarla en la jefatura
+706|Don Ramiro le hará llegar la cartera a su dueño.
+707|Nadie lo vio…
+708|{tl:60000} entraron a la caja. Pero algo se te apachurró por dentro.
+709|Perdonarle la deuda
+710|Al maestro Chuy se le llenaron los ojos de lágrimas. La colonia no olvida un favor así.
+711|Chuy
+712|Págame cuando tengas chamba
+713|El maestro Chuy te dio las gracias: \"Palabra, con mi primera raya.\"
+714|Pegar el cartel
+715|El cartel de don Ramiro está en la ventana. Sus simpatizantes van a venir más seguido.
+716|La tienda es de todos, no lo pego
+717|A don Ramiro no le gustó mucho, pero entendió: \"Tienes razón, tu abuelo era igual.\"
+718|Mandar regalo a la bebé ({tl:20000})
+719|Toño te abrazó al ver el regalo: \"¡El primer regalo de Carmen es tuyo!\"
+720|Felicitarlo
+721|Toño te dio la mano y dejó un puño de dulces en el mostrador.
+722|Darle café y escuchar
+723|El licenciado Rodrigo habló una hora: el corporativo, las metas, su familia. Al irse dijo: \"Eres buena persona.\"
+724|Ya cerramos, disculpe
+725|El licenciado Rodrigo asintió y cruzó la calle en la oscuridad.
+726|Comprar ({tl:100000})
+727|Las cajas ya están en tu bodega. El licenciado Rodrigo respiró aliviado: \"Te debo una.\"
+728|No, gracias
+729|El licenciado Rodrigo sonrió comprensivo y dobló la lista.
+730|El día treinta
+731|En la mañana había camiones esperando en la esquina de enfrente. La colonia se quedó contigo: las cajas de SúperAhorro estaban vacías.
+732|En la mañana había camiones esperando en la esquina de enfrente. La cadena seguía llena, pero el corporativo ya estaba harto de las pérdidas de esta sucursal.
+733|La oferta de Rodrigo
+734|El licenciado Rodrigo llegó al atardecer, de traje y con una carpeta en la mano.\n\n\"El corporativo va a cerrar esta sucursal. Anaqueles, cajas, bodega… todo está a la venta. Los empleados se van a quedar sin trabajo. Nadie conoce esta colonia como tú. ¿Te quedas con el súper?\"
+735|El abuelo Hilario
+736|En la noche llegó el abuelo Hilario. Miró la carpeta un buen rato y luego sacó del bolsillo su reloj de leontina.\n\n\"Cincuenta años estuve detrás de este mostrador. Si esa tiendota de enfrente se va a llamar Súper Hilario, mis ahorros son tuyos. Y este reloj también; ya es tu momento.\"
+737|Un nuevo compañero
+738|El licenciado Rodrigo dudó un momento: \"Una cosa más… Te lo pregunto porque aquella noche me serviste un café: ¿puedo ser tu subgerente? Esta vez quiero estar del lado correcto.\"
+739|¡SúperAhorro es tuyo! Al contado %s, ahorros del abuelo %s%s. Empezó la remodelación de Súper Hilario; hasta la inauguración sigues con la tiendita y las sucursales.
+740|, y el resto, %s, se paga en abonos en diez días
+741|Súper Hilario
+742|En la mañana, las cortinas se levantaron esta vez frente a un ventanal enorme. El letrero decía en letras grandes: SÚPER HILARIO.\n\nEl abuelo Hilario cortó el listón y la colonia aplaudió.
+743|Nueva distribución
+744|Los anaqueles quedaron en pasillos y la zona de refrigerados ocupa toda una pared. Para moverte entre pasillos usa el botón \"Pasillos\" de la izquierda.\n\nLa caja sigue siendo tuya. Y la tiendita del abuelo no cerró: la atiende don Memo y cada día deja una pequeña ganancia.
+745|Nuestra Colonia
+746|Valle Verde
+747|Mercado Viejo
+748|Ribera del Río
+749|Universidad
+750|Zona Industrial
+751|Centro
+752|ingreso bajo
+753|ingreso medio
+754|ingreso alto
+755|Bebidas
+756|Limpieza
+757|Barato
+758|Normal
+759|Caro
+760|Saúl
+761|Gloria
+762|Bernardo
+763|Norma
+764|Tadeo
+765|Silvia
+766|Óscar
+767|Hilda
+768|César
+769|Alma
+770|Ernesto
+771|Fabiola
+772|Primero llega al día 30 y muévete a Súper Hilario.
+773|Primero abre %d sucursales (ahora %d).
+774|Necesitas %s en caja.
+775|%s: faltaron %s en caja. Tu confianza en el gerente %s se tambaleó.
+776|No alcanzaron los camiones: %s trabajó medio surtida. Compra camiones.
+777|¡MegaMart abrió tienda en %s! Bajó tu participación ahí.
+778|Dueño de súper
+779|Abriste Súper Hilario.
+780|Dueño de cadena
+781|Fundaste Cadena Hilario.
+782|Jefe de la zona
+783|Con cuatro sucursales y tu bodega central, media ciudad te conoce.
+784|Rey del comercio de la ciudad
+785|Tu participación en la ciudad pasó del 70 por ciento.
+786|Maestro Tendero
+787|¡Nuevo título: %s!
+788|Fábrica en la zona
+789|El licenciado Rodrigo trajo la noticia: \"Van a abrir una fábrica grande en la Zona Industrial. Eso son cientos de obreros. MegaMart ya le olió el negocio.\"
+790|Invertir en la Zona Industrial (%s)
+791|Creció la población de la Zona Industrial; la sucursal de ahí venderá más.
+792|Esperar por ahora
+793|MegaMart le echó el ojo a la Zona Industrial.
+794|Inundación
+795|Rodrigo al teléfono: \"¡Se inundó la bodega de %s! Se mojó la mercancía.\"
+796|Llamar al seguro (%s)
+797|Vino el ajustador del seguro; la sucursal se recuperó en un día.
+798|No alcanzó el dinero en caja: la sucursal trabajará a medias tres días.
+799|Lo arreglamos nosotros
+800|La sucursal trabajará a medias tres días.
+801|Aumento de renta
+802|Rodrigo: \"El municipio subió quince por ciento las rentas comerciales. Los caseros ya se formaron para cobrar.\"
+803|Aceptar
+804|Las rentas de las sucursales subieron un 15 por ciento.
+805|Negociar
+806|¡La negociación funcionó: las rentas no suben!
+807|La negociación salió mal: las rentas subieron un 25 por ciento.
+808|Piden aumento
+809|Los empleados de las sucursales escribieron una carta: \"Todo subió y el sueldo no nos alcanza.\" Rodrigo: \"Tienen razón, pero tú decides.\"
+810|Dar el aumento
+811|El personal de las sucursales está contento: los sueldos subieron un 10 por ciento.
+812|Rechazar
+813|En %s hubo un paro de un día.
+814|Viene el inspector
+815|Rodrigo: \"Esta semana un inspector de la Secretaría va a recorrer las sucursales. La que no tenga gerente o esté descuidada se lleva multa.\"
+816|Preparar todo (%s)
+817|Sucursales relucientes: la inspección salió sin problemas.
+818|Confiar en la suerte
+819|Al inspector le encantaron las sucursales. ¡Subió tu reputación!
+820|El inspector encontró fallas: multa de %s.
+821|Feria
+822|Rodrigo: \"El fin de semana hay feria por %s. Si ponemos un puesto, se va a vender como pan caliente.\"
+823|Poner puesto (%s)
+824|%s vendió el doble durante dos días.
+825|MegaMart de ofertas
+826|Rodrigo dejó el periódico en la mesa: \"MegaMart lanzó treinta por ciento de descuento en todo. Llenaron la ciudad de anuncios.\"
+827|Hagamos promoción también (%s)
+828|Contrapromoción: mantuvimos la participación.
+829|Esperar a que pase
+830|Bajó la participación en todas las sucursales.
+831|Ganancia total de las sucursales en los últimos 30 días: %s\nSucursales: %d · Participación en la ciudad: %d%%\nLa que más gana: %s\nTiendas de MegaMart: %d colonias
+832|Reporte mensual
+833|Rey de la ciudad
+834|Tres cuartas partes de la ciudad ya compran en Cadena Hilario. Al cerrar su última tienda, el director general de MegaMart te dio su tarjeta: \"Felicidades. Lo subestimamos.\"
+835|En la noche, el abuelo Hilario te esperaba frente a la bodega central, con su viejo reloj de leontina en la mano.\n\n\"Empezaste con un anaquel, mijo. Mira: toda la ciudad se volvió tu mostrador. Pero no lo olvides: al cliente, primero el saludo y luego la cuenta.\"
+836|El juego sigue
+837|Cadena Hilario sigue creciendo. Mejora tus sucursales, quédate con las tiendas que le quedan a MegaMart, ¡y no te olvides de atender la caja!
+838|0.000 kg
+839|¡BOLSA!
+840|BIENVENIDOS
+841|Acerca la tarjeta
+842|%.3f kg
+843|BOLSA +{tl:25}
+844|+{tl:25} bolsa
+845|Se olvidó la bolsa
+846|Pago exacto, sin cambio.
+847|Diste de menos, faltan %s.
+848|Desliza tarjeta
+849|Esperando el celular
+850|No se leyó
+851|Desliza más rápido
+852|NIP
+853|Aprobada
+854|Gracias
+855|La etiqueta dice %s, ¡cobraste de más!
+856|¡Faltan %s!
+857|Desliza hasta abajo
+858|La tienda del abuelo Hilario
+859|Tu abuelo Hilario levantó esta tienda con sus propias manos en 1974. Durante cincuenta años, el pan, el café y las penas de la colonia pasaron por este mostrador.
+860|Una cortina cerrada
+861|Cuando tu abuelo se jubiló, bajó la cortina. Se cayó el aplanado, se vaciaron los anaqueles y la colonia se acostumbró al súper del centro.
+862|Carta del abuelo
+863|“Mijo, la llave ya es tuya. Te dejo un anaquel, un exhibidor de pan y un poco de mercancía. Lo demás depende de tu trabajo. Recibe al cliente con una sonrisa y lleva bien las cuentas.”\n\nTu abuelo Hilario
+864|Obra en la esquina de enfrente
+865|La misma semana que abriste, empezó una obra en la esquina de enfrente. Dicen que viene una cadena de supermercados enorme. ¿A quién va a escoger la colonia?
+866|Un nuevo comienzo
+867|La tableta del mostrador es la única novedad de la tienda: desde ahí haces pedidos, compras mejoras y manejas al personal. Ándale, vuelve a hacer de la tiendita el corazón de la colonia.
+868|Subir la\ncortina
+869|Saltar día\n(~%d%% ventas)
+870|Hubo partido en la noche: se llenó la colonia y subieron las ventas.
+871|Hubo tormenta: vino poca gente.
+872|Fue Navidad: los niños vinieron con su dinerito.
+873|Se fue la luz: las cajas se alentaron y bajaron las ventas.
+874|Preparativos de boda en la colonia: canastas llenas.
+875|Se habló del aumento del mayorista: los clientes se fijaron en los precios.
+876|Vino el inspector del municipio.
+877|Día saltado: vinieron %d clientes y se vendieron %d productos.
+878|No se vendieron %d productos porque no estaban en el anaquel. Surte antes de saltar el día.
+879|La tienda del abuelo (la atiende don Memo): +%s
+880|Abono del súper pagado: %s
+881|Sucursales hoy: %s · Participación en la ciudad %d%%
+882|¡La fama de Súper Hilario crece: nivel %d! Viene más gente y con canastas más llenas.
+883|Fama del súper: nivel %d · faltan %s de ganancia para el siguiente.
+884|Quedarte con SúperAhorro
+885|Terminar\ndía
+886|La caja está en números rojos. Hoy no puedes hacer pedidos; vende lo que tienes.
+887|Día %d. %s
+888|Llegaron los pedidos: %d piezas.
+889|Hoy en la mañana no llegó ningún pedido.
+890|Don Nacho había pedido %d cajas para hoy.
+891|%s pagó su fiado: +%s
+892|%s desapareció. Se perdieron %s.
+893|El pedido urgente va en camino, llega en %d segundos.
+894|Pedido hecho, llega mañana temprano.
+895|¡Llegó el pedido urgente! Las cajas están junto a los anaqueles.
+896|Repartidor %d s
+897| ¡listo!
+898|Nuevo producto: %s. La primera caja es regalo del mayorista.
+899|pide cerca del 75 por ciento de lo que falta
+900|pide el 95 por ciento de lo que falta
+901|pide todo lo que falta
+902|pide todo lo que falta, y el mayorista le hace 5 por ciento de descuento en todos los pedidos
+903|pide todo lo que falta, y el mayorista le hace 10 por ciento de descuento en todos los pedidos
+904|cobra en %s s por producto
+905|surte %d%% más rápido
+906|surte a velocidad normal
+907|¡%s empezó a trabajar!
+908|¡El radio del abuelo ya está en el mostrador!
+909|¡El letrero viejo del abuelo ya cuelga en la pared!
+910|Premio: +%s
+911|¡Empieza la hora del pan de la tarde! Hay %d panes en anaquel y bodega.
+912|Cobrar
+913|Revisa lo que falta y haz el pedido de mañana en la tableta.
+914|El pedido va en camino. Si estás listo, termina el día.
+915|Esto ya quedó. Acomoda el pan y luego sube la cortina.
+916|Si estás listo, sube la cortina.
+917|Toca la caja para abrirla y arrastra el producto al lugar que brilla.
+918|Toma el producto y deslízalo a la derecha sobre la luz roja.
+919|Toma el producto, deslízalo a la derecha y teclea el precio de la etiqueta.
+920|Pon la fruta y la verdura en la báscula; ella calcula el precio.
+921|Producto pesado: con dos dedos se levanta más fácil.
+922|Quiere bolsa: toca el portabolsas (+{tl:25}).
+923|Resta el total de lo que te dieron y da el cambio del cajón.
+924|Si compras el indicador en la tableta, la caja calcula el cambio.
+925|Toma la tarjeta y deslízala hacia abajo por la ranura.
+926|Acerca la tarjeta a la pantalla de la terminal y sostenla.
+927|¡Hay un cliente esperando en caja!
+928|Si estás listo
+929|Ya quedó
+930|En este pasillo falta mercancía y no hay en bodega. Haz un pedido en la tableta.
+931|Fiado 
+932|Propina +
+933|¡Compraste %s! Su ganancia entra a la caja cada noche.
+934|%s: %s
+935|¡Se entregó el pedido de la boda: %s + %s de regalo!
+936|Se fue la luz en la colonia, pero entró la planta de luz: ¡todo sigue funcionando!
+937|¡Se fue la luz! El lector de códigos y la terminal no funcionan: teclea los precios a mano; no pasan tarjetas.
+938|Regresó la luz y la planta se apagó.
+939|¡Regresó la luz! El lector funciona otra vez.
+940|El licenciado Rodrigo, gerente de SúperAhorro, viene a la tienda…
+941|Entró el inspector del municipio: ¡va a revisar anaqueles y precios!
+942|El pedido de la boda no estuvo a tiempo; doña Lupe compró en otro lado.
+943|El pedido de la boda está en la tableta (pestaña Colonia). ¡Tenlo listo antes de las 19:00!
+944|¡Pasaste la inspección municipal! Subió tu reputación.
+945|%d lugares vacíos
+946|%d precios abusivos (%s)
+947|Multa del municipio, %s: %s.
+948| y 
+949|Abuelo Hilario: \"%s\" ¡Tu título: Maestro Tendero!
+950|Abuelo Hilario: \"%s\"
+951|Desde mañana el mayorista cobra un 10 por ciento más.
+952|Tu participación en la colonia: %d%% (%s%d)
+953|Insignia: %s (+%s)
+954|Inspector municipal
+955|Repartidor
+956|+%d %s
+957|Mega
+958|libre
+959|Tuyo
+960|Reñido
+961|MegaMart
+962|Libre
+963|Colonia
+964|Pedidos
+965|Mejoras
+966|Productos
+967|Personal
+968|Misiones
+969|Aspecto
+970|Sucursales
+971|Pedido al mayorista
+972|Mejora la tienda
+973|Nuevos productos
+974|Libreta de fiado
+975|Colonia y competencia
+976|Aspecto de la tienda
+977|Pedir lo que falta
+978|Anaquel %d · Bodega %d%s\nCaja (%d pzas) %s
+979| · En camino %d
+980|No falta nada; anaqueles y bodega están bien.
+981|Mañana temprano · %s
+982|Urgente, 10 s · %s
+983|No te alcanza
+984|Agregar caja
+985|Se abre el día %d
+986|Antes: contrata a %s
+987|Antes: 
+988|Necesitas %d estrellas (tienes %d)
+989|Comprado
+990|Tus precios de venta: si vendes barato vendes mucho y crece tu participación en la colonia; si vendes caro ganas más, pero los clientes se van enfrente. Arriba de %d%% se considera abusivo y el inspector multa.
+991|Compra %s · Venta %s (%d%%)%s
+992| · ABUSIVO
+993|Vendes %d productos. Para uno nuevo necesitas un lugar libre en el anaquel o refri adecuado.
+994|Compra %s · Venta %s%s
+995|\nSin lugar libre: 
+996|compra un anaquel
+997|compra un refri
+998|amplía la verdulería
+999|pon el puesto de verduras
+1000|Todo
+1001|Refris
+1002|Cambio de precios en grupo
+1003|%d productos · promedio %d%%
+1004|Ojo: %s ya tiene precio abusivo (más de %d%%). ¡En la inspección te multan!
+1005|La obra de enfrente sigue. SúperAhorro abre el día 3.
+1006|SúperAhorro ya abrió. ¡Mantén alta tu participación en la colonia!
+1007|SúperAhorro cerró. ¡La colonia es tuya!
+1008|Tú %d%%
+1009|Cadena %d%%
+1010|Sube tu participación: días de tres estrellas, ningún cliente perdido, buena reputación y precios justos. Tu precio promedio: %d%%
+1011|Tu título: 
+1012|Hoy: 
+1013|Mañana: 
+1014|%s: %d (tienes %d)   
+1015|Pedido de boda · %s + {tl:30000} de regalo
+1016|\n¡Entregado!
+1017|\nNo se alcanzó.
+1018|\nAntes de las 19:00. Si falta algo, haz un pedido urgente.
+1019|Preparar y enviar
+1020|El aspecto es pura decoración: no afecta las ventas. Lo compras una vez y lo cambias cuando quieras.
+1021|Color de pared
+1022|Azulejo de barra
+1023|Piso de mosaico
+1024|Tono de luz
+1025| (primero pinta las paredes)
+1026| (primero compra el piso)
+1027|Elegido
+1028|Ya lo tienes
+1029|Elegir
+1030|Comprar
+1031|Sin fundar la cadena puedes abrir %d sucursales (%d/%d). La bodega central, los camiones y MegaMart llegan con la cadena.
+1032|Grupo Hilario · Participación %d%% (meta %d%%) · %d sucursales
+1033|Bodega central · %d/3
+1034|Compras al por mayor más baratas: todo te sale %d%% más barato.
+1035|El centro más grande: tus compras salen 15 por ciento más baratas.
+1036|Camiones · %d
+1037|Surten a las sucursales. Capacidad: %d sucursales (ahora %d). Si no alcanzan, la sucursal trabaja medio surtida.
+1038|Flota de reparto
+1039|Los pedidos urgentes llegan en la mitad del tiempo y sin costo extra.
+1040|Repartidores listos: pedidos urgentes rápidos y sin costo extra.
+1041|Marca Hilario
+1042|Productos de marca propia: compras 5 por ciento más baratas y las sucursales ganan más.
+1043|Antes: bodega central nivel 2
+1044|Ya hay productos marca Hilario en los anaqueles.
+1045|Cadena Hilario: abre sucursales en otras colonias y pelea la ciudad contra MegaMart.
+1046|Fundar Cadena Hilario
+1047|Sucursales sin límite, bodega central, camiones y la pelea con MegaMart. Requisitos: Súper Hilario, %d sucursales abiertas, %s.\n%s
+1048|¡Estás listo!
+1049|Fundar · 
+1050|¡Nació Cadena Hilario! MegaMart también llegó a la ciudad: su primera tienda está en el Centro.
+1051|Tus sucursales anteriores siguen trabajando: %s
+1052|Población %d mil · %s%s · Tu parte %d%%%s
+1053| · Lo más vendido: 
+1054| · ¡MegaMart está aquí!
+1055|Nuestra Colonia · Súper Hilario
+1056|\nTu tienda principal. Tu participación aquí depende de la fama del súper y de tu parte en la colonia.
+1057|%s · %s
+1058|%s\n%s\nEmpieza con %d anaqueles, renta diaria %s
+1059|Comprar · 
+1060|Antes, Cadena Hilario
+1061|%s\nAnaqueles %d/%d · Personal %d/%d · Decoración %d/%d · Ayer %s\nBruto diario ~%s, gastos %s
+1062|+Anaquel
+1063|+Personal
+1064|Renovar
+1065|%s\n%s
+1066|\nlisto
+1067|Sin gerente: la sucursal trabaja al 80 por ciento. Elige un candidato:
+1068|Ventas %s\nHonestidad %s\nSueldo diario %s
+1069|Gerente %s
+1070|Ventas %s · Honestidad %s · Sueldo %s
+1071|Cambiar
+1072|Surtido (elige 2; si coincide con lo que más se vende en la colonia, sube la venta):
+1073|Política de precios: barato vende mucho y gana participación; caro vende poco pero deja ganancia.
+1074|Promoción (5 días) · %s
+1075|Promoción activa
+1076|Repartir volantes · %s
+1077|Comprar MegaMart · %s
+1078|Para comprar MegaMart necesitas 72 por ciento de participación (haz promociones)
+1079|¡La tienda de MegaMart en %s ya es de Cadena Hilario!
+1080|El personal cobra sueldo diario. Entre más lo capacitas, más rápido trabaja.
+1081|\nSueldo diario %s
+1082| · Se abre el día %d
+1083| · Antes: 
+1084| · Nivel %d / %d
+1085|\nNivel %d: %s
+1086|\nAl capacitar (%d): %s
+1087|Contratar · 
+1088|Capacitar · 
+1089|Maestro
+1090|Total por cobrar: %s. El que es de confianza paga; el que no, puede desaparecer.
+1091|La libreta está vacía. Algunos vecinos van a querer que les fíes.
+1092|Debe desde hace %d días
+1093|No debe nada
+1094| · Ha pagado %s en total
+1095|Completada
+1096|Premio: 
+1097| + el radio del abuelo
+1098| + el letrero viejo del abuelo
+1099|Cobrar premio
+1100|En curso
+1101|Insignias (%d / %d) · cada una %s
+1102| · día %d
+1103|Pasta
+1104|Té
+1105|Azúcar en cubos
+1106|Galletas
+1107|Rosca de ajonjolí
+1108|Chocolate
+1109|Papitas
+1110|Refresco
+1111|Leche
+1112|Yogur para beber
+1113|Huevo
+1114|Agua (5 L)
+1115|Yogur
+1116|Arroz
+1117|Puré de tomate
+1118|Pepitas
+1119|Barquillos
+1120|Detergente
+1121|Jabón
+1122|Lentejas
+1123|Harina
+1124|Aceite
+1125|Miel
+1126|Mermelada
+1127|Aceitunas
+1128|Shampoo
+1129|Lavatrastes
+1130|Agua de colonia
+1131|Pasta de dientes
+1132|Servilletas
+1133|Papel de baño
+1134|Queso fresco
+1135|Mantequilla
+1136|Jugo
+1137|Cola
+1138|Chorizo
+1139|Helado
+1140|Carne molida
+1141|Pierna de pollo
+1142|Albóndigas
+1143|Filete de pescado
+1144|Jitomate
+1145|Papa
+1146|Cebolla
+1147|Café de olla
+1148|Café soluble
+1149|Atún
+1150|Elote en lata
+1151|Cátsup
+1152|Chicles
+1153|Pilas
+1154|Cuaderno
+1155|Toallitas húmedas
+1156|Pañales
+1157|Suavizante
+1158|Queso Oaxaca
+1159|Jamón
+1160|Salchicha
+1161|Periódico
+1162|Yogur de fruta
+1163|Avena
+1164|Garbanzo
+1165|Frijol
+1166|Sal de mesa
+1167|Chile en polvo
+1168|Vinagre
+1169|Aceite de oliva
+1170|Saladitas
+1171|Pastelitos
+1172|Cajeta
+1173|Mazapán
+1174|Cacahuates
+1175|Cocoa
+1176|Sopa de sobre
+1177|Sopa rápida
+1178|Cloro
+1179|Limpiador multiusos
+1180|Cepillo de dientes
+1181|Rastrillos
+1182|Desodorante
+1183|Bolsas de basura
+1184|Foco LED
+1185|Lápices
+1186|Croquetas de gato
+1187|Kéfir
+1188|Flan
+1189|Limonada
+1190|Agua mineral
+1191|Queso crema
+1192|Leche con chocolate
+1193|Pepino
+1194|Chile serrano
+1195|Limón
+1196|BOTANAS
+1197|LIMPIEZA
+1198|LÁCTEOS · BEBIDAS
+1199|PAN FRESCO
+1200|REFRIGERADOS
+1201|GRANOS
+1202|HIGIENE PERSONAL
+1203|DULCERÍA
+1204|CAFÉ · TÉ
+1205|SALSAS · ACEITE
+1206|PAPEL
+1207|PAPELERÍA
+1208|PILAS · FOCOS
+1209|LÁCTEOS · DESAYUNO
+1210|BEBIDAS FRÍAS
+1211|SALCHICHONERÍA
+1212|QUESOS · POSTRES
+1213|RASURADO · CUIDADO
+1214|MASCOTAS
+1215|Indicador de cambio
+1216|La caja te muestra en pantalla el cambio que debes dar.
+1217|Refrigerador
+1218|Refri de 6 lugares. Puedes vender leche, refresco y yogur para beber.
+1219|Flores y carteles
+1220|La tienda se ve más alegre y llega un poco más de gente.
+1221|Pintar las paredes
+1222|Adiós al aplanado caído; llegan más clientes.
+1223|Terminal bancaria
+1224|Empiezan a llegar clientes que pagan con tarjeta.
+1225|Segundo anaquel
+1226|6 lugares nuevos: espacio para 6 productos más.
+1227|Lámparas nuevas
+1228|La tienda oscura se ilumina y llegan más clientes.
+1229|Mosaico de cuadros en lugar del cemento cuarteado.
+1230|Pago sin contacto
+1231|Basta con acercar la tarjeta; también se paga con el celular.
+1232|Lector de códigos
+1233|Al pasar el producto por la luz roja, el precio se lee solito; ya no tienes que teclearlo.
+1234|Banda móvil
+1235|Banda con motor en el mostrador: los productos se acercan solos al lector y tú los deslizas con el dedo para cobrarlos. Si se va la luz, la banda se detiene.
+1236|Báscula automática
+1237|Toma de la banda la fruta y la verdura, la pesa y la cobra; tú te encargas de lo empaquetado.
+1238|Lector automático de etiquetas
+1239|Cobra en orden los productos empaquetados de la banda sin que los toques. Con la báscula automática, todo en la caja se cobra solo; tú te encargas de bolsas y dinero.
+1240|Puesto de verduras
+1241|Arreglaron la vieja báscula del abuelo: jitomate, papa y cebolla se venden por kilo.
+1242|Ampliar verdulería
+1243|Un escaloncito frente al puesto y tres cajas más: también se venden pepino, chile y limón.
+1244|Carritos del súper
+1245|Los clientes usan carrito: escogen más rápido, caminan más rápido y se llevan un producto más.
+1246|Clima
+1247|En una tienda fresquecita, la paciencia de los clientes sube un 20 por ciento.
+1248|Congelador con vidrio en la pared derecha: puedes vender carne molida, pollo, albóndigas y pescado.
+1249|Planta de luz
+1250|Entra sola cuando se va la luz: se prenden las lámparas, funciona la terminal y nada se echa a perder.
+1251|Letrero de neón
+1252|Un letrero bien brillante: entra más gente de la calle.
+1253|Caja extra
+1254|Segunda caja a la izquierda del mostrador. Elena se pasa ahí y la caja principal vuelve a ser tuya.
+1255|Ampliar la tienda
+1256|La pared del frente se recorre: más lugar para anaqueles y refris.
+1257|Anaquel de desayuno
+1258|6 lugares nuevos en el salón grande.
+1259|Refrigerados
+1260|Segundo refri grande: queso, chorizo y helado.
+1261|Anaquel de limpieza
+1262|Otros 6 lugares nuevos en el salón grande.
+1263|El otro lado del pasillo A
+1264|Pasillo de café, té y enlatados: dos anaqueles más.
+1265|Anaqueles de la derecha
+1266|Dos anaqueles nuevos en la pared derecha: 12 lugares más, más variedad.
+1267|Pasillo B
+1268|Segunda isla de anaqueles al centro: salsas, hogar, papelería y pilas.
+1269|Pasillo de higiene personal
+1270|Dos anaqueles al fondo de la pared izquierda: higiene personal, bebé y hogar.
+1271|Refris de salchichonería
+1272|Dos refris más en la pared del fondo: salchichonería, quesos y aceitunas.
+1273|Exhibidor de caja
+1274|Los que esperan en la fila agarran chicles, chocolates y pilas: cada cliente gasta un poquito más.
+1275|Caja 3
+1276|Una línea nueva a la izquierda de la caja 2. El cajero se contrata aparte.
+1277|Caja 4
+1278|La última a la izquierda.
+1279|Caja 5
+1280|Una línea a la derecha de la caja principal.
+1281|Caja 6
+1282|La línea junto a la entrada: salvavidas de las horas pico.
+1283|Chalán Quique
+1284|Tercer chalán del súper: que no se vacíen los anaqueles aunque crezcan los pasillos.
+1285|Chalán Dani
+1286|Cuarto chalán: anaqueles llenos hasta en horas pico.
+1287|Chalán Chava
+1288|Segundo chalán del súper: surte anaqueles junto con Pepe.
+1289|Chalán Pepe
+1290|Rellena desde la bodega los lugares que se vacían.
+1291|Don Nacho
+1292|En la tarde revisa lo que falta y hace el pedido él solito.
+1293|Cajera Elena
+1294|Atiende la caja; si quieres, tú la tomas.
+1295|Cajero Sergio
+1296|Se pasa a la caja principal; así las dos cajas funcionan solas.
+1297|Cajera Xóchitl
+1298|Atiende la caja 3.
+1299|Cajero Mauricio
+1300|Atiende la caja 4.
+1301|Cajera Estela
+1302|Atiende la caja 5.
+1303|Cajero Omar
+1304|Atiende la caja 6.
+1305|Surte los anaqueles y sube la cortina
+1306|Termina tu primer día en la tienda del abuelo
+1307|Haz tu primer pedido en la tableta
+1308|Pon el puesto de verduras y vende con báscula
+1309|Compra el lector de códigos
+1310|Llega a 7 productos
+1311|Compra el refri
+1312|Llega al día 10
+1313|Compra la terminal
+1314|Vende {tl:150000} en un día
+1315|Pon el segundo anaquel
+1316|Contrata al chalán Pepe
+1317|Llega a 15 productos
+1318|Contrata a la cajera Elena
+1319|Gana el título de Maestro Tendero
+1320|Llega a 25 productos
+1321|Vende {tl:600000} en un día
+1322|Vende todos los productos
+1323|Doña Lupe
+1324|Don Ramiro
+1325|Don Chema, el velador
+1326|Mateo
+1327|Diego
+1328|Santi
+1329|Emiliano
+1330|Sofi
+1331|Valeria
+1332|Ximena
+1333|Ana
+1334|Mariana
+1335|Fer
+1336|Maestra Lucía
+1337|Maestra Rosa
+1338|Toño
+1339|Beto
+1340|Paco
+1341|Doña Cata
+1342|Doña Chela
+1343|Don Ismael
+1344|Camila
+1345|Renata
+1346|Isa
+1347|Lic. Daniela
+1348|Lic. Paty
+1349|Bruno
+1350|Emilio
+1351|Rafa
+1352|Don Carlos
+1353|Don Octavio
+1354|Don Memo
+1355|Turista John
+1356|Turista Hans
+1357|Crema
+1358|Azul cielo
+1359|Verde menta
+1360|Durazno
+1361|Lavanda
+1362|Talavera azul
+1363|Terracota
+1364|Azul marino
+1365|Esmeralda
+1366|Mosaico rojo
+1367|Blanco y negro
+1368|Azul y blanco
+1369|Verde y crema
+1370|Luz cálida
+1371|Luz natural
+1372|Atardecer
+1373|Obra enfrente
+1374|Empezó una obra en la esquina de enfrente. En la colonia dicen que viene un súper de cadena.
+1375|Mañana empieza una obra en la esquina de enfrente. Dicen que viene un súper de cadena.
+1376|Abrió SúperAhorro
+1377|¡Hoy abre SúperAhorro! Tiene ofertas de inauguración; puede que lleguen menos clientes.
+1378|¡Mañana abre SúperAhorro! Habrá ofertas de inauguración; puede que lleguen menos clientes.
+1379|Día del Clásico
+1380|¡Hoy en la noche es el Clásico! En la tarde vuelan las pepitas, las papitas y los refrescos.
+1381|¡Mañana en la noche es el Clásico! Surte pepitas, papitas y refrescos.
+1382|Volantes de la cadena
+1383|SúperAhorro repartió volantes de ofertas en toda la colonia.
+1384|Mañana SúperAhorro va a repartir volantes de ofertas en toda la colonia.
+1385|Corte de luz
+1386|Hoy en la tarde hay corte de luz programado en la colonia.
+1387|Mañana en la tarde hay corte de luz programado en la colonia.
+1388|Semana de ofertas de la cadena
+1389|SúperAhorro arrancó una semana de ofertas de tres días.
+1390|Mañana SúperAhorro arranca una semana de ofertas de tres días.
+1391|Inspección municipal
+1392|Hoy el municipio va a inspeccionar las tiendas. ¡Ten los anaqueles llenos!
+1393|Mañana el municipio va a inspeccionar las tiendas. ¡Anaqueles llenos y precios razonables!
+1394|Tarjeta de la cadena
+1395|SúperAhorro sacó tarjeta de puntos y los vecinos corren a sacar la suya.
+1396|Mañana SúperAhorro saca su tarjeta de puntos.
+1397|Visita del abuelo
+1398|¡Hoy viene el abuelo Hilario a la tienda! No lo hagas quedar mal.
+1399|¡Mañana viene el abuelo Hilario a la tienda! No lo hagas quedar mal.
+1400|Navidad
+1401|¡Llegó la Navidad! Se venden mucho los dulces, el chocolate y el agua de colonia, y los niños vienen con su dinerito.
+1402|¡Mañana es Navidad! Prepara dulces, chocolate y agua de colonia; los niños vienen con su dinerito.
+1403|Aviso de aumento
+1404|Desde mañana el mayorista sube todo un 10 por ciento. Hoy es el momento de surtirte.
+1405|Se rumora un aumento del mayorista. Piensa en surtirte mañana.
+1406|Tormentón
+1407|Llovió a cántaros toda la noche. Nadie va a ir al centro: ¡todos van a venir contigo!
+1408|Mañana se espera una tormenta. Nadie va a poder ir al centro: ¡todos van a venir contigo!
+1409|Boda en la colonia
+1410|¡Se casa la nieta de doña Lupe! Va a llegar un pedido grande para la boda.
+1411|¡Mañana es la boda de la nieta de doña Lupe! Va a llegar un pedido grande.
+1412|Último día
+1413|Hay camiones estacionados frente a SúperAhorro. Algo está pasando…
+1414|Dicen que mañana habrá movimiento frente a SúperAhorro…
+1415|Primera venta
+1416|Hiciste tu primera venta
+1417|La tienda de la colonia
+1418|100 clientes atendidos
+1419|Todos te conocen
+1420|500 clientes atendidos
+1421|Leyenda de la colonia
+1422|1000 clientes atendidos
+1423|Amigo del pan
+1424|Vendiste 100 panes
+1425|Canasta de pan
+1426|Vendiste 500 panes
+1427|Era de la tarjeta
+1428|25 pagos con tarjeta
+1429|El de la libreta
+1430|Fiaste 10 veces
+1431|Cobrador
+1432|Te pagaron 5 fiados
+1433|Pedido exprés
+1434|Hiciste 5 pedidos urgentes
+1435|Cliente del mayorista
+1436|Hiciste 10 pedidos
+1437|Caja sin errores
+1438|3 días sin un solo error
+1439|Tres estrellas
+1440|Terminaste un día con tres estrellas
+1441|Maestro de estrellas
+1442|Terminaste 10 días con tres estrellas
+1443|Anaqueles surtidos
+1444|20 productos
+1445|Pasaste la prueba del abuelo
+1446|Tienda impecable
+1447|Saliste con la frente en alto de la inspección
+1448|Noche de Clásico
+1449|Cumpliste la meta del día del partido
+1450|Dulces navideños
+1451|Cumpliste la meta en Navidad
+1452|Caja a oscuras
+1453|No perdiste a nadie en el apagón
+1454|Héroe de la tormenta
+1455|No perdiste a nadie el día de tormenta
+1456|Boda bien surtida
+1457|Entregaste a tiempo el pedido de la boda
+1458|Equipo completo
+1459|Tus tres empleados ya trabajan
+1460|Consentido de la colonia
+1461|Pasaste del 70 por ciento de la colonia
+1462|Primera sucursal
+1463|Abriste tu primera tienda en otra colonia
+1464|Cadena de tienditas
+1465|Las cinco sucursales son tuyas (irónico, ¿no?)
+1466|Abarrotes La Parroquia
+1467|Colonia Valle Verde
+1468|Una tiendita de esquina chiquita y familiar. En la mañana vende mucho pan.
+1469|Cremería del Mercado
+1470|Parada obligada de los comerciantes. Queso, aceitunas, chorizo.
+1471|Kiosco de la Ribera
+1472|Junto al andador. Los helados y las bebidas vuelan.
+1473|Súper Campus
+1474|Av. Universidad
+1475|Nunca faltan estudiantes. Pasta, papitas, energía.
+1476|Lonchería Industrial
+1477|Los obreros llegan tempranito: pan, café, agua. Se fijan mucho en el precio.
+1478|Súper Centro
+1479|El antiguo edificio de SúperAhorro. Mucha venta, mucho gasto.
+1480|BODEGA
+1481|TIENDA
+1482|TOTAL
+1483|ABARROTES
+1484|DESAYUNO
+1485|VERDULERÍA
+1486|CONGELADOS
+1487|BEBÉ
+1488|ENLATADOS
+1489|Idioma: %s
+1490|Idioma y moneda
+1491|  (Esc)
+1492|Bajo (30 FPS)
+1493|Medio (60 FPS)
+1494|Alto (60 FPS, bordes nítidos)
+1495|1-9: pantallas   ·   Esc: pausa   ·   F11: pantalla completa
+1496|Pantalla: %s
+1497|Completa
+1498|Ventana
+1499|Tamaño de letra: %s
+1500|Grande
+1501|Chico
+1502|ABIERTO
+1503|CERRADO
+1504|OFERTA
+1505|ENTRADA
+1506|¡TODO
+1507|BARATO!
+1508|SÚPERAHORRO
+1509|SÚPER
+1510|AHORRO
+1511|ABIERTO 8 A 22
+1512|¿Se va a quedar abajo la cortina?
+1513|No hay dinero en la caja y los estantes están vacíos. En la mañana, parado frente a la cortina, oyes detrás de ti una tos conocida.
+1514|Llegó el abuelo Hilario
+1515|\"Yo también, mi primer año, casi quiebro en un invierno, mijo. Toma esto, compra mercancía, llena los estantes. Pero lleva bien tus cuentas y pon precios justos.\"\n\nEl abuelo te pone %s en la mano.
+1516|El abuelo otra vez en la puerta
+1517|\"¿Otra vez sin nada en la tienda? Cuando hagas el pedido, piensa en la caja. Una caja de más siempre sirve al día siguiente.\"\n\nEsta vez el abuelo deja %s.
+1518|La pensión del abuelo
+1519|\"Otra vez se te fue la mitad de mi pensión, mijo. Pero a mi nieto no lo dejo con hambre. Esta tienda me la dejó mi padre. No la hundas.\"\n\nEl abuelo deja %s y sale sin hacer ruido.
+1520|El abuelo Hilario puso %s en la caja. Primero pide lo que les falta a los estantes.

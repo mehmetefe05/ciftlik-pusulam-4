@@ -6,7 +6,7 @@ extends RefCounted
 
 const DOSYA := "user://pc_ayar.cfg"
 const OLCEK := [1.0, 1.15, 0.85]
-const OLCEK_AD := ["Normal", "Büyük", "Küçük"]
+static var OLCEK_AD := ["Normal", "Büyük", "Küçük"]
 const PENCERE := Vector2i(1600, 900)
 
 static var _aktif := -1

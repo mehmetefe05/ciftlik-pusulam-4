@@ -1,7 +1,7 @@
 class_name Veri
 ## Ürünler, fiyatlar (kuruş) ve sabitler.
 
-const URUN := {
+static var URUN := {
 	"makarna": {"ad": "Makarna", "alis": 1300, "satis": 2450, "yer": "raf", "b": Vector3(0.22, 0.32, 0.1), "w": 9, "lisans": 0},
 	"cay": {"ad": "Çay", "alis": 6250, "satis": 11800, "yer": "raf", "b": Vector3(0.18, 0.27, 0.1), "w": 5, "lisans": 0},
 	"seker": {"ad": "Küp şeker", "alis": 2500, "satis": 4675, "yer": "raf", "b": Vector3(0.24, 0.18, 0.13), "w": 6, "lisans": 0},
@@ -99,7 +99,7 @@ const URUN := {
 }
 const BASLANGIC := ["makarna", "cay", "seker", "biskuvi", "ekmek"]
 ## Dükkândaki raf birimleri; gözler bu sırayla numaralanır
-const BIRIM := [
+static var BIRIM := [
 	{"ad": "raf1", "yer": "raf", "n": 6, "zc": -2.2, "gor": "raf", "tabela": "GIDA"},
 	{"ad": "raf2", "yer": "raf", "n": 6, "zc": -3.8, "gor": "raf", "tabela": "ATIŞTIRMALIK"},
 	{"ad": "raf3", "yer": "raf", "n": 6, "zc": -5.4, "gor": "raf2", "tabela": "KAHVALTILIK"},
@@ -114,7 +114,7 @@ const BIRIM := [
 const GOZ := 48
 ## Halil Market (hikâye sonrası): birimler bakkaldaki modellerin taşınmış hâli.
 ## x: rafın yüz düzlemi, zc: ortası, yon: yüzün baktığı yön (+1 sağa, -1 sola), model: kullanılan bakkal modeli
-const BIRIM_M := [
+static var BIRIM_M := [
 	{"ad": "m_raf1", "yer": "raf", "n": 6, "x": -9.35, "zc": -3.7, "yon": 1, "model": "raf1", "gor": "sol1", "tabela": "GIDA", "acik": true},
 	{"ad": "m_raf2", "yer": "raf", "n": 6, "x": -9.35, "zc": -5.3, "yon": 1, "model": "raf1", "gor": "sol1", "tabela": "BAKLİYAT", "acik": true},
 	{"ad": "m_raf3", "yer": "raf", "n": 6, "x": -9.35, "zc": -7.5, "yon": 1, "model": "raf1", "gor": "sol2", "tabela": "KAHVALTILIK", "acik": true},
@@ -198,7 +198,7 @@ static func goz() -> int:
 	_bc_yap()
 	return _bc.size()
 ## Tabletten alınan geliştirmeler (fiyat kuruş)
-const GELISTIRME := {
+static var GELISTIRME := {
 	"ustu": {"ad": "Para üstü göstergesi", "acik": "Kasa, vereceğin para üstünü ekranda yazar.", "fiyat": 20000, "ik": "para", "gun": 4},
 	"dolap1": {"ad": "Buzdolabı", "acik": "6 gözlü soğuk dolap. Süt, gazoz, ayran satabilirsin.", "fiyat": 20000, "ik": "dolap"},
 	"cicek": {"ad": "Çiçek ve afişler", "acik": "Dükkân şenlenir, biraz daha müşteri gelir.", "fiyat": 10000, "ik": "yukselt"},
@@ -237,7 +237,7 @@ const GELISTIRME := {
 	"kasa6": {"ad": "6. kasa", "acik": "Girişe en yakın şerit: kalabalık saatlerin kurtarıcısı.", "fiyat": 750000, "ik": "kasa", "mekan": "market", "sart": "kasa5"},
 }
 const DEKOR := ["cicek", "boya", "isik", "zemin"]
-const PERSONEL := {
+static var PERSONEL := {
 	"cirak3": {"ad": "Çırak Kaan", "is": "Markette üçüncü çırak: koridorlar uzadıkça raflar boş kalmasın.", "fiyat": 140000, "maas": 9000, "model": "mert", "glb": "cirak", "sart": "cirak2"},
 	"cirak4": {"ad": "Çırak Deniz", "is": "Dördüncü çırak: kalabalık saatlerde bile raflar dolu.", "fiyat": 180000, "maas": 9000, "model": "burak", "glb": "cirak", "sart": "cirak3"},
 	"cirak2": {"ad": "Çırak Emre", "is": "Markette ikinci çırak: Yusuf'la birlikte rafları doldurur.", "fiyat": 100000, "maas": 9000, "model": "kurye", "glb": "cirak", "sart": "cirak"},
@@ -254,7 +254,7 @@ const MAX_SEVIYE := 5
 const KOLI := {"raf": 6, "dolap": 6, "ekmek": 10, "manav": 10, "dondurucu": 6}
 const ACIL_ORAN := 120       # yüzde: acil siparişte koli fiyatı
 const ACIL_SURE := 10.0
-const GOREV := [
+static var GOREV := [
 	{"id": "ac", "ad": "Rafları doldur, kepengi kaldır", "odul": 5000},
 	{"id": "gun1", "ad": "Dedenin dükkânında ilk günü bitir", "odul": 15000},
 	{"id": "siparis", "ad": "Tabletten ilk siparişini ver", "odul": 15000},
@@ -277,14 +277,14 @@ const GOREV := [
 	{"id": "cesit38", "ad": "Bütün ürünleri sat", "odul": 500000},
 ]
 const POSET_UCRETI := 25
-const PARALAR := [20000, 10000, 5000, 2000, 1000, 500, 100, 50, 25]
+static var PARALAR: Array[int] = [20000, 10000, 5000, 2000, 1000, 500, 100, 50, 25]
 const GUN_SURE := 210.0
 const SAAT_AC := 8.0
 const SAAT_KAPA := 21.0
 const TEZGAH_Y := 0.955
 
 ## saat: her gün aynı saatte gelir, hep: her zamanki siparişi, guven: veresiyeyi ödeme eğilimi
-const TIPLER := [
+static var TIPLER := [
 	{"model": "fatma", "adlar": ["Fatma Teyze"], "sabir": 1.25, "hiz": .85, "olcek": .98, "kart": .1, "poset": .7, "saat": 8.7, "hep": ["ekmek", "yumurta"], "guven": .95, "defter": .5},
 	{"model": "riza", "adlar": ["Muhtar Rıza Bey"], "sabir": 1.3, "hiz": .8, "olcek": 1.02, "kart": .2, "poset": .4, "saat": 9.9, "hep": ["cay", "seker"], "guven": .9, "defter": .15},
 	{"model": "bekci", "adlar": ["Gece Bekçisi Hamdi"], "sabir": 1.2, "hiz": .95, "olcek": 1.04, "kart": .2, "poset": .2, "saat": 20.2, "hep": ["simit", "cay", "biskuvi"], "guven": .85, "defter": .3},
@@ -307,17 +307,7 @@ const TIPLER := [
 
 
 static func tl(k: int) -> String:
-	var eksi := k < 0
-	k = absi(k)
-	var tam := str(k / 100)
-	var s := ""
-	while tam.length() > 3:
-		s = "." + tam.right(3) + s
-		tam = tam.left(tam.length() - 3)
-	s = tam + s
-	if k % 100 != 0:
-		s += ",%02d" % (k % 100)
-	return ("-" if eksi else "") + s + " TL"
+	return Dil.tl(k)
 
 
 ## Bir raf gözüne sığan düzen: x=yan yana, y=üst üste, z=arka arkaya
@@ -337,7 +327,7 @@ static func dizilim(u: String) -> Vector3i:
 
 
 ## Kozmetik: kategori, kimlik, ad, doku ya da renk, fiyat
-const KOZMETIK := [
+static var KOZMETIK := [
 	["duvar", "krem", "Krem", Vector3(1, .97, .90), 0], ["duvar", "mavi", "Gök mavisi", Vector3(.78, .90, 1.0), 15000], ["duvar", "nane", "Nane yeşili", Vector3(.82, .97, .84), 15000],
 	["duvar", "seftali", "Şeftali", Vector3(1.0, .86, .76), 15000], ["duvar", "lavanta", "Lavanta", Vector3(.90, .84, 1.0), 20000],
 	["fayans", "fayans", "Turkuaz çini", "", 0], ["fayans", "fayans_kirmizi", "Kiremit", "", 25000], ["fayans", "fayans_lacivert", "Lacivert", "", 25000], ["fayans", "fayans_zumrut", "Zümrüt", "", 25000], ["fayans", "fayans_krem", "Krem", "", 20000],
@@ -354,7 +344,7 @@ static func kapasite(u: String) -> int:
 ## Müşterinin vereceği para (gerçekçi yuvarlama)
 static func verilecek(toplam: int, r: float) -> int:
 	var secenek: Array[int] = []
-	for m: int in [500, 1000, 2000, 5000, 10000, 20000]:
+	for m: int in notlar():
 		var v := int(ceil(float(toplam) / m)) * m
 		if not secenek.has(v):
 			secenek.append(v)
@@ -393,7 +383,16 @@ static func birim_bas(ad: String) -> int:
 	return 0
 
 
-static func bozdur(tutar: int, en_buyuk: int = 20000) -> Array[int]:
+## Kâğıt paralar, küçükten büyüğe (müşterinin yuvarladığı tutarlar)
+static func notlar() -> Array[int]:
+	var l: Array[int] = []
+	for p: int in PARALAR:
+		if Dil.kagit_mi(p):
+			l.push_front(p)
+	return l
+
+
+static func bozdur(tutar: int, en_buyuk: int = 1 << 30) -> Array[int]:
 	var l: Array[int] = []
 	for p: int in PARALAR:
 		if p > en_buyuk:
@@ -405,7 +404,7 @@ static func bozdur(tutar: int, en_buyuk: int = 20000) -> Array[int]:
 
 
 ## Hikâye: 30 gün, 2-3 günde bir senaryo. 30'dan sonra tekrar eden olaylar karışık gelir.
-const SENARYO := {
+static var SENARYO := {
 	1: {"id": "insaat", "ad": "Karşıda inşaat", "haber": "Karşı köşede inşaat başladı. Mahallede bir zincir market açılacağı konuşuluyor.", "yarin": "Karşı köşede yarın inşaat başlıyor. Bir zincir market açılacağı konuşuluyor."},
 	3: {"id": "acilis", "ad": "Ucuz Zincir açıldı", "haber": "Ucuz Zincir bugün açılıyor! Açılış indirimi var, müşteri azalabilir.", "yarin": "Ucuz Zincir yarın açılıyor! Açılış indirimi olacak, müşteri azalabilir."},
 	5: {"id": "mac", "ad": "Derbi günü", "haber": "Bu akşam derbi var! Akşamüstü çekirdek, cips ve gazoz kapışılır.", "yarin": "Yarın akşam derbi var! Çekirdek, cips ve gazozu stokla."},
@@ -426,7 +425,7 @@ const FAHIS := 120
 const TEKRAR := ["mac", "zabita", "bayram", "elektrik", "kar", "dugun"]
 const MUDUR_GUN := [3, 6, 10, 13, 16, 19, 23, 27]
 const FINAL_GUN := 30
-const ROZET := [
+static var ROZET := [
 	["siftah", "Siftah", "İlk satışını yaptın"],
 	["m100", "Mahallenin bakkalı", "100 müşteriye hizmet"],
 	["m500", "Herkes seni tanıyor", "500 müşteriye hizmet"],
@@ -458,7 +457,7 @@ const ROZET_ODUL := 5000
 
 
 ## Hikâye bitince başka mahallelerde şube (kuruş). gelir: raf başına günlük ciro katkısı
-const SUBE := {
+static var SUBE := {
 	"cami": {"ad": "Cami Yanı Bakkalı", "yer": "Yeşilova Mahallesi", "fiyat": 1500000, "kira": 20000, "gelir": 18000, "raf": 2, "max": 6, "acik": "Küçük, samimi bir köşe bakkalı. Sabah ekmeği çok satar."},
 	"carsi": {"ad": "Çarşı Şarküteri", "yer": "Eski Çarşı", "fiyat": 4000000, "kira": 45000, "gelir": 26000, "raf": 3, "max": 8, "acik": "Esnafın uğrak yeri. Peynir, zeytin, sucuk."},
 	"sahil": {"ad": "Sahil Büfesi", "yer": "Irmak Kenarı", "fiyat": 6000000, "kira": 60000, "gelir": 30000, "raf": 3, "max": 8, "acik": "Yürüyüş yolunda. Dondurma ve içecek kapışılır."},
