@@ -317,13 +317,14 @@ def sepet():
         for i in range(n+1):
             zz=-dm+2*dm*i/n; kutu(q*wm-t/2,q*wm+t/2,.035,.105,zz-.0045,zz+.0045,'kirmizi',0)
     # üst kenar: dışa kıvrık dudak
-    kutu(-w1-.008,w1+.008,h-.006,h+.004,-d1-.008,d1+.008,'kirmizi',.003)
-    kutu(-w1+.004,w1-.004,h-.008,h+.006,-d1+.004,d1-.004,'kirmizi',0).scale=(1,1,1)
+    for q in(-1,1):  # dışa kıvrık dudak (çerçeve, içi açık)
+        kutu(-w1-.008,w1+.008,h-.006,h+.004,q*d1-.008,q*d1+.008,'kirmizi',.003)
+        kutu(q*w1-.008,q*w1+.008,h-.006,h+.004,-d1-.008,d1+.008,'kirmizi',.003)
     # saplar: iki uzun kenardan kalkıp ortada buluşan kemer
     for q in(-1,1):
         P=[]
-        for i in range(11):
-            a=math.pi*i/10; x=-.105*math.cos(a); y=h+.005+.12*math.sin(a); zz=q*(d1-.005-(d1-.012)*math.sin(a)*.92)
+        for i in range(25):
+            a=math.pi*i/24; x=-.105*math.cos(a); y=h+.005+.12*math.sin(a); zz=q*(d1-.005-(d1-.012)*math.sin(a)*.92)
             P.append((x,y,zz))
         yol(P,.0075,'koyu',8)
 
