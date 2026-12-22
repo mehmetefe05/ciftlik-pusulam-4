@@ -1523,3 +1523,8 @@
 1523|Snow day: nobody could get downtown, so everyone came to you.
 1524|Prices made shoppers skip %d items; %d times they picked a cheaper alternative.
 1525|Price reputation: %d%% (%s%d)
+1526|Handheld scanner
+1527|One tap on a packaged item is enough: the scanner reads the barcode and the item goes into the bag. It doesn't work during power cuts.
+1528|%s is back from break and heading to the till.
+1529|%s went on a tea break: the till is yours for a while.
+1530|%s is at the till: %s left the till to you.

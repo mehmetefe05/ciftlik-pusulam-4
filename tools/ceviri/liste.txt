@@ -1523,3 +1523,8 @@
 1523|main.gd:324|Kar yağdı: kimse çarşıya inemedi, herkes sana geldi.
 1524|main.gd:471|Fiyat yüzünden %d ürün alınmadı, %d kez daha uygun benzeri alındı.
 1525|main.gd:472|Fiyat ünün: %%%d (%s%d)
+1526|veri.gd:213|El tipi okuyucu
+1527|veri.gd:213|Paketli ürüne bir kez dokunman yeter: okuyucu barkodu kendisi okur, ürün poşete gider. Elektrik kesilince çalışmaz.
+1528|main.gd:205|%s moladan döndü, kasaya geçiyor.
+1529|main.gd:215|%s çay molasına çıktı: kasa bir süre senin.
+1530|main.gd:1250|%s kasada: %s kasayı sana bıraktı.

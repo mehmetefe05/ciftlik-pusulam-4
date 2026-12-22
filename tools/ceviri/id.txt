@@ -1523,3 +1523,8 @@
 1523|Hujan deras: tak ada yang ke pasar, semua belanja di tokomu.
 1524|Karena harga, %d barang batal dibeli; %d kali pembeli memilih pengganti yang lebih murah.
 1525|Reputasi harga: %d%% (%s%d)
+1526|Pemindai genggam
+1527|Cukup ketuk sekali barang kemasan: pemindai membaca barcode dan barang masuk ke kantong. Tidak bisa dipakai saat listrik padam.
+1528|%s sudah kembali dari istirahat dan menuju kasir.
+1529|%s sedang istirahat minum teh: kasir milikmu untuk sementara.
+1530|%s ada di kasir: %s menyerahkan kasir kepadamu.

@@ -704,7 +704,7 @@ func test() -> void:
 	await tab("personel")
 	# Kasiyer Elif ancak kayan bant, otomatik tartı ve otomatik etiket okuyucudan sonra açılır
 	ol(not Durum.sart_tamam(Veri.PERSONEL["kasiyer"]["sart"]), "Elif otomatik etiket okuyucu alınmadan açılmıyor")
-	ol(Veri.GELISTIRME["otookuyucu"]["sart"] == "ototarti" and Veri.GELISTIRME["ototarti"]["sart"] == "okuyucu", "sıra: kayan bant > otomatik tartı > etiket okuyucu > Elif")
+	ol(Veri.GELISTIRME["otookuyucu"]["sart"] == "ototarti" and Veri.GELISTIRME["ototarti"]["sart"] == "eltipi" and Veri.GELISTIRME["eltipi"]["sart"] == "okuyucu", "sıra: kayan bant > el tipi okuyucu > otomatik tartı > etiket okuyucu > Elif")
 	for k: String in ["okuyucu", "ototarti", "otookuyucu"]:
 		Durum.gel[k] = true
 	main.tablet._doldur()
@@ -715,6 +715,38 @@ func test() -> void:
 	for k: String in ["okuyucu", "ototarti", "otookuyucu"]:
 		Durum.gel.erase(k)
 	ol(await tdugme("egit_kasiyer") and Durum.seviye("kasiyer") == 2, "kasiyer eğitildi")
+	# bakkalda Elif molaya çıkar; hikâye kişisini kasiyer değil oyuncu karşılar
+	var ka_acik := Durum.kasiyer_acik
+	Durum.kasiyer_acik = true
+	if main.kasa.m != null and main.kasa.m.ozel != "":
+		# kasada bekleyen hikâye kişisini (dedenin dostu) Elif değil oyuncu karşılar
+		print("  bilgi  kasada hikâye kişisi: ", main.kasa.m.ad)
+		ol(not main.kasiyer_aktif(), "dedenin dostu kasada: Elif kasayı oyuncuya bıraktı")
+		main.tablet.kapat()
+		main.sahne("kasa")
+		await bekle(.6)
+		await musteriyi_bitir()
+		ol(main.kasa.m == null or main.kasa.m.ozel == "", "hikâye kişisini oyuncu karşıladı")
+	ol(main.kasiyer_aktif(), "Elif kasada")
+	main._molalar.assign([0.0])
+	main._mola_isle(.1)
+	ol(main.mola_kalan > 0.0 and not main.kasiyer_aktif(), "Elif molaya çıktı, kasa oyuncunun")
+	main.mola_kalan = .01
+	main._mola_isle(.1)
+	ol(not main.kasiyer_aktif(), "Elif moladan dönerken kasa hâlâ oyuncunun")
+	(main.calisan["kasiyer"] as Personel)._yol.clear()
+	main._mola_isle(.1)
+	ol(main.kasiyer_aktif(), "Elif moladan döndü, kasaya geçti")
+	var hk := Musteri.new()
+	hk.ozel = "dost"
+	var eski_m = main.kasa.m
+	main.kasa.m = hk
+	ol(not main.kasiyer_aktif(), "hikâye kişisi kasada: Elif kasayı oyuncuya bıraktı")
+	hk.ozel = ""
+	ol(main.kasiyer_aktif(), "sıradan müşteride kasa yine Elif'in")
+	main.kasa.m = eski_m
+	hk.free()
+	Durum.kasiyer_acik = ka_acik
 	await tab("urun")
 	var n := 0
 	for u: String in Veri.URUN:
@@ -1162,6 +1194,29 @@ func bant_testi() -> void:
 	ol(absf(float(et.get("kg", 0.0)) * Durum.satis("domates") - int(et.get("fiyat", 0))) <= 25, "tartı fiyatı ekrandaki ağırlıkla hesaplandı")
 	await musteriyi_bitir()
 	Durum.gel.erase("ototarti")
+	# el tipi okuyucu yokken dokunmak okutmaz; varken paketli ürüne bir dokunuş yeter
+	# (bu test günün saatini harcamaz: sonraki testler dükkân açıkken sürer)
+	var z_el: float = main.zaman
+	ol(await kasaya_gelsin(["makarna"]), "el tipi okuyucu: müşteri kasada")
+	await bekle(.4)
+	var eo: Dictionary = ks.esya[0]
+	for el in [false, true]:
+		if el:
+			Durum.gel["eltipi"] = true
+		var ep: Vector2 = main.dukkan.cam.unproject_position((eo["n"] as Node3D).global_position + Vector3(0, .04, 0))
+		ks.dokun(ep)
+		ks.birakildi(ep)
+		for w in 12:
+			if ks.kalan() == 0:
+				break
+			await bekle(.05)
+		if el:
+			ol(ks.kalan() == 0 and ks.toplam == Durum.satis("makarna"), "el tipi okuyucu: bir dokunuşla okundu")
+		else:
+			ol(ks.kalan() == 1, "el tipi okuyucu yokken dokunmak okutmuyor")
+	await musteriyi_bitir()
+	main.zaman = minf(main.zaman, z_el)
+	Durum.gel.erase("eltipi")
 	Durum.gel.erase("okuyucu")
 
 

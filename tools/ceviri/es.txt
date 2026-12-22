@@ -1523,3 +1523,8 @@
 1523|Hubo tormenta: nadie pudo ir al centro y todos vinieron contigo.
 1524|Por los precios no se compraron %d productos; %d veces eligieron una opción más barata.
 1525|Fama de tus precios: %d%% (%s%d)
+1526|Lector de mano
+1527|Basta con tocar una vez un producto empaquetado: el lector lee el código y el producto va a la bolsa. No funciona cuando se va la luz.
+1528|%s volvió del descanso y regresa a la caja.
+1529|%s salió a tomar un café: la caja es tuya un rato.
+1530|%s está en la caja: %s te dejó la caja a ti.
