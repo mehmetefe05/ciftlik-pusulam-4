@@ -6,7 +6,10 @@ static var _mat := {}
 const RENK := {
 	"bitki": Color(.36, .60, .30), "toprak": Color(.80, .52, .38),
 	"ahsap": Color(1, .93, .84), "ahsap_koyu": Color(.62, .48, .40), "cay": Color(.62, .20, .06), "yesil": Color(.22, .42, .34), "krem": Color(.95, .92, .86), "beyaz": Color(.94, .95, .96),
-	"mavi": Color(.15, .38, .64), "metal": Color(.80, .82, .83), "koyu": Color(.17, .17, .19), "kirmizi": Color(.76, .18, .14), "cuval": Color(.80, .60, .38), "mermer": Color(.93, .92, .9)}
+	"mavi": Color(.15, .38, .64), "metal": Color(.80, .82, .83), "koyu": Color(.17, .17, .19), "kirmizi": Color(.76, .18, .14), "cuval": Color(.80, .60, .38), "mermer": Color(.93, .92, .9),
+	"bitki_sap": Color(.42, .52, .26), "toprak_koyu": Color(.30, .19, .12), "karton_ic": Color(.74, .56, .36), "kagit": Color(.90, .76, .54)}
+## Kendi UV'siyle dokulu çizilen eşya malzemeleri (doku adı = malzeme adı)
+const DOKULU := {"karton": .85, "yaprak": .55}
 
 
 static func duz(c: Color, p: float = .6, m: float = 0.0) -> StandardMaterial3D:
@@ -65,6 +68,26 @@ static func kg(u: String) -> bool:
 ## Manav ürünü tanesi (küre, biraz basık)
 static func manav_mesh(u: String) -> Mesh:
 	var k := "manav" + u
+	if not _mesh.has(k) and ResourceLoader.exists("res://models/manav/%s.glb" % u):
+		# birim ölçüde Blender modeli: ürünün boyuna büyütülür
+		var s := (load("res://models/manav/%s.glb" % u) as PackedScene).instantiate()
+		var ms := _ilk_mesh(s)
+		s.free()
+		var b: Vector3 = Veri.URUN[u]["b"]
+		var am := ArrayMesh.new()
+		for i in ms.get_surface_count():
+			var ar: Array = ms.surface_get_arrays(i)
+			var v: PackedVector3Array = ar[Mesh.ARRAY_VERTEX]
+			var n: PackedVector3Array = ar[Mesh.ARRAY_NORMAL]
+			for j in v.size():
+				v[j] *= b
+				if n.size() > j:
+					n[j] = (n[j] / b).normalized()
+			ar[Mesh.ARRAY_VERTEX] = v
+			ar[Mesh.ARRAY_NORMAL] = n
+			ar[Mesh.ARRAY_TANGENT] = null
+			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
+		_mesh[k] = am
 	if not _mesh.has(k) and u in ["salatalik", "biber"]:
 		var c := CapsuleMesh.new()
 		var cb: Vector3 = Veri.URUN[u]["b"]
@@ -85,6 +108,16 @@ static func manav_mesh(u: String) -> Mesh:
 
 
 static func manav_mat(u: String) -> StandardMaterial3D:
+	if ResourceLoader.exists("res://models/manav/%s.glb" % u):
+		# renk modelin köşe renginde (çanak, sap, benek)
+		var k := "manav_vc" + u
+		if not _mat.has(k):
+			var m := StandardMaterial3D.new()
+			m.vertex_color_use_as_albedo = true
+			m.roughness = .42 if u in ["domates", "biber", "limon", "salatalik", "sogan"] else .8
+			m.metallic_specular = .45
+			_mat[k] = m
+		return _mat[k]
 	return duz({"domates": Color(.82, .14, .08), "patates": Color(.72, .54, .30), "sogan": Color(.70, .36, .14), "salatalik": Color(.16, .38, .10), "biber": Color(.42, .68, .16), "limon": Color(.95, .80, .12)}[u], .45 if u in ["domates", "biber", "limon"] else .8)
 
 
@@ -92,9 +125,7 @@ static func urun(u: String) -> MeshInstance3D:
 	if kg(u):
 		# kesekâğıdında birkaç tane
 		var t := MeshInstance3D.new()
-		var b := BoxMesh.new()
-		b.size = Vector3(.16, .15, .11)
-		t.mesh = b
+		t.mesh = mesh("kesekagidi")
 		t.material_override = duz(Color(.74, .58, .38), .9)
 		t.position.y = .075
 		var kok := MeshInstance3D.new()
@@ -124,7 +155,9 @@ static func esya(ad: String) -> MeshInstance3D:
 	m.mesh = mesh(ad)
 	for i in m.mesh.get_surface_count():
 		var k := m.mesh.surface_get_material(i).resource_name
-		if k.begins_with("ahsap"):
+		if DOKULU.has(k):
+			m.set_surface_override_material(i, resim(k, DOKULU[k]))
+		elif k.begins_with("ahsap"):
 			var w := resim("ahsap", .6 if k == "ahsap" else .61)
 			w.albedo_color = RENK[k]
 			m.set_surface_override_material(i, w)

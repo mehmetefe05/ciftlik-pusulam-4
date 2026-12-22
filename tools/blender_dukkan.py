@@ -1,11 +1,13 @@
 """Dükkân: sabit sahne (ışık haritası Cycles ile pişirilir) + kasa eşyaları."""
 import bpy, math, sys, os, numpy as np
-MD,TX=sys.argv[1],sys.argv[2]; HIZLI=len(sys.argv)>3; LM=1024 if HIZLI else 2048
+MD,TX=sys.argv[1],sys.argv[2]; HIZLI=len(sys.argv)>3 and sys.argv[3]=='hizli'; LM=1024 if HIZLI else 2048  # 3. argüman 'hizli': önizleme ışığı; 4.: hepsi|oda|esya
 bpy.ops.wm.read_factory_settings(use_empty=True)
 # malzeme: (doku, döşeme metresi, renk)
 M={'zemin':('zemin',1.7,(1,1,1)),'siva':('siva',2.0,(1,.97,.90)),'lambri':('ahsap',1.3,(.70,.64,.60)),'ahsap':('ahsap',1.1,(.92,.90,.88)),'ahsap_koyu':('ahsap',1.1,(.42,.36,.33)),
  'fayans':('fayans',.8,(1,1,1)),'yesil':(None,1,(.040,.135,.095)),'krem':(None,1,(.90,.85,.74)),'beyaz':(None,1,(.88,.90,.91)),'mavi':(None,1,(.018,.115,.36)),'metal':(None,1,(.62,.64,.66)),'koyu':(None,1,(.09,.09,.10)),
- 'kirmizi':(None,1,(.45,.035,.025)),'mermer':(None,1,(.86,.83,.78)),'cuval':('siva',.5,(.72,.58,.38)),'bitki':(None,1,(.16,.36,.12)),'toprak':(None,1,(.66,.31,.18)),'patates':(None,1,(.70,.52,.28)),'sogan':(None,1,(.66,.30,.14)),'tavan':(None,1,(.93,.90,.84)),'isik':(None,1,(1,.93,.78)),'cay':(None,1,(.4,.06,.01))}
+ 'kirmizi':(None,1,(.45,.035,.025)),'mermer':(None,1,(.86,.83,.78)),'cuval':('siva',.5,(.72,.58,.38)),'bitki':(None,1,(.16,.36,.12)),'bitki_sap':(None,1,(.22,.30,.12)),'toprak':(None,1,(.66,.31,.18)),'toprak_koyu':(None,1,(.20,.12,.07)),'patates':(None,1,(.70,.52,.28)),'sogan':(None,1,(.66,.30,.14)),'tavan':(None,1,(.93,.90,.84)),'isik':(None,1,(1,.93,.78)),'cay':(None,1,(.4,.06,.01)),
+ 'karton':('karton',1,(1,1,1)),'yaprak':('yaprak',1,(1,1,1)),'kagit':(None,1,(.74,.58,.38)),'karton_ic':(None,1,(.62,.45,.27))}
+KORU_UV={'karton','yaprak'}  # bu malzemelerde modelin kendi UV'si kalır (kutu izdüşümü yapılmaz)
 mats={}; 
 def mt(k):
     if k in mats: return mats[k]
@@ -38,6 +40,61 @@ def kure(x,y,z,r,k,sx=1,sy=1,sz=1,seg=14):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=seg*2//3,radius=r); o=bpy.context.object; o.location=G((x,y,z)); o.scale=(sx,sz,sy)
     for p in o.data.polygons: p.use_smooth=True
     return kayit(o,k)
+
+def tup(p0,p1,r,k,seg=6,kapak=False):
+    """İki nokta arasında ince boru (tel, sap). Oyun koordinatı."""
+    import mathutils
+    a=mathutils.Vector(G(p0)); b=mathutils.Vector(G(p1)); d=b-a; L=d.length
+    if L<1e-6: return None
+    z=d.normalized(); x=z.orthogonal().normalized(); y=z.cross(x)
+    V=[]; F=[]
+    for q in(a,b):
+        for i in range(seg): t=2*math.pi*i/seg; V.append(q+(x*math.cos(t)+y*math.sin(t))*r)
+    for i in range(seg): F.append((i,(i+1)%seg,seg+(i+1)%seg,seg+i))
+    if kapak: F.append(tuple(range(seg-1,-1,-1))); F.append(tuple(range(seg,2*seg)))
+    me=bpy.data.meshes.new('t'); me.from_pydata([tuple(v) for v in V],[],F); o=bpy.data.objects.new('t',me); bpy.context.scene.collection.objects.link(o)
+    for p in me.polygons: p.use_smooth=True
+    return kayit(o,k)
+def yol(pts,r,k,seg=6):
+    for p,q in zip(pts,pts[1:]): tup(p,q,r,k,seg)
+def yaprak(kok,yon,boy,en,egim,k,kivrim=.35,n=7):
+    """Tek yaprak: oval, ortadan hafif katlanmış, ucuna doğru sarkan. kok: sap ucu, yon: yatay açı.
+    UV: u boy boyunca (kök 0, uç 1), v en boyunca (.5 orta damar)."""
+    V=[];F=[];UV=[]
+    ca,sa=math.cos(yon),math.sin(yon)
+    for i in range(n+1):
+        t=i/n; w=en*math.sin(math.pi*min(1,t*1.08))**.8*(1-.15*t)
+        # yaprak ekseni: önce eğimle yükselir, sonra sarkar
+        ileri=boy*t; yuk=boy*(math.sin(egim)*t-kivrim*t*t)
+        cx,cy,cz=kok[0]+ca*ileri*math.cos(egim*.5),kok[1]+yuk,kok[2]+sa*ileri*math.cos(egim*.5)
+        for j,s_ in enumerate((-1,0,1)):
+            kat=.22*w*(abs(s_))  # orta damardan yanlara hafif yükselen V
+            px,pz=cx-sa*s_*w,cz+ca*s_*w
+            V.append(G((px,cy+kat,pz))); UV.append((t,.5+.5*s_))
+    for i in range(n):
+        for j in range(2): a=i*3+j; F.append((a,a+1,a+4,a+3))
+    me=bpy.data.meshes.new('y'); me.from_pydata(V,[],F); uvl=me.uv_layers.new(name='UVMap')
+    for p in me.polygons:
+        p.use_smooth=True
+        for li in p.loop_indices: uvl.data[li].uv=UV[me.loops[li].vertex_index]
+    o=bpy.data.objects.new('y',me); bpy.context.scene.collection.objects.link(o)
+    md=o.modifiers.new('s','SOLIDIFY'); md.thickness=.004; md.offset=0
+    return kayit(o,k)
+def saksi_bitki(cx,y0,cz,tohum,boy=.9,adet=22,k='yaprak',kok_r=.09,sap_k='bitki_sap'):
+    """Kauçuk bitkisi gibi: topraktan çıkan saplar, saplarda sırayla oval yapraklar."""
+    import random; R=random.Random(tohum)
+    sap=[]
+    for i in range(3):
+        a=i*2.1+R.random(); r=kok_r*.4
+        p0=(cx+r*math.cos(a),y0,cz+r*math.sin(a)); h=boy*(.75+.25*R.random()); egik=.10+.06*R.random()
+        p1=(p0[0]+math.cos(a)*egik,y0+h,p0[2]+math.sin(a)*egik); orta=(p0[0]+(p1[0]-p0[0])*.35+R.uniform(-.03,.03),y0+h*.5,p0[2]+(p1[2]-p0[2])*.35+R.uniform(-.03,.03)); yol([p0,orta,p1],.009,sap_k,6); sap.append((p0,p1))
+    for i in range(adet):
+        p0,p1=sap[i%3]; t=.18+.82*(i//3)/max(1,(adet-1)//3)
+        kp=(p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t,p0[2]+(p1[2]-p0[2])*t)
+        yon=i*2.4+R.uniform(-.3,.3); L=(.24+.10*R.random())*(1.15-.40*t)*boy/.9
+        yaprak(kp,yon,L,L*.36,math.radians(R.uniform(20,55)),k,kivrim=R.uniform(.25,.45))
+    # tepede küçük, dik yeni yaprak
+    p0,p1=sap[0]; yaprak(p1,R.random()*6.28,.11*boy/.9,.03,math.radians(70),k,kivrim=.1)
 X0,X1,Z1,H=-4,4,2.4,3.3
 BIRIM=[]
 def oda(Z0):
@@ -65,8 +122,8 @@ def oda(Z0):
     # satılık sanılmasın: patates/soğan çuvalları yerine saksı çiçekleri
     for cx,cz in((-3.15,z+.55),(-2.45,z+.50)):
         sil(cx,0,.34,cz,.15,.15,'toprak',18); sil(cx,.31,.37,cz,.18,.18,'toprak',18)
-        import random; random.seed(int(cx*10))
-        for i in range(14): a=random.random()*6.28; r=random.random()**.5*.17; kure(cx+r*math.cos(a),.50+random.random()*.42,cz+r*math.sin(a),.10,'bitki',1.1,.9,1,8)
+        sil(cx,.33,.345,cz,.165,.165,'koyu',18)
+        saksi_bitki(cx,.34,cz,int(cx*10),boy=.62,adet=27,k='bitki',kok_r=.13,sap_k='bitki')
     kutu(.35,1.05,0,.05,z+.25,z+.6,'koyu')
     for s in(.37,1.03): kutu(s-.012,s+.012,0,1.0,z+.28,z+.31,'koyu'); kutu(s-.012,s+.012,0,.5,z+.55,z+.58,'koyu')
     for y,zz in((.30,z+.5),(.62,z+.38)): kutu(.38,1.02,y-.015,y,zz-.10,zz+.10,'koyu')
@@ -95,10 +152,15 @@ def birles(ad,objs):
     bpy.context.view_layer.objects.active=objs[0]; bpy.ops.object.convert(target='MESH'); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); bpy.ops.object.join()
     o=bpy.context.object; o.name=o.data.name=ad
     m=o.data
+    eski=[tuple(l.uv) for l in m.uv_layers['UVMap'].data] if 'UVMap' in m.uv_layers else None
     while m.uv_layers: m.uv_layers.remove(m.uv_layers[0])
     uv=m.uv_layers.new(name='UVMap').data
     for p in m.polygons:
-        s=M[m.materials[p.material_index].name][1]; n=[abs(c) for c in p.normal]; e=n.index(max(n))
+        mad=m.materials[p.material_index].name
+        if mad in KORU_UV and eski:
+            for li in p.loop_indices: uv[li].uv=eski[li]
+            continue
+        s=M[mad][1]; n=[abs(c) for c in p.normal]; e=n.index(max(n))
         for li in p.loop_indices:
             x,y,zz=m.vertices[m.loops[li].vertex_index].co
             uv[li].uv=((y/s,zz/s) if e==0 else (x/s,zz/s) if e==1 else (x/s,y/s))
@@ -140,13 +202,14 @@ def ver(o,ad):
     bpy.ops.export_scene.gltf(filepath=f'{MD}/{ad}.glb',export_format='GLB',use_selection=True,export_image_format='NONE',export_yup=True,export_animations=False)
     print('MODEL',ad,len(o.data.polygons),flush=True)
 SADE=sys.argv[4] if len(sys.argv)>4 else 'hepsi'
-if SADE!='esya':
+if SADE in('hepsi','oda'):
     for ad,Z0 in(('oda_a',-6),('oda_b',-8.6)):
         gr.clear(); grup='dukkan'; oda(Z0); d=birles(ad,gr['dukkan']); dis_at(d,Z0); isik_uv(d,.0012)
         L=isiklar(Z0,False); pisir(d,ad,LM); ver(d,ad)
         for l in L: bpy.data.objects.remove(l)
         if ad=='oda_a': bpy.data.objects.remove(d)
-    # mobilya: büyük odanın ışığında, birim birim
+# mobilya: büyük odanın ışığında, birim birim ('oda' seçeneği yalnız odaları pişirir)
+if SADE=='hepsi':
     birim=[('raf1',lambda:raf(-2.2)),('raf2',lambda:raf(-3.8)),('raf3',lambda:raf(-5.4)),('raf4',lambda:raf(-7.0)),('dolap1',lambda:dolap(-2.25)),('dolap2',lambda:dolap(-6.0)),('ekmek',ekmek)]
     ob=[]
     for i,(ad,f) in enumerate(birim):
@@ -180,10 +243,30 @@ def cekmece():
     for i in range(7): x=-.93+i*1.86/6; kutu(x-.006,x+.006,-.12,-.01,.0,.30,'metal',.002)
     kutu(-w,w,-.12,-.01,.295,.307,'metal',.002)
     for i in(1,2): x=-.93+i*1.86/3; kutu(x-.006,x+.006,-.12,-.02,.30,d_,'metal',.002)
+def dortgen(P,UV,k):
+    """Oyun koordinatında tek dörtgen yüz, kendi UV'siyle."""
+    me=bpy.data.meshes.new('q'); me.from_pydata([G(p) for p in P],[],[(0,1,2,3)]); u=me.uv_layers.new(name='UVMap')
+    for li,l in enumerate(me.loops): u.data[li].uv=UV[l.vertex_index]
+    o=bpy.data.objects.new('q',me); bpy.context.scene.collection.objects.link(o); return kayit(o,k)
 def koli():
-    k='cuval'; w,h,d_=.19,.22,.15; t=.008
-    kutu(-w,w,0,t,-d_,d_,k,0); 
-    for s in(-1,1): kutu(s*w-t/2,s*w+t/2,0,h,-d_,d_,k,0); kutu(-w,w,0,h,s*d_-t/2,s*d_+t/2,k,0)
+    """Oluklu mukavva koli: dış yüz kartonu (ok baskılı), iç yüz düz, kenarlarda mukavva kalınlığı."""
+    w,h,d_=.19,.22,.15; t=.007
+    # dış yanlar: dokunun üst yarısı (v .5..1 Godot'ta üst yarı = Blender v 1..0.5)
+    def yan(P,gen):
+        dortgen(P,[(0,1),(gen,1),(gen,.5),(0,.5)],'karton')
+    yan([(-w,h,d_),(w,h,d_),(w,0,d_),(-w,0,d_)],1)            # ön
+    yan([(w,h,-d_),(-w,h,-d_),(-w,0,-d_),(w,0,-d_)],1)        # arka
+    yan([(w,h,d_),(w,h,-d_),(w,0,-d_),(w,0,d_)],.8)           # sağ
+    yan([(-w,h,-d_),(-w,h,d_),(-w,0,d_),(-w,0,-d_)],.8)       # sol
+    dortgen([(-w,0,d_),(w,0,d_),(w,0,-d_),(-w,0,-d_)],[(0,.5),(1,.5),(1,.0),(0,.0)],'karton')  # alt
+    # iç: biraz koyu, düz (dış yüzün 1,5 mm içinde)
+    e=.0015
+    kutu(-w+e,w-e,e,t,-d_+e,d_-e,'karton_ic',0)
+    kutu(-w+e,w-e,0,h-.002,d_-t,d_-e,'karton_ic',0); kutu(-w+e,w-e,0,h-.002,-d_+e,-d_+t,'karton_ic',0)
+    kutu(w-t,w-e,0,h-.002,-d_+e,d_-e,'karton_ic',0); kutu(-w+e,-w+t,0,h-.002,-d_+e,d_-e,'karton_ic',0)
+    # üst kenar: mukavva kesiti
+    kutu(-w,w,h-.002,h,d_-t,d_,'kagit',0); kutu(-w,w,h-.002,h,-d_,-d_+t,'kagit',0)
+    kutu(w-t,w,h-.002,h,-d_,d_,'kagit',0); kutu(-w,-w+t,h-.002,h,-d_,d_,'kagit',0)
 def araba():
     kutu(-1.62,1.62,.52,.56,-.22,.22,'ahsap',.01); kutu(-1.62,1.62,.44,.52,.20,.22,'yesil',.006)
     for s in(-1,1):
@@ -215,14 +298,109 @@ def suslu():
     # tezgâh üstü: çay bardağı + tabak
     sil(0,0,.008,0,.040,.050,'beyaz'); sil(0,.008,.035,0,.024,.025,'cay'); sil(0,.035,.058,0,.025,.017,'cay'); sil(0,.058,.085,0,.017,.025,'cay'); sil(0,.085,.098,0,.025,.028,'beyaz')
 def sepet():
-    w,d_,h=.16,.11,.13
-    kutu(-w,w,0,.012,-d_,d_,'kirmizi',0)
-    for q in(-1,1): kutu(q*w-.006,q*w+.006,0,h,-d_,d_,'kirmizi',0); kutu(-w,w,0,h,q*d_-.006,q*d_+.006,'kirmizi',0)
-    kutu(-w-.012,w+.012,h-.012,h+.006,-d_-.012,d_+.012,'kirmizi',.003).scale=(1,1,1)
+    """Delikli plastik market sepeti, iki siyah sap. Ölçüler eskisiyle aynı."""
+    w0,d0,w1,d1,h=.15,.10,.16,.11,.13; t=.008
+    kutu(-w0,w0,0,.012,-d0,d0,'kirmizi',.003)
+    def ara(a,b,u): return a+(b-a)*u
+    # alt ve üst kuşak dolu, aradaki duvar dikey çubuklar (delikler arada kalır)
+    for y0,y1 in((0,.035),(.105,.13)):
+        u0,u1=y0/h,y1/h
+        for q in(-1,1):
+            kutu(-ara(w0,w1,u1),ara(w0,w1,u1),y0,y1,q*ara(d0,d1,u1)-t/2,q*ara(d0,d1,u1)+t/2,'kirmizi',0)
+            kutu(q*ara(w0,w1,u1)-t/2,q*ara(w0,w1,u1)+t/2,y0,y1,-ara(d0,d1,u1),ara(d0,d1,u1),'kirmizi',0)
+    um=.07/h; wm,dm=ara(w0,w1,um),ara(d0,d1,um)
+    for q in(-1,1):
+        n=13
+        for i in range(n+1):
+            x=-wm+2*wm*i/n; kutu(x-.0045,x+.0045,.035,.105,q*dm-t/2,q*dm+t/2,'kirmizi',0)
+        n=9
+        for i in range(n+1):
+            zz=-dm+2*dm*i/n; kutu(q*wm-t/2,q*wm+t/2,.035,.105,zz-.0045,zz+.0045,'kirmizi',0)
+    # üst kenar: dışa kıvrık dudak
+    kutu(-w1-.008,w1+.008,h-.006,h+.004,-d1-.008,d1+.008,'kirmizi',.003)
+    kutu(-w1+.004,w1-.004,h-.008,h+.006,-d1+.004,d1-.004,'kirmizi',0).scale=(1,1,1)
+    # saplar: iki uzun kenardan kalkıp ortada buluşan kemer
+    for q in(-1,1):
+        P=[]
+        for i in range(11):
+            a=math.pi*i/10; x=-.105*math.cos(a); y=h+.005+.12*math.sin(a); zz=q*(d1-.005-(d1-.012)*math.sin(a)*.92)
+            P.append((x,y,zz))
+        yol(P,.0075,'koyu',8)
+
 def bitki():
-    sil(0,0,.30,0,.13,.18,'toprak')
-    for i in range(22): a=i*2.4; r=.05+.012*i; kure(r*math.cos(a),.62+.035*i,r*math.sin(a),.12,'bitki',1.3,.35,.8,8)
-    sil(0,.28,.8,0,.02,.015,'ahsap_koyu',8)
+    """Saksıda kauçuk bitkisi: pişmiş toprak saksı, toprak, saplar ve dokulu oval yapraklar."""
+    sil(0,0,.26,0,.13,.17,'toprak',32); sil(0,.24,.31,0,.185,.185,'toprak',32); sil(0,.29,.30,0,.165,.165,'toprak_koyu',32)
+    sil(0,-.001,.012,0,.15,.15,'toprak',32)
+    saksi_bitki(0,.30,0,7,boy=1.0,adet=36)
+def market_araba():
+    """Tel market arabası: tel sepet, kırmızı plastik tutamak, alt raf, dört tekerlek. Eski kutu arabayla aynı ölçüler."""
+    r=.0042; m='metal'
+    zb0,zb1,zt0,zt1=-.20,.30,-.22,.33; yb,yt=.50,.77
+    def wb(z): return .185 if z<.1 else .185-(z-.1)*.10
+    def wt(z): return .205 if z<.1 else .205-(z-.1)*.08
+    # çerçeveler: alt, orta, üst
+    for y,z0,z1,fw,rr in((yb,zb0,zb1,wb,r),(.64,-.21,.315,lambda z:(wb(z)+wt(z))/2,r),(yt,zt0,zt1,wt,.007)):
+        P=[(-fw(z0),y,z0),(fw(z0),y,z0),(fw(.1),y,.1),(fw(z1),y,z1),(-fw(z1),y,z1),(-fw(.1),y,.1),(-fw(z0),y,z0)]
+        yol(P,rr,m,6)
+    # yan teller (dikey)
+    n=14
+    for i in range(n+1):
+        u=i/n; zb=zb0+(zb1-zb0)*u; zt=zt0+(zt1-zt0)*u
+        for q in(-1,1): tup((q*wb(zb),yb,zb),(q*wt(zt),yt,zt),r,m,5)
+    # ön ve arka panel
+    for zb,zt in((zb1,zt1),(zb0,zt0)):
+        n=9
+        for i in range(n+1):
+            u=-1+2*i/n; tup((u*wb(zb),yb,zb),(u*wt(zt),yt,zt),r,m,5)
+    # taban ızgarası
+    for i in range(1,8):
+        x=-.17+.34*i/8; tup((x,yb,zb0),(x*((wb(zb1))/.185),yb,zb1),r,m,5)
+    for i in range(1,10):
+        zz=zb0+(zb1-zb0)*i/10; tup((-wb(zz),yb,zz),(wb(zz),yb,zz),r,m,5)
+    # tutamak kolları ve kırmızı tutamak
+    for q in(-1,1): yol([(q*wt(zt0),yt,zt0),(q*.21,.83,-.25),(q*.215,.86,-.262)],.008,m,8)
+    tup((-.235,.86,-.262),(.235,.86,-.262),.017,'kirmizi',14,True)
+    # şasi: arka dikmeler, alt çerçeve, alt raf
+    yf=.10
+    for q in(-1,1):
+        yol([(q*.17,yb,zb0+.01),(q*.17,yf,-.17)],.009,m,8)
+        yol([(q*.13,yb,zb1-.03),(q*.15,yf,.26)],.007,m,8)
+        tup((q*.17,yf,-.17),(q*.15,yf,.26),.009,m,8)
+    tup((-.17,yf,-.17),(.17,yf,-.17),.009,m,8); tup((-.15,yf,.26),(.15,yf,.26),.009,m,8)
+    for i in range(1,8):
+        u=i/8; tup((-.17+(.02)*u*0-.0,yf+.012,-.17+.43*u),(.17,yf+.012,-.17+.43*u),r,m,5)
+    # tekerlekler: çatal + teker
+    for x,zz in((-.17,-.17),(.17,-.17),(-.15,.26),(.15,.26)):
+        kutu(x-.018,x+.018,.055,yf,zz-.012,zz+.012,'metal',.003)
+        for q in(-1,1): kutu(x+q*.017-.003,x+q*.017+.003,.035,.06,zz-.022,zz+.008,'metal',0)
+        sil(x,-.0125,.0125,.035,.035,.035,'koyu',16,'x').location=G((x,.035,zz-.008))
+    # ön köşelerde kırmızı plastik koruma
+    for q in(-1,1): kutu(q*wt(zt1)-.012,q*wt(zt1)+.012,yt-.03,yt+.012,zt1-.012,zt1+.012,'kirmizi',.006)
+def koli_kapak():
+    """Kolinin üst kapakları ve koli bandı (raf.gd açılış animasyonu bu düğümü taşır)."""
+    w,d_,y=.195,.155,.222
+    dortgen([(-w,y+.006,-d_),(w,y+.006,-d_),(w,y+.006,d_),(-w,y+.006,d_)],[(0,.5),(1,.5),(1,0),(0,0)],'karton')
+    kutu(-w,w,y-.006,y+.0055,-d_,d_,'karton_ic',0)
+def kesekagidi():
+    """Kesekâğıdı: hafif şişkin kâğıt torba, ağzı dışa kıvrık. Merkez orijinde, yükseklik .15."""
+    import bmesh
+    V=[];F=[]; n,m_=24,10; w,d_,h=.08,.055,.15
+    for j in range(m_):
+        t=j/(m_-1); sis=1+.10*math.sin(math.pi*min(1,t*1.1))
+        if j==m_-1: sis*=1.08
+        for i in range(n):
+            a=2*math.pi*i/n; c,q=math.cos(a),math.sin(a); k=.35
+            x=w*sis*(abs(c)**k)*(1 if c>=0 else -1); zz=d_*sis*(abs(q)**k)*(1 if q>=0 else -1)
+            kr=1+.03*math.sin(i*2.7+j*1.9)*(t>.15)  # buruşukluk
+            V.append(G((x*kr,-h/2+h*t,zz*kr)))
+    for j in range(m_-1):
+        for i in range(n): F.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+    F.append(tuple(range(n-1,-1,-1)))
+    me=bpy.data.meshes.new('k'); me.from_pydata(V,[],F); o=bpy.data.objects.new('k',me); s.collection.objects.link(o)
+    for p in me.polygons: p.use_smooth=True
+    md=o.modifiers.new('s','SOLIDIFY'); md.thickness=.003
+    kayit(o,'kagit')
+
 def tablet():
     kutu(-.17,.17,0,.018,-.12,.12,'koyu',.008); kutu(-.05,.05,-.04,0,-.10,-.06,'metal',.004)
 def pos2():
@@ -234,4 +412,4 @@ def pos2():
     for i,k in enumerate(('kirmizi','krem','yesil')): kutu(-.085+i*.060,-.035+i*.060,.068,.084,.160,.194,k,.006)
     kutu(.120,.132,.0,.085,-.24,.24,'koyu',.004); kutu(.146,.162,.0,.085,-.24,.24,'koyu',.004); kutu(.120,.162,.0,.030,-.24,.24,'koyu',.004)
     kutu(-.06,.06,.06,.095,-.26,-.215,'krem',.006)
-for ad,f in(('bitki',bitki),('tablet',tablet),('pos2',pos2),('sepet',sepet),('yazarkasa',yazarkasa),('pos',pos),('cekmece',cekmece),('koli',koli),('araba',araba),('posetlik',posetlik),('poset',poset),('cay_bardagi',suslu)): model(ad,f)
+for ad,f in(('bitki',bitki),('market_araba',market_araba),('koli_kapak',koli_kapak),('kesekagidi',kesekagidi),('tablet',tablet),('pos2',pos2),('sepet',sepet),('yazarkasa',yazarkasa),('pos',pos),('cekmece',cekmece),('koli',koli),('araba',araba),('posetlik',posetlik),('poset',poset),('cay_bardagi',suslu)): model(ad,f)
