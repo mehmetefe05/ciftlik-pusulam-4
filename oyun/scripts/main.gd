@@ -155,9 +155,77 @@ func saat() -> float:
 func kasiyer_aktif() -> bool:
 	if not Durum.kasiyer_acik:
 		return false
-	if Durum.var_mi("ekkasa"):
-		return Durum.personel.has("kasiyer2")
-	return Durum.personel.has("kasiyer")
+	if not Durum.personel.has(ana_kasiyer()):
+		return false
+	return not kasa_oyuncuda()
+
+
+## Bakkalda kasiyer varken de kasanın oyuncuya geçtiği anlar: kasiyerin
+## molası ve hikâye kişileri (Halil Dede'nin dostları, Kerem Bey)
+func kasa_oyuncuda() -> bool:
+	if Durum.mekan == "market":
+		return false
+	if mola_kalan > 0.0 or _mola_donus:
+		return true
+	return kasa != null and kasa.m != null and is_instance_valid(kasa.m) and kasa.m.ozel != ""
+
+
+func kasiyer_adi() -> String:
+	return Dil.t("Sinan") if Durum.var_mi("ekkasa") else Dil.t("Elif")
+
+
+# ---------- kasiyer molası: günde bir iki kez kısa mola, o sırada kasa oyuncunun
+const MOLA_SAAT := 1.0           # oyun saati
+var mola_kalan := 0.0            # sn
+var _molalar: Array[float] = []  # bugünkü mola saatleri
+var _mola_yer := Vector3.ZERO
+var _mola_donus := false
+
+
+func _mola_plani() -> void:
+	# dün molada kaldıysa sabah yerinde başlar
+	if (mola_kalan > 0.0 or _mola_donus) and calisan.has(ana_kasiyer()):
+		var k: Personel = calisan[ana_kasiyer()]
+		k._yol.clear()
+		k.position = _mola_yer
+	_molalar.clear()
+	mola_kalan = 0.0
+	_mola_donus = false
+	# otomatik testte mola kendiliğinden gelmez (test kendisi başlatır); ekonomi ölçümünde gelir
+	if Durum.mekan == "market" or ("selftest" in OS.get_cmdline_user_args() and OS.get_environment("TAM_OYUN") == ""):
+		return
+	_molalar.append(rng.randf_range(11.5, 13.0))
+	if rng.randf() < .5:
+		_molalar.append(rng.randf_range(15.5, 17.0))
+
+
+func _mola_isle(d: float) -> void:
+	var p := ana_kasiyer()
+	if Durum.mekan == "market" or not Durum.personel.has(p) or not calisan.has(p):
+		return
+	var k: Personel = calisan[p]
+	if _mola_donus:
+		if k.vardi():
+			_mola_donus = false
+		return
+	if mola_kalan > 0.0:
+		mola_kalan -= d
+		if mola_kalan <= 0.0:
+			mola_kalan = 0.0
+			_mola_donus = true
+			var y: Array[Vector3] = [_mola_yer]
+			k.git(y)
+			if Durum.kasiyer_acik:
+				arayuz.bildir(Dil.t("%s moladan döndü, kasaya geçiyor.") % kasiyer_adi(), Color("2c8a55"))
+		return
+	# kasiyer kasayı oyuncuya bırakmışsa (devral) mola vermez; kasada müşteri varken çıkmaz
+	if Durum.kasiyer_acik and not _molalar.is_empty() and saat() >= _molalar[0] and kasa.hal == "bos" and kasadaki == null:
+		_molalar.pop_front()
+		mola_kalan = MOLA_SAAT * Veri.GUN_SURE / (Veri.SAAT_KAPA - Veri.SAAT_AC)
+		_mola_yer = k.position
+		var y: Array[Vector3] = [Personel.depo()]
+		k.git(y)
+		arayuz.bildir(Dil.t("%s çay molasına çıktı: kasa bir süre senin.") % kasiyer_adi(), Color("b3261e"), 5.5)
 
 
 func ana_kasiyer() -> String:
@@ -228,6 +296,7 @@ func sabah() -> void:
 	for i in Veri.goz():
 		dukkan.yuva_say(i)
 	_plan_yap()
+	_mola_plani()
 	olay.gun_basi()
 	arayuz.gezinme_yenile()
 	sahne("raf")
@@ -938,6 +1007,7 @@ func _process(delta: float) -> void:
 		dukkan.saat(saat())
 		if hal == "acik":
 			_dogum -= d
+			_mola_isle(d)
 			var h := saat()
 			if not _telas and h >= 18.3:
 				_telas = true
@@ -1209,6 +1279,9 @@ func _sira_isle(delta: float) -> void:
 		_sira_diz()
 	if kasadaki and kasa.hal == "bos" and kasadaki.vardi():
 		kasa.baslat(kasadaki)
+		# hikâye kişisini kasiyer değil oyuncu karşılar
+		if kasadaki.ozel != "" and Durum.mekan != "market" and Durum.kasiyer_acik and Durum.personel.has(ana_kasiyer()):
+			arayuz.bildir(Dil.t("%s kasada: %s kasayı sana bıraktı.") % [kasadaki.ad, kasiyer_adi()], Color("b3261e"), 5.5)
 		arayuz.soyle(kasadaki, Diyalog.selam(kasadaki, saat()))
 		if kasadaki.poset_ister:
 			arayuz.balon[kasadaki]["kalici"] = Diyalog.sec("poset", Diyalog.POSET, kasadaki)

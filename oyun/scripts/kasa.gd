@@ -359,6 +359,9 @@ func _process(delta: float) -> void:
 	oto_kol = maxf(0.0, oto_kol - delta)
 	if main.kasiyer_aktif():
 		_oto(delta * main.hiz)
+	elif hal == "oto":
+		# kasiyer ödemeyi almadan kasayı bıraktı (mola ya da oyuncu devraldı): ödeme oyuncunun
+		hal = "okut"
 	if hal == "kart" and kart_h == "temas":
 		var yakin: bool = kart != null and Vector2(kart.position.x - KP.x, kart.position.z - (KP.z - .19)).length() < .21 and tut.has("n")
 		if yakin:
@@ -534,6 +537,25 @@ func _oto_tart(e: Dictionary) -> void:
 	tw.chain().tween_interval(.25)
 	tw.chain().tween_callback(func() -> void:
 		if e["okundu"] or not is_instance_valid(e["n"]) or not esya.has(e):
+			return
+		_okut(e)
+		_torbaya(e))
+
+
+## El tipi okuyucu çalışıyor mu (elektrik kesikken okuyucu da susar)
+func el_tipi() -> bool:
+	return Durum.var_mi("eltipi") and not main.olay.elektrik_yok() and elle.is_empty() and hal == "okut"
+
+
+## El tipi okuyucu: dokunulan paketli ürün okuyucunun üstünden geçip okunur
+func _el_okut(e: Dictionary) -> void:
+	e["tartida"] = true
+	_git(e, Vector3(-.02, Y + .07, -.02), .22)
+	var tw: Tween = e["tw"]
+	tw.chain().tween_interval(.08)
+	tw.chain().tween_callback(func() -> void:
+		e["tartida"] = false
+		if e["okundu"] or not is_instance_valid(e["n"]) or not esya.has(e) or hal != "okut":
 			return
 		_okut(e)
 		_torbaya(e))
@@ -1143,6 +1165,10 @@ func birakildi(p: Vector2) -> void:
 		if p.distance_to(_bas) < 40 or (absf(t.x) < .75 and t.z < .32):
 			para_koy(e["v"], n.position)
 		n.queue_free()
+		return
+	# el tipi okuyucu: paketli ürüne bir kez dokunmak yeter, ürün okuyucudan kendisi geçer
+	if not e["okundu"] and not Gorsel.kg(e["u"]) and p.distance_to(_bas) < 40 and el_tipi():
+		_el_okut(e)
 		return
 	# ürün dokunarak değil kaydırarak okunur: okuyucunun üstüne taşındıysa
 	# ya da parmak okuyucuya doğru hızlıca kaydırıldıysa (fiske) okut

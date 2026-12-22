@@ -1523,3 +1523,8 @@
 1523|Caiu um temporal: ninguém foi ao centro, todo mundo veio aqui.
 1524|Por causa do preço, %d produtos ficaram na prateleira; %d vezes levaram uma opção mais barata.
 1525|Fama dos seus preços: %d%% (%s%d)
+1526|Leitor de mão
+1527|Basta tocar uma vez num produto embalado: o leitor lê o código e o produto vai para a sacola. Não funciona quando falta luz.
+1528|%s voltou do intervalo e está indo para o caixa.
+1529|%s saiu para um cafezinho: o caixa é seu por um tempo.
+1530|%s está no caixa: %s deixou o caixa com você.

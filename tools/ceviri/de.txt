@@ -1523,3 +1523,8 @@
 1523|Schneechaos: Keiner kam in die Stadt, alle kamen zu dir.
 1524|Wegen der Preise blieben %d Artikel liegen, %d-mal griff man zu einer günstigeren Alternative.
 1525|Preis-Ruf: %d%% (%s%d)
+1526|Handscanner
+1527|Ein Tippen auf ein verpacktes Produkt genügt: Der Scanner liest den Strichcode, die Ware wandert in die Tüte. Bei Stromausfall funktioniert er nicht.
+1528|%s ist aus der Pause zurück und geht zur Kasse.
+1529|%s macht Teepause: Die Kasse gehört eine Weile dir.
+1530|%s ist an der Kasse: %s hat dir die Kasse überlassen.
