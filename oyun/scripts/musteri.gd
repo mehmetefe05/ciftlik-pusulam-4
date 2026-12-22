@@ -99,19 +99,9 @@ var _park_bekle := false
 
 
 static func araba_model() -> Node3D:
+	# tel sepetli market arabası (tools/blender_dukkan.py market_araba)
 	var a := Node3D.new()
-	var tel := Gorsel.duz(Color(.75, .78, .8), .3, .7)
-	var kir := Gorsel.duz(Color(.75, .14, .1), .5)
-	Gorsel.kutu(Vector3(.40, .02, .50), Vector3(0, .50, .05), tel, a)
-	for s: int in [-1, 1]:
-		Gorsel.kutu(Vector3(.015, .26, .52), Vector3(s * .2, .63, .05), tel, a)
-		Gorsel.kutu(Vector3(.015, .5, .015), Vector3(s * .17, .25, -.17), tel, a)
-		Gorsel.kutu(Vector3(.015, .5, .015), Vector3(s * .17, .25, .26), tel, a)
-	Gorsel.kutu(Vector3(.40, .26, .015), Vector3(0, .63, .31), tel, a)
-	Gorsel.kutu(Vector3(.40, .22, .015), Vector3(0, .62, -.2), tel, a)
-	Gorsel.kutu(Vector3(.46, .035, .035), Vector3(0, .86, -.26), kir, a)
-	for q: Vector2 in [Vector2(-.17, -.17), Vector2(.17, -.17), Vector2(-.17, .26), Vector2(.17, .26)]:
-		Gorsel.kutu(Vector3(.03, .07, .07), Vector3(q.x, .035, q.y), Gorsel.duz(Color(.1, .1, .1), .6), a)
+	a.add_child(Gorsel.esya("market_araba"))
 	return a
 
 

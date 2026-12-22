@@ -94,8 +94,7 @@ func _koy(k: Dictionary, u: String) -> void:
 	if Veri.URUN[u]["yer"] == "ekmek":
 		et.visible = false
 	var kap := Node3D.new()
-	Gorsel.kutu(Vector3(.39, .012, .31), Vector3(0, .222, 0), Gorsel.duz(Gorsel.RENK["cuval"], .8), kap)
-	Gorsel.kutu(Vector3(.395, .003, .05), Vector3(0, .229, 0), Gorsel.duz(Color("d9b98a"), .25), kap)
+	kap.add_child(Gorsel.esya("koli_kapak"))
 	kok.add_child(kap)
 	k["kapak"] = kap
 	var ic := Node3D.new()
