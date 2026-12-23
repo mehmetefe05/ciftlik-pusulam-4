@@ -293,6 +293,14 @@ func _engel(yon: Vector3, adim: float) -> bool:
 ## değilse raf önündeki başka durma yerini seçer ya da bir adım geri çekilir
 func _yol_ac(dn: Vector3) -> void:
 	var on := _onundeki(dn)
+	if on != null and on.oncelik() > oncelik() and not on.vardi():
+		# önündeki önceliklidir (çıkan müşteri, kolili çırak): kenara çekilip geçmesini bekler
+		var sag := Vector3(-dn.z, 0, dn.x)
+		for k: float in [1.0, -1.0]:
+			var q := position + sag * k * .55
+			if (Dukkan.market() and not Dukkan._kesiyor(position, q)) or (not Dukkan.market() and q.x > -2.95 and q.x < 2.95 + Dukkan.SAG and q.z > Durum.on_z() - 1.6):
+				_yol.push_front(q)
+				return
 	if on != null and not ("gorevi" in on) and on.oncelik() < oncelik() and on.vardi() and on.hal == "gez":
 		var sag := Vector3(-dn.z, 0, dn.x)
 		for k: float in [1.0, -1.0]:
@@ -392,6 +400,7 @@ func oncelik() -> int:
 ## Önü uzun süre kapalı kalınca: önce kenara çekilme ve başka durma yeri,
 ## en son çare olarak (yalnız ekranda değilken) içinden geçme
 var _cozum := 0
+var _serbest := 0.0
 
 
 func kafa() -> Vector3:
@@ -532,7 +541,7 @@ func ilerle(delta: float) -> void:
 			if _takili >= 2.2:
 				_takili = 0.0
 				_cozum += 1
-				if _cozum >= 6 or (_cozum >= 3 and not ekranda()):
+				if _cozum >= 10 or (_cozum >= 3 and not ekranda()):
 					# hiçbir yol açılmadı: kimse görmüyorsa (ya da çok uzun sürdüyse) geçer
 					_gec = 1.2
 					_cozum = 0
@@ -567,8 +576,13 @@ func ilerle(delta: float) -> void:
 			return
 		elif _takili > 0.0:
 			_takili = maxf(0.0, _takili - delta * 2.0)
-		if not engel and _takili <= 0.0:
-			_cozum = 0
+		# bir süre rahat yürüyünce takılma sayacı sıfırlanır (kısa geri adımlar sayılmaz)
+		if engel:
+			_serbest = 0.0
+		else:
+			_serbest += delta
+			if _serbest > 3.0:
+				_cozum = 0
 		if d.length() <= adim:
 			position = Vector3(_yol[0].x, 0, _yol[0].z)
 			_yol.pop_front()
