@@ -1252,9 +1252,64 @@ func bant_testi() -> void:
 		else:
 			ol(ks.kalan() == 1, "el tipi okuyucu yokken dokunmak okutmuyor")
 	await musteriyi_bitir()
+	await kalabalik_testi()
 	main.zaman = minf(main.zaman, z_el)
 	Durum.gel.erase("eltipi")
 	Durum.gel.erase("okuyucu")
+
+
+## Kalabalık: aynı rafa giden müşteriler raf önünde ayrı yerlerde durur,
+## üst üste binmez, ekranda birbirinin içinden geçmez ve alışverişini bitirir
+func kalabalik_testi() -> void:
+	var u: String = "makarna"
+	var yi := Durum.yuva_bul(u)
+	if yi < 0:
+		return
+	Durum.yuvalar[yi]["adet"] = Veri.kapasite(u)
+	main.dukkan.yuva_say(yi)
+	# test boyunca günün saati ilerlemez: sonraki testler dükkân açıkken sürer
+	var z_k: float = main.zaman
+	main.zaman = Veri.GUN_SURE * .3
+	var ml: Array[Musteri] = []
+	for i in 7:
+		ml.append(main.musteri_gelsin({"tip": Veri.TIPLER[6], "liste": [u], "kart": false, "poset": false, "veresiye": false, "telefon": false}))
+		await bekle(.3)
+	var bin := 0
+	var olcum := 0
+	var gecis := 0
+	var duraklar := 0
+	for w in 350:
+		await bekle(.1)
+		var gezen := ml.filter(func(m: Musteri) -> bool: return is_instance_valid(m) and m.hal == "gez")
+		for i in gezen.size():
+			var a: Musteri = gezen[i]
+			if a._gec > 0.0 and a.ekranda():
+				gecis += 1
+			for j in range(i + 1, gezen.size()):
+				var b: Musteri = gezen[j]
+				olcum += 1
+				if a.position.distance_to(b.position) < .3:
+					bin += 1
+				if a.durak != Vector3.INF and b.durak != Vector3.INF and a.durak.distance_to(b.durak) >= .4:
+					duraklar += 1
+		if gezen.is_empty():
+			break
+	ol(olcum > 0 and bin * 100 <= olcum * 3, "kalabalıkta müşteriler üst üste binmiyor (%d / %d ölçüm)" % [bin, olcum])
+	ol(duraklar > 0, "raf önünde ayrı durma yerleri seçildi")
+	ol(gecis == 0, "ekranda kimse birinin içinden geçmedi")
+	for m in ml:
+		if is_instance_valid(m) and m.hal == "gez":
+			print("  bilgi  kalabalık: takılan ", m.ad, " poz ", m.position, " yol ", m._yol, " çözüm ", m._cozum, " liste ", m.liste)
+	ol(ml.all(func(m: Musteri) -> bool: return not is_instance_valid(m) or m.hal != "gez"), "kalabalıkta herkes alışverişini bitirdi")
+	main.sahne("kasa")
+	for w in 40:
+		if main.kasa.m == null and main.sira.is_empty() and main.kasadaki == null:
+			break
+		if main.kasa.hal == "okut":
+			await musteriyi_bitir()
+		else:
+			await bekle(.2)
+	main.zaman = z_k
 
 
 ## Poşet elde: yürürken el ve kolla birlikte sallanır, havada asılı kalmaz
