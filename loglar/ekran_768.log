@@ -1,0 +1,57 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+
+PC TEST başladı
+  tamam  PC modu açık
+  tamam  PC'de grafik varsayılanı Yüksek
+EKRAN pc_00_menu
+  tamam  ana menüde sayı tuşu ve Esc bir şey yapmaz
+  tamam  hikâyeden sonra oyun başladı
+  tamam  PC grafik: 4x kenar yumuşatma, 60 FPS
+  tamam  sol düğmelerin köşesinde sırayla 1, 2, 3 yazıyor (4 düğme)
+  tamam  düğmelerin üstünde el imleci
+  tamam  1 tuşu kasaya geçiyor
+  tamam  ürünler sekmesinde fiyat kutusu var
+  tamam  fiyat kutusu seçiliyken 2 tuşu raflara geçmiyor
+  tamam  Esc önce yalnız fiyat kutusundan çıkıyor
+  tamam  Enter ile yazılan fiyat kaydedildi (%113)
+  tamam  Tab sonraki ürünün fiyat kutusuna geçecek şekilde bağlı
+  tamam  Esc ikinci kez basılınca tableti kapatıyor
+  tamam  2 tuşu raflara geçiyor
+  tamam  sayı tuş takımındaki 1 de kasaya geçiyor
+  tamam  3 tuşu dolaba geçiyor
+  tamam  fareyle Raflar düğmesi
+  tamam  4 tuşu tableti açıyor
+EKRAN pc_02_tablet
+  tamam  aynı tuş tableti kapatıyor
+  tamam  tablet açıkken 1 tuşu tableti kapatıp kasaya geçiyor
+  tamam  Esc tableti kapatıyor
+  tamam  Esc mola menüsünü açıyor
+  tamam  molada ekran ve yazı boyu ayarı
+  tamam  grafik ayarı PC adlarıyla: Grafik: Yüksek (60 FPS, keskin kenar)
+EKRAN pc_03_mola
+  tamam  molada sayı tuşu ekran değiştirmiyor
+  tamam  yazı boyu Büyük
+  tamam  yazı boyu düğmesi güncellendi
+  tamam  yazı boyu tekrar Normal
+  tamam  F11 tam ekran / pencere değiştiriyor
+  tamam  Esc molayı kapatıp oyuna dönüyor
+  tamam  yeni düğmelerle numaralar sırayla (8 düğme)
+  tamam  6 tuşu manava geçiyor
+  tamam  7 tuşu dondurucuya geçiyor
+EKRAN pc_01_kasa
+EKRAN pc_04_raflar
+  tamam  PC: Halil Market'e taşınıldı
+  tamam  markette Kasa, Reyonlar, Tablet: 1, 2, 3
+  tamam  2 tuşu reyon seçiciyi açıyor
+  tamam  reyon düğmelerinde numara var (7 / 7)
+EKRAN pc_05_reyonlar
+  tamam  reyon seçicide 2 tuşu ikinci reyona geçiyor (sol1)
+  tamam  Esc reyon seçiciyi kapatıyor
+  tamam  markette 1 tuşu kasaya geçiyor
+EKRAN pc_06_market_kasa
+EKRAN pc_07_market_koridor
+PC TEST bitti: 41 adım, 0 hata
+PC TEST OK
