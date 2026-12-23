@@ -289,6 +289,47 @@ func _engel(yon: Vector3, adim: float) -> bool:
 	return false
 
 
+## Takılınca yol açmayı dener: önündeki öncelikçe düşükse ve duruyorsa o kenara çekilir;
+## değilse raf önündeki başka durma yerini seçer ya da bir adım geri çekilir
+func _yol_ac(dn: Vector3) -> void:
+	var on := _onundeki(dn)
+	if on != null and not ("gorevi" in on) and on.oncelik() < oncelik() and on.vardi() and on.hal == "gez":
+		var sag := Vector3(-dn.z, 0, dn.x)
+		for k: float in [1.0, -1.0]:
+			var q := on.position + sag * k * .45
+			if (Dukkan.market() and not Dukkan._kesiyor(on.position, q)) or (not Dukkan.market() and q.x > -2.9 and q.x < 2.9 + Dukkan.SAG and q.z < -.2 and q.z > Durum.on_z() + .3):
+				var y: Array[Vector3] = [q]
+				on._yol = y
+				return
+	if hal == "gez" and _yol.size() == 1 and _hedef >= 0:
+		var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
+		var eski := durak
+		durak = Vector3.INF
+		var q := _durak_sec(_yol[0], t.basis.x)
+		if q.distance_to(eski) > .3:
+			_yol[0] = q
+			return
+	var geri := position - dn * .35
+	if (Dukkan.market() and not Dukkan._kesiyor(position, geri)) or (not Dukkan.market() and geri.x > -2.95 and geri.x < 2.95 + Dukkan.SAG and geri.z < -.2 and geri.z > Durum.on_z() + .3):
+		_yol.push_front(geri)
+
+
+func _onundeki(dn: Vector3) -> Musteri:
+	var en: Musteri = null
+	var enk := 1.0
+	for liste: Array in [main.musteriler, main.calisan.values()]:
+		for o in liste:
+			if o == self or not is_instance_valid(o):
+				continue
+			var f := (o as Node3D).position - position
+			f.y = 0
+			var u := f.length()
+			if u < enk and f.normalized().dot(dn) > .5:
+				enk = u
+				en = o as Musteri
+	return en
+
+
 func _engel_ic(kisiler: Array, ben: Array, sonra: Array) -> bool:
 	for o in kisiler:
 		if o == self or not is_instance_valid(o):
@@ -307,6 +348,50 @@ func _engel_ic(kisiler: Array, ben: Array, sonra: Array) -> bool:
 
 func vardi() -> bool:
 	return _yol.is_empty()
+
+
+## Raf önünde durma yeri: gözün önünde yan yana birkaç yer var, başkasının
+## durduğu ya da gittiği yer seçilmez (aynı noktaya yığılmasınlar)
+var durak := Vector3.INF
+
+
+func _durak_sec(p: Vector3, yan: Vector3) -> Vector3:
+	yan.y = 0
+	yan = yan.normalized() if yan.length() > .01 else Vector3.RIGHT
+	var en := p
+	var en_bos := -1.0
+	for off: float in [0.0, .42, -.42, .84, -.84]:
+		var q := p + yan * off
+		if not Dukkan.market():
+			q.x = clampf(q.x, -2.85, 2.65 + Dukkan.sag())
+		var bos := 9.0
+		for o in main.musteriler:
+			if o == self or not is_instance_valid(o):
+				continue
+			var m := o as Musteri
+			bos = minf(bos, q.distance_to(m.durak) if m.durak != Vector3.INF else 9.0)
+			if m.hal == "gez" and m.vardi():
+				bos = minf(bos, q.distance_to(m.position))
+		if bos >= .6:
+			durak = q
+			return q
+		if bos > en_bos:
+			en_bos = bos
+			en = q
+	durak = en
+	return en
+
+
+## Yolda kimin önceliği var: koli taşıyan çalışan, sonra kasadan çıkan müşteri
+func oncelik() -> int:
+	if "gorevi" in self and _tasir():
+		return 3
+	return 2 if hal == "cik" else 1
+
+
+## Önü uzun süre kapalı kalınca: önce kenara çekilme ve başka durma yeri,
+## en son çare olarak (yalnız ekranda değilken) içinden geçme
+var _cozum := 0
 
 
 func kafa() -> Vector3:
@@ -346,15 +431,12 @@ func _siradaki() -> void:
 		return
 	var t: Transform3D = main.dukkan.yuva_yeri(_hedef)
 	var p := t.origin + t.basis.z * .62
-	p.y = 0
-	p.z += randf_range(-.12, .12)
-	if not Dukkan.market():
-		p.x = clampf(p.x, -2.85, 2.65 + Dukkan.sag())
 	if Veri.birim(_hedef)["yer"] == "manav":
 		# iki basamaklı tezgâhın önünde durur
 		var on: bool = Veri.birim(_hedef)["ad"] == "manav2"
 		p = t.origin + t.basis.z * (.65 if on else 1.18)
-		p.y = 0
+	p.y = 0
+	p = _durak_sec(p, t.basis.x)
 	if Dukkan.market():
 		_yol.append_array(Dukkan.rota(_yol.back() if not _yol.is_empty() else position, p))
 		return
@@ -448,8 +530,14 @@ func ilerle(delta: float) -> void:
 		if engel:
 			_takili += delta
 			if _takili >= 2.2:
-				_gec = 1.2
 				_takili = 0.0
+				_cozum += 1
+				if _cozum >= 6 or (_cozum >= 3 and not ekranda()):
+					# hiçbir yol açılmadı: kimse görmüyorsa (ya da çok uzun sürdüyse) geçer
+					_gec = 1.2
+					_cozum = 0
+				else:
+					_yol_ac(d.normalized())
 			if d.length() < (.55 if hal == "gez" else .8) and _yol.size() == 1 and hal in ["gez", "sira"]:
 				# hedefin dibindeyken komşu doluysa olduğu yerde durur
 				_yol.clear()
@@ -479,6 +567,8 @@ func ilerle(delta: float) -> void:
 			return
 		elif _takili > 0.0:
 			_takili = maxf(0.0, _takili - delta * 2.0)
+		if not engel and _takili <= 0.0:
+			_cozum = 0
 		if d.length() <= adim:
 			position = Vector3(_yol[0].x, 0, _yol[0].z)
 			_yol.pop_front()
@@ -499,6 +589,7 @@ func ilerle(delta: float) -> void:
 			_bekle = 0
 			_uzan = 0.0
 			_al()
+			durak = Vector3.INF
 			if hal == "gez":
 				_siradaki()
 	elif hal in ["sira", "kasa"]:
