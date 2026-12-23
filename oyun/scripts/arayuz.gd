@@ -1181,6 +1181,15 @@ func _tus_yaz(bl: Array) -> void:
 
 func tus_bas(e: InputEventKey) -> bool:
 	var k := e.keycode
+	# tabletteki fiyat kutusuna yazılırken kısayollar çalışmaz; Esc yalnız kutudan çıkar
+	var f := get_viewport().gui_get_focus_owner()
+	if f is LineEdit:
+		if k == KEY_ESCAPE:
+			var le := f as LineEdit
+			le.text = str(le.get_meta("eski", le.text))
+			le.release_focus()
+			return true
+		return false
 	if k == KEY_F11 or (k == KEY_ENTER and e.alt_pressed):
 		PC.tam_ekran_degistir(get_window())
 		_pc_yazilari()
