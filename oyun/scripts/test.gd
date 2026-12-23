@@ -1270,7 +1270,7 @@ func kalabalik_testi() -> void:
 	# test boyunca günün saati ilerlemez: sonraki testler dükkân açıkken sürer
 	var z_k: float = main.zaman
 	main.zaman = Veri.GUN_SURE * .3
-	var ml: Array[Musteri] = []
+	var ml: Array = []
 	for i in 7:
 		ml.append(main.musteri_gelsin({"tip": Veri.TIPLER[6], "liste": [u], "kart": false, "poset": false, "veresiye": false, "telefon": false}))
 		await bekle(.3)
@@ -1280,7 +1280,7 @@ func kalabalik_testi() -> void:
 	var duraklar := 0
 	for w in 350:
 		await bekle(.1)
-		var gezen := ml.filter(func(m: Musteri) -> bool: return is_instance_valid(m) and m.hal == "gez")
+		var gezen := ml.filter(func(m) -> bool: return is_instance_valid(m) and (m as Musteri).hal == "gez")
 		for i in gezen.size():
 			var a: Musteri = gezen[i]
 			if a._gec > 0.0 and a.ekranda():
@@ -1300,7 +1300,7 @@ func kalabalik_testi() -> void:
 	for m in ml:
 		if is_instance_valid(m) and m.hal == "gez":
 			print("  bilgi  kalabalık: takılan ", m.ad, " poz ", m.position, " yol ", m._yol, " çözüm ", m._cozum, " liste ", m.liste)
-	ol(ml.all(func(m: Musteri) -> bool: return not is_instance_valid(m) or m.hal != "gez"), "kalabalıkta herkes alışverişini bitirdi")
+	ol(ml.all(func(m) -> bool: return not is_instance_valid(m) or (m as Musteri).hal != "gez"), "kalabalıkta herkes alışverişini bitirdi")
 	main.sahne("kasa")
 	for w in 40:
 		if main.kasa.m == null and main.sira.is_empty() and main.kasadaki == null:
