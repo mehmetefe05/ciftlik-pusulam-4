@@ -1,4 +1,4 @@
-"""Karakter paletleri -> oyun/scripts/renkler.gd.  Sıra: ten saç üst alt ayakkabı göz-ak göz-koyu dudak aksesuar beyaz üst2 kaş gözlük"""
+"""Karakter paletleri -> oyun/scripts/renkler.gd.  Sıra: ten saç üst alt ayakkabı göz-ak göz-koyu dudak aksesuar beyaz üst2 kaş gözlük taban"""
 G='#fbf8f2'; K='#2a1a14'
 P={
  'fatma': ['#e9b58f','#8a8078','#7d5a86','#4a4458','#3a2b26',G,K,'#b5534a','#c8464f','#f2e9d8','#5d3f66','#6f645c','#333333'],
@@ -27,6 +27,13 @@ P={
  'kasiyer2':['#e2ab80','#1d1714','#f3ead8','#2d3440','#1c1c20',G,K,'#a05a4a','#1f5fa8','#ffffff','#d8c8a8','#1d1714','#222222'],
  'turist':['#f4c9ab','#d9a441','#4fb3a0','#d9c7a0','#8a5a34',G,K,'#c9655a','#e6d3a3','#ffffff','#c25b3a','#c08a35','#1c1c22'],
 }
+def _taban(h):
+    """Ayakkabı tabanı (14. renk): açık ayakkabıda gri, koyuda daha koyu ton."""
+    h=h.lstrip('#'); c=[int(h[i:i+2],16) for i in(0,2,4)]
+    if sum(c)/765>.5: return '#948e85'
+    return '#'+''.join(f'{int(v*.45):02x}' for v in c)
+for _k,_v in P.items():
+    if len(_v)==13: _v.append(_taban(_v[4]))
 if __name__=='__main__':
     import sys
     s='class_name Renkler\n## tools/renkler.py tarafından üretildi\nconst P := {\n'

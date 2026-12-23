@@ -135,17 +135,33 @@ def raf(zc):
     kutu(x0,x0+.02,0,1.72,zc-g,zc+g,'krem',0); kutu(x0,x1,0,.13,zc-g,zc+g,'ahsap_koyu')
     for y in(.16,.66,1.16): kutu(x0,x1+.005,y-.03,y,zc-g,zc+g,'ahsap'); kutu(x1,x1+.018,y-.045,y+.018,zc-g+.02,zc+g-.02,'krem',.004)
     kutu(x0,x1+.03,1.70,1.75,zc-g-.03,zc+g+.03,'ahsap_koyu'); kutu(x1-.06,x1+.01,1.75,1.98,zc-g+.04,zc+g-.04,'yesil')
+    # ayrıntı: yan dikmelerde koyu ön çıta, kademeli taç pervazı, süpürgelikte gölge boşluğu, raf altı destekleri
+    for q in(-1,1): kutu(x1-.006,x1+.008,.13,1.70,zc+q*g-.026,zc+q*g+.026,'ahsap_koyu',.004)
+    kutu(x0,x1+.045,1.675,1.70,zc-g-.045,zc+g+.045,'ahsap',.012)
+    kutu(x1-.03,x1-.012,0,.02,zc-g+.02,zc+g-.02,'koyu',0)
+    for y in(.16,.66,1.16):
+        for q in(-1,1): kutu(x0+.04,x1-.04,y-.07,y-.03,zc+q*(g-.035)-.008,zc+q*(g-.035)+.008,'ahsap_koyu',.003)
 def dolap(zc):
     g=1.05; x1=X1-.03; x0=X1-.72
     kutu(x1-.05,x1,0,1.95,zc-g,zc+g,'beyaz',0)
     for s in(-1,1): kutu(x0,x1,0,1.95,zc+s*g-.03,zc+s*g+.03,'beyaz',.02)
     kutu(x0-.02,x1,0,.28,zc-g,zc+g,'beyaz',.02); kutu(x0-.025,x0-.01,.05,.2,zc-g+.1,zc+g-.1,'koyu'); kutu(x0-.02,x1,1.72,1.95,zc-g-.03,zc+g+.03,'mavi',.02)
     for y in(.33,.82,1.29): kutu(x0+.06 if y>.4 else x0,x1,y-.025,y,zc-g,zc+g,'metal'); kutu(x0+.045 if y>.4 else x0-.02,x0+.06 if y>.4 else x0-.005,y-.04,y+.018,zc-g+.03,zc+g-.03,'beyaz',.004)
+    # ayrıntı: başlık altında ışık şeridi, alt ızgara çıtaları, yan kenarlarda metal pervaz
+    kutu(x0+.02,x0+.06,1.705,1.718,zc-g+.06,zc+g-.06,'isik',0)
+    for i in range(5): yy=.075+i*.028; kutu(x0-.028,x0-.022,yy,yy+.010,zc-g+.12,zc+g-.12,'metal',.002)
+    for q in(-1,1): kutu(x0-.012,x0+.004,.28,1.72,zc+q*g-.034,zc+q*g+.034,'metal',.006)
 def ekmek():
     zc,g=-4.1,.62; x0=X1-.60; x1=X1-.03
     for s in(-1,1): kutu(x0,x1,0,1.72,zc+s*g-.025,zc+s*g+.025,'ahsap')
     kutu(x1-.02,x1,0,1.72,zc-g,zc+g,'krem',0); kutu(x0,x1,0,.34,zc-g,zc+g,'ahsap'); kutu(x0-.03,x1,1.70,1.76,zc-g-.04,zc+g+.04,'ahsap_koyu'); kutu(x0-.01,x0+.05,1.76,1.98,zc-g+.04,zc+g-.04,'kirmizi')
     for y in(.46,1.02): kutu(x0,x1,y-.03,y,zc-g,zc+g,'ahsap'); kutu(x0-.018,x0,y-.045,y+.05,zc-g+.03,zc+g-.03,'ahsap_koyu',.004)
+    # ayrıntı: raflarda ekmek tutan pirinç çubuk, üstte kademeli pervaz, yan dikmelerde koyu çıta
+    for y in(.46,1.02):
+        L=2*g-.10; sil(x0-.035,y+.085-L/2,y+.085+L/2,zc,.006,.006,'metal',10,'z')
+        for zz in(zc-g+.05,zc+g-.05): kutu(x0-.040,x0-.030,y+.04,y+.09,zz-.006,zz+.006,'metal',.002)
+    kutu(x0-.045,x1,1.675,1.70,zc-g-.055,zc+g+.055,'ahsap',.012)
+    for q in(-1,1): kutu(x0-.008,x0+.006,.34,1.70,zc+q*g-.03,zc+q*g+.03,'ahsap_koyu',.004)
 def birles(ad,objs):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
@@ -404,6 +420,7 @@ def kesekagidi():
 
 def tablet():
     kutu(-.17,.17,0,.018,-.12,.12,'koyu',.008); kutu(-.05,.05,-.04,0,-.10,-.06,'metal',.004)
+    kutu(-.155,.155,.017,.0195,-.105,.105,'mavi',0); kutu(-.003,.003,.017,.0192,-.115,-.109,'metal',0)
 def pos2():
     # büyük POS: sağ yanda kart yuvası (x=.135), üstte ekran
     kutu(-.12,.12,0,.055,-.22,.24,'koyu',.022); kutu(-.108,.108,.045,.070,-.205,.225,'mavi',.016)
