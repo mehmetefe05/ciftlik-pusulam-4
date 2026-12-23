@@ -1528,3 +1528,14 @@
 1528|%s ist aus der Pause zurück und geht zur Kasse.
 1529|%s macht Teepause: Die Kasse gehört eine Weile dir.
 1530|%s ist an der Kasse: %s hat dir die Kasse überlassen.
+1531|Lagerregale
+1532|Stahlregale im Hinterzimmer: Ins Lager passen 50 Kartons (jetzt 25).
+1533|Großes Lager
+1534|Der leere Raum nebenan kommt zum Lager dazu: Es passen 90 Kartons hinein.
+1535|Kein Platz im Lager: Es ist noch Platz für %d Kartons.
+1536|Das Lager war voll: Norbert konnte %d Kartons nicht bestellen.
+1537|Kein Platz mehr im Lager (%d/%d Kartons).
+1538|Lager voll: Räum erst Kartons in die Regale, um Platz zu schaffen.
+1539|Lager: %d/%d Kartons
+1540|Verkaufspreis eintippen und mit Enter bestätigen. Esc bricht ab, Tab springt zum nächsten Produkt.
+1541|Der Preis kann zwischen %d%% und %d%% liegen: jetzt %s.

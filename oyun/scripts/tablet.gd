@@ -279,6 +279,12 @@ func _stok(u: String) -> String:
 
 
 func _kolu(u: String, d: int) -> void:
+	if d > 0:
+		var dene := sepet.duplicate()
+		dene[u] = int(dene.get(u, 0)) + d
+		if not main.depoya_sigar(dene):
+			main.arayuz.bildir(Dil.t("Depoda yer kalmadı (%d/%d koli).") % [main.depo_koli(sepet), Veri.depo_kapasite()], Arayuz.KIRMIZI)
+			return
 	sepet[u] = clampi(int(sepet.get(u, 0)) + d, 0, 9)
 	if sepet[u] == 0:
 		sepet.erase(u)
@@ -294,9 +300,16 @@ func _oner() -> void:
 	for tur in 3:
 		for u: String in l:
 			if int(sepet.get(u, 0)) < Durum.oneri(u, Durum.gece) and Veri.koli_fiyat(u, false) <= kal:
+				# depoya sığmayan koli sepete girmez
+				var dene := sepet.duplicate()
+				dene[u] = int(dene.get(u, 0)) + 1
+				if not main.depoya_sigar(dene):
+					continue
 				sepet[u] = int(sepet.get(u, 0)) + 1
 				kal -= Veri.koli_fiyat(u, false)
-	if sepet.is_empty():
+	if sepet.is_empty() and main.depo_koli() >= Veri.depo_kapasite():
+		main.arayuz.bildir(Dil.t("Depo dolu: önce koli dizip yer aç."), Arayuz.KIRMIZI)
+	elif sepet.is_empty():
 		main.arayuz.bildir(Dil.t("Eksik görünmüyor, raflar ve depo iyi durumda."))
 	_sepet_yaz()
 
@@ -318,7 +331,7 @@ func _sepet_yaz() -> void:
 	_b_yarin.disabled = sepet.is_empty() or a > Durum.para
 	_b_acil.text = Dil.t("Acil, 10 sn · %s") % Veri.tl(b)
 	_b_acil.disabled = sepet.is_empty() or b > Durum.para
-	_toplam.text = Dil.t("Paran yetmiyor") if a > Durum.para else (Dil.t("Koli ekle") if sepet.is_empty() else "")
+	_toplam.text = Dil.t("Paran yetmiyor") if a > Durum.para else Dil.t("Depo: %d/%d koli") % [main.depo_koli(sepet), Veri.depo_kapasite()]
 
 
 func _ver(hizli: bool) -> void:
@@ -380,12 +393,20 @@ func _urunler() -> void:
 	_ic.add_child(ac)
 	_toplu()
 	var fg := _izgara()
+	_fiyat_kutu.clear()
 	for u: String in Durum.urunler:
-		var f := Durum.fiyat_yuzde(u)
-		var h := _kart(fg, Gorsel.kucuk(u), Veri.URUN[u]["ad"], Dil.t("Alış %s · Satış %s (%%%d)%s") % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), f, Dil.t(" · FAHİŞ") if f > Veri.FAHIS else ""])
-		(h.find_child("alt", true, false) as Label).add_theme_color_override("font_color", Arayuz.YESIL if f < 100 else (Arayuz.KIRMIZI if f > 100 else Arayuz.GRI.darkened(.25)))
+		var h := _kart(fg, Gorsel.kucuk(u), Veri.URUN[u]["ad"], "")
+		_urun_alt_yaz(h, u)
+		if klavyeli():
+			_fiyat_kutusu(h, u)
 		h.add_child(_dgm("–", 32, Color("6b4a34"), func() -> void: _fiyat(u, -5), "ucuz_" + u, 62))
 		h.add_child(_dgm("+", 32, Arayuz.YESIL, func() -> void: _fiyat(u, 5), "pahali_" + u, 62))
+	# Tab bir sonraki ürünün fiyat kutusuna geçer
+	for i in _fiyat_kutu.size():
+		var a := _fiyat_kutu[i]
+		var b := _fiyat_kutu[(i + 1) % _fiyat_kutu.size()]
+		a.focus_next = a.get_path_to(b)
+		b.focus_previous = b.get_path_to(a)
 	_ic.add_child(HSeparator.new())
 	_ic.add_child(Arayuz.yazi(Dil.t("%d çeşit satıyorsun. Yeni çeşit için uygun raf ya da dolapta boş göz gerekir.") % Durum.urunler.size(), 24, Arayuz.GRI.darkened(.3), 600))
 	var g := _izgara()
@@ -464,6 +485,67 @@ func _yenile_kal() -> void:
 
 func _fiyat(u: String, d: int) -> void:
 	_fiyat_ayarla([u], d)
+
+
+func _urun_alt_yaz(h: Control, u: String) -> void:
+	var f := Durum.fiyat_yuzde(u)
+	var l := h.find_child("alt", true, false) as Label
+	l.text = Dil.t("Alış %s · Satış %s (%%%d)%s") % [Veri.tl(Durum.alis(u)), Veri.tl(Durum.satis(u)), f, Dil.t(" · FAHİŞ") if f > Veri.FAHIS else ""]
+	l.add_theme_color_override("font_color", Arayuz.YESIL if f < 100 else (Arayuz.KIRMIZI if f > 100 else Arayuz.GRI.darkened(.25)))
+
+
+# ---------- PC: fiyatı klavyeyle para olarak yaz (telefon ve tablette görünmez)
+static func klavyeli() -> bool:
+	return OS.has_feature("pc_surum") or OS.get_environment("PC_DENE") != ""
+
+
+var _fiyat_kutu: Array[LineEdit] = []
+
+
+func _fiyat_kutusu(h: Control, u: String) -> void:
+	var le := LineEdit.new()
+	le.name = "fiyatgir_" + u
+	le.text = Dil.sayi(Durum.satis(u))
+	le.custom_minimum_size = Vector2(128, 56)
+	le.add_theme_font_size_override("font_size", 24)
+	le.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	le.select_all_on_focus = true
+	le.max_length = 9
+	le.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	le.tooltip_text = Dil.t("Satış fiyatını yaz, Enter ile onayla. Esc vazgeçer, Tab sonraki ürüne geçer.")
+	le.focus_entered.connect(func() -> void: le.set_meta("eski", le.text))
+	le.text_submitted.connect(func(t: String) -> void:
+		fiyat_yaz(u, t, h, le)
+		le.set_meta("eski", le.text))
+	le.focus_exited.connect(func() -> void:
+		if le.text != str(le.get_meta("eski", "")):
+			fiyat_yaz(u, le.text, h, le))
+	h.add_child(le)
+	_fiyat_kutu.append(le)
+
+
+## Yazılan fiyatı (para) en yakın yüzdeye çevirir; kayıtta yine yüzde tutulur.
+## Boş ya da geçersiz yazı eski fiyata döner; %80-%140 dışı sınıra çekilir.
+func fiyat_yaz(u: String, t: String, h: Control = null, le: LineEdit = null) -> void:
+	var k := Dil.elle(t.strip_edges())
+	var taban := float(Veri.URUN[u]["satis"]) * Durum.zam / 100.0
+	if k > 0 and taban > 0.0:
+		var ham := int(round(k * 100.0 / taban))
+		var y := clampi(ham, 80, 140)
+		if ham != y:
+			main.arayuz.bildir(Dil.t("Fiyat %%%d ile %%%d arasında olabilir: %s oldu.") % [80, 140, Veri.tl(int(round(taban * y / 100.0 / 25.0)) * 25)], Arayuz.KIRMIZI)
+		var o := Durum.fiyat_yuzde(u)
+		if y != o:
+			Durum.fiyat[u] = y
+			if y == 100:
+				Durum.fiyat.erase(u)
+			if y > Veri.FAHIS and o <= Veri.FAHIS:
+				main.arayuz.bildir(Dil.t("Dikkat: %s artık fahiş fiyat (%%%d üstü). Zabıta denetiminde ceza yazar!") % [Veri.URUN[u]["ad"], Veri.FAHIS], Arayuz.KIRMIZI, 6.0)
+			main.dukkan.etiket_yaz()
+	if le != null and is_instance_valid(le):
+		le.text = Dil.sayi(Durum.satis(u))
+	if h != null and is_instance_valid(h):
+		_urun_alt_yaz(h, u)
 
 
 ## Fiyatı değiştirir; fahiş sınırını geçen olursa uyarır

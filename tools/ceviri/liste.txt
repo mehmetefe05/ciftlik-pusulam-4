@@ -1528,3 +1528,14 @@
 1528|main.gd:205|%s moladan döndü, kasaya geçiyor.
 1529|main.gd:215|%s çay molasına çıktı: kasa bir süre senin.
 1530|main.gd:1250|%s kasada: %s kasayı sana bıraktı.
+1531|veri.gd:215|Depo rafları
+1532|veri.gd:215|Arka odaya çelik raflar: depoya 50 koli sığar (şimdi 25).
+1533|veri.gd:216|Büyük depo
+1534|veri.gd:216|Bitişikteki boş oda depoya katılır: 90 koli sığar.
+1535|main.gd:850|Depoda yer yok: %d koli yer kaldı.
+1536|main.gd:660|Depo doluydu: Nuri Abi %d koliyi sipariş edemedi.
+1537|tablet.gd:283|Depoda yer kalmadı (%d/%d koli).
+1538|tablet.gd:305|Depo dolu: önce koli dizip yer aç.
+1539|tablet.gd:330|Depo: %d/%d koli
+1540|tablet.gd:510|Satış fiyatını yaz, Enter ile onayla. Esc vazgeçer, Tab sonraki ürüne geçer.
+1541|tablet.gd:532|Fiyat %%%d ile %%%d arasında olabilir: %s oldu.

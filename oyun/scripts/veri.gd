@@ -213,6 +213,8 @@ static var GELISTIRME := {
 	"eltipi": {"ad": "El tipi okuyucu", "acik": "Paketli ürüne bir kez dokunman yeter: okuyucu barkodu kendisi okur, ürün poşete gider. Elektrik kesilince çalışmaz.", "fiyat": 60000, "ik": "kasa", "sart": "okuyucu", "gun": 9},
 	"ototarti": {"ad": "Otomatik tartı", "acik": "Banttaki sebze meyveyi kendisi tartıya alır, tartar ve okutur; sen paketli ürünlere bakarsın.", "fiyat": 70000, "ik": "kasa", "sart": "eltipi", "gun": 10},
 	"otookuyucu": {"ad": "Otomatik etiket okuyucu", "acik": "Banttaki paketli ürünleri sen dokunmadan sırayla okutur. Otomatik tartıyla birlikte kasadaki her şey kendiliğinden okunur; sen poşet ve paraya bakarsın.", "fiyat": 120000, "ik": "kasa", "sart": "ototarti", "gun": 12},
+	"depo1": {"ad": "Depo rafları", "acik": "Arka odaya çelik raflar: depoya 50 koli sığar (şimdi 25).", "fiyat": 45000, "ik": "raf", "gun": 5},
+	"depo2": {"ad": "Büyük depo", "acik": "Bitişikteki boş oda depoya katılır: 90 koli sığar.", "fiyat": 160000, "ik": "raf", "sart": "depo1", "gun": 14},
 	"manav": {"ad": "Manav tezgâhı", "acik": "Dedenin eski terazisi tamir edildi: domates, patates, soğan kiloyla satılır.", "fiyat": 40000, "ik": "urun", "gun": 2},
 	"manav2": {"ad": "Manav genişletme", "acik": "Tezgâhın önüne alçak bir basamak ve üç kasa daha: salatalık, biber, limon da satılır.", "fiyat": 150000, "ik": "urun", "sart": "manav"},
 	"araba": {"ad": "Market arabası", "acik": "Müşteriler araba iter: daha hızlı seçer, daha hızlı yürür, bir ürün fazla alır.", "fiyat": 70000, "ik": "kamyon", "sart": "raf2"},
@@ -252,6 +254,10 @@ static var PERSONEL := {
 	"kasiyer6": {"ad": "Kasiyer Okan", "is": "6. kasaya bakar.", "fiyat": 150000, "maas": 12000, "model": "kasiyer2", "glb": "cirak", "sart": "kasa6"},
 }
 const MAX_SEVIYE := 5
+## Depo kaç koli alır: bakkalda başta 25, Depo rafları ile 50, Büyük depo ile 90; markette 220.
+## Ekmek ve simit sayılmaz: aynı gün rafa çıkar, akşam bayatlar.
+const DEPO_KOLI := [25, 50, 90]
+const DEPO_MARKET := 220
 const KOLI := {"raf": 6, "dolap": 6, "ekmek": 10, "manav": 10, "dondurucu": 6}
 const ACIL_ORAN := 120       # yüzde: acil siparişte koli fiyatı
 const ACIL_SURE := 10.0
@@ -354,6 +360,12 @@ static func verilecek(toplam: int, r: float) -> int:
 
 static func koli(u: String) -> int:
 	return KOLI[URUN[u]["yer"]]
+
+
+static func depo_kapasite() -> int:
+	if Durum.mekan == "market":
+		return DEPO_MARKET
+	return DEPO_KOLI[2] if Durum.var_mi("depo2") else (DEPO_KOLI[1] if Durum.var_mi("depo1") else DEPO_KOLI[0])
 
 
 ## Nuri Abi eğitildikçe toptancıyla pazarlık eder: 4. seviyede %5, 5. seviyede %10 indirim

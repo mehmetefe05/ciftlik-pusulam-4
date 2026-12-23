@@ -1528,3 +1528,14 @@
 1528|%s volvió del descanso y regresa a la caja.
 1529|%s salió a tomar un café: la caja es tuya un rato.
 1530|%s está en la caja: %s te dejó la caja a ti.
+1531|Estantes de bodega
+1532|Estantes de acero en el cuarto de atrás: caben 50 cajas en la bodega (ahora 25).
+1533|Bodega grande
+1534|El cuarto vacío de al lado se une a la bodega: caben 90 cajas.
+1535|No hay lugar en la bodega: quedan %d cajas de espacio.
+1536|La bodega estaba llena: Don Nacho no pudo pedir %d cajas.
+1537|Ya no hay lugar en la bodega (%d/%d cajas).
+1538|Bodega llena: acomoda cajas en los estantes para hacer lugar.
+1539|Bodega: %d/%d cajas
+1540|Escribe el precio de venta y confirma con Enter. Esc cancela, Tab pasa al siguiente producto.
+1541|El precio puede ir del %d%% al %d%%: quedó en %s.
