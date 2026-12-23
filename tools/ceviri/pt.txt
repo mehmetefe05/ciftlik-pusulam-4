@@ -1528,3 +1528,14 @@
 1528|%s voltou do intervalo e está indo para o caixa.
 1529|%s saiu para um cafezinho: o caixa é seu por um tempo.
 1530|%s está no caixa: %s deixou o caixa com você.
+1531|Prateleiras
+1532|Prateleiras de aço no quarto dos fundos: cabem 50 caixas no estoque (agora 25).
+1533|Estoque grande
+1534|A sala vazia ao lado entra no estoque: cabem 90 caixas.
+1535|Sem espaço no estoque: restam %d caixas de espaço.
+1536|O estoque estava cheio: Seu Nelson não conseguiu pedir %d caixas.
+1537|Não há mais espaço no estoque (%d/%d caixas).
+1538|Estoque cheio: arrume caixas nas prateleiras para abrir espaço.
+1539|Estoque: %d/%d caixas
+1540|Digite o preço de venda e confirme com Enter. Esc cancela, Tab passa para o próximo produto.
+1541|O preço pode ficar entre %d%% e %d%%: ficou %s.

@@ -643,6 +643,8 @@ func gunu_bitir() -> void:
 	# Nuri Abi siparişi dün akşam verdi; mesaj yeni günün sabahında okunur
 	if n > 0:
 		arayuz.bildir(Dil.t("Nuri Abi bugün için %d koli sipariş vermişti.") % n, Color("2c5f8a"))
+	if nuri_sigmadi > 0:
+		arayuz.bildir(Dil.t("Depo doluydu: Nuri Abi %d koliyi sipariş edemedi.") % nuri_sigmadi, Arayuz.KIRMIZI, 6.0)
 	for x: Array in h:
 		arayuz.bildir(x[0], x[1], 6.0)
 
@@ -711,7 +713,11 @@ func dede_yardim() -> void:
 		Durum.kaydet())
 
 
+var nuri_sigmadi := 0
+
+
 func _oto_siparis() -> int:
+	nuri_sigmadi = 0
 	var n := 0
 	var sv := Durum.seviye("tedarikci")
 	# seviye arttıkça eksiği daha iyi kapatır
@@ -721,10 +727,41 @@ func _oto_siparis() -> int:
 			if ist > 0 and (sv >= 3 or rng.randf() < .55 + .2 * sv):
 				var f := Veri.koli_fiyat(u, false)
 				if Durum.para - f >= 10000:
+					# Nuri Abi depoya sığmayanı sipariş etmez
+					if not depoya_sigar({u: 1}):
+						nuri_sigmadi += 1
+						continue
 					Durum.para -= f
 					Durum.yolda[u] = int(Durum.yolda.get(u, 0)) + Veri.koli(u)
 					n += 1
 	return n
+
+
+## Depoda kaç koli var: depodaki, yarın gelecek ve yoldaki acil mal birlikte sayılır;
+## yarım koli bir koli sayılır. ek: eklenecek sepet (ürün -> koli)
+func depo_koli(ek: Dictionary = {}) -> int:
+	var t := {}
+	for d: Dictionary in [Durum.depo, Durum.yolda]:
+		for u: String in d:
+			t[u] = int(t.get(u, 0)) + int(d[u])
+	for a: Dictionary in acil:
+		for u: String in a["mal"]:
+			t[u] = int(t.get(u, 0)) + int(a["mal"][u])
+	for u: String in ek:
+		t[u] = int(t.get(u, 0)) + int(ek[u]) * Veri.koli(u)
+	var n := 0
+	for u: String in t:
+		if Veri.URUN.has(u) and Veri.URUN[u]["yer"] != "ekmek" and int(t[u]) > 0:
+			n += int(ceil(float(t[u]) / Veri.koli(u)))
+	return n
+
+
+## Sepet depoya sığıyor mu (ekmek ve simit sayılmaz)
+func depoya_sigar(sepet: Dictionary) -> bool:
+	var dolu := depo_koli()
+	var yeni := depo_koli(sepet)
+	# eski kayıtta depo zaten taşmışsa mal silinmez; yalnız yer açan (ekmek gibi) sipariş geçer
+	return yeni <= Veri.depo_kapasite() or yeni <= dolu
 
 
 func _mal_gir(mal: Dictionary) -> void:
@@ -773,6 +810,9 @@ func siparis(sepet: Dictionary, hizli: bool) -> bool:
 		t += Veri.koli_fiyat(u, hizli) * int(sepet[u])
 		mal[u] = Veri.koli(u) * int(sepet[u])
 	if mal.is_empty() or t > Durum.para:
+		return false
+	if not depoya_sigar(sepet):
+		arayuz.bildir(Dil.t("Depoda yer yok: %d koli yer kaldı.") % maxi(0, Veri.depo_kapasite() - depo_koli()), Arayuz.KIRMIZI)
 		return false
 	Durum.para -= t
 	Durum.gorulen["siparis"] = true

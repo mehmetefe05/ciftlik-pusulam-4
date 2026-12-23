@@ -1528,3 +1528,14 @@
 1528|%s is back from break and heading to the till.
 1529|%s went on a tea break: the till is yours for a while.
 1530|%s is at the till: %s left the till to you.
+1531|Storeroom shelves
+1532|Steel shelves in the back room: the storeroom holds 50 cases (now 25).
+1533|Big storeroom
+1534|The empty room next door joins the storeroom: it holds 90 cases.
+1535|No room in the storeroom: %d cases of space left.
+1536|The storeroom was full: Uncle Ned couldn't order %d cases.
+1537|No room left in the storeroom (%d/%d cases).
+1538|Storeroom full: stock some cases on the shelves to make room.
+1539|Storeroom: %d/%d cases
+1540|Type the selling price and press Enter. Esc cancels, Tab moves to the next item.
+1541|The price can be between %d%% and %d%%: it is now %s.

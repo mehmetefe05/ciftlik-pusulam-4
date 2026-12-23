@@ -1528,3 +1528,14 @@
 1528|%s sudah kembali dari istirahat dan menuju kasir.
 1529|%s sedang istirahat minum teh: kasir milikmu untuk sementara.
 1530|%s ada di kasir: %s menyerahkan kasir kepadamu.
+1531|Rak gudang
+1532|Rak baja di ruang belakang: gudang muat 50 kardus (sekarang 25).
+1533|Gudang besar
+1534|Ruang kosong di sebelah digabung ke gudang: muat 90 kardus.
+1535|Gudang tidak muat: sisa tempat %d kardus.
+1536|Gudang penuh: Pak Nur tidak bisa memesan %d kardus.
+1537|Gudang sudah tidak muat (%d/%d kardus).
+1538|Gudang penuh: tata dulu kardus ke rak supaya ada tempat.
+1539|Gudang: %d/%d kardus
+1540|Ketik harga jual, lalu tekan Enter. Esc membatalkan, Tab pindah ke barang berikutnya.
+1541|Harga bisa antara %d%% dan %d%%: sekarang %s.

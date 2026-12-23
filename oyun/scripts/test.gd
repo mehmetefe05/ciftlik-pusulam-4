@@ -472,8 +472,14 @@ func ekonomi() -> void:
 		for tur in 3:
 			for u: String in Durum.urunler:
 				if int(sepet.get(u, 0)) < Durum.oneri(u, true) * (2 if profil == "stok" else 1) and Veri.koli_fiyat(u, false) <= kal:
+					var dene := sepet.duplicate()
+					dene[u] = int(dene.get(u, 0)) + 1
+					if not main.depoya_sigar(dene):
+						eko["sigmadi"] = int(eko.get("sigmadi", 0)) + 1
+						continue
 					sepet[u] = int(sepet.get(u, 0)) + 1
 					kal -= Veri.koli_fiyat(u, false)
+		eko["depo_en"] = maxi(int(eko.get("depo_en", 0)), main.depo_koli(sepet))
 		if not sepet.is_empty():
 			main.siparis(sepet, false)
 		Engine.set_meta("eko_devam", {"eko": eko, "g": g + 1})
@@ -482,7 +488,7 @@ func ekonomi() -> void:
 	var ol_s := []
 	for k: String in ["barkod", "okuyucu", "ototarti", "otookuyucu", "cirak", "tedarikci", "kasiyer", "genislet"]:
 		ol_s.append("%s:%s" % [k, str(eko["olay"].get(k, "-"))])
-	print("EKO ÖZET %s | gün30 para %d | 1-30 ciro %d kâr %d müşteri %d yok %d | 31+ ciro %d kâr %d müşteri %d yok %d | ilk kârlı gün %d | en düşük para %d (gün %d) | dede zarfı %d | %s" % [profil, int(eko.get("para30", 0)) / 100, int(eko["ciro"][0]) / 100, int(eko["kar"][0]) / 100, eko["musteri"][0], eko["yok"][0], int(eko["ciro"][1]) / 100, int(eko["kar"][1]) / 100, eko["musteri"][1], eko["yok"][1], eko["ilk_kar"], int(eko["en_az"]) / 100, eko["en_az_gun"], eko["zarf"], " ".join(ol_s)])
+	print("EKO ÖZET %s | gün30 para %d | 1-30 ciro %d kâr %d müşteri %d yok %d | 31+ ciro %d kâr %d müşteri %d yok %d | ilk kârlı gün %d | en düşük para %d (gün %d) | dede zarfı %d | depo en %d koli, sığmayan %d | %s" % [profil, int(eko.get("para30", 0)) / 100, int(eko["ciro"][0]) / 100, int(eko["kar"][0]) / 100, eko["musteri"][0], eko["yok"][0], int(eko["ciro"][1]) / 100, int(eko["kar"][1]) / 100, eko["musteri"][1], eko["yok"][1], eko["ilk_kar"], int(eko["en_az"]) / 100, eko["en_az_gun"], eko["zarf"], int(eko.get("depo_en", 0)), int(eko.get("sigmadi", 0)), " ".join(ol_s)])
 	if Engine.has_meta("eko_devam"):
 		Engine.remove_meta("eko_devam")
 	print("EKO bitti: para %d TL, ün %d" % [Durum.para / 100, Durum.un()])
@@ -747,6 +753,28 @@ func test() -> void:
 	main.kasa.m = eski_m
 	hk.free()
 	Durum.kasiyer_acik = ka_acik
+	# depo kapasitesi: yarım koli bir koli sayılır, ekmek sayılmaz, sığmayan sipariş verilmez
+	var eski_depo := Durum.depo.duplicate()
+	var eski_yolda := Durum.yolda.duplicate()
+	var eski_para := Durum.para
+	var eski_acil: Array = main.acil.duplicate()
+	main.acil.clear()
+	Durum.depo = {"makarna": 7, "ekmek": 30}
+	Durum.yolda = {"cay": 6}
+	ol(main.depo_koli() == 3, "depo kolisi sayıldı: 7 makarna 2 koli, 6 çay 1 koli, ekmek sayılmaz (%d)" % main.depo_koli())
+	Durum.para = 100000000
+	var kap := Veri.depo_kapasite()
+	ol(kap == Veri.DEPO_KOLI[0] or Durum.var_mi("depo1"), "bakkalda depo başta %d koli" % kap)
+	ol(not main.siparis({"makarna": kap}, false) and int(Durum.yolda.get("makarna", 0)) == 0, "depoya sığmayan sipariş verilmedi")
+	ol(main.siparis({"makarna": kap - 3}, false) and main.depo_koli() == kap, "depoyu tam dolduran sipariş verildi")
+	ol(main.siparis({"ekmek": 2}, false), "depo doluyken de ekmek sipariş edilir")
+	Durum.gel["depo1"] = true
+	ol(Veri.depo_kapasite() == Veri.DEPO_KOLI[1] and main.siparis({"makarna": 1}, false), "Depo rafları alınınca yer açıldı")
+	Durum.gel.erase("depo1")
+	Durum.depo = eski_depo
+	Durum.yolda = eski_yolda
+	Durum.para = eski_para
+	main.acil.assign(eski_acil)
 	await tab("urun")
 	var n := 0
 	for u: String in Veri.URUN:
@@ -969,6 +997,19 @@ func test() -> void:
 	await tdugme("toplu_dondurucu")
 	await tdugme("toplu_ucuz")
 	ol(Durum.fiyat_yuzde("kiyma") == 95 and Durum.fiyat_yuzde("cay") == 100, "yalnız dondurucu reyonu indirildi")
+	await tdugme("toplu_normal")
+	# PC'de fiyat para olarak yazılır, en yakın yüzdeye çevrilir (yüzde adımı 1)
+	var taban := float(Veri.URUN["cay"]["satis"]) * Durum.zam / 100.0
+	main.tablet.fiyat_yaz("cay", Dil.sayi(int(round(taban * 1.07 / 25.0)) * 25))
+	ol(absi(Durum.fiyat_yuzde("cay") - 107) <= 1, "yazılan fiyat yüzdeye çevrildi (%%%d)" % Durum.fiyat_yuzde("cay"))
+	var fy_once := Durum.fiyat_yuzde("cay")
+	main.tablet.fiyat_yaz("cay", "abc")
+	main.tablet.fiyat_yaz("cay", "")
+	ol(Durum.fiyat_yuzde("cay") == fy_once, "geçersiz ya da boş fiyat eski fiyatta kaldı")
+	main.tablet.fiyat_yaz("cay", Dil.sayi(int(taban * 5)))
+	ol(Durum.fiyat_yuzde("cay") == 140, "çok yüksek yazılan fiyat %140'a çekildi")
+	main.tablet.fiyat_yaz("cay", Dil.sayi(int(taban * .3)))
+	ol(Durum.fiyat_yuzde("cay") == 80, "çok düşük yazılan fiyat %80'e çekildi")
 	await tdugme("toplu_normal")
 	await tkapat()
 	await tab("personel")
